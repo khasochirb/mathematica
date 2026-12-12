@@ -5,9 +5,10 @@ import { Download, Loader2, Printer, X } from "lucide-react";
 import { useLang } from "@/lib/lang-context";
 import { useAuth } from "@/lib/auth-context";
 import { fetchWithAuth } from "@/lib/api";
-import { COUNT_CHOICES, type PdfSource } from "@/lib/pdf/options";
+import { COUNT_CHOICES, DEFAULT_COUNT, type PdfSource } from "@/lib/pdf/options";
 
-// "Download PDF" next to a problem-bank unit, a course exam or an ЭШ paper.
+// "Download PDF" next to a problem-bank unit, a course exam, an ЭШ paper, a
+// SAT practice test or an IB paper.
 // Opens a small dialog, asks the server for a PDF (POST /api/pdf), and saves
 // it. If the server render fails, it offers the browser's own print dialog
 // on the same printable page instead.
@@ -15,15 +16,16 @@ import { COUNT_CHOICES, type PdfSource } from "@/lib/pdf/options";
 type Source =
   | { kind: "bank"; bank: string; unit: string }
   | { kind: "exam"; examId: string }
-  | { kind: "esh"; testKey: string };
+  | { kind: "esh"; testKey: string }
+  | { kind: "sat"; testId: string }
+  | { kind: "ib"; testId: string; paper: 1 | 2 | 3 };
 
 const L = {
   mn: {
     button: "PDF татах",
     title: "PDF татах",
     problems: "Бодлого",
-    all: "Бүгд",
-    first: (n: number) => `Эхний ${n}`,
+    first: (n: number) => `${n} бодлого`,
     level: "Түвшин",
     anyLevel: "Бүх түвшин",
     levelN: (n: number) => `${n}-р түвшин`,
@@ -45,8 +47,7 @@ const L = {
     button: "Download PDF",
     title: "Download PDF",
     problems: "Problems",
-    all: "All",
-    first: (n: number) => `First ${n}`,
+    first: (n: number) => `${n} problems`,
     level: "Level",
     anyLevel: "All levels",
     levelN: (n: number) => `Level ${n}`,
@@ -80,7 +81,7 @@ export default function DownloadPdfButton({
   const { user } = useAuth();
   const t = L[siteLang === "mn" ? "mn" : "en"];
   const [open, setOpen] = useState(false);
-  const [count, setCount] = useState<number | "all">("all");
+  const [count, setCount] = useState<number>(DEFAULT_COUNT);
   const [level, setLevel] = useState<0 | 1 | 2 | 3>(0);
   const [answers, setAnswers] = useState<"none" | "key">("key");
   const [space, setSpace] = useState(false);
@@ -177,9 +178,9 @@ export default function DownloadPdfButton({
                 <fieldset>
                   <legend className="eyebrow mb-2">{t.problems}</legend>
                   <div className="flex flex-wrap gap-2">
-                    {[...COUNT_CHOICES, "all" as const].map((c) => (
+                    {COUNT_CHOICES.map((c) => (
                       <button key={c} type="button" style={chip(count === c)} onClick={() => setCount(c)}>
-                        {c === "all" ? t.all : t.first(c)}
+                        {t.first(c)}
                       </button>
                     ))}
                   </div>

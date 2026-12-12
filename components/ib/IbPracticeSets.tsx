@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, ChevronDown, FileText } from "lucide-react";
 import usePerformance from "@/lib/use-performance";
+import DownloadPdfButton from "@/components/pdf/DownloadPdfButton";
 import { deriveTestRuns, runMarks, TestRun } from "@/lib/test-history";
 import {
   IbPaperMeta,
@@ -103,10 +104,10 @@ export default function IbPracticeSets({ level }: { level?: "sl" | "hl" }) {
                   const { status, latest } = states[i];
                   const marks = latest ? runMarks(latest) : null;
                   return (
+                    <div key={p.paper} className="flex items-center gap-2">
                     <Link
-                      key={p.paper}
                       href={`/practice/ib/test/${p.testId}/${p.paper}`}
-                      className="flex items-center gap-3 rounded-md px-4 py-3 transition-colors hover:border-[var(--accent-line)]"
+                      className="flex flex-1 min-w-0 items-center gap-3 rounded-md px-4 py-3 transition-colors hover:border-[var(--accent-line)]"
                       style={{ border: "1px solid var(--line)", background: "var(--bg-2)" }}
                     >
                       {status === "done" ? (
@@ -138,6 +139,13 @@ export default function IbPracticeSets({ level }: { level?: "sl" | "hl" }) {
                       </span>
                       <ArrowRight className="h-4 w-4 shrink-0" style={{ color: "var(--fg-3)" }} />
                     </Link>
+                    {/* Printable paper in the IB layout; the markscheme stays on the site. */}
+                    <DownloadPdfButton
+                      source={{ kind: "ib", testId: p.testId, paper: p.paper as 1 | 2 | 3 }}
+                      langs={["en"]}
+                      className="btn btn-line text-[12px] shrink-0"
+                    />
+                    </div>
                   );
                 })}
               </div>

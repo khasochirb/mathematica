@@ -10,9 +10,11 @@
 // reasoning is in docs/pdf-export.md).
 
 export type PdfSource =
-  | { kind: "bank"; bank: string; unit: string; level: 0 | 1 | 2 | 3; count: number | "all" }
+  | { kind: "bank"; bank: string; unit: string; level: 0 | 1 | 2 | 3; count: number }
   | { kind: "exam"; examId: string }
-  | { kind: "esh"; testKey: string };
+  | { kind: "esh"; testKey: string }
+  | { kind: "sat"; testId: string }
+  | { kind: "ib"; testId: string; paper: 1 | 2 | 3 };
 
 export type PdfOptions = {
   source: PdfSource;
@@ -25,7 +27,12 @@ export type PdfOptions = {
   nameLine: boolean;
 };
 
+// A worksheet, not the whole pool: a unit holds up to 432 problems, and a
+// 400-problem PDF is both useless on paper and too slow to render inside
+// the server's time limit (the "all" option is why some downloads failed,
+// Dec 2026).
 export const COUNT_CHOICES = [10, 20, 40] as const;
+export const DEFAULT_COUNT = 20;
 
 const SLUG = /^[a-z0-9][a-z0-9-]{0,63}$/;
 const TEST_KEY = /^[0-9A-Z]{2,6}$/;
@@ -46,14 +53,8 @@ export function parsePdfOptions(raw: Raw): PdfOptions | null {
     if (!bank || !unit || !SLUG.test(bank) || !SLUG.test(unit)) return null;
     const levelN = Number(raw.level ?? 0);
     if (![0, 1, 2, 3].includes(levelN)) return null;
-    const c = raw.count ?? "all";
-    let count: number | "all";
-    if (c === "all") count = "all";
-    else {
-      const n = Number(c);
-      if (!(COUNT_CHOICES as readonly number[]).includes(n)) return null;
-      count = n;
-    }
+    const count = Number(raw.count ?? DEFAULT_COUNT);
+    if (!(COUNT_CHOICES as readonly number[]).includes(count)) return null;
     source = { kind, bank, unit, level: levelN as 0 | 1 | 2 | 3, count };
   } else if (kind === "exam") {
     const examId = str(raw.examId);
@@ -63,6 +64,15 @@ export function parsePdfOptions(raw: Raw): PdfOptions | null {
     const testKey = str(raw.testKey);
     if (!testKey || !TEST_KEY.test(testKey)) return null;
     source = { kind, testKey };
+  } else if (kind === "sat") {
+    const testId = str(raw.testId);
+    if (!testId || !SLUG.test(testId)) return null;
+    source = { kind, testId };
+  } else if (kind === "ib") {
+    const testId = str(raw.testId);
+    const paper = Number(raw.paper);
+    if (!testId || !SLUG.test(testId) || ![1, 2, 3].includes(paper)) return null;
+    source = { kind, testId, paper: paper as 1 | 2 | 3 };
   } else return null;
 
   const lang = str(raw.lang) ?? "mn";
@@ -74,8 +84,9 @@ export function parsePdfOptions(raw: Raw): PdfOptions | null {
   const space = flag(raw.space, false);
   const nameLine = flag(raw.nameLine, true);
   if (space === null || nameLine === null) return null;
-  // ЭШ papers exist only in Mongolian.
-  return { source, lang: source.kind === "esh" ? "mn" : lang, answers, space, nameLine };
+  // ЭШ papers exist only in Mongolian; SAT tests and IB papers only in English.
+  const fixed = source.kind === "esh" ? "mn" : source.kind === "sat" || source.kind === "ib" ? "en" : lang;
+  return { source, lang: fixed, answers, space, nameLine };
 }
 
 /** Fixed-order query string. The print token signs exactly this. */
@@ -89,7 +100,12 @@ export function canonicalQuery(o: PdfOptions): string {
     p.set("level", String(s.level));
     p.set("count", String(s.count));
   } else if (s.kind === "exam") p.set("examId", s.examId);
-  else p.set("testKey", s.testKey);
+  else if (s.kind === "esh") p.set("testKey", s.testKey);
+  else if (s.kind === "sat") p.set("testId", s.testId);
+  else {
+    p.set("testId", s.testId);
+    p.set("paper", String(s.paper));
+  }
   p.set("lang", o.lang);
   p.set("answers", o.answers);
   p.set("space", o.space ? "1" : "0");
@@ -101,7 +117,15 @@ export function canonicalQuery(o: PdfOptions): string {
 export function pdfFileName(o: PdfOptions, date = new Date()): string {
   const s = o.source;
   const slug =
-    s.kind === "bank" ? `${s.bank}-${s.unit}` : s.kind === "exam" ? s.examId : `ESH-${s.testKey}`;
+    s.kind === "bank"
+      ? `${s.bank}-${s.unit}`
+      : s.kind === "exam"
+        ? s.examId
+        : s.kind === "esh"
+          ? `ESH-${s.testKey}`
+          : s.kind === "sat"
+            ? s.testId
+            : `${s.testId}-paper${s.paper}`;
   const day = date.toISOString().slice(0, 10);
   return `MongolPotential_${slug.replace(/[^A-Za-z0-9-]/g, "")}_${day}.pdf`;
 }

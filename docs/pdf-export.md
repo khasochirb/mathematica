@@ -1,8 +1,34 @@
 # PDF export (worksheets)
 
-A signed-in student can download any problem-bank unit, course exam or ЭШ
-paper as an A4 worksheet PDF. The button sits next to the unit title on bank
-pages and under each paper in the course-exam and ЭШ test lists.
+A signed-in student can download any problem-bank unit, course exam, ЭШ
+paper, SAT practice test or IB paper as an A4 PDF. The button sits next to
+the unit title on bank pages, under each paper in the course-exam and ЭШ test
+lists, on each row of the SAT test list and next to each IB paper.
+
+## Four designs (Dec 2026)
+
+Khas sent three SAT booklets as the target look and asked for IB and ЭШ to
+follow their own exam papers. `Sheet.style` picks one:
+
+| style | used for | looks like |
+|---|---|---|
+| `sat` | SAT bank units, SAT practice tests | a printed Digital SAT booklet: bold title, navy subtitle, parts table, navy part banners, black number tabs, `Answer:` boxes for SPR, Module banners with directions, STOP boxes, the formula reference sheet |
+| `ib` | IB bank units, IB papers | an IB paper: course/level/paper cover, candidate-number boxes, instructions, `[Maximum mark: N]`, part marks `[2]` in the right margin, dotted answer lines in Section A. The cover says it is a Mongol Potential paper in the IB format, not produced or endorsed by the IB; no IB logo or wording copied |
+| `esh` | ЭШ papers | the ЭШ booklet: cover with name and registration boxes and instructions, I хэсэг in two columns with points under each number, II хэсэг with boxed slots, a bubble answer sheet (Хариултын хуудас) |
+| `standard` | every other bank unit and course exam | the SAT booklet structure in the site's blue, sans throughout |
+
+Brand: the logo sits in the top-right corner of page 1; every page footer
+carries `mongolpotential.com`, the header says `Mongol Potential` (or the
+section, on full tests). No watermark, on purpose: a tint behind maths
+fights the figures and photocopies badly.
+
+Bank worksheets take the site's first N problems (10/20/40, default 20) and
+group them into parts by level, easier to harder. Each answer in the key
+carries the problem's number on the site (`site #12`) so its step-by-step
+solution can be found. **There is no "all" option any more:** a unit holds up
+to 432 problems, and those PDFs were what failed in production (too large and
+slow for the server's limits). A SAT test prints Module 1 and the harder
+Module 2 (nothing adapts on paper).
 
 ## The decision: answers, not solutions
 
@@ -46,29 +72,36 @@ DownloadPdfButton (client) ── POST /api/pdf {source, lang, answers, space, n
 - **The token key** is `PDF_PRINT_SECRET` if set, otherwise a SHA-256
   derivation of the service-role key with a fixed label. The service-role key
   itself never leaves the server and is not the HMAC key.
-- **Numbering** matches the site. Bank units use the browse page's order
-  (`lib/bank-slots.ts`, shared with `BankBrowser`) and its option shuffle
-  (`seededOptionOrder(v, v.id)`). Exams use authored order. ЭШ papers use the
-  paper's own numbers (Section 2 as `2.1.1`).
-- **Fonts:** Noto Sans (Latin + Cyrillic, including Ө ө Ү ү) is embedded via
-  `next/font`. Every non-maths element is forced onto it, including figure
-  labels and the Cyrillic fallback spans inside KaTeX, because the server's
-  Chromium has no system fonts. KaTeX keeps its own maths fonts.
+- **Numbering.** Bank units pick from the browse page's order
+  (`lib/bank-slots.ts`, shared with `BankBrowser`) with its option shuffle
+  (`seededOptionOrder(v, v.id)`), are numbered 1..N through the parts, and
+  print `site #` in the key. Exams use authored order; ЭШ, SAT and IB papers
+  their own numbers (ЭШ Section 2 as `2.1.1`).
+- **Fonts:** Noto Sans and Noto Serif (Latin + Cyrillic, including Ө ө Ү ү)
+  are embedded via `next/font`. SAT and ЭШ body text is serif, as in the
+  printed booklets; headings, tabs and boxes are sans. Every non-maths element
+  is forced onto them, including figure labels and the Cyrillic fallback spans
+  inside KaTeX, because the server's Chromium has no system fonts.
 - **Running header and footer** come from CSS `@page` margin boxes (Chromium
-  131+), so they use the embedded font: section title top-left (from page 2),
-  `mongolpotential.com` bottom-left, `page / pages` bottom-right.
+  131+): title top-left and `Mongol Potential` top-right (from page 2), page
+  number bottom-centre, `mongolpotential.com` bottom-right. Full tests (SAT
+  test, IB paper, ЭШ) use named pages, one per section, so the top-right
+  names the section ("Module 1", "Section B", "Хариу").
 
 ## Changing the layout
 
-All print styling is the `css` string in `app/math/print/page.tsx`:
+All print styling is `printCss()` in `lib/pdf/print-css.ts`, one base plus a
+block per design:
 
-- page size and margins: `@page { size: A4; margin: … }`
+- page size, margins, running header/footer: the `@page` rule
 - working space under each problem: `.pp-with-space .pp-space { height }`
 - answer key columns: `.pp-key-list { column-count }`
-- figure width: `.pp-fig { max-width }`
+- figure size: `.pp-fig { max-width }`, `.pp-img { max-height }`
+- SAT navy / site blue: `--navy`
 
-Markup and wording (header, name line, key, the Academy line) are in
-`components/pdf/PrintSheet.tsx`. Check a change locally:
+Markup and wording (covers, banners, items, answer sheet, key, the Academy
+line) are in `components/pdf/PrintSheet.tsx`; the SAT reference sheet is
+`components/pdf/SatReferenceSheet.tsx`. Check a change locally:
 
 ```bash
 PDF_PRINT_SECRET=dev npx next dev -p 3921
@@ -95,5 +128,6 @@ PDF_PRINT_SECRET=dev npx next dev -p 3921
 - No storage cache: renders take a few seconds, and caching would need a
   bucket and a migration. Revisit if `/api/pdf` shows up in usage.
 
-Tests: `lib/pdf/pdf-export.test.ts` (parsing, token, numbering, and the
-route's 401/400/404/429/503 paths).
+Tests: `lib/pdf/pdf-export.test.ts` (parsing, token, numbering, the four
+designs' models, IB mark totals, ЭШ points, and the route's
+401/400/404/429/503 paths).

@@ -12,7 +12,7 @@ process.env.PDF_PRINT_SECRET = "test-secret";
 
 import { canonicalQuery, parsePdfOptions, pdfFileName } from "./options";
 import { signPrint, verifyPrint } from "./token";
-import { buildSheet, orderedForms, resolveBank } from "./sheet";
+import { buildSheet, orderedForms, resolveBank, sheetItems } from "./sheet";
 import { resetPdfLimits } from "./rate-limit";
 import { buildSlots, spreadIndex } from "@/lib/bank-slots";
 import { seededOptionOrder } from "@/lib/bank-answer";
@@ -61,7 +61,7 @@ describe("print token", () => {
   });
   it("rejects an edited query, a forged or missing token, and an expired one", () => {
     const t = signPrint(q);
-    expect(verifyPrint(q.replace("count=10", "count=all"), t)).toBe(false);
+    expect(verifyPrint(q.replace("count=10", "count=40"), t)).toBe(false);
     expect(verifyPrint(q, t.replace(/.$/, (c) => (c === "A" ? "B" : "A")))).toBe(false);
     expect(verifyPrint(q, undefined)).toBe(false);
     expect(verifyPrint(q, "123.abc")).toBe(false);
@@ -70,39 +70,75 @@ describe("print token", () => {
 });
 
 describe("worksheet model", () => {
-  it("numbers bank problems exactly as the browse page does, with its option letters", () => {
-    const o = parsePdfOptions({ ...BANK, lang: "en", count: "all" })!;
+  it("prints the site's first N problems, grouped into parts by level, with the browse page's option letters", () => {
+    const o = parsePdfOptions({ ...BANK, lang: "en", count: 40 })!;
     const sheet = buildSheet(o)!;
+    const items = sheetItems(sheet);
     const { topic } = resolveBank("8")!;
     const forms = orderedForms(topic, "linear-equations", 0);
-    const slots = buildSlots(forms, Math.max(...forms.map((f) => f.variants.length)));
-    expect(sheet.items).toHaveLength(slots.length);
-    slots.slice(0, 15).forEach((s, i) => {
+    const slots = buildSlots(forms, Math.max(...forms.map((f) => f.variants.length))).slice(0, 40);
+    expect(items).toHaveLength(slots.length);
+    // Numbered 1..N straight through the parts.
+    expect(items.map((i) => i.n)).toEqual(items.map((_, i) => String(i + 1)));
+    // Parts run level 1 → 3; every item points back at its place on the site.
+    const levels = sheet.sections.map((s) => s.title);
+    expect(levels).toEqual([...levels].sort());
+    for (const it of items) {
+      const s = slots[it.sitePos! - 1];
       const v = s.form.variants[spreadIndex(s.round, s.form.variants.length)];
-      expect(sheet.items[i].n).toBe(String(i + 1));
-      expect(sheet.items[i].statement).toBe(v.statement);
-      if (sheet.items[i].options) {
-        expect(sheet.items[i].options!.map((x) => x.text)).toEqual(seededOptionOrder(v, v.id).options);
-      }
-    });
+      expect(it.statement).toBe(v.statement);
+      if (it.options) expect(it.options.map((x) => x.text)).toEqual(seededOptionOrder(v, v.id).options);
+    }
   });
-  it("caps the count and puts solutions on the site, not in the PDF", () => {
+  it("caps the count, rejects 'all', and puts solutions on the site, not in the PDF", () => {
     const sheet = buildSheet(parsePdfOptions(BANK)!)!;
-    expect(sheet.items).toHaveLength(10);
+    expect(sheetItems(sheet)).toHaveLength(10);
+    expect(parsePdfOptions({ ...BANK, count: "all" })).toBeNull();
+    expect(parsePdfOptions({ ...BANK, count: undefined })?.source).toMatchObject({ count: 20 });
     expect(sheet.solutionsPath).toBe("/math/problem-bank/8/linear-equations");
-    expect(JSON.stringify(sheet)).not.toMatch(/"steps"|"explanation"|"solution"/);
+    expect(JSON.stringify(sheet)).not.toMatch(/"steps"|"explanation"|"solution"|"markscheme"/);
   });
-  it("builds an ЭШ paper with both sections and boxed slots", () => {
+  it("picks the design from the source", () => {
+    expect(buildSheet(parsePdfOptions(BANK)!)!.style).toBe("standard");
+    const sat = buildSheet(parsePdfOptions({ kind: "bank", bank: "sat", unit: resolveBank("sat")!.topic.units[0].id, count: 20 })!)!;
+    expect(sat.style).toBe("sat");
+    expect(sat.lang).toBe("en");
+  });
+  it("builds an ЭШ paper with both sections, points and boxed slots", () => {
     const sheet = buildSheet(parsePdfOptions({ kind: "esh", testKey: "2024A" })!)!;
-    expect(sheet.items.filter((i) => !i.n.includes("."))).toHaveLength(36);
-    const s2 = sheet.items.filter((i) => i.n.includes("."));
-    expect(s2.length).toBeGreaterThan(0);
+    expect(sheet.style).toBe("esh");
+    expect(sheet.sections[0].items).toHaveLength(36);
+    expect(sheet.sections[0].items.reduce((a, i) => a + (i.points ?? 0), 0)).toBe(72);
+    const s2 = sheet.sections[1].items;
+    expect(s2.reduce((a, i) => a + (i.points ?? 0), 0)).toBe(28);
     expect(s2.some((i) => i.statement.includes("\\boxed{"))).toBe(true);
+    expect(s2.every((i) => (i.slots ?? []).length > 0)).toBe(true);
     expect(sheet.solutionsPath).toBe("/practice/esh/test?type=previous");
+  });
+  it("builds a SAT test as two 22-question modules with a reference sheet, English only", () => {
+    const o = parsePdfOptions({ kind: "sat", testId: "sat-practice-1", lang: "mn" })!;
+    expect(o.lang).toBe("en");
+    const sheet = buildSheet(o)!;
+    expect(sheet.sections.map((s) => [s.label, s.items.length])).toEqual([["Module 1", 22], ["Module 2", 22]]);
+    expect(sheet.reference).toBe(true);
+    const spr = sheetItems(sheet).filter((i) => i.spr);
+    expect(spr.length).toBeGreaterThan(0);
+    expect(spr.every((i) => !i.options && i.answer.length > 0)).toBe(true);
+  });
+  it("builds an IB paper whose part marks add up to the paper total", () => {
+    const sheet = buildSheet(parsePdfOptions({ kind: "ib", testId: "ib-practice-1", paper: 1 })!)!;
+    expect(sheet.style).toBe("ib");
+    const items = sheetItems(sheet);
+    for (const it of items) expect(it.parts!.reduce((a, p) => a + p.marks, 0)).toBe(it.marks);
+    expect(items.reduce((a, i) => a + (i.marks ?? 0), 0)).toBe(sheet.ib!.totalMarks);
+    expect(sheet.sections.map((s) => s.label)).toEqual(["Section A", "Section B"]);
   });
   it("returns null for unknown sources", () => {
     expect(buildSheet(parsePdfOptions({ kind: "exam", examId: "nope" })!)).toBeNull();
     expect(buildSheet(parsePdfOptions({ ...BANK, unit: "nope" })!)).toBeNull();
+    expect(buildSheet(parsePdfOptions({ kind: "sat", testId: "nope" })!)).toBeNull();
+    expect(buildSheet(parsePdfOptions({ kind: "ib", testId: "ib-practice-1", paper: 3 })!)).toBeNull();
+    expect(parsePdfOptions({ kind: "ib", testId: "ib-practice-1", paper: 4 })).toBeNull();
   });
 });
 

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Clock, ListChecks } from "lucide-react";
 import { listSatTests } from "@/lib/sat-test";
+import DownloadPdfButton from "@/components/pdf/DownloadPdfButton";
 
 // The full SAT paper list — every test, one Start each.
 //
@@ -13,14 +14,14 @@ export default function SatTestList() {
   return (
     <div style={{ border: "1px solid var(--line)", borderRadius: 12, overflow: "hidden" }}>
       {tests.map((t, i) => (
-        <Link
+        <div
           key={t.testId}
+          className="flex items-center"
+          style={{ background: "var(--bg-1)", borderTop: i === 0 ? "none" : "1px solid var(--line)" }}
+        >
+        <Link
           href={`/practice/sat/test/${t.testId}`}
-          className="flex items-center gap-4 px-5 py-3.5 transition-colors hover:opacity-90 group"
-          style={{
-            background: "var(--bg-1)",
-            borderTop: i === 0 ? "none" : "1px solid var(--line)",
-          }}
+          className="flex flex-1 min-w-0 items-center gap-4 px-5 py-3.5 transition-colors hover:opacity-90 group"
         >
           <span
             className="badge-edit"
@@ -55,6 +56,11 @@ export default function SatTestList() {
             <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
           </span>
         </Link>
+        {/* Printable booklet: Module 1 + the harder Module 2, answer key, reference sheet. */}
+        <div className="pr-4 shrink-0">
+          <DownloadPdfButton source={{ kind: "sat", testId: t.testId }} langs={["en"]} className="btn btn-line text-[12px]" />
+        </div>
+        </div>
       ))}
     </div>
   );
