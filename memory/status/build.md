@@ -14,6 +14,25 @@ touching any of those; it is not summarised here.
 
 ---
 
+## 2026-12-14 — mode: ship
+
+**Did:**
+- **PDF downloads fixed:** the dialog defaulted to "all" (up to 432 problems per unit), which was too heavy for the server renderer. Worksheets are now 10/20/40 problems (default 20), taken in the same order the site shows; "all" is gone.
+- **Four print designs** (`lib/pdf/print-css.ts`, `components/pdf/PrintSheet.tsx`):
+  - SAT booklet: navy part banners, number tabs, Answer boxes, Module 1/2 with STOP, and a self-drawn reference sheet.
+  - IB-style paper: candidate boxes, `[Maximum mark]`, dotted answer lines, and a "not produced or endorsed by the IB" disclaimer. No IB logo.
+  - ЭШ: cover page, two columns, points per item, and a bubble answer sheet.
+  - Standard: redesigned for the course banks.
+- Logo and name sit in the page corner (no watermark), and working space is kept.
+- New downloads for SAT practice tests (`SatTestList`) and IB papers (`IbPracticeSets`).
+- **Gates:** tsc clean, vitest 1224/1224, build passes. A full corpus of 454 PDFs was rendered against the production build with 0 KaTeX errors (max 2.7s, max 872 KB).
+
+**Landed where:** deployed on Khas's word ("deploy"): `5110d3a..d7b25b6` pushed to main. Production deployment `dpl_GxN6r4sqN59Y7uXV3zPFmFQwDiMK`. No migration.
+
+**Blocked on:** a real logged-in production download still needs Khas's check (the session proxy blocks the live domain). Earlier blockers below are unchanged.
+
+**Others should know:** `PdfSource` gained `sat` and `ib` kinds. Bank `count` is a number from `COUNT_CHOICES`, and `"all"` returns 400.
+
 ## 2026-11-23 — mode: ship
 
 **Did:**
