@@ -156,18 +156,12 @@ function bankSheet(o: PdfOptions & { source: { kind: "bank" } }): Sheet | null {
   const forms = orderedForms(topic, unit.id, s.level);
   if (forms.length === 0) return null;
   const maxRounds = forms.reduce((m, f) => Math.max(m, f.variants.length), 0);
-  // The site's order is round-robin across every form, so the first N slots
-  // are one of each kind before any kind repeats. Take those, then group them
-  // by level for print: each part runs easier to harder, like a printed bank.
-  const picked = buildSlots(forms, maxRounds)
-    .slice(0, s.count)
-    .map((slot, i) => ({ slot, sitePos: i + 1 }));
+  const siteSlots = buildSlots(forms, maxRounds);
   const style: SheetStyle = s.bank === "sat" ? "sat" : s.bank.startsWith("ib-") ? "ib" : "standard";
   const mn = !!mirror;
 
-  const toItem = ({ slot, sitePos }: (typeof picked)[number]): SheetItem => {
-    const form = slot.form;
-    const v = form.variants[spreadIndex(slot.round, form.variants.length)] ?? form.variants[0];
+  const toItem = (form: BankForm, vi: number, sitePos: number | undefined): SheetItem => {
+    const v = form.variants[vi] ?? form.variants[0];
     const base = { n: "", statement: v.statement, geoFigure: v.geoFigure, figure: v.figure, sitePos };
     if (v.answerFormat === "self") return { ...base, spr: true, answer: v.modelAnswer ?? "" };
     const correct = v.options[v.correctIndex] ?? "";
@@ -181,15 +175,62 @@ function bankSheet(o: PdfOptions & { source: { kind: "bank" } }): Sheet | null {
     };
   };
 
-  const levels = Array.from(new Set(picked.map((p) => p.slot.form.level))).sort();
   let n = 0;
-  const sections: SheetSection[] = levels.map((lvl, i) => ({
-    label: mn ? `${PART_LETTERS[i]} хэсэг` : `Part ${PART_LETTERS[i]}`,
-    title: mn ? LEVEL_MN[lvl] : LEVEL_LABELS[lvl],
-    items: picked
-      .filter((p) => p.slot.form.level === lvl)
-      .map((p) => ({ ...toItem(p), n: String(++n) })),
-  }));
+  let sections: SheetSection[];
+  const byPart = forms.every((f) => !!f.part);
+  if (byPart) {
+    // A unit written to the problem-bank manual: lettered parts, each one
+    // sub-skill, its variants already in ramp order. Print it the way it is
+    // written, part by part, with the part's instruction, and take an even
+    // share of each part spread along its ramp (first and last included), so
+    // a short sheet still climbs from the easiest item to the hardest.
+    const rank = (p: string) => (p === "Challenge" ? "~" : p);
+    const order = Array.from(new Set(forms.map((f) => f.part as string))).sort((a, b) => (rank(a) < rank(b) ? -1 : rank(a) > rank(b) ? 1 : 0));
+    const partForms = order.map((p) => forms.filter((f) => f.part === p));
+    const sizes = partForms.map((fs) => fs.reduce((t, f) => t + f.variants.length, 0));
+    const total = sizes.reduce((a, b) => a + b, 0);
+    const want = Math.min(s.count, total);
+    // Largest-remainder shares, at least one per part, summing to `want`.
+    const raw = sizes.map((sz) => (want * sz) / total);
+    const share = raw.map((r, i) => Math.min(sizes[i], Math.max(1, Math.floor(r))));
+    const byRem = raw.map((r, i) => ({ i, rem: r - Math.floor(r) })).sort((x, y) => y.rem - x.rem);
+    for (let k = 0, sum = share.reduce((a, b) => a + b, 0); sum < want && k < 4 * sizes.length; k++) {
+      const i = byRem[k % byRem.length].i;
+      if (share[i] < sizes[i]) { share[i]++; sum++; }
+    }
+    const pos = (form: BankForm, vi: number) => {
+      const k = siteSlots.findIndex((sl) => sl.form === form && spreadIndex(sl.round, form.variants.length) === vi);
+      return k < 0 ? undefined : k + 1;
+    };
+    sections = partForms.map((fs, i) => {
+      const flat = fs.flatMap((f) => f.variants.map((_, vi) => ({ f, vi })));
+      const k = share[i];
+      const idx = k >= flat.length ? flat.map((_, j) => j) : Array.from({ length: k }, (_, j) => (k === 1 ? 0 : Math.round((j * (flat.length - 1)) / (k - 1))));
+      const label = order[i] === "Challenge" ? (mn ? "Сорил" : "Challenge") : mn ? `${order[i]} хэсэг` : `Part ${order[i]}`;
+      return {
+        label,
+        title: fs[0].title,
+        note: fs[0].instruction,
+        items: idx.map((j) => ({ ...toItem(flat[j].f, flat[j].vi, pos(flat[j].f, flat[j].vi)), n: String(++n) })),
+      };
+    });
+  } else {
+    // The site's order is round-robin across every form, so the first N slots
+    // are one of each kind before any kind repeats. Take those, then group them
+    // by level for print: each part runs easier to harder, like a printed bank.
+    const picked = siteSlots.slice(0, s.count).map((slot, i) => ({ slot, sitePos: i + 1 }));
+    const levels = Array.from(new Set(picked.map((p) => p.slot.form.level))).sort();
+    sections = levels.map((lvl, i) => ({
+      label: mn ? `${PART_LETTERS[i]} хэсэг` : `Part ${PART_LETTERS[i]}`,
+      title: mn ? LEVEL_MN[lvl] : LEVEL_LABELS[lvl],
+      items: picked
+        .filter((p) => p.slot.form.level === lvl)
+        .map((p) => {
+          const f = p.slot.form;
+          return { ...toItem(f, spreadIndex(p.slot.round, f.variants.length), p.sitePos), n: String(++n) };
+        }),
+    }));
+  }
 
   const levelNote = s.level === 0 ? "" : ` · ${mn ? LEVEL_MN[s.level] : LEVEL_LABELS[s.level]}`;
   const kicker =

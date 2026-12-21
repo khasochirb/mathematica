@@ -548,7 +548,7 @@ function SectionBanner({ sheet, sec, t }: { sheet: Sheet; sec: SheetSection; t: 
       </div>
     );
   }
-  return (
+  const banner = (
     <h2 className="pp-banner">
       <span>
         {sec.label}
@@ -561,6 +561,16 @@ function SectionBanner({ sheet, sec, t }: { sheet: Sheet; sec: SheetSection; t: 
       </span>
       <span className="pp-banner-r">{a === b ? "" : t.questionsRange(a, b)}</span>
     </h2>
+  );
+  return sec.note ? (
+    <>
+      {banner}
+      <p className="pp-part-note">
+        <MathText text={sec.note} />
+      </p>
+    </>
+  ) : (
+    banner
   );
 }
 

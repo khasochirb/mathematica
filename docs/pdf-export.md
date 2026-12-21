@@ -75,11 +75,16 @@ DownloadPdfButton (client) ── POST /api/pdf {source, lang, answers, space, n
 - **Numbering.** Bank units pick from the browse page's order
   (`lib/bank-slots.ts`, shared with `BankBrowser`) with its option shuffle
   (`seededOptionOrder(v, v.id)`), are numbered 1..N through the parts, and
-  print `site #` in the key. Exams use authored order; ЭШ, SAT and IB papers
+  print `site #` in the key. A unit written to the problem-bank manual
+  (every form has a lettered `part`) prints part by part instead: A, B, …,
+  Challenge last, each part's one-line instruction under its banner, and an
+  even share of each part spread along its ramp, easiest and hardest included. Exams use authored order; ЭШ, SAT and IB papers
   their own numbers (ЭШ Section 2 as `2.1.1`).
-- **Fonts:** Noto Sans and Noto Serif (Latin + Cyrillic, including Ө ө Ү ү)
-  are embedded via `next/font`. SAT and ЭШ body text is serif, as in the
-  printed booklets; headings, tabs and boxes are sans. Every non-maths element
+- **Fonts:** Tinos (a Times face) for text and Arimo (a Helvetica face) for
+  headings, tabs and boxes, both Latin + Cyrillic (Ө ө Ү ү), embedded via
+  `next/font`. They match Khas's tutoring booklets (pdfTeX: Nimbus Roman,
+  Nimbus Sans, Computer Modern maths; KaTeX is already Computer Modern). The
+  IB paper alone keeps Arimo for its text, as a plain sans paper. Every non-maths element
   is forced onto them, including figure labels and the Cyrillic fallback spans
   inside KaTeX, because the server's Chromium has no system fonts.
 - **Running header and footer** come from CSS `@page` margin boxes (Chromium

@@ -2,7 +2,7 @@
 // designs on top, keyed by the .pp-<style> class on the root:
 //   .pp-sat       Digital SAT booklet: Helvetica-style headings, Times-style
 //                 body, navy part banners, black number tabs, answer boxes
-//   .pp-standard  the same booklet in the site's blue, sans throughout
+//   .pp-standard  the same booklet in the site's blue
 //   .pp-ib        IB exam paper: plain sans, [Maximum mark] headers, part
 //                 marks in the right margin, dotted answer lines
 //   .pp-esh       ЭШ booklet: serif body, two columns in section I, points
@@ -30,7 +30,9 @@ export function printCss(sheet: Sheet, fonts: { sans: string; serif: string }, n
           ? `Математик · ${sheet.subtitle}`
           : sheet.title;
   const navy = sheet.style === "sat" ? "#22409a" : "#0a74da";
-  const bodyFont = sheet.style === "sat" || sheet.style === "esh" ? serif : sans;
+  // Text is the book face everywhere except the IB paper, whose layout is a
+  // plain sans throughout.
+  const bodyFont = sheet.style === "ib" ? sans : serif;
   const answersLabel = mn ? "Хариу" : "Answers";
 
   const sectionPages = named
@@ -117,6 +119,7 @@ export function printCss(sheet: Sheet, fonts: { sans: string; serif: string }, n
     .pp-newpage { break-before: page; page-break-before: always; }
     .pp-banner { display: flex; justify-content: space-between; align-items: center; background: var(--navy); color: #fff;
       font-size: 11pt; font-weight: 700; margin: 5mm 0 3mm; padding: 2mm 5mm; border-radius: 2mm; break-after: avoid; }
+    .pp-part-note { margin: -1mm 0 3mm; font-style: italic; break-after: avoid; }
     .pp-bar { margin: 0 3mm; font-weight: 400; opacity: 0.8; }
     .pp-banner-r { font-weight: 400; font-size: 9.5pt; }
     .pp-module { break-after: avoid; margin-bottom: 4mm; padding-bottom: 3mm; border-bottom: 0.5pt solid #999; }

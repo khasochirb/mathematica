@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { Noto_Sans, Noto_Serif } from "next/font/google";
+import { Arimo, Tinos } from "next/font/google";
 import QRCode from "qrcode";
 import PrintSheet from "@/components/pdf/PrintSheet";
 import { printCss } from "@/lib/pdf/print-css";
@@ -18,14 +18,15 @@ export const metadata = { robots: { index: false, follow: false } };
 // Embedded, never a system font: the server's Chromium has no fonts of its
 // own, and Mongolian needs full Cyrillic (Ө ө Ү ү) in body text and in the
 // running header and footer.
-const noto = Noto_Sans({
+// The faces match the tutoring booklets Khas uses as the reference: a Times
+// face for text (Tinos) and a Helvetica face for headings (Arimo). Math is
+// KaTeX, whose fonts are already Computer Modern, as in those booklets.
+const heading = Arimo({
   subsets: ["latin", "cyrillic"],
-  weight: ["400", "600", "700"],
+  weight: ["400", "700"],
   display: "block",
 });
-// The SAT and ЭШ designs set body text in a book face, as the printed
-// booklets do.
-const notoSerif = Noto_Serif({
+const text = Tinos({
   subsets: ["latin", "cyrillic"],
   weight: ["400", "700"],
   style: ["normal", "italic"],
@@ -45,7 +46,7 @@ export default async function PrintPage({ searchParams }: { searchParams: Record
   const solutionsUrl = `${SITE}${sheet.solutionsPath}`;
   const qrSvg = await QRCode.toString(solutionsUrl, { type: "svg", margin: 0, errorCorrectionLevel: "M" });
   const named = usesNamedPages(sheet);
-  const css = printCss(sheet, { sans: noto.style.fontFamily, serif: notoSerif.style.fontFamily }, named);
+  const css = printCss(sheet, { sans: heading.style.fontFamily, serif: text.style.fontFamily }, named);
 
   return (
     <>

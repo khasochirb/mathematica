@@ -70,12 +70,13 @@ describe("print token", () => {
 });
 
 describe("worksheet model", () => {
-  it("prints the site's first N problems, grouped into parts by level, with the browse page's option letters", () => {
-    const o = parsePdfOptions({ ...BANK, lang: "en", count: 40 })!;
+  it("prints a unit without parts as the site's first N problems, grouped by level, with the browse page's option letters", () => {
+    const { topic } = resolveBank("8")!;
+    const unit = topic.units.find((u) => orderedForms(topic, u.id, 0).every((f) => !f.part))!;
+    const o = parsePdfOptions({ ...BANK, unit: unit.id, lang: "en", count: 40 })!;
     const sheet = buildSheet(o)!;
     const items = sheetItems(sheet);
-    const { topic } = resolveBank("8")!;
-    const forms = orderedForms(topic, "linear-equations", 0);
+    const forms = orderedForms(topic, unit.id, 0);
     const slots = buildSlots(forms, Math.max(...forms.map((f) => f.variants.length))).slice(0, 40);
     expect(items).toHaveLength(slots.length);
     // Numbered 1..N straight through the parts.
@@ -88,6 +89,29 @@ describe("worksheet model", () => {
       const v = s.form.variants[spreadIndex(s.round, s.form.variants.length)];
       expect(it.statement).toBe(v.statement);
       if (it.options) expect(it.options.map((x) => x.text)).toEqual(seededOptionOrder(v, v.id).options);
+    }
+  });
+  it("prints a unit written in lettered parts part by part, Challenge last, each part climbing its ramp", () => {
+    const { topic } = resolveBank("8")!;
+    const forms = orderedForms(topic, "linear-equations", 0);
+    expect(forms.every((f) => !!f.part)).toBe(true);
+    const sheet = buildSheet(parsePdfOptions({ ...BANK, lang: "en", count: 40 })!)!;
+    const items = sheetItems(sheet);
+    expect(items).toHaveLength(40);
+    expect(items.map((i) => i.n)).toEqual(items.map((_, i) => String(i + 1)));
+    const parts = Array.from(new Set(forms.map((f) => f.part!)));
+    const letters = parts.filter((p) => p !== "Challenge").sort();
+    expect(sheet.sections.map((s) => s.label)).toEqual([...letters.map((p) => `Part ${p}`), "Challenge"]);
+    for (const sec of sheet.sections) {
+      const p = sec.label === "Challenge" ? "Challenge" : sec.label.slice(5);
+      const ramp = forms.filter((f) => f.part === p).flatMap((f) => f.variants);
+      expect(sec.note).toBe(forms.find((f) => f.part === p)!.instruction);
+      // In ramp order, starting at the easiest; the hardest is there whenever the part gets two or more.
+      const at = sec.items.map((it) => ramp.findIndex((v) => v.statement === it.statement));
+      expect(at.every((k) => k >= 0)).toBe(true);
+      expect(at).toEqual([...at].sort((x, y) => x - y));
+      expect(at[0]).toBe(0);
+      if (at.length > 1) expect(at[at.length - 1]).toBe(ramp.length - 1);
     }
   });
   it("caps the count, rejects 'all', and puts solutions on the site, not in the PDF", () => {
