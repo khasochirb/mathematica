@@ -42,7 +42,7 @@ export function MethodCard({ method, mn }: { method?: string[]; mn: boolean }) {
 }
 
 /** Hints, mildest first, one per click. Free: asking is part of learning. */
-export function HintPanel({ hints, mn, disabled }: { hints?: string[]; mn: boolean; disabled?: boolean }) {
+export function HintPanel({ hints, mn, disabled, onShow }: { hints?: string[]; mn: boolean; disabled?: boolean; onShow?: (count: number) => void }) {
   const [shown, setShown] = useState(0);
   if (!hints || hints.length === 0) return null;
   return (
@@ -61,7 +61,11 @@ export function HintPanel({ hints, mn, disabled }: { hints?: string[]; mn: boole
       {shown < hints.length && !disabled && (
         <button
           type="button"
-          onClick={() => setShown((n) => n + 1)}
+          onClick={() => {
+            const next = shown + 1;
+            setShown(next);
+            onShow?.(next);
+          }}
           className="inline-flex items-center gap-1.5 text-[12.5px]"
           style={{ color: "var(--warn, #d89620)" }}
         >

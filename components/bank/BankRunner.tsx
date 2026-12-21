@@ -2,7 +2,7 @@
 
 import { useLang } from "@/lib/lang-context";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Lightbulb, PencilLine, RotateCcw, Repeat2, Layers, Target } from "lucide-react";
 import MathText from "@/components/esh/MathText";
@@ -29,6 +29,7 @@ import {
   unitForms,
   saveBankSession, localizeTopic } from "@/lib/problem-bank";
 import useScrollToTop from "@/lib/use-scroll-to-top";
+import { logBankAttempt } from "@/lib/learning-log";
 import AnswerPrompt, { type AnswerOutcome } from "./AnswerPrompt";
 import { type BankChrome, defaultBankChrome, levelLabel } from "./bank-chrome";
 import { Diagnosis, HintPanel, MethodCard, StepSolution, SelfAnswer, MasteryHeader } from "./Tutor";
@@ -130,6 +131,7 @@ export default function BankRunner({ topic: topicEn, topicMn, unit: unitEn, chro
             </div>
 
             <ProblemView
+              bank={topic.slug}
               key={`${item.formId}:${item.variantId}:${session.pos}`}
               form={form}
               variant={variantData}
@@ -158,11 +160,16 @@ export default function BankRunner({ topic: topicEn, topicMn, unit: unitEn, chro
 // for learning and never turns a miss into a hit (lib/problem-bank queues the
 // similar problem off that first answer, exactly as before).
 function ProblemView({
-  form, variant, mode, isRetry, salt, isLast, mn, onNext,
+  bank, form, variant, mode, isRetry, salt, isLast, mn, onNext,
 }: {
+  /** The bank's slug, for the learning-data log (form.unit gives the unit). */
+  bank: string;
   form: BankForm; variant: BankVariant; mode: ReturnType<typeof formAnswerMode>; isRetry: boolean;
   salt: string; isLast: boolean; mn: boolean; onNext: (first: AnswerOutcome) => void;
 }) {
+  // Learning-data log (lib/learning-log.ts): time on this problem, hints opened.
+  const startedAt = useRef(Date.now());
+  const hintsOpened = useRef(0);
   const [first, setFirst] = useState<AnswerOutcome | null>(null);
   const [latest, setLatest] = useState<AnswerOutcome | null>(null);
   const [attempt, setAttempt] = useState(1);
@@ -185,6 +192,19 @@ function ProblemView({
     if (!first) setFirst(o);
     setLatest(o);
     if (o.revealed) setShowSolution(true);
+    logBankAttempt({
+      bank,
+      unit: form.unit,
+      formId: form.id,
+      variantId: variant.id,
+      answer: variant.answerFormat === "self"
+        ? { selfMarkedCorrect: o.correct, revealed: o.revealed }
+        : { picked: o.picked ?? null, typed: o.typed ?? null, revealed: o.revealed },
+      source: isRetry ? "review" : "practice",
+      timeSpentMs: Date.now() - startedAt.current,
+      hintsUsed: hintsOpened.current,
+      viewedSolution: o.revealed || showSolution,
+    });
   }
 
   return (
@@ -232,7 +252,7 @@ function ProblemView({
         )}
       </div>
 
-      <HintPanel hints={variant.hints} mn={mn} disabled={finished} />
+      <HintPanel hints={variant.hints} mn={mn} disabled={finished} onShow={(n) => { hintsOpened.current = n; }} />
 
       {diagnosis && <Diagnosis text={diagnosis} mn={mn} />}
       {!diagnosis && canRetry && !showSolution && (
@@ -630,6 +650,7 @@ function PartRun({ topic, formIds, mn, onExit }: { topic: BankTopic; formIds: st
         </p>
       )}
       <ProblemView
+        bank={topic.slug}
         key={`${cur.form.id}:${cur.variant.id}`}
         form={cur.form}
         variant={cur.variant}

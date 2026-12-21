@@ -41,6 +41,8 @@ export type AnswerOutcome = {
   revealed: boolean;
   /** The authored option the student chose or typed (original index), when known. */
   picked?: number | null;
+  /** The raw typed answer (numeric prompts), so the server can re-check it. */
+  typed?: string;
 };
 
 export default function AnswerPrompt({
@@ -105,7 +107,7 @@ function NumericPrompt({
       return;
     }
     setUnreadable(false);
-    onCommit({ correct: verdict === "correct", revealed: false, picked: matchTypedOption(text, variant.options) });
+    onCommit({ correct: verdict === "correct", revealed: false, picked: matchTypedOption(text, variant.options), typed: text });
   }
 
   const ring = !answered

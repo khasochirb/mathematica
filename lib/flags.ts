@@ -64,6 +64,20 @@ export const MIGRATION_SENTINELS: MigrationSentinel[] = [
     // revision that merges two skills must not turn the flag red.
     expectRows: { atLeast: 150, where: { column: "hub", value: "eysh" } },
   },
+  {
+    key: "migration_019_learning_data",
+    migration: "019_learning_data.sql",
+    table: "attempts",
+    column: "logged_by",
+  },
+  {
+    key: "migration_020_seed_bank_skills",
+    migration: "020_seed_bank_skills.sql",
+    table: "skills",
+    column: "id",
+    // 207 problem-bank unit skills ship in 020.
+    expectRows: { atLeast: 180, where: { column: "hub", value: "general" } },
+  },
 ];
 
 export type ProbeStatus = "applied" | "missing" | "unknown";
@@ -163,6 +177,8 @@ export const HEALTHY: Record<string, string> = {
   migration_009_attempts_context: "applied",
   migration_010_skill_graph: "applied",
   migration_011_seed_esh_graph: "applied",
+  migration_019_learning_data: "applied",
+  migration_020_seed_bank_skills: "applied",
 };
 
 /**

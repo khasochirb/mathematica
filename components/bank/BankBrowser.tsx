@@ -18,6 +18,7 @@ import {
   recordCheckedResult,
   unitForms, localizeTopic } from "@/lib/problem-bank";
 import AnswerPrompt, { type AnswerOutcome } from "./AnswerPrompt";
+import { logBankAttempt } from "@/lib/learning-log";
 import { type BankChrome, defaultBankChrome, levelLabel } from "./bank-chrome";
 import { buildSlots, spreadIndex } from "@/lib/bank-slots";
 import DownloadPdfButton from "@/components/pdf/DownloadPdfButton";
@@ -261,6 +262,19 @@ function ExerciseRow({
   function commit(o: AnswerOutcome) {
     setOutcome(o);
     recordCheckedResult(topic, form.id, o.correct, userId);
+    // Browse list: no per-problem clock (the page is a list, not one problem
+    // at a time), so time is left unrecorded rather than guessed.
+    logBankAttempt({
+      bank: topic.slug,
+      unit: form.unit,
+      formId: form.id,
+      variantId: v.id,
+      answer: { picked: o.picked ?? null, typed: o.typed ?? null, revealed: o.revealed },
+      source: "practice",
+      timeSpentMs: null,
+      hintsUsed: 0,
+      viewedSolution: o.revealed,
+    });
   }
 
   return (

@@ -86,6 +86,12 @@ export const SERVER_USER_TABLES: UserTableSpec[] = [
   { table: "subscription_events", column: "user_id", rule: "cascade", what: "billing history" },
   // Holds a signup email, so the whole row goes rather than being de-identified.
   { table: "premium_waitlist", column: "user_id", rule: "cascade", what: "waitlist entry" },
+  // 019_learning_data.sql (applied 2026-12-21; the tables exist, so the
+  // account-delete count can read them).
+  { table: "study_sessions", column: "user_id", rule: "cascade", what: "study sessions" },
+  { table: "test_results", column: "user_id", rule: "cascade", what: "test results" },
+  { table: "study_assignments", column: "user_id", rule: "cascade", what: "study group assignments" },
+  { table: "research_consent", column: "user_id", rule: "cascade", what: "research consent decisions" },
   // contact_messages IS DELIBERATELY ABSENT UNTIL MIGRATION 018 IS APPLIED.
   //
   // It was added here in 319b46b, in the same commit as the contact form —

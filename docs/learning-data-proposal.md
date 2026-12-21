@@ -77,7 +77,7 @@ so no new route (rule 4).
   apply the additive migration to production before review?
 - **Mode:** this is ship work. The session that received it was a content
   session (the bank rebuild), so CLAUDE.md wants it run as its own ship session.
-- **Name:** the request says «ЭЕШ»; the site's convention is «ЭШ». Proposal
+- **Name:** the request uses the retired long form of the exam name; the site's convention is «ЭШ». Proposal
   uses `esh` in data and ЭШ in text.
 - **Who gives consent:** the account belongs to the student; the request wants
   *parent* consent. Is a checkbox the student ticks "with a parent" enough, or

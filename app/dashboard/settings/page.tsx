@@ -8,6 +8,7 @@ import { useLang } from "@/lib/lang-context";
 import PreferencesPanel from "@/components/settings/PreferencesPanel";
 import DataErasePanel from "@/components/settings/DataErasePanel";
 import DeleteAccountPanel from "@/components/settings/DeleteAccountPanel";
+import ConsentPanel from "@/components/settings/ConsentPanel";
 
 // Account settings.
 //
@@ -123,6 +124,10 @@ export default function SettingsPage() {
         </div>
 
         <PreferencesPanel />
+
+        {/* Research consent. Renders nothing while learning-data writes are
+            off (production until review), so no dead buttons ship. */}
+        <ConsentPanel />
 
         {/* Erasure, then account deletion, in that order and never merged:
             one keeps the account and the other ends it. DeleteAccountPanel's

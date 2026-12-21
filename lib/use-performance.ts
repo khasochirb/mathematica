@@ -417,6 +417,10 @@ export default function usePerformance() {
                 (withContext ? ",context" : ""),
             )
             .eq("user_id", uid)
+            // Server-logged rows (POST /api/attempt, migration 019) are the
+            // research log and carry their own reads; the legacy analytics
+            // keep reading exactly the rows they always did.
+            .eq("logged_by", "client")
             .order("answered_at", { ascending: false })
             .limit(FETCH_LIMIT);
 
