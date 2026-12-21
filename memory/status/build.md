@@ -14,6 +14,36 @@ touching any of those; it is not summarised here.
 
 ---
 
+## 2026-12-21 — mode: content (opened as ship; recorded honestly below)
+
+The session began as **ship** work on the PDF typefaces, then Khas asked to
+rebuild the problem bank, which is content. Both are on the branch and neither
+is deployed. They are kept in separate commits so either can be rolled back
+alone.
+
+**Did:**
+- **Ship (`72e5fb5`):** PDF typefaces now match Khas's tutoring booklets: Tinos for text, Arimo for headings, Computer Modern (KaTeX) for maths. A unit written in lettered parts now prints part by part, with Challenge last and each part's instruction under its banner.
+- **Content (`02f8f97`):** Algebra 2 «Radicals & Rational Exponents» rebuilt to the `problem-bank-authoring` manual.
+  - The 6 generated templates are replaced by 94 original, bilingual problems in parts A–I plus Challenge.
+  - Every wrong option carries a misconception tag and a why-wrong line, and every answer is checked by sympy.
+  - Source: `scripts/pb/a2_radicals/` (with `kit.py`). Builder: `scripts/pb/a2_radicals_tutor.py`, registered in `TUTOR_BUILDERS`.
+- **New variant flag `printOpen`:** such a problem prints as a write-in with an answer box. On the site it stays multiple choice.
+- **Gates:** tsc OK, vitest 1226/1226, verify:bank all checks passed, `mn_bank.py check` 0 errors, build EXIT 0. All 2,720 maths segments of the unit render in KaTeX with throwOnError. EN and MN PDFs rendered and inspected.
+
+**Landed where:** branch `claude/grade-6-math-verify-xe1tak` only. Not deployed.
+
+**Blocked on:**
+- Khas reviewing the radicals unit against the booklet he sent.
+- Khas choosing the next units to rebuild (Precalculus for Anar? SAT?).
+
+**Others should know:**
+- Why the rebuild: a site unit had ~6 templates, all multiple-choice, so a 40-problem PDF repeated each template about 7 times.
+- The rebuild runs unit by unit (~200 units), so it spans many sessions.
+- New problems must be original. Never reuse numbers or equations from Khas's uploaded booklets.
+- `algebra2.py` still generates the old forms of this unit. `build_problembank.py` overwrites them only because the tutor builder runs after it, so do not drop that line from `TUTOR_BUILDERS`.
+
+---
+
 ## 2026-12-14 — mode: ship
 
 **Did:**
