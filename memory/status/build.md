@@ -14,6 +14,39 @@ touching any of those; it is not summarised here.
 
 ---
 
+## 2026-12-21 03:45 — mode: ship (same session as the content entry below; switched on the owner's call "Switch this session")
+**Did:**
+- Learning-data tracking, from the cross-session request the owner allowed (proposal: `docs/learning-data-proposal.md`).
+- Migrations 019 `learning_data`, 020 `seed_bank_skills` (207 bank-unit skills) and 021 `attempts_grant_insert_id`, applied to production with `apply_migration`. They are additive only. The owner chose this ("Additive on production") after staging could not be restored because of the free-plan 2-project limit.
+- Problem-bank answers are graded and logged on the server: `POST /api/attempt`, `lib/learning-data.ts`, with 30-min idle sessions.
+- Consent: `GET/POST /api/consent` and a consent panel on /dashboard/settings. The student ticks it with a parent. Native Mongolian text, version `2026-12-21.mn1`.
+- `lib/studies.ts` assigns each student a fixed random group (the example study is inactive).
+- `scripts/learning/research-export.mjs` exports salted-hash ids for consented students only; the salt is discarded after each export.
+- 17 new tests.
+
+**Regression, caught and fixed:**
+- 019's column-level INSERT grant on `attempts` left out `id`, which broke the anonymous-practice upsert on sign-in.
+- 021 restored the grant minutes later, and a probe confirmed the fix.
+- Nothing was lost: production's last attempt is from 23 Sep.
+
+**Landed where:**
+- Migrations: applied to production (FLAG-013 records it, with the exploit probes).
+- Code: branch `claude/grade-6-math-verify-xe1tak` @ `841303f`, NOT main. The preview build writes (VERCEL_ENV=preview).
+- Gates: tsc clean, vitest 1243/1243, build OK, verify:bank OK.
+
+**Blocked on:**
+- The owner, for review and the Mongolian consent wording.
+- Security, to review 019's grants, policies and the SECURITY DEFINER export functions.
+- After that, `LEARNING_DATA_WRITES=on` in Production (FLAG-012).
+
+**Others should know:**
+- Security:
+  - `attempts` client INSERT is now a column list, so `logged_by` cannot be forged.
+  - The new tables have no client write grants.
+  - `study_assignments` has no client grant at all.
+- Legacy analytics in `lib/use-performance.ts` now read `logged_by='client'` only.
+- FLAG-011 (018) is still unapplied; the ledger gap is deliberate.
+
 ## 2026-12-21 — mode: content (opened as ship; recorded honestly below)
 
 The session began as **ship** work on the PDF typefaces, then Khas asked to
