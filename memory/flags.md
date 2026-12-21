@@ -29,10 +29,10 @@ passes.** "I set it" is not evidence; the probe output is.
 | | |
 |---|---|
 | **Raised** | 2026-12-21, Build |
-| **Status** | **OPEN — waiting on review, not on a mistake** |
+| **Status** | **OPEN — review done; waiting on the deploy, then the switch** |
 | **What** | Server-side logging of problem-bank attempts (`POST /api/attempt`), study sessions and the research-consent panel on /dashboard/settings. The tables exist in production (FLAG-013). Nothing writes to them **anywhere** until this variable is `on`: `learningWritesEnabled()` in `lib/learning-data.ts` is off by default in production, preview and local dev alike, because previews share the production database (security review L7, 21 Dec). Setting it for Preview only is a deliberate choice to let previews write real rows into production. |
-| **Gate before the owner acts** | Security review: done 21 Dec 2026 (independent reviewer standing in for the Security chat, which was not running). No critical/high findings; all 4 medium and 3 low findings fixed in migration 022 plus app changes. Still needed: the owner's read of the Mongolian consent text (`lib/consent.ts`), and the Security chat's own sign-off if wanted. Consent is "student ticks with a parent": nothing proves a parent was present. That is the owner's accepted design, not an oversight. |
-| **Owner action** | Vercel → imathhub → Settings → Environment Variables → `LEARNING_DATA_WRITES` = `on`, Production. Redeploy. To stop logging later: set it to `off` (the explicit off beats preview defaults too). |
+| **Gate before the owner acts** | Security review: done 21 Dec 2026 (independent reviewer standing in for the Security chat, which was not running). No critical/high findings; all 4 medium and 3 low findings fixed in migration 022 plus app changes. Consent text (`lib/consent.ts`, version `2026-12-21.mn1`) approved by the owner 21 Dec 2026. Security chat's own sign-off still welcome but not blocking. Consent is "student ticks with a parent": nothing proves a parent was present. That is the owner's accepted design, not an oversight. |
+| **Owner action** | Order matters: (1) deploy the branch (writes stay off; nothing changes for students); (2) Vercel → imathhub → Settings → Environment Variables → `LEARNING_DATA_WRITES` = `on`, Production; (3) redeploy so the variable is read. To stop logging later: set it to `off` (the explicit off beats preview defaults too). |
 | **Verify** | Signed in on production, answer one bank problem, then `select count(*) from attempts where logged_by = 'server';` grows by one; /dashboard/settings shows the consent panel (it renders nothing while the switch is off). |
 
 ### FLAG-011 — migration `018_contact_messages.sql` not applied (LEAD LOSS)
