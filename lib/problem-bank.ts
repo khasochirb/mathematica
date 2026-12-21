@@ -60,6 +60,12 @@ export type BankVariant = {
   /** "self": an open answer the student writes, then marks against modelAnswer. */
   answerFormat?: "self";
   modelAnswer?: string;
+  /**
+   * The options are only candidate answers: on paper the problem prints as a
+   * write-in (answer box, no A–D), as the tutoring booklets set it. On the site
+   * it stays multiple choice so each wrong option can be diagnosed.
+   */
+  printOpen?: boolean;
 };
 
 export type BankStep = {

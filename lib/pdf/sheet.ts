@@ -165,7 +165,7 @@ function bankSheet(o: PdfOptions & { source: { kind: "bank" } }): Sheet | null {
     const base = { n: "", statement: v.statement, geoFigure: v.geoFigure, figure: v.figure, sitePos };
     if (v.answerFormat === "self") return { ...base, spr: true, answer: v.modelAnswer ?? "" };
     const correct = v.options[v.correctIndex] ?? "";
-    if (formAnswerMode(form) === "numeric") return { ...base, spr: true, answer: correct };
+    if (v.printOpen || formAnswerMode(form) === "numeric") return { ...base, spr: true, answer: correct };
     // Same salt as the browse page's AnswerPrompt, so the letters match.
     const disp = seededOptionOrder(v, v.id);
     return {

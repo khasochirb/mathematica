@@ -87,7 +87,7 @@ HUB_BANKS = {"sat", "ib-sl", "ib-hl"}
 
 # Units rebuilt with tutoring (hints, step-by-step solutions, per-option
 # diagnoses); see components/bank/Tutor.tsx.
-TUTOR_BUILDERS = ["g8_linear_equations_tutor.py"]
+TUTOR_BUILDERS = ["g8_linear_equations_tutor.py", "a2_radicals_tutor.py"]
 
 
 def main():

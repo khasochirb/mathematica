@@ -114,6 +114,32 @@ describe("worksheet model", () => {
       if (at.length > 1) expect(at[at.length - 1]).toBe(ramp.length - 1);
     }
   });
+  it("prints a printOpen problem as a write-in with the correct option as its answer, and keeps A–D for the rest", () => {
+    const { topic } = resolveBank("algebra-2")!;
+    const forms = orderedForms(topic, "radicals-and-rational-exponents", 0);
+    const sheet = buildSheet(
+      parsePdfOptions({ ...BANK, bank: "algebra-2", unit: "radicals-and-rational-exponents", lang: "en", count: 40 })!,
+    )!;
+    const items = sheetItems(sheet);
+    expect(items).toHaveLength(40);
+    const all = forms.flatMap((f) => f.variants);
+    let open = 0;
+    let choice = 0;
+    for (const it of items) {
+      const v = all.find((x) => x.statement === it.statement)!;
+      if (v.printOpen) {
+        open++;
+        expect(it.spr).toBe(true);
+        expect(it.options).toBeUndefined();
+        expect(it.answer).toBe(v.options[v.correctIndex]);
+      } else {
+        choice++;
+        expect(it.options).toHaveLength(4);
+      }
+    }
+    expect(open).toBeGreaterThan(0);
+    expect(choice).toBeGreaterThan(0);
+  });
   it("caps the count, rejects 'all', and puts solutions on the site, not in the PDF", () => {
     const sheet = buildSheet(parsePdfOptions(BANK)!)!;
     expect(sheetItems(sheet)).toHaveLength(10);
