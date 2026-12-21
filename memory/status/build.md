@@ -14,6 +14,90 @@ touching any of those; it is not summarised here.
 
 ---
 
+## 2026-12-21 05:10 — mode: ship (continued)
+**Did:**
+- Security review of the learning data. The Security chat was not running, so an independent reviewer subagent did it at the owner's request.
+- Result: 0 critical, 0 high, 4 medium, 3 low.
+- All seven fixed: migration 022 `learning_data_hardening` plus app changes. Details are in FLAG-013 and commit `ec379ca`.
+
+**Landed where:**
+- 022 is applied to production via `apply_migration`. It was dry-run and rolled back first, then exploit-probed as a student: every attack was refused with 42501, and the legacy insert still works.
+- The code is on branch `claude/grade-6-math-verify-xe1tak` @ `ec379ca`, NOT on main.
+- Gates: tsc OK, vitest 1246/1246, build OK.
+
+**Blocked on:**
+- The owner, to read the Mongolian consent text.
+- Then `LEARNING_DATA_WRITES=on` (FLAG-012).
+
+**Others should know:**
+- Writes now default OFF everywhere, previews included, because previews share the production DB.
+- Self-service "erase everything" now sweeps `study_sessions`, `test_results` and `study_assignments`.
+- New bank units need a reseed: `lib/learning-data.test.ts` fails until `gen_skill_seed.py` output lands in a new migration.
+- Security chat: please re-check 022 when you next run.
+
+## 2026-12-21 03:45 — mode: ship (same session as the content entry below; switched on the owner's call "Switch this session")
+**Did:**
+- Learning-data tracking, from the cross-session request the owner allowed (proposal: `docs/learning-data-proposal.md`).
+- Migrations 019 `learning_data`, 020 `seed_bank_skills` (207 bank-unit skills) and 021 `attempts_grant_insert_id`, applied to production with `apply_migration`. They are additive only. The owner chose this ("Additive on production") after staging could not be restored because of the free-plan 2-project limit.
+- Problem-bank answers are graded and logged on the server: `POST /api/attempt`, `lib/learning-data.ts`, with 30-min idle sessions.
+- Consent: `GET/POST /api/consent` and a consent panel on /dashboard/settings. The student ticks it with a parent. Native Mongolian text, version `2026-12-21.mn1`.
+- `lib/studies.ts` assigns each student a fixed random group (the example study is inactive).
+- `scripts/learning/research-export.mjs` exports salted-hash ids for consented students only; the salt is discarded after each export.
+- 17 new tests.
+
+**Regression, caught and fixed:**
+- 019's column-level INSERT grant on `attempts` left out `id`, which broke the anonymous-practice upsert on sign-in.
+- 021 restored the grant minutes later, and a probe confirmed the fix.
+- Nothing was lost: production's last attempt is from 23 Sep.
+
+**Landed where:**
+- Migrations: applied to production (FLAG-013 records it, with the exploit probes).
+- Code: branch `claude/grade-6-math-verify-xe1tak` @ `841303f`, NOT main. The preview build writes (VERCEL_ENV=preview).
+- Gates: tsc clean, vitest 1243/1243, build OK, verify:bank OK.
+
+**Blocked on:**
+- The owner, for review and the Mongolian consent wording.
+- Security, to review 019's grants, policies and the SECURITY DEFINER export functions.
+- After that, `LEARNING_DATA_WRITES=on` in Production (FLAG-012).
+
+**Others should know:**
+- Security:
+  - `attempts` client INSERT is now a column list, so `logged_by` cannot be forged.
+  - The new tables have no client write grants.
+  - `study_assignments` has no client grant at all.
+- Legacy analytics in `lib/use-performance.ts` now read `logged_by='client'` only.
+- FLAG-011 (018) is still unapplied; the ledger gap is deliberate.
+
+## 2026-12-21 — mode: content (opened as ship; recorded honestly below)
+
+The session began as **ship** work on the PDF typefaces, then Khas asked to
+rebuild the problem bank, which is content. Both are on the branch and neither
+is deployed. They are kept in separate commits so either can be rolled back
+alone.
+
+**Did:**
+- **Ship (`72e5fb5`):** PDF typefaces now match Khas's tutoring booklets: Tinos for text, Arimo for headings, Computer Modern (KaTeX) for maths. A unit written in lettered parts now prints part by part, with Challenge last and each part's instruction under its banner.
+- **Content (`02f8f97`):** Algebra 2 «Radicals & Rational Exponents» rebuilt to the `problem-bank-authoring` manual.
+  - The 6 generated templates are replaced by 94 original, bilingual problems in parts A–I plus Challenge.
+  - Every wrong option carries a misconception tag and a why-wrong line, and every answer is checked by sympy.
+  - Source: `scripts/pb/a2_radicals/` (with `kit.py`). Builder: `scripts/pb/a2_radicals_tutor.py`, registered in `TUTOR_BUILDERS`.
+- **New variant flag `printOpen`:** such a problem prints as a write-in with an answer box. On the site it stays multiple choice.
+- **Gates:** tsc OK, vitest 1226/1226, verify:bank all checks passed, `mn_bank.py check` 0 errors, build EXIT 0. All 2,720 maths segments of the unit render in KaTeX with throwOnError. EN and MN PDFs rendered and inspected.
+
+**Landed where:** branch `claude/grade-6-math-verify-xe1tak` only. Not deployed.
+
+**Blocked on:**
+- Khas reviewing the radicals unit against the booklet he sent.
+- Khas choosing the next units to rebuild (Precalculus for Anar? SAT?).
+
+**Others should know:**
+- Why the rebuild: a site unit had ~6 templates, all multiple-choice, so a 40-problem PDF repeated each template about 7 times.
+- The rebuild runs unit by unit (~200 units), so it spans many sessions.
+- New problems must be original. Never reuse numbers or equations from Khas's uploaded booklets.
+- `algebra2.py` still generates the old forms of this unit. `build_problembank.py` overwrites them only because the tutor builder runs after it, so do not drop that line from `TUTOR_BUILDERS`.
+
+---
+
 ## 2026-12-14 — mode: ship
 
 **Did:**
