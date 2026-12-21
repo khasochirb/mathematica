@@ -14,6 +14,27 @@ touching any of those; it is not summarised here.
 
 ---
 
+## 2026-12-21 05:10 — mode: ship (continued)
+**Did:**
+- Security review of the learning data. The Security chat was not running, so an independent reviewer subagent did it at the owner's request.
+- Result: 0 critical, 0 high, 4 medium, 3 low.
+- All seven fixed: migration 022 `learning_data_hardening` plus app changes. Details are in FLAG-013 and commit `ec379ca`.
+
+**Landed where:**
+- 022 is applied to production via `apply_migration`. It was dry-run and rolled back first, then exploit-probed as a student: every attack was refused with 42501, and the legacy insert still works.
+- The code is on branch `claude/grade-6-math-verify-xe1tak` @ `ec379ca`, NOT on main.
+- Gates: tsc OK, vitest 1246/1246, build OK.
+
+**Blocked on:**
+- The owner, to read the Mongolian consent text.
+- Then `LEARNING_DATA_WRITES=on` (FLAG-012).
+
+**Others should know:**
+- Writes now default OFF everywhere, previews included, because previews share the production DB.
+- Self-service "erase everything" now sweeps `study_sessions`, `test_results` and `study_assignments`.
+- New bank units need a reseed: `lib/learning-data.test.ts` fails until `gen_skill_seed.py` output lands in a new migration.
+- Security chat: please re-check 022 when you next run.
+
 ## 2026-12-21 03:45 — mode: ship (same session as the content entry below; switched on the owner's call "Switch this session")
 **Did:**
 - Learning-data tracking, from the cross-session request the owner allowed (proposal: `docs/learning-data-proposal.md`).
