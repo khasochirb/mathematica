@@ -7,12 +7,17 @@
 // Three rules this module exists to keep:
 //   1. The browser never decides `is_correct`. It says what the student did
 //      (picked option N, typed "x", revealed the answer); the verdict is
-//      recomputed here from the same content the page showed.
-//   2. Every row names a skill that exists (`skills` has a foreign key), so
-//      architecture rule 2 holds for every row this writes.
-//   3. Nothing is written in production until the owner turns it on
-//      (LEARNING_DATA_WRITES=on). Preview deployments and local dev write, so
-//      the feature can be reviewed end to end before that.
+//      recomputed here from the same content the page showed. That proves the
+//      answer is well-formed, NOT that it is honest: the answer key is in the
+//      page, so a script can always send the right option. Self-marked open
+//      answers are the student's own word and are stored with
+//      self_marked = true, which the research export leaves out (022).
+//   2. Every row names a skill from the graph, or none: log_bank_attempt()
+//      stores NULL rather than failing when a unit has not been seeded.
+//   3. Nothing is written anywhere unless LEARNING_DATA_WRITES=on. Preview
+//      deployments share the production database, so "preview writes by
+//      default" would put real students' data in production before review
+//      (security review, 21 Dec 2026, L7).
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { getBankTopic, getIbBankTopic, getSatBankTopic } from "@/lib/bank-data";
@@ -25,10 +30,11 @@ export type AttemptSource = "practice" | "review" | "test";
 /** A new study session starts after this much idle time. */
 export const SESSION_IDLE_MS = 30 * 60 * 1000;
 
+/** Per-student cap on logged answers, enforced in the database (022). */
+export const ATTEMPTS_PER_MINUTE = 30;
+
 export function learningWritesEnabled(env: Record<string, string | undefined> = process.env): boolean {
-  if (env.LEARNING_DATA_WRITES === "on") return true;
-  if (env.LEARNING_DATA_WRITES === "off") return false;
-  return env.VERCEL_ENV === "preview" || env.NODE_ENV === "development";
+  return env.LEARNING_DATA_WRITES === "on";
 }
 
 // ---------------------------------------------------------------------------
@@ -165,32 +171,6 @@ export function parseBankAttempt(body: unknown): BankAttemptInput | null {
 // Writes
 // ---------------------------------------------------------------------------
 
-/** The student's open session, extended; or a new one after SESSION_IDLE_MS idle. */
-export async function touchSession(admin: SupabaseClient, userId: string, now = new Date()): Promise<string | null> {
-  const since = new Date(now.getTime() - SESSION_IDLE_MS).toISOString();
-  const { data: open } = await admin
-    .from("study_sessions")
-    .select("id, problems_attempted")
-    .eq("user_id", userId)
-    .gte("ended_at", since)
-    .order("ended_at", { ascending: false })
-    .limit(1)
-    .maybeSingle();
-  if (open) {
-    await admin
-      .from("study_sessions")
-      .update({ ended_at: now.toISOString(), problems_attempted: (open.problems_attempted ?? 0) + 1 })
-      .eq("id", open.id);
-    return open.id as string;
-  }
-  const { data: created, error } = await admin
-    .from("study_sessions")
-    .insert({ user_id: userId, started_at: now.toISOString(), ended_at: now.toISOString(), problems_attempted: 1 })
-    .select("id")
-    .single();
-  return error ? null : (created.id as string);
-}
-
 export type RecordResult = { logged: true; isCorrect: boolean; attemptNumber: number } | { logged: false; reason: string; status: number };
 
 export async function recordBankAttempt(admin: SupabaseClient, userId: string, input: BankAttemptInput): Promise<RecordResult> {
@@ -203,14 +183,6 @@ export async function recordBankAttempt(admin: SupabaseClient, userId: string, i
   if ("error" in verdict) return { logged: false, reason: verdict.error, status: 400 };
 
   const problemId = `${input.bank}/${v.id}`;
-  const { count } = await admin
-    .from("attempts")
-    .select("id", { count: "exact", head: true })
-    .eq("user_id", userId)
-    .eq("problem_id", problemId);
-  const attemptNumber = (count ?? 0) + 1;
-  const sessionId = await touchSession(admin, userId);
-
   const correct = v.options[v.correctIndex] ?? "";
   const given = input.answer.revealed
     ? "(revealed)"
@@ -218,29 +190,35 @@ export async function recordBankAttempt(admin: SupabaseClient, userId: string, i
       ? `(self-marked ${verdict.isCorrect ? "correct" : "incorrect"})`
       : input.answer.typed ?? (input.answer.picked != null ? v.options[input.answer.picked] ?? "" : "");
 
-  const { error } = await admin.from("attempts").insert({
-    user_id: userId,
-    question_id: problemId,
-    problem_id: problemId,
-    user_answer: given.slice(0, 500),
-    correct_answer: correct.slice(0, 500),
-    is_correct: verdict.isCorrect,
-    topic: form.title.slice(0, 200),
-    subtopic: form.part ?? null,
-    context: contextForBank(input.bank, input.unit),
-    skill_id: bankSkillId(input.bank, input.unit),
-    skills_secondary: v.skills?.length ? v.skills : null,
-    exam: examForBank(input.bank),
-    difficulty: bankDifficulty(form, v),
-    time_spent_ms: input.timeSpentMs,
-    time_spent_seconds: input.timeSpentMs == null ? null : Math.round(input.timeSpentMs / 1000),
-    hints_used: input.hintsUsed,
-    viewed_solution: input.viewedSolution,
-    attempt_number: attemptNumber,
-    source: input.source,
-    session_id: sessionId,
-    logged_by: "server",
+  // One transaction under a per-student lock: rate cap, attempt number,
+  // session bump and insert (migration 022, log_bank_attempt).
+  const { data, error } = await admin.rpc("log_bank_attempt", {
+    p_user: userId,
+    p_idle_seconds: Math.round(SESSION_IDLE_MS / 1000),
+    p_per_minute: ATTEMPTS_PER_MINUTE,
+    p_row: {
+      problem_id: problemId,
+      user_answer: given.slice(0, 500),
+      correct_answer: correct.slice(0, 500),
+      is_correct: verdict.isCorrect,
+      self_marked: verdict.selfMarked,
+      topic: form.title.slice(0, 200),
+      subtopic: form.part ?? null,
+      context: contextForBank(input.bank, input.unit),
+      skill_id: bankSkillId(input.bank, input.unit),
+      skills_secondary: v.skills?.length ? v.skills : null,
+      exam: examForBank(input.bank),
+      difficulty: bankDifficulty(form, v),
+      time_spent_ms: input.timeSpentMs,
+      time_spent_seconds: input.timeSpentMs == null ? null : Math.round(input.timeSpentMs / 1000),
+      hints_used: input.hintsUsed,
+      viewed_solution: input.viewedSolution,
+      source: input.source,
+    },
   });
-  if (error) return { logged: false, reason: "write failed", status: 500 };
+  const row = Array.isArray(data) ? data[0] : null;
+  if (error || !row) return { logged: false, reason: "write failed", status: 500 };
+  if (row.status === "rate_limited") return { logged: false, reason: "too many answers", status: 429 };
+  const attemptNumber = row.attempt_number as number;
   return { logged: true, isCorrect: verdict.isCorrect, attemptNumber };
 }

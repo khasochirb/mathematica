@@ -41,6 +41,8 @@ import { getAuthUser } from "@/lib/server-auth";
 import {
   ERASE_SCOPES,
   attemptDeleteFilter,
+  LEARNING_DATA_ERASE_TABLES,
+  eraseTakesLearningData,
   eraseTakesRefinementLoops,
   eraseTakesSection2,
   type EraseScope,
@@ -168,6 +170,23 @@ export async function POST(req: NextRequest) {
     refinementLoopsDeleted = count ?? 0;
   }
 
+  let learningRowsDeleted = 0;
+  if (eraseTakesLearningData(scope)) {
+    for (const table of LEARNING_DATA_ERASE_TABLES) {
+      const { error: lErr, count } = await admin.from(table).delete({ count: "exact" }).eq("user_id", user.id);
+      if (lErr) {
+        return NextResponse.json(
+          {
+            error: lErr.message ?? `${table} delete failed`,
+            data: { attemptsDeleted: attemptsDeleted ?? 0, section2Deleted, refinementLoopsDeleted, learningRowsDeleted },
+          },
+          { status: 500 },
+        );
+      }
+      learningRowsDeleted += count ?? 0;
+    }
+  }
+
   // Verify rather than assume (docs/security/data-access-model.md §3.3).
   const { count: residualAttempts } = await applyScope(
     admin.from("attempts").select("id", { count: "exact", head: true }).eq("user_id", user.id),
@@ -190,10 +209,18 @@ export async function POST(req: NextRequest) {
     residual += residualLoops ?? 0;
   }
 
+  if (eraseTakesLearningData(scope)) {
+    for (const table of LEARNING_DATA_ERASE_TABLES) {
+      const { count } = await admin.from(table).select("user_id", { count: "exact", head: true }).eq("user_id", user.id);
+      residual += count ?? 0;
+    }
+  }
+
   const deleted = {
     attemptsDeleted: attemptsDeleted ?? 0,
     section2Deleted,
     refinementLoopsDeleted,
+    learningRowsDeleted,
   };
 
   if (residual > 0) {

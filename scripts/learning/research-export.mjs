@@ -7,15 +7,24 @@
 // repository, a Vercel variable the client can see, or a chat.
 //
 // What comes out: two CSVs, attempts and test results, for students whose
-// LATEST consent decision is "yes" (research_export_* in migration 019 does
-// that filter in the database, not here). Students appear as a salted
-// SHA-256 of their internal id. The salt is random per export and is never
-// written anywhere, so:
-//   - nobody holding a CSV can turn a row back into an account, and
-//   - two exports cannot be joined on the student column. That is on
-//     purpose; a study that needs one cohort over time takes ONE export at
-//     the end, not several stitched together.
-// No name, email, phone or raw user id is in either function's output.
+// LATEST consent decision is "yes" to a consent text version still listed in
+// research_consent_versions (migrations 019 + 022 do that filter in the
+// database, not here). Self-marked answers are left out: they are the
+// student's own word, not evidence.
+//
+// How far the anonymisation goes, stated honestly:
+//   - Students appear as a salted SHA-256 of their internal id. The salt is
+//     random per export and never written anywhere, so two exports cannot be
+//     joined on the student column (a study that follows one cohort over time
+//     takes ONE export at the end, not several stitched together).
+//   - There are no absolute timestamps: day_index and seconds_from_first count
+//     from each student's first exported event, so a row cannot be matched back
+//     to the database on (time, problem).
+//   - No name, email, phone or raw user id is in either output.
+//   - It is still pseudonymous data about minors, not anonymous data: a small
+//     cohort, a rare problem or a known study group can narrow a row down to a
+//     person. Keep the files off shared drives, share only aggregates outside
+//     the team, and delete them when the study ends.
 //
 // The output directory is gitignored (research-exports/). Never commit it.
 

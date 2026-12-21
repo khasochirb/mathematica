@@ -29,6 +29,13 @@
 //                         has no `context` column, so there is no honest way
 //                         to tell one hub's loops from another's; see
 //                         eraseTakesRefinementLoops).
+//   study_sessions, test_results, study_assignments
+//                       — /api/attempts/erase, on "all" only (migration 019;
+//                         missing until the 21 Dec 2026 security review, M3).
+//                         Sessions span hubs, so no narrower scope can claim
+//                         them honestly. research_consent is NOT erased here:
+//                         it is the record of what a parent agreed to, and it
+//                         goes with the account (account deletion cascades).
 
 export type EraseScope = "esh" | "sat" | "ib" | "courses" | "all";
 
@@ -212,6 +219,13 @@ export function eraseTakesSection2(scope: EraseScope): boolean {
  * and scope this the way attempts are scoped.
  */
 export function eraseTakesRefinementLoops(scope: EraseScope): boolean {
+  return scope === "all";
+}
+
+/** Learning-data tables (migration 019) swept by an "erase everything". */
+export const LEARNING_DATA_ERASE_TABLES = ["study_sessions", "test_results", "study_assignments"] as const;
+
+export function eraseTakesLearningData(scope: EraseScope): boolean {
   return scope === "all";
 }
 

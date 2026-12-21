@@ -30,8 +30,8 @@ passes.** "I set it" is not evidence; the probe output is.
 |---|---|
 | **Raised** | 2026-12-21, Build |
 | **Status** | **OPEN — waiting on review, not on a mistake** |
-| **What** | Server-side logging of problem-bank attempts (`POST /api/attempt`), study sessions and the research-consent panel on /dashboard/settings. The tables exist in production (FLAG-013). Nothing writes to them in production until this variable is `on`: `learningWritesEnabled()` in `lib/learning-data.ts` is off in production by default and on in Vercel preview and local dev. |
-| **Gate before the owner acts** | Security review of migration 019's grants, policies and export functions, and the owner's read of the Mongolian consent text (`lib/consent.ts`). The request said: no production until reviewed. |
+| **What** | Server-side logging of problem-bank attempts (`POST /api/attempt`), study sessions and the research-consent panel on /dashboard/settings. The tables exist in production (FLAG-013). Nothing writes to them **anywhere** until this variable is `on`: `learningWritesEnabled()` in `lib/learning-data.ts` is off by default in production, preview and local dev alike, because previews share the production database (security review L7, 21 Dec). Setting it for Preview only is a deliberate choice to let previews write real rows into production. |
+| **Gate before the owner acts** | Security review: done 21 Dec 2026 (independent reviewer standing in for the Security chat, which was not running). No critical/high findings; all 4 medium and 3 low findings fixed in migration 022 plus app changes. Still needed: the owner's read of the Mongolian consent text (`lib/consent.ts`), and the Security chat's own sign-off if wanted. Consent is "student ticks with a parent": nothing proves a parent was present. That is the owner's accepted design, not an oversight. |
 | **Owner action** | Vercel → imathhub → Settings → Environment Variables → `LEARNING_DATA_WRITES` = `on`, Production. Redeploy. To stop logging later: set it to `off` (the explicit off beats preview defaults too). |
 | **Verify** | Signed in on production, answer one bank problem, then `select count(*) from attempts where logged_by = 'server';` grows by one; /dashboard/settings shows the consent panel (it renders nothing while the switch is off). |
 
@@ -172,13 +172,14 @@ accident rather than by statement.
 
 ## RESOLVED
 
-### FLAG-013 — migrations `019`–`021` (learning data) — APPLIED 2026-12-21
+### FLAG-013 — migrations `019`–`022` (learning data) — APPLIED 2026-12-21
 
 | | |
 |---|---|
 | **Raised / resolved** | 2026-12-21, Build, same session; applied with `apply_migration` (ledger names `learning_data`, `seed_bank_skills`, `attempts_grant_insert_id`) on the owner's call "additive on production" (staging could not be restored: free-plan project limit). |
 | **What** | 019: attempt columns for skill/exam/difficulty/time/hints/session plus `logged_by`; `study_sessions`, `test_results`, `study_assignments`, `research_consent`; client `INSERT` on `attempts` narrowed to a column list so `logged_by` cannot be forged; service-role-only anonymised export functions. 020: 207 `bank.<subject>.<unit>` skill rows. 021: restores the client `INSERT (id)` grant that 019's column list dropped — that drop broke the anonymous-practice upsert for the minutes between the two; no attempt has been written in production since 23 Sep, so nothing was lost. |
 | **Verified by** | Authenticated-student probes in rolled-back transactions: legacy insert OK; forging `logged_by='server'` denied; self-inserting consent, test results or reading a study group denied; calling the export denied (anon too); other students' attempts visible = 0. `attempts` still 121 rows. Sentinels `migration_019_learning_data` / `migration_020_seed_bank_skills` in `lib/flags.ts`. |
+| **022 (same day)** | `learning_data_hardening`, from the security review: `attempts.self_marked` (excluded from export); `research_consent_versions` (only a yes to a listed text version is exported); `log_bank_attempt()` (one locked transaction: per-student 30/min cap, attempt number, session bump, insert; unseeded skill stores NULL); exports with no absolute timestamps (`day_index`, `seconds_from_first`), `ORDER BY`, `search_path = public, pg_temp`. Dry-run rolled back first; after applying, student probes: calling the log function, inserting `self_marked`, reading or adding consent versions, running the export all `42501`; legacy insert still OK; `attempts` still 121. Sentinel `migration_022_learning_data_hardening`. |
 | **Still open elsewhere** | FLAG-011: `018` remains unapplied; the ledger jumps from 017 to 019 on purpose. |
 
 *(move entries here with date + verification evidence; never delete)*

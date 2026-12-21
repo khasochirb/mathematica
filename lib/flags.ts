@@ -78,6 +78,12 @@ export const MIGRATION_SENTINELS: MigrationSentinel[] = [
     // 207 problem-bank unit skills ship in 020.
     expectRows: { atLeast: 180, where: { column: "hub", value: "general" } },
   },
+  {
+    key: "migration_022_learning_data_hardening",
+    migration: "022_learning_data_hardening.sql",
+    table: "attempts",
+    column: "self_marked",
+  },
 ];
 
 export type ProbeStatus = "applied" | "missing" | "unknown";
@@ -179,6 +185,7 @@ export const HEALTHY: Record<string, string> = {
   migration_011_seed_esh_graph: "applied",
   migration_019_learning_data: "applied",
   migration_020_seed_bank_skills: "applied",
+  migration_022_learning_data_hardening: "applied",
 };
 
 /**

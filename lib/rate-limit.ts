@@ -47,6 +47,14 @@ const LIMITS: Record<string, number> = {
   // parent who mistypes their email and resubmits must not be locked out of
   // reaching us at all.
   "/api/contact": 5,
+  // Learning-data log: one call per answered problem. Per IP, and a classroom
+  // shares one IP, so this is loose; the real per-student cap (30 a minute)
+  // is enforced in the database by log_bank_attempt (migration 022), which
+  // holds even when this limiter is not configured.
+  "/api/attempt": 300,
+  // Consent: GET on every settings visit, POST on a click. A classroom
+  // opening settings together shares one IP, hence not tighter.
+  "/api/consent": 60,
 };
 const DEFAULT_LIMIT = 10;
 

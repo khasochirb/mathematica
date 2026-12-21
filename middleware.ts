@@ -18,6 +18,8 @@ export const config = {
     "/api/tutor",
     "/api/placement/next",
     "/api/contact",
+    "/api/attempt",
+    "/api/consent",
   ],
 };
 

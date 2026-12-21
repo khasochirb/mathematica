@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "fs";
+import { join } from "path";
 import {
   bankDifficulty,
   bankSkillId,
@@ -8,7 +10,8 @@ import {
   parseBankAttempt,
 } from "./learning-data";
 import { drawGroup, findStudy, STUDIES } from "./studies";
-import { CONSENT_TEXT } from "./consent";
+import { CONSENT_TEXT, CONSENT_VERSION } from "./consent";
+import { LEARNING_DATA_ERASE_TABLES, eraseTakesLearningData } from "./data-erase";
 import type { BankForm, BankVariant } from "./problem-bank";
 
 const form = { id: "f1", level: 2 } as unknown as BankForm;
@@ -16,14 +19,31 @@ const variant = (over: Partial<BankVariant> = {}) =>
   ({ id: "v1", options: ["3", "5", "7", "9"], correctIndex: 1, ...over }) as unknown as BankVariant;
 
 describe("learningWritesEnabled", () => {
-  it("is off in production unless switched on", () => {
-    expect(learningWritesEnabled({ VERCEL_ENV: "production", NODE_ENV: "production" })).toBe(false);
+  it("writes only when explicitly switched on", () => {
     expect(learningWritesEnabled({ VERCEL_ENV: "production", LEARNING_DATA_WRITES: "on" })).toBe(true);
+    expect(learningWritesEnabled({ VERCEL_ENV: "production", NODE_ENV: "production" })).toBe(false);
   });
-  it("is on in preview and dev, and the explicit off wins", () => {
-    expect(learningWritesEnabled({ VERCEL_ENV: "preview" })).toBe(true);
-    expect(learningWritesEnabled({ NODE_ENV: "development" })).toBe(true);
-    expect(learningWritesEnabled({ VERCEL_ENV: "preview", LEARNING_DATA_WRITES: "off" })).toBe(false);
+  it("does NOT write by default in preview or dev: both share the production database (review L7)", () => {
+    expect(learningWritesEnabled({ VERCEL_ENV: "preview" })).toBe(false);
+    expect(learningWritesEnabled({ NODE_ENV: "development" })).toBe(false);
+    expect(learningWritesEnabled({ LEARNING_DATA_WRITES: "yes" })).toBe(false);
+  });
+});
+
+describe("every bank unit has a seeded skill", () => {
+  it("bank.<subject>.<unit> is in migration 020 for every unit, so no log loses its skill", () => {
+    const root = join(__dirname, "..");
+    const seed = readFileSync(join(root, "supabase/migrations/020_seed_bank_skills.sql"), "utf8");
+    const manifest = JSON.parse(readFileSync(join(root, "data/bank-manifest.json"), "utf8")) as { slug: string }[];
+    const missing: string[] = [];
+    for (const { slug } of manifest) {
+      const bank = JSON.parse(readFileSync(join(root, "data/problembank", `${slug}.json`), "utf8")) as { units: { id: string }[] };
+      for (const u of bank.units) {
+        const id = bankSkillId(slug, u.id);
+        if (!seed.includes(`'${id}'`)) missing.push(id);
+      }
+    }
+    expect(missing, "new bank units: rerun scripts/learning/gen_skill_seed.py into a new migration").toEqual([]);
   });
 });
 
@@ -115,9 +135,21 @@ describe("studies", () => {
   });
 });
 
+describe("erase covers the learning-data tables (review M3)", () => {
+  it("an erase-everything sweeps sessions, test results and study groups", () => {
+    expect([...LEARNING_DATA_ERASE_TABLES].sort()).toEqual(["study_assignments", "study_sessions", "test_results"]);
+    expect(eraseTakesLearningData("all")).toBe(true);
+    expect(eraseTakesLearningData("sat")).toBe(false);
+  });
+});
+
 describe("consent text", () => {
   it("mn and en carry the same keys and paragraph count", () => {
     expect(Object.keys(CONSENT_TEXT.mn).sort()).toEqual(Object.keys(CONSENT_TEXT.en).sort());
     expect(CONSENT_TEXT.mn.body.length).toBe(CONSENT_TEXT.en.body.length);
+  });
+  it("the current version is accepted for export in migration 022", () => {
+    const m = readFileSync(join(__dirname, "../supabase/migrations/022_learning_data_hardening.sql"), "utf8");
+    expect(m).toContain(`'${CONSENT_VERSION}'`);
   });
 });

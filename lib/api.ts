@@ -233,6 +233,7 @@ export const api = {
         attemptsDeleted: number;
         section2Deleted: number;
         refinementLoopsDeleted: number;
+        learningRowsDeleted?: number;
         /** Rows still matching the scope after the delete. Must be 0. */
         residual: number;
       }>("/api/attempts/erase", { method: "POST", body: JSON.stringify(body) }),
