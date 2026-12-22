@@ -75,8 +75,10 @@ export const MIGRATION_SENTINELS: MigrationSentinel[] = [
     migration: "020_seed_bank_skills.sql",
     table: "skills",
     column: "id",
-    // 207 problem-bank unit skills ship in 020.
-    expectRows: { atLeast: 180, where: { column: "hub", value: "general" } },
+    // 207 problem-bank unit skills ship in 020: 177 general, 20 sat, 10 ib.
+    // The threshold counts general only (it said 180 at first, which made the
+    // probe report a fully applied seed as "missing").
+    expectRows: { atLeast: 170, where: { column: "hub", value: "general" } },
   },
   {
     key: "migration_022_learning_data_hardening",
