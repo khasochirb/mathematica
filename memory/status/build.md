@@ -14,6 +14,33 @@ touching any of those; it is not summarised here.
 
 ---
 
+## 2026-12-22 01:00 — mode: ship (deploy)
+**Did:** Deployed on the owner's "deploy".
+- Range: `d37fbef..b817592` → READY (`dpl_EiffU7JzrJiy1s8yvodKqDfxw9FF`).
+- Rollback point: `dpl_EFPMG4BJ481N1RLNN1BqNzuBqGv1` (d37fbef).
+- What shipped: PDF booklet fonts, the Algebra 2 radicals rebuild, the learning-data code and the 022 fixes.
+- Learning-data writes stay OFF until `LEARNING_DATA_WRITES=on`.
+
+**Verified on production:**
+- The home page renders.
+- `/api/consent` returns 401 when signed out.
+- `/api/health/flags`: 019 and 022 applied.
+- No runtime errors in the 2 hours after the deploy.
+
+**Found:**
+- `/api/health/flags` reports 020 "missing". The seed itself is complete: 207 rows (177 general, 20 sat, 10 ib).
+- The cause was the sentinel's threshold of 180 general rows. It is fixed on the branch @ `8f673fe` and ships with the next deploy.
+
+**Landed where:** main = production @ `b817592`. Branch is one commit ahead (`8f673fe`, sentinel fix).
+
+**Blocked on:**
+- The owner: set `LEARNING_DATA_WRITES=on` (Production), then redeploy. The redeploy carries `8f673fe`.
+- Then Build verifies one logged row end to end.
+
+**Others should know:**
+- The radicals rebuild is live and still awaits the owner's content review.
+- FLAG-011 (018) remains open.
+
 ## 2026-12-21 05:10 — mode: ship (continued)
 **Did:**
 - Security review of the learning data. The Security chat was not running, so an independent reviewer subagent did it at the owner's request.
