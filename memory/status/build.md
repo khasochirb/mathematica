@@ -14,6 +14,12 @@ touching any of those; it is not summarised here.
 
 ---
 
+## 2026-12-23 18:35 UTC — mode: content
+**Did:** Grade 11 problem bank rebuilt by kind: 7 units, 425 kinds, 1,275 problems, both languages. Every problem re-solved without the key by an independent reader; two impossible trigonometry problems found and fixed. The answer checker marked `-f(x)` right for `f(-x)` and cm² right for cm; both fixed with tests. Old grey figure cards lose their box in the bank (Grades 6 to 8 too). Gates: vitest 1,514, tsc, build, verify:bank.
+**Landed where:** branch `claude/grade-6-math-verify-xe1tak`, on top of the page-speed fix. NOT deployed.
+**Blocked on:** Khas saying deploy
+**Others should know:** no routes or migrations. `verify:mn-terms` still fails on old lesson files only, none in the banks. Orphaned nothing: the old Grade 11 problems were replaced, as in Grades 6 to 10.
+
 ## 2026-12-23 19:20 UTC — mode: ship
 **Did:** the slow problem bank pages. Every bank page sent the whole course; now the unit list sends names and counts, a unit page its own unit, and mixed practice fetches one set from `GET /api/bank/mixed` (signed-in only). Grade 10 list 197 KB to 14 KB compressed; largest page 6.1 MB to 0.9 MB. Side effect: "similar problem" on the mixed page now stays inside the problem's kind.
 **Landed where:** branch `claude/grade-6-math-verify-xe1tak` (b14c430). NOT deployed.
