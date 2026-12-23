@@ -84,6 +84,8 @@ def _tidy_math(m, bracket, neg_power):
     # + -x / - -x with a bare variable
     s = re.sub(r"\+\s*-\s*([a-z])(?![a-zA-Z])", r"- \1", s)
     s = re.sub(r"(?<![\^{(=,;])-\s*-\s*([a-z])(?![a-zA-Z])", r"+ \1", s)
+    # degrees: a Unicode ° in maths prints detached ("25 °"); ^\circ sits right
+    s = re.sub(r"(?<=[\w})])\s*°", r"^\\circ", s)
     # zero terms: + 0x, - 0x^2
     s = re.sub(r"\s*[+\-]\s*0[a-z](?:\^\{?\d+\}?)?(?![\w.])", "", s)
     # coefficient one: 1x -> x, -1x -> -x, 1\vec{v} -> \vec{v} (not inside

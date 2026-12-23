@@ -209,7 +209,8 @@ function bankSheet(o: PdfOptions & { source: { kind: "bank" } }): Sheet | null {
       const label = order[i] === "Challenge" ? (mn ? "Сорил" : "Challenge") : mn ? `${order[i]} хэсэг` : `Part ${order[i]}`;
       return {
         label,
-        title: fs[0].title,
+        // "Challenge | Challenge": a part whose title is its label says it once.
+        title: fs[0].title === label || fs[0].title === order[i] ? "" : fs[0].title,
         note: fs[0].instruction,
         items: idx.map((j) => ({ ...toItem(flat[j].f, flat[j].vi, pos(flat[j].f, flat[j].vi)), n: String(++n) })),
       };
@@ -241,11 +242,12 @@ function bankSheet(o: PdfOptions & { source: { kind: "bank" } }): Sheet | null {
         : mn
           ? "Бодлогын сан"
           : "Problem Bank";
+  const key = o.answers === "key";
   const tagline = mn
-    ? `${n} бодлого · хэсэг бүр хялбараас хэцүү рүү · хариу ард нь`
+    ? `${n} бодлого · хэсэг бүр хялбараас хэцүү рүү${key ? " · хариу ард нь" : ""}`
     : style === "sat"
-      ? `Digital SAT style • ${n} questions • easier to harder in each part • answers at the back`
-      : `${n} questions • easier to harder in each part • answers at the back`;
+      ? `Digital SAT style • ${n} questions • easier to harder in each part${key ? " • answers at the back" : ""}`
+      : `${n} questions • easier to harder in each part${key ? " • answers at the back" : ""}`;
   return {
     style,
     lang: mn ? "mn" : "en",
@@ -283,8 +285,8 @@ function examSheet(o: PdfOptions & { source: { kind: "exam" } }): Sheet | null {
     title: exam.meta.label,
     subtitle: exam.meta.label.includes(exam.meta.courseTitle) ? "" : exam.meta.courseTitle,
     tagline: mn
-      ? `${items.length} бодлого · ${minutes} минут · хариу ард нь`
-      : `${items.length} questions • ${minutes} minutes • answers at the back`,
+      ? `${items.length} бодлого · ${minutes} минут${o.answers === "key" ? " · хариу ард нь" : ""}`
+      : `${items.length} questions • ${minutes} minutes${o.answers === "key" ? " • answers at the back" : ""}`,
     sections: [{ label: "", title: "", items, minutes }],
     solutionsPath: `/math/${en.meta.course}/exam`,
     solutionsMode: "sit",

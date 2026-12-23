@@ -77,9 +77,15 @@ type Tx = (typeof T)["mn"] | (typeof T)["en"];
 // Roughly how wide a string prints, in characters: maths counts its visible
 // glyphs (a command such as \frac or \sqrt as one), not its source.
 function plainLen(s: string): number {
-  return s
-    .replace(/\$([^$]*)\$/g, (_m, tex: string) => tex.replace(/\\[a-zA-Z]+/g, "x").replace(/[{}^_\s]/g, ""))
-    .length;
+  return s.replace(/\$([^$]*)\$/g, (_m, tex: string) =>
+    tex
+      // \sin, \log print as words; \frac, \sqrt, \cdot as about one glyph
+      .replace(/\\(sin|cos|tan|cot|log|ln|lim|max|min)\b/g, "www")
+      .replace(/\\[a-zA-Z]+/g, "x")
+      // a binary operator prints with space on both sides
+      .replace(/[+\-=<>]|\\[lg]e\b|\\cup/g, "ooo")
+      .replace(/[{}^_\s]/g, ""),
+  ).length;
 }
 
 function optionColumns(item: SheetItem, maxCols: number, narrow: boolean): number {
@@ -87,9 +93,9 @@ function optionColumns(item: SheetItem, maxCols: number, narrow: boolean): numbe
   const n = item.options?.length ?? 0;
   if (narrow) {
     // A column of a two-column page: five options fit on one line only when short.
-    if (longest <= 4 && n <= maxCols) return n;
-    if (longest <= 10) return 3;
-    if (longest <= 22) return 2;
+    if (longest <= 5 && n <= maxCols) return n;
+    if (longest <= 9) return 3;
+    if (longest <= 18) return 2;
     return 1;
   }
   if (longest <= 14 && n <= maxCols) return n;
@@ -167,7 +173,7 @@ function BookletCover({ sheet, t, nameLine }: { sheet: Sheet; t: Tx; nameLine: b
               ) : (
                 <tr key={s.label}>
                   <td className="c">{s.label.replace(/^Part /, "").replace(/ хэсэг$/, "")}</td>
-                  <td>{s.title}</td>
+                  <td>{s.title || s.label}</td>
                   <td className="c">{a === b ? a : `${a}–${b}`}</td>
                 </tr>
               );
@@ -413,13 +419,15 @@ function BookletItem({ item, t }: { item: SheetItem; t: Tx }) {
         )}
         <Figures item={item} />
         <Options item={item} sep=")" maxCols={4} />
+        {/* Working space sits between the question and the answer box, so
+            the answer is written below the working, not above it. */}
+        <div className="pp-space" />
         {item.spr && (
           <div className="pp-spr">
             <span>{t.answer}:</span>
             <span className="pp-spr-box" />
           </div>
         )}
-        <div className="pp-space" />
       </div>
     </section>
   );
@@ -762,28 +770,67 @@ export default function PrintSheet({
 
         {sheet.sections.map((sec, si) => (
           <Wrap key={si} named={named} name={`s${si}`} className={`pp-sec${si > 0 && named ? " pp-newpage" : ""}`}>
-            <SectionBanner sheet={sheet} sec={sec} t={t} />
-            <div className={`pp-sec-items${sheet.style === "esh" && sec.items.every((i) => i.options) ? " esh-cols" : ""}`}>
-              {sec.items.map((item, i) =>
+            {(() => {
+              const cols = sheet.style === "esh" && sec.items.every((i) => i.options);
+              const render = (item: SheetItem, i: number) =>
                 sheet.style === "ib" ? (
                   <IbItem key={`${item.n}-${i}`} item={item} lines={(!!sheet.ib && sec.label === "Section A") || space} />
                 ) : sheet.style === "esh" ? (
                   <EshItem key={`${item.n}-${i}`} item={item} />
                 ) : (
                   <BookletItem key={`${item.n}-${i}`} item={item} t={t} />
-                ),
-              )}
-            </div>
-            {sec.stop && (
-              <div className="pp-stop">
-                <b>STOP</b>
-                <p>
-                  If you finish before time is called, you may check your work on this module only.
-                  <br />
-                  Do not turn to any other module.
-                </p>
-              </div>
-            )}
+                );
+              const banner = <SectionBanner sheet={sheet} sec={sec} t={t} />;
+              const stop = sec.stop ? (
+                <div className="pp-stop">
+                  <b>STOP</b>
+                  <p>
+                    If you finish before time is called, you may check your work on this module only.
+                    <br />
+                    Do not turn to any other module.
+                  </p>
+                </div>
+              ) : null;
+              const closing = !answers && si === sheet.sections.length - 1 ? (
+                <aside className="pp-promo-end">
+                  <Promo t={t} />
+                </aside>
+              ) : null;
+              if (cols) {
+                // Two-column ЭШ sections flow as columns; nothing to group.
+                return (
+                  <>
+                    {banner}
+                    <div className="pp-sec-items esh-cols">{sec.items.map(render)}</div>
+                    {stop}
+                    {closing}
+                  </>
+                );
+              }
+              // A heading never ends a page alone: it travels with the first
+              // question. The STOP box and the closing line travel with the
+              // last one, so neither lands on a page of its own.
+              const items = sec.items.map(render);
+              const last = items.length - 1;
+              return (
+                <div className="pp-sec-items">
+                  <div className="pp-keep">
+                    {banner}
+                    {items[0]}
+                    {last === 0 && stop}
+                    {last === 0 && closing}
+                  </div>
+                  {items.slice(1, Math.max(1, last))}
+                  {last > 0 && (
+                    <div className="pp-keep">
+                      {items[last]}
+                      {stop}
+                      {closing}
+                    </div>
+                  )}
+                </div>
+              );
+            })()}
           </Wrap>
         ))}
 
@@ -805,11 +852,6 @@ export default function PrintSheet({
           </Wrap>
         )}
 
-        {!answers && (
-          <aside className="pp-promo-end">
-            <Promo t={t} />
-          </aside>
-        )}
       </div>
     </LangContext.Provider>
   );

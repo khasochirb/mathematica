@@ -91,6 +91,16 @@ export function printCss(sheet: Sheet, fonts: { sans: string; serif: string }, n
     .mp-print .katex .text, .mp-print .katex .textrm { font-family: KaTeX_Main, ${bodyFont}; }
     .mp-print .katex { font-size: 1.04em; }
     .mp-print p { margin: 0; }
+    /* The site's figures draw themselves in (lines sweep, labels fade, with
+       delays up to ~1 s). Paper gets the finished drawing: without this the
+       PDF caught figures half-drawn, labels and angle marks missing. */
+    .mp-print *, .mp-print *::before, .mp-print *::after { animation: none !important; transition: none !important; }
+    /* The figures' orange accent is pale on a black-and-white photocopy. */
+    .mp-print .pp-fig [stroke="#e8913c" i] { stroke: #9a4a07 !important; }
+    .mp-print .pp-fig [fill="#e8913c" i] { fill: #9a4a07 !important; }
+    /* Keep-together blocks: a part heading travels with its first question,
+       the STOP box and the closing line with the last one. */
+    .pp-keep { break-inside: avoid; page-break-inside: avoid; }
 
     /* ---- cover (booklet: sat + standard) --------------------------------- */
     .pp-cover { position: relative; text-align: center; padding-top: 9mm; margin-bottom: 5mm; }
@@ -122,6 +132,9 @@ export function printCss(sheet: Sheet, fonts: { sans: string; serif: string }, n
     .pp-part-note { margin: -1mm 0 3mm; font-style: italic; break-after: avoid; }
     .pp-bar { margin: 0 3mm; font-weight: 400; opacity: 0.8; }
     .pp-banner-r { font-weight: 400; font-size: 9.5pt; }
+    .pp-standard .pp-banner { background: none; color: var(--navy); border-radius: 0; border-bottom: 1pt solid var(--navy);
+      padding: 0 0 1mm; margin: 4mm 0 2mm; font-size: 10.5pt; }
+    .pp-standard .pp-banner .pp-bar { opacity: 0.5; }
     .pp-module { break-after: avoid; margin-bottom: 4mm; padding-bottom: 3mm; border-bottom: 0.5pt solid #999; }
     .pp-module h2 { background: #111; color: #fff; font-size: 13pt; font-weight: 700; margin: 0 0 3mm; padding: 2.2mm 5mm; border-radius: 1.5mm; }
     .pp-module p { font-size: 9.5pt; text-align: justify; }
@@ -141,7 +154,10 @@ export function printCss(sheet: Sheet, fonts: { sans: string; serif: string }, n
     .pp-fig svg { max-width: 100%; height: auto; }
     .pp-img { display: block; max-width: min(100%, 95mm); max-height: 55mm; width: auto; height: auto; margin: 2mm auto 0; }
     .pp-options { list-style: none; padding: 0; margin: 2.5mm 0 0; display: grid; gap: 2mm 5mm; }
-    .pp-options li { break-inside: avoid; }
+    .pp-options li { break-inside: avoid; display: flex; gap: 1.2mm; align-items: baseline; }
+    .pp-options li > b { flex-shrink: 0; }
+    /* A choice never breaks inside its formula ("sin 2x + / C"). */
+    .pp-options li .katex { white-space: nowrap; }
     .pp-spr { display: flex; justify-content: flex-end; align-items: center; gap: 2mm; margin-top: 2mm; font-size: 9.5pt; font-weight: 700; }
     .pp-spr-box { display: inline-block; width: 36mm; height: 9mm; border: 0.9pt solid #111; border-radius: 1.2mm; }
     .pp-space { display: none; }
@@ -152,19 +168,21 @@ export function printCss(sheet: Sheet, fonts: { sans: string; serif: string }, n
 
     /* ---- answer key -------------------------------------------------------- */
     .pp-key-h { font-size: 15pt; font-weight: 700; text-align: center; margin: 0 0 5mm; }
-    .pp-key-sec { margin-bottom: 4mm; }
-    .pp-key-sh { background: var(--navy); color: #fff; font-weight: 700; font-size: 10pt; padding: 1.5mm 4mm; border-radius: 1.5mm; margin-bottom: 2.5mm; break-after: avoid; }
+    .pp-key-sec { margin-bottom: 3mm; break-inside: avoid; }
+    .pp-key-sh { color: var(--navy); font-weight: 700; font-size: 9.5pt; padding: 0 0 0.6mm; border-bottom: 0.6pt solid #999; margin-bottom: 1.5mm; break-after: avoid; }
+    .pp-esh .pp-key-sh { color: #111; }
     .pp-key-list { list-style: none; padding: 0; margin: 0; column-count: 2; column-gap: 10mm; font-size: 9.5pt; }
     .pp-key-list.one { column-count: 1; }
     .pp-key-list li { break-inside: avoid; display: flex; gap: 2.5mm; padding: 0.9mm 0; }
-    .pp-key-n { flex-shrink: 0; min-width: 6mm; height: 4.8mm; background: #111; color: #fff; font-size: 8pt; display: inline-flex; align-items: center; justify-content: center; }
+    .pp-key-n { flex-shrink: 0; min-width: 6mm; height: 4.8mm; padding: 0 0.8mm; background: #111; color: #fff; font-size: 8pt; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; }
+    .pp-standard .pp-key-n { background: var(--navy); border-radius: 1mm; }
     .pp-tagspr, .pp-site { font-size: 8pt; color: #555; }
-    .pp-solutions { display: flex; gap: 5mm; align-items: center; margin-top: 7mm; padding: 4mm; border: 0.8pt solid #bbb; border-radius: 2mm; break-inside: avoid; font-size: 9.5pt; }
+    .pp-solutions { display: flex; gap: 5mm; align-items: center; margin-top: 5mm; padding: 4mm; border: 0.8pt solid #bbb; border-radius: 2mm; break-inside: avoid; font-size: 9.5pt; }
     .pp-qr { width: 24mm; height: 24mm; flex-shrink: 0; }
     .pp-qr svg { width: 100%; height: 100%; }
     .pp-url { font-weight: 600; margin-top: 1mm !important; word-break: break-all; }
     .pp-promo { margin-top: 2.5mm !important; padding-top: 2mm; border-top: 0.4pt solid #ccc; font-size: 8.5pt; color: #333; }
-    .pp-promo-end { margin-top: 6mm; break-inside: avoid; }
+    .pp-promo-end { margin-top: 4mm; }
 
     /* ---- SAT reference sheet ---------------------------------------------- */
     .ref-h { margin-bottom: 6mm; }

@@ -3927,13 +3927,13 @@
           "id": "VM-ang-v01",
           "statement": "Find the angle between $\\vec{a} = (2; 0)$ and $\\vec{b} = (3; 3)$.",
           "options": [
-            "$45°$",
-            "$135°$",
-            "$60°$",
-            "$90°$"
+            "$45^\\circ$",
+            "$135^\\circ$",
+            "$60^\\circ$",
+            "$90^\\circ$"
           ],
           "correctIndex": 0,
-          "explanation": "$\\cos\\theta = \\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{a}||\\vec{b}|} = \\frac{\\sqrt{2}}{2}$, so $\\theta = 45°$. Reading off the supplement $135°$ (wrong sign of the cosine) is the classic slip.",
+          "explanation": "$\\cos\\theta = \\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{a}||\\vec{b}|} = \\frac{\\sqrt{2}}{2}$, so $\\theta = 45^\\circ$. Reading off the supplement $135^\\circ$ (wrong sign of the cosine) is the classic slip.",
           "check": [
             "cos(pi*45/180) == (6)/(sqrt(4)*sqrt(18))"
           ]
@@ -3942,13 +3942,13 @@
           "id": "VM-ang-v02",
           "statement": "Find the angle between $\\vec{a} = (4; 0)$ and $\\vec{b} = (1; 1)$.",
           "options": [
-            "$135°$",
-            "$45°$",
-            "$60°$",
-            "$90°$"
+            "$135^\\circ$",
+            "$45^\\circ$",
+            "$60^\\circ$",
+            "$90^\\circ$"
           ],
           "correctIndex": 1,
-          "explanation": "$\\cos\\theta = \\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{a}||\\vec{b}|} = \\frac{\\sqrt{2}}{2}$, so $\\theta = 45°$. Reading off the supplement $135°$ (wrong sign of the cosine) is the classic slip.",
+          "explanation": "$\\cos\\theta = \\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{a}||\\vec{b}|} = \\frac{\\sqrt{2}}{2}$, so $\\theta = 45^\\circ$. Reading off the supplement $135^\\circ$ (wrong sign of the cosine) is the classic slip.",
           "check": [
             "cos(pi*45/180) == (4)/(sqrt(16)*sqrt(2))"
           ]
@@ -3957,13 +3957,13 @@
           "id": "VM-ang-v03",
           "statement": "Find the angle between $\\vec{a} = (5; 0)$ and $\\vec{b} = (2; 2)$.",
           "options": [
-            "$135°$",
-            "$60°$",
-            "$45°$",
-            "$90°$"
+            "$135^\\circ$",
+            "$60^\\circ$",
+            "$45^\\circ$",
+            "$90^\\circ$"
           ],
           "correctIndex": 2,
-          "explanation": "$\\cos\\theta = \\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{a}||\\vec{b}|} = \\frac{\\sqrt{2}}{2}$, so $\\theta = 45°$. Reading off the supplement $135°$ (wrong sign of the cosine) is the classic slip.",
+          "explanation": "$\\cos\\theta = \\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{a}||\\vec{b}|} = \\frac{\\sqrt{2}}{2}$, so $\\theta = 45^\\circ$. Reading off the supplement $135^\\circ$ (wrong sign of the cosine) is the classic slip.",
           "check": [
             "cos(pi*45/180) == (10)/(sqrt(25)*sqrt(8))"
           ]
@@ -3972,13 +3972,13 @@
           "id": "VM-ang-v04",
           "statement": "Find the angle between $\\vec{a} = (3; 0)$ and $\\vec{b} = (0; 5)$.",
           "options": [
-            "$0°$",
-            "$45°$",
-            "$180°$",
-            "$90°$"
+            "$0^\\circ$",
+            "$45^\\circ$",
+            "$180^\\circ$",
+            "$90^\\circ$"
           ],
           "correctIndex": 3,
-          "explanation": "$\\cos\\theta = \\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{a}||\\vec{b}|} = 0$, so $\\theta = 90°$. A zero dot product means perpendicular — answering $0°$ (parallel) is the classic confusion.",
+          "explanation": "$\\cos\\theta = \\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{a}||\\vec{b}|} = 0$, so $\\theta = 90^\\circ$. A zero dot product means perpendicular — answering $0^\\circ$ (parallel) is the classic confusion.",
           "check": [
             "cos(pi*90/180) == (0)/(sqrt(9)*sqrt(25))"
           ]
@@ -3987,13 +3987,13 @@
           "id": "VM-ang-v05",
           "statement": "Find the angle between $\\vec{a} = (2; 3)$ and $\\vec{b} = (-3; 2)$.",
           "options": [
-            "$90°$",
-            "$0°$",
-            "$45°$",
-            "$180°$"
+            "$90^\\circ$",
+            "$0^\\circ$",
+            "$45^\\circ$",
+            "$180^\\circ$"
           ],
           "correctIndex": 0,
-          "explanation": "$\\cos\\theta = \\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{a}||\\vec{b}|} = 0$, so $\\theta = 90°$. A zero dot product means perpendicular — answering $0°$ (parallel) is the classic confusion.",
+          "explanation": "$\\cos\\theta = \\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{a}||\\vec{b}|} = 0$, so $\\theta = 90^\\circ$. A zero dot product means perpendicular — answering $0^\\circ$ (parallel) is the classic confusion.",
           "check": [
             "cos(pi*90/180) == (0)/(sqrt(13)*sqrt(13))"
           ]
@@ -4002,13 +4002,13 @@
           "id": "VM-ang-v06",
           "statement": "Find the angle between $\\vec{a} = (1; 4)$ and $\\vec{b} = (-4; 1)$.",
           "options": [
-            "$0°$",
-            "$90°$",
-            "$45°$",
-            "$180°$"
+            "$0^\\circ$",
+            "$90^\\circ$",
+            "$45^\\circ$",
+            "$180^\\circ$"
           ],
           "correctIndex": 1,
-          "explanation": "$\\cos\\theta = \\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{a}||\\vec{b}|} = 0$, so $\\theta = 90°$. A zero dot product means perpendicular — answering $0°$ (parallel) is the classic confusion.",
+          "explanation": "$\\cos\\theta = \\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{a}||\\vec{b}|} = 0$, so $\\theta = 90^\\circ$. A zero dot product means perpendicular — answering $0^\\circ$ (parallel) is the classic confusion.",
           "check": [
             "cos(pi*90/180) == (0)/(sqrt(17)*sqrt(17))"
           ]
@@ -4017,13 +4017,13 @@
           "id": "VM-ang-v07",
           "statement": "Find the angle between $\\vec{a} = (1; 2)$ and $\\vec{b} = (2; 4)$.",
           "options": [
-            "$90°$",
-            "$180°$",
-            "$0°$",
-            "$45°$"
+            "$90^\\circ$",
+            "$180^\\circ$",
+            "$0^\\circ$",
+            "$45^\\circ$"
           ],
           "correctIndex": 2,
-          "explanation": "$\\cos\\theta = \\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{a}||\\vec{b}|} = 1$, so $\\theta = 0°$. Answering $180°$ ignores that the scale factor is positive — the classic direction slip.",
+          "explanation": "$\\cos\\theta = \\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{a}||\\vec{b}|} = 1$, so $\\theta = 0^\\circ$. Answering $180^\\circ$ ignores that the scale factor is positive — the classic direction slip.",
           "check": [
             "cos(pi*0/180) == (10)/(sqrt(5)*sqrt(20))"
           ]
@@ -4032,13 +4032,13 @@
           "id": "VM-ang-v08",
           "statement": "Find the angle between $\\vec{a} = (3; 1)$ and $\\vec{b} = (6; 2)$.",
           "options": [
-            "$90°$",
-            "$180°$",
-            "$45°$",
-            "$0°$"
+            "$90^\\circ$",
+            "$180^\\circ$",
+            "$45^\\circ$",
+            "$0^\\circ$"
           ],
           "correctIndex": 3,
-          "explanation": "$\\cos\\theta = \\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{a}||\\vec{b}|} = 1$, so $\\theta = 0°$. Answering $180°$ ignores that the scale factor is positive — the classic direction slip.",
+          "explanation": "$\\cos\\theta = \\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{a}||\\vec{b}|} = 1$, so $\\theta = 0^\\circ$. Answering $180^\\circ$ ignores that the scale factor is positive — the classic direction slip.",
           "check": [
             "cos(pi*0/180) == (20)/(sqrt(10)*sqrt(40))"
           ]
@@ -4047,13 +4047,13 @@
           "id": "VM-ang-v09",
           "statement": "Find the angle between $\\vec{a} = (2; 1)$ and $\\vec{b} = (-4; -2)$.",
           "options": [
-            "$180°$",
-            "$0°$",
-            "$90°$",
-            "$135°$"
+            "$180^\\circ$",
+            "$0^\\circ$",
+            "$90^\\circ$",
+            "$135^\\circ$"
           ],
           "correctIndex": 0,
-          "explanation": "$\\cos\\theta = \\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{a}||\\vec{b}|} = -1$, so $\\theta = 180°$. Answering $0°$ ignores the negative scale factor — the classic direction slip.",
+          "explanation": "$\\cos\\theta = \\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{a}||\\vec{b}|} = -1$, so $\\theta = 180^\\circ$. Answering $0^\\circ$ ignores the negative scale factor — the classic direction slip.",
           "check": [
             "cos(pi*180/180) == (-10)/(sqrt(5)*sqrt(20))"
           ]
@@ -4062,13 +4062,13 @@
           "id": "VM-ang-v10",
           "statement": "Find the angle between $\\vec{a} = (1; 3)$ and $\\vec{b} = (-2; -6)$.",
           "options": [
-            "$0°$",
-            "$180°$",
-            "$90°$",
-            "$135°$"
+            "$0^\\circ$",
+            "$180^\\circ$",
+            "$90^\\circ$",
+            "$135^\\circ$"
           ],
           "correctIndex": 1,
-          "explanation": "$\\cos\\theta = \\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{a}||\\vec{b}|} = -1$, so $\\theta = 180°$. Answering $0°$ ignores the negative scale factor — the classic direction slip.",
+          "explanation": "$\\cos\\theta = \\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{a}||\\vec{b}|} = -1$, so $\\theta = 180^\\circ$. Answering $0^\\circ$ ignores the negative scale factor — the classic direction slip.",
           "check": [
             "cos(pi*180/180) == (-20)/(sqrt(10)*sqrt(40))"
           ]
@@ -4077,13 +4077,13 @@
           "id": "VM-ang-v11",
           "statement": "Find the angle between $\\vec{a} = (3; 0)$ and $\\vec{b} = (-2; 2)$.",
           "options": [
-            "$45°$",
-            "$60°$",
-            "$135°$",
-            "$90°$"
+            "$45^\\circ$",
+            "$60^\\circ$",
+            "$135^\\circ$",
+            "$90^\\circ$"
           ],
           "correctIndex": 2,
-          "explanation": "$\\cos\\theta = \\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{a}||\\vec{b}|} = -\\frac{\\sqrt{2}}{2}$, so $\\theta = 135°$. Reading off the supplement $45°$ (wrong sign of the cosine) is the classic slip.",
+          "explanation": "$\\cos\\theta = \\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{a}||\\vec{b}|} = -\\frac{\\sqrt{2}}{2}$, so $\\theta = 135^\\circ$. Reading off the supplement $45^\\circ$ (wrong sign of the cosine) is the classic slip.",
           "check": [
             "cos(pi*135/180) == (-6)/(sqrt(9)*sqrt(8))"
           ]
@@ -4092,13 +4092,13 @@
           "id": "VM-ang-v12",
           "statement": "Find the angle between $\\vec{a} = (1; 0)$ and $\\vec{b} = (-5; 5)$.",
           "options": [
-            "$45°$",
-            "$60°$",
-            "$90°$",
-            "$135°$"
+            "$45^\\circ$",
+            "$60^\\circ$",
+            "$90^\\circ$",
+            "$135^\\circ$"
           ],
           "correctIndex": 3,
-          "explanation": "$\\cos\\theta = \\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{a}||\\vec{b}|} = -\\frac{\\sqrt{2}}{2}$, so $\\theta = 135°$. Reading off the supplement $45°$ (wrong sign of the cosine) is the classic slip.",
+          "explanation": "$\\cos\\theta = \\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{a}||\\vec{b}|} = -\\frac{\\sqrt{2}}{2}$, so $\\theta = 135^\\circ$. Reading off the supplement $45^\\circ$ (wrong sign of the cosine) is the classic slip.",
           "check": [
             "cos(pi*135/180) == (-5)/(sqrt(1)*sqrt(50))"
           ]
@@ -8212,13 +8212,13 @@
           "id": "VM-tmn-v05",
           "statement": "Which transformation does the matrix $\\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix}$ perform?",
           "options": [
-            "a rotation of $90°$ counter-clockwise about the origin",
+            "a rotation of $90^\\circ$ counter-clockwise about the origin",
             "a reflection in the $x$-axis",
             "a reflection in the $y$-axis",
             "a reflection in the line $y = x$"
           ],
           "correctIndex": 0,
-          "explanation": "Its determinant is $1$, and multiplying by $(1; 0)$ gives $(0; 1)$ — that pins the transformation down as a rotation of $90°$ counter-clockwise about the origin.",
+          "explanation": "Its determinant is $1$, and multiplying by $(1; 0)$ gives $(0; 1)$ — that pins the transformation down as a rotation of $90^\\circ$ counter-clockwise about the origin.",
           "check": [
             "Eq((0)*(0) - (-1)*(1), (1))",
             "Eq((0)*1 + (-1)*0, (0))"
@@ -8229,12 +8229,12 @@
           "statement": "Which transformation does the matrix $\\begin{pmatrix} 0 & 1 \\\\ -1 & 0 \\end{pmatrix}$ perform?",
           "options": [
             "a reflection in the $x$-axis",
-            "a rotation of $270°$ counter-clockwise about the origin",
+            "a rotation of $270^\\circ$ counter-clockwise about the origin",
             "a reflection in the $y$-axis",
             "a reflection in the line $y = x$"
           ],
           "correctIndex": 1,
-          "explanation": "Its determinant is $1$, and multiplying by $(1; 0)$ gives $(0; -1)$ — that pins the transformation down as a rotation of $270°$ counter-clockwise about the origin.",
+          "explanation": "Its determinant is $1$, and multiplying by $(1; 0)$ gives $(0; -1)$ — that pins the transformation down as a rotation of $270^\\circ$ counter-clockwise about the origin.",
           "check": [
             "Eq((0)*(0) - (1)*(-1), (1))",
             "Eq((0)*1 + (1)*0, (0))"
@@ -8443,7 +8443,7 @@
         },
         {
           "id": "VM-tms-v05",
-          "statement": "Which matrix performs a rotation of $90°$ counter-clockwise about the origin?",
+          "statement": "Which matrix performs a rotation of $90^\\circ$ counter-clockwise about the origin?",
           "options": [
             "$\\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix}$",
             "$\\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix}$",
@@ -8459,7 +8459,7 @@
         },
         {
           "id": "VM-tms-v06",
-          "statement": "Which matrix performs a rotation of $270°$ counter-clockwise about the origin?",
+          "statement": "Which matrix performs a rotation of $270^\\circ$ counter-clockwise about the origin?",
           "options": [
             "$\\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix}$",
             "$\\begin{pmatrix} 0 & 1 \\\\ -1 & 0 \\end{pmatrix}$",
@@ -8475,7 +8475,7 @@
         },
         {
           "id": "VM-tms-v07",
-          "statement": "Which matrix performs a rotation of $180°$ about the origin?",
+          "statement": "Which matrix performs a rotation of $180^\\circ$ about the origin?",
           "options": [
             "$\\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix}$",
             "$\\begin{pmatrix} -1 & 0 \\\\ 0 & 1 \\end{pmatrix}$",
@@ -8563,7 +8563,7 @@
             "$\\begin{pmatrix} -2 & 0 \\\\ 0 & -2 \\end{pmatrix}$"
           ],
           "correctIndex": 3,
-          "explanation": "Build it from the two unit points: the ratio is negative, so the figure also turns through $180°$, and those two destinations stand up as the columns of $\\begin{pmatrix} -2 & 0 \\\\ 0 & -2 \\end{pmatrix}$.",
+          "explanation": "Build it from the two unit points: the ratio is negative, so the figure also turns through $180^\\circ$, and those two destinations stand up as the columns of $\\begin{pmatrix} -2 & 0 \\\\ 0 & -2 \\end{pmatrix}$.",
           "check": [
             "Eq((-2)*1 + (0)*0, (-2))",
             "Eq((0)*0 + (-2)*1, (-2))"
@@ -8579,7 +8579,7 @@
             "$\\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}$"
           ],
           "correctIndex": 0,
-          "explanation": "Build it from the two unit points: the ratio is negative, so the figure also turns through $180°$, and those two destinations stand up as the columns of $\\begin{pmatrix} -4 & 0 \\\\ 0 & -4 \\end{pmatrix}$.",
+          "explanation": "Build it from the two unit points: the ratio is negative, so the figure also turns through $180^\\circ$, and those two destinations stand up as the columns of $\\begin{pmatrix} -4 & 0 \\\\ 0 & -4 \\end{pmatrix}$.",
           "check": [
             "Eq((-4)*1 + (0)*0, (-4))",
             "Eq((0)*0 + (-4)*1, (-4))"
@@ -8612,7 +8612,7 @@
       "variants": [
         {
           "id": "VM-tmc-v01",
-          "statement": "A figure undergoes a reflection in the $x$-axis, and then a rotation of $90°$ counter-clockwise about the origin. Which single matrix performs the combined transformation?",
+          "statement": "A figure undergoes a reflection in the $x$-axis, and then a rotation of $90^\\circ$ counter-clockwise about the origin. Which single matrix performs the combined transformation?",
           "options": [
             "$\\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}$",
             "$\\begin{pmatrix} 0 & -1 \\\\ -1 & 0 \\end{pmatrix}$",
@@ -8628,7 +8628,7 @@
         },
         {
           "id": "VM-tmc-v02",
-          "statement": "A figure undergoes a rotation of $90°$ counter-clockwise about the origin, and then a reflection in the $x$-axis. Which single matrix performs the combined transformation?",
+          "statement": "A figure undergoes a rotation of $90^\\circ$ counter-clockwise about the origin, and then a reflection in the $x$-axis. Which single matrix performs the combined transformation?",
           "options": [
             "$\\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}$",
             "$\\begin{pmatrix} 0 & -1 \\\\ -1 & 0 \\end{pmatrix}$",
@@ -8644,7 +8644,7 @@
         },
         {
           "id": "VM-tmc-v03",
-          "statement": "A figure undergoes a reflection in the $y$-axis, and then a rotation of $90°$ counter-clockwise about the origin. Which single matrix performs the combined transformation?",
+          "statement": "A figure undergoes a reflection in the $y$-axis, and then a rotation of $90^\\circ$ counter-clockwise about the origin. Which single matrix performs the combined transformation?",
           "options": [
             "$\\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}$",
             "$\\begin{pmatrix} -1 & -1 \\\\ 1 & 1 \\end{pmatrix}$",
@@ -8660,7 +8660,7 @@
         },
         {
           "id": "VM-tmc-v04",
-          "statement": "A figure undergoes a rotation of $90°$ counter-clockwise about the origin, and then a reflection in the $y$-axis. Which single matrix performs the combined transformation?",
+          "statement": "A figure undergoes a rotation of $90^\\circ$ counter-clockwise about the origin, and then a reflection in the $y$-axis. Which single matrix performs the combined transformation?",
           "options": [
             "$\\begin{pmatrix} 0 & -1 \\\\ -1 & 0 \\end{pmatrix}$",
             "$\\begin{pmatrix} -1 & -1 \\\\ 1 & 1 \\end{pmatrix}$",
@@ -8676,7 +8676,7 @@
         },
         {
           "id": "VM-tmc-v05",
-          "statement": "A figure undergoes a reflection in the line $y = x$, and then a rotation of $90°$ counter-clockwise about the origin. Which single matrix performs the combined transformation?",
+          "statement": "A figure undergoes a reflection in the line $y = x$, and then a rotation of $90^\\circ$ counter-clockwise about the origin. Which single matrix performs the combined transformation?",
           "options": [
             "$\\begin{pmatrix} -1 & 0 \\\\ 0 & 1 \\end{pmatrix}$",
             "$\\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix}$",
@@ -8692,7 +8692,7 @@
         },
         {
           "id": "VM-tmc-v06",
-          "statement": "A figure undergoes a rotation of $90°$ counter-clockwise about the origin, and then a reflection in the line $y = x$. Which single matrix performs the combined transformation?",
+          "statement": "A figure undergoes a rotation of $90^\\circ$ counter-clockwise about the origin, and then a reflection in the line $y = x$. Which single matrix performs the combined transformation?",
           "options": [
             "$\\begin{pmatrix} -1 & 0 \\\\ 0 & 1 \\end{pmatrix}$",
             "$\\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix}$",
@@ -8708,7 +8708,7 @@
         },
         {
           "id": "VM-tmc-v07",
-          "statement": "A figure undergoes a reflection in the $x$-axis, and then a rotation of $270°$ counter-clockwise about the origin. Which single matrix performs the combined transformation?",
+          "statement": "A figure undergoes a reflection in the $x$-axis, and then a rotation of $270^\\circ$ counter-clockwise about the origin. Which single matrix performs the combined transformation?",
           "options": [
             "$\\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}$",
             "$\\begin{pmatrix} 1 & 1 \\\\ -1 & -1 \\end{pmatrix}$",
@@ -8724,7 +8724,7 @@
         },
         {
           "id": "VM-tmc-v08",
-          "statement": "A figure undergoes a rotation of $270°$ counter-clockwise about the origin, and then a reflection in the $x$-axis. Which single matrix performs the combined transformation?",
+          "statement": "A figure undergoes a rotation of $270^\\circ$ counter-clockwise about the origin, and then a reflection in the $x$-axis. Which single matrix performs the combined transformation?",
           "options": [
             "$\\begin{pmatrix} 0 & -1 \\\\ -1 & 0 \\end{pmatrix}$",
             "$\\begin{pmatrix} 1 & 1 \\\\ -1 & -1 \\end{pmatrix}$",
@@ -8740,7 +8740,7 @@
         },
         {
           "id": "VM-tmc-v09",
-          "statement": "A figure undergoes a reflection in the line $y = -x$, and then a rotation of $90°$ counter-clockwise about the origin. Which single matrix performs the combined transformation?",
+          "statement": "A figure undergoes a reflection in the line $y = -x$, and then a rotation of $90^\\circ$ counter-clockwise about the origin. Which single matrix performs the combined transformation?",
           "options": [
             "$\\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix}$",
             "$\\begin{pmatrix} -1 & 0 \\\\ 0 & 1 \\end{pmatrix}$",
@@ -8756,7 +8756,7 @@
         },
         {
           "id": "VM-tmc-v10",
-          "statement": "A figure undergoes a rotation of $90°$ counter-clockwise about the origin, and then a reflection in the line $y = -x$. Which single matrix performs the combined transformation?",
+          "statement": "A figure undergoes a rotation of $90^\\circ$ counter-clockwise about the origin, and then a reflection in the line $y = -x$. Which single matrix performs the combined transformation?",
           "options": [
             "$\\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix}$",
             "$\\begin{pmatrix} -1 & 0 \\\\ 0 & 1 \\end{pmatrix}$",
@@ -8772,7 +8772,7 @@
         },
         {
           "id": "VM-tmc-v11",
-          "statement": "A figure undergoes a reflection in the $y$-axis, and then a rotation of $270°$ counter-clockwise about the origin. Which single matrix performs the combined transformation?",
+          "statement": "A figure undergoes a reflection in the $y$-axis, and then a rotation of $270^\\circ$ counter-clockwise about the origin. Which single matrix performs the combined transformation?",
           "options": [
             "$\\begin{pmatrix} 0 & -1 \\\\ -1 & 0 \\end{pmatrix}$",
             "$\\begin{pmatrix} -1 & 1 \\\\ -1 & 1 \\end{pmatrix}$",
@@ -8788,7 +8788,7 @@
         },
         {
           "id": "VM-tmc-v12",
-          "statement": "A figure undergoes a rotation of $270°$ counter-clockwise about the origin, and then a reflection in the $y$-axis. Which single matrix performs the combined transformation?",
+          "statement": "A figure undergoes a rotation of $270^\\circ$ counter-clockwise about the origin, and then a reflection in the $y$-axis. Which single matrix performs the combined transformation?",
           "options": [
             "$\\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}$",
             "$\\begin{pmatrix} -1 & 1 \\\\ -1 & 1 \\end{pmatrix}$",
@@ -8804,7 +8804,7 @@
         },
         {
           "id": "VM-tmc-v13",
-          "statement": "A figure undergoes a reflection in the line $y = x$, and then a rotation of $270°$ counter-clockwise about the origin. Which single matrix performs the combined transformation?",
+          "statement": "A figure undergoes a reflection in the line $y = x$, and then a rotation of $270^\\circ$ counter-clockwise about the origin. Which single matrix performs the combined transformation?",
           "options": [
             "$\\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix}$",
             "$\\begin{pmatrix} -1 & 0 \\\\ 0 & 1 \\end{pmatrix}$",
@@ -8820,7 +8820,7 @@
         },
         {
           "id": "VM-tmc-v14",
-          "statement": "A figure undergoes a rotation of $270°$ counter-clockwise about the origin, and then a reflection in the line $y = x$. Which single matrix performs the combined transformation?",
+          "statement": "A figure undergoes a rotation of $270^\\circ$ counter-clockwise about the origin, and then a reflection in the line $y = x$. Which single matrix performs the combined transformation?",
           "options": [
             "$\\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix}$",
             "$\\begin{pmatrix} -1 & 0 \\\\ 0 & 1 \\end{pmatrix}$",
