@@ -246,7 +246,7 @@ def _(f, t, guess, v, lin_, nxt, r, chk):
              m(v), [(m(guess), "guess", ("Эхний гурван гишүүнээр дүрмийг тогтоож болохгүй. Томьёонд орлуулна.", "Three terms do not settle the rule. Use the formula.")),
                     (m(lin_), "guess", ("Сүүлийн ялгаврыг давтан нэмжээ. Ялгавар тогтмол биш.", "The last difference was added again. The difference is not constant.")),
                     (m(nxt), "position", term_is(5))],
-             (f"$n = 4$ орлуулбал $a_4 = {v}$. Эхний гурван гишүүн геометр прогресстой санамсаргүй давхцжээ.", f"Putting $n = 4$ gives $a_4 = {v}$. The first three terms only happen to match a geometric sequence."),
+             (f"$n = 4$ орлуулбал $a_4 = {v}$. Эхний гурван гишүүн геометр прогресстэй санамсаргүй давхцжээ.", f"Putting $n = 4$ gives $a_4 = {v}$. The first three terms only happen to match a geometric sequence."),
              ("Томьёонд $n = 4$ орлуулаарай.", "Put $n = 4$ into the formula."), [f"Eq({chk}, {v})"])
 
 
@@ -395,7 +395,7 @@ def _(f, t, a):
     no = {AR: (f"Ялгавар тогтмол биш: эхлээд ${d1}$, дараа нь ${d2}$.", f"The difference is not constant: first ${d1}$, then ${d2}$."),
           GE: (f"Харьцаа тогтмол биш: эхлээд ${r1}$, дараа нь ${r2}$.", f"The ratio is not constant: first ${r1}$, then ${r2}$."),
           NE: ("Эхний гурван гишүүнийг бичиж, ялгавар ба харьцааг шалгаарай.", "Write three terms and check the differences and the ratios."),
-          BO: ("Ялгавар ба харьцаа зэрэг тогтмол биш. Эхний гурван гишүүнийг бичиж шалгаарай.", "The difference and the ratio are not both constant. Write three terms to check.")}
+          BO: ("Хоёулаа гэвэл ялгавар ч, харьцаа ч тогтмол байх ёстой. Эхний гурван гишүүнийг бичиж шалгаарай.", "For both, the difference and the ratio must each be constant. Write three terms to check.")}
     end = {GE: (f"Харьцаа нь тогтмол ${r1}$.", f"The ratio is always ${r1}$."), AR: (f"Ялгавар нь тогтмол ${d1}$.", f"The difference is always ${d1}$."),
            NE: (f"Ялгавар нь ${d1}$ ба ${d2}$, харьцаа нь ${r1}$ ба ${r2}$. Аль нь ч тогтмол биш.", f"The differences are ${d1}$ and ${d2}$, the ratios ${r1}$ and ${r2}$. Neither is constant.")}[a]
     return P(f"$a_n = {f}$ дараалал арифметик прогресс үү, геометр прогресс үү, хоёулаа юу, эсвэл аль нь ч биш үү?", f"Is the sequence $a_n = {f}$ arithmetic, geometric, both or neither?",
@@ -821,7 +821,7 @@ def _(a, b):
     A5, B5 = ap(a[0], d, 5), gp(b[0], r, 5)
     t = table(["$n$", "$1$", "$2$", "$3$"], [["$a_n$"] + [f"${x}$" for x in a], ["$b_n$"] + [f"${x}$" for x in b]])
     return P("Хүснэгтэд арифметик прогресс $a_n$ ба геометр прогресс $b_n$-ийн эхний гурван гишүүнийг өгчээ. $b_5 - a_5$ ялгаврыг олоорой." + t, "The table shows the first three terms of an arithmetic sequence $a_n$ and a geometric sequence $b_n$. Find $b_5 - a_5$." + t,
-             m(B5 - A5), [(m(gp(b[0], r, 4) - ap(a[0], d, 4)), "position", ("Энэ нь дөрөв дэх гишүүдийн ялгавар.", "That is the difference of the fourth terms.")), (m(b[2] + 2 * (b[2] - b[1]) - A5), "arith-geo", ("$b_n$ дараалалд сүүлийн ялгаврыг давтан нэмжээ. Геометр прогрессод харьцаа тогтмол.", "The last difference was added again in $b_n$. In a geometric sequence the ratio is constant.")),
+             m(B5 - A5), [(m(gp(b[0], r, 4) - ap(a[0], d, 4)), "position", ("Энэ нь дөрөв дэх гишүүдийн ялгавар.", "That is the difference of the fourth terms.")), (m(b[2] + 2 * (b[2] - b[1]) - A5), "arith-geo", ("$b_n$ дараалалд сүүлийн ялгаврыг давтан нэмжээ. Геометр прогресст харьцаа тогтмол.", "The last difference was added again in $b_n$. In a geometric sequence the ratio is constant.")),
                          (m(A5 - B5), "sign", ("Ялгаврыг эсрэгээр авчээ.", "The subtraction is the wrong way round."))],
              (f"$d = {d}$, $a_5 = {rat(A5)}$. $r = {rat(r)}$, $b_5 = {rat(B5)}$. $b_5 - a_5 = {rat(B5-A5)}$.",) * 2, ("Эхлээд $d$ ба $r$-ийг олоорой.", "Find $d$ and $r$ first."), [f"Eq({b[0]}*({S(r)})**4-({a[0]}+4*{d}), {S(B5-A5)})"])
 
@@ -837,15 +837,15 @@ def _(d, r):
              (f"{s} мг.", f"{s} mg."), ("Өмнөх тун бүрээс одоо хэдий хэмжээ үлдсэнийг тусад нь бичээрэй.", "Write down separately how much is left of each earlier dose."), [f"Eq({S(v)}, {d}+{S(r)}*{S(v)})"])
 
 
-CLOCK = ("Ханын цаг цаг бүрийн эхэнд цагийн тоогоор дуугарна: $1$ цагт нэг удаа, $12$ цагт арван хоёр удаа.", "A wall clock strikes the number of the hour: once at $1$ o'clock and twelve times at $12$ o'clock.")
+CLOCK = ("Ханын цаг нь бүтэн цаг болох бүрд цагийн тоогоор дуугарна: $1$ цагт нэг удаа, $12$ цагт арван хоёр удаа.", "A wall clock strikes the number of the hour: once at $1$ o'clock and twelve times at $12$ o'clock.")
 
 
 @H_.kind("multi-step", 2, [
     ("Нэг хоногт нийт хэдэн удаа дуугарах вэ?", "How many times does it strike in a whole day?", 156,
      [(78, "Нэг хоногт цагийн зүү хоёр бүтэн эргэнэ.", "In a day the hour hand goes round twice."), (300, "Цаг $24$ хүртэл тоолохгүй. $12$ цагийн дараа дахин нэгээс эхэлнэ.", "The clock does not count up to $24$. After $12$ it starts from one again."), (144, "$1$-ээс $12$ хүртэлх тоонуудын нийлбэр $12 \\cdot 6$ биш, $\\frac{12 \\cdot 13}{2}$.", "The numbers from $1$ to $12$ add up to $\\frac{12 \\cdot 13}{2}$, not $12 \\cdot 6$.")],
      "2 \\cdot \\frac{12 \\cdot 13}{2} = 156", ["Eq(12*13, 156)"]),
-    ("Мөн хагас цаг бүрд нэг удаа дуугарна. Нэг хоногт нийт хэдэн удаа дуугарах вэ?", "It also strikes once at every half hour. How many times does it strike in a whole day?", 180,
-     [(156, "Хагас цагийн дууг нэмээгүй байна.", "The half-hour strikes were not added."), (168, "Хагас цагийн дуу хоногт $12$ биш, $24$ удаа гарна.", "There are $24$ half-hour strikes in a day, not $12$."), (90, "Энэ нь хагас хоногийн тоо.", "That is the number in half a day.")],
+    ("Мөн цаг бүрийн $30$ минутад нэг удаа дуугарна. Нэг хоногт нийт хэдэн удаа дуугарах вэ?", "It also strikes once at $30$ minutes past every hour. How many times does it strike in a whole day?", 180,
+     [(156, "Цаг бүрийн $30$ минутад гарах дууг нэмээгүй байна.", "The strikes at $30$ minutes past the hour were not added."), (168, "Цаг бүрийн $30$ минутын дуу хоногт $12$ биш, $24$ удаа гарна.", "There are $24$ strikes at $30$ minutes past the hour in a day, not $12$."), (90, "Энэ нь хагас хоногийн тоо.", "That is the number in half a day.")],
      "2 \\cdot \\frac{12 \\cdot 13}{2} + 24 = 180", ["Eq(12*13+24, 180)"]),
     ("Өглөөний $9$ цагаас оройн $5$ цаг хүртэл захын хоёр цагийг оруулаад нийт хэдэн удаа дуугарах вэ?", "How many times does it strike from $9$ in the morning to $5$ in the afternoon, counting both of these hours?", 57,
      [(117, "$12$ цагийн дараа тоо дахин нэгээс эхэлнэ.", "After $12$ o'clock the count starts from one again."), (42, "Үдээс хойших цагуудыг нэмээгүй байна.", "The afternoon hours were not added."), (15, "Өглөөний $9$ цагаас $12$ цаг хүртэлх дууг нэмээгүй байна.", "The strikes from $9$ to $12$ o'clock were not added.")],
@@ -996,7 +996,7 @@ def _(b, d, w1, w2):
 @I_.kind("multi-step", 3, [("4 \\cdot 8^{n-1}", "\\log_2", 2, 4, 8, "2", 3, "5"), ("100 \\cdot \\left(\\frac{1}{10}\\right)^{n-1}", "\\log", 10, 100, Q(1, 10), "2", -1, "1"), ("5 \\cdot 9^{n-1}", "\\log_3", 3, 5, 9, "\\log_3 5", 2, "\\log_3 5 + 2")])
 def _(f, L, bs, a, r, l1, d, l2):
     s = f"$b_n = {L} {a} + (n - 1) \\cdot {L} {rat(r)}$. "
-    return P(f"$a_n = {f}$ геометр прогрессоос $b_n = {L} a_n$ дарааллыг байгуулахад арифметик прогресс гарна. $b_n$ прогрессийн ялгаврыг олоорой.", f"From the geometric sequence $a_n = {f}$ we make the sequence $b_n = {L} a_n$. It turns out to be arithmetic. Find the difference of $b_n$.",
+    return P(f"$a_n = {f}$ геометр прогрессээс $b_n = {L} a_n$ дарааллыг байгуулахад арифметик прогресс гарна. $b_n$ прогрессийн ялгаврыг олоорой.", f"From the geometric sequence $a_n = {f}$ we make the sequence $b_n = {L} a_n$. It turns out to be arithmetic. Find the difference of $b_n$.",
              m(d), [(m(r), "ratio", ("Энэ нь $a_n$ прогрессийн харьцаа. Логарифмыг нь авна.", "That is the ratio of $a_n$. Take its logarithm.")), (m(l1), "value", ("Энэ нь $b_1$ гишүүн.", "That is the term $b_1$.")), (m(l2), "value", ("Энэ нь $b_2$ гишүүн.", "That is the term $b_2$."))],
              (s + f"Ялгавар нь ${L} {rat(r)} = {d}$.", s + f"The difference is ${L} {rat(r)} = {d}$."), ("Үржвэр ба зэргийн логарифмын чанарыг хэрэглээрэй.", "Use the laws for the logarithm of a product and of a power."), [f"Eq({bs}**({d}), {S(r)})"])
 
