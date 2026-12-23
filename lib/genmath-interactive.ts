@@ -111,8 +111,25 @@ export interface FigureGroupSpec {
   label: string;
   glyph?: string;
 }
+/** A static coordinate grid (components/genmath/interactive/PlaneView). */
+export interface PlaneSpec {
+  x: [number, number];
+  y: [number, number];
+  xStep?: number;
+  yStep?: number;
+  /** A data plot: axes at the left and bottom with names, not through 0. */
+  data?: boolean;
+  xLabel?: string;
+  yLabel?: string;
+  /** y = mx + b, clipped to the grid. */
+  lines?: { m: number; b: number; label?: string; dashed?: boolean }[];
+  /** [x, y] or [x, y, "A"]. */
+  points?: [number, number, string?][];
+  /** Joined-up points: a graph that is not one straight line. */
+  paths?: [number, number][][];
+}
 export interface FigureSpec {
-  mode: "groups" | "partToPart" | "partToWhole" | "cross" | "compareMix" | "fractionBar" | "decimalGrid" | "numberLine" | "decimalColumn" | "decimalArea" | "divideChain" | "percentBar" | "percentChange" | "percentChangeFinder" | "integerLine" | "integerAdd" | "geo" | "barChart" | "pictograph" | "lineGraph" | "clockFace";
+  mode: "groups" | "partToPart" | "partToWhole" | "cross" | "compareMix" | "fractionBar" | "decimalGrid" | "numberLine" | "decimalColumn" | "decimalArea" | "divideChain" | "percentBar" | "percentChange" | "percentChangeFinder" | "integerLine" | "integerAdd" | "geo" | "barChart" | "pictograph" | "lineGraph" | "clockFace" | "plane";
   groups?: FigureGroupSpec[];
   highlightIndex?: number; // the highlighted "part" in partToWhole (default 0)
   // "cross" — a cross-multiply diagram for a:b vs c:d (draws the two diagonals + products).
@@ -185,6 +202,8 @@ export interface FigureSpec {
     label?: string;
     untilLabel?: string;
   };
+  // "plane" — a coordinate grid with lines, points or a scatter plot.
+  plane?: PlaneSpec;
   // "pictograph" — rows of repeated symbols with a key ("⚫ = 2 books").
   // Half-symbols are real pictograph vocabulary, so value may be a
   // half-multiple of the key (e.g. key 2, value 5 → 2½ symbols).

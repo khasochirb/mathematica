@@ -10,6 +10,8 @@ export type BankPart = {
   form: BankForm;
   /** Variant indices in the order they are listed: A1 is order[0]. */
   order: number[];
+  /** Different kinds of problem in the part, when it is authored by kind. */
+  kinds?: number;
 };
 
 // Deterministic (SSR-safe) but well-spread pick: stride through the variant
@@ -33,6 +35,7 @@ export function bankParts(topic: BankTopic, unitId: string): BankPart[] {
     .map((form, i) => ({
       letter: partLetter(i),
       form,
+      kinds: form.variants[0]?.kind ? new Set(form.variants.map((v) => v.kind)).size : undefined,
       // An authored part climbs from its first problem to its last.
       order: form.variants.map((_, k) => (form.part ? k : spreadIndex(k, form.variants.length))),
     }));

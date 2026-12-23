@@ -126,7 +126,7 @@ const FIRST = 12;
 function PartBlock({ part, topic, userId, mn }: { part: BankPart; topic: BankTopic; userId?: string | null; mn: boolean }) {
   const [all, setAll] = useState(false);
   const { form, letter, order } = part;
-  const shown = all ? order : order.slice(0, FIRST);
+  const shown = all ? order : order.slice(0, part.kinds ?? FIRST);
   const challenge = form.part === "Challenge";
   return (
     <section className="mt-6">

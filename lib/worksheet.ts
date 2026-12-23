@@ -97,6 +97,40 @@ function shuffle<T>(xs: T[], r: () => number): T[] {
 const partRank = (f: BankForm) => (f.part === "Challenge" ? "~" : f.part ?? "");
 
 /**
+ * Slots for a part authored by kind: a sheet meets as many different kinds as
+ * it has problems, in the part's own order, and other sheets get the same
+ * kinds with other numbers. A kind comes back only when they have run out.
+ */
+function kindSlots(form: BankForm, pool: number[], n: number, sheets: number, r: () => number) {
+  const kindOf = (vi: number) => form.variants[vi].kind!;
+  const kinds = Array.from(new Set(pool.map(kindOf)));
+  const left = new Map(kinds.map((k) => [k, shuffle(pool.filter((vi) => kindOf(vi) === k), r)]));
+  const chosen = new Map<string, number[]>(kinds.map((k) => [k, []]));
+  let need = n * sheets;
+  while (need > 0) {
+    for (const k of shuffle(kinds, r)) {
+      const take = left.get(k)!.splice(0, Math.min(need, sheets));
+      chosen.get(k)!.push(...take);
+      need -= take.length;
+    }
+  }
+  const run = kinds.flatMap((k) => chosen.get(k)!);
+  const has = Array.from({ length: sheets }, () => new Set<string>());
+  return Array.from({ length: n }, (_, k) => {
+    const group: number[] = [];
+    const cands = run.slice(k * sheets, (k + 1) * sheets);
+    // Sheets that already hold one of these kinds choose first.
+    const clash = (i: number) => cands.filter((vi) => has[i].has(kindOf(vi))).length;
+    for (const i of shuffle(has.map((_s, j) => j), r).sort((a, b) => clash(b) - clash(a))) {
+      const at = Math.max(0, cands.findIndex((vi) => !has[i].has(kindOf(vi))));
+      [group[i]] = cands.splice(at, 1);
+      has[i].add(kindOf(group[i]));
+    }
+    return { form, k, group };
+  });
+}
+
+/**
  * Sheets 0..sheets-1 of a set. Null when the pool cannot fill them without
  * repeating a problem (the dialog never offers that; the API refuses it).
  */
@@ -120,6 +154,11 @@ export function pickSheets(topic: BankTopic, unitIds: string[], count: number, s
   const share = new Map<BankForm, number>();
   const at = queues.map(() => 0);
   const room = (f: BankForm) => Math.floor(pools.get(f)!.length / sheets) - (share.get(f) ?? 0) > 0;
+  // A part authored by kind gives each kind once before any part repeats one
+  // (so a sheet has three challenge problems, not seven).
+  const kindCount = (f: BankForm) => (f.variants[0]?.kind ? new Set(pools.get(f)!.map((vi) => f.variants[vi].kind)).size : Infinity);
+  const fresh = (f: BankForm) => (share.get(f) ?? 0) < kindCount(f);
+  let repeats = false;
   let left = count;
   while (left > 0) {
     let dealt = false;
@@ -128,14 +167,17 @@ export function pickSheets(topic: BankTopic, unitIds: string[], count: number, s
       const q = queues[u];
       for (let tries = 0; tries < q.length; tries++) {
         const f = q[at[u]++ % q.length];
-        if (!room(f)) continue;
+        if (!room(f) || (!repeats && !fresh(f))) continue;
         share.set(f, (share.get(f) ?? 0) + 1);
         left--;
         dealt = true;
         break;
       }
     }
-    if (!dealt) return null;
+    if (!dealt) {
+      if (repeats) return null;
+      repeats = true;
+    }
   }
 
   // Per type: `slots` groups of `sheets` problems, one problem per sheet.
@@ -146,6 +188,10 @@ export function pickSheets(topic: BankTopic, unitIds: string[], count: number, s
       if (!n) continue;
       const pool = pools.get(form)!;
       let chosen: number[];
+      if (form.variants[0]?.kind) {
+        slots.push(...kindSlots(form, pool, n, sheets, r));
+        continue;
+      }
       if (form.part) {
         // A lettered part climbs from its first problem to its last. Take a
         // spread of the climb and give neighbours to different sheets, so
@@ -180,7 +226,9 @@ export function similarVariant(form: BankForm, idx: number, rand: () => number =
   if (others.length === 0) return idx;
   const cur = form.variants[idx];
   let pool = others;
-  if (form.part) {
+  const twins = cur.kind ? others.filter((i) => form.variants[i].kind === cur.kind) : [];
+  if (twins.length) pool = twins;
+  else if (form.part) {
     const gap = (i: number) =>
       Math.abs((form.variants[i].difficulty ?? 3) - (cur.difficulty ?? 3)) + (form.variants[i].type === cur.type ? 0 : 1);
     pool = [...others].sort((a, b) => gap(a) - gap(b) || Math.abs(a - idx) - Math.abs(b - idx)).slice(0, 4);

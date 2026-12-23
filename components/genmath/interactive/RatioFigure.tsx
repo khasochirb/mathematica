@@ -16,6 +16,7 @@ import GeoDiagram from "@/components/genmath/interactive/GeoDiagram";
 import BarChartView from "@/components/genmath/interactive/BarChartView";
 import PictographView from "@/components/genmath/interactive/PictographView";
 import LineGraphView from "@/components/genmath/interactive/LineGraphView";
+import PlaneView from "@/components/genmath/interactive/PlaneView";
 import ClockFaceView from "@/components/genmath/interactive/ClockFaceView";
 
 function Token({ color }: { color: string }) {
@@ -160,6 +161,9 @@ export default function RatioFigure({ figure }: { figure: FigureSpec }) {
   }
   if (mode === "lineGraph" && figure.lineGraph) {
     return <LineGraphView spec={figure.lineGraph} />;
+  }
+  if (mode === "plane" && figure.plane) {
+    return <PlaneView spec={figure.plane} />;
   }
   if (mode === "clockFace" && figure.clockFace) {
     return <ClockFaceView spec={figure.clockFace} />;

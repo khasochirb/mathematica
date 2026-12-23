@@ -50,6 +50,9 @@ export type BankVariant = {
   /** direct / reverse / multi-step / figure / recall / compare / explain /
    *  find-the-mistake / modelling / open / stripped-drill */
   type?: string;
+  /** The kind of problem inside its part. Variants sharing a kind are the same
+   *  problem with other numbers; a part lists every kind before repeating one. */
+  kind?: string;
   /** Seed difficulty 1–5, rising through its part. */
   difficulty?: number;
   /** Aligned with options: the misconception tag each wrong option targets. */

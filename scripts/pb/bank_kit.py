@@ -1,0 +1,270 @@
+# -*- coding: utf-8 -*-
+"""Authoring kit for banks written by KIND (Khas, 23 Dec 2026: richer problems).
+
+A part holds about eight different kinds of problem. A kind is written once, as
+a function of its numbers, Mongolian and English side by side, and called with
+three or more sets of numbers. The part then lists every kind before any kind
+comes back with new numbers, so a page never shows twelve copies of one
+sentence, and there are still enough problems for six different PDFs.
+
+    A = Part("A", 1, title=(mn, en), note=(mn, en), skill=(mn, en), method=(mn, en))
+
+    @A.kind("reverse", 2, [(5, 25), (6, 36), (9, 81)])
+    def _(a, sq):
+        return P(f"...", f"...",              # the problem, Mongolian first
+                 f"${a}$",                    # the answer: maths, or a (mn, en) pair
+                 [(f"${sq}$", "squared-not-rooted"), ...],   # at least 3 wrong ones
+                 (f"...", f"..."),            # short working
+                 (f"...", f"..."),            # one hint
+                 [f"Eq({a}**2, {sq})"],       # sympy; every one must be True
+                 fig=plane(...))
+
+A wrong option is (text, tag) or (text, tag, (mn, en)); without its own
+sentence it takes WHY[tag]. Give four or five: ones that coincide with the
+answer or each other for some set of numbers are dropped, the first three stay.
+The problem must read without its options: practice never shows them.
+"""
+import json
+import os
+import re
+
+import sympy as sp
+
+from tidy import tidy_variant
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+MATH = re.compile(r"\$\$[^$]+\$\$|\$[^$]+\$")
+CYR = re.compile("[А-Яа-яӨөҮүЁё]")
+
+WHY = {}  # tag -> (mn, en); each unit module adds its own
+
+
+def P(mn, en, ans, wrong, why, hint, check, fig=None):
+    return dict(st=(mn, en), ans=ans, wrong=wrong, why=why, hint=hint, check=check, fig=fig)
+
+
+class Part:
+    def __init__(self, letter, level, title, note, skill, method):
+        self.letter, self.level, self.title, self.note, self.skill, self.method = letter, level, title, note, skill, method
+        self.kinds = []
+        assert "$" not in "".join(title), title  # headings print as plain text
+
+    def kind(self, type, difficulty, sets):
+        assert len(sets) >= 3 or self.letter == "Challenge", (self.letter, len(self.kinds) + 1)
+
+        def add(fn):
+            self.kinds.append((type, difficulty, [s if isinstance(s, tuple) else (s,) for s in sets], fn))
+            return fn
+        return add
+
+
+# --- LaTeX -----------------------------------------------------------------
+def F(a, b):
+    return "\\frac{%s}{%s}" % (a, b)
+
+
+def R(x, n=2):
+    return "\\sqrt{%s}" % x if n == 2 else "\\sqrt[%s]{%s}" % (n, x)
+
+
+def big(n):
+    """12000 -> 12\\,000 (use inside $…$)."""
+    s = f"{abs(int(n)):,}".replace(",", "\\,") if abs(int(n)) >= 10000 else str(abs(int(n)))
+    return ("-" if n < 0 else "") + s
+
+
+def rat(v):
+    v = sp.Rational(v)
+    return str(v.p) if v.q == 1 else ("-" if v < 0 else "") + F(abs(v.p), v.q)
+
+
+def sg(b):
+    """A signed term after an expression: sg(-4) -> '- 4', sg(4) -> '+ 4'."""
+    return f"{'-' if sp.Rational(b) < 0 else '+'} {rat(abs(sp.Rational(b)))}"
+
+
+def par(v):
+    """A substituted number: brackets only when negative."""
+    return f"({rat(v)})" if sp.Rational(v) < 0 else rat(v)
+
+
+def lin(m, b, x="x"):
+    """mx + b as a textbook prints it."""
+    m, b = sp.Rational(m), sp.Rational(b)
+    t = "" if m == 0 else (x if m == 1 else "-" + x if m == -1 else rat(m) + x)
+    if b == 0:
+        return t or "0"
+    return rat(b) if not t else f"{t} {'-' if b < 0 else '+'} {rat(abs(b))}"
+
+
+def table(head, rows):
+    """A table that stands on its own lines inside a statement."""
+    line = lambda r: "| " + " | ".join(r) + " |"
+    return "\n\n" + "\n".join([line(head), line(["---"] * len(head)), *[line(r) for r in rows]]) + "\n\n"
+
+
+# --- figures ---------------------------------------------------------------
+def plane(x=(-6, 6), y=(-6, 6), **kw):
+    """A coordinate grid: lines=[(m, b) or (m, b, "k")], points=[(x, y) or (x, y, "A")], paths=[[(x, y), …]]."""
+    lines = [dict(m=float(l[0]), b=float(l[1]), **({"label": l[2]} if len(l) > 2 else {})) for l in kw.pop("lines", [])]
+    spec = {"x": list(x), "y": list(y), **({"lines": lines} if lines else {}),
+            **{k: [list(p) if k == "points" else [list(q) for q in p] for p in kw.pop(k)] for k in ("points", "paths") if k in kw}, **kw}
+    return {"mode": "plane", "plane": spec}
+
+
+def scatter(points, x, y, xl, yl, xStep, yStep, lines=()):
+    """A scatter plot; xl and yl are (mn, en). Returns the (mn, en) pair of figures."""
+    return tuple(plane(x=x, y=y, points=points, data=True, xStep=xStep, yStep=yStep, xLabel=xl[k], yLabel=yl[k], lines=list(lines)) for k in (0, 1))
+
+
+# --- realise ---------------------------------------------------------------
+def _pair(t):
+    return t if isinstance(t, tuple) else (t, t)
+
+
+def _norm(m):
+    return re.sub(r"\\text\{[^{}]*\}", "TEXT", m)
+
+
+def _maths(s):
+    return sorted(_norm(x) for x in MATH.findall(s))
+
+
+def _digits(s):
+    return sorted(re.findall(r"\d+(?:[.,]\d+)?", MATH.sub(" ", s)))
+
+
+def _once(t):
+    """'= \\frac{4}{3} = \\frac{4}{3}' says the same thing twice."""
+    def one(m):
+        parts = m.group(0).strip("$").split(" = ")
+        return "$" + " = ".join(x for i, x in enumerate(parts) if i == 0 or x != parts[i - 1]) + "$"
+    return MATH.sub(one, t)
+
+
+def _realise(vid, i, kind, type, difficulty, p, skill):
+    ans = _pair(p["ans"])
+    opts, seen = [], {ans[0], ans[1]}
+    for w in p["wrong"]:
+        text = _pair(w[0])
+        if text[0] in seen or text[1] in seen:
+            continue
+        seen.update(text)
+        opts.append((text, w[1], w[2] if len(w) > 2 else WHY[w[1]]))
+    assert len(opts) >= 3, (vid, "needs three wrong options that differ", ans, [o[0] for o in opts])
+    opts = opts[:3]
+    pos = i % 4
+    opts.insert(pos, (ans, None, None))
+    for s in p["check"]:
+        ok = sp.sympify(s)
+        assert ok is True or ok == sp.true, (vid, s, ok)
+    assert p["check"], vid
+    out = []
+    for k in (0, 1):
+        r = {"id": vid, "statement": p["st"][k], "options": [o[0][k] for o in opts], "correctIndex": pos,
+             "explanation": _once(p["why"][k]), "hints": [p["hint"][k]], "whyWrong": [None if o[2] is None else o[2][k] for o in opts]}
+        fig = p["fig"]
+        if fig:
+            r["figure"] = fig[k] if isinstance(fig, tuple) else fig
+        if k == 1:
+            r.update(check=p["check"], misconceptions=[o[1] for o in opts], type=type, kind=kind, difficulty=difficulty,
+                     skills=[skill], printOpen=True)
+        tidy_variant(r, vid)
+        assert len(set(r["options"])) == 4, (vid, r["options"])
+        for t in [r["statement"], r["explanation"], *r["options"], *r["hints"], *[w for w in r["whyWrong"] if w]]:
+            assert t.count("$") % 2 == 0, (vid, t)
+            assert "—" not in t and "–" not in t, (vid, t)
+            if k == 1:
+                assert not CYR.search(t), (vid, "Cyrillic in English", t)
+            else:
+                assert not re.search(r"\b[A-Za-z]{3,}\b", MATH.sub(" ", t)), (vid, "English in Mongolian", t)
+                assert not any(CYR.search(re.sub(r"\\text\{[^{}]*\}", "", m)) for m in MATH.findall(t)), (vid, t)
+        out.append(r)
+    mn, en = out
+    assert _maths(mn["statement"]) == _maths(en["statement"]), (vid, "statement maths", mn["statement"], en["statement"])
+    assert _digits(mn["statement"]) == _digits(en["statement"]), (vid, "statement numbers", mn["statement"], en["statement"])
+    lost = {_norm(x) for x in MATH.findall(en["explanation"])} - {_norm(x) for x in MATH.findall(mn["explanation"])}
+    assert not lost, (vid, "explanation maths", lost)
+    for a, b in zip(mn["options"], en["options"]):
+        assert _maths(a) == _maths(b), (vid, a, b)
+    return mn, en
+
+
+def type_name(e):
+    return e.__class__.__name__
+
+
+def build_unit(course, mod):
+    """Replace a unit's forms in data/problembank/<course>.json and write its Mongolian table."""
+    unit, prefix = mod.UNIT, mod.PREFIX
+    bank_path = os.path.join(ROOT, "data", "problembank", f"{course}.json")
+    bank = json.load(open(bank_path, encoding="utf-8"))
+    forms, table_ = [], {"unit": {"title": mod.TITLE[0], "blurb": mod.BLURB[0],
+                                  "mastery": {k: ([m[0] for m in v] if k == "mistakes" else v[0]) for k, v in mod.MASTERY.items()}}, "forms": {}}
+    statements, n, faults = {}, 0, []
+    for part in mod.PARTS:
+        fid = f"{prefix}-{part.letter}"
+        rounds = max(len(k[2]) for k in part.kinds)
+        mns, ens = {}, []
+        for r in range(rounds):  # every kind once, then every kind again with new numbers
+            for j, (type, diff, sets, fn) in enumerate(part.kinds):
+                if r >= len(sets):
+                    continue
+                vid = f"{fid}-{j + 1}{'abcdefgh'[r]}"
+                try:
+                    mn, en = _realise(vid, n, str(j + 1), type, diff, fn(*sets[r]), fid)
+                    key = (en["statement"], json.dumps(en.get("figure")))
+                    assert key not in statements, (vid, "same problem as", statements[key])
+                except Exception as e:  # noqa: BLE001 - report every fault of the unit at once
+                    faults.append(f"{vid}: {type_name(e)}: {e}")
+                    continue
+                statements[key] = vid
+                mns[vid] = {k: v for k, v in mn.items() if k not in ("id", "correctIndex")}
+                if en.get("figure") == mn.get("figure"):
+                    mns[vid].pop("figure", None)
+                ens.append(en)
+                n += 1
+        forms.append({"id": fid, "title": part.title[1], "level": part.level, "unit": unit, "part": part.letter,
+                      "instruction": part.note[1], "skill": part.skill[1], "method": [part.method[1]], "variants": ens})
+        table_["forms"][fid] = {"title": part.title[0], "skill": part.skill[0], "method": [part.method[0]],
+                                "instruction": part.note[0], "variants": mns}
+    if faults:
+        raise SystemExit("\n".join(faults))
+    first = next(i for i, f in enumerate(bank["forms"]) if f["unit"] == unit)
+    keep = [f for f in bank["forms"] if f["unit"] != unit]
+    bank["forms"] = keep[:first] + forms + keep[first:]
+    for u in bank["units"]:
+        if u["id"] == unit:
+            u.update(blurb=mod.BLURB[1], calculator=False,
+                     mastery={k: ([m[1] for m in v] if k == "mistakes" else v[1]) for k, v in mod.MASTERY.items()})
+    json.dump(bank, open(bank_path, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
+    open(bank_path, "a").write("\n")
+    tp = os.path.join(ROOT, "i18n", "bank-tables", course, f"{unit}.mn.json")
+    json.dump(table_, open(tp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    open(tp, "a").write("\n")
+    mp = os.path.join(ROOT, "data", "bank-manifest.json")
+    man = json.load(open(mp, encoding="utf-8"))
+    for t in man:
+        if t["slug"] == bank["slug"]:
+            t["problemCount"] = sum(len(f["variants"]) for f in bank["forms"])
+            t["forms"] = [{"id": f["id"], "unit": f["unit"], "level": f["level"]} for f in bank["forms"]]
+    json.dump(man, open(mp, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
+    open(mp, "a").write("\n")
+    print(f"{course}/{unit}: {len(forms)} parts, {sum(len(p.kinds) for p in mod.PARTS)} kinds, {n} problems")
+
+
+# --- Mongolian endings on changing numbers ---------------------------------
+import sys as _sys  # noqa: E402
+
+_sys.path.insert(0, os.path.join(ROOT, "scripts", "i18n"))
+from mn_numerals import suffix as _suffix  # noqa: E402
+
+
+def W(n, case):
+    """A whole number in maths with its Mongolian ending: W(12, "gen") -> '$12$-ын'.
+    Cases: gen, acc, dat, abl, com, ins. Never type an ending after a number that changes."""
+    return f"${big(n)}$-{_suffix(int(n), case)}"
+
+
+def pt(x, y):
+    return f"({rat(x)},\\ {rat(y)})"
