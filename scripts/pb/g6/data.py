@@ -130,7 +130,7 @@ def hist(lo, w, counts, xl, yl=PU, step=1, skip=None):
     """A histogram: touching bars over equal intervals. skip: a bar left out of the drawing."""
     top = (max(counts) // step + 1) * step
     bars = [[(lo + i * w, 0), (lo + i * w, c), (lo + i * w + w, c), (lo + i * w + w, 0), (lo + i * w, 0)] for i, c in enumerate(counts) if i != skip]
-    return tuple(plane(x=(lo, lo + w * len(counts)), y=(0, top), paths=bars, data=True, xStep=w, yStep=step, xLabel=xl[k], yLabel=yl[k]) for k in (0, 1))
+    return tuple(plane(x=(lo, lo + w * len(counts)), y=(0, top), regions=[b[:-1] for b in bars if b[1][1]], paths=bars, data=True, xStep=w, yStep=step, xLabel=xl[k], yLabel=yl[k]) for k in (0, 1))
 
 
 def bars(labels, vals, unit, step=1):

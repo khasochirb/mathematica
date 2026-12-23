@@ -349,8 +349,8 @@ def _(lo, hi, a, b):
 def _(p, m):
     s = p - m
     fig = tuple({"mode": "groups", "groups": [{"count": p, "color": "#dc2626", "label": ("улаан", "red")[k]}, {"count": m, "color": "#3b82f6", "label": ("цэнхэр", "blue")[k]}]} for k in (0, 1))
-    return P("Улаан дугуй бүр $1$, цэнхэр дугуй бүр $-1$ гэсэн утгатай. Бүх дугуйн утгын нийлбэрийг олоорой.", "Every red counter is worth $1$ and every blue counter $-1$. Find the total of all the counters.", n(s),
-             [(n(-s), "sign-lost"), (n(p + m), "added-sizes", ("Цэнхэр дугуйг $-1$ гэж тооцно.", "A blue counter counts as $-1$.")), (n(-p - m), "added-sizes")],
+    return P("Улаан дөрвөлжин бүр $1$, цэнхэр дөрвөлжин бүр $-1$ гэсэн утгатай. Бүх дөрвөлжингийн утгын нийлбэрийг олоорой.", "Every red counter is worth $1$ and every blue counter $-1$. Find the total of all the counters.", n(s),
+             [(n(-s), "sign-lost"), (n(p + m), "added-sizes", ("Цэнхэр дөрвөлжинг $-1$ гэж тооцно.", "A blue counter counts as $-1$.")), (n(-p - m), "added-sizes")],
              (f"Нэг улаан, нэг цэнхэр нийлээд $0$. Хосолсны дараа ${abs(s)}$ {'улаан' if s > 0 else 'цэнхэр'} үлдэнэ: ${p} + (-{m}) = {s}$.", f"A red and a blue make $0$. After pairing, ${abs(s)}$ {'red' if s > 0 else 'blue'} are left: ${p} + (-{m}) = {s}$."),
              ("Улаан, цэнхэр хоёрыг хосолж хасаарай.", "Pair a red with a blue and cancel them."), [f"Eq({p}*1 + {m}*(-1), {s})"], fig=fig)
 

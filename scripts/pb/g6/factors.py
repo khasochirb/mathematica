@@ -85,7 +85,7 @@ def u(v, mn, en):
 
 # --- figures ---------------------------------------------------------------
 def numbers(at, extra=(), circles=(), height=170):
-    """Numbers written at places [(x, y, text)], each on a short stroke; extra: segments ((x, y), (x, y))."""
+    """Numbers written at places [(x, y, text)], each beside a short stroke that is not drawn; extra: segments ((x, y), (x, y))."""
     pts, objs = [], []
 
     def pt(i, x, y):
@@ -96,7 +96,7 @@ def numbers(at, extra=(), circles=(), height=170):
     for j, (p, q) in enumerate(extra):
         objs.append({"kind": "segment", "from": pt(f"e{j}", *p), "to": pt(f"f{j}", *q)})
     for j, (x, y, t) in enumerate(at):
-        objs.append({"kind": "segment", "from": pt(f"a{j}", x - 0.17, y), "to": pt(f"b{j}", x + 0.17, y), "label": str(t)})
+        objs.append({"kind": "segment", "from": pt(f"a{j}", x - 0.17, y), "to": pt(f"b{j}", x + 0.17, y), "label": str(t), "bare": True})
     low = min([y for _, y, _ in at] + [c[1] - r for c, r in circles]) - 0.1
     for j in range(8 * len(pts)):  # weight at the bottom: every number then sits above its stroke
         pt(f"w{j}", at[0][0], low)

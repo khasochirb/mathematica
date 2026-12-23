@@ -67,7 +67,8 @@ export default function MathText({ text, className = "" }: MathTextProps) {
   // A unit such as km/h does not break after its slash (U+2060 joins without a gap).
   const restoreText = (s: string) =>
     s.split(DOLLAR_SENTINEL).join("$").replace(/\\([%#&])/g, "$1").replace(/(км|km|м|m|л)\/(?=[а-яa-z])/gi, "$1/\u2060");
-  const restoreMath = (s: string) => s.split(DOLLAR_SENTINEL).join("\\$");
+  // An opening bar before a minus: |-3| reads as a sign, not a subtraction.
+  const restoreMath = (s: string) => s.split(DOLLAR_SENTINEL).join("\\$").replace(/(^|[=(<>+\-|\s,]|\\cdot)\|-(?=[\da-z\\])/g, "$1|{-}");
 
   // What follows a formula with no space (a full stop, a case ending) stays on
   // its line. A long formula keeps its own line breaks, so it is left alone.
@@ -77,6 +78,10 @@ export default function MathText({ text, className = "" }: MathTextProps) {
     if (!/^\$[^$]/.test(part) || /^(\$|\*\*)/.test(next)) return "";
     return glyphs(part) <= 20 ? next.match(/^\S{1,8}(?=\s|$)/)?.[0] ?? "" : "";
   });
+  // An opening quote or bracket stays with the short formula after it.
+  const heads = parts.map((part, i) =>
+    i > 0 && /^\$[^$]/.test(part) && glyphs(part) <= 20 && !/^(\$|\*\*)/.test(parts[i - 1]) ? parts[i - 1].match(/(?:^|\s)([«(“])$/)?.[1] ?? "" : "",
+  );
 
   return (
     <span className={className}>
@@ -105,7 +110,7 @@ export default function MathText({ text, className = "" }: MathTextProps) {
             const math = <span key={i} dangerouslySetInnerHTML={{ __html: html }} />;
             // A short formula never breaks inside: "y =" at the end of a line and
             // "6x + 40" on the next is hard to read.
-            return tails[i] || glyphs(part) <= 20 ? <span key={i} style={{ whiteSpace: "nowrap" }}>{math}{restoreText(tails[i])}</span> : math;
+            return tails[i] || glyphs(part) <= 20 ? <span key={i} style={{ whiteSpace: "nowrap" }}>{heads[i]}{math}{restoreText(tails[i])}</span> : math;
           } catch {
             return <code key={i} className="text-red-400">{latex}{tails[i]}</code>;
           }
@@ -113,7 +118,7 @@ export default function MathText({ text, className = "" }: MathTextProps) {
         if (part.startsWith("**") && part.endsWith("**")) {
           return <strong key={i}>{restoreText(part.slice(2, -2))}</strong>;
         }
-        return <span key={i}>{restoreText(i > 0 ? part.slice(tails[i - 1].length) : part)}</span>;
+        return <span key={i}>{restoreText(part.slice(i > 0 ? tails[i - 1].length : 0, part.length - (heads[i + 1] ?? "").length))}</span>;
       })}
     </span>
   );

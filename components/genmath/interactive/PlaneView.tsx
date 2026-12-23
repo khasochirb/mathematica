@@ -63,7 +63,10 @@ function Grid({ spec }: { spec: PlaneSpec }) {
   const ys = spec.yStep ?? 1;
   const W = data ? 250 : 210;
   const H = data ? 160 : (W * (y1 - y0)) / (x1 - x0);
-  const pad = data ? { ...PAD, b: spec.xLabel ? 38 : PAD.b, t: spec.yLabel ? 24 : PAD.t } : { l: 12, r: 16, t: 16, b: 12 };
+  // Named lines carry their name just outside the grid, so the frame widens to fit it.
+  const named = Math.max(0, ...(spec.lines ?? []).map((l) => (l.label ?? "").length));
+  const r = named ? Math.max(16, 8 + named * 8) : 16;
+  const pad = data ? { ...PAD, r, b: spec.xLabel ? 38 : PAD.b, t: spec.yLabel ? 24 : PAD.t } : { l: 12, r, t: 16, b: named ? 16 : 12 };
   const px = (x: number) => pad.l + ((x - x0) / (x1 - x0)) * W;
   const py = (y: number) => pad.t + H - ((y - y0) / (y1 - y0)) * H;
   const ax = data ? x0 : 0; // where the y axis stands
@@ -84,6 +87,70 @@ function Grid({ spec }: { spec: PlaneSpec }) {
   };
   const num = { fontSize: 11.5, fill: "var(--fg-2)", fontFamily: "serif" } as const;
 
+  // Where each line's name goes: past the edge its right-hand end leaves by.
+  // Clear of the axis letters, and names on the right edge never touch.
+  const names = (spec.lines ?? []).flatMap((l) => {
+    const c = l.label ? clip(l.m, l.b) : null;
+    if (!c) return [];
+    const [ex, ey] = c[1];
+    const X = px(ex);
+    const Y = py(ey);
+    if (ex > x1 - 1e-6) {
+      const near = !data && Math.abs(Y - py(0)) < 16;
+      return [{ text: l.label!, side: "r", x: px(x1) + 5, y: near ? py(0) + (ey > 0 ? -18 : 15) : Y + 4 }];
+    }
+    if (data && l.m < 0) return [{ text: l.label!, side: "in", x: X + 5, y: Y - 9 }];
+    const near = !data && Math.abs(X - px(0)) < 16;
+    return [{ text: l.label!, side: l.m > 0 ? "t" : "b", x: (near ? px(0) + (ex > 0 ? 20 : -10) : X) - 3, y: l.m > 0 ? pad.t - 3 : pad.t + H + 12 }];
+  });
+  // The numbers on the axes. On a square grid they are drawn last, on a light
+  // edge, so a line that runs through one never hides it.
+  const halo = data ? {} : ({ stroke: "var(--bg, #fff)", strokeWidth: 2.4, strokeOpacity: 0.7, strokeLinejoin: "round", paintOrder: "stroke" } as const);
+  const numbers = (
+    <>
+      {xt.map((x, i) => ((data ? i % xe === 0 : x !== 0 && x % (xs * xe) === 0) ? <text key={`xl${x}`} {...num} {...halo} x={px(x)} y={py(ay) + 12.5} textAnchor="middle">{String(x).replace("-", "−")}</text> : null))}
+      {yt.map((y, i) => ((data ? i % ye === 0 : y !== 0 && y % (ys * ye) === 0) ? <text key={`yl${y}`} {...num} {...halo} x={px(ax) - 4} y={py(y) + 3.2} textAnchor="end">{String(y).replace("-", "−")}</text> : null))}
+    </>
+  );
+
+  // A point's letter goes to the first corner that is clear of lines, axes and other points.
+  const strokes = [
+    ...(spec.paths ?? []).flatMap((p) => p.slice(1).map((q, i) => [px(p[i][0]), py(p[i][1]), px(q[0]), py(q[1])])),
+    ...(spec.lines ?? []).flatMap((l) => {
+      const c = clip(l.m, l.b);
+      return c ? [[px(c[0][0]), py(c[0][1]), px(c[1][0]), py(c[1][1])]] : [];
+    }),
+    ...(spec.verticals ?? []).map((v) => [px(v.x), py(y0), px(v.x), py(y1)]),
+  ];
+  const gap = (x: number, y: number, [ax1, ay1, bx1, by1]: number[]) => {
+    const dx = bx1 - ax1;
+    const dy = by1 - ay1;
+    const t = Math.max(0, Math.min(1, ((x - ax1) * dx + (y - ay1) * dy) / (dx * dx + dy * dy || 1)));
+    return Math.hypot(x - ax1 - t * dx, y - ay1 - t * dy);
+  };
+  const corner = (x: number, y: number, name: string) => {
+    const w = name.length * 8;
+    const cost = ([sx, sy]: number[]) => {
+      const cx = x + sx * (6 + w / 2);
+      const cy = y + (sy < 0 ? -11 : 12);
+      let c = strokes.filter((s) => gap(cx, cy, s) < 6.5).length * 3;
+      c += (spec.points ?? []).filter((q) => Math.hypot(px(q[0]) - cx, py(q[1]) - cy) < 9).length * 3;
+      if (!spec.bare && !data) {
+        if (cy > py(0) - 5 && cy < py(0) + 19) c += 2;
+        if (cx > px(0) - 20 && cx < px(0) + 5) c += 2;
+      }
+      return cx < 4 || cx > pad.l + W + pad.r - 4 ? c + 9 : c;
+    };
+    const all = [[1, -1], [-1, -1], [1, 1], [-1, 1]];
+    const costs = all.map(cost);
+    const [sx, sy] = all[costs.indexOf(Math.min(...costs))];
+    return { x: x + sx * 6, y: y + (sy < 0 ? -6 : 16), textAnchor: sx > 0 ? ("start" as const) : ("end" as const) };
+  };
+  const right = names.filter((n) => n.side === "r").sort((a, b) => a.y - b.y);
+  right.forEach((n, i) => {
+    if (i > 0) n.y = Math.max(n.y, right[i - 1].y + 13);
+  });
+
   return (
     <svg viewBox={`0 0 ${W + pad.l + pad.r} ${H + pad.t + pad.b}`} role="img" preserveAspectRatio="xMinYMid" style={{ width: "100%", maxWidth: data ? 300 : 230 }}>
       {xt.map((x) => <line key={`x${x}`} x1={px(x)} x2={px(x)} y1={py(y0)} y2={py(y1)} stroke="#9aa3af" strokeOpacity={0.45} strokeWidth={0.6} />)}
@@ -97,8 +164,7 @@ function Grid({ spec }: { spec: PlaneSpec }) {
           <line x1={px(ax)} x2={px(ax)} y1={py(y0)} y2={py(y1) - 7} stroke="var(--fg)" strokeWidth={1.2} />
           <polygon points="0,-3 7,0 0,3" transform={`translate(${px(x1) + 5},${py(ay)})`} fill="var(--fg)" />
           <polygon points="0,-3 7,0 0,3" transform={`translate(${px(ax)},${py(y1) - 5}) rotate(-90)`} fill="var(--fg)" />
-          {xt.map((x, i) => ((data ? i % xe === 0 : x !== 0 && x % (xs * xe) === 0) ? <text key={`xl${x}`} {...num} x={px(x)} y={py(ay) + 12.5} textAnchor="middle">{String(x).replace("-", "−")}</text> : null))}
-          {yt.map((y, i) => ((data ? i % ye === 0 : y !== 0 && y % (ys * ye) === 0) ? <text key={`yl${y}`} {...num} x={px(ax) - 4} y={py(y) + 3.2} textAnchor="end">{String(y).replace("-", "−")}</text> : null))}
+          {data && numbers}
           {data ? (
             <>
               {spec.xLabel && <text {...num} fontSize={12} x={px((x0 + x1) / 2)} y={py(y0) + 27} textAnchor="middle" fill="var(--fg)">{spec.xLabel}</text>}
@@ -118,20 +184,14 @@ function Grid({ spec }: { spec: PlaneSpec }) {
       {(spec.lines ?? []).map((l, i) => {
         const c = clip(l.m, l.b);
         if (!c) return null;
-        // The name goes inside the grid, just off the line's right-hand end.
         const [ex, ey] = c[1];
-        const end = { x: Math.min(px(ex), pad.l + W - 4), y: Math.max(pad.t + 10, Math.min(py(ey), pad.t + H - 4)) };
         return (
-          <g key={`l${i}`}>
-            <line x1={px(c[0][0])} y1={py(c[0][1])} x2={px(ex)} y2={py(ey)} stroke={ACCENT} strokeWidth={2} strokeDasharray={l.dashed ? "5 4" : undefined} />
-            {l.label && (
-              <text fontSize={14} fontStyle="italic" fontFamily="serif" fill="var(--fg)" textAnchor="end" x={end.x - (Math.abs(l.m) > 1 ? 7 : 2)} y={end.y + (l.m > 0 ? (Math.abs(l.m) > 1 ? 8 : -7) : -7)}>
-                {l.label}
-              </text>
-            )}
-          </g>
+          <line key={`l${i}`} x1={px(c[0][0])} y1={py(c[0][1])} x2={px(ex)} y2={py(ey)} stroke={ACCENT} strokeWidth={2} strokeDasharray={l.dashed ? "5 4" : undefined} />
         );
       })}
+      {names.map((n, i) => (
+        <text key={`n${i}`} fontSize={14} fontStyle="italic" fontFamily="serif" fill="var(--fg)" x={n.x} y={n.y}>{n.text}</text>
+      ))}
       {(spec.verticals ?? []).map((v, i) => (
         <g key={`v${i}`}>
           <line x1={px(v.x)} x2={px(v.x)} y1={py(y0)} y2={py(y1)} stroke={ACCENT} strokeWidth={2} strokeDasharray={v.dashed ? "5 4" : undefined} />
@@ -141,10 +201,11 @@ function Grid({ spec }: { spec: PlaneSpec }) {
       {(spec.open ?? []).map(([x, y], i) => (
         <circle key={`o${i}`} cx={px(x)} cy={py(y)} r={3.6} fill="var(--bg, #fff)" stroke={ACCENT} strokeWidth={1.8} />
       ))}
+      {!data && !spec.bare && numbers}
       {(spec.points ?? []).map((p, i) => (
         <g key={`d${i}`}>
           <circle cx={px(p[0])} cy={py(p[1])} r={data ? 2.8 : 3.4} fill="var(--fg)" />
-          {p[2] && <text fontSize={14} fontStyle="italic" fontFamily="serif" fill="var(--fg)" x={px(p[0]) + 6} y={py(p[1]) - 6}>{p[2]}</text>}
+          {p[2] && <text fontSize={14} fontStyle="italic" fontFamily="serif" fill="var(--fg)" {...corner(px(p[0]), py(p[1]), p[2])}>{p[2]}</text>}
         </g>
       ))}
     </svg>

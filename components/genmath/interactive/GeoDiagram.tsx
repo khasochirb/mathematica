@@ -449,7 +449,7 @@ export default function GeoDiagram({ spec }: { spec: GeoDiagramSpec }) {
     if (o.kind === "segment") {
       return (
         <g key={i}>
-          {dash
+          {o.bare ? null : dash
             ? <line className="gm-fade" style={delay(i)} x1={x1} y1={y1} x2={x2} y2={y2} stroke={color} strokeWidth={2} strokeDasharray={dash} />
             : <line className="gm-arc-sweep" pathLength={1} style={delay(i)} x1={x1} y1={y1} x2={x2} y2={y2} stroke={color} strokeWidth={2} />}
           {o.ticks ? <g className="gm-fade" style={delay(i, 0.3)}><Ticks x1={x1} y1={y1} x2={x2} y2={y2} count={o.ticks} color={color} /></g> : null}

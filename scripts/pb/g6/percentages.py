@@ -199,8 +199,8 @@ def _(a, x, b):
 @B.kind("figure", 1, [(10, 3, 250, "кг", "kg"), (5, 4, 90, "м", "m"), (4, 3, 68, "л", "l")])
 def _(n, k, t, u, ue):
     v = Q(t * k, n)
-    return P(f"Туузыг тэнцүү хэсгүүдэд хуваажээ. Бүтэн тууз ${t}$ {u} гэж үзвэл будсан хэсэг нь хэдэн {u} вэ?", f"The strip is cut into equal parts. The whole strip stands for ${t}$ {ue}. How many {ue} does the shaded part stand for?",
-             v, [(t - v, "rest-not-part"), (Q(t, n), "one-part"), (Q(t, k), "over-other-part", ("Бүтэн туузын хэсгийн тоонд хуваана.", "Divide by the number of parts in the whole strip.")), (v * 2, "arith")],
+    return P(f"Зурвасыг тэнцүү хэсгүүдэд хуваажээ. Бүтэн зурвас ${t}$ {u} гэж үзвэл будсан хэсэг нь хэдэн {u} вэ?", f"The strip is cut into equal parts. The whole strip stands for ${t}$ {ue}. How many {ue} does the shaded part stand for?",
+             v, [(t - v, "rest-not-part"), (Q(t, n), "one-part"), (Q(t, k), "over-other-part", ("Бүтэн зурвасын хэсгийн тоонд хуваана.", "Divide by the number of parts in the whole strip.")), (v * 2, "arith")],
              (f"Будсан нь ${F(k, n)} = {pc(Q(k * 100, n))}$. ${D(Q(k, n))} \\cdot {t} = {D(v)}$ {u}.", f"The shaded part is ${F(k, n)} = {pc(Q(k * 100, n))}$. ${D(Q(k, n))} \\cdot {t} = {D(v)}$ {ue}."), ("Нэг хэсэг нь хэд вэ?", "How much is one part?"), [f"Eq(Rational({k},{n})*{t}, {q(v)})"], fig=bar(n, k, top=f"{t} {u}") if u == ue else (bar(n, k, top=f"{t} {u}"), bar(n, k, top=f"{t} {ue}")))
 
 
@@ -531,8 +531,8 @@ def _(p, a):
 def _(n, k, a, u, ue):
     one = Q(a, k)
     v = one * n
-    return P(f"Туузыг тэнцүү хэсгүүдэд хуваажээ. Будсан хэсэг нь ${a}$ {u} бол бүтэн тууз хэдэн {u} вэ?", f"The strip is cut into equal parts. The shaded part stands for ${a}$ {ue}. How many {ue} does the whole strip stand for?",
-             v, [(one, "one-part"), (Q(a * k, n), "wrong-base", (f"${a}$ нь бүтэн тууз биш, зөвхөн будсан хэсэг.", f"${a}$ is only the shaded part, not the whole strip.")), (a * n, "forgot-to-divide"), (v - a, "rest-not-part")],
+    return P(f"Зурвасыг тэнцүү хэсгүүдэд хуваажээ. Будсан хэсэг нь ${a}$ {u} бол бүтэн зурвас хэдэн {u} вэ?", f"The strip is cut into equal parts. The shaded part stands for ${a}$ {ue}. How many {ue} does the whole strip stand for?",
+             v, [(one, "one-part"), (Q(a * k, n), "wrong-base", (f"${a}$ нь бүтэн зурвас биш, зөвхөн будсан хэсэг.", f"${a}$ is only the shaded part, not the whole strip.")), (a * n, "forgot-to-divide"), (v - a, "rest-not-part")],
              (f"Нэг хэсэг ${a} \\div {k} = {D(one)}$ {u}. ${D(one)} \\cdot {n} = {D(v)}$ {u}.", f"One part is ${a} \\div {k} = {D(one)}$ {ue}. ${D(one)} \\cdot {n} = {D(v)}$ {ue}."), ("Будсан нэг хэсэг хэд вэ?", "How much is one shaded part?"), [f"Eq(Rational({k},{n})*{q(v)}, {a})"], fig=(bar(n, k, bottom=f"{a} {u}"), bar(n, k, bottom=f"{a} {ue}")))
 
 
