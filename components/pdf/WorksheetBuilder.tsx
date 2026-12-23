@@ -177,6 +177,10 @@ export default function WorksheetBuilder({
     drop();
     setOpen(false);
   }
+  // A link ending in #pdf (the hubs' "Practice PDFs" door) opens the dialog.
+  useEffect(() => {
+    if (window.location.hash === "#pdf") setOpen(true);
+  }, []);
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();

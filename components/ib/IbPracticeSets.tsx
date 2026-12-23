@@ -32,17 +32,14 @@ function localPhase(testId: string, paper: number): string | null {
   }
 }
 
-export default function IbPracticeSets({ level }: { level?: "sl" | "hl" }) {
+/** Every set, and where the student stands on each of its papers. */
+export function useIbPaperState() {
   const perf = usePerformance();
   const [mounted, setMounted] = useState(false);
-  const [open, setOpen] = useState<Record<string, boolean>>({});
-
   useEffect(() => setMounted(true), []);
-
-  const sets = listIbPracticeSets().filter((s) => !level || s.level === level);
   const runs = useMemo(() => deriveTestRuns(perf.attempts, "ib"), [perf.attempts]);
 
-  const paperState = (meta: IbPaperMeta): { status: PaperStatus; latest: TestRun | null } => {
+  return (meta: IbPaperMeta): { status: PaperStatus; latest: TestRun | null } => {
     if (!mounted) return { status: "none", latest: null };
     const prefix = ibPaperSourcePrefix(meta.testId, meta.paper);
     const latest = prefix ? runs.find((r) => r.testId === prefix) ?? null : null;
@@ -52,6 +49,12 @@ export default function IbPracticeSets({ level }: { level?: "sl" | "hl" }) {
     if (phase === "work" || phase === "mark") return { status: "inProgress", latest: null };
     return { status: "none", latest: null };
   };
+}
+
+export default function IbPracticeSets({ level }: { level?: "sl" | "hl" }) {
+  const paperState = useIbPaperState();
+  const [open, setOpen] = useState<Record<string, boolean>>({});
+  const sets = listIbPracticeSets().filter((s) => !level || s.level === level);
 
   return (
     <div className="space-y-3">

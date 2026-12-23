@@ -32,7 +32,7 @@ const MATH = read("app/math/page.tsx");
 describe("icons belong to the role, not to the hub", () => {
   it("the kit owns one icon per role", () => {
     expect(KIT).toContain("export const HUB_ROLE_ICON");
-    for (const role of ["tests", "past-papers", "course", "drill", "foundations", "progress"]) {
+    for (const role of ["tests", "past-papers", "course", "drill", "foundations", "worksheets", "placement", "progress"]) {
       expect(KIT, `${role} has no icon`).toMatch(
         new RegExp(`["']?${role}["']?:\\s*\\w+,`),
       );
@@ -68,7 +68,7 @@ describe("icons belong to the role, not to the hub", () => {
   });
 
   it("every hub card declares a role the kit knows", () => {
-    const roles = new Set(["tests", "past-papers", "course", "drill", "foundations", "progress"]);
+    const roles = new Set(["tests", "past-papers", "course", "drill", "foundations", "worksheets", "placement", "progress"]);
     let seen = 0;
     for (const [name, src] of Object.entries(HUBS)) {
       // exec loop rather than [...matchAll]: this repo's tsconfig targets
@@ -81,7 +81,7 @@ describe("icons belong to the role, not to the hub", () => {
       for (const r of found) expect(roles, `${name} uses unknown role ${r}`).toContain(r);
       seen += found.length;
     }
-    expect(seen, "expected 12 cards across the three hubs").toBe(12);
+    expect(seen, "expected three doors on each of the three hubs").toBe(9);
   });
 });
 

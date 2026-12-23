@@ -3,295 +3,204 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-import ComingSoonBadge from "@/components/ComingSoonBadge";
 import useESHProgress from "@/lib/use-esh-progress";
-import {
-  getAllTestsCombined,
-  getAllQuestions,
-} from "@/lib/esh-questions";
+import { getPreviousYearTests, getTestInfo, getAllTestsCombined, type TestInfo } from "@/lib/esh-questions";
+import { ESH_BANKS } from "@/lib/esh-banks";
 import { useAuth } from "@/lib/auth-context";
-import {
-  COMING_SOON_FEATURES,
-  useUpgradeModal,
-} from "@/lib/upgrade-modal-context";
 import { useLang } from "@/lib/lang-context";
 import {
   HubShell,
   HubHeader,
   HubProgressBanner,
   HubActionGrid,
+  HubSection,
+  HubTestRows,
+  Ht,
   type HubActionCardDef,
+  type HubTestRow,
 } from "@/components/hub/HubKit";
 
-// The ЭШ hub — THE reference hub design (see components/hub/HubKit.tsx:
-// SAT and IB are built to look like this page, never the reverse).
-// Content is Mongolian by design.
+const VARIANT_MN: Record<string, string> = { A: "А", B: "Б", C: "В", D: "Г" };
+
+const PAST = getPreviousYearTests();
+const PRACTICE = getAllTestsCombined().filter((t) => t.isPracticeSet);
+
+// "2025A" → 2025 + A, "3B" → 3 + B: one row per year or test, its variants as
+// buttons, instead of a card for each of the 34 papers.
+function grouped(tests: TestInfo[]): { group: string; tests: TestInfo[] }[] {
+  const out: { group: string; tests: TestInfo[] }[] = [];
+  for (const t of tests) {
+    const group = t.key.slice(0, -1);
+    const last = out[out.length - 1];
+    if (last?.group === group) last.tests.push(t);
+    else out.push({ group, tests: [t] });
+  }
+  return out;
+}
+
+// The ЭШ hub. Same skeleton as SAT and IB — see components/hub/HubKit.tsx.
+// The tests are Mongolian by design; the labels follow the language toggle.
 export default function ESHHubPage() {
   const [mounted, setMounted] = useState(false);
   const progress = useESHProgress();
   const { isAuthenticated } = useAuth();
-  const upgrade = useUpgradeModal();
   const { lang } = useLang();
-
   useEffect(() => setMounted(true), []);
 
-  // Every test is free (owner decision 2026-11-23); the practice tests ask
-  // for an account, which their chooser enforces.
-  const allTests = getAllTestsCombined();
-  const totalQuestions = getAllQuestions().length;
+  const taken = mounted ? progress.totalTestsTaken : 0;
 
-  // Anonymous click on the progress banner falls through to sign-in with a
-  // next-path back to progress, matching the test-gating pattern.
-  const progressBannerHref = isAuthenticated
-    ? "/analytics"
-    : `/sign-in?next=${encodeURIComponent("/analytics")}`;
+  // Best score per paper, shown on its button.
+  const best: Record<string, number> = {};
+  if (mounted) {
+    for (const s of progress.completedSessions) {
+      best[s.testKey] = Math.max(best[s.testKey] ?? 0, s.score?.accuracy ?? 0);
+    }
+  }
 
-  // Past papers first (top-left where eyes land), practice tests second.
-  const actionCards: HubActionCardDef[] = [
+  const cards: HubActionCardDef[] = [
     {
-      href: "/practice/esh/test?type=previous",
-      title: "Өмнө жилийн тестүүд",
-      subtitle: "Шалгалт · 20 тест",
-      role: "past-papers",
-      badge: { label: "Үнэгүй", tone: "accent" },
-    },
-    {
-      href: "/practice/esh/test?type=practice",
-      title: "Дадлага тестүүд",
-      subtitle: "Дадлага · 14 тест",
-      role: "tests",
-      badge: { label: "Үнэгүй", tone: "accent" },
+      href: "/practice/esh/topics",
+      title: { en: "ЭШ Math course", mn: "ЭШ математикийн курс" },
+      subtitle: {
+        en: "5 main topics, 14 subtopics, each with its share of the past papers.",
+        mn: "5 үндсэн сэдэв, 14 дэд сэдэв. Сэдэв бүр шалгалтын хэдэн хувийг эзэлдгийг харуулна.",
+      },
+      role: "course",
     },
     {
       href: "/practice/esh/practice",
-      title: "Сэдвээр дадлагажих",
-      subtitle: "Сул талаа сайжруулах",
+      title: { en: "Problem bank", mn: "Бодлогын сан" },
+      subtitle: {
+        en: `${ESH_BANKS.length} collections by subject and grade, and drills on past ЭШ questions.`,
+        mn: `Сэдэв, ангиар ангилсан ${ESH_BANKS.length} цуглуулга, мөн ЭШ-ын бодлогоор хийх дасгал.`,
+      },
       role: "drill",
     },
     {
-      href: "/practice/esh/topics",
-      title: "Сэдвээр суралцах",
-      subtitle: "ЭШ-ын сэдвүүд · Жингээр эрэмбэлсэн",
-      role: "course",
+      href: "/practice/esh/practice#pdf",
+      title: { en: "Practice PDFs", mn: "Дасгалын PDF" },
+      subtitle: {
+        en: "Choose topics and download up to six different sheets to print.",
+        mn: "Сэдвээ сонгоод, өөр өөр бодлоготой 6 хүртэл PDF татаж хэвлэнэ.",
+      },
+      role: "worksheets",
     },
   ];
+
+  const rows = (tests: TestInfo[], type: "previous" | "practice"): HubTestRow[] =>
+    grouped(tests).map(({ group, tests: variants }) => ({
+      key: group,
+      title: type === "previous" ? { en: group, mn: `${group} он` } : { en: `Test ${group}`, mn: `Тест ${group}` },
+      actions: variants.map((t) => {
+        const letter = t.key.slice(-1);
+        const score = best[t.key];
+        return {
+          href: `/practice/esh/test?type=${type}&test=${t.key}`,
+          label: { en: letter, mn: VARIANT_MN[letter] ?? letter },
+          aria: t.label,
+          done: score !== undefined,
+          score: score !== undefined ? `${score}%` : undefined,
+        };
+      }),
+    }));
+
+  // Signed-out visitors reach the report through sign-in.
+  const report = isAuthenticated ? "/analytics" : `/sign-in?next=${encodeURIComponent("/analytics")}`;
+  const signInNote = mounted && !isAuthenticated;
 
   return (
     <HubShell>
       <HubHeader
-        eyebrow="ЭШ Математик"
-        title="Математикийн дадлага"
+        eyebrow={{ en: "University entrance exam", mn: "Элсэлтийн ерөнхий шалгалт" }}
+        title={{ en: "ЭШ Math", mn: "ЭШ Математик" }}
         statsLine={
-          <>
-            <span className="tabular">{allTests.length}</span> тест ·{" "}
-            <span className="tabular">{totalQuestions}</span> бодлого
-          </>
-        }
-        aside={
-          mounted && progress.totalTestsTaken > 0 ? (
-            <div className="text-right">
-              <div className="eyebrow">ДУНДАЖ</div>
-              <div
-                className="serif tabular"
-                style={{
-                  fontSize: 44,
-                  letterSpacing: "-0.03em",
-                  lineHeight: 1,
-                  color:
-                    progress.averageAccuracy >= 80
-                      ? "var(--accent)"
-                      : progress.averageAccuracy >= 50
-                        ? "var(--warn)"
-                        : "var(--danger)",
-                  marginTop: 4,
-                }}
-              >
-                {progress.averageAccuracy}%
-              </div>
-            </div>
-          ) : undefined
+          <Ht
+            text={{
+              en: `${PAST.length} past papers · ${PRACTICE.length} practice tests · 5 main topics`,
+              mn: `Өмнөх жилийн ${PAST.length} тест · ${PRACTICE.length} дадлага тест · 5 үндсэн сэдэв`,
+            }}
+          />
         }
       />
-
-      {/* Quick stats */}
-      {mounted && progress.totalTestsTaken > 0 && (
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-px mb-10" style={{ background: "var(--line)" }}>
-          {[
-            { lbl: "Тест бодсон", v: progress.totalTestsTaken },
-            { lbl: "Бодлого бодсон", v: progress.totalQuestionsAnswered },
-            { lbl: "Энэ долоо хоногт", v: progress.weeklyActivity.thisWeek },
-            { lbl: "Тэмдэглэсэн", v: progress.flaggedCount },
-          ].map((s) => (
-            <div key={s.lbl} className="p-5" style={{ background: "var(--bg)" }}>
-              <div className="eyebrow">{s.lbl}</div>
-              <div
-                className="serif tabular mt-2"
-                style={{ fontSize: 28, letterSpacing: "-0.02em", color: "var(--fg)" }}
-              >
-                {s.v}
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {/* Recommendation banner */}
-      {mounted && progress.practiceRecommendation && (
-        <div
-          className="mb-10 p-5 flex gap-3 items-start"
-          style={{
-            background: "var(--accent-wash)",
-            border: "1px solid var(--accent-line)",
-            borderRadius: 12,
-          }}
-        >
-          <span className="badge-edit badge-accent">ЗӨВЛӨГӨӨ</span>
-          <p className="serif text-[15px] leading-snug" style={{ color: "var(--fg-1)" }}>
-            {progress.practiceRecommendation}
-          </p>
-        </div>
-      )}
 
       <HubProgressBanner
-        href={progressBannerHref}
-        eyebrow="Ахиц"
-        title="Гүйцэтгэлийн дэлгэрэнгүй"
+        href={report}
+        eyebrow="Progress"
+        title={{ en: "Your ЭШ performance", mn: "Таны ЭШ-ын гүйцэтгэл" }}
         subtitle={
-          mounted && progress.totalTestsTaken > 0
-            ? `${progress.averageAccuracy}% дундаж · ${progress.totalTestsTaken} тест бодсон`
-            : "Тест бодож эхлээд ахицаа хяна"
+          taken > 0
+            ? {
+                en: `${progress.averageAccuracy}% average over ${taken} ${taken === 1 ? "test" : "tests"}`,
+                mn: `${taken} тест бодсон · дундаж ${progress.averageAccuracy}%. ${progress.practiceRecommendation}`,
+              }
+            : {
+                en: "Your score and weakest topics, once you've taken a test",
+                mn: "Нэг тест бодсоны дараа таны оноо, сул сэдвүүд энд гарна.",
+              }
         }
-        cta="Бүтнээр харах"
+        cta="See the full report"
       />
 
-      <HubActionGrid cards={actionCards} />
+      <HubActionGrid cards={cards} />
 
-      {/* Coming Soon — aggregated roadmap surface. One block, per-feature
-          waitlist source for conversion research. No routes. */}
-      <div
-        className="mt-12 rounded-xl overflow-hidden"
-        style={{ border: "1px solid var(--line)" }}
+      <HubSection
+        id="past-papers"
+        title={{ en: "Past papers", mn: "Өмнөх жилийн тестүүд" }}
+        note={{
+          en: "The real exams, 100 minutes each, with a worked solution for every question. Choose a year and a variant.",
+          mn: "Жинхэнэ шалгалтын тестүүд. Тест бүр 100 минут, бодлого бүр бодолттой. Он, хувилбараа сонгоно уу.",
+        }}
+        link={{ href: "/practice/esh/test", label: { en: "Printable tests", mn: "Хэвлэх хувилбар" } }}
       >
-        <div
-          className="px-5 py-4 flex items-center justify-between gap-3"
-          style={{ background: "var(--bg-1)", borderBottom: "1px solid var(--line)" }}
-        >
-          <div>
-            <div className="eyebrow">Удахгүй</div>
-            <h3
-              className="serif mt-1"
-              style={{ fontWeight: 400, fontSize: 20, letterSpacing: "-0.02em", color: "var(--fg)" }}
-            >
-              Бэлдэж буй боломжууд
-            </h3>
-          </div>
-          <ComingSoonBadge />
-        </div>
-        <ul>
-          {COMING_SOON_FEATURES.map((f, i) => {
-            const Icon = f.icon;
-            const title = lang === "mn" ? f.title.mn : f.title.en;
-            const desc = lang === "mn" ? f.desc.mn : f.desc.en;
-            return (
-              <li key={f.key}>
-                <button
-                  type="button"
-                  onClick={() =>
-                    upgrade.open({ source: f.source, title, description: desc })
-                  }
-                  className="w-full text-left px-5 py-4 flex items-center gap-4 transition-colors hover:opacity-90"
-                  style={{
-                    background: "var(--bg)",
-                    borderTop: i === 0 ? "none" : "1px solid var(--line)",
-                  }}
-                >
-                  <span
-                    className="w-9 h-9 rounded-md flex items-center justify-center shrink-0"
-                    style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg-2)" }}
-                  >
-                    <Icon className="w-4 h-4" />
-                  </span>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2">
-                      <span className="text-[14px]" style={{ color: "var(--fg)" }}>
-                        {title}
-                      </span>
-                      <ComingSoonBadge variant="inline" />
-                    </div>
-                    <p className="text-[12.5px] mt-0.5" style={{ color: "var(--fg-2)" }}>
-                      {desc}
-                    </p>
-                  </div>
-                  <span
-                    className="mono text-[10px] uppercase shrink-0"
-                    style={{ color: "var(--accent)", letterSpacing: "0.08em" }}
-                  >
-                    Мэдэгдэх →
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
+        <HubTestRows rows={rows(PAST, "previous")} />
+      </HubSection>
 
-      {/* Recent test results */}
+      <HubSection
+        id="practice-tests"
+        title={{ en: "Practice tests", mn: "Дадлага тестүүд" }}
+        note={
+          signInNote
+            ? {
+                en: "Written in the exam's format, 100 minutes each. Free with an account.",
+                mn: "ЭШ-ын хэлбэрээр бэлдсэн, тус бүр 100 минутын тестүүд. Бүртгүүлсэн хүн бүрт үнэгүй.",
+              }
+            : {
+                en: "Written in the exam's format, 100 minutes each.",
+                mn: "ЭШ-ын хэлбэрээр бэлдсэн, тус бүр 100 минутын тестүүд.",
+              }
+        }
+      >
+        <HubTestRows rows={rows(PRACTICE, "practice")} />
+      </HubSection>
+
       {mounted && progress.completedSessions.length > 0 && (
-        <div className="mt-12">
-          <div className="eyebrow mb-4">Сүүлийн шалгалтууд</div>
-          <div style={{ border: "1px solid var(--line)", borderRadius: 12, overflow: "hidden" }}>
+        <HubSection title={{ en: "Your recent tests", mn: "Сүүлд бодсон тестүүд" }}>
+          <div className="card-edit overflow-hidden">
             {progress.completedSessions.slice(0, 5).map((s, i) => (
               <Link
                 key={s.id}
                 href={`/practice/esh/test/${s.testKey.toLowerCase()}/results?session=${s.id}`}
-                className="flex items-center gap-4 px-5 py-3.5 transition-colors hover:opacity-90"
-                style={{
-                  background: "var(--bg-1)",
-                  borderTop: i === 0 ? "none" : "1px solid var(--line)",
-                }}
+                className="flex items-center gap-4 px-5 py-3 transition-colors hover:opacity-90"
+                style={{ borderTop: i === 0 ? "none" : "1px solid var(--line)" }}
               >
-                <span
-                  className="badge-edit"
-                  style={{
-                    minWidth: 44,
-                    justifyContent: "center",
-                    color: "var(--accent)",
-                    borderColor: "var(--accent-line)",
-                    background: "var(--accent-wash)",
-                  }}
-                >
-                  {s.testKey}
-                </span>
                 <div className="flex-1 min-w-0">
-                  <div className="text-[14px]" style={{ color: "var(--fg)" }}>
-                    Тест {s.testKey}
+                  <div className="text-[15px]" style={{ color: "var(--fg)", fontWeight: 500 }}>
+                    {getTestInfo(s.testKey)?.label ?? s.testKey}
                   </div>
                   {s.completedAt && (
-                    <div className="mono tabular text-[11px] mt-0.5" style={{ color: "var(--fg-3)" }}>
-                      {new Date(s.completedAt).toLocaleDateString("mn-MN")}
+                    <div className="tabular text-[12.5px] mt-0.5" style={{ color: "var(--fg-3)" }}>
+                      {new Date(s.completedAt).toLocaleDateString(lang === "mn" ? "mn-MN" : "en-GB")}
                     </div>
                   )}
                 </div>
-                <span
-                  className="serif tabular"
-                  style={{
-                    fontSize: 18,
-                    letterSpacing: "-0.01em",
-                    color:
-                      (s.score?.accuracy || 0) >= 80
-                        ? "var(--accent)"
-                        : (s.score?.accuracy || 0) >= 50
-                          ? "var(--warn)"
-                          : "var(--danger)",
-                  }}
-                >
+                <span className="tabular" style={{ fontSize: 16, color: "var(--fg)" }}>
                   {s.score?.accuracy || 0}%
                 </span>
                 <ChevronRight className="w-4 h-4" style={{ color: "var(--fg-3)" }} />
               </Link>
             ))}
           </div>
-        </div>
+        </HubSection>
       )}
     </HubShell>
   );

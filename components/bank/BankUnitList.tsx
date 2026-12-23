@@ -28,6 +28,11 @@ export default function BankUnitList({ topic: topicEn, topicMn, chrome }: { topi
   const c = chrome ?? defaultBankChrome(topic);
   const mn = lang === "mn";
   const { user } = useAuth();
+  // Opened from the ЭШ hub's bank list: the back arrow returns there.
+  const [backHref, setBackHref] = useState(c.backHref);
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("from") === "esh") setBackHref("/practice/esh/practice");
+  }, []);
   const [progress, setProgress] = useState<BankProgress | null>(null);
 
   useEffect(() => {
@@ -41,7 +46,7 @@ export default function BankUnitList({ topic: topicEn, topicMn, chrome }: { topi
     <div className="min-h-screen pt-20" style={{ background: "var(--bg)" }}>
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20">
         <div className="flex items-center gap-3 mb-6">
-          <Link href={c.backHref} className="p-2 rounded-md transition-colors" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg-2)" }}>
+          <Link href={backHref} className="p-2 rounded-md transition-colors" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg-2)" }}>
             <ArrowLeft className="w-4 h-4" />
           </Link>
           <div className="eyebrow">{mn && c.eyebrowMn ? c.eyebrowMn : c.eyebrow} · {topic.title}</div>

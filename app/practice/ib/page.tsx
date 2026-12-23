@@ -1,85 +1,94 @@
-
-import IbPracticeSets from "@/components/ib/IbPracticeSets";
+import IbHubTests from "@/components/ib/IbHubTests";
+import { getIbBankTopic } from "@/lib/bank-data";
+import { practiceTopic } from "@/lib/bank-practice";
+import { bankSize } from "@/lib/problem-bank";
+import { listIbPracticeSets } from "@/lib/ib-test";
 import {
   HubShell,
   HubHeader,
   HubProgressBanner,
   HubActionGrid,
+  HubSection,
+  Ht,
   type HubActionCardDef,
 } from "@/components/hub/HubKit";
 
 export const metadata = { title: "IB Math Hub" };
 
-// IB hub content is ENGLISH by design, like the SAT hub (exam realism).
-// Built in the ЭШ hub's design idiom via components/hub/HubKit.tsx: the
-// ЭШ page is the reference.
+// The IB hub. Same skeleton as ЭШ and SAT — see components/hub/HubKit.tsx.
+// The three courses (/math/ib-sl, /math/ib-hl, /math/ib-ai-sl) sit behind one
+// door, the Learn tab's landing, which lists all three.
 export default function IbHubPage() {
+  const problems = bankSize(practiceTopic(getIbBankTopic("sl"))) + bankSize(practiceTopic(getIbBankTopic("hl")));
+  const sets = listIbPracticeSets();
+
   const cards: HubActionCardDef[] = [
     {
-      href: "/math/ib-sl",
-      title: "Analysis & Approaches SL",
-      subtitle: "The complete AA SL syllabus · 5 topics · one lesson per subtopic code",
+      href: "/practice/ib/learn",
+      title: { en: "IB Math courses", mn: "IB Math курсууд" },
+      subtitle: {
+        en: "AA SL, AA HL and AI SL. Lessons follow the syllabus topic by topic.",
+        mn: "AA SL, AA HL, AI SL. Хичээлүүд хөтөлбөрийн сэдвийн дарааллаар явна.",
+      },
       role: "course",
-      badge: { label: "Live", tone: "accent" },
-    },
-    {
-      href: "/math/ib-hl",
-      title: "Analysis & Approaches HL",
-      subtitle: "The AHL extension on top of AA SL · proof, complex numbers, 3D vectors, deeper calculus",
-      role: "course",
-      badge: { label: "Live", tone: "accent" },
-    },
-    {
-      href: "/math/ib-ai-sl",
-      title: "Applications & Interpretation SL",
-      subtitle: "The complete AI SL syllabus · calculator-always, modelling-first · 5 topics",
-      role: "course",
-      badge: { label: "New", tone: "accent" },
     },
     {
       href: "/practice/ib/bank",
-      title: "Practice by topic",
-      subtitle: "Drill the 5 syllabus topics · a similar problem after every miss",
+      title: { en: "Problem bank", mn: "Бодлогын сан" },
+      subtitle: {
+        en: `${problems} problems sorted by topic, each with a worked solution.`,
+        mn: `Сэдвээр ангилсан ${problems} бодлого. Бодлого бүр бодолттой.`,
+      },
       role: "drill",
     },
+    {
+      href: "/practice/ib/bank#pdf",
+      title: { en: "Practice PDFs", mn: "Дасгалын PDF" },
+      subtitle: {
+        en: "Choose topics and download up to six different sheets to print.",
+        mn: "Сэдвээ сонгоод, өөр өөр бодлоготой 6 хүртэл PDF татаж хэвлэнэ.",
+      },
+      role: "worksheets",
+    },
   ];
+
+  const note = (minutes: number) => ({
+    en: `Paper 1 without a calculator, Paper 2 with one, ${minutes} minutes each. You mark your work with the full markscheme.`,
+    mn: `Paper 1 тооны машингүй, Paper 2 тооны машинтай, тус бүр ${minutes} минут. Дууссаны дараа оноо өгөх зааврын дагуу өөрөө шалгана.`,
+  });
+  const link = { href: "/practice/ib/test", label: { en: "Printable papers", mn: "Хэвлэх хувилбар" } };
 
   return (
     <HubShell>
       <HubHeader
-        // The eyebrow was three clauses long and wrapped to two lines on a
-        // phone, where ЭШ's is two words and SAT's is three; and the stats
-        // line was a sentence where the other hubs carry counts. Same
-        // header component, but it did not read as the same header.
-        eyebrow="IB Mathematics · AA · AI"
-        title="IB Math practice"
+        eyebrow={{ en: "AA SL · AA HL · AI SL", mn: "AA SL · AA HL · AI SL" }}
+        title={{ en: "IB Math", mn: "IB Math" }}
         statsLine={
-          <>
-            <span className="tabular">3</span> courses ·{" "}
-            <span className="tabular">5</span> syllabus topics · practice sets
-            marked to markscheme standard
-          </>
+          <Ht
+            text={{
+              en: `${sets.length} practice exams · 3 courses · ${problems} problems`,
+              mn: `${sets.length} жишиг шалгалт · 3 курс · ${problems} бодлого`,
+            }}
+          />
         }
       />
 
       <HubProgressBanner
         href="/ib-analytics"
         eyebrow="Progress"
-        title="Your IB performance"
+        title={{ en: "Your IB performance", mn: "Таны IB-ийн гүйцэтгэл" }}
         subtitle="Per-component accuracy and weakest areas, once you start practicing"
         cta="See the full report"
       />
 
       <HubActionGrid cards={cards} />
 
-      <div className="mt-12">
-        <div className="eyebrow mb-4">Practice sets — AA SL</div>
-        <IbPracticeSets level="sl" />
-      </div>
-      <div className="mt-10">
-        <div className="eyebrow mb-4">Practice sets — AA HL</div>
-        <IbPracticeSets level="hl" />
-      </div>
+      <HubSection title={{ en: "AA SL practice exams", mn: "AA SL жишиг шалгалт" }} note={note(90)} link={link}>
+        <IbHubTests level="sl" />
+      </HubSection>
+      <HubSection title={{ en: "AA HL practice exams", mn: "AA HL жишиг шалгалт" }} note={note(120)}>
+        <IbHubTests level="hl" />
+      </HubSection>
     </HubShell>
   );
 }

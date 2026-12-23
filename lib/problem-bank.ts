@@ -115,6 +115,11 @@ export function getBankUnit(topic: BankTopic, unitId: string): BankUnit | null {
   return topic.units.find((u) => u.id === unitId) ?? null;
 }
 
+/** How many problems a topic holds. */
+export function bankSize(topic: BankTopic): number {
+  return topic.forms.reduce((n, f) => n + f.variants.length, 0);
+}
+
 export function unitForms(topic: BankTopic, unitId: string): BankForm[] {
   return topic.forms.filter((f) => f.unit === unitId);
 }

@@ -1,88 +1,99 @@
-import Link from "next/link";
 import { listSatTests } from "@/lib/sat-test";
-import SatTestList from "@/components/sat/SatTestList";
+import { getSatBankTopic } from "@/lib/bank-data";
+import { practiceTopic } from "@/lib/bank-practice";
+import { bankSize } from "@/lib/problem-bank";
 import {
   HubShell,
   HubHeader,
   HubProgressBanner,
   HubActionGrid,
+  HubSection,
+  HubTestRows,
+  Ht,
   type HubActionCardDef,
 } from "@/components/hub/HubKit";
 
 export const metadata = { title: "SAT Math Hub" };
 
-// SAT hub content is ENGLISH by design — realism is the point
-// (memory/expansion-vision.md §4.7). Built in the ЭШ hub's design idiom
-// via components/hub/HubKit.tsx: the ЭШ page is the reference.
+// The SAT hub. Same skeleton as ЭШ and IB — see components/hub/HubKit.tsx.
+// The tests and lessons are in English by design (memory/expansion-vision.md
+// §4.7); the labels around them follow the language toggle.
 export default function SatHubPage() {
   const tests = listSatTests();
-  const firstTest = tests[0];
+  const problems = bankSize(practiceTopic(getSatBankTopic()));
 
   const cards: HubActionCardDef[] = [
     {
-      // Points at the Tests tab landing, like ЭШ's tests card does,
-      // rather than scroll-jumping to an anchor further down itself.
-      href: "/practice/sat/test",
-      title: "Practice tests",
-      subtitle: `Bluebook format · ${tests.length} ${tests.length === 1 ? "test" : "tests"} · 44 questions · adaptive Module 2`,
-      role: "tests",
-      badge: { label: "Free", tone: "accent" },
-    },
-    {
       href: "/practice/sat/learn",
-      title: "SAT Math course",
-      subtitle: "4 College Board domains · 20 units · lessons, practice, unit tests",
+      title: { en: "SAT Math course", mn: "SAT Math курс" },
+      subtitle: {
+        en: "4 domains, 20 units. Every unit has lessons, practice and a test.",
+        mn: "4 хэсэг, 20 бүлэг. Бүлэг бүр хичээл, дасгал, тесттэй.",
+      },
       role: "course",
     },
     {
       href: "/practice/sat/bank",
-      title: "Practice by topic",
-      subtitle: "Drill the 4 domains · a similar problem after every miss",
+      title: { en: "Problem bank", mn: "Бодлогын сан" },
+      subtitle: {
+        en: `${problems} problems sorted by topic, each with a worked solution.`,
+        mn: `Сэдвээр ангилсан ${problems} бодлого. Бодлого бүр бодолттой.`,
+      },
       role: "drill",
     },
     {
-      href: "/math",
-      title: "Foundations",
-      subtitle: "General Math courses — every topic from zero",
-      role: "foundations",
+      href: "/practice/sat/bank#pdf",
+      title: { en: "Practice PDFs", mn: "Дасгалын PDF" },
+      subtitle: {
+        en: "Choose topics and download up to six different sheets to print.",
+        mn: "Сэдвээ сонгоод, өөр өөр бодлоготой 6 хүртэл PDF татаж хэвлэнэ.",
+      },
+      role: "worksheets",
     },
   ];
 
   return (
     <HubShell>
       <HubHeader
-        eyebrow="Digital SAT · Math"
-        title="SAT Math practice"
+        eyebrow={{ en: "Digital SAT", mn: "Digital SAT" }}
+        title={{ en: "SAT Math", mn: "SAT Math" }}
         statsLine={
-          <>
-            <span className="tabular">{tests.length}</span> full-length adaptive{" "}
-            {tests.length === 1 ? "test" : "tests"} ·{" "}
-            <span className="tabular">44</span> questions each ·{" "}
-            <span className="tabular">2</span> × {firstTest.minutesPerModule} min
-          </>
+          <Ht
+            text={{
+              en: `${tests.length} practice tests · 20 units · ${problems} problems`,
+              mn: `${tests.length} жишиг тест · 20 бүлэг · ${problems} бодлого`,
+            }}
+          />
         }
       />
 
       <HubProgressBanner
         href="/sat-analytics"
         eyebrow="Progress"
-        title="Your SAT performance"
+        title={{ en: "Your SAT performance", mn: "Таны SAT-ийн гүйцэтгэл" }}
         subtitle="Per-domain accuracy and your weakest areas, once you've taken a test"
         cta="See the full report"
       />
 
       <HubActionGrid cards={cards} />
 
-      {/* The full test list — every paper, one Start each. */}
-      <div className="mt-12" id="practice-tests">
-        <div className="eyebrow mb-4">Practice tests · {tests.length}</div>
-        <SatTestList />
-      </div>
-
-      <p className="text-[13px] mt-8" style={{ color: "var(--fg-3)" }}>
-        Calculator allowed throughout (use Desmos, like Bluebook). Every
-        question ends with a full worked solution.
-      </p>
+      <HubSection
+        id="practice-tests"
+        title="Practice tests"
+        note={{
+          en: `44 questions in two ${tests[0].minutesPerModule}-minute modules, in the Bluebook format. The second module adapts to how you do in the first.`,
+          mn: `44 бодлого, тус бүр ${tests[0].minutesPerModule} минутын хоёр модуль, Bluebook-ийн хэлбэрээр. Хоёр дахь модулийн түвшин эхний модулийн дүнгээс хамаарна.`,
+        }}
+        link={{ href: "/practice/sat/test", label: { en: "Printable tests", mn: "Хэвлэх хувилбар" } }}
+      >
+        <HubTestRows
+          rows={tests.map((t, i) => ({
+            key: t.testId,
+            title: { en: `Test ${i + 1}`, mn: `Тест ${i + 1}` },
+            actions: [{ href: `/practice/sat/test/${t.testId}`, label: { en: "Start", mn: "Эхлэх" }, aria: t.label }],
+          }))}
+        />
+      </HubSection>
     </HubShell>
   );
 }

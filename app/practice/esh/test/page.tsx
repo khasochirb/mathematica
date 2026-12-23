@@ -46,7 +46,7 @@ const HEADER_COPY: Record<
   },
   previous: {
     eyebrow: "ЭШ · Шалгалт",
-    title: "Өмнө жилийн тестүүд",
+    title: "Өмнөх жилийн тестүүд",
     subtitle: "Шалгалт · 20 тест",
   },
 };
@@ -55,7 +55,7 @@ function TestSelectionPageInner() {
   const { lang } = useLang();
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, loading: authLoading } = useAuth();
   const session = useTestSession();
   const [mounted, setMounted] = useState(false);
   const [showResumeModal, setShowResumeModal] = useState<string | null>(null);
@@ -86,9 +86,17 @@ function TestSelectionPageInner() {
     return test.isPracticeSet || (filter === "previous" && index > 0);
   }
 
-  function gotoSignIn() {
-    const path = filter ? `/practice/esh/test?type=${filter}` : "/practice/esh/test";
-    router.push(`/sign-in?next=${encodeURIComponent(path)}`);
+  // The hub's own buttons name one paper (?test=2025A): it opens here directly.
+  const wanted = searchParams.get("test")?.toUpperCase() ?? null;
+
+  function gotoSignIn(replace = false) {
+    const query = new URLSearchParams();
+    if (filter) query.set("type", filter);
+    if (wanted) query.set("test", wanted);
+    const path = query.toString() ? `/practice/esh/test?${query}` : "/practice/esh/test";
+    const to = `/sign-in?next=${encodeURIComponent(path)}`;
+    if (replace) router.replace(to);
+    else router.push(to);
   }
 
   const handleTestClick = (test: TestInfo, index: number) => {
@@ -103,6 +111,17 @@ function TestSelectionPageInner() {
       setShowStartModal(test.key);
     }
   };
+
+  useEffect(() => {
+    if (!mounted || authLoading || !wanted) return;
+    const index = tests.findIndex((t) => t.key === wanted);
+    if (index < 0) return;
+    // replace, not push: Back from sign-in must not land here and bounce again.
+    if (isLockedFor(tests[index], index)) gotoSignIn(true);
+    else handleTestClick(tests[index], index);
+    // Once per arrival; later clicks go through the cards.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mounted, authLoading, wanted]);
 
   const handleStart = (testKey: string) => {
     const existing = session.getActiveSessionForTest(testKey);

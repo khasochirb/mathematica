@@ -49,7 +49,8 @@ export function levelLabel(level: number, en: Record<number, string>, mn: boolea
 export const SAT_BANK_CHROME: BankChrome = {
   topicBase: "/practice/sat/bank",
   backHref: "/practice/sat",
-  eyebrow: "SAT Math · Topic practice",
+  eyebrow: "Problem bank",
+  eyebrowMn: "Бодлогын сан",
   courseHref: "/practice/sat/learn",
 };
 
@@ -59,13 +60,15 @@ export const IB_BANK_CHROME: Record<"sl" | "hl", BankChrome> = {
   sl: {
     topicBase: "/practice/ib/bank/sl",
     backHref: "/practice/ib/bank",
-    eyebrow: "IB Math · Topic practice",
+    eyebrow: "Problem bank",
+    eyebrowMn: "Бодлогын сан",
     courseHref: "/math/ib-sl",
   },
   hl: {
     topicBase: "/practice/ib/bank/hl",
     backHref: "/practice/ib/bank",
-    eyebrow: "IB Math · Topic practice",
+    eyebrow: "Problem bank",
+    eyebrowMn: "Бодлогын сан",
     courseHref: "/math/ib-hl",
   },
 };

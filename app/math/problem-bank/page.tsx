@@ -1,30 +1,44 @@
-import ProblemBankHub from "@/components/bank/ProblemBankHub";
+import BankTiles from "@/components/bank/BankTiles";
+import WorksheetBuilder from "@/components/pdf/WorksheetBuilder";
+import { HubShell, HubHeader, HubSection, Ht } from "@/components/hub/HubKit";
 import { getBankTopics, getBankTopicMn } from "@/lib/bank-data";
 import { practiceTopic } from "@/lib/bank-practice";
+import { BANK_GROUPS } from "@/lib/bank-groups";
+import { bankSize } from "@/lib/problem-bank";
 import { catalogSubject } from "@/lib/worksheet";
 
-// Grades 2–4 have no Mongolian bank mirror (data/problembank-mn/), so their
-// blurbs live here, written on the pattern of the mirrored grades' blurbs
-// («6-р ангийн бүх бүлгийн дасгал: …»). NEW Oct 2026, awaiting Khas. A
-// mirror's own blurb, once one exists, takes precedence.
-const BLURB_MN_FALLBACK: Record<string, string> = {
-  "2": "2-р ангийн бүх бүлгийн дасгал: 1000 хүртэлх тоо, дөрвөн үйлдэл, анхны бутархай, дүрс, хэмжилт ба өгөгдөл. Бүлэг бүр өөрийн бодлогын цуглуулгатай.",
-  "3": "3-р ангийн бүх бүлгийн дасгал: 10 000 хүртэлх тоо, дөрвөн үйлдэл, анхны бутархай, дүрс ба тэгш хэм, хэмжилт ба өгөгдөл. Бүлэг бүр өөрийн бодлогын цуглуулгатай.",
-  "4": "4-р ангийн бүх бүлгийн дасгал: орны утга ба дөрвөн үйлдлээс энгийн ба аравтын бутархай, хэмжилт, геометр, өгөгдөл хүртэл. Бүлэг бүр өөрийн бодлогын цуглуулгатай.",
-};
+export const metadata = { title: "Problem Bank" };
 
-// The Problem Bank index. A SERVER page so it can read the Mongolian subject
-// blurbs (data/problembank-mn/<slug>.json) without the client touching the
-// corpus: only a slug → blurb map and the
-// worksheet generator's catalogue (topic names, pool sizes) cross to ProblemBankHub, which renders
-// from the ~55 KB manifest as before (lib/bank-split.test.ts guards this).
+// The Problem Bank index. A SERVER page: it counts problems and builds the PDF
+// catalogue where the corpus is free, and only those numbers and topic names
+// cross to the client (lib/bank-split.test.ts guards this).
 export default function ProblemBankPage() {
-  const blurbMn: Record<string, string> = { ...BLURB_MN_FALLBACK };
-  for (const t of getBankTopics()) {
-    const mn = getBankTopicMn(t.slug);
-    if (mn?.blurb) blurbMn[t.slug] = mn.blurb;
-  }
-  // Counted on the practice view, which an exam paper can always fill too.
-  const catalog = getBankTopics().map((t) => catalogSubject(practiceTopic(t), getBankTopicMn(t.slug)));
-  return <ProblemBankHub blurbMn={blurbMn} catalog={catalog} />;
+  const bySlug = new Map(getBankTopics().map((t) => [t.slug, practiceTopic(t)]));
+  const ordered = BANK_GROUPS.flatMap((g) => g.slugs).map((s) => bySlug.get(s)!);
+  const sizes = Object.fromEntries(ordered.map((t) => [t.slug, bankSize(t)]));
+  const total = ordered.reduce((n, t) => n + sizes[t.slug], 0);
+
+  return (
+    <HubShell>
+      <HubHeader
+        back="/math"
+        eyebrow={{ en: "Courses", mn: "Курсууд" }}
+        title={{ en: "Problem bank", mn: "Бодлогын сан" }}
+        statsLine={<Ht text={{ en: `${total} problems, each with a worked solution`, mn: `${total} бодлого, бүгд бодолттой` }} />}
+        aside={
+          <WorksheetBuilder
+            subjects={ordered.map((t) => catalogSubject(t, getBankTopicMn(t.slug)))}
+            className="btn btn-primary shrink-0 text-[13px]"
+          />
+        }
+      />
+      <div className="-mt-3">
+        {BANK_GROUPS.map((g) => (
+          <HubSection key={g.id} id={g.id} title={g.title} note={g.note}>
+            <BankTiles slugs={g.slugs} sizes={sizes} columns={g.id === "grades" ? 4 : 3} />
+          </HubSection>
+        ))}
+      </div>
+    </HubShell>
+  );
 }

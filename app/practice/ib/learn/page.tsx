@@ -1,4 +1,4 @@
-import { HubShell, HubHeader, HubActionGrid, type HubActionCardDef } from "@/components/hub/HubKit";
+import { HubShell, HubHeader, HubActionGrid, Ht, type HubActionCardDef } from "@/components/hub/HubKit";
 
 export const metadata = { title: "IB Math — Courses" };
 
@@ -31,26 +31,15 @@ const COURSES: HubActionCardDef[] = [
     role: "course",
     badge: { label: "New", tone: "accent" },
   },
-  {
-    href: "/math",
-    title: "Foundations",
-    subtitle: "General Math courses — every topic from zero",
-    role: "foundations",
-  },
 ];
 
 export default function IbLearnPage() {
   return (
     <HubShell>
       <HubHeader
-        eyebrow="IB Mathematics · AA · AI"
-        title="IB Math courses"
-        statsLine={
-          <>
-            <span className="tabular">3</span> courses · AA SL · AA HL · AI SL ·
-            one lesson per subtopic code
-          </>
-        }
+        eyebrow={{ en: "AA SL · AA HL · AI SL", mn: "AA SL · AA HL · AI SL" }}
+        title={{ en: "IB Math courses", mn: "IB Math курсууд" }}
+        statsLine={<Ht text={{ en: "3 courses, one lesson per syllabus subtopic", mn: "3 курс, хөтөлбөрийн дэд сэдэв бүрт нэг хичээл" }} />}
       />
       <HubActionGrid cards={COURSES} />
     </HubShell>
