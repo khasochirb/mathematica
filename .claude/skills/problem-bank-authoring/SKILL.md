@@ -222,3 +222,32 @@ six finished examples. Each kind is one function of its numbers with three numbe
 languages side by side; the kit computes the answer checks, compares the two languages, needs three
 different named wrong options and reports every fault in the unit at once. Mongolian endings after a
 number come from `W(n, case)`, never by hand. Aim for about 50 kinds in 8 parts plus Challenge.
+
+### Working by kind: rules learned on Grade 8 (Khas's corrections included)
+
+Files: `scripts/pb/g<course>/<module>.py`, listed in `MODULES` in `scripts/pb/kind_banks_tutor.py`.
+Check without writing: `python3 scripts/pb/kind_banks_tutor.py <course> <module> --check`.
+
+- **Every kind must be a different idea,** not the same question in new words. No sheet may feel like
+  one problem repeated. At least 10 of the unit's kinds carry a figure or table; every part mixes types.
+- **The student writes the answer; options are never shown in practice.** So the statement must stand
+  alone (never "which of these", never "the picture shows" without a picture), ask for one thing that
+  can be typed or written in a few words, and say the form wanted if there is a choice ("as a fraction").
+  Prefer numbers, expressions and pairs. Worded answers stay under about eight words.
+- **Short statements.** One to three sentences. The PDF prints two columns, about 20 problems a page.
+- **Original problems only.** Nothing copied from textbooks, real exams or the owner's example PDFs.
+- **Figures must match the numbers** and be drawn to them. A figure must never give the answer away and
+  every point to be read must sit on a grid point. Labels inside a figure are plain text, not LaTeX;
+  a figure with words needs the (mn, en) pair.
+- **Stories:** prices in ₮ that are believable in Mongolia, everyday Mongolian settings and names, both
+  languages the same story. No real brands. Answers must make sense (no 3.4 people).
+- **Mongolian is written first, not translated.** «та» register, polite imperatives («олоорой»,
+  «бичээрэй»). Condition before result. No CAPS, no dashes (— –), no English word order. Use
+  «өгүүлбэртэй бодлого», never «үгэн бодлого». ЭШ, never the longer form. Decimal point, not comma.
+  Terms from `scripts/i18n/mn_terms.py` and `docs/MONGOLIAN.md`; keep the unit's existing title.
+- Endings on a changing number: `W(n, "gen")`. An ending on a variable is hyphenated: `$x$-ийн`.
+- **No difficulty words, stars or labels** anywhere the student can see.
+- Checks must compute the answer from the story's numbers, never compare a number with itself.
+  `None` (a worded idea) is allowed only on recall, explain, open and find-the-mistake: at most 4 a unit.
+- Three number sets per kind, chosen so that no wrong option equals the answer, results are friendly and
+  the sets differ in more than size (signs, order, which quantity is unknown).

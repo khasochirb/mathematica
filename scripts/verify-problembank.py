@@ -162,7 +162,16 @@ for path in FILES:
                 g = fig.get("geo") or {}
                 ids = {p.get("id") for p in g.get("points", [])}
                 objs = g.get("objects")
-                if not objs or any(o.get("kind") not in ("segment", "ray", "line", "angle", "circle", "polygon", "arc", "point") or not {o.get(e) for e in ("from", "to") if e in o} <= ids for o in objs):
+                def drawable(o):  # exactly the shapes GeoDiagram.tsx draws
+                    k = o.get("kind")
+                    if k in ("circle", "arc"):
+                        size = isinstance(o.get("r"), (int, float)) and o["r"] > 0
+                        return o.get("at") in ids and size and (k == "circle" or (isinstance(o.get("start"), (int, float)) and isinstance(o.get("end"), (int, float)) and 0 < o["end"] - o["start"] < 360))
+                    if k == "polygon":
+                        return len(o.get("points") or []) >= 3 and set(o["points"]) <= ids
+                    need = ("at", "from", "to") if k == "angle" else ("from", "to")
+                    return k in ("segment", "ray", "line", "angle") and all(o.get(e) in ids for e in need)
+                if not objs or not all(drawable(o) for o in objs):
                     failures.append(f"{vid}: geo figure needs objects with a kind, between named points")
             chks = v.get("check")
             # A question about an idea ("does this prove a cause?") has nothing

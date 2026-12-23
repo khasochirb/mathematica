@@ -3,7 +3,7 @@
 import { useLang } from "@/lib/lang-context";
 import { chrome } from "@/lib/i18n/chrome";
 
-import { type GeoDiagramSpec, type GeoPointSpec, type GeoObjectSpec } from "@/lib/genmath-interactive";
+import { type GeoDiagramSpec, type GeoPointSpec, type GeoObjectSpec, type GeoRoundSpec } from "@/lib/genmath-interactive";
 
 // The static geometry renderer — the drawing engine for the Geometry course.
 // Takes a declarative spec (named points + segments/rays/lines/angle arcs) in
@@ -116,6 +116,28 @@ function resolveColor(c: string | undefined, fallback: string): string {
   return c;
 }
 
+type Pt = { x: number; y: number };
+const isRound = (o: GeoObjectSpec): o is GeoRoundSpec => o.kind === "circle" || o.kind === "arc" || o.kind === "polygon";
+
+// The outline of a circle, arc or polygon in diagram units, in short steps.
+// Everything that has to keep clear of the shape works from this.
+export function roundOutline(o: GeoRoundSpec, get: (id: string) => Pt): Pt[] {
+  if (o.kind === "polygon") {
+    const ps = o.points.map(get);
+    return [...ps, ps[0]];
+  }
+  const c = get(o.at);
+  const [a, b] = o.kind === "circle" ? [0, 360] : [o.start, o.end];
+  const n = Math.max(2, Math.ceil(Math.abs(b - a) / 7.5));
+  const out: Pt[] = [];
+  for (let i = 0; i <= n; i++) {
+    const t = ((a + ((b - a) * i) / n) * Math.PI) / 180;
+    out.push({ x: c.x + o.r * Math.cos(t), y: c.y + o.r * Math.sin(t) });
+  }
+  if (o.kind === "arc" && o.sector) return [c, ...out, c];
+  return out;
+}
+
 export default function GeoDiagram({ spec }: { spec: GeoDiagramSpec }) {
   const { lang } = useLang();
   const { points, objects, hidePoints = [], height = 200 } = spec;
@@ -127,8 +149,9 @@ export default function GeoDiagram({ spec }: { spec: GeoDiagramSpec }) {
   const get = (id: string): GeoPointSpec => byId.get(id) ?? { id, x: 0, y: 0 };
 
   // Bounding box in diagram units, padded.
-  const xs = points.map((p) => p.x);
-  const ys = points.map((p) => p.y);
+  const rounds = objects.filter(isRound).map((o) => roundOutline(o, get));
+  const xs = [...points, ...rounds.flat()].map((p) => p.x);
+  const ys = [...points, ...rounds.flat()].map((p) => p.y);
   const minX = Math.min(...xs) - 1.2;
   const maxX = Math.max(...xs) + 1.2;
   const minY = Math.min(...ys) - 1.2;
@@ -192,6 +215,10 @@ export default function GeoDiagram({ spec }: { spec: GeoDiagramSpec }) {
   // their points to the arrowhead.
   const strokes = objects.flatMap((o) => {
     if (o.kind === "angle") return [];
+    if (isRound(o)) {
+      const ps = roundOutline(o, get);
+      return ps.slice(1).map((q, i) => ({ x1: px(ps[i].x), y1: py(ps[i].y), x2: px(q.x), y2: py(q.y) }));
+    }
     const a = get(o.from);
     const b = get(o.to);
     const [x1, y1, x2, y2] = [px(a.x), py(a.y), px(b.x), py(b.y)];
@@ -338,7 +365,7 @@ export default function GeoDiagram({ spec }: { spec: GeoDiagramSpec }) {
     cover(s.x2, s.y2, 9, 9);
   }
   for (const o of objects) {
-    if (!o.label) continue;
+    if (isRound(o) || !o.label) continue;
     if (o.kind === "angle") {
       const g = arcGeom(o);
       cover(g.x, g.y - 4, o.label.length * 3.6 + 2, 8);
@@ -390,6 +417,26 @@ export default function GeoDiagram({ spec }: { spec: GeoDiagramSpec }) {
           )}
         </g>
       );
+    }
+
+    if (isRound(o)) {
+      const c = resolveColor(o.color, "var(--fg-1)");
+      const line = {
+        fill: o.fill === "paper" ? "var(--bg)" : o.fill ? c : "none",
+        fillOpacity: o.fill === true ? 0.16 : undefined,
+        stroke: c,
+        strokeWidth: 2,
+        strokeDasharray: o.dashed ? "5 4" : undefined,
+        className: "gm-fade",
+        style: delay(i),
+      };
+      if (o.kind === "polygon") return <polygon key={i} {...line} points={o.points.map((id) => `${px(get(id).x)},${py(get(id).y)}`).join(" ")} />;
+      const m = get(o.at);
+      if (o.kind === "circle") return <circle key={i} {...line} cx={px(m.x)} cy={py(m.y)} r={o.r * scale} />;
+      const end = (deg: number) => `${px(m.x + o.r * Math.cos((deg * Math.PI) / 180))} ${py(m.y + o.r * Math.sin((deg * Math.PI) / 180))}`;
+      const R = o.r * scale;
+      const d = `${end(o.start)} A ${R} ${R} 0 ${o.end - o.start > 180 ? 1 : 0} 0 ${end(o.end)}`;
+      return <path key={i} {...line} d={o.sector ? `M ${px(m.x)} ${py(m.y)} L ${d} Z` : `M ${d}`} />;
     }
 
     const from = get(o.from);

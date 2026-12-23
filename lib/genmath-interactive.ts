@@ -549,7 +549,18 @@ export type GeoObjectSpec =
   | { kind: "segment" | "ray" | "line"; from: string; to: string; label?: string; color?: string; ticks?: number; dashed?: boolean }
   // angle arc at vertex `at` between rays toward `from` and `to` (small arc).
   // `right` draws the square corner instead. `label` sits along the arc.
-  | { kind: "angle"; at: string; from: string; to: string; label?: string; color?: string; right?: boolean; radius?: number };
+  | { kind: "angle"; at: string; from: string; to: string; label?: string; color?: string; right?: boolean; radius?: number }
+  | GeoRoundSpec;
+
+// circle: centre `at` (a point id), radius `r` in diagram units.
+// arc: the part of that circle from `start` to `end` degrees, anticlockwise from
+// the positive x direction; `sector` joins it to the centre.
+// polygon: a closed shape through `points`. `fill` shades it; "paper" cuts it out of a shaded shape drawn before it.
+// Give a radius or diameter its own segment; these three carry no label.
+export type GeoRoundSpec =
+  | { kind: "circle"; at: string; r: number; color?: string; dashed?: boolean; fill?: boolean | "paper" }
+  | { kind: "arc"; at: string; r: number; start: number; end: number; sector?: boolean; color?: string; dashed?: boolean; fill?: boolean | "paper" }
+  | { kind: "polygon"; points: string[]; color?: string; dashed?: boolean; fill?: boolean | "paper" };
 
 // A complete static diagram (renders in GeoDiagram; also the figure "geo" mode).
 export interface GeoDiagramSpec {
