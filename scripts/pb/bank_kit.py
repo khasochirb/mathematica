@@ -25,6 +25,7 @@ answer or each other for some set of numbers are dropped, the first three stay.
 The problem must read without its options: practice never shows them.
 """
 import json
+import math
 import os
 import re
 
