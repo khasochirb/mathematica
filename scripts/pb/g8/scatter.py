@@ -315,7 +315,7 @@ def _(p, q, r, s, m, b):
     n = [y - (m * x + b) for x, y in (p, q, r, s)]
     up, dn = sum(1 for v in n if v > 0), sum(1 for v in n if v < 0)
     j = ",\\ ".join(pt(*t) for t in (p, q, r, s))
-    return P(f"$y = {lin(m, b)}$ шулууны дээр хэдэн цэг, доор хэдэн цэг байна вэ? Цэгүүд: ${j}$.", f"How many of the points are above the line $y = {lin(m, b)}$ and how many below? Points: ${j}$.", (f"дээр ${up}$, доор ${dn}$", f"${up}$ above, ${dn}$ below"), [((f"дээр ${a}$, доор ${c}$", f"${a}$ above, ${c}$ below"), "misread", ("Цэг бүрийн $y$-ийг шулуун дээрх $y$-тэй жишээрэй.", "Compare each $y$ with the $y$ on the line.")) for a, c in ((dn, up), (4, 0), (0, 4), (3, 1), (1, 3)) if (a, c) != (up, dn)],
+    return P(f"$y = {lin(m, b)}$ шулууны дээр хэдэн цэг, доор хэдэн цэг байна вэ? Цэгүүд: ${j}$", f"How many of the points are above the line $y = {lin(m, b)}$ and how many below? Points: ${j}$", (f"дээр ${up}$, доор ${dn}$", f"${up}$ above, ${dn}$ below"), [((f"дээр ${a}$, доор ${c}$", f"${a}$ above, ${c}$ below"), "misread", ("Цэг бүрийн $y$-ийг шулуун дээрх $y$-тэй жишээрэй.", "Compare each $y$ with the $y$ on the line.")) for a, c in ((dn, up), (4, 0), (0, 4), (3, 1), (1, 3)) if (a, c) != (up, dn)],
              ("Шулуун дээрх утгууд: " + ", ".join(f"${m*x+b}$" for x in (1, 2, 3, 4)) + ".", "Values on the line: " + ", ".join(f"${m*x+b}$" for x in (1, 2, 3, 4)) + "."), ("$x = 1, 2, 3, 4$ үед шулуун дээрх утгыг ол.", "Find the values on the line at $x = 1, 2, 3, 4$."), [f"Eq({up}+{dn}, {sum(1 for v in n if v)})"])
 
 
