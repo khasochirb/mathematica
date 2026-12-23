@@ -241,6 +241,7 @@ export function printCss(sheet: Sheet, fonts: { sans: string; serif: string; mat
     .bk-item .pp-fig { margin: 1.2mm 0 0; max-width: 80mm; }
     .bk-item .pp-fig > div { justify-content: flex-start; }
     .bk-item .pp-fig svg { max-height: 42mm; }
+    .bk-item .pp-fig .justify-center { justify-content: flex-start; }
     .bk-tight .bk-item { padding: 0.95mm 0; }
     .bk-tight .bk-item .pp-fig svg { max-height: 36mm; }
     .bk-tight .bk-h { margin-top: 3.6mm; }

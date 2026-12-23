@@ -64,8 +64,9 @@ export default function MathText({ text, className = "" }: MathTextProps) {
   // Plain text renders raw, so LaTeX-style escapes that are harmless inside
   // math ("20\%") would show their backslash. Unescape them in text segments;
   // math segments keep the escape for KaTeX.
+  // A unit such as km/h does not break after its slash (U+2060 joins without a gap).
   const restoreText = (s: string) =>
-    s.split(DOLLAR_SENTINEL).join("$").replace(/\\([%#&])/g, "$1");
+    s.split(DOLLAR_SENTINEL).join("$").replace(/\\([%#&])/g, "$1").replace(/(км|km|м|m|л)\/(?=[а-яa-z])/gi, "$1/\u2060");
   const restoreMath = (s: string) => s.split(DOLLAR_SENTINEL).join("\\$");
 
   // What follows a formula with no space (a full stop, a case ending) stays on

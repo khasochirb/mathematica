@@ -24,13 +24,13 @@ export default function LineGraphView({ spec }: { spec: NonNullable<FigureSpec["
   const max = spec.max && spec.max >= dataMax ? spec.max : Math.ceil(dataMax / step) * step;
 
   const longest = Math.max(...points.map((p) => p.label.length));
-  const left = Math.max(34, String(max).length * 6 + 12, longest * 2.9 + 4);
-  const W = Math.max(280, Math.max(62, longest * 5.8 + 10) * points.length + left + 12);
+  const left = Math.max(34, String(max).length * 7 + 12, longest * 3.5 + 4);
+  const W = Math.max(280, Math.max(62, longest * 6.9 + 10) * points.length + left + 12);
   const H = (multi ? 230 : 190) + (unit ? 10 : 0);
   const bottom = H - (multi ? 44 : 28);
   const top = unit ? 24 : 14;
   const plotH = bottom - top;
-  const slot = (W - left - Math.max(12, longest * 2.9)) / Math.max(points.length - 1, 1);
+  const slot = (W - left - Math.max(12, longest * 3.5)) / Math.max(points.length - 1, 1);
 
   const x = (i: number) => left + slot * i;
   const y = (v: number) => bottom - (v / max) * plotH;
@@ -46,24 +46,25 @@ export default function LineGraphView({ spec }: { spec: NonNullable<FigureSpec["
         width={W}
         height={H}
         viewBox={`0 0 ${W} ${H}`}
+        preserveAspectRatio="xMinYMid"
         role="img"
         aria-label={`Line graph: ${points.map((p) => `${p.label} ${p.value}`).join(", ")}${unit ? ` (${unit})` : ""}`}
       >
         {ticks.map((v) => (
           <g key={v}>
             <line x1={left} y1={y(v)} x2={W - 8} y2={y(v)} stroke="var(--line)" strokeWidth={v === 0 ? 1.5 : 1} strokeDasharray={v === 0 ? undefined : "3 3"} />
-            <text x={left - 6} y={y(v)} textAnchor="end" dominantBaseline="central" fontSize="10" fill="var(--fg-3)">
+            <text x={left - 6} y={y(v)} textAnchor="end" dominantBaseline="central" fontSize="12" fill="var(--fg-3)">
               {v}
             </text>
           </g>
         ))}
         {unit && (
-          <text x={2} y={9} fontSize="10" fill="var(--fg-3)">
+          <text x={2} y={11} fontSize="12" fill="var(--fg-3)">
             {unit}
           </text>
         )}
         {spec.xLabel && (
-          <text x={W - 8} y={bottom + 26} textAnchor="end" fontSize="10" fill="var(--fg-3)">
+          <text x={W - 8} y={bottom + 29} textAnchor="end" fontSize="12" fill="var(--fg-3)">
             {spec.xLabel}
           </text>
         )}
@@ -82,7 +83,7 @@ export default function LineGraphView({ spec }: { spec: NonNullable<FigureSpec["
         {legend.map((l, k) => (
           <g key={k} transform={`translate(${left + k * 120}, ${H - 2})`}>
             <rect x={0} y={-8} width={14} height={4} rx={2} fill={l.color} />
-            <text x={20} y={-4} fontSize="10" fill="var(--fg-2)" dominantBaseline="central">
+            <text x={20} y={-4} fontSize="12" fill="var(--fg-2)" dominantBaseline="central">
               {l.label}
             </text>
           </g>
@@ -91,11 +92,11 @@ export default function LineGraphView({ spec }: { spec: NonNullable<FigureSpec["
           <g key={p.label}>
             <circle cx={x(i)} cy={y(p.value)} r={4} fill={color} stroke="var(--bg-2)" strokeWidth={1.5} />
             {!multi && (
-              <text x={x(i)} y={y(p.value) - 9} textAnchor="middle" fontSize="10" fontFamily="Georgia, serif" fill="var(--fg)">
+              <text x={x(i)} y={y(p.value) - 9} textAnchor="middle" fontSize="12" fontFamily="Georgia, serif" fill="var(--fg)">
                 {p.value}
               </text>
             )}
-            <text x={x(i)} y={bottom + 13} textAnchor="middle" fontSize="10" fill="var(--fg-2)">
+            <text x={x(i)} y={bottom + 15} textAnchor="middle" fontSize="12" fill="var(--fg-2)">
               {p.label}
             </text>
           </g>

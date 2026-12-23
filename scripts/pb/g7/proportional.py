@@ -422,7 +422,7 @@ def shadow(h, s, S):
     """Two right triangles drawn to scale: a stick and a lamp post with their shadows."""
     H = Q(h) * Q(S) / Q(s)
     a, b, g = float(Q(s)), float(Q(S)), 1.6
-    pts = [("a", 0, 0), ("b", a, 0), ("c", a, float(Q(h))), ("d", a + g, 0), ("e", a + g + b, 0), ("f", a + g + b, float(H))]
+    pts = [("a", b + g, 0), ("b", b + g + a, 0), ("c", b + g + a, float(Q(h))), ("d", 0, 0), ("e", b, 0), ("f", b, float(H))]
     out = []
     for m in ("м", "m"):
         obj = [("a", "b", f"{s} {m}"), ("b", "c", f"{h} {m}"), ("a", "c", None), ("d", "e", f"{S} {m}"), ("e", "f", "x"), ("d", "f", None)]

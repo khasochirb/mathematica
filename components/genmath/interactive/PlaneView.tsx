@@ -3,8 +3,9 @@
 import type { PlaneSpec } from "@/lib/genmath-interactive";
 
 // A static coordinate grid: straight lines, plotted points, joined-up paths.
-// Two looks from one spec: a square grid through the origin (graphs of lines)
-// and a data plot whose axes sit at the left and bottom (scatter plots).
+// Three looks from one spec: a square grid through the origin (graphs of lines),
+// a data plot whose axes sit at the left and bottom (scatter
+// plots), and plain squared paper (`bare`).
 
 const ACCENT = "#e8913c";
 const PAD = { l: 34, r: 16, t: 16, b: 26 };
@@ -48,21 +49,25 @@ export default function PlaneView({ spec }: { spec: PlaneSpec }) {
     <svg viewBox={`0 0 ${W + pad.l + pad.r} ${H + pad.t + pad.b}`} role="img" preserveAspectRatio="xMinYMid" style={{ width: "100%", maxWidth: data ? 300 : 230 }}>
       {xt.map((x) => <line key={`x${x}`} x1={px(x)} x2={px(x)} y1={py(y0)} y2={py(y1)} stroke="#9aa3af" strokeOpacity={0.45} strokeWidth={0.6} />)}
       {yt.map((y) => <line key={`y${y}`} x1={px(x0)} x2={px(x1)} y1={py(y)} y2={py(y)} stroke="#9aa3af" strokeOpacity={0.45} strokeWidth={0.6} />)}
-      <line x1={px(x0)} x2={px(x1) + 7} y1={py(ay)} y2={py(ay)} stroke="var(--fg)" strokeWidth={1.2} />
-      <line x1={px(ax)} x2={px(ax)} y1={py(y0)} y2={py(y1) - 7} stroke="var(--fg)" strokeWidth={1.2} />
-      <polygon points="0,-3 7,0 0,3" transform={`translate(${px(x1) + 5},${py(ay)})`} fill="var(--fg)" />
-      <polygon points="0,-3 7,0 0,3" transform={`translate(${px(ax)},${py(y1) - 5}) rotate(-90)`} fill="var(--fg)" />
-      {xt.map((x, i) => ((data ? i % xe === 0 : x !== 0 && x % (xs * xe) === 0) ? <text key={`xl${x}`} {...num} x={px(x)} y={py(ay) + 12.5} textAnchor="middle">{String(x).replace("-", "−")}</text> : null))}
-      {yt.map((y, i) => ((data ? i % ye === 0 : y !== 0 && y % (ys * ye) === 0) ? <text key={`yl${y}`} {...num} x={px(ax) - 4} y={py(y) + 3.2} textAnchor="end">{String(y).replace("-", "−")}</text> : null))}
-      {data ? (
+      {!spec.bare && (
         <>
-          {spec.xLabel && <text {...num} fontSize={12} x={px((x0 + x1) / 2)} y={py(y0) + 27} textAnchor="middle" fill="var(--fg)">{spec.xLabel}</text>}
-          {spec.yLabel && <text {...num} fontSize={12} x={2} y={11} fill="var(--fg)">{spec.yLabel}</text>}
-        </>
-      ) : (
-        <>
-          <text {...num} fontSize={14} fontStyle="italic" x={px(x1) + 8} y={py(0) - 6} fill="var(--fg)">x</text>
-          <text {...num} fontSize={14} fontStyle="italic" x={px(0) + 6} y={py(y1) - 5} fill="var(--fg)">y</text>
+          <line x1={px(x0)} x2={px(x1) + 7} y1={py(ay)} y2={py(ay)} stroke="var(--fg)" strokeWidth={1.2} />
+          <line x1={px(ax)} x2={px(ax)} y1={py(y0)} y2={py(y1) - 7} stroke="var(--fg)" strokeWidth={1.2} />
+          <polygon points="0,-3 7,0 0,3" transform={`translate(${px(x1) + 5},${py(ay)})`} fill="var(--fg)" />
+          <polygon points="0,-3 7,0 0,3" transform={`translate(${px(ax)},${py(y1) - 5}) rotate(-90)`} fill="var(--fg)" />
+          {xt.map((x, i) => ((data ? i % xe === 0 : x !== 0 && x % (xs * xe) === 0) ? <text key={`xl${x}`} {...num} x={px(x)} y={py(ay) + 12.5} textAnchor="middle">{String(x).replace("-", "−")}</text> : null))}
+          {yt.map((y, i) => ((data ? i % ye === 0 : y !== 0 && y % (ys * ye) === 0) ? <text key={`yl${y}`} {...num} x={px(ax) - 4} y={py(y) + 3.2} textAnchor="end">{String(y).replace("-", "−")}</text> : null))}
+          {data ? (
+            <>
+              {spec.xLabel && <text {...num} fontSize={12} x={px((x0 + x1) / 2)} y={py(y0) + 27} textAnchor="middle" fill="var(--fg)">{spec.xLabel}</text>}
+              {spec.yLabel && <text {...num} fontSize={12} x={2} y={11} fill="var(--fg)">{spec.yLabel}</text>}
+            </>
+          ) : (
+            <>
+              <text {...num} fontSize={14} fontStyle="italic" x={px(x1) + 8} y={py(0) - 6} fill="var(--fg)">x</text>
+              <text {...num} fontSize={14} fontStyle="italic" x={px(0) + 6} y={py(y1) - 5} fill="var(--fg)">y</text>
+            </>
+          )}
         </>
       )}
       {(spec.paths ?? []).map((p, i) => (

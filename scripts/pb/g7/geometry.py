@@ -154,8 +154,8 @@ def box(x0, y0, x1, y1):
 
 
 def grid(x, y, paths, points=()):
-    """One spare square left of and below the axes, so that no axis number is cut off."""
-    return plane(x=(-1, x), y=(-1, y), paths=paths, points=list(points))
+    """Squared paper: lengths are read by counting squares."""
+    return plane(x=(0, x), y=(0, y), paths=paths, points=list(points), bare=True)
 
 
 def solid(w, h, d, labels=("", "", ""), extra=None, front="box"):
@@ -549,10 +549,11 @@ def _(mode, a, b, c):
     one = ("Яг нэг. Гурван тал нь гурвалжныг бүрэн тодорхойлно.", "Exactly one. Three sides fix the triangle.")
     side = ("Нэг ч үгүй. Богино хоёр тал хүрэлцэхгүй.", "None. The two short sides do not reach.")
     one2 = ("Яг нэг. Гурван өнцөг нь гурвалжныг бүрэн тодорхойлно.", "Exactly one. Three angles fix the triangle.")
+    two = ("Яг хоёр. Нэг нь нөгөөгийнхөө толин тусгал.", "Exactly two. One is the mirror image of the other.")
     d = "" if mode == "sss" else "^\\circ"
     u = (" см", " cm") if mode == "sss" else ("", "")
     what = ("Талууд", "sides") if mode == "sss" else ("Өнцгүүд", "angles")
-    ans, w = {"aaa": (many, [(one2, "wrong-idea"), (none, "arithmetic"), (side, "wrong-idea")]), "no": (none, [(one2, "arithmetic"), (many, "arithmetic"), (side, "wrong-idea")]), "sss": (one, [(many, "wrong-idea"), (side, "wrong-sides"), (none, "wrong-idea")])}[mode]
+    ans, w = {"aaa": (many, [(one2, "wrong-idea"), (none, "arithmetic"), (side, "wrong-idea")]), "no": (none, [(one2, "arithmetic"), (many, "arithmetic"), (two, "wrong-idea")]), "sss": (one, [(many, "wrong-idea"), (side, "wrong-sides"), (none, "wrong-idea")])}[mode]
     why = {"aaa": (f"${a} + {b} + {c} = 180$ тул ийм гурвалжин бий. Түүнийг томруулж, багасгахад өнцөг нь өөрчлөгдөхгүй.", f"${a} + {b} + {c} = 180$, so such a triangle exists. Making it larger or smaller does not change its angles."),
            "no": (f"${a} + {b} + {c} = {a+b+c}$. Гурвалжны өнцгүүдийн нийлбэр $180^\\circ$ байх ёстой.", f"${a} + {b} + {c} = {a+b+c}$. The angles of a triangle must add to $180^\\circ$."),
            "sss": (f"${a} + {b} > {c}$ тул гурвалжин үүснэ. Ижил гурван талтай гурвалжнууд давхцана.", f"${a} + {b} > {c}$, so a triangle exists. Triangles with the same three sides fit on each other exactly.")}[mode]

@@ -374,7 +374,7 @@ def _(i):
 
 # ---------------------------------------------------------------- D
 D = Part("D", 2, ("Хаалттай ба бутархайтай тэгшитгэл", "Brackets, fractions and decimals"),
-         ("Хаалт нээх эсвэл эхлээд хуваах аргын аль хялбарыг сонгоно.", "Open the bracket or divide first, whichever is easier."),
+         ("Хаалт нээх, эхлээд хуваах хоёр аргын хялбарыг нь хэрэглэнэ.", "Open the bracket or divide first, whichever is easier."),
          ("$p(x + q) = r$ хэлбэрийн болон бутархай коэффициенттэй тэгшитгэл бодох.", "Solve equations $p(x + q) = r$ and equations with fraction or decimal coefficients."),
          ("Бутархай коэффициентыг арилгахын тулд урвуу тоогоор нь үржүүлнэ.", "Multiply by the reciprocal to clear a fraction coefficient."))
 
@@ -466,7 +466,7 @@ def _(p, q, s, r):
 
 @E.kind("figure", 1, [(-2, "\\ge", -6, 3), (1, "<", -4, 5), (3, "\\le", -3, 6)])
 def _(a, s, lo, hi):
-    return P("Тоон шулуун дээр ямар тэнцэтгэл бишийн шийдийг дүрсэлсэн бэ? $x$-ээр бичээрэй.", "Which inequality is shown on the number line? Write it with $x$.", ineq(s, a), iw(a, s)[:1] + [iw(a, s)[2], (ineq(SOFT[FLIP[s]], a), "wrong-side")],
+    return P("Тоон шулуун дээр ямар тэнцэтгэл бишийн шийдийг дүрсэлсэн бэ? $x$-ээр бичээрэй.", "Write the inequality in $x$ that the number line shows.", ineq(s, a), iw(a, s)[:1] + [iw(a, s)[2], (ineq(SOFT[FLIP[s]], a), "wrong-side")],
              (f"Цэг {'битүү тул захын тоо орно' if s in ('\\le', '\\ge') else 'онгорхой тул захын тоо орохгүй'}, сум {'баруун' if s in ('>', '\\ge') else 'зүүн'} тийш: $x {s} {a}$.", f"The dot is {'closed, so the end value counts' if s in ('\\le', '\\ge') else 'open, so the end value does not count'}, and the arrow points {'right' if s in ('>', '\\ge') else 'left'}: $x {s} {a}$."),
              ("Цэг битүү юу, онгорхой юу?", "Is the dot closed or open?"), [f"Eq({a} {PY[s]} {a}, {s in ('\\le', '\\ge')})", f"Eq({a+1} {PY[s]} {a}, {s in ('>', '\\ge')})"], fig=ineq_line(a, s, lo, hi))
 
@@ -622,7 +622,7 @@ def _(s, d):
     j = lambda v: "$" + ",\\ ".join(str(i) for i in v) + "$"
     nm = ("Дараалсан гурван бүхэл тооны", "three consecutive integers") if d == 1 else ("Дараалсан гурван тэгш тооны", "three consecutive even numbers")
     return P(f"{nm[0]} нийлбэр ${s}$. Эдгээр тоог багаас нь их рүү бичээрэй.", f"The sum of {nm[1]} is ${s}$. Write the numbers from least to greatest.", j(ns),
-             [(j([i + d for i in ns]), "one-step-off", ("Нийлбэрийг нь шалгаарай.", "Check the sum.")), (j([-i for i in ns]), "sign-lost"), (j([Q(s, 3)] + [Q(s, 3) + d, Q(s, 3) + 2 * d]), "partial-answer", ("Нийлбэрийн гуравны нэг нь эхний биш, дундах тоо.", "A third of the sum is the middle number, not the first.")), (j(ns[::-1]), "wrong-side", ("Багаас нь их рүү бичнэ.", "Write them from least to greatest."))],
+             [(j([i + d for i in ns]), "one-step-off", ("Нийлбэрийг нь шалгаарай.", "Check the sum.")), (j([-i for i in ns]), "sign-lost"), (j([Q(s, 3)] + [Q(s, 3) + d, Q(s, 3) + 2 * d]), "partial-answer", ("Нийлбэрийн гуравны нэг нь эхний биш, дундах тоо.", "A third of the sum is the middle number, not the first.")), (j([x - d, x, x + d]), "one-step-off", ("Нийлбэрийг нь шалгаарай.", "Check the sum."))],
              (f"$x + (x + {d}) + (x + {2*d}) = {s}$, $3x + {3*d} = {s}$, $x = {x}$.",) * 2, ("Эхний тоог $x$ гэвэл дараагийнх нь юу вэ?", "If the first is $x$, what is the next?"), [f"Eq({'+'.join(f'({i})' for i in ns)}, {s})", f"Eq({ns[1]} - ({ns[0]}), {d})"] + ([f"Eq(Mod({x}, 2), 0)"] if d == 2 else []))
 
 

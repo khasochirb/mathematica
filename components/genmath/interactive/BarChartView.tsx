@@ -19,8 +19,8 @@ export default function BarChartView({ spec }: { spec: NonNullable<FigureSpec["b
 
   // Room for the longest category name under its bar, and for wide numbers.
   const longest = Math.max(...categories.map((c) => c.label.length));
-  const left = Math.max(34, String(max).length * 6 + 12);
-  const W = Math.max(260, Math.max(64, longest * 5.8 + 10) * categories.length + left + 14);
+  const left = Math.max(34, String(max).length * 7 + 12);
+  const W = Math.max(260, Math.max(64, longest * 6.9 + 10) * categories.length + left + 14);
   const H = unit ? 200 : 190;
   const bottom = H - 28;
   const top = unit ? 24 : 14;
@@ -38,6 +38,7 @@ export default function BarChartView({ spec }: { spec: NonNullable<FigureSpec["b
         width={W}
         height={H}
         viewBox={`0 0 ${W} ${H}`}
+        preserveAspectRatio="xMinYMid"
         role="img"
         aria-label={`${lang === "mn" ? "Баганан диаграмм" : "Bar chart"}: ${categories.map((c) => `${c.label} ${c.value}`).join(", ")}${unit ? ` (${unit})` : ""}`}
       >
@@ -45,13 +46,13 @@ export default function BarChartView({ spec }: { spec: NonNullable<FigureSpec["b
         {lines.map((v) => (
           <g key={v}>
             <line x1={left} y1={y(v)} x2={W - 6} y2={y(v)} stroke="var(--line)" strokeWidth={v === 0 ? 1.5 : 1} strokeDasharray={v === 0 ? undefined : "3 3"} />
-            <text x={left - 6} y={y(v)} textAnchor="end" dominantBaseline="central" fontSize="10" fill="var(--fg-3)">
+            <text x={left - 6} y={y(v)} textAnchor="end" dominantBaseline="central" fontSize="12" fill="var(--fg-3)">
               {v}
             </text>
           </g>
         ))}
         {unit && (
-          <text x={2} y={9} fontSize="10" fill="var(--fg-3)">
+          <text x={2} y={11} fontSize="12" fill="var(--fg-3)">
             {unit}
           </text>
         )}
@@ -70,10 +71,10 @@ export default function BarChartView({ spec }: { spec: NonNullable<FigureSpec["b
                 fill={color}
                 stroke="rgba(0,0,0,0.15)"
               />
-              <text x={cx} y={y(c.value) - 5} textAnchor="middle" fontSize="11" fontFamily="Georgia, serif" fill="var(--fg)">
+              <text x={cx} y={y(c.value) - 5} textAnchor="middle" fontSize="12.5" fontFamily="Georgia, serif" fill="var(--fg)">
                 {c.value}
               </text>
-              <text x={cx} y={bottom + 13} textAnchor="middle" fontSize="10" fill="var(--fg-2)">
+              <text x={cx} y={bottom + 15} textAnchor="middle" fontSize="12" fill="var(--fg-2)">
                 {c.label}
               </text>
             </g>

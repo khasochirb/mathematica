@@ -475,7 +475,7 @@ def _(a):
 
 # ---------------------------------------------------------------- F
 G_ = Part("F", 2, ("Өгүүлбэртэй бодлого", "Word problems"),
-          ("Үйлдлээ сонгож, хариуг нэгжтэй нь бичнэ.", "Choose the operation and answer with units."),
+          ("Өсөлт, бууралтыг тэмдэгтэй тоогоор илэрхийлж, хариуг нэгжтэй нь бичнэ.", "Write rises and drops as signed numbers and answer with units."),
           ("Температур, гүн, мөнгөн дүнгийн өөрчлөлтийг тэмдэгтэй тоогоор бодох.", "Work with changes in temperature, depth and money as signed numbers."),
           ("Буурахыг сөрөг, нэмэгдэхийг эерэг тоогоор бичнэ.", "Write a drop as a negative and a rise as a positive."))
 

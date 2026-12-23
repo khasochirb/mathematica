@@ -490,6 +490,14 @@
 .text-table [role="columnheader"] {
   font-weight: 600;
 }
+@media (max-width: 480px) {
+  .text-table {
+    font-size: 0.85em;
+  }
+  .text-table > [role="row"] > * {
+    padding: 0.25em 0.45em;
+  }
+}
 /* Answer letters in every test: a square, as on the printed papers. */
 .opt-letter {
   display: inline-flex;

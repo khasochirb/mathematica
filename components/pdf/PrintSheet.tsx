@@ -752,6 +752,14 @@ function fitBankColumns(root: ParentNode) {
     return best;
   };
 
+  // A table wider than its column is set smaller, or it runs into the next one.
+  sheet.querySelectorAll<HTMLElement>(".bk-cols > * .text-table").forEach((table) => {
+    const item = table.closest<HTMLElement>(".bk-cols > *");
+    if (!item) return;
+    const [w, room] = [table.scrollWidth, item.clientWidth];
+    if (w > room) table.style.setProperty("zoom", String(Math.floor((room / w) * 100) / 100));
+  });
+
   /** Where every page and column starts, at the sizes now on screen. */
   const plan = () => {
     let y = 0;

@@ -119,6 +119,8 @@ export interface PlaneSpec {
   yStep?: number;
   /** A data plot: axes at the left and bottom with names, not through 0. */
   data?: boolean;
+  /** Squared paper only: no axes, no numbers. For plans, circles and shapes to measure by counting. */
+  bare?: boolean;
   xLabel?: string;
   yLabel?: string;
   /** y = mx + b, clipped to the grid. */

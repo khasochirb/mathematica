@@ -5057,215 +5057,320 @@
     "blurb": "Unit-by-unit practice for the whole Grade 7 year — proportional relationships, rational-number operations, equations and inequalities, percent applications, scale and circles, probability, and sampling.",
     "courseLadder": true,
     "unitCount": 7,
-    "problemCount": 1448,
+    "problemCount": 1191,
     "forms": [
       {
-        "id": "g7-constant",
+        "id": "g7-pr-A",
         "unit": "proportional-relationships",
         "level": 1
       },
       {
-        "id": "g7-prop-graph",
+        "id": "g7-pr-B",
         "unit": "proportional-relationships",
         "level": 1
       },
       {
-        "id": "g7-unit-rate-frac",
+        "id": "g7-pr-C",
+        "unit": "proportional-relationships",
+        "level": 1
+      },
+      {
+        "id": "g7-pr-D",
         "unit": "proportional-relationships",
         "level": 2
       },
       {
-        "id": "g7-prop-or-not",
+        "id": "g7-pr-E",
         "unit": "proportional-relationships",
         "level": 2
       },
       {
-        "id": "g7-solve-proportion",
+        "id": "g7-pr-F",
         "unit": "proportional-relationships",
         "level": 2
       },
       {
-        "id": "g7-prop-word",
+        "id": "g7-pr-G",
+        "unit": "proportional-relationships",
+        "level": 2
+      },
+      {
+        "id": "g7-pr-H",
         "unit": "proportional-relationships",
         "level": 3
       },
       {
-        "id": "g7-order-rationals",
+        "id": "g7-pr-Challenge",
+        "unit": "proportional-relationships",
+        "level": 3
+      },
+      {
+        "id": "g7-ra-A",
         "unit": "rational-number-operations",
         "level": 1
       },
       {
-        "id": "g7-add-rationals",
+        "id": "g7-ra-B",
         "unit": "rational-number-operations",
         "level": 1
       },
       {
-        "id": "g7-subtract-rationals",
+        "id": "g7-ra-C",
+        "unit": "rational-number-operations",
+        "level": 1
+      },
+      {
+        "id": "g7-ra-D",
         "unit": "rational-number-operations",
         "level": 2
       },
       {
-        "id": "g7-multiply-rationals",
+        "id": "g7-ra-E",
         "unit": "rational-number-operations",
         "level": 2
       },
       {
-        "id": "g7-divide-rationals",
+        "id": "g7-ra-F",
         "unit": "rational-number-operations",
         "level": 2
       },
       {
-        "id": "g7-rational-word",
+        "id": "g7-ra-G",
+        "unit": "rational-number-operations",
+        "level": 2
+      },
+      {
+        "id": "g7-ra-H",
         "unit": "rational-number-operations",
         "level": 3
       },
       {
-        "id": "g7-simplify-neg",
+        "id": "g7-ra-Challenge",
+        "unit": "rational-number-operations",
+        "level": 3
+      },
+      {
+        "id": "g7-eq-A",
         "unit": "equations-and-inequalities",
         "level": 1
       },
       {
-        "id": "g7-two-step",
+        "id": "g7-eq-B",
         "unit": "equations-and-inequalities",
         "level": 1
       },
       {
-        "id": "g7-rational-coef",
+        "id": "g7-eq-C",
+        "unit": "equations-and-inequalities",
+        "level": 1
+      },
+      {
+        "id": "g7-eq-D",
         "unit": "equations-and-inequalities",
         "level": 2
       },
       {
-        "id": "g7-write-equation",
+        "id": "g7-eq-E",
         "unit": "equations-and-inequalities",
         "level": 2
       },
       {
-        "id": "g7-inequality",
+        "id": "g7-eq-F",
         "unit": "equations-and-inequalities",
         "level": 2
       },
       {
-        "id": "g7-inequality-flip",
+        "id": "g7-eq-G",
+        "unit": "equations-and-inequalities",
+        "level": 2
+      },
+      {
+        "id": "g7-eq-H",
         "unit": "equations-and-inequalities",
         "level": 3
       },
       {
-        "id": "g7-percent-equation",
+        "id": "g7-eq-Challenge",
+        "unit": "equations-and-inequalities",
+        "level": 3
+      },
+      {
+        "id": "g7-pc-A",
         "unit": "percent-applications",
         "level": 1
       },
       {
-        "id": "g7-multiplier",
+        "id": "g7-pc-B",
+        "unit": "percent-applications",
+        "level": 1
+      },
+      {
+        "id": "g7-pc-C",
         "unit": "percent-applications",
         "level": 2
       },
       {
-        "id": "g7-discount",
+        "id": "g7-pc-D",
         "unit": "percent-applications",
         "level": 2
       },
       {
-        "id": "g7-tax",
+        "id": "g7-pc-E",
         "unit": "percent-applications",
         "level": 2
       },
       {
-        "id": "g7-interest",
+        "id": "g7-pc-F",
         "unit": "percent-applications",
         "level": 2
       },
       {
-        "id": "g7-percent-error",
+        "id": "g7-pc-G",
+        "unit": "percent-applications",
+        "level": 2
+      },
+      {
+        "id": "g7-pc-H",
         "unit": "percent-applications",
         "level": 3
       },
       {
-        "id": "g7-circumference",
+        "id": "g7-pc-Challenge",
+        "unit": "percent-applications",
+        "level": 3
+      },
+      {
+        "id": "g7-ge-A",
         "unit": "geometry-scale-and-circles",
         "level": 1
       },
       {
-        "id": "g7-circle-area",
+        "id": "g7-ge-B",
+        "unit": "geometry-scale-and-circles",
+        "level": 2
+      },
+      {
+        "id": "g7-ge-C",
         "unit": "geometry-scale-and-circles",
         "level": 1
       },
       {
-        "id": "g7-scale",
+        "id": "g7-ge-D",
         "unit": "geometry-scale-and-circles",
         "level": 2
       },
       {
-        "id": "g7-angles",
+        "id": "g7-ge-E",
         "unit": "geometry-scale-and-circles",
         "level": 2
       },
       {
-        "id": "g7-triangle-inequality",
+        "id": "g7-ge-F",
         "unit": "geometry-scale-and-circles",
         "level": 2
       },
       {
-        "id": "g7-composite",
+        "id": "g7-ge-G",
+        "unit": "geometry-scale-and-circles",
+        "level": 2
+      },
+      {
+        "id": "g7-ge-H",
         "unit": "geometry-scale-and-circles",
         "level": 3
       },
       {
-        "id": "g7-simple-probability",
+        "id": "g7-ge-Challenge",
+        "unit": "geometry-scale-and-circles",
+        "level": 3
+      },
+      {
+        "id": "g7-pb-A",
         "unit": "probability",
         "level": 1
       },
       {
-        "id": "g7-complement",
+        "id": "g7-pb-B",
         "unit": "probability",
         "level": 1
       },
       {
-        "id": "g7-sample-space",
+        "id": "g7-pb-C",
+        "unit": "probability",
+        "level": 1
+      },
+      {
+        "id": "g7-pb-D",
         "unit": "probability",
         "level": 2
       },
       {
-        "id": "g7-experimental",
+        "id": "g7-pb-E",
         "unit": "probability",
         "level": 2
       },
       {
-        "id": "g7-compound",
+        "id": "g7-pb-F",
         "unit": "probability",
         "level": 2
       },
       {
-        "id": "g7-prediction",
+        "id": "g7-pb-G",
+        "unit": "probability",
+        "level": 2
+      },
+      {
+        "id": "g7-pb-H",
         "unit": "probability",
         "level": 3
       },
       {
-        "id": "g7-population-sample",
+        "id": "g7-pb-Challenge",
+        "unit": "probability",
+        "level": 3
+      },
+      {
+        "id": "g7-sa-A",
         "unit": "sampling-and-statistics",
         "level": 1
       },
       {
-        "id": "g7-mean-g7",
+        "id": "g7-sa-B",
+        "unit": "sampling-and-statistics",
+        "level": 2
+      },
+      {
+        "id": "g7-sa-C",
         "unit": "sampling-and-statistics",
         "level": 1
       },
       {
-        "id": "g7-range-g7",
+        "id": "g7-sa-D",
         "unit": "sampling-and-statistics",
         "level": 2
       },
       {
-        "id": "g7-median-outlier",
+        "id": "g7-sa-E",
         "unit": "sampling-and-statistics",
         "level": 2
       },
       {
-        "id": "g7-mad",
+        "id": "g7-sa-F",
         "unit": "sampling-and-statistics",
         "level": 2
       },
       {
-        "id": "g7-inference",
+        "id": "g7-sa-G",
+        "unit": "sampling-and-statistics",
+        "level": 2
+      },
+      {
+        "id": "g7-sa-H",
+        "unit": "sampling-and-statistics",
+        "level": 3
+      },
+      {
+        "id": "g7-sa-Challenge",
         "unit": "sampling-and-statistics",
         "level": 3
       }
