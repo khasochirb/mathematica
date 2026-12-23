@@ -65,6 +65,12 @@ export const MIGRATION_SENTINELS: MigrationSentinel[] = [
     expectRows: { atLeast: 150, where: { column: "hub", value: "eysh" } },
   },
   {
+    key: "migration_018_contact_messages",
+    migration: "018_contact_messages.sql",
+    table: "contact_messages",
+    column: "handled_at",
+  },
+  {
     key: "migration_019_learning_data",
     migration: "019_learning_data.sql",
     table: "attempts",
@@ -185,6 +191,7 @@ export const HEALTHY: Record<string, string> = {
   migration_009_attempts_context: "applied",
   migration_010_skill_graph: "applied",
   migration_011_seed_esh_graph: "applied",
+  migration_018_contact_messages: "applied",
   migration_019_learning_data: "applied",
   migration_020_seed_bank_skills: "applied",
   migration_022_learning_data_hardening: "applied",

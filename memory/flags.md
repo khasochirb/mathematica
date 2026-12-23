@@ -35,18 +35,6 @@ passes.** "I set it" is not evidence; the probe output is.
 | **Owner action** | Order matters: (1) deploy the branch (writes stay off; nothing changes for students); (2) Vercel → imathhub → Settings → Environment Variables → `LEARNING_DATA_WRITES` = `on`, Production; (3) redeploy so the variable is read. To stop logging later: set it to `off` (the explicit off beats preview defaults too). |
 | **Verify** | Signed in on production, answer one bank problem, then `select count(*) from attempts where logged_by = 'server';` grows by one; /dashboard/settings shows the consent panel (it renders nothing while the switch is off). |
 
-### FLAG-011 — migration `018_contact_messages.sql` not applied (LEAD LOSS)
-
-| | |
-|---|---|
-| **Raised** | 2026-08-17, Build |
-| **Status** | **OPEN — blocking the contact form** |
-| **What** | `018_contact_messages.sql` creates the table the contact form now writes to. It is written, gated and committed, but **not applied**: `apply_migration` through the Supabase MCP returns `MCP tool call requires approval`, and this session is non-interactive so no prompt can reach the owner. |
-| **Owner action** | Grant MCP approval (claude.ai connector settings, or `/mcp` in an interactive session) so Build can apply it — Build owns migrations per CLAUDE.md. Applying it by hand in the dashboard also works but skips the ledger; prefer the MCP. |
-| **Until then** | **Do not deploy the contact-form wiring.** With the table absent the route returns 500 and the form shows "Could not send your message. Please email or call us instead." That is honest — and strictly better than the silent discard it replaces — but it is a visibly broken form. The two ship together or not at all. |
-| **Verify** | `select count(*) from contact_messages;` succeeds (0 rows is correct), and the migration's own post-conditions ran: 10 columns, RLS enabled, no `anon`/`authenticated` grants. |
-| **Notes** | Row holds a sender's name, email and message body, so `user_id` CASCADEs on account deletion and the table is registered in `SERVER_USER_TABLES` (`lib/data-erase.ts`). The security stream's `verify-account-delete-inventory` gate caught the first draft, which used `SET NULL` and would have left the personal data behind after an erase. |
-
 ### FLAG-009 — `ADMIN_DELETION_KEY` not set in Vercel (PRIVACY)
 
 | | |
@@ -180,9 +168,19 @@ accident rather than by statement.
 | **What** | 019: attempt columns for skill/exam/difficulty/time/hints/session plus `logged_by`; `study_sessions`, `test_results`, `study_assignments`, `research_consent`; client `INSERT` on `attempts` narrowed to a column list so `logged_by` cannot be forged; service-role-only anonymised export functions. 020: 207 `bank.<subject>.<unit>` skill rows. 021: restores the client `INSERT (id)` grant that 019's column list dropped — that drop broke the anonymous-practice upsert for the minutes between the two; no attempt has been written in production since 23 Sep, so nothing was lost. |
 | **Verified by** | Authenticated-student probes in rolled-back transactions: legacy insert OK; forging `logged_by='server'` denied; self-inserting consent, test results or reading a study group denied; calling the export denied (anon too); other students' attempts visible = 0. `attempts` still 121 rows. Sentinels `migration_019_learning_data` / `migration_020_seed_bank_skills` in `lib/flags.ts`. |
 | **022 (same day)** | `learning_data_hardening`, from the security review: `attempts.self_marked` (excluded from export); `research_consent_versions` (only a yes to a listed text version is exported); `log_bank_attempt()` (one locked transaction: per-student 30/min cap, attempt number, session bump, insert; unseeded skill stores NULL); exports with no absolute timestamps (`day_index`, `seconds_from_first`), `ORDER BY`, `search_path = public, pg_temp`. Dry-run rolled back first; after applying, student probes: calling the log function, inserting `self_marked`, reading or adding consent versions, running the export all `42501`; legacy insert still OK; `attempts` still 121. Sentinel `migration_022_learning_data_hardening`. |
-| **Still open elsewhere** | FLAG-011: `018` remains unapplied; the ledger jumps from 017 to 019 on purpose. |
+| **Still open elsewhere** | Nothing. `018` was applied later, on 2026-12-23 (FLAG-011), so the ledger lists it after 022. |
 
 *(move entries here with date + verification evidence; never delete)*
+
+### FLAG-011 — migration `018_contact_messages.sql` — RESOLVED
+
+| | |
+|---|---|
+| **Raised** | 2026-08-17, Build |
+| **Resolved** | 2026-12-23. Applied to production via `apply_migration` on the owner's word; ledger row `20261223015109 contact_messages`. |
+| **Verified** | 10 columns, RLS on, no policies, grants only `postgres` and `service_role`. As `anon` and `authenticated`, SELECT and INSERT are both refused (42501); as `service_role`, INSERT works. The test was rolled back, 0 rows left. |
+| **Same change** | `contact_messages` is back in `SERVER_USER_TABLES` (`lib/data-erase.ts`), and `/api/health/flags` has a sentinel, `migration_018_contact_messages`. |
+| **Note** | Messages are stored, not emailed. Someone has to read the table (`handled_at IS NULL` means unanswered). |
 
 ### FLAG-008 — migration `015_attempts_server_delete.sql` — RESOLVED
 
