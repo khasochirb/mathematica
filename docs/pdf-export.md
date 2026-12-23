@@ -6,7 +6,8 @@ a course exam, ЭШ paper, SAT practice test or IB paper, as A4 PDFs.
 - **The generator** (`components/pdf/WorksheetBuilder.tsx`) is on the bank hub
   (every subject) and on each subject, unit and mixed-practice page. It asks
   for the topics (one or several), or a mix, or an exam; 1 to 6 different PDFs;
-  10/15/20/30 problems each; and Mongolian or English.
+  a layout, the problem bank (40/60/80/100 problems) or a worksheet
+  (10/15/20/30); and Mongolian or English.
 - **Fixed papers** use `DownloadPdfButton`, under each paper in the course-exam
   and ЭШ test lists, on each SAT test row and next to each IB paper.
 
@@ -35,14 +36,29 @@ student types; where it cannot settle an answer (a sentence, or an equal value
 in another form) the student compares it with the correct one and marks it.
 IB papers have no multiple choice at all, so generated IB exams are write-in.
 
-## Four designs
+## The problem bank (Khas, 23 Dec 2026)
 
-`Sheet.style` picks one. Practice sets always use `standard`; a generated exam
+"A screenshot should be able to include as many problems as possible. Space
+efficient but not too packed." The `bank` style is the default practice PDF:
+lettered parts (the kinds of problem inside one topic, or the topics of a wider
+choice), problems numbered A1, A2, B1, two columns that each flow on their own,
+no answer boxes, and every answer on one page at the end. When a part would get
+fewer than five problems (SAT has 20 topics) it is one numbered list instead.
+The short sheet with answer boxes is still there as "Worksheet".
+
+The unit page on the site has the same parts and numbers (`bankParts()` in
+`lib/bank-slots.ts`), so "site B7" in a key is B7 on that page. There a problem
+is only its text until it is clicked; then the answer box opens in place.
+
+## Five designs
+
+`Sheet.style` picks one. Practice sets use `bank` or `standard`; a generated exam
 and a fixed paper use the design of the real exam.
 
 | style | used for | looks like |
 |---|---|---|
-| `standard` | every practice set, course exams | Khas's booklets: Nimbus Roman text, Computer Modern maths, a centred black subject and navy topic, one column, black number tabs, `Answer:` boxes at the right |
+| `bank` | the problem bank | lettered navy part headings, two columns, bold `A1.` numbers, about 25 to 40 problems a page, three-column key |
+| `standard` | the worksheet, course exams | Khas's booklets: Nimbus Roman text, Computer Modern maths, a centred black subject and navy topic, one column, black number tabs, `Answer:` boxes at the right |
 | `sat` | SAT exams and practice tests | a printed Digital SAT booklet: navy banners, black number tabs, square option letters, `Answer:` boxes for SPR, STOP boxes, the formula reference sheet |
 | `ib` | IB exams and papers | an IB paper: course/level/paper cover, session-number boxes, instructions, `– 3 –` at the top, `[Maximum mark: N]`, part marks at the right, one Section A question a page with a dotted answer box that fills it, Arial text with Times maths. Written from knowledge of the format: ibo.org refuses automated visitors, so it has NOT been compared with a real paper side by side |
 | `esh` | ЭШ papers | measured from the official 2026 booklet (variant A, eec.mn): a formula page with a coordinate plane and no cover, Arial 11 pt, a 110 mm question column with working space and figures beside it, "Бодлого 1 - 12 тус бүр 1 оноотой." group headings, options `A.`–`E.` five or three to a row, section 2 steps with points at the right, headers and footers mirrored on odd and even pages. The answer sheet at the back is ours |

@@ -571,3 +571,6 @@
   .gm-step, .gm-pop, .gm-fade, .gm-shake, .gm-arc-sweep, .gm-wash-in, .gm-beacon { animation: none; }
   .gm-press { transition: none; }
 }
+/* The problem bank's grid: formulas sized to the text, so rows stay short. */
+.problem-grid .katex { font-size: 1.1em; }
+.problem-grid .katex-display { margin: 0.35em 0; }

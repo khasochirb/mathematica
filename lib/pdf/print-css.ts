@@ -1,9 +1,10 @@
-// Print CSS for the worksheet (components/pdf/PrintSheet.tsx). One base, four
+// Print CSS for the worksheet (components/pdf/PrintSheet.tsx). One base, five
 // designs on top, keyed by the .pp-<style> class on the root:
 //   .pp-sat       Digital SAT booklet: Helvetica-style headings, Times-style
 //                 body, navy part banners, black number tabs, answer boxes
 //   .pp-standard  practice sheets and course exams: the same booklet look,
 //                 one problem under another, an answer box at the right
+//   .pp-bank      problem bank: lettered parts, two columns, 25-30 to a page
 //   .pp-ib        IB exam paper: plain sans, [Maximum mark] headers, part
 //                 marks in the right margin, dotted answer lines
 //   .pp-esh       ЭШ booklet: Arial body, one question column with working
@@ -119,7 +120,7 @@ export function printCss(sheet: Sheet, fonts: { sans: string; serif: string; mat
     /* One body face for everything but the maths. !important because figure
        components set fonts inline (serif labels, mono axes). */
     .mp-print *:not(.katex, .katex *) { font-family: ${bodyFont} !important; }
-    .mp-print :is(h1, h2, th, .pp-h2, .pp-banner, .pp-banner *, .pp-num, .pp-box-h, .pp-spr, .pp-spr *, .pp-tag, .pp-name, .pp-name *, .pp-key-sh, .pp-stop b, .pp-table td, .pp-key-n, .pp-corner *, .esh-band, .esh-sec h2, .esh-sheet-h, .esh-gn, .esh-bub, .pp-options li > b, .st-lines span, .st-key-of, .st-topics h3, .st-topics b) { font-family: ${sans} !important; }
+    .mp-print :is(h1, h2, th, .pp-h2, .pp-banner, .pp-banner *, .pp-num, .pp-box-h, .pp-spr, .pp-spr *, .pp-tag, .pp-name, .pp-name *, .pp-key-sh, .pp-stop b, .pp-table td, .pp-key-n, .pp-corner *, .esh-band, .esh-sec h2, .esh-sheet-h, .esh-gn, .esh-bub, .pp-options li > b, .st-lines span, .st-key-of, .st-topics h3, .st-topics b, .bk-h, .bk-h *) { font-family: ${sans} !important; }
     /* Words inside formulas (\\text{эсвэл}): KaTeX's own fonts have no
        Cyrillic, so its fallback spans get the body face. */
     .mp-print .katex .cyrillic_fallback, .mp-print .katex .latin_fallback { font-family: ${bodyFont} !important; }
@@ -217,6 +218,43 @@ export function printCss(sheet: Sheet, fonts: { sans: string; serif: string; mat
     .pp-url { font-weight: 600; margin-top: 1mm !important; word-break: break-all; }
     .pp-promo { margin-top: 2.5mm !important; padding-top: 2mm; border-top: 0.4pt solid #ccc; font-size: 8.5pt; color: #333; }
     .pp-promo-end { margin-top: 4mm; }
+
+    /* ---- problem bank ------------------------------------------------------ */
+    .pp-bank { font-size: 10.5pt; line-height: 1.38; }
+    .pp-bank .st-cover { text-align: left; padding-top: 0; margin-bottom: 2mm; }
+    .pp-bank .st-cover .pp-h1 { font-size: 18pt; margin-top: 0; padding: 0 36mm 0 0; }
+    .pp-bank .st-cover .pp-h2 { font-size: 13pt; margin-top: 0.8mm; padding: 0 36mm 0 0; }
+    .pp-bank .st-sub { margin: 1mm 0 0 !important; max-width: none; }
+    .pp-bank .st-cover .pp-tag { font-size: 9pt; margin-top: 1.2mm !important; }
+    .pp-bank .st-cover .pp-name { margin: 4mm 0 0; font-size: 9pt; }
+    .bk-h { display: flex; gap: 3mm; align-items: baseline; margin: 5mm 0 1.6mm; padding-bottom: 1mm; border-bottom: 0.9pt solid var(--navy);
+      font-size: 10.5pt; font-weight: 700; color: var(--navy); }
+    .bk-h span { color: #111; }
+    .bk-note { font-style: italic; font-size: 9.5pt; color: #333; margin: 0 0 1.2mm !important; }
+    .bk-head { break-inside: avoid; break-after: avoid; page-break-after: avoid; }
+    .bk-cols { column-count: 2; column-gap: 9mm; }
+    .bk-item { break-inside: avoid; page-break-inside: avoid; padding: 1.35mm 0; }
+    .bk-n { font-weight: 700; margin-right: 0.6mm; }
+    .bk-item .pp-fig { margin: 1.2mm 0 0; max-width: 80mm; }
+    .bk-item .pp-fig > div { justify-content: flex-start; }
+    .bk-item .pp-fig svg { max-height: 42mm; }
+    .bk-item .katex-display { margin: 1mm 0; }
+    .pp-bank .pp-key-list li > span { flex: 1; min-width: 0; }
+    .pp-bank .pp-key-sh { flex-basis: 100%; }
+    .pp-bank .pp-key-h { font-size: 13pt; margin-bottom: 4mm; padding-top: 0; }
+    .pp-bank .st-topics { margin-top: 2mm; font-size: 8.5pt; }
+    .pp-bank .st-topics li { padding: 0.35mm 0; }
+    .pp-bank .pp-solutions { margin-top: 3mm; padding: 2.5mm 4mm; font-size: 8.5pt; }
+    .pp-bank .pp-qr { width: 19mm; height: 19mm; }
+    .pp-bank .pp-promo { margin-top: 1.5mm !important; padding-top: 1.2mm; font-size: 8pt; }
+    /* One flow of three columns, so a hundred answers fit a page. */
+    .pp-bank .pp-key-all { column-count: 3; column-gap: 8mm; }
+    .pp-bank .pp-key-sec { break-inside: auto; margin-bottom: 2.5mm; }
+    .pp-bank .pp-key-sh { font-size: 8.5pt; line-height: 1.25; }
+    .pp-bank .pp-key-list { columns: auto; font-size: 9pt; }
+    .pp-bank .pp-key-list li { padding: 0.35mm 0; flex-wrap: wrap; gap: 1.6mm; align-items: baseline; }
+    .pp-bank .pp-key-n { background: none; color: #111; min-width: 0; height: auto; padding: 0; display: inline; }
+    .pp-bank .pp-site { font-size: 7pt; color: #777; }
 
     /* ---- practice sheet and course exam (standard) ------------------------ */
     .pp-standard { --ink: #0f2747; font-size: 11.5pt; line-height: 1.45; }

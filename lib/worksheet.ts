@@ -14,6 +14,9 @@ import { unitForms } from "@/lib/problem-bank";
 export const MAX_SHEETS = 6;
 export const COUNT_CHOICES = [10, 15, 20, 30] as const;
 export const DEFAULT_COUNT = 20;
+/** The problem-bank PDF: many short problems, two columns, no answer boxes. */
+export const BANK_COUNT_CHOICES = [40, 60, 80, 100] as const;
+export const DEFAULT_BANK_COUNT = 60;
 
 export type Pick = { form: BankForm; vi: number };
 

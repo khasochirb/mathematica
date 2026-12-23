@@ -5,11 +5,10 @@ import Link from "next/link";
 import { ArrowLeft, RefreshCw } from "lucide-react";
 import WorksheetBuilder from "@/components/pdf/WorksheetBuilder";
 import { useAuth } from "@/lib/auth-context";
-import { formAnswerMode } from "@/lib/bank-answer";
 import { useLang } from "@/lib/lang-context";
 import { type BankTopic, localizeTopic } from "@/lib/problem-bank";
 import { catalogSubject, maxSheets, pickSheets } from "@/lib/worksheet";
-import { ExerciseRow } from "./BankBrowser";
+import { BankHint, PROBLEM_GRID, ProblemCell } from "./BankBrowser";
 import { type BankChrome, defaultBankChrome } from "./bank-chrome";
 
 // Mixed practice on screen: a generated set across the topics the student
@@ -17,7 +16,7 @@ import { type BankChrome, defaultBankChrome } from "./bank-chrome";
 // first, no repeats" holds here too, and every problem keeps its own button
 // for a similar one.
 
-const COUNTS = [10, 20, 30];
+const COUNTS = [20, 40, 60];
 
 export default function BankMixed({ topic: topicEn, topicMn, chrome }: { topic: BankTopic; topicMn: BankTopic | null; chrome?: BankChrome }) {
   const { lang } = useLang();
@@ -28,7 +27,7 @@ export default function BankMixed({ topic: topicEn, topicMn, chrome }: { topic: 
   const { user } = useAuth();
   const all = topicEn.units.map((u) => u.id);
   const [units, setUnits] = useState<string[]>(all);
-  const [count, setCount] = useState(10);
+  const [count, setCount] = useState(40);
   // Chosen after mount: the page is prebuilt, so a random draw during render
   // would not match the HTML that was sent.
   const [seed, setSeed] = useState<number | null>(null);
@@ -40,7 +39,6 @@ export default function BankMixed({ topic: topicEn, topicMn, chrome }: { topic: 
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [topic, units, count, seed, fits],
   );
-  const unitTitle = new Map(topic.units.map((u) => [u.id, u.title]));
 
   const chip = (on: boolean) =>
     on
@@ -49,27 +47,21 @@ export default function BankMixed({ topic: topicEn, topicMn, chrome }: { topic: 
 
   return (
     <div className="min-h-screen pt-20" style={{ background: "var(--bg)" }}>
-      <div className="mx-auto max-w-3xl px-4 pb-20 pt-10 sm:px-6 lg:px-8">
-        <div className="mb-6 flex items-center gap-3">
+      <div className="mx-auto max-w-6xl px-4 pb-20 pt-6 sm:px-6 lg:px-8">
+        <div className="mb-4 flex items-center gap-3">
           <Link href={c.topicBase} aria-label={mn ? "Буцах" : "Back"} className="rounded-md p-2" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg-2)" }}>
             <ArrowLeft className="h-4 w-4" />
           </Link>
           <div className="eyebrow">{mn && c.eyebrowMn ? c.eyebrowMn : c.eyebrow} · {topic.title}</div>
         </div>
 
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <h1 className="serif" style={{ fontWeight: 400, fontSize: "clamp(30px, 5vw, 48px)", letterSpacing: "-0.04em", lineHeight: 1.05, color: "var(--fg)" }}>
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+          <h1 className="serif" style={{ fontWeight: 400, fontSize: "clamp(26px, 3.4vw, 36px)", letterSpacing: "-0.03em", lineHeight: 1.1, color: "var(--fg)" }}>
             {mn ? "Холимог дасгал" : "Mixed practice"}
           </h1>
           <WorksheetBuilder subjects={[catalog]} />
         </div>
-        <p className="mt-3" style={{ color: "var(--fg-1)", fontSize: 15.5, maxWidth: "58ch" }}>
-          {mn
-            ? "Сонгосон сэдвүүдийн бодлого холилдож, хялбараас хүнд рүү эрэмбэлэгдэнэ. Бодлого бүрийн хажуугийн товчоор ижил төрлийн өөр бодлого гаргана."
-            : "Problems from the topics you choose, mixed together, easier ones first. The button beside each problem gives you a similar one."}
-        </p>
-
-        <div className="mt-6 flex flex-wrap gap-2">
+        <div className="mt-4 flex flex-wrap gap-1.5">
           {topic.units.map((u) => {
             const on = units.includes(u.id);
             return (
@@ -79,7 +71,7 @@ export default function BankMixed({ topic: topicEn, topicMn, chrome }: { topic: 
                 aria-pressed={on}
                 // The last ticked topic stays: an empty set has nothing to show.
                 onClick={() => setUnits((p) => (on ? (p.length > 1 ? p.filter((x) => x !== u.id) : p) : [...p, u.id]))}
-                className="rounded-lg px-3 py-2 text-left text-[13px]"
+                className="rounded-lg px-2.5 py-1.5 text-left text-[12.5px]"
                 style={chip(on)}
               >
                 {u.title}
@@ -87,9 +79,9 @@ export default function BankMixed({ topic: topicEn, topicMn, chrome }: { topic: 
             );
           })}
         </div>
-        <div className="mt-4 flex flex-wrap items-center gap-2">
+        <div className="mt-3 flex flex-wrap items-center gap-2">
           {COUNTS.map((k) => (
-            <button key={k} type="button" aria-pressed={count === k} onClick={() => setCount(k)} className="rounded-lg px-3 py-2 text-[13px]" style={chip(count === k)}>
+            <button key={k} type="button" aria-pressed={count === k} onClick={() => setCount(k)} className="rounded-lg px-2.5 py-1.5 text-[12.5px]" style={chip(count === k)}>
               {mn ? `${k} бодлого` : `${k} problems`}
             </button>
           ))}
@@ -98,18 +90,17 @@ export default function BankMixed({ topic: topicEn, topicMn, chrome }: { topic: 
           </button>
         </div>
 
-        <div className="mt-6" style={{ borderTop: "1px solid var(--line)" }}>
+        <BankHint mn={mn} />
+        <div className={`mt-3 pt-3 ${PROBLEM_GRID}`} style={{ borderTop: "1.5px solid var(--accent)" }}>
           {picks.map(({ form, vi }, i) => (
-            <ExerciseRow
+            <ProblemCell
               key={`${seed}:${form.unit}:${form.id}:${vi}`}
               topic={topic}
               form={form}
-              mode={formAnswerMode(form)}
               initialIndex={vi}
-              number={i + 1}
+              number={String(i + 1)}
               userId={user?.id}
               mn={mn}
-              label={unitTitle.get(form.unit)}
             />
           ))}
         </div>

@@ -5,7 +5,7 @@
 // it in a server component and hands the result to the client renderer, so
 // the whole corpus never ships to the browser.
 //
-// Four designs (Sheet.style), one model:
+// Five designs (Sheet.style), one model:
 //   sat      — SAT bank units and SAT practice tests, laid out like a printed
 //              Digital SAT booklet (parts/modules, answer boxes, reference sheet)
 //   ib       — IB bank units and IB papers, laid out like an IB exam paper
@@ -13,7 +13,8 @@
 //   esh      — ЭШ papers, laid out like the official booklet (formula page,
 //              one question column with working space beside it, points as
 //              group headings), then our own answer sheet
-//   standard — every practice set, and the exams of the other courses
+//   standard — the short practice sheets, and the exams of the other courses
+//   bank     — the problem bank: lettered parts, two columns, 25 to 30 to a page
 //
 // Practice sets are write-in, whatever the bank: choices are for exam papers
 // (lib/bank-practice.ts).
@@ -23,12 +24,11 @@ import {
   type BankForm,
   type BankTopic,
   localizeTopic,
-  unitForms,
 } from "@/lib/problem-bank";
 import { getBankMirrorMn, getBankTopic, getIbBankTopic, getSatBankTopic } from "@/lib/bank-data";
 import { formAnswerMode, seededOptionOrder } from "@/lib/bank-answer";
 import { practiceTopic } from "@/lib/bank-practice";
-import { buildSlots, spreadIndex } from "@/lib/bank-slots";
+import { bankParts, partLetter } from "@/lib/bank-slots";
 import { wordy } from "@/lib/written-answer";
 import { getCourseExam } from "@/lib/course-exam";
 import { EXAMS_MN } from "@/lib/course-exam-mn";
@@ -39,7 +39,7 @@ import { getIbPaper } from "@/lib/ib-test";
 import { pickSheets } from "@/lib/worksheet";
 import type { PdfOptions, SetSource } from "./options";
 
-export type SheetStyle = "standard" | "sat" | "ib" | "esh";
+export type SheetStyle = "standard" | "bank" | "sat" | "ib" | "esh";
 
 export type SheetImage = { src: string; width: number; height: number; alt: string };
 
@@ -68,9 +68,9 @@ export type SheetItem = {
   parts?: SheetPart[];
   /** Answer-key text (may hold $…$ maths). */
   answer: string;
-  /** Bank units: this problem's number on the site's unit page, so the
-   *  step-by-step solution can be found. */
-  sitePos?: number;
+  /** Bank units: this problem's number on the site's unit page ("B7"), so
+   *  the step-by-step solution can be found. */
+  sitePos?: string;
   /** Generated sheets: the unit the problem comes from. */
   unit?: string;
   /** An answer in words: writing lines instead of a short answer line. */
@@ -133,7 +133,6 @@ export function usesNamedPages(sheet: Sheet): boolean {
 }
 
 const LETTERS = ["A", "B", "C", "D", "E", "F"];
-const PART_LETTERS = ["A", "B", "C", "D", "E", "F", "G", "H"];
 
 // ---------------------------------------------------------------------------
 // Generated worksheet (problem bank)
@@ -150,16 +149,19 @@ export function resolveBank(slug: string): { topic: BankTopic; topicPath: string
   return null;
 }
 
-const byLevel = (a: BankForm, b: BankForm) => a.level - b.level;
 
 const siteKey = (form: BankForm, vi: number) => `${form.id}:${form.variants[vi]?.id}`;
 
 /** Each problem's number on the unit's page, where the solution opens. */
-function sitePositions(practice: BankTopic, unitId: string): Map<string, number> {
-  const forms = unitForms(practice, unitId).sort(byLevel);
-  const rounds = forms.reduce((m, f) => Math.max(m, f.variants.length), 0);
-  return new Map(buildSlots(forms, rounds).map((s, i) => [siteKey(s.form, spreadIndex(s.round, s.form.variants.length)), i + 1]));
+function sitePositions(practice: BankTopic, unitId: string): Map<string, string> {
+  return new Map(
+    bankParts(practice, unitId).flatMap((p) => p.order.map((vi, k): [string, string] => [siteKey(p.form, vi), `${p.letter}${k + 1}`])),
+  );
 }
+
+// Fewer than this many problems a part and the headings outweigh the problems
+// (SAT has 20 topics): the bank then runs as one numbered list.
+const MIN_PART = 5;
 
 /** Minutes for a generated paper: two a question, to the nearest five. */
 export const examMinutes = (count: number) => Math.ceil((count * 2) / 5) * 5;
@@ -180,10 +182,20 @@ function setSheet(o: PdfOptions & { source: SetSource }): Sheet | null {
   const mn = !!mirror;
   const units = s.units.length ? topic.units.filter((u) => s.units.includes(u.id)) : topic.units;
   if (units.length !== (s.units.length || topic.units.length)) return null;
-  const picks = pickSheets(topic, units.map((u) => u.id), s.count, s.of, s.seed)?.[s.sheet - 1];
+  let picks = pickSheets(topic, units.map((u) => u.id), s.count, s.of, s.seed)?.[s.sheet - 1];
   if (!picks) return null;
 
-  const style: SheetStyle = !exam ? "standard" : s.bank === "sat" ? "sat" : s.bank.startsWith("ib-") ? "ib" : "standard";
+  // The problem bank goes part by part: the kinds of problem inside one topic,
+  // or the topics of a wider choice. Order inside a part stays as picked.
+  const bank = s.style === "bank";
+  const kinds = bank && units.length === 1 ? bankParts(topic, units[0].id).map((p) => p.form) : null;
+  const parted = bank && s.count >= MIN_PART * (kinds?.length ?? units.length);
+  const partOf = (p: { form: BankForm }) => (kinds ? kinds.indexOf(p.form) : units.findIndex((u) => u.id === p.form.unit));
+  if (parted) {
+    picks = picks.map((p, i) => ({ p, i })).sort((a, b) => partOf(a.p) - partOf(b.p) || a.i - b.i).map((x) => x.p);
+  }
+
+  const style: SheetStyle = bank ? "bank" : !exam ? "standard" : s.bank === "sat" ? "sat" : s.bank.startsWith("ib-") ? "ib" : "standard";
   const pos = new Map(units.map((u) => [u.id, sitePositions(practice, u.id)]));
 
   const items = picks.map(({ form, vi }, i): SheetItem => {
@@ -211,13 +223,30 @@ function setSheet(o: PdfOptions & { source: SetSource }): Sheet | null {
 
   // A unit written in lettered parts keeps them; every other sheet is one
   // continuous list. No difficulty labels: the order does that (Khas, 23 Dec 2026).
-  const parts = !exam && units.length === 1 && picks.every((p) => !!p.form.part);
+  const parts = !exam && !bank && units.length === 1 && picks.every((p) => !!p.form.part);
   const sections: SheetSection[] = [];
-  if (parts) {
+  if (parted) {
+    picks.forEach((p, i) => {
+      const first = i === 0 || partOf(picks![i - 1]) !== partOf(p);
+      if (first) {
+        const letter = partLetter(sections.length);
+        const challenge = p.form.part === "Challenge";
+        sections.push({
+          label: mn ? `${letter} хэсэг` : `Part ${letter}`,
+          title: !kinds ? units[partOf(p)].title : challenge ? (mn ? "Сорил" : "Challenge") : p.form.title,
+          note: kinds ? p.form.instruction : undefined,
+          items: [],
+        });
+      }
+      const sec = sections[sections.length - 1];
+      items[i].n = `${partLetter(sections.length - 1)}${sec.items.length + 1}`;
+      sec.items.push(items[i]);
+    });
+  } else if (parts) {
     picks.forEach(({ form }, i) => {
       const last = sections[sections.length - 1];
-      if (last && i > 0 && picks[i - 1].form === form) return void last.items.push(items[i]);
-      const letter = PART_LETTERS[sections.length];
+      if (last && i > 0 && picks![i - 1].form === form) return void last.items.push(items[i]);
+      const letter = partLetter(sections.length);
       const challenge = form.part === "Challenge";
       const label = challenge ? (mn ? "Сорил" : "Challenge") : mn ? `${letter} хэсэг` : `Part ${letter}`;
       sections.push({ label, title: challenge ? "" : form.title, note: form.instruction, items: [items[i]] });
@@ -228,6 +257,8 @@ function setSheet(o: PdfOptions & { source: SetSource }): Sheet | null {
   const whole = units.length === topic.units.length;
   const title = exam
     ? mn ? "Шалгалт" : "Exam"
+    : bank && units.length > 1
+      ? mn ? "Бодлогын сан" : "Problem bank"
     : units.length === 1
       ? units[0].title
       : mn ? "Холимог дасгал" : "Mixed practice";
@@ -248,7 +279,7 @@ function setSheet(o: PdfOptions & { source: SetSource }): Sheet | null {
     scoreOf: exam ? items.length : undefined,
     sections,
     topics:
-      units.length > 1
+      units.length > 1 && !parted
         ? units
             .map((u) => ({ title: u.title, path: found.unitPath(u.id), items: items.filter((i) => i.unit === u.id).map((i) => i.n) }))
             .filter((t) => t.items.length)

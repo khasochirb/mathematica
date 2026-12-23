@@ -7,7 +7,7 @@ import { useLang } from "@/lib/lang-context";
 import { useAuth } from "@/lib/auth-context";
 import { fetchWithAuth } from "@/lib/api";
 import type { SetSource } from "@/lib/pdf/options";
-import { type CatalogSubject, COUNT_CHOICES, DEFAULT_COUNT, MAX_SHEETS, maxSheets } from "@/lib/worksheet";
+import { type CatalogSubject, BANK_COUNT_CHOICES, COUNT_CHOICES, DEFAULT_BANK_COUNT, DEFAULT_COUNT, MAX_SHEETS, maxSheets } from "@/lib/worksheet";
 
 // The worksheet generator: pick a subject and a topic (or a mix, or an exam),
 // how many different PDFs, how long, and the language. Each PDF of a set has
@@ -29,7 +29,12 @@ const L = {
     topics: "Сэдвээр",
     mixed: "Холимог",
     exam: "Шалгалт",
-    mixedNote: "Бүх сэдвийн бодлогыг хольж, хялбараас хүнд рүү эрэмбэлнэ.",
+    mixedNote: "Бүх сэдвийг хамарна.",
+    layout: "Ямар хэлбэртэй вэ?",
+    bank: "Бодлогын сан",
+    sheetStyle: "Дасгалын хуудас",
+    bankNote: "Олон бодлого, хоёр баганаар. Бодолтоо дэвтэр дээрээ бичнэ.",
+    sheetNote: "Цөөн бодлого, хариу бичих хүрээтэй. Хуудсан дээр нь шууд бодно.",
     examNote: "Бүх сэдвийг хамарсан, хугацаатай, оноо бичих мөртэй шалгалт.",
     topicsNote: "Нэг эсвэл хэд хэдэн сэдэв сонгож болно.",
     sheets: "Хэдэн өөр PDF хэрэгтэй вэ?",
@@ -64,7 +69,12 @@ const L = {
     topics: "By topic",
     mixed: "Mixed",
     exam: "Exam",
-    mixedNote: "Problems from every topic, mixed together, easier ones first.",
+    mixedNote: "Covers every topic.",
+    layout: "Which layout?",
+    bank: "Problem bank",
+    sheetStyle: "Worksheet",
+    bankNote: "Many problems in two columns. Work them in a notebook.",
+    sheetNote: "Fewer problems, each with an answer box. Work on the page.",
     examNote: "One paper across every topic, with a time limit and a score line.",
     topicsNote: "Pick one topic or several.",
     sheets: "How many different PDFs?",
@@ -124,7 +134,9 @@ export default function WorksheetBuilder({
   const [style, setStyle] = useState<Style>("topics");
   const [picked, setPicked] = useState<string[]>(unitId ? [unitId] : []);
   const [n, setN] = useState(1);
-  const [count, setCount] = useState<number>(DEFAULT_COUNT);
+  const [bank, setBank] = useState(true);
+  const [sheetCount, setSheetCount] = useState<number>(DEFAULT_COUNT);
+  const [bankCount, setBankCount] = useState<number>(DEFAULT_BANK_COUNT);
   const [wantLang, setWantLang] = useState<"mn" | "en" | null>(null);
   const [answers, setAnswers] = useState(true);
   const [space, setSpace] = useState(false);
@@ -144,6 +156,12 @@ export default function WorksheetBuilder({
     [style, subject, picked],
   );
   const pools = units.flatMap((u) => u.pools);
+  const asBank = bank && style !== "exam";
+  // Only the lengths this choice can fill; a small topic steps down.
+  const fits = (c: number) => units.length === 0 || maxSheets(pools, c) > 0;
+  const counts: readonly number[] = asBank ? BANK_COUNT_CHOICES : COUNT_CHOICES;
+  const wanted = asBank ? bankCount : sheetCount;
+  const count = [...counts].reverse().find((c) => c <= wanted && fits(c)) ?? counts[0];
   const max = units.length ? maxSheets(pools, count) : MAX_SHEETS;
   const making = Math.min(n, Math.max(max, 1));
   const busy = !!sheets?.some((s) => s.state === "wait") && !error;
@@ -175,7 +193,7 @@ export default function WorksheetBuilder({
       kind: "set",
       bank: subject.slug,
       units: style === "topics" ? units.map((u) => u.id) : [],
-      style: style === "exam" ? "exam" : "practice",
+      style: style === "exam" ? "exam" : bank ? "bank" : "practice",
       count,
       seed: seed.current,
       sheet: i + 1,
@@ -184,7 +202,7 @@ export default function WorksheetBuilder({
     try {
       const res = await fetchWithAuth("/api/pdf", {
         method: "POST",
-        body: JSON.stringify({ ...source, lang: pdfLang, answers: answers ? "key" : "none", space, nameLine, mode: "pdf" }),
+        body: JSON.stringify({ ...source, lang: pdfLang, answers: answers ? "key" : "none", space: space && !asBank, nameLine, mode: "pdf" }),
       });
       if (run.current !== id) return false;
       if (res.ok && res.headers.get("content-type")?.includes("application/pdf")) {
@@ -360,6 +378,17 @@ export default function WorksheetBuilder({
                   )}
                 </fieldset>
 
+                {style !== "exam" && (
+                  <fieldset>
+                    <legend className={legend} style={{ color: "var(--fg)" }}>{t.layout}</legend>
+                    <div className="flex flex-wrap gap-2">
+                      <button type="button" aria-pressed={bank} style={chip(bank)} onClick={() => setBank(true)}>{t.bank}</button>
+                      <button type="button" aria-pressed={!bank} style={chip(!bank)} onClick={() => setBank(false)}>{t.sheetStyle}</button>
+                    </div>
+                    <p className={note} style={{ color: "var(--fg-2)" }}>{bank ? t.bankNote : t.sheetNote}</p>
+                  </fieldset>
+                )}
+
                 <fieldset>
                   <legend className={legend} style={{ color: "var(--fg)" }}>{t.sheets}</legend>
                   <div className="flex flex-wrap gap-2">
@@ -373,8 +402,8 @@ export default function WorksheetBuilder({
                 <fieldset>
                   <legend className={legend} style={{ color: "var(--fg)" }}>{t.count}</legend>
                   <div className="flex flex-wrap gap-2">
-                    {COUNT_CHOICES.map((c) => (
-                      <button key={c} type="button" aria-pressed={count === c} style={{ ...chip(count === c), minWidth: 44 }} onClick={() => setCount(c)}>{c}</button>
+                    {counts.map((c) => (
+                      <button key={c} type="button" disabled={!fits(c)} aria-pressed={count === c} style={{ ...chip(count === c, !fits(c)), minWidth: 44 }} onClick={() => (asBank ? setBankCount : setSheetCount)(c)}>{c}</button>
                     ))}
                   </div>
                 </fieldset>
@@ -390,7 +419,7 @@ export default function WorksheetBuilder({
                 )}
 
                 <div className="text-[14.5px]" style={{ color: "var(--fg-1)" }}>
-                  {([[answers, setAnswers, t.key], [space, setSpace, t.space], [nameLine, setNameLine, t.name]] as const).map(([v, set, text]) => (
+                  {([[answers, setAnswers, t.key], ...(asBank ? [] : [[space, setSpace, t.space] as const]), [nameLine, setNameLine, t.name]] as const).map(([v, set, text]) => (
                     <label key={text} className="flex min-h-[36px] cursor-pointer items-center gap-3">
                       <input type="checkbox" checked={v} onChange={(e) => set(e.target.checked)} className="h-4 w-4" style={{ accentColor: "var(--accent)" }} /> {text}
                     </label>

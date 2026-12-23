@@ -9,7 +9,7 @@
 // points at the site for the step-by-step solution (Khas, 23 Nov 2026; the
 // reasoning is in docs/pdf-export.md).
 
-import { COUNT_CHOICES, MAX_SHEETS } from "@/lib/worksheet";
+import { BANK_COUNT_CHOICES, COUNT_CHOICES, MAX_SHEETS } from "@/lib/worksheet";
 
 /** A generated worksheet: sheet `sheet` of a set of `of`, all from one seed. */
 export type SetSource = {
@@ -17,8 +17,10 @@ export type SetSource = {
   bank: string;
   /** Unit ids; empty means the whole subject, mixed. */
   units: string[];
-  /** "exam": one paper across the topics, with a time and a score line. */
-  style: "practice" | "exam";
+  /** "bank": 40 to 100 problems in lettered parts, two columns.
+   *  "practice": a short sheet with answer boxes.
+   *  "exam": one paper across the topics, with a time and a score line. */
+  style: "bank" | "practice" | "exam";
   count: number;
   seed: number;
   sheet: number;
@@ -62,7 +64,8 @@ export function parsePdfOptions(raw: Raw): PdfOptions | null {
     const list = Array.isArray(raw.units) ? raw.units : str(raw.units)?.split(",").filter(Boolean) ?? [];
     if (list.length > 40 || !list.every((u): u is string => typeof u === "string" && SLUG.test(u))) return null;
     const style = str(raw.style) ?? "practice";
-    if (style !== "practice" && style !== "exam") return null;
+    if (style !== "bank" && style !== "practice" && style !== "exam") return null;
+    const counts: readonly number[] = style === "bank" ? BANK_COUNT_CHOICES : COUNT_CHOICES;
     const int = (v: unknown, lo: number, hi: number) => {
       const n = typeof v === "number" ? v : typeof v === "string" && /^\d{1,10}$/.test(v) ? Number(v) : NaN;
       return Number.isInteger(n) && n >= lo && n <= hi ? n : null;
@@ -71,7 +74,7 @@ export function parsePdfOptions(raw: Raw): PdfOptions | null {
     const seed = int(raw.seed, 0, 0xffffffff);
     const of = int(raw.of, 1, MAX_SHEETS);
     const sheet = of === null ? null : int(raw.sheet, 1, of);
-    if (count === null || !(COUNT_CHOICES as readonly number[]).includes(count) || seed === null || of === null || sheet === null) return null;
+    if (count === null || !counts.includes(count) || seed === null || of === null || sheet === null) return null;
     source = { kind, bank, units: Array.from(new Set(list)).sort(), style, count, seed, sheet, of };
   } else if (kind === "exam") {
     const examId = str(raw.examId);
@@ -139,7 +142,7 @@ export function pdfFileName(o: PdfOptions, date = new Date()): string {
   const slug =
     s.kind === "set"
       ? // "grade-8-linear-equations-2of3"; a mix of topics or a paper says so instead.
-        [/^\d+$/.test(s.bank) ? `grade-${s.bank}` : s.bank, s.style === "exam" ? "exam" : s.units.length === 1 ? s.units[0] : "mixed", s.of > 1 ? `${s.sheet}of${s.of}` : ""]
+        [/^\d+$/.test(s.bank) ? `grade-${s.bank}` : s.bank, s.style === "exam" ? "exam" : s.units.length === 1 ? s.units[0] : "mixed", s.style === "bank" ? "bank" : "", s.of > 1 ? `${s.sheet}of${s.of}` : ""]
           .filter(Boolean)
           .join("-")
       : s.kind === "exam"

@@ -283,7 +283,7 @@ function WritePrompt({
       </div>
 
       {!locked && !inWords && (
-        <div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label={mn ? "Математик тэмдэг" : "Maths symbols"}>
+        <div className="mt-2 flex flex-wrap gap-1" role="group" aria-label={mn ? "Математик тэмдэг" : "Maths symbols"}>
           {KEYS.map((k) => (
             <button
               key={k}
@@ -291,7 +291,7 @@ function WritePrompt({
               // Keep the caret where it is: the key goes in at that point.
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => insert(k)}
-              className="gm-press grid h-8 min-w-[32px] place-items-center rounded-md px-2 text-[14px]"
+              className="gm-press grid h-8 min-w-[28px] place-items-center rounded-md px-1.5 text-[14px]"
               style={{ background: "var(--bg-1)", border: "1px solid var(--line)", color: "var(--fg-1)" }}
             >
               {k}

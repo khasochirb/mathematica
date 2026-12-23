@@ -68,6 +68,15 @@ export default function MathText({ text, className = "" }: MathTextProps) {
     s.split(DOLLAR_SENTINEL).join("$").replace(/\\([%#&])/g, "$1");
   const restoreMath = (s: string) => s.split(DOLLAR_SENTINEL).join("\\$");
 
+  // What follows a formula with no space (a full stop, a case ending) stays on
+  // its line. A long formula keeps its own line breaks, so it is left alone.
+  const tails = parts.map((part, i) => {
+    const next = parts[i + 1] ?? "";
+    if (!/^\$[^$]/.test(part) || /^(\$|\*\*)/.test(next)) return "";
+    const glyphs = part.replace(/\\[a-zA-Z]+/g, "x").replace(/[{}^_\s$]/g, "").length;
+    return glyphs <= 20 ? next.match(/^\S{1,8}(?=\s|$)/)?.[0] ?? "" : "";
+  });
+
   return (
     <span className={className}>
       {parts.map((part, i) => {
@@ -92,17 +101,16 @@ export default function MathText({ text, className = "" }: MathTextProps) {
               throwOnError: false,
               displayMode: false,
             });
-            return (
-              <span key={i} dangerouslySetInnerHTML={{ __html: html }} />
-            );
+            const math = <span key={i} dangerouslySetInnerHTML={{ __html: html }} />;
+            return tails[i] ? <span key={i} style={{ whiteSpace: "nowrap" }}>{math}{restoreText(tails[i])}</span> : math;
           } catch {
-            return <code key={i} className="text-red-400">{latex}</code>;
+            return <code key={i} className="text-red-400">{latex}{tails[i]}</code>;
           }
         }
         if (part.startsWith("**") && part.endsWith("**")) {
           return <strong key={i}>{restoreText(part.slice(2, -2))}</strong>;
         }
-        return <span key={i}>{restoreText(part)}</span>;
+        return <span key={i}>{restoreText(i > 0 ? part.slice(tails[i - 1].length) : part)}</span>;
       })}
     </span>
   );

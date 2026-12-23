@@ -15,7 +15,7 @@ import { canonicalQuery, parsePdfOptions, pdfFileName } from "./options";
 import { signPrint, verifyPrint } from "./token";
 import { buildSheet, resolveBank, sheetItems } from "./sheet";
 import { resetPdfLimits } from "./rate-limit";
-import { buildSlots, spreadIndex } from "@/lib/bank-slots";
+import { bankParts } from "@/lib/bank-slots";
 import { POST } from "@/app/api/pdf/route";
 
 function req(body: unknown, auth = true) {
@@ -110,6 +110,27 @@ describe("worksheet model", () => {
     }
     expect(at({ units: [], style: "exam", count: 20 }).facts).toEqual(["20 бодлого", "40 минут", "1-р хувилбар"]);
   });
+  it("lays the problem bank out in lettered parts, numbered inside each part, with no choices or repeats", () => {
+    const bank = (o: object) => at({ style: "bank", count: 60, of: 1, sheet: 1, lang: "en", ...o });
+    for (const units of [["linear-equations"], ["the-real-number-system"], []]) {
+      const s = bank({ units });
+      expect(s.style).toBe("bank");
+      expect(s.sections.map((x) => x.label)).toEqual(s.sections.map((_, i) => `Part ${String.fromCharCode(65 + i)}`));
+      s.sections.forEach((x, i) => expect(x.items.map((q) => q.n)).toEqual(x.items.map((_, k) => `${String.fromCharCode(65 + i)}${k + 1}`)));
+      const items = sheetItems(s);
+      expect(items).toHaveLength(60);
+      expect(items.every((i) => !i.options && i.answer && i.sitePos)).toBe(true);
+      expect(new Set(items.map((i) => i.statement + JSON.stringify(i.geoFigure ?? i.figure ?? ""))).size).toBe(60);
+    }
+    expect(bank({ units: [] }).sections.map((x) => x.title)).toEqual(resolveBank("8")!.topic.units.map((u) => u.title));
+    // Twenty topics share 60 problems: one list, and the key says which is which.
+    const sat = bank({ bank: "sat", units: [] });
+    expect(sat.sections).toHaveLength(1);
+    expect(sat.topics).toHaveLength(20);
+    // Its own lengths, not the short sheet's.
+    expect(parsePdfOptions({ ...BANK, style: "bank", count: 20 })).toBeNull();
+    expect(parsePdfOptions({ ...BANK, count: 60 })).toBeNull();
+  });
   it("answers in the language asked for, and in English where there is no Mongolian", () => {
     expect(at({}).lang).toBe("mn");
     expect(at({ lang: "en" }).title).toBe("Linear Equations");
@@ -119,12 +140,11 @@ describe("worksheet model", () => {
     const topic = practiceTopic(resolveBank("algebra-2")!.topic);
     const unit = "radicals-and-rational-exponents";
     const sheet = at({ bank: "algebra-2", units: [unit], lang: "en", count: 30, of: 1, sheet: 1 });
-    const forms = topic.forms.filter((f) => f.unit === unit).sort((a, b) => a.level - b.level);
-    const slots = buildSlots(forms, Math.max(...forms.map((f) => f.variants.length)));
+    const parts = bankParts(topic, unit);
     let open = 0;
     for (const it of sheetItems(sheet)) {
-      const slot = slots[it.sitePos! - 1];
-      const v = slot.form.variants[spreadIndex(slot.round, slot.form.variants.length)];
+      const part = parts.find((p) => p.letter === it.sitePos![0])!;
+      const v = part.form.variants[part.order[Number(it.sitePos!.slice(1)) - 1]];
       expect(it.statement).toBe(v.statement);
       if (!v.printOpen) continue;
       open++;

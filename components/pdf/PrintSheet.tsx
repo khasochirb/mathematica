@@ -41,13 +41,13 @@ const T = {
     topic: "Сэдэв",
     questions: "Бодлого",
     questionsRange: (a: string, b: string) => `${a}–${b}-р бодлого`,
-    sitePos: (n: number) => `сайтад №${n}`,
+    sitePos: (n: string) => `сайтад ${n}`,
     howTo: "Сонгох бодлогод зөв хариултын үсгийг дугуйлж, бусад бодлогын хариуг хүрээнд бичнэ.",
     howToChoose: "Бодлого бүр нэг зөв хариулттай. Үсгийг нь дугуйлна.",
     score: "Оноо",
     topics: "Бодлогуудын сэдэв",
     solutions:
-      "Бодлого бүрийн дараах «сайтад №» гэсэн дугаараар сайтын нэгжийн хуудаснаас алхам алхмаар бодолт, сануулга, алдааны тайлбарыг олно:",
+      "Бодлого бүрийн дараах «сайтад» гэсэн дугаараар сайтын нэгжийн хуудаснаас алхам алхмаар бодолт, сануулга, алдааны тайлбарыг олно:",
     solutionsSit: "Энэ тестийг сайт дээр бөглөөд, бодлого бүрийн бодолтыг алхам алхмаар үзээрэй:",
     promoH: "Багштай танхимд суралцвал илүү хурдан ахина.",
     promo: "Mongol Potential Academy · Улаанбаатар, Хан-Уул, Мандала Гарден · 8862 7927",
@@ -62,13 +62,13 @@ const T = {
     topic: "Topic",
     questions: "Questions",
     questionsRange: (a: string, b: string) => `Questions ${a}–${b}`,
-    sitePos: (n: number) => `site #${n}`,
+    sitePos: (n: string) => `site ${n}`,
     howTo: "Where there are choices, circle the letter of the correct one. Write every other answer in its box.",
     howToChoose: "Each question has one correct answer. Circle its letter.",
     score: "Score",
     topics: "Questions by topic",
     solutions:
-      "Step-by-step solutions, hints and mistake explanations are on the site: find each problem on the unit page by its “site #”.",
+      "Step-by-step solutions, hints and mistake explanations are on the site: find each problem on the unit page by its “site” number.",
     solutionsSit: "Sit this paper on the site to see a step-by-step solution for every question:",
     promoH: "Learning with a teacher in the room is faster.",
     promo: "Mongol Potential Academy · Ulaanbaatar, Khan-Uul, Mandala Garden · 8862 7927",
@@ -212,6 +212,39 @@ function StandardItem({ item, t }: { item: SheetItem; t: Tx }) {
         ) : null}
       </div>
     </section>
+  );
+}
+
+// The problem bank: number and problem on one line, two columns, no boxes.
+// Students work in a notebook, as with a printed booklet. Each column flows on
+// its own, so a chart on one side leaves no hole on the other.
+function BankSection({ sec }: { sec: SheetSection }) {
+  return (
+    <>
+      {sec.label && (
+        <div className="bk-head">
+          <h2 className="bk-h">
+            {sec.label}
+            <span>{sec.title}</span>
+          </h2>
+          {sec.note && (
+            <p className="bk-note">
+              <MathText text={sec.note} />
+            </p>
+          )}
+        </div>
+      )}
+      <div className="bk-cols">
+        {sec.items.map((it) => (
+          <div className="bk-item" key={it.n}>
+            <p className="pp-statement">
+              <b className="bk-n">{it.n}.</b> <MathText text={it.statement} />
+            </p>
+            <Figures item={it} />
+          </div>
+        ))}
+      </div>
+    </>
   );
 }
 
@@ -881,21 +914,25 @@ function EshAnswerSheet({ sheet, nameLine }: { sheet: Sheet; nameLine: boolean }
 
 function AnswerKey({ sheet, t, solutionsUrl, qrSvg }: { sheet: Sheet; t: Tx; solutionsUrl: string; qrSvg: string }) {
   // The standard sheet numbers straight through its parts, so its key is one list.
+  const plain = sheet.style === "standard" || sheet.style === "bank";
   const sections = sheet.style === "standard" ? [{ label: "", title: "", items: sheet.sections.flatMap((x) => x.items) }] : sheet.sections;
   return (
     <section className="pp-key">
       <h2 className="pp-key-h">{t.key}</h2>
-      {sheet.style === "standard" && (
+      {plain && (
         <p className="st-key-of">{[sheet.kicker, sheet.title, ...(sheet.facts ?? []).slice(1)].join(" · ")}</p>
       )}
-      {sections.map((sec, si) => (
+      <div className="pp-key-all">
+      {sections.map((sec, si) => {
+        const heading = sec.label ? (
+          <div className="pp-key-sh">
+            {sec.label}
+            {sec.title ? ` · ${sec.title}` : ""}
+          </div>
+        ) : null;
+        return (
         <div key={si} className="pp-key-sec">
-          {sec.label && (
-            <div className="pp-key-sh">
-              {sec.label}
-              {sec.title ? ` · ${sec.title}` : ""}
-            </div>
-          )}
+          {sheet.style !== "bank" && heading}
           {sheet.style === "esh" && sec.items.every((i) => i.options) ? (
             <div className="esh-keygrid">
               {sec.items.map((it) => (
@@ -906,8 +943,10 @@ function AnswerKey({ sheet, t, solutionsUrl, qrSvg }: { sheet: Sheet; t: Tx; sol
             </div>
           ) : (
             <ol className={`pp-key-list${sheet.style === "ib" && sheet.ib ? " one" : ""}`}>
-              {sec.items.map((it) => (
+              {sec.items.map((it, i) => (
                 <li key={it.n}>
+                  {/* In the bank's narrow columns a part's name travels with its first answer. */}
+                  {i === 0 && sheet.style === "bank" && heading}
                   <b className="pp-key-n">{it.n}</b>
                   <span>
                     <MathText text={it.answer} />
@@ -919,7 +958,9 @@ function AnswerKey({ sheet, t, solutionsUrl, qrSvg }: { sheet: Sheet; t: Tx; sol
             </ol>
           )}
         </div>
-      ))}
+        );
+      })}
+      </div>
       {sheet.topics && (
         <div className="st-topics">
           <h3>{t.topics}</h3>
@@ -1021,7 +1062,7 @@ export default function PrintSheet({
       <IbCover sheet={sheet} nameLine={nameLine} t={t} />
     ) : sheet.style === "esh" ? (
       <EshFormulas />
-    ) : sheet.style === "standard" ? (
+    ) : sheet.style === "standard" || sheet.style === "bank" ? (
       <Masthead sheet={sheet} t={t} nameLine={nameLine} />
     ) : (
       <BookletCover sheet={sheet} t={t} nameLine={nameLine} />
@@ -1059,6 +1100,14 @@ export default function PrintSheet({
                   <Promo t={t} />
                 </aside>
               ) : null;
+              if (sheet.style === "bank") {
+                return (
+                  <>
+                    <BankSection sec={sec} />
+                    {closing}
+                  </>
+                );
+              }
               if (sheet.style === "esh") {
                 return (
                   <>
