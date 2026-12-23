@@ -14,6 +14,16 @@ touching any of those; it is not summarised here.
 
 ---
 
+## 2026-12-23 11:58 UTC — mode: content
+**Did:**
+- Grade 7 problem bank rewritten by kind: 7 units, 397 kinds, 1191 problems, both languages (`scripts/pb/g7/`, run by `scripts/pb/kind_banks_tutor.py`).
+- Figures: circles, arcs and polygons in geometry drawings, plain squared paper, larger chart labels. Bank PDF tables wider than their column are printed smaller (they ran into the next column).
+- Checked: verify:bank, 1432 tests, tsc, build; 23 PDFs measured for overflow, the 100-problem booklets and the 40-problem unit sheets looked at.
+- Grade 6 (10 units) started; not finished.
+**Landed where:** branch `claude/grade-6-math-verify-xe1tak` (41a6af5). Not on main, not deployed. No migration.
+**Blocked on:** Khas reading the Grade 7 Mongolian, then the word to deploy.
+**Others should know:** order after Grade 6 is 9, 10, 11, 12, the separate courses, then SAT and IB in English.
+
 ## 2026-12-23 11:26 UTC — mode: ship
 **Did:**
 - Deployed on Khas's word ("it's good to deploy"), which also approved the waiting Mongolian: practice PDF generator, write-in practice, SAT/IB/ЭШ paper designs, dense problem bank layout, Grade 8 rewritten by kind, Algebra 2 radicals, footer.
