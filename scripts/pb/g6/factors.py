@@ -53,7 +53,7 @@ WHY.update({
     "arith": ("Тооцоонд алдаа гарсан байна.", "There is a slip in the calculation."),
     "condition-missed": ("Нөхцөлийн нэг нь биелэхгүй байна.", "One of the conditions is not met."),
 })
-X_ = "\\times"
+X_ = "\\cdot"
 D_ = "\\div"
 GCF, LCM = ("ХИЕХ", "the GCF"), ("ХБЕХ", "the LCM")
 
@@ -75,7 +75,7 @@ def lcm(a, b):
 
 
 def pf(m):
-    """12 -> 2^2 \\times 3."""
+    """12 -> 2^2 \\cdot 3."""
     return f" {X_} ".join(str(p) if e == 1 else f"{p}^{e}" for p, e in factorint(m).items())
 
 
@@ -352,8 +352,8 @@ def _(m):
 
 
 @C.kind("explain", 2, [("Анхны тоо бүр сондгой", "Every prime is odd", 2, "$2$ тэгш боловч яг хоёр хуваагчтай: $1$ ба $2$.", "$2$ is even, but it has exactly two factors: $1$ and $2$.", (3, 4, 1), ["Eq(divisor_count(2), 2)", "Eq(2 % 2, 0)"]),
-                         ("$1$-ээс их сондгой тоо бүр анхны", "Every odd number greater than $1$ is prime", 9, "$9 = 3 \\times 3$. $3$, $5$, $7$ нь анхны тоо.", "$9 = 3 \\times 3$, while $3$, $5$ and $7$ are prime.", (15, 7, 4), ["Eq(9, 3*3)", "Eq(divisor_count(7), 2)", "Eq(divisor_count(5), 2)"]),
-                         ("$3$ цифрээр төгссөн тоо бүр анхны", "Every number that ends in $3$ is prime", 33, "$3$, $13$, $23$ нь анхны, харин $33 = 3 \\times 11$.", "$3$, $13$ and $23$ are prime, but $33 = 3 \\times 11$.", (63, 23, 39), ["Eq(33, 3*11)", "Eq(divisor_count(23), 2)", "Eq(divisor_count(13), 2)"])])
+                         ("$1$-ээс их сондгой тоо бүр анхны", "Every odd number greater than $1$ is prime", 9, "$9 = 3 \\cdot 3$. $3$, $5$, $7$ нь анхны тоо.", "$9 = 3 \\cdot 3$, while $3$, $5$ and $7$ are prime.", (15, 7, 4), ["Eq(9, 3*3)", "Eq(divisor_count(7), 2)", "Eq(divisor_count(5), 2)"]),
+                         ("$3$ цифрээр төгссөн тоо бүр анхны", "Every number that ends in $3$ is prime", 33, "$3$, $13$, $23$ нь анхны, харин $33 = 3 \\cdot 11$.", "$3$, $13$ and $23$ are prime, but $33 = 3 \\cdot 11$.", (63, 23, 39), ["Eq(33, 3*11)", "Eq(divisor_count(23), 2)", "Eq(divisor_count(13), 2)"])])
 def _(mn, en, v, wm, we, wr, ck):
     return P(f"Номин «{mn}» гэв. Энэ буруу болохыг харуулах хамгийн бага тоог олоорой.", f"Nomin said: “{en}.” Find the smallest number that shows she is wrong.", n(v),
              [(n(x), "condition-missed", ("Энэ нь хамгийн бага жишээ биш, эсвэл Номины хэлсэнд харшлахгүй.", "This is not the smallest example, or it does not contradict Nomin.")) for x in wr], (wm, we),
@@ -480,7 +480,7 @@ def _(a, b):
              ("Анхны тоо бүр хоёр задаргаанд хоёуланд нь хэдэн удаа орсон бэ?", "How many times does each prime appear in both?"), gck(a, b) + [f"Eq({pf(x).replace(X_, '*').replace('^', '**')}, {x})" for x in (a, b)])
 
 
-@E.kind("explain", 2, [(13, 52, "$52 = 13 \\times 4$ тул $13$ өөрөө ерөнхий хуваагч", "$52 = 13 \\times 4$, so $13$ itself is a common factor", (1, 52, 26)), (24, 25, "дараалсан хоёр тоог зэрэг хуваадаг тоо зөвхөн $1$", "only $1$ divides two numbers in a row", (24, 5, 600)), (11, 17, "хоёулаа анхны тоо, ялгаатай тул ерөнхий хуваагч нь зөвхөн $1$", "both are prime and different, so only $1$ divides both", (11, 187, 28))])
+@E.kind("explain", 2, [(13, 52, "$52 = 13 \\cdot 4$ тул $13$ өөрөө ерөнхий хуваагч", "$52 = 13 \\cdot 4$, so $13$ itself is a common factor", (1, 52, 26)), (24, 25, "дараалсан хоёр тоог зэрэг хуваадаг тоо зөвхөн $1$", "only $1$ divides two numbers in a row", (24, 5, 600)), (11, 17, "хоёулаа анхны тоо, ялгаатай тул ерөнхий хуваагч нь зөвхөн $1$", "both are prime and different, so only $1$ divides both", (11, 187, 28))])
 def _(a, b, wm, we, wr):
     g = gcd(a, b)
     return P(f"Хуваагчдыг жагсаахгүйгээр ${a}$ ба ${b}$ тооны ХИЕХ-ийг хэлээрэй.", f"Give the GCF of ${a}$ and ${b}$ without listing factors.", n(g),
@@ -697,7 +697,7 @@ KID = [("Батаа", "Bataa"), ("Марал", "Maral"), ("Сүхээ", "Sukhee"
 
 
 @H.kind("find-the-mistake", 2, [((("$37$ бол анхны тоо", "$37$ is prime"), ("$12$ нь $4$-ийн хуваагч", "$12$ is a factor of $4$"), ("$45$ нь $9$-ийн хуваагдагч", "$45$ is a multiple of $9$")), 1, "Эсрэгээрээ $4$ нь $12$-ын хуваагч", "It is the other way round: $4$ is a factor of $12$", ["Ne(4 % 12, 0)", "Eq(12 % 4, 0)", "Eq(divisor_count(37), 2)", "Eq(45 % 9, 0)"]),
-                                 ((("$57$ бол анхны тоо", "$57$ is prime"), ("$1$ бол анхны тоо биш", "$1$ is not prime"), ("$91$ бол зохиомол тоо", "$91$ is composite")), 0, "$57 = 3 \\times 19$", "$57 = 3 \\times 19$", ["Eq(57, 3*19)", "Eq(91, 7*13)", "Eq(divisor_count(1), 1)"]),
+                                 ((("$57$ бол анхны тоо", "$57$ is prime"), ("$1$ бол анхны тоо биш", "$1$ is not prime"), ("$91$ бол зохиомол тоо", "$91$ is composite")), 0, "$57 = 3 \\cdot 19$", "$57 = 3 \\cdot 19$", ["Eq(57, 3*19)", "Eq(91, 7*13)", "Eq(divisor_count(1), 1)"]),
                                  ((("$8$ ба $15$ тооны ХИЕХ нь $1$", "The GCF of $8$ and $15$ is $1$"), ("$5$ ба $20$ тооны ХБЕХ нь $20$", "The LCM of $5$ and $20$ is $20$"), ("$6$ ба $9$ тооны ХБЕХ нь $54$", "The LCM of $6$ and $9$ is $54$")), 2, "$18$ ч $6$ ба $9$ хоёуланд нь хуваагдана, иймд ХБЕХ нь $18$", "$18$ is already a multiple of both $6$ and $9$, so the LCM is $18$", ["Eq(gcd(8, 15), 1)", "Eq(ilcm(5, 20), 20)", "Eq(ilcm(6, 9), 18)"])])
 def _(cl, i, wm, we, ck):
     tb = lambda k: table([("Сурагч", "Student")[k], ("Хэлсэн нь", "Claim")[k]], [[KID[j][k], cl[j][k]] for j in range(3)])

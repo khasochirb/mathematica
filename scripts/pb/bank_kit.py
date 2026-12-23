@@ -345,6 +345,9 @@ def _realise(vid, i, kind, type, difficulty, p, skill):
         fig = p["fig"]
         if fig:
             r["figure"] = fig[k] if isinstance(fig, tuple) else fig
+            pic = r["figure"].get("pictograph")
+            if pic:  # the page draws whole and half symbols only
+                assert all(2 * x["value"] % pic["key"] == 0 for x in pic["rows"]), "pictograph values must be whole or half symbols"
         if k == 1:
             r.update(check=p["check"] or [], **({"concept": True} if concept else {}), misconceptions=[o[1] for o in opts], type=type, kind=kind, difficulty=difficulty,
                      skills=[skill], printOpen=True)

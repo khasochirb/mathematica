@@ -49,7 +49,7 @@ WHY.update({
     "order-of-operations": ("Үйлдлийн дараалал зөрчигдсөн байна.", "The order of operations was broken."),
     "arith": ("Тооцоонд алдаа гарсан байна.", "There is a slip in the calculation."),
 })
-X_ = "\\times"
+X_ = "\\cdot"
 D_ = "\\div"
 
 
@@ -532,7 +532,7 @@ def _(v):
 @G_.kind("figure", 3, [(-3, -6, 4, 5), (7, -2, -9, -4), (-5, 8, -6, -3)])
 def _(r1, c1, c2, r2):
     v = r2 * c2
-    t = table([f"${X_}$", "$\\square$", n(c2)], [[n(r1), n(r1 * c1), "$\\square$"], ["$\\square$", n(r2 * c1), "$A$"]])
+    t = table(["$\\times$", "$\\square$", n(c2)], [[n(r1), n(r1 * c1), "$\\square$"], ["$\\square$", n(r2 * c1), "$A$"]])
     return P(f"Үржүүлэхийн хүснэгтийн зарим тоо дутуу байна.{t}$A$ нүдний тоог олоорой.", f"Some numbers are missing from this multiplication table.{t}Find the number in cell $A$.", n(v),
              [(n(-v), "sign-lost"), (n(r1 * c2), "missed-term", ("Энэ нь дээд мөрийн тоо.", "That is the number in the row above.")), (n(r2), "missed-term", ("Энэ нь мөрийн толгойн тоо. Одоо баганынхаар нь үржүүлнэ.", "That is the number at the head of the row. Now multiply by the column.")), (n(v + c2), "arith")],
              (f"Дундах баганын толгой: ${r1*c1} {D_} {br(r1)} = {c1}$. Доод мөрийн толгой: ${r2*c1} {D_} {br(c1)} = {r2}$. $A = {r2} {X_} {br(c2)} = {v}$.", f"Head of the middle column: ${r1*c1} {D_} {br(r1)} = {c1}$. Head of the bottom row: ${r2*c1} {D_} {br(c1)} = {r2}$. $A = {r2} {X_} {br(c2)} = {v}$."),

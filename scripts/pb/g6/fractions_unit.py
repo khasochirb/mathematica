@@ -173,7 +173,7 @@ def _(a, b, c, d):
     return P(f"${F(a, b)} = {F(chr(92) + 'square', c)} = {F(d, chr(92) + 'triangle')}$. $\\square$, $\\triangle$ хоёрын оронд байх тоог дарааллаар нь бичээрэй.",
              f"${F(a, b)} = {F(chr(92) + 'square', c)} = {F(d, chr(92) + 'triangle')}$. Write the numbers for $\\square$ and $\\triangle$, in that order.", o(x, y),
              [(o(a + c - b, b + d - a), "added-same"), (o(x, b + d - a), "added-same"), (o(a, b), "one-side-only"), (o(a + c - b, y), "added-same")],
-             (f"${c} \\div {b} = {c//b}$ тул $\\square = {a} \\times {c//b} = {x}$. ${d} \\div {a} = {d//a}$ тул $\\triangle = {b} \\times {d//a} = {y}$.", f"${c} \\div {b} = {c//b}$, so $\\square = {a} \\times {c//b} = {x}$. ${d} \\div {a} = {d//a}$, so $\\triangle = {b} \\times {d//a} = {y}$."),
+             (f"${c} \\div {b} = {c//b}$ тул $\\square = {a} \\cdot {c//b} = {x}$. ${d} \\div {a} = {d//a}$ тул $\\triangle = {b} \\cdot {d//a} = {y}$.", f"${c} \\div {b} = {c//b}$, so $\\square = {a} \\cdot {c//b} = {x}$. ${d} \\div {a} = {d//a}$, so $\\triangle = {b} \\cdot {d//a} = {y}$."),
              ("Хуваарь хэд дахин ихэссэн бэ?", "How many times larger did the denominator become?"), [f"Eq(Rational({x},{c}), Rational({a},{b}))", f"Eq(Rational({d},{y}), Rational({a},{b}))"])
 
 
@@ -222,7 +222,7 @@ def _(a, b, s):
     k = s // (a + b)
     return P(f"Нэг бутархай ${F(a, b)}$ бутархайтай тэнцүү. Түүний хүртвэр ба хуваарийн нийлбэр ${s}$. Хүртвэр нь хэд вэ?", f"A fraction equals ${F(a, b)}$. Its top and bottom add up to ${s}$. What is its top number?", f"${a*k}$",
              [(f"${b*k}$", "upside-down", ("Энэ нь хуваарь.", "That is the bottom number.")), (f"${k}$", "missed-step", ("Энэ нь үржүүлэх тоо. Хүртвэрийг олоорой.", "That is the number to multiply by. Now find the top.")), (f"${s - a - b}$", "added-same"), (f"${a*k + a}$", "arith")],
-             (f"${a} + {b} = {a+b}$, ${s} \\div {a+b} = {k}$. Бутархай нь ${F(f'{a} {chr(92)}times {k}', f'{b} {chr(92)}times {k}')} = {F(a*k, b*k)}$.", f"${a} + {b} = {a+b}$ and ${s} \\div {a+b} = {k}$. The fraction is ${F(f'{a} {chr(92)}times {k}', f'{b} {chr(92)}times {k}')} = {F(a*k, b*k)}$."),
+             (f"${a} + {b} = {a+b}$, ${s} \\div {a+b} = {k}$. Бутархай нь ${F(f'{a} {chr(92)}cdot {k}', f'{b} {chr(92)}cdot {k}')} = {F(a*k, b*k)}$.", f"${a} + {b} = {a+b}$ and ${s} \\div {a+b} = {k}$. The fraction is ${F(f'{a} {chr(92)}cdot {k}', f'{b} {chr(92)}cdot {k}')} = {F(a*k, b*k)}$."),
              (f"${F(a, b)}$ бутархайн хүртвэр, хуваарийн нийлбэр хэд вэ?", f"What do the top and bottom of ${F(a, b)}$ add up to?"), [f"Eq(Rational({a*k}, {s} - {a*k}), Rational({a},{b}))"])
 
 
@@ -323,7 +323,7 @@ def _(a, b, n):
     x, y = int(a * n), int(b * n)
     return P(f"${rat(a)}$, ${rat(b)}$ хоёр бутархайг ${n}$ хуваарьтай болгож дарааллаар нь бичээрэй. Нэмэх шаардлагагүй.", f"Rewrite ${rat(a)}$ and ${rat(b)}$ with denominator ${n}$, in that order. Do not add them.", o(x, y),
              [(o(a.p, b.p), "one-side-only"), (o(a.p + n - a.q, b.p + n - b.q), "added-same"), (o(a.p * (n // b.q), b.p * (n // a.q)), "arith", ("Бутархай бүрийг өөрийнх нь хуваарьт тохирох тоогоор үржүүлнэ.", "Multiply each fraction by the number that fits its own bottom."))],
-             (f"${rat(a)} = {F(f'{a.p} {chr(92)}times {n//a.q}', n)} = {F(x, n)}$, ${rat(b)} = {F(f'{b.p} {chr(92)}times {n//b.q}', n)} = {F(y, n)}$.",) * 2,
+             (f"${rat(a)} = {F(f'{a.p} {chr(92)}cdot {n//a.q}', n)} = {F(x, n)}$, ${rat(b)} = {F(f'{b.p} {chr(92)}cdot {n//b.q}', n)} = {F(y, n)}$.",) * 2,
              (f"${a.q}$-ыг хэдээр үржүүлбэл ${n}$ гарах вэ?".replace(f"${a.q}$-ыг", W(a.q, "acc")), f"What times ${a.q}$ makes ${n}$?"), [f"Eq(Rational({x},{n}), {S(a)})", f"Eq(Rational({y},{n}), {S(b)})"])
 
 
@@ -332,7 +332,7 @@ def _(w, a, b):
     v = w * b + a
     return P(f"${w}{F(a, b)}$ холимог тоог нэг бутархай болгож бичээрэй. Бүхэл хэсэг үлдээхгүй.", f"Write the mixed number ${w}{F(a, b)}$ as a single fraction with no whole part.", f"${F(v, b)}$",
              [(f"${F(w + a, b)}$", "arith", ("Бүхэл хэсгийг хуваариар үржүүлж байж нэмнэ.", "Multiply the whole part by the bottom before adding.")), (f"${F(w * a, b)}$", "arith", ("Бүхэл хэсгийг хүртвэрээр биш, хуваариар үржүүлнэ.", "Multiply the whole part by the bottom, not by the top.")), (f"${F(w * a + b, b)}$", "arith"), (f"${F(w * b, b)}$", "missed-step", ("Бутархай хэсгийн хүртвэрийг нэмээгүй байна.", "The top of the fraction part was not added."))],
-             (f"${w} \\times {b} + {a} = {v}$, хуваарь хэвээр: ${F(v, b)}$.", f"${w} \\times {b} + {a} = {v}$ and the bottom stays: ${F(v, b)}$."),
+             (f"${w} \\cdot {b} + {a} = {v}$, хуваарь хэвээр: ${F(v, b)}$.", f"${w} \\cdot {b} + {a} = {v}$ and the bottom stays: ${F(v, b)}$."),
              (f"${w}$ бүхэлд хэдэн ${F(1, b)}$ байх вэ?", f"How many times does ${F(1, b)}$ go into ${w}$ wholes?"), [f"Eq({w} + Rational({a},{b}), Rational({v},{b}))"])
 
 
@@ -346,10 +346,10 @@ def _(w, a, b):
 
 @C.kind("stripped-drill", 1, [(Q(5, 8), Q(3, 4)), (Q(7, 9), Q(2)), (Q(6), Q(2, 5))])
 def _(a, b):
-    ex = lambda x, y: f"${imp(x)} \\times {imp(y)}$"
+    ex = lambda x, y: f"${imp(x)} \\cdot {imp(y)}$"
     return P(f"${rat(a)} \\div {rat(b)}$ ногдворыг үржвэр болгож бичээрэй. Бодох шаардлагагүй.", f"Write ${rat(a)} \\div {rat(b)}$ as a multiplication. Do not work it out.", ex(a, 1 / b),
              [(ex(1 / a, b), "flip-wrong"), (ex(a, b), "not-flipped"), (ex(1 / a, 1 / b), "flip-wrong")],
-             (f"Эхний тоо хэвээр, ${rat(b)}$ тооны урвуу тоо ${rat(1/b)}$: ${rat(a)} \\times {rat(1/b)}$.", f"Keep the first number. The reciprocal of ${rat(b)}$ is ${rat(1/b)}$: ${rat(a)} \\times {rat(1/b)}$."),
+             (f"Эхний тоо хэвээр, ${rat(b)}$ тооны урвуу тоо ${rat(1/b)}$: ${rat(a)} \\cdot {rat(1/b)}$.", f"Keep the first number. The reciprocal of ${rat(b)}$ is ${rat(1/b)}$: ${rat(a)} \\cdot {rat(1/b)}$."),
              ("Аль тоог урвуулах вэ?", "Which number gets flipped?"), [f"Eq({S(a)}/{S(b)}, {S(a)}*{S(1/b)})"])
 
 
@@ -357,7 +357,7 @@ OPS = {"+": ("нэмэх", "addition"), "-": ("хасах", "subtraction"), "*":
 
 
 @C.kind("stripped-drill", 2, [("$\\frac{3}{4}$ кг самрыг $\\frac{1}{8}$ кг-аар савлана. Хэдэн уут болох вэ?", "$\\frac{3}{4}$ kg of nuts is packed in bags of $\\frac{1}{8}$ kg. How many bags are there?", "/", "Eq(Rational(3,4)/Rational(1,8), 6)", ("$\\frac{3}{4}$ дотор $\\frac{1}{8}$ хэдэн удаа багтахыг олно. Энэ нь хуваах үйлдэл.", "Find how many times $\\frac{1}{8}$ fits into $\\frac{3}{4}$. That is division.")),
-                               ("Талбайн $\\frac{3}{5}$ хэсэгт төмс тарьжээ. Төмстэй хэсгийн $\\frac{1}{4}$-ийг нь хураажээ. Нийт талбайн хэдий хэсгийг хураасан бэ?", "Potatoes grow on $\\frac{3}{5}$ of a field. $\\frac{1}{4}$ of the potato part has been dug. What fraction of the whole field is that?", "*", "Eq(Rational(3,5)*Rational(1,4), Rational(3,20))", ("Бутархайн хэсгийг олохдоо үржүүлнэ: $\\frac{3}{5} \\times \\frac{1}{4}$.", "A part of a part is a multiplication: $\\frac{3}{5} \\times \\frac{1}{4}$.")),
+                               ("Талбайн $\\frac{3}{5}$ хэсэгт төмс тарьжээ. Төмстэй хэсгийн $\\frac{1}{4}$-ийг нь хураажээ. Нийт талбайн хэдий хэсгийг хураасан бэ?", "Potatoes grow on $\\frac{3}{5}$ of a field. $\\frac{1}{4}$ of the potato part has been dug. What fraction of the whole field is that?", "*", "Eq(Rational(3,5)*Rational(1,4), Rational(3,20))", ("Бутархайн хэсгийг олохдоо үржүүлнэ: $\\frac{3}{5} \\cdot \\frac{1}{4}$.", "A part of a part is a multiplication: $\\frac{3}{5} \\cdot \\frac{1}{4}$.")),
                                ("Лонхонд $\\frac{7}{8}$ л сүү байв. Дорж $\\frac{1}{3}$ л-ийг нь уусан. Хэдэн литр үлдсэн бэ?", "A bottle held $\\frac{7}{8}$ L of milk. Dorj drank $\\frac{1}{3}$ L. How many litres are left?", "-", "Eq(Rational(7,8) - Rational(1,3), Rational(13,24))", ("Байснаас уусныг хасна: $\\frac{7}{8} - \\frac{1}{3}$.", "Take away what was drunk: $\\frac{7}{8} - \\frac{1}{3}$."))])
 def _(mn, en, op, ck, why):
     return P(f"{mn} Ямар үйлдлээр бодох вэ? Зөвхөн үйлдлийн нэрийг бичээрэй.", f"{en} Which operation solves this? Write only its name.", OPS[op],
@@ -365,13 +365,13 @@ def _(mn, en, op, ck, why):
              why, ("Бодлогод юуг олохыг өөрийн үгээр хэлээд үзээрэй.", "Say in your own words what has to be found."), [ck])
 
 
-@C.kind("stripped-drill", 2, [(6, "\\div", Q(2, 3)), (12, "\\times", Q(5, 8)), (10, "\\div", Q(5, 4))])
+@C.kind("stripped-drill", 2, [(6, "\\div", Q(2, 3)), (12, "\\cdot", Q(5, 8)), (10, "\\div", Q(5, 4))])
 def _(n, op, b):
     v = n / b if op == "\\div" else n * b
     more = v > n
     a, z = (("их", "more"), ("бага", "less")) if more else (("бага", "less"), ("их", "more"))
     why = {(True): (f"$1$-ээс бага тоонд хуваахад хариу ихэснэ: ${n} \\div {rat(b)} = {rat(v)}$.", f"Dividing by a number less than $1$ makes the result larger: ${n} \\div {rat(b)} = {rat(v)}$.")}.get(more) or \
-        ((f"$1$-ээс бага тоогоор үржүүлэхэд хариу багасна: ${n} \\times {rat(b)} = {mix(v)}$.", f"Multiplying by a number less than $1$ makes the result smaller: ${n} \\times {rat(b)} = {mix(v)}$.") if op == "\\times" else
+        ((f"$1$-ээс бага тоогоор үржүүлэхэд хариу багасна: ${n} \\cdot {rat(b)} = {mix(v)}$.", f"Multiplying by a number less than $1$ makes the result smaller: ${n} \\cdot {rat(b)} = {mix(v)}$.") if op == "\\cdot" else
          (f"$1$-ээс их тоонд хуваахад хариу багасна: ${n} \\div {rat(b)} = {mix(v)}$.", f"Dividing by a number greater than $1$ makes the result smaller: ${n} \\div {rat(b)} = {mix(v)}$."))
     return P(f"${n} {op} {rat(b)}$ үйлдлийн хариу {W(n, 'abl')} их үү, бага уу? Бодох шаардлагагүй.", f"Is ${n} {op} {rat(b)}$ more or less than ${n}$? You need not work it out.", a,
              [(z, "wrong-reason", ("Хоёр дахь тоог $1$-тэй жишээрэй.", "Compare the second number with $1$.")), (("тэнцүү", "equal"), "wrong-reason", ("Зөвхөн $1$-ээр үржүүлэх, хуваахад тоо өөрчлөгдөхгүй.", "Only multiplying or dividing by $1$ leaves a number unchanged.")), (("хэлэх боломжгүй", "it cannot be decided"), "wrong-reason", ("Хоёр дахь тоог $1$-тэй жишвэл мэдэж болно.", "Comparing the second number with $1$ decides it."))],
@@ -469,7 +469,7 @@ def _(p, q):
     c, r = p[1], q[1]
     return P("Давхар будсан хэсэг нь бүтэн тэгш өнцөгтийн хэдий хэсэг вэ? Хураасан бутархайгаар бичээрэй.", "What fraction of the whole rectangle is shaded twice? Write it in simplest form.", M(s),
              [(M(a), "one-part-only", ("Энэ нь зөвхөн баганаар будсан хэсэг.", "That is the part shaded by columns only.")), (M(b), "one-part-only", ("Энэ нь зөвхөн мөрөөр будсан хэсэг.", "That is the part shaded by rows only.")), (M(a + b - s), "wrong-choice", ("Энэ нь ядаж нэг удаа будсан хэсэг.", "That is the part shaded at least once.")), (M(1 - s), "other-part")],
-             (f"${c} \\times {r} = {c*r}$ нүднээс ${p[0]} \\times {q[0]} = {p[0]*q[0]}$ нь давхар будагдсан: ${F(p[0]*q[0], c*r)}{'' if s.q == c*r else ' = ' + rat(s)}$. Энэ нь ${F(*p)} \\times {F(*q)}$ үржвэр.", f"Of ${c} \\times {r} = {c*r}$ squares, ${p[0]} \\times {q[0]} = {p[0]*q[0]}$ are shaded twice: ${F(p[0]*q[0], c*r)}{'' if s.q == c*r else ' = ' + rat(s)}$. This is the product ${F(*p)} \\times {F(*q)}$."),
+             (f"${c} \\cdot {r} = {c*r}$ нүднээс ${p[0]} \\cdot {q[0]} = {p[0]*q[0]}$ нь давхар будагдсан: ${F(p[0]*q[0], c*r)}{'' if s.q == c*r else ' = ' + rat(s)}$. Энэ нь ${F(*p)} \\cdot {F(*q)}$ үржвэр.", f"Of ${c} \\cdot {r} = {c*r}$ squares, ${p[0]} \\cdot {q[0]} = {p[0]*q[0]}$ are shaded twice: ${F(p[0]*q[0], c*r)}{'' if s.q == c*r else ' = ' + rat(s)}$. This is the product ${F(*p)} \\cdot {F(*q)}$."),
              ("Нийт нүд хэд вэ? Давхар будсан нүд хэд вэ?", "How many squares are there? How many are shaded twice?"), [f"Eq(Rational({p[0]}*{q[0]}, {c}*{r}), {S(s)})"],
              fig=cells(c, r, [(0, 0, p[0], r, "accent"), (0, 0, c, q[0], "blue")], size=1.4))
 
@@ -477,9 +477,9 @@ def _(p, q):
 @E.kind("direct", 1, [(Q(4, 9), Q(3, 8)), (Q(5, 6), Q(9, 10)), (Q(7, 12), Q(8, 21))])
 def _(a, b):
     s = a * b
-    return P(f"${rat(a)} \\times {rat(b)}$ үржвэрийг хураасан бутархайгаар бичээрэй.", f"Find ${rat(a)} \\times {rat(b)}$ in simplest form.", M(s),
+    return P(f"${rat(a)} \\cdot {rat(b)}$ үржвэрийг хураасан бутархайгаар бичээрэй.", f"Find ${rat(a)} \\cdot {rat(b)}$ in simplest form.", M(s),
              [(M(a / b), "flip-wrong", ("Үржүүлэхэд бутархайг урвуулахгүй.", "Nothing is flipped when multiplying.")), (M(Q(a.p * b.p, a.q + b.q)), "tops-and-bottoms", ("Хуваариудыг нэмэхгүй, үржүүлнэ.", "The bottoms are multiplied, not added.")), (M(Q(a.p + b.p, a.q + b.q)), "wrong-operation"), (M(s / 2), "arith")],
-             (f"${F(f'{a.p} {chr(92)}times {b.p}', f'{a.q} {chr(92)}times {b.q}')} = {rat(s)}$.",) * 2, ("Үржүүлэхээсээ өмнө хураагаад үзээрэй.", "Try simplifying before you multiply."), [f"Eq({S(a)}*{S(b)}, {S(s)})"])
+             (f"${F(f'{a.p} {chr(92)}cdot {b.p}', f'{a.q} {chr(92)}cdot {b.q}')} = {rat(s)}$.",) * 2, ("Үржүүлэхээсээ өмнө хураагаад үзээрэй.", "Try simplifying before you multiply."), [f"Eq({S(a)}*{S(b)}, {S(s)})"])
 
 
 @E.kind("direct", 2, [(Q(5, 6), Q(5, 12)), (Q(3, 4), Q(9, 10)), (Q(8, 15), Q(4, 5))])
@@ -487,16 +487,16 @@ def _(a, b):
     s = a / b
     return P(f"Бодоорой: ${rat(a)} \\div {rat(b)}$.", f"Work out ${rat(a)} \\div {rat(b)}$.", M(s),
              [(M(a * b), "not-flipped"), (M(1 / s), "flip-wrong"), (M(a - b), "wrong-operation"), (M(s / 2), "arith")],
-             (f"${rat(a)} \\times {rat(1/b)} = {rat(s)}$.",) * 2, ("Хуваагчийн урвуу тоогоор үржүүлнэ.", "Multiply by the reciprocal of the divisor."), [f"Eq({S(a)}/{S(b)}, {S(s)})"])
+             (f"${rat(a)} \\cdot {rat(1/b)} = {rat(s)}$.",) * 2, ("Хуваагчийн урвуу тоогоор үржүүлнэ.", "Multiply by the reciprocal of the divisor."), [f"Eq({S(a)}/{S(b)}, {S(s)})"])
 
 
 @E.kind("direct", 2, [(Q(5, 2), Q(8, 5)), (Q(5, 4), Q(8, 3)), (Q(10, 3), Q(9, 4))])
 def _(a, b):
     s = a * b
     fl = lambda v: v.p // v.q
-    return P(f"Бодоорой: ${mix(a)} \\times {mix(b)}$.", f"Work out ${mix(a)} \\times {mix(b)}$.", M(s),
+    return P(f"Бодоорой: ${mix(a)} \\cdot {mix(b)}$.", f"Work out ${mix(a)} \\cdot {mix(b)}$.", M(s),
              [(M(fl(a) * fl(b) + (a - fl(a)) * (b - fl(b))), "parts-separately"), (M(a + b), "wrong-operation"), (M(fl(a) * fl(b)), "whole-part-lost", ("Зөвхөн бүхэл хэсгүүдийг үржүүлжээ.", "Only the whole parts were multiplied.")), (M(s + 1), "arith")],
-             (f"${imp(a)} \\times {imp(b)} = {mix(s)}$.",) * 2, ("Хоёр холимог тоог бутархай болгоорой.", "Turn both mixed numbers into fractions."), [f"Eq({S(a)}*{S(b)}, {S(s)})"])
+             (f"${imp(a)} \\cdot {imp(b)} = {mix(s)}$.",) * 2, ("Хоёр холимог тоог бутархай болгоорой.", "Turn both mixed numbers into fractions."), [f"Eq({S(a)}*{S(b)}, {S(s)})"])
 
 
 @E.kind("reverse", 2, [(Q(3, 5), 24), (Q(2, 7), 18), (Q(5, 8), 45)])
@@ -504,7 +504,7 @@ def _(f, a):
     v = a / f
     return P(f"Нэг тооны ${rat(f)}$ хэсэг нь ${a}$. Тэр тоог олоорой.", f"${rat(f)}$ of a number is ${a}$. Find the number.", M(v),
              [(M(Q(a, f.p)), "one-part-only", (f"Энэ нь ${F(1, f.q)}$ хэсэг. Бүхэлд ийм ${f.q}$ хэсэг бий.", f"That is ${F(1, f.q)}$ of it. The whole has ${f.q}$ such parts.")), (M(a * f), "wrong-operation", (f"${a}$ нь бүхэл биш, хэсэг нь.", f"${a}$ is the part, not the whole.")), (M(a * f.q), "missed-step", (f"${f.p}$-т хуваах үлджээ.".replace(f"${f.p}$-т", W(f.p, "dat")), f"It still has to be divided by ${f.p}$.")), (M(v - a), "other-part")],
-             (f"${F(1, f.q)}$ хэсэг нь ${a} \\div {f.p} = {a//f.p}$. Бүхэл нь ${a//f.p} \\times {f.q} = {v}$.", f"${F(1, f.q)}$ of it is ${a} \\div {f.p} = {a//f.p}$. The whole is ${a//f.p} \\times {f.q} = {v}$."),
+             (f"${F(1, f.q)}$ хэсэг нь ${a} \\div {f.p} = {a//f.p}$. Бүхэл нь ${a//f.p} \\cdot {f.q} = {v}$.", f"${F(1, f.q)}$ of it is ${a} \\div {f.p} = {a//f.p}$. The whole is ${a//f.p} \\cdot {f.q} = {v}$."),
              (f"${F(1, f.q)}$ хэсэг нь хэд вэ?", f"How much is ${F(1, f.q)}$ of it?"), [f"Eq({S(f)}*{v}, {a})"])
 
 
@@ -516,7 +516,7 @@ def _(s, h):
     fig = geo_fig({"p": (0, 0), "q": (w * k, 0), "r": (w * k, float(h) * k), "s": (0, float(h) * k)}, [seg("p", "q", "x"), seg("q", "r", txt(h)), seg("r", "s"), seg("s", "p"), ang("p", "q", "s"), ang("q", "p", "r"), ang("r", "q", "s"), ang("s", "p", "r")], height=150)
     return P(f"Тэгш өнцөгтийн талбай ${mix(s)}$ м², нэг тал нь зурагт метрээр өгөгдсөн. $x$ тал хэдэн метр вэ?", f"The rectangle has area ${mix(s)}$ m². One side is given in metres. How many metres is side $x$?", M(x),
              [(M(s * h), "wrong-operation", ("Үржүүлэхгүй, талбайг талд нь хуваана.", "Do not multiply. Divide the area by the side.")), (M(abs(s - h)), "wrong-operation", ("Хасах биш, хуваана.", "Divide, do not subtract.")), (M(1 / x), "upside-down", ("Хуваах дарааллыг сольжээ.", "The division was done the wrong way round.")), (M(s / 2 - h if s / 2 > h else x / 2), "arith")],
-             (f"$x = {mix(s)} \\div {mix(h)} = {imp(s)} \\times {rat(1/h)} = {mix(x)}$.",) * 2, ("Талбай нь хоёр талын үржвэр.", "The area is the product of the two sides."), [f"Eq({S(x)}*{S(h)}, {S(s)})"], fig=fig)
+             (f"$x = {mix(s)} \\div {mix(h)} = {imp(s)} \\cdot {rat(1/h)} = {mix(x)}$.",) * 2, ("Талбай нь хоёр талын үржвэр.", "The area is the product of the two sides."), [f"Eq({S(x)}*{S(h)}, {S(s)})"], fig=fig)
 
 
 @E.kind("compare", 2, [(40, Q(3, 8), 36, Q(4, 9)), (30, Q(5, 6), 32, Q(3, 4)), (21, Q(2, 3), 25, Q(3, 5))])
@@ -525,7 +525,7 @@ def _(m, a, n, b):
     hi = max(x, y)
     return P(f"{W(m, 'gen')} ${rat(a)}$ хэсэг, {W(n, 'gen')} ${rat(b)}$ хэсэг хоёрын аль нь их вэ? Их утгыг нь бичээрэй.", f"Which is larger, ${rat(a)}$ of ${m}$ or ${rat(b)}$ of ${n}$? Write the larger value.", f"${hi}$",
              [(f"${min(x, y)}$", "wrong-choice", ("Энэ нь бага утга.", "That is the smaller value.")), (f"${abs(x-y)}$", "wrong-operation", ("Энэ нь хоёр утгын ялгавар.", "That is the difference of the two values.")), (f"${m - x if x == hi else n - y}$", "other-part"), (f"${x + y}$", "wrong-operation", ("Энэ нь хоёр утгын нийлбэр.", "That is the sum of the two values."))],
-             (f"${m} \\times {rat(a)} = {x}$, ${n} \\times {rat(b)} = {y}$. Их нь ${hi}$.", f"${m} \\times {rat(a)} = {x}$ and ${n} \\times {rat(b)} = {y}$. The larger is ${hi}$."),
+             (f"${m} \\cdot {rat(a)} = {x}$, ${n} \\cdot {rat(b)} = {y}$. Их нь ${hi}$.", f"${m} \\cdot {rat(a)} = {x}$ and ${n} \\cdot {rat(b)} = {y}$. The larger is ${hi}$."),
              ("Тооны хэсгийг олохдоо тоог бутархайгаар үржүүлнэ.", "To find a part of a number, multiply the number by the fraction."), [f"Eq(Max({m}*{S(a)}, {n}*{S(b)}), {hi})"])
 
 
@@ -542,7 +542,7 @@ def _(t, b):
     u = lambda v: U(v, "лонх", "bottles")
     return P(f"${mix(t)}$ л айргийг ${rat(b)}$ литрийн лонхонд дүүргэж савлав. Хэдэн лонх дүүрэх вэ?", f"${mix(t)}$ L of airag is poured into bottles of ${rat(b)}$ L. How many bottles are filled?", u(n),
              [(u(t * b), "wrong-operation", ("Хуваахын оронд үржүүлжээ.", "Multiplied instead of dividing.")), (u(t - b), "wrong-operation", ("Энэ нь нэг лонх дүүргэсний дараа үлдэх литр.", "That is the number of litres left after one bottle.")), (u(n - 1), "one-step-off"), (u(n + 2), "arith")],
-             (f"${imp(t)} \\div {rat(b)} = {imp(t)} \\times {rat(1/b)} = {n}$ лонх.", f"${imp(t)} \\div {rat(b)} = {imp(t)} \\times {rat(1/b)} = {n}$ bottles."), ("Нийт айрагт нэг лонхны хэмжээ хэдэн удаа багтах вэ?", "How many times does one bottle fit into the whole amount?"), [f"Eq({n}*{S(b)}, {S(t)})"])
+             (f"${imp(t)} \\div {rat(b)} = {imp(t)} \\cdot {rat(1/b)} = {n}$ лонх.", f"${imp(t)} \\div {rat(b)} = {imp(t)} \\cdot {rat(1/b)} = {n}$ bottles."), ("Нийт айрагт нэг лонхны хэмжээ хэдэн удаа багтах вэ?", "How many times does one bottle fit into the whole amount?"), [f"Eq({n}*{S(b)}, {S(t)})"])
 
 
 @G_.kind("multi-step", 2, [(Q(7, 2), 3, Q(3, 4)), (Q(5), 4, Q(2, 3)), (Q(17, 4), 5, Q(1, 2))])
@@ -551,7 +551,7 @@ def _(t, n, b):
     u = lambda v: U(v, "кг", "kg")
     return P(f"Эмээ ${mix(t)}$ кг гурилтай байв. Нэг талханд ${rat(b)}$ кг гурил ордог. ${n}$ талх барьсны дараа хэдэн кг гурил үлдэх вэ?", f"Grandmother has ${mix(t)}$ kg of flour. One loaf takes ${rat(b)}$ kg. How much flour is left after she bakes ${n}$ loaves?", u(x),
              [(u(n * b), "missed-step", ("Энэ нь хэрэглэсэн гурил.", "That is the flour used.")), (u(t - b), "missed-one", ("Зөвхөн нэг талхных нь гурилыг хасжээ.", "Only the flour for one loaf was taken away.")), (u(x + b), "one-step-off"), (u(t + n * b), "wrong-operation")],
-             (f"${n} \\times {rat(b)} = {mix(n*b)}$, ${mix(t)} - {mix(n*b)} = {mix(x)}$ кг.", f"${n} \\times {rat(b)} = {mix(n*b)}$ and ${mix(t)} - {mix(n*b)} = {mix(x)}$ kg."), (f"${n}$ талханд нийт хэдэн кг гурил орох вэ?", f"How much flour do ${n}$ loaves take?"), [f"Eq({S(t)} - {n}*{S(b)}, {S(x)})"])
+             (f"${n} \\cdot {rat(b)} = {mix(n*b)}$, ${mix(t)} - {mix(n*b)} = {mix(x)}$ кг.", f"${n} \\cdot {rat(b)} = {mix(n*b)}$ and ${mix(t)} - {mix(n*b)} = {mix(x)}$ kg."), (f"${n}$ талханд нийт хэдэн кг гурил орох вэ?", f"How much flour do ${n}$ loaves take?"), [f"Eq({S(t)} - {n}*{S(b)}, {S(x)})"])
 
 
 ANIM = [("Хонь", "Sheep"), ("Ямаа", "Goats"), ("Үхэр", "Cattle"), ("Адуу", "Horses")]
@@ -575,7 +575,7 @@ def _(n, a, b):
     u = lambda v: U(v, "хуудас", "pages")
     return P(f"Ном ${n}$ хуудастай. Анужин эхний өдөр номын ${rat(a)}$ хэсгийг, маргааш нь үлдсэн хуудасны ${rat(b)}$ хэсгийг уншжээ. Одоо хэдэн хуудас үлдсэн бэ?", f"A book has ${n}$ pages. Anujin read ${rat(a)}$ of the book on the first day and ${rat(b)}$ of the remaining pages on the next day. How many pages are left?", u(x),
              [(u(n - n * a - n * b), "wrong-base", ("Хоёр дахь өдрийн хэсгийг бүх номоос биш, үлдсэн хуудаснаас авна.", "The second fraction is of the pages left, not of the whole book.")), (u(r * b), "missed-step", ("Энэ нь хоёр дахь өдөр уншсан хуудас.", "That is what was read on the second day.")), (u(r), "missed-step", ("Энэ нь эхний өдрийн дараа үлдсэн хуудас.", "That is what was left after the first day.")), (u(n * a + r * b), "other-part")],
-             (f"Эхний өдрийн дараа ${n} - {n*a} = {r}$ хуудас үлдэв. ${r} \\times {rat(b)} = {r*b}$, ${r} - {r*b} = {x}$.", f"After the first day ${n} - {n*a} = {r}$ pages are left. ${r} \\times {rat(b)} = {r*b}$ and ${r} - {r*b} = {x}$."), ("Эхний өдрийн дараа хэдэн хуудас үлдсэн бэ?", "How many pages were left after the first day?"), [f"Eq(({n} - {n}*{S(a)})*(1 - {S(b)}), {x})"])
+             (f"Эхний өдрийн дараа ${n} - {n*a} = {r}$ хуудас үлдэв. ${r} \\cdot {rat(b)} = {r*b}$, ${r} - {r*b} = {x}$.", f"After the first day ${n} - {n*a} = {r}$ pages are left. ${r} \\cdot {rat(b)} = {r*b}$ and ${r} - {r*b} = {x}$."), ("Эхний өдрийн дараа хэдэн хуудас үлдсэн бэ?", "How many pages were left after the first day?"), [f"Eq(({n} - {n}*{S(a)})*(1 - {S(b)}), {x})"])
 
 
 @G_.kind("reverse", 3, [(Q(2, 5), 18000), (Q(3, 8), 25000), (Q(4, 7), 9000)])
@@ -583,7 +583,7 @@ def _(f, l):
     v = l / (1 - f)
     return P(f"Тэмүүлэн мөнгөнийхөө ${rat(f)}$ хэсгээр ном авахад ${big(l)}$ төгрөг үлджээ. Тэр анх хэдэн төгрөгтэй байсан бэ?", f"Temuulen spent ${rat(f)}$ of his money on a book and had ${big(l)}$ tugriks left. How much did he have at first?", T(v),
              [(T(l / f), "wrong-base", (f"Үлдсэн мөнгө нь ${rat(f)}$ биш, ${rat(1-f)}$ хэсэг.", f"The money left is ${rat(1-f)}$ of it, not ${rat(f)}$.")), (T(v - l), "other-part", ("Энэ нь номын үнэ.", "That is the price of the book.")), (T(l + l * f), "wrong-base", ("Бутархайг үлдсэн мөнгөнөөс биш, анхны мөнгөнөөс авна.", "The fraction is of the money at first, not of what is left.")), (T(l * (1 - f)), "wrong-operation"), (T(v + 1000), "arith")],
-             (f"Үлдсэн нь $1 - {rat(f)} = {rat(1-f)}$ хэсэг. ${F(1, f.q)}$ хэсэг нь ${big(l)} \\div {(1-f).p} = {big(l/(1-f).p)}$, анх ${big(l/(1-f).p)} \\times {f.q} = {big(v)}$ төгрөг.", f"What is left is $1 - {rat(f)} = {rat(1-f)}$. ${F(1, f.q)}$ of it is ${big(l)} \\div {(1-f).p} = {big(l/(1-f).p)}$, so he had ${big(l/(1-f).p)} \\times {f.q} = {big(v)}$ tugriks."),
+             (f"Үлдсэн нь $1 - {rat(f)} = {rat(1-f)}$ хэсэг. ${F(1, f.q)}$ хэсэг нь ${big(l)} \\div {(1-f).p} = {big(l/(1-f).p)}$, анх ${big(l/(1-f).p)} \\cdot {f.q} = {big(v)}$ төгрөг.", f"What is left is $1 - {rat(f)} = {rat(1-f)}$. ${F(1, f.q)}$ of it is ${big(l)} \\div {(1-f).p} = {big(l/(1-f).p)}$, so he had ${big(l/(1-f).p)} \\cdot {f.q} = {big(v)}$ tugriks."),
              ("Үлдсэн мөнгө нь нийт мөнгөний хэдий хэсэг вэ?", "What fraction of all the money is left?"), [f"Eq({v} - {v}*{S(f)}, {l})"])
 
 
@@ -599,7 +599,7 @@ def _(p, q, vs, i):
     nm = [("гурил", "flour"), ("мах", "meat"), ("сонгино", "onion")][i]
     return P(f"${p}$ хүний буузны орцыг өгөв.{tb(0)}${q}$ хүнд ижил буузыг хийхэд хэдэн кг {nm[0]} хэрэгтэй вэ?", f"These are the ingredients of buuz for ${p}$ people.{tb(1)}How many kilograms of {nm[1]} are needed to make the same buuz for ${q}$ people?", u(x),
              [(u(a * q), "missed-step", (f"Өгсөн хэмжээ нэг хүнийх биш, ${p}$ хүнийх.", f"The amount given is for ${p}$ people, not for one.")), (u(a * p / q), "upside-down", ("Хүний тоог урвуу харьцуулжээ.", "The numbers of people were compared the wrong way round.")), (u(a / p), "missed-step", ("Энэ нь нэг хүнд ногдох хэмжээ.", "That is the amount for one person.")), (u(a + abs(q - p)), "wrong-operation")],
-             (f"Нэг хүнд ${rat(a)} \\div {p} = {rat(a/p)}$ кг. ${q}$ хүнд ${rat(a/p)} \\times {q} = {mix(x)}$ кг.", f"One person: ${rat(a)} \\div {p} = {rat(a/p)}$ kg. For ${q}$ people: ${rat(a/p)} \\times {q} = {mix(x)}$ kg."), ("Нэг хүнд хэдэн кг ногдох вэ?", "How much is needed for one person?"), [f"Eq({S(a)}/{p}*{q}, {S(x)})"])
+             (f"Нэг хүнд ${rat(a)} \\div {p} = {rat(a/p)}$ кг. ${q}$ хүнд ${rat(a/p)} \\cdot {q} = {mix(x)}$ кг.", f"One person: ${rat(a)} \\div {p} = {rat(a/p)}$ kg. For ${q}$ people: ${rat(a/p)} \\cdot {q} = {mix(x)}$ kg."), ("Нэг хүнд хэдэн кг ногдох вэ?", "How much is needed for one person?"), [f"Eq({S(a)}/{p}*{q}, {S(x)})"])
 
 
 @G_.kind("multi-step", 3, [(5, Q(3, 4)), (4, Q(3, 5)), (7, Q(5, 6))])
@@ -610,7 +610,7 @@ def _(t, b):
     u = lambda v: U(v, "м", "m")
     return P(f"${t}$ м туузнаас ${rat(b)}$ м урттай хэсгүүдийг аль болох олныг хайчлав. Хэдэн метр тууз илүүдэх вэ?", f"As many pieces of ${rat(b)}$ m as possible are cut from a ${t}$ m ribbon. How many metres of ribbon are left over?", u(x),
              [(u(qn - n), "wrong-base", (f"Энэ нь нэг хэсгийн уртын бутархай. Метрээр олохдоо ${rat(b)}$-ээр үржүүлнэ.".replace(f"${rat(b)}$-ээр", WF(b, "ins")), f"That is a fraction of one piece. Multiply it by ${rat(b)}$ to get metres.")), (u(b - x), "other-part", ("Энэ нь дахин нэг хэсэг гаргахад дутах урт.", "That is what is missing for one more piece.")), (u(t - b), "missed-step"), (u(x / 2), "arith")],
-             (f"${t} \\div {rat(b)} = {mix(qn)}$, бүтэн ${n}$ хэсэг гарна. ${n} \\times {rat(b)} = {mix(n*b)}$, ${t} - {mix(n*b)} = {rat(x)}$ м.", f"${t} \\div {rat(b)} = {mix(qn)}$, so there are ${n}$ full pieces. ${n} \\times {rat(b)} = {mix(n*b)}$ and ${t} - {mix(n*b)} = {rat(x)}$ m."), ("Эхлээд бүтэн хэдэн хэсэг гарахыг олоорой.", "First find how many full pieces there are."), [f"Eq({n}*{S(b)} + {S(x)}, {t})", f"{S(x)} < {S(b)}"])
+             (f"${t} \\div {rat(b)} = {mix(qn)}$, бүтэн ${n}$ хэсэг гарна. ${n} \\cdot {rat(b)} = {mix(n*b)}$, ${t} - {mix(n*b)} = {rat(x)}$ м.", f"${t} \\div {rat(b)} = {mix(qn)}$, so there are ${n}$ full pieces. ${n} \\cdot {rat(b)} = {mix(n*b)}$ and ${t} - {mix(n*b)} = {rat(x)}$ m."), ("Эхлээд бүтэн хэдэн хэсэг гарахыг олоорой.", "First find how many full pieces there are."), [f"Eq({n}*{S(b)} + {S(x)}, {t})", f"{S(x)} < {S(b)}"])
 
 
 # ---------------------------------------------------------------- G
@@ -663,9 +663,9 @@ def _(cut, i):
 @G.kind("find-the-mistake", 2, [(Q(3, 4), Q(2, 3)), (Q(5, 6), Q(1, 2)), (Q(4, 9), Q(2, 5))])
 def _(a, b):
     s, w = a / b, b / a
-    return P(f"Сүхээ ${rat(a)} \\div {rat(b)} = {rat(1/a)} \\times {rat(b)} = {rat(w)}$ гэж бодов. Алдааг нь олоод зөв хариуг холимог тоогоор бичээрэй.", f"Sukhee wrote ${rat(a)} \\div {rat(b)} = {rat(1/a)} \\times {rat(b)} = {rat(w)}$. Find the mistake and write the right answer as a mixed number.", M(s),
+    return P(f"Сүхээ ${rat(a)} \\div {rat(b)} = {rat(1/a)} \\cdot {rat(b)} = {rat(w)}$ гэж бодов. Алдааг нь олоод зөв хариуг холимог тоогоор бичээрэй.", f"Sukhee wrote ${rat(a)} \\div {rat(b)} = {rat(1/a)} \\cdot {rat(b)} = {rat(w)}$. Find the mistake and write the right answer as a mixed number.", M(s),
              [(M(w), "flip-wrong"), (M(a * b), "not-flipped"), (M(1 / (a * b)), "flip-wrong"), (M(s + 1), "wrong-whole")],
-             (f"Хуваагдагчийг урвуулсан нь буруу. ${rat(a)} \\times {rat(1/b)} = {imp(s)} = {mix(s)}$.", f"The first fraction was flipped by mistake. ${rat(a)} \\times {rat(1/b)} = {imp(s)} = {mix(s)}$."), ("Аль бутархайг урвуулсан байна вэ?", "Which fraction was flipped?"), [f"Eq({S(a)}/{S(b)}, {S(s)})", f"Ne({S(w)}, {S(s)})"])
+             (f"Хуваагдагчийг урвуулсан нь буруу. ${rat(a)} \\cdot {rat(1/b)} = {imp(s)} = {mix(s)}$.", f"The first fraction was flipped by mistake. ${rat(a)} \\cdot {rat(1/b)} = {imp(s)} = {mix(s)}$."), ("Аль бутархайг урвуулсан байна вэ?", "Which fraction was flipped?"), [f"Eq({S(a)}/{S(b)}, {S(s)})", f"Ne({S(w)}, {S(s)})"])
 
 
 @G.kind("find-the-mistake", 2, [(5, 1, 2, 3, 4), (7, 1, 3, 5, 6), (4, 2, 1, 4, 5)])
@@ -682,14 +682,14 @@ def _(a, b):
     fl = lambda v: v.p // v.q
     s = a * b
     w = fl(a) * fl(b) + (a - fl(a)) * (b - fl(b))
-    return P(f"Дорж ${mix(a)} \\times {mix(b)} = {mix(w)}$ гэж бодов. Бүхэл хэсгүүдийг, бутархай хэсгүүдийг тус тусад нь үржүүлжээ. Зөв үржвэрийг холимог тоогоор бичээрэй.", f"Dorj wrote ${mix(a)} \\times {mix(b)} = {mix(w)}$. He multiplied the whole parts and the fraction parts separately. Write the right product as a mixed number.", M(s),
+    return P(f"Дорж ${mix(a)} \\cdot {mix(b)} = {mix(w)}$ гэж бодов. Бүхэл хэсгүүдийг, бутархай хэсгүүдийг тус тусад нь үржүүлжээ. Зөв үржвэрийг холимог тоогоор бичээрэй.", f"Dorj wrote ${mix(a)} \\cdot {mix(b)} = {mix(w)}$. He multiplied the whole parts and the fraction parts separately. Write the right product as a mixed number.", M(s),
              [(M(w), "parts-separately"), (M(fl(a) * fl(b) + (a - fl(a)) + (b - fl(b))), "parts-separately"), (M(a + b), "wrong-operation"), (M(s + 1), "wrong-whole")],
-             (f"${imp(a)} \\times {imp(b)} = {imp(s)} = {mix(s)}$.",) * 2, ("Холимог тоонуудыг бутархай болгоорой.", "Turn the mixed numbers into fractions."), [f"Eq({S(a)}*{S(b)}, {S(s)})", f"Ne({S(w)}, {S(s)})"])
+             (f"${imp(a)} \\cdot {imp(b)} = {imp(s)} = {mix(s)}$.",) * 2, ("Холимог тоонуудыг бутархай болгоорой.", "Turn the mixed numbers into fractions."), [f"Eq({S(a)}*{S(b)}, {S(s)})", f"Ne({S(w)}, {S(s)})"])
 
 
 @G.kind("find-the-mistake", 3, [(("\\frac{2}{3} + \\frac{1}{5} = \\frac{2}{15} + \\frac{1}{15}", "= \\frac{3}{15}", "= \\frac{1}{5}"), 1, ("Хуваарийг солиход хүртвэр ч өөрчлөгдөнө: $\\frac{2}{3} = \\frac{10}{15}$, $\\frac{1}{5} = \\frac{3}{15}$. Зөв хариу $\\frac{13}{15}$.", "When the bottom changes, so does the top: $\\frac{2}{3} = \\frac{10}{15}$ and $\\frac{1}{5} = \\frac{3}{15}$. The right answer is $\\frac{13}{15}$."), ("Ne(Rational(2,3) + Rational(1,5), Rational(3,15))", "Eq(Rational(2,15) + Rational(1,15), Rational(3,15))", "Eq(Rational(3,15), Rational(1,5))")),
-                                 (("3\\frac{1}{3} \\div \\frac{5}{6} = \\frac{10}{3} \\div \\frac{5}{6}", "= \\frac{10}{3} \\times \\frac{5}{6}", "= \\frac{50}{18}"), 2, ("Хуваагчийг урвуулаагүй байна. Зөв нь $\\frac{10}{3} \\times \\frac{6}{5} = 4$.", "The divisor was not flipped. It should be $\\frac{10}{3} \\times \\frac{6}{5} = 4$."), ("Eq(3 + Rational(1,3), Rational(10,3))", "Ne(Rational(10,3)/Rational(5,6), Rational(10,3)*Rational(5,6))", "Eq(Rational(10,3)*Rational(5,6), Rational(50,18))")),
-                                 (("2\\frac{1}{4} \\times \\frac{2}{3} = \\frac{9}{4} \\times \\frac{2}{3}", "= \\frac{18}{12}", "= \\frac{2}{3}"), 3, ("Хураахдаа хүртвэр, хуваарийг сольжээ. $\\frac{18}{12} = \\frac{3}{2} = 1\\frac{1}{2}$.", "Top and bottom were swapped when simplifying. $\\frac{18}{12} = \\frac{3}{2} = 1\\frac{1}{2}$."), ("Eq(2 + Rational(1,4), Rational(9,4))", "Eq(Rational(9,4)*Rational(2,3), Rational(18,12))", "Ne(Rational(18,12), Rational(2,3))"))])
+                                 (("3\\frac{1}{3} \\div \\frac{5}{6} = \\frac{10}{3} \\div \\frac{5}{6}", "= \\frac{10}{3} \\cdot \\frac{5}{6}", "= \\frac{50}{18}"), 2, ("Хуваагчийг урвуулаагүй байна. Зөв нь $\\frac{10}{3} \\cdot \\frac{6}{5} = 4$.", "The divisor was not flipped. It should be $\\frac{10}{3} \\cdot \\frac{6}{5} = 4$."), ("Eq(3 + Rational(1,3), Rational(10,3))", "Ne(Rational(10,3)/Rational(5,6), Rational(10,3)*Rational(5,6))", "Eq(Rational(10,3)*Rational(5,6), Rational(50,18))")),
+                                 (("2\\frac{1}{4} \\cdot \\frac{2}{3} = \\frac{9}{4} \\cdot \\frac{2}{3}", "= \\frac{18}{12}", "= \\frac{2}{3}"), 3, ("Хураахдаа хүртвэр, хуваарийг сольжээ. $\\frac{18}{12} = \\frac{3}{2} = 1\\frac{1}{2}$.", "Top and bottom were swapped when simplifying. $\\frac{18}{12} = \\frac{3}{2} = 1\\frac{1}{2}$."), ("Eq(2 + Rational(1,4), Rational(9,4))", "Eq(Rational(9,4)*Rational(2,3), Rational(18,12))", "Ne(Rational(18,12), Rational(2,3))"))])
 def _(ls, i, why, ck):
     tb = lambda k: table([("Мөр", "Line")[k], ("Бодолт", "Working")[k]], [[f"${n+1}$", f"${l}$"] for n, l in enumerate(ls)])
     return P(f"Бодолтын аль мөрөнд анхны алдаа гарсан бэ? Мөрийн дугаарыг бичээрэй.{tb(0)}", f"In which line is the first mistake? Write the number of the line.{tb(1)}", f"${i}$",
@@ -703,25 +703,25 @@ H = Part("H", 3, ("Холимог бодлого", "Mixed problems"),
          ("Алхам бүрийн хариуг хурааж яваарай.", "Simplify after every step."))
 
 
-@H.kind("multi-step", 2, [(Q(1, 3), "+", Q(3, 5), "\\times", Q(5, 6)), (Q(5, 6), "-", Q(1, 2), "\\times", Q(1, 3)), (Q(7, 8), "-", Q(1, 6), "\\div", Q(2, 3))])
+@H.kind("multi-step", 2, [(Q(1, 3), "+", Q(3, 5), "\\cdot", Q(5, 6)), (Q(5, 6), "-", Q(1, 2), "\\cdot", Q(1, 3)), (Q(7, 8), "-", Q(1, 6), "\\div", Q(2, 3))])
 def _(a, p, b, m, c):
-    t = b * c if m == "\\times" else b / c
+    t = b * c if m == "\\cdot" else b / c
     ad = lambda x, y: x + y if p == "+" else x - y
     s = ad(a, t)
-    o = ad(a, b) * c if m == "\\times" else ad(a, b) / c
+    o = ad(a, b) * c if m == "\\cdot" else ad(a, b) / c
     return P(f"Бодоорой: ${rat(a)} {p} {rat(b)} {m} {rat(c)}$.", f"Work out ${rat(a)} {p} {rat(b)} {m} {rat(c)}$.", M(s),
              [(M(o), "order-of-operations"), (M(t), "missed-step"), (M(a + t if p == "-" else a * t), "wrong-operation"), (M(s / 2), "arith")],
-             (f"${rat(b)} {m} {rat(c)} = {rat(t)}$, ${rat(a)} {p} {rat(t)} = {rat(s)}$.",) * 2, ("Аль үйлдлийг түрүүлж хийх вэ?", "Which operation comes first?"), [f"Eq({S(a)} {p} {S(b)}{'*' if m[1] == 't' else '/'}{S(c)}, {S(s)})"])
+             (f"${rat(b)} {m} {rat(c)} = {rat(t)}$, ${rat(a)} {p} {rat(t)} = {rat(s)}$.",) * 2, ("Аль үйлдлийг түрүүлж хийх вэ?", "Which operation comes first?"), [f"Eq({S(a)} {p} {S(b)}{'*' if m[1] == 'c' else '/'}{S(c)}, {S(s)})"])
 
 
-@H.kind("multi-step", 2, [(Q(3, 4), "-", Q(1, 3), "\\div", Q(5, 6)), (Q(1, 2), "+", Q(2, 5), "\\times", Q(5, 6)), (Q(5, 6), "-", Q(1, 4), "\\div", Q(7, 8))])
+@H.kind("multi-step", 2, [(Q(3, 4), "-", Q(1, 3), "\\div", Q(5, 6)), (Q(1, 2), "+", Q(2, 5), "\\cdot", Q(5, 6)), (Q(5, 6), "-", Q(1, 4), "\\div", Q(7, 8))])
 def _(a, p, b, m, c):
     d = a + b if p == "+" else a - b
-    s = d * c if m == "\\times" else d / c
-    o = b * c if m == "\\times" else b / c
+    s = d * c if m == "\\cdot" else d / c
+    o = b * c if m == "\\cdot" else b / c
     return P(f"Бодоорой: $\\left({rat(a)} {p} {rat(b)}\\right) {m} {rat(c)}$.", f"Work out $\\left({rat(a)} {p} {rat(b)}\\right) {m} {rat(c)}$.", M(s),
-             [(M(a + o if p == "+" else a - o), "order-of-operations", ("Хаалт доторхыг түрүүлж бодно.", "Work out the bracket first.")), (M(d / c if m == "\\times" else d * c), "not-flipped" if m == "\\div" else "flip-wrong"), (M(d), "missed-step"), (M(s * 2), "arith")],
-             (f"${rat(a)} {p} {rat(b)} = {rat(d)}$, ${rat(d)} {m} {rat(c)} = {rat(s)}$.",) * 2, ("Хаалт доторхыг эхлээд бодоорой.", "Start with the bracket."), [f"Eq(({S(a)} {p} {S(b)}){'*' if m[1] == 't' else '/'}{S(c)}, {S(s)})"])
+             [(M(a + o if p == "+" else a - o), "order-of-operations", ("Хаалт доторхыг түрүүлж бодно.", "Work out the bracket first.")), (M(d / c if m == "\\cdot" else d * c), "not-flipped" if m == "\\div" else "flip-wrong"), (M(d), "missed-step"), (M(s * 2), "arith")],
+             (f"${rat(a)} {p} {rat(b)} = {rat(d)}$, ${rat(d)} {m} {rat(c)} = {rat(s)}$.",) * 2, ("Хаалт доторхыг эхлээд бодоорой.", "Start with the bracket."), [f"Eq(({S(a)} {p} {S(b)}){'*' if m[1] == 'c' else '/'}{S(c)}, {S(s)})"])
 
 
 @H.kind("figure", 2, [(1,), (2,), (3,)])
@@ -755,7 +755,7 @@ def _(a, b):
     s = a * (1 - b)
     return P(f"Ангийн ${rat(a)}$ хэсэг нь охид. Охидын ${rat(b)}$ хэсэг нь нүдний шил зүүдэг. Шил зүүдэггүй охид ангийн хэдий хэсэг вэ?", f"${rat(a)}$ of a class are girls. ${rat(b)}$ of the girls wear glasses. What fraction of the class are girls without glasses?", M(s),
              [(M(a * b), "other-part", ("Энэ нь шил зүүдэг охид.", "Those are the girls with glasses.")), (M(a - b), "wrong-base", ("Хоёр дахь бутархай ангийн биш, охидын хэсэг.", "The second fraction is of the girls, not of the class.")), (M(1 - b), "wrong-base", ("Энэ нь ангийн биш, охидын хэсэг.", "That is a fraction of the girls, not of the class.")), (M(1 - a * b), "other-part")],
-             (f"Охидын $1 - {rat(b)} = {rat(1-b)}$ хэсэг нь шилгүй. ${rat(a)} \\times {rat(1-b)} = {rat(s)}$.", f"$1 - {rat(b)} = {rat(1-b)}$ of the girls have no glasses. ${rat(a)} \\times {rat(1-b)} = {rat(s)}$."), ("Охидын хэдий хэсэг нь шил зүүдэггүй вэ?", "What fraction of the girls do not wear glasses?"), [f"Eq({S(a)} - {S(a)}*{S(b)}, {S(s)})"])
+             (f"Охидын $1 - {rat(b)} = {rat(1-b)}$ хэсэг нь шилгүй. ${rat(a)} \\cdot {rat(1-b)} = {rat(s)}$.", f"$1 - {rat(b)} = {rat(1-b)}$ of the girls have no glasses. ${rat(a)} \\cdot {rat(1-b)} = {rat(s)}$."), ("Охидын хэдий хэсэг нь шил зүүдэггүй вэ?", "What fraction of the girls do not wear glasses?"), [f"Eq({S(a)} - {S(a)}*{S(b)}, {S(s)})"])
 
 
 @H.kind("reverse", 3, [(Q(2, 3), Q(1, 3), 1, Q(3, 4)), (Q(3, 5), Q(1, 4), -1, Q(5, 6)), (Q(4, 9), Q(1, 12), 1, Q(3, 2))])
@@ -769,7 +769,7 @@ def _(k, c, g, x):
 
 
 @H.kind("explain", 3, [("Тоог хуваахад хариу нь тэр тооноос үргэлж бага гардаг", "Dividing a number always gives something smaller than the number", 0, "3 \\div \\frac{1}{2} = 6", "3/Rational(1,2) > 3"),
-                       ("Нэгээс бага хоёр бутархайг үржүүлэхэд хариу хоёулангаас нь үргэлж бага гардаг", "When two fractions less than one are multiplied, the result is always less than both", 1, "\\frac{1}{2} \\times \\frac{2}{3} = \\frac{1}{3}", "Rational(1,2)*Rational(2,3) < Min(Rational(1,2), Rational(2,3))"),
+                       ("Нэгээс бага хоёр бутархайг үржүүлэхэд хариу хоёулангаас нь үргэлж бага гардаг", "When two fractions less than one are multiplied, the result is always less than both", 1, "\\frac{1}{2} \\cdot \\frac{2}{3} = \\frac{1}{3}", "Rational(1,2)*Rational(2,3) < Min(Rational(1,2), Rational(2,3))"),
                        ("Хуваарь нь том бутархай үргэлж бага байдаг", "The fraction with the larger denominator is always the smaller one", 0, "\\frac{5}{6} > \\frac{1}{2}", "Rational(5,6) > Rational(1,2)")])
 def _(mn, en, yes, ex, ck):
     y, n = ("Тийм", "Yes"), ("Үгүй", "No")
@@ -820,7 +820,7 @@ def _(a, b):
 @X.kind("multi-step", 5, [(6,), (8,), (10,)])
 def _(n):
     v = Q(n, n + 1)
-    f = lambda k: f"\\frac{{1}}{{{k} \\times {k+1}}}"
+    f = lambda k: f"\\frac{{1}}{{{k} \\cdot {k+1}}}"
     e = f"{f(1)} + {f(2)} + {f(3)} + \\ldots + {f(n)}"
     return P(f"Эхлээд хоёр, гурав, дөрвөн нэмэгдэхүүний нийлбэрийг олж, зүй тогтлыг хараарай. Дараа нь бүх нийлбэрийг бичээрэй: ${e}$.", f"First find the sum of two, three and four terms and look for a pattern. Then write the whole sum: ${e}$.", M(v),
              [(M(Q(n - 1, n)), "one-step-off"), (M(Q(n + 1, n + 2)), "one-step-off"), (M(Q(n, n * (n + 1))), "tops-and-bottoms"), (M(Q(1, n + 1)), "other-part")],
