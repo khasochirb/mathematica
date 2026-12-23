@@ -1868,10 +1868,12 @@ def build2_solve_cos():
                 "$x = %d°$ and $x = %d°$" % ((180 - p) % 360, q),
                 "there is no solution",
                 "every $x$ in the interval"]
-        wrongs, seen = [], {correct}
+        # (named `taken`, not `seen`: reusing the outer name reset the
+        # duplicate guard above and repeated three variants)
+        wrongs, taken = [], {correct}
         for w in pool:
-            if w not in seen:
-                seen.add(w)
+            if w not in taken:
+                taken.add(w)
                 wrongs.append(w)
             if len(wrongs) == 3:
                 break

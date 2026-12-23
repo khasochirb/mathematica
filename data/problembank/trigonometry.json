@@ -8775,7 +8775,7 @@
       "variants": [
         {
           "id": "TRIG-tasym-v01",
-          "statement": "How many degrees apart are consecutive vertical asymptotes of $y = \\tan(1x)$?",
+          "statement": "How many degrees apart are consecutive vertical asymptotes of $y = \\tan(x)$?",
           "options": [
             "$180$",
             "$360$",
@@ -10031,54 +10031,6 @@
           "check": [
             "Eq(cos(rad(180)), -1)",
             "Eq(cos(rad(180)), -1)"
-          ]
-        },
-        {
-          "id": "TRIG-scos-v10",
-          "statement": "Solve $\\cos x = \\frac{1}{2}$ for $0° \\le x < 360°$.",
-          "options": [
-            "$x = 60°$ only",
-            "$x = 60°$ and $x = 300°$",
-            "$x = 60°$ and $x = 240°$",
-            "$x = 150°$ and $x = 30°$"
-          ],
-          "correctIndex": 1,
-          "explanation": "Cosine is the $x$-coordinate on the unit circle, and it takes each value strictly between $-1$ and $1$ twice per turn — once above the axis and once below, symmetric about $0°$. Here that gives $x = 60°$ and $x = 300°$. At $\\pm 1$ the two solutions collide into one.",
-          "check": [
-            "Eq(cos(rad(60)), Rational(1,2))",
-            "Eq(cos(rad(300)), Rational(1,2))"
-          ]
-        },
-        {
-          "id": "TRIG-scos-v11",
-          "statement": "Solve $\\cos x = -\\frac{1}{2}$ for $0° \\le x < 360°$.",
-          "options": [
-            "$x = 120°$ only",
-            "$x = 120°$ and $x = 300°$",
-            "$x = 120°$ and $x = 240°$",
-            "$x = 210°$ and $x = 330°$"
-          ],
-          "correctIndex": 2,
-          "explanation": "Cosine is the $x$-coordinate on the unit circle, and it takes each value strictly between $-1$ and $1$ twice per turn — once above the axis and once below, symmetric about $0°$. Here that gives $x = 120°$ and $x = 240°$. At $\\pm 1$ the two solutions collide into one.",
-          "check": [
-            "Eq(cos(rad(120)), -Rational(1,2))",
-            "Eq(cos(rad(240)), -Rational(1,2))"
-          ]
-        },
-        {
-          "id": "TRIG-scos-v12",
-          "statement": "Solve $\\cos x = \\frac{\\sqrt{3}}{2}$ for $0° \\le x < 360°$.",
-          "options": [
-            "$x = 30°$ only",
-            "$x = 30°$ and $x = 210°$",
-            "$x = 120°$ and $x = 60°$",
-            "$x = 30°$ and $x = 330°$"
-          ],
-          "correctIndex": 3,
-          "explanation": "Cosine is the $x$-coordinate on the unit circle, and it takes each value strictly between $-1$ and $1$ twice per turn — once above the axis and once below, symmetric about $0°$. Here that gives $x = 30°$ and $x = 330°$. At $\\pm 1$ the two solutions collide into one.",
-          "check": [
-            "Eq(cos(rad(30)), sqrt(3)/2)",
-            "Eq(cos(rad(330)), sqrt(3)/2)"
           ]
         }
       ]

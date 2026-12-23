@@ -199,10 +199,10 @@ def g_rearrange_repeated():
 def g_build_and_evaluate():
     """LEVEL 3 — build the expression from the situation, then evaluate it."""
     ctx = [
-        ("a taxi", "a flag-fall of", "dollars and", "dollars per kilometre", "kilometres"),
-        ("a printer", "a setup fee of", "dollars and", "dollars per page", "pages"),
-        ("a hall", "a booking fee of", "dollars and", "dollars per hour", "hours"),
-        ("a courier", "a base charge of", "dollars and", "dollars per parcel", "parcels"),
+        ("a taxi", "a flag-fall of", "and", "per kilometre", "kilometres"),
+        ("a printer", "a setup fee of", "and", "per page", "pages"),
+        ("a hall", "a booking fee of", "and", "per hour", "hours"),
+        ("a courier", "a base charge of", "and", "per parcel", "parcels"),
     ]
     raws = []
     for (who, f1, f2, f3, unitname) in ctx:

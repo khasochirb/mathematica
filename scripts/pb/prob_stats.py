@@ -1920,11 +1920,11 @@ def _gen_ev_fair_game():
             (15, 6, 3), (9, 4, 2), (14, 7, 2), (18, 6, 5), (25, 5, 6), (16, 8, 3)]
     for i, (prize, sides, cost) in enumerate(data):
         ev = Fraction(prize, sides) - cost
-        stmt = ("A game costs $%d$ togrog. You roll a fair $%d$-sided die and "
-                "win $%d$ togrog only on a six... on the highest face. What is "
+        stmt = ("A game costs $%d$ tugrik. You roll a fair $%d$-sided die and "
+                "win $%d$ tugrik only on a six... on the highest face. What is "
                 "the expected gain per play?" % (cost, sides, prize)
                 if False else
-                "A game costs $%d$ togrog to play. You win $%d$ togrog if a "
+                "A game costs $%d$ tugrik to play. You win $%d$ tugrik if a "
                 "fair $%d$-sided die shows its highest face, and nothing "
                 "otherwise. What is the expected gain per play?"
                 % (cost, prize, sides))
@@ -1943,7 +1943,7 @@ def _gen_ev_fair_game():
 
 
 def _rs_ev_fair_game(s):
-    m = re.search(r"costs \$(\d+)\$ togrog to play. You win \$(\d+)\$ togrog if a "
+    m = re.search(r"costs \$(\d+)\$ tugrik to play. You win \$(\d+)\$ tugrik if a "
                   r"fair \$(\d+)\$", s)
     cost, prize, sides = (int(m.group(1)), int(m.group(2)), int(m.group(3)))
     return ("frac", Fraction(prize, sides) - cost)

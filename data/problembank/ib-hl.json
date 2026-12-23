@@ -1399,7 +1399,7 @@
         },
         {
           "id": "IBHL-NA3-v16",
-          "statement": "Find the principal argument of $z = \\sqrt{3} + 1i$, where $-\\pi < \\arg z \\le \\pi$.",
+          "statement": "Find the principal argument of $z = \\sqrt{3} + i$, where $-\\pi < \\arg z \\le \\pi$.",
           "options": [
             "$\\frac{\\pi}{3}$",
             "$\\frac{2\\pi}{3}$",
@@ -1414,7 +1414,7 @@
         },
         {
           "id": "IBHL-NA3-v17",
-          "statement": "Find the principal argument of $z = -\\sqrt{3} + 1i$, where $-\\pi < \\arg z \\le \\pi$.",
+          "statement": "Find the principal argument of $z = -\\sqrt{3} + i$, where $-\\pi < \\arg z \\le \\pi$.",
           "options": [
             "$\\frac{5\\pi}{6}$",
             "$\\frac{\\pi}{3}$",
@@ -1429,7 +1429,7 @@
         },
         {
           "id": "IBHL-NA3-v18",
-          "statement": "Find the principal argument of $z = \\sqrt{3} - 1i$, where $-\\pi < \\arg z \\le \\pi$.",
+          "statement": "Find the principal argument of $z = \\sqrt{3} - i$, where $-\\pi < \\arg z \\le \\pi$.",
           "options": [
             "$\\frac{\\pi}{3}$",
             "$-\\frac{\\pi}{6}$",
@@ -1489,7 +1489,7 @@
         },
         {
           "id": "IBHL-NA3-v22",
-          "statement": "Find the principal argument of $z = 2(\\sqrt{3} + 1i)$, where $-\\pi < \\arg z \\le \\pi$.",
+          "statement": "Find the principal argument of $z = 2(\\sqrt{3} + i)$, where $-\\pi < \\arg z \\le \\pi$.",
           "options": [
             "$\\frac{\\pi}{3}$",
             "$\\frac{\\pi}{6}$",
@@ -1504,7 +1504,7 @@
         },
         {
           "id": "IBHL-NA3-v23",
-          "statement": "Find the principal argument of $z = 2(-\\sqrt{3} + 1i)$, where $-\\pi < \\arg z \\le \\pi$.",
+          "statement": "Find the principal argument of $z = 2(-\\sqrt{3} + i)$, where $-\\pi < \\arg z \\le \\pi$.",
           "options": [
             "$\\frac{\\pi}{3}$",
             "$\\frac{2\\pi}{3}$",
@@ -1519,7 +1519,7 @@
         },
         {
           "id": "IBHL-NA3-v24",
-          "statement": "Find the principal argument of $z = 2(\\sqrt{3} - 1i)$, where $-\\pi < \\arg z \\le \\pi$.",
+          "statement": "Find the principal argument of $z = 2(\\sqrt{3} - i)$, where $-\\pi < \\arg z \\le \\pi$.",
           "options": [
             "$\\frac{\\pi}{3}$",
             "$\\frac{2\\pi}{3}$",
@@ -4251,7 +4251,7 @@
             "$-1$"
           ],
           "correctIndex": 0,
-          "explanation": "A factor means $p(1) = 0$: $1 + 1k + 1 = 0$, so $k = -2$. Substituting $x = -1$ instead gives the trap value $0$.",
+          "explanation": "A factor means $p(1) = 0$: $1 + k + 1 = 0$, so $k = -2$. Substituting $x = -1$ instead gives the trap value $0$.",
           "check": [
             "Eq((1)**3 + (-2)*(1) + (1), 0)"
           ]
@@ -4266,7 +4266,7 @@
             "$-2$"
           ],
           "correctIndex": 1,
-          "explanation": "A factor means $p(1) = 0$: $1 + 1k + 2 = 0$, so $k = -3$. Substituting $x = -1$ instead gives the trap value $1$.",
+          "explanation": "A factor means $p(1) = 0$: $1 + k + 2 = 0$, so $k = -3$. Substituting $x = -1$ instead gives the trap value $1$.",
           "check": [
             "Eq((1)**3 + (-3)*(1) + (2), 0)"
           ]
@@ -4281,7 +4281,7 @@
             "$-3$"
           ],
           "correctIndex": 2,
-          "explanation": "A factor means $p(1) = 0$: $1 + 1k + 3 = 0$, so $k = -4$. Substituting $x = -1$ instead gives the trap value $2$.",
+          "explanation": "A factor means $p(1) = 0$: $1 + k + 3 = 0$, so $k = -4$. Substituting $x = -1$ instead gives the trap value $2$.",
           "check": [
             "Eq((1)**3 + (-4)*(1) + (3), 0)"
           ]
@@ -4296,7 +4296,7 @@
             "$1$"
           ],
           "correctIndex": 3,
-          "explanation": "A factor means $p(1) = 0$: $1 + 1k - 2 = 0$, so $k = 1$. Substituting $x = -1$ instead gives the trap value $-3$.",
+          "explanation": "A factor means $p(1) = 0$: $1 + k - 2 = 0$, so $k = 1$. Substituting $x = -1$ instead gives the trap value $-3$.",
           "check": [
             "Eq((1)**3 + (1)*(1) + (-2), 0)"
           ]
@@ -4311,7 +4311,7 @@
             "$-4$"
           ],
           "correctIndex": 0,
-          "explanation": "A factor means $p(1) = 0$: $1 + 1k + 4 = 0$, so $k = -5$. Substituting $x = -1$ instead gives the trap value $3$.",
+          "explanation": "A factor means $p(1) = 0$: $1 + k + 4 = 0$, so $k = -5$. Substituting $x = -1$ instead gives the trap value $3$.",
           "check": [
             "Eq((1)**3 + (-5)*(1) + (4), 0)"
           ]
@@ -4326,7 +4326,7 @@
             "$-5$"
           ],
           "correctIndex": 1,
-          "explanation": "A factor means $p(1) = 0$: $1 + 1k + 5 = 0$, so $k = -6$. Substituting $x = -1$ instead gives the trap value $4$.",
+          "explanation": "A factor means $p(1) = 0$: $1 + k + 5 = 0$, so $k = -6$. Substituting $x = -1$ instead gives the trap value $4$.",
           "check": [
             "Eq((1)**3 + (-6)*(1) + (5), 0)"
           ]
@@ -4341,7 +4341,7 @@
             "$4$"
           ],
           "correctIndex": 2,
-          "explanation": "A factor means $p(1) = 0$: $1 + 1k - 4 = 0$, so $k = 3$. Substituting $x = -1$ instead gives the trap value $-5$.",
+          "explanation": "A factor means $p(1) = 0$: $1 + k - 4 = 0$, so $k = 3$. Substituting $x = -1$ instead gives the trap value $-5$.",
           "check": [
             "Eq((1)**3 + (3)*(1) + (-4), 0)"
           ]
@@ -4431,7 +4431,7 @@
             "$-1$"
           ],
           "correctIndex": 0,
-          "explanation": "A factor means $p(-1) = 0$: $-1 + -1k - 1 = 0$, so $k = -2$. Substituting $x = 1$ instead gives the trap value $0$.",
+          "explanation": "A factor means $p(-1) = 0$: $-1 - k - 1 = 0$, so $k = -2$. Substituting $x = 1$ instead gives the trap value $0$.",
           "check": [
             "Eq((-1)**3 + (-2)*(-1) + (-1), 0)"
           ]
@@ -4446,7 +4446,7 @@
             "$-2$"
           ],
           "correctIndex": 1,
-          "explanation": "A factor means $p(-1) = 0$: $-1 + -1k - 2 = 0$, so $k = -3$. Substituting $x = 1$ instead gives the trap value $1$.",
+          "explanation": "A factor means $p(-1) = 0$: $-1 - k - 2 = 0$, so $k = -3$. Substituting $x = 1$ instead gives the trap value $1$.",
           "check": [
             "Eq((-1)**3 + (-3)*(-1) + (-2), 0)"
           ]
@@ -4461,7 +4461,7 @@
             "$-3$"
           ],
           "correctIndex": 2,
-          "explanation": "A factor means $p(-1) = 0$: $-1 + -1k - 3 = 0$, so $k = -4$. Substituting $x = 1$ instead gives the trap value $2$.",
+          "explanation": "A factor means $p(-1) = 0$: $-1 - k - 3 = 0$, so $k = -4$. Substituting $x = 1$ instead gives the trap value $2$.",
           "check": [
             "Eq((-1)**3 + (-4)*(-1) + (-3), 0)"
           ]
@@ -4476,7 +4476,7 @@
             "$1$"
           ],
           "correctIndex": 3,
-          "explanation": "A factor means $p(-1) = 0$: $-1 + -1k + 2 = 0$, so $k = 1$. Substituting $x = 1$ instead gives the trap value $-3$.",
+          "explanation": "A factor means $p(-1) = 0$: $-1 - k + 2 = 0$, so $k = 1$. Substituting $x = 1$ instead gives the trap value $-3$.",
           "check": [
             "Eq((-1)**3 + (1)*(-1) + (2), 0)"
           ]
@@ -4491,7 +4491,7 @@
             "$-4$"
           ],
           "correctIndex": 0,
-          "explanation": "A factor means $p(-1) = 0$: $-1 + -1k - 4 = 0$, so $k = -5$. Substituting $x = 1$ instead gives the trap value $3$.",
+          "explanation": "A factor means $p(-1) = 0$: $-1 - k - 4 = 0$, so $k = -5$. Substituting $x = 1$ instead gives the trap value $3$.",
           "check": [
             "Eq((-1)**3 + (-5)*(-1) + (-4), 0)"
           ]
@@ -4506,7 +4506,7 @@
             "$-5$"
           ],
           "correctIndex": 1,
-          "explanation": "A factor means $p(-1) = 0$: $-1 + -1k - 5 = 0$, so $k = -6$. Substituting $x = 1$ instead gives the trap value $4$.",
+          "explanation": "A factor means $p(-1) = 0$: $-1 - k - 5 = 0$, so $k = -6$. Substituting $x = 1$ instead gives the trap value $4$.",
           "check": [
             "Eq((-1)**3 + (-6)*(-1) + (-5), 0)"
           ]
@@ -4521,7 +4521,7 @@
             "$4$"
           ],
           "correctIndex": 2,
-          "explanation": "A factor means $p(-1) = 0$: $-1 + -1k + 4 = 0$, so $k = 3$. Substituting $x = 1$ instead gives the trap value $-5$.",
+          "explanation": "A factor means $p(-1) = 0$: $-1 - k + 4 = 0$, so $k = 3$. Substituting $x = 1$ instead gives the trap value $-5$.",
           "check": [
             "Eq((-1)**3 + (3)*(-1) + (4), 0)"
           ]
@@ -4536,7 +4536,7 @@
             "$-5$"
           ],
           "correctIndex": 3,
-          "explanation": "A factor means $p(-2) = 0$: $-8 + -2k - 2 = 0$, so $k = -5$. Substituting $x = 2$ instead gives the trap value $-3$.",
+          "explanation": "A factor means $p(-2) = 0$: $-8 - 2k - 2 = 0$, so $k = -5$. Substituting $x = 2$ instead gives the trap value $-3$.",
           "check": [
             "Eq((-2)**3 + (-5)*(-2) + (-2), 0)"
           ]
@@ -4551,7 +4551,7 @@
             "$-3$"
           ],
           "correctIndex": 0,
-          "explanation": "A factor means $p(-2) = 0$: $-8 + -2k - 6 = 0$, so $k = -7$. Substituting $x = 2$ instead gives the trap value $-1$.",
+          "explanation": "A factor means $p(-2) = 0$: $-8 - 2k - 6 = 0$, so $k = -7$. Substituting $x = 2$ instead gives the trap value $-1$.",
           "check": [
             "Eq((-2)**3 + (-7)*(-2) + (-6), 0)"
           ]
@@ -4566,7 +4566,7 @@
             "$1$"
           ],
           "correctIndex": 1,
-          "explanation": "A factor means $p(-2) = 0$: $-8 + -2k + 2 = 0$, so $k = -3$. Substituting $x = 2$ instead gives the trap value $-5$.",
+          "explanation": "A factor means $p(-2) = 0$: $-8 - 2k + 2 = 0$, so $k = -3$. Substituting $x = 2$ instead gives the trap value $-5$.",
           "check": [
             "Eq((-2)**3 + (-3)*(-2) + (2), 0)"
           ]
@@ -4581,7 +4581,7 @@
             "$-4$"
           ],
           "correctIndex": 2,
-          "explanation": "A factor means $p(-2) = 0$: $-8 + -2k - 8 = 0$, so $k = -8$. Substituting $x = 2$ instead gives the trap value $0$.",
+          "explanation": "A factor means $p(-2) = 0$: $-8 - 2k - 8 = 0$, so $k = -8$. Substituting $x = 2$ instead gives the trap value $0$.",
           "check": [
             "Eq((-2)**3 + (-8)*(-2) + (-8), 0)"
           ]
@@ -4596,7 +4596,7 @@
             "$-9$"
           ],
           "correctIndex": 3,
-          "explanation": "A factor means $p(-2) = 0$: $-8 + -2k - 10 = 0$, so $k = -9$. Substituting $x = 2$ instead gives the trap value $1$.",
+          "explanation": "A factor means $p(-2) = 0$: $-8 - 2k - 10 = 0$, so $k = -9$. Substituting $x = 2$ instead gives the trap value $1$.",
           "check": [
             "Eq((-2)**3 + (-9)*(-2) + (-10), 0)"
           ]
@@ -4731,7 +4731,7 @@
             "$-1$"
           ],
           "correctIndex": 0,
-          "explanation": "A factor means $p(-3) = 0$: $-27 + -3k - 3 = 0$, so $k = -10$. Substituting $x = 3$ instead gives the trap value $-8$.",
+          "explanation": "A factor means $p(-3) = 0$: $-27 - 3k - 3 = 0$, so $k = -10$. Substituting $x = 3$ instead gives the trap value $-8$.",
           "check": [
             "Eq((-3)**3 + (-10)*(-3) + (-3), 0)"
           ]
@@ -4746,7 +4746,7 @@
             "$-2$"
           ],
           "correctIndex": 1,
-          "explanation": "A factor means $p(-3) = 0$: $-27 + -3k - 6 = 0$, so $k = -11$. Substituting $x = 3$ instead gives the trap value $-7$.",
+          "explanation": "A factor means $p(-3) = 0$: $-27 - 3k - 6 = 0$, so $k = -11$. Substituting $x = 3$ instead gives the trap value $-7$.",
           "check": [
             "Eq((-3)**3 + (-11)*(-3) + (-6), 0)"
           ]
@@ -4761,7 +4761,7 @@
             "$-3$"
           ],
           "correctIndex": 2,
-          "explanation": "A factor means $p(-3) = 0$: $-27 + -3k - 9 = 0$, so $k = -12$. Substituting $x = 3$ instead gives the trap value $-6$.",
+          "explanation": "A factor means $p(-3) = 0$: $-27 - 3k - 9 = 0$, so $k = -12$. Substituting $x = 3$ instead gives the trap value $-6$.",
           "check": [
             "Eq((-3)**3 + (-12)*(-3) + (-9), 0)"
           ]
@@ -4776,7 +4776,7 @@
             "$-8$"
           ],
           "correctIndex": 3,
-          "explanation": "A factor means $p(-3) = 0$: $-27 + -3k + 3 = 0$, so $k = -8$. Substituting $x = 3$ instead gives the trap value $-10$.",
+          "explanation": "A factor means $p(-3) = 0$: $-27 - 3k + 3 = 0$, so $k = -8$. Substituting $x = 3$ instead gives the trap value $-10$.",
           "check": [
             "Eq((-3)**3 + (-8)*(-3) + (3), 0)"
           ]
@@ -4832,7 +4832,7 @@
             "$1$"
           ],
           "correctIndex": 2,
-          "explanation": "$\\alpha + \\beta = -1$ and $\\alpha\\beta = -1$, so $\\alpha^2 + \\beta^2 = (\\alpha + \\beta)^2 - 2\\alpha\\beta = 1 - -2 = 3$. The cross term $2\\alpha\\beta$ must be subtracted — once, and with its sign.",
+          "explanation": "$\\alpha + \\beta = -1$ and $\\alpha\\beta = -1$, so $\\alpha^2 + \\beta^2 = (\\alpha + \\beta)^2 - 2\\alpha\\beta = 1 - (-2) = 3$. The cross term $2\\alpha\\beta$ must be subtracted — once, and with its sign.",
           "check": [
             "Eq((1)**2 - 2*(-1), 3)",
             "Eq(simplify((-(1)/2 + sqrt((1)**2 - 4*(-1))/2)**2 + (-(1)/2 - sqrt((1)**2 - 4*(-1))/2)**2 - (3)), 0)"
@@ -4848,7 +4848,7 @@
             "$5$"
           ],
           "correctIndex": 3,
-          "explanation": "$\\alpha + \\beta = -1$ and $\\alpha\\beta = -2$, so $\\alpha^2 + \\beta^2 = (\\alpha + \\beta)^2 - 2\\alpha\\beta = 1 - -4 = 5$. The cross term $2\\alpha\\beta$ must be subtracted — once, and with its sign.",
+          "explanation": "$\\alpha + \\beta = -1$ and $\\alpha\\beta = -2$, so $\\alpha^2 + \\beta^2 = (\\alpha + \\beta)^2 - 2\\alpha\\beta = 1 - (-4) = 5$. The cross term $2\\alpha\\beta$ must be subtracted — once, and with its sign.",
           "check": [
             "Eq((1)**2 - 2*(-2), 5)",
             "Eq(simplify((-(1)/2 + sqrt((1)**2 - 4*(-2))/2)**2 + (-(1)/2 - sqrt((1)**2 - 4*(-2))/2)**2 - (5)), 0)"
@@ -4880,7 +4880,7 @@
             "$1$"
           ],
           "correctIndex": 1,
-          "explanation": "$\\alpha + \\beta = -1$ and $\\alpha\\beta = -3$, so $\\alpha^2 + \\beta^2 = (\\alpha + \\beta)^2 - 2\\alpha\\beta = 1 - -6 = 7$. The cross term $2\\alpha\\beta$ must be subtracted — once, and with its sign.",
+          "explanation": "$\\alpha + \\beta = -1$ and $\\alpha\\beta = -3$, so $\\alpha^2 + \\beta^2 = (\\alpha + \\beta)^2 - 2\\alpha\\beta = 1 - (-6) = 7$. The cross term $2\\alpha\\beta$ must be subtracted — once, and with its sign.",
           "check": [
             "Eq((1)**2 - 2*(-3), 7)",
             "Eq(simplify((-(1)/2 + sqrt((1)**2 - 4*(-3))/2)**2 + (-(1)/2 - sqrt((1)**2 - 4*(-3))/2)**2 - (7)), 0)"
@@ -4944,7 +4944,7 @@
             "$4$"
           ],
           "correctIndex": 1,
-          "explanation": "$\\alpha + \\beta = -2$ and $\\alpha\\beta = -1$, so $\\alpha^2 + \\beta^2 = (\\alpha + \\beta)^2 - 2\\alpha\\beta = 4 - -2 = 6$. The cross term $2\\alpha\\beta$ must be subtracted — once, and with its sign.",
+          "explanation": "$\\alpha + \\beta = -2$ and $\\alpha\\beta = -1$, so $\\alpha^2 + \\beta^2 = (\\alpha + \\beta)^2 - 2\\alpha\\beta = 4 - (-2) = 6$. The cross term $2\\alpha\\beta$ must be subtracted — once, and with its sign.",
           "check": [
             "Eq((2)**2 - 2*(-1), 6)",
             "Eq(simplify((-(2)/2 + sqrt((2)**2 - 4*(-1))/2)**2 + (-(2)/2 - sqrt((2)**2 - 4*(-1))/2)**2 - (6)), 0)"
@@ -4960,7 +4960,7 @@
             "$4$"
           ],
           "correctIndex": 2,
-          "explanation": "$\\alpha + \\beta = -2$ and $\\alpha\\beta = -2$, so $\\alpha^2 + \\beta^2 = (\\alpha + \\beta)^2 - 2\\alpha\\beta = 4 - -4 = 8$. The cross term $2\\alpha\\beta$ must be subtracted — once, and with its sign.",
+          "explanation": "$\\alpha + \\beta = -2$ and $\\alpha\\beta = -2$, so $\\alpha^2 + \\beta^2 = (\\alpha + \\beta)^2 - 2\\alpha\\beta = 4 - (-4) = 8$. The cross term $2\\alpha\\beta$ must be subtracted — once, and with its sign.",
           "check": [
             "Eq((2)**2 - 2*(-2), 8)",
             "Eq(simplify((-(2)/2 + sqrt((2)**2 - 4*(-2))/2)**2 + (-(2)/2 - sqrt((2)**2 - 4*(-2))/2)**2 - (8)), 0)"
@@ -4992,7 +4992,7 @@
             "$4$"
           ],
           "correctIndex": 0,
-          "explanation": "$\\alpha + \\beta = -2$ and $\\alpha\\beta = -3$, so $\\alpha^2 + \\beta^2 = (\\alpha + \\beta)^2 - 2\\alpha\\beta = 4 - -6 = 10$. The cross term $2\\alpha\\beta$ must be subtracted — once, and with its sign.",
+          "explanation": "$\\alpha + \\beta = -2$ and $\\alpha\\beta = -3$, so $\\alpha^2 + \\beta^2 = (\\alpha + \\beta)^2 - 2\\alpha\\beta = 4 - (-6) = 10$. The cross term $2\\alpha\\beta$ must be subtracted — once, and with its sign.",
           "check": [
             "Eq((2)**2 - 2*(-3), 10)",
             "Eq(simplify((-(2)/2 + sqrt((2)**2 - 4*(-3))/2)**2 + (-(2)/2 - sqrt((2)**2 - 4*(-3))/2)**2 - (10)), 0)"
@@ -5056,7 +5056,7 @@
             "$9$"
           ],
           "correctIndex": 0,
-          "explanation": "$\\alpha + \\beta = -3$ and $\\alpha\\beta = -1$, so $\\alpha^2 + \\beta^2 = (\\alpha + \\beta)^2 - 2\\alpha\\beta = 9 - -2 = 11$. The cross term $2\\alpha\\beta$ must be subtracted — once, and with its sign.",
+          "explanation": "$\\alpha + \\beta = -3$ and $\\alpha\\beta = -1$, so $\\alpha^2 + \\beta^2 = (\\alpha + \\beta)^2 - 2\\alpha\\beta = 9 - (-2) = 11$. The cross term $2\\alpha\\beta$ must be subtracted — once, and with its sign.",
           "check": [
             "Eq((3)**2 - 2*(-1), 11)",
             "Eq(simplify((-(3)/2 + sqrt((3)**2 - 4*(-1))/2)**2 + (-(3)/2 - sqrt((3)**2 - 4*(-1))/2)**2 - (11)), 0)"
@@ -5072,7 +5072,7 @@
             "$9$"
           ],
           "correctIndex": 1,
-          "explanation": "$\\alpha + \\beta = -3$ and $\\alpha\\beta = -2$, so $\\alpha^2 + \\beta^2 = (\\alpha + \\beta)^2 - 2\\alpha\\beta = 9 - -4 = 13$. The cross term $2\\alpha\\beta$ must be subtracted — once, and with its sign.",
+          "explanation": "$\\alpha + \\beta = -3$ and $\\alpha\\beta = -2$, so $\\alpha^2 + \\beta^2 = (\\alpha + \\beta)^2 - 2\\alpha\\beta = 9 - (-4) = 13$. The cross term $2\\alpha\\beta$ must be subtracted — once, and with its sign.",
           "check": [
             "Eq((3)**2 - 2*(-2), 13)",
             "Eq(simplify((-(3)/2 + sqrt((3)**2 - 4*(-2))/2)**2 + (-(3)/2 - sqrt((3)**2 - 4*(-2))/2)**2 - (13)), 0)"
@@ -5104,7 +5104,7 @@
             "$15$"
           ],
           "correctIndex": 3,
-          "explanation": "$\\alpha + \\beta = -3$ and $\\alpha\\beta = -3$, so $\\alpha^2 + \\beta^2 = (\\alpha + \\beta)^2 - 2\\alpha\\beta = 9 - -6 = 15$. The cross term $2\\alpha\\beta$ must be subtracted — once, and with its sign.",
+          "explanation": "$\\alpha + \\beta = -3$ and $\\alpha\\beta = -3$, so $\\alpha^2 + \\beta^2 = (\\alpha + \\beta)^2 - 2\\alpha\\beta = 9 - (-6) = 15$. The cross term $2\\alpha\\beta$ must be subtracted — once, and with its sign.",
           "check": [
             "Eq((3)**2 - 2*(-3), 15)",
             "Eq(simplify((-(3)/2 + sqrt((3)**2 - 4*(-3))/2)**2 + (-(3)/2 - sqrt((3)**2 - 4*(-3))/2)**2 - (15)), 0)"
@@ -5168,7 +5168,7 @@
             "$3$"
           ],
           "correctIndex": 3,
-          "explanation": "$\\alpha + \\beta = 1$ and $\\alpha\\beta = -1$, so $\\alpha^2 + \\beta^2 = (\\alpha + \\beta)^2 - 2\\alpha\\beta = 1 - -2 = 3$. The cross term $2\\alpha\\beta$ must be subtracted — once, and with its sign.",
+          "explanation": "$\\alpha + \\beta = 1$ and $\\alpha\\beta = -1$, so $\\alpha^2 + \\beta^2 = (\\alpha + \\beta)^2 - 2\\alpha\\beta = 1 - (-2) = 3$. The cross term $2\\alpha\\beta$ must be subtracted — once, and with its sign.",
           "check": [
             "Eq((-1)**2 - 2*(-1), 3)",
             "Eq(simplify((-(-1)/2 + sqrt((-1)**2 - 4*(-1))/2)**2 + (-(-1)/2 - sqrt((-1)**2 - 4*(-1))/2)**2 - (3)), 0)"
@@ -5184,7 +5184,7 @@
             "$1$"
           ],
           "correctIndex": 0,
-          "explanation": "$\\alpha + \\beta = 1$ and $\\alpha\\beta = -2$, so $\\alpha^2 + \\beta^2 = (\\alpha + \\beta)^2 - 2\\alpha\\beta = 1 - -4 = 5$. The cross term $2\\alpha\\beta$ must be subtracted — once, and with its sign.",
+          "explanation": "$\\alpha + \\beta = 1$ and $\\alpha\\beta = -2$, so $\\alpha^2 + \\beta^2 = (\\alpha + \\beta)^2 - 2\\alpha\\beta = 1 - (-4) = 5$. The cross term $2\\alpha\\beta$ must be subtracted — once, and with its sign.",
           "check": [
             "Eq((-1)**2 - 2*(-2), 5)",
             "Eq(simplify((-(-1)/2 + sqrt((-1)**2 - 4*(-2))/2)**2 + (-(-1)/2 - sqrt((-1)**2 - 4*(-2))/2)**2 - (5)), 0)"
@@ -5216,7 +5216,7 @@
             "$1$"
           ],
           "correctIndex": 2,
-          "explanation": "$\\alpha + \\beta = 1$ and $\\alpha\\beta = -3$, so $\\alpha^2 + \\beta^2 = (\\alpha + \\beta)^2 - 2\\alpha\\beta = 1 - -6 = 7$. The cross term $2\\alpha\\beta$ must be subtracted — once, and with its sign.",
+          "explanation": "$\\alpha + \\beta = 1$ and $\\alpha\\beta = -3$, so $\\alpha^2 + \\beta^2 = (\\alpha + \\beta)^2 - 2\\alpha\\beta = 1 - (-6) = 7$. The cross term $2\\alpha\\beta$ must be subtracted — once, and with its sign.",
           "check": [
             "Eq((-1)**2 - 2*(-3), 7)",
             "Eq(simplify((-(-1)/2 + sqrt((-1)**2 - 4*(-3))/2)**2 + (-(-1)/2 - sqrt((-1)**2 - 4*(-3))/2)**2 - (7)), 0)"
@@ -5280,7 +5280,7 @@
             "$4$"
           ],
           "correctIndex": 2,
-          "explanation": "$\\alpha + \\beta = 2$ and $\\alpha\\beta = -1$, so $\\alpha^2 + \\beta^2 = (\\alpha + \\beta)^2 - 2\\alpha\\beta = 4 - -2 = 6$. The cross term $2\\alpha\\beta$ must be subtracted — once, and with its sign.",
+          "explanation": "$\\alpha + \\beta = 2$ and $\\alpha\\beta = -1$, so $\\alpha^2 + \\beta^2 = (\\alpha + \\beta)^2 - 2\\alpha\\beta = 4 - (-2) = 6$. The cross term $2\\alpha\\beta$ must be subtracted — once, and with its sign.",
           "check": [
             "Eq((-2)**2 - 2*(-1), 6)",
             "Eq(simplify((-(-2)/2 + sqrt((-2)**2 - 4*(-1))/2)**2 + (-(-2)/2 - sqrt((-2)**2 - 4*(-1))/2)**2 - (6)), 0)"
@@ -5296,7 +5296,7 @@
             "$8$"
           ],
           "correctIndex": 3,
-          "explanation": "$\\alpha + \\beta = 2$ and $\\alpha\\beta = -2$, so $\\alpha^2 + \\beta^2 = (\\alpha + \\beta)^2 - 2\\alpha\\beta = 4 - -4 = 8$. The cross term $2\\alpha\\beta$ must be subtracted — once, and with its sign.",
+          "explanation": "$\\alpha + \\beta = 2$ and $\\alpha\\beta = -2$, so $\\alpha^2 + \\beta^2 = (\\alpha + \\beta)^2 - 2\\alpha\\beta = 4 - (-4) = 8$. The cross term $2\\alpha\\beta$ must be subtracted — once, and with its sign.",
           "check": [
             "Eq((-2)**2 - 2*(-2), 8)",
             "Eq(simplify((-(-2)/2 + sqrt((-2)**2 - 4*(-2))/2)**2 + (-(-2)/2 - sqrt((-2)**2 - 4*(-2))/2)**2 - (8)), 0)"
@@ -5328,7 +5328,7 @@
             "$4$"
           ],
           "correctIndex": 1,
-          "explanation": "$\\alpha + \\beta = 2$ and $\\alpha\\beta = -3$, so $\\alpha^2 + \\beta^2 = (\\alpha + \\beta)^2 - 2\\alpha\\beta = 4 - -6 = 10$. The cross term $2\\alpha\\beta$ must be subtracted — once, and with its sign.",
+          "explanation": "$\\alpha + \\beta = 2$ and $\\alpha\\beta = -3$, so $\\alpha^2 + \\beta^2 = (\\alpha + \\beta)^2 - 2\\alpha\\beta = 4 - (-6) = 10$. The cross term $2\\alpha\\beta$ must be subtracted — once, and with its sign.",
           "check": [
             "Eq((-2)**2 - 2*(-3), 10)",
             "Eq(simplify((-(-2)/2 + sqrt((-2)**2 - 4*(-3))/2)**2 + (-(-2)/2 - sqrt((-2)**2 - 4*(-3))/2)**2 - (10)), 0)"
@@ -6498,7 +6498,7 @@
             "$2$"
           ],
           "correctIndex": 1,
-          "explanation": "$|\\mathbf{v}| = \\sqrt{-1^2 + 2^2 + 2^2} = \\sqrt{9} = 3$. Signs vanish when squaring; $9$ is $|\\mathbf{v}|^2$.",
+          "explanation": "$|\\mathbf{v}| = \\sqrt{(-1)^2 + 2^2 + 2^2} = \\sqrt{9} = 3$. Signs vanish when squaring; $9$ is $|\\mathbf{v}|^2$.",
           "check": [
             "Eq(sqrt((-1)**2 + (2)**2 + (2)**2), 3)"
           ]
@@ -6513,7 +6513,7 @@
             "$2$"
           ],
           "correctIndex": 2,
-          "explanation": "$|\\mathbf{v}| = \\sqrt{1^2 + -2^2 + 2^2} = \\sqrt{9} = 3$. Signs vanish when squaring; $9$ is $|\\mathbf{v}|^2$.",
+          "explanation": "$|\\mathbf{v}| = \\sqrt{1^2 + (-2)^2 + 2^2} = \\sqrt{9} = 3$. Signs vanish when squaring; $9$ is $|\\mathbf{v}|^2$.",
           "check": [
             "Eq(sqrt((1)**2 + (-2)**2 + (2)**2), 3)"
           ]
@@ -6543,7 +6543,7 @@
             "$6$"
           ],
           "correctIndex": 0,
-          "explanation": "$|\\mathbf{v}| = \\sqrt{-2^2 + 3^2 + 6^2} = \\sqrt{49} = 7$. Signs vanish when squaring; $49$ is $|\\mathbf{v}|^2$.",
+          "explanation": "$|\\mathbf{v}| = \\sqrt{(-2)^2 + 3^2 + 6^2} = \\sqrt{49} = 7$. Signs vanish when squaring; $49$ is $|\\mathbf{v}|^2$.",
           "check": [
             "Eq(sqrt((-2)**2 + (3)**2 + (6)**2), 7)"
           ]
@@ -6558,7 +6558,7 @@
             "$6$"
           ],
           "correctIndex": 1,
-          "explanation": "$|\\mathbf{v}| = \\sqrt{2^2 + -3^2 + 6^2} = \\sqrt{49} = 7$. Signs vanish when squaring; $49$ is $|\\mathbf{v}|^2$.",
+          "explanation": "$|\\mathbf{v}| = \\sqrt{2^2 + (-3)^2 + 6^2} = \\sqrt{49} = 7$. Signs vanish when squaring; $49$ is $|\\mathbf{v}|^2$.",
           "check": [
             "Eq(sqrt((2)**2 + (-3)**2 + (6)**2), 7)"
           ]
@@ -6588,7 +6588,7 @@
             "$9$"
           ],
           "correctIndex": 3,
-          "explanation": "$|\\mathbf{v}| = \\sqrt{-1^2 + 4^2 + 8^2} = \\sqrt{81} = 9$. Signs vanish when squaring; $81$ is $|\\mathbf{v}|^2$.",
+          "explanation": "$|\\mathbf{v}| = \\sqrt{(-1)^2 + 4^2 + 8^2} = \\sqrt{81} = 9$. Signs vanish when squaring; $81$ is $|\\mathbf{v}|^2$.",
           "check": [
             "Eq(sqrt((-1)**2 + (4)**2 + (8)**2), 9)"
           ]
@@ -6603,7 +6603,7 @@
             "$8$"
           ],
           "correctIndex": 0,
-          "explanation": "$|\\mathbf{v}| = \\sqrt{1^2 + -4^2 + 8^2} = \\sqrt{81} = 9$. Signs vanish when squaring; $81$ is $|\\mathbf{v}|^2$.",
+          "explanation": "$|\\mathbf{v}| = \\sqrt{1^2 + (-4)^2 + 8^2} = \\sqrt{81} = 9$. Signs vanish when squaring; $81$ is $|\\mathbf{v}|^2$.",
           "check": [
             "Eq(sqrt((1)**2 + (-4)**2 + (8)**2), 9)"
           ]
@@ -6633,7 +6633,7 @@
             "$7$"
           ],
           "correctIndex": 2,
-          "explanation": "$|\\mathbf{v}| = \\sqrt{-4^2 + 4^2 + 7^2} = \\sqrt{81} = 9$. Signs vanish when squaring; $81$ is $|\\mathbf{v}|^2$.",
+          "explanation": "$|\\mathbf{v}| = \\sqrt{(-4)^2 + 4^2 + 7^2} = \\sqrt{81} = 9$. Signs vanish when squaring; $81$ is $|\\mathbf{v}|^2$.",
           "check": [
             "Eq(sqrt((-4)**2 + (4)**2 + (7)**2), 9)"
           ]
@@ -6648,7 +6648,7 @@
             "$9$"
           ],
           "correctIndex": 3,
-          "explanation": "$|\\mathbf{v}| = \\sqrt{4^2 + -4^2 + 7^2} = \\sqrt{81} = 9$. Signs vanish when squaring; $81$ is $|\\mathbf{v}|^2$.",
+          "explanation": "$|\\mathbf{v}| = \\sqrt{4^2 + (-4)^2 + 7^2} = \\sqrt{81} = 9$. Signs vanish when squaring; $81$ is $|\\mathbf{v}|^2$.",
           "check": [
             "Eq(sqrt((4)**2 + (-4)**2 + (7)**2), 9)"
           ]
@@ -6678,7 +6678,7 @@
             "$9$"
           ],
           "correctIndex": 1,
-          "explanation": "$|\\mathbf{v}| = \\sqrt{-2^2 + 6^2 + 9^2} = \\sqrt{121} = 11$. Signs vanish when squaring; $121$ is $|\\mathbf{v}|^2$.",
+          "explanation": "$|\\mathbf{v}| = \\sqrt{(-2)^2 + 6^2 + 9^2} = \\sqrt{121} = 11$. Signs vanish when squaring; $121$ is $|\\mathbf{v}|^2$.",
           "check": [
             "Eq(sqrt((-2)**2 + (6)**2 + (9)**2), 11)"
           ]
@@ -6693,7 +6693,7 @@
             "$9$"
           ],
           "correctIndex": 2,
-          "explanation": "$|\\mathbf{v}| = \\sqrt{2^2 + -6^2 + 9^2} = \\sqrt{121} = 11$. Signs vanish when squaring; $121$ is $|\\mathbf{v}|^2$.",
+          "explanation": "$|\\mathbf{v}| = \\sqrt{2^2 + (-6)^2 + 9^2} = \\sqrt{121} = 11$. Signs vanish when squaring; $121$ is $|\\mathbf{v}|^2$.",
           "check": [
             "Eq(sqrt((2)**2 + (-6)**2 + (9)**2), 11)"
           ]
@@ -6723,7 +6723,7 @@
             "$7$"
           ],
           "correctIndex": 0,
-          "explanation": "$|\\mathbf{v}| = \\sqrt{-6^2 + 6^2 + 7^2} = \\sqrt{121} = 11$. Signs vanish when squaring; $121$ is $|\\mathbf{v}|^2$.",
+          "explanation": "$|\\mathbf{v}| = \\sqrt{(-6)^2 + 6^2 + 7^2} = \\sqrt{121} = 11$. Signs vanish when squaring; $121$ is $|\\mathbf{v}|^2$.",
           "check": [
             "Eq(sqrt((-6)**2 + (6)**2 + (7)**2), 11)"
           ]
@@ -6738,7 +6738,7 @@
             "$7$"
           ],
           "correctIndex": 1,
-          "explanation": "$|\\mathbf{v}| = \\sqrt{6^2 + -6^2 + 7^2} = \\sqrt{121} = 11$. Signs vanish when squaring; $121$ is $|\\mathbf{v}|^2$.",
+          "explanation": "$|\\mathbf{v}| = \\sqrt{6^2 + (-6)^2 + 7^2} = \\sqrt{121} = 11$. Signs vanish when squaring; $121$ is $|\\mathbf{v}|^2$.",
           "check": [
             "Eq(sqrt((6)**2 + (-6)**2 + (7)**2), 11)"
           ]
@@ -6768,7 +6768,7 @@
             "$13$"
           ],
           "correctIndex": 3,
-          "explanation": "$|\\mathbf{v}| = \\sqrt{-3^2 + 4^2 + 12^2} = \\sqrt{169} = 13$. Signs vanish when squaring; $169$ is $|\\mathbf{v}|^2$.",
+          "explanation": "$|\\mathbf{v}| = \\sqrt{(-3)^2 + 4^2 + 12^2} = \\sqrt{169} = 13$. Signs vanish when squaring; $169$ is $|\\mathbf{v}|^2$.",
           "check": [
             "Eq(sqrt((-3)**2 + (4)**2 + (12)**2), 13)"
           ]
@@ -6783,7 +6783,7 @@
             "$12$"
           ],
           "correctIndex": 0,
-          "explanation": "$|\\mathbf{v}| = \\sqrt{3^2 + -4^2 + 12^2} = \\sqrt{169} = 13$. Signs vanish when squaring; $169$ is $|\\mathbf{v}|^2$.",
+          "explanation": "$|\\mathbf{v}| = \\sqrt{3^2 + (-4)^2 + 12^2} = \\sqrt{169} = 13$. Signs vanish when squaring; $169$ is $|\\mathbf{v}|^2$.",
           "check": [
             "Eq(sqrt((3)**2 + (-4)**2 + (12)**2), 13)"
           ]
@@ -6813,7 +6813,7 @@
             "$14$"
           ],
           "correctIndex": 2,
-          "explanation": "$|\\mathbf{v}| = \\sqrt{-2^2 + 5^2 + 14^2} = \\sqrt{225} = 15$. Signs vanish when squaring; $225$ is $|\\mathbf{v}|^2$.",
+          "explanation": "$|\\mathbf{v}| = \\sqrt{(-2)^2 + 5^2 + 14^2} = \\sqrt{225} = 15$. Signs vanish when squaring; $225$ is $|\\mathbf{v}|^2$.",
           "check": [
             "Eq(sqrt((-2)**2 + (5)**2 + (14)**2), 15)"
           ]
@@ -6828,7 +6828,7 @@
             "$15$"
           ],
           "correctIndex": 3,
-          "explanation": "$|\\mathbf{v}| = \\sqrt{2^2 + -5^2 + 14^2} = \\sqrt{225} = 15$. Signs vanish when squaring; $225$ is $|\\mathbf{v}|^2$.",
+          "explanation": "$|\\mathbf{v}| = \\sqrt{2^2 + (-5)^2 + 14^2} = \\sqrt{225} = 15$. Signs vanish when squaring; $225$ is $|\\mathbf{v}|^2$.",
           "check": [
             "Eq(sqrt((2)**2 + (-5)**2 + (14)**2), 15)"
           ]
@@ -6858,7 +6858,7 @@
             "$12$"
           ],
           "correctIndex": 1,
-          "explanation": "$|\\mathbf{v}| = \\sqrt{-8^2 + 9^2 + 12^2} = \\sqrt{289} = 17$. Signs vanish when squaring; $289$ is $|\\mathbf{v}|^2$.",
+          "explanation": "$|\\mathbf{v}| = \\sqrt{(-8)^2 + 9^2 + 12^2} = \\sqrt{289} = 17$. Signs vanish when squaring; $289$ is $|\\mathbf{v}|^2$.",
           "check": [
             "Eq(sqrt((-8)**2 + (9)**2 + (12)**2), 17)"
           ]
@@ -6873,7 +6873,7 @@
             "$12$"
           ],
           "correctIndex": 2,
-          "explanation": "$|\\mathbf{v}| = \\sqrt{8^2 + -9^2 + 12^2} = \\sqrt{289} = 17$. Signs vanish when squaring; $289$ is $|\\mathbf{v}|^2$.",
+          "explanation": "$|\\mathbf{v}| = \\sqrt{8^2 + (-9)^2 + 12^2} = \\sqrt{289} = 17$. Signs vanish when squaring; $289$ is $|\\mathbf{v}|^2$.",
           "check": [
             "Eq(sqrt((8)**2 + (-9)**2 + (12)**2), 17)"
           ]
@@ -6903,7 +6903,7 @@
             "$12$"
           ],
           "correctIndex": 0,
-          "explanation": "$|\\mathbf{v}| = \\sqrt{-1^2 + 12^2 + 12^2} = \\sqrt{289} = 17$. Signs vanish when squaring; $289$ is $|\\mathbf{v}|^2$.",
+          "explanation": "$|\\mathbf{v}| = \\sqrt{(-1)^2 + 12^2 + 12^2} = \\sqrt{289} = 17$. Signs vanish when squaring; $289$ is $|\\mathbf{v}|^2$.",
           "check": [
             "Eq(sqrt((-1)**2 + (12)**2 + (12)**2), 17)"
           ]
@@ -6918,7 +6918,7 @@
             "$12$"
           ],
           "correctIndex": 1,
-          "explanation": "$|\\mathbf{v}| = \\sqrt{1^2 + -12^2 + 12^2} = \\sqrt{289} = 17$. Signs vanish when squaring; $289$ is $|\\mathbf{v}|^2$.",
+          "explanation": "$|\\mathbf{v}| = \\sqrt{1^2 + (-12)^2 + 12^2} = \\sqrt{289} = 17$. Signs vanish when squaring; $289$ is $|\\mathbf{v}|^2$.",
           "check": [
             "Eq(sqrt((1)**2 + (-12)**2 + (12)**2), 17)"
           ]
@@ -6948,7 +6948,7 @@
             "$6$"
           ],
           "correctIndex": 3,
-          "explanation": "$|\\mathbf{v}| = \\sqrt{-2^2 + 4^2 + 4^2} = \\sqrt{36} = 6$. Signs vanish when squaring; $36$ is $|\\mathbf{v}|^2$.",
+          "explanation": "$|\\mathbf{v}| = \\sqrt{(-2)^2 + 4^2 + 4^2} = \\sqrt{36} = 6$. Signs vanish when squaring; $36$ is $|\\mathbf{v}|^2$.",
           "check": [
             "Eq(sqrt((-2)**2 + (4)**2 + (4)**2), 6)"
           ]
@@ -6963,7 +6963,7 @@
             "$4$"
           ],
           "correctIndex": 0,
-          "explanation": "$|\\mathbf{v}| = \\sqrt{2^2 + -4^2 + 4^2} = \\sqrt{36} = 6$. Signs vanish when squaring; $36$ is $|\\mathbf{v}|^2$.",
+          "explanation": "$|\\mathbf{v}| = \\sqrt{2^2 + (-4)^2 + 4^2} = \\sqrt{36} = 6$. Signs vanish when squaring; $36$ is $|\\mathbf{v}|^2$.",
           "check": [
             "Eq(sqrt((2)**2 + (-4)**2 + (4)**2), 6)"
           ]
@@ -6993,7 +6993,7 @@
             "$12$"
           ],
           "correctIndex": 2,
-          "explanation": "$|\\mathbf{v}| = \\sqrt{-4^2 + 6^2 + 12^2} = \\sqrt{196} = 14$. Signs vanish when squaring; $196$ is $|\\mathbf{v}|^2$.",
+          "explanation": "$|\\mathbf{v}| = \\sqrt{(-4)^2 + 6^2 + 12^2} = \\sqrt{196} = 14$. Signs vanish when squaring; $196$ is $|\\mathbf{v}|^2$.",
           "check": [
             "Eq(sqrt((-4)**2 + (6)**2 + (12)**2), 14)"
           ]
@@ -7008,7 +7008,7 @@
             "$14$"
           ],
           "correctIndex": 3,
-          "explanation": "$|\\mathbf{v}| = \\sqrt{4^2 + -6^2 + 12^2} = \\sqrt{196} = 14$. Signs vanish when squaring; $196$ is $|\\mathbf{v}|^2$.",
+          "explanation": "$|\\mathbf{v}| = \\sqrt{4^2 + (-6)^2 + 12^2} = \\sqrt{196} = 14$. Signs vanish when squaring; $196$ is $|\\mathbf{v}|^2$.",
           "check": [
             "Eq(sqrt((4)**2 + (-6)**2 + (12)**2), 14)"
           ]
@@ -7047,7 +7047,7 @@
             "$-9$"
           ],
           "correctIndex": 1,
-          "explanation": "Perpendicular means the scalar product is zero: $2 \\cdot 3 + 3 \\cdot 1 + -3k = 0$, so $9 + -3k = 0$ and $k = 3$. Losing the minus sign at the last step gives $-3$.",
+          "explanation": "Perpendicular means the scalar product is zero: $2 \\cdot 3 + 3 \\cdot 1 - 3k = 0$, so $9 - 3k = 0$ and $k = 3$. Losing the minus sign at the last step gives $-3$.",
           "check": [
             "Eq(2*3 + 3*1 + -3*(3), 0)"
           ]
@@ -7062,7 +7062,7 @@
             "$5$"
           ],
           "correctIndex": 2,
-          "explanation": "Perpendicular means the scalar product is zero: $2 \\cdot 2 + 3 \\cdot -3 + 5k = 0$, so $-5 + 5k = 0$ and $k = 1$. Losing the minus sign at the last step gives $-1$.",
+          "explanation": "Perpendicular means the scalar product is zero: $2 \\cdot 2 + 3 \\cdot (-3) + 5k = 0$, so $-5 + 5k = 0$ and $k = 1$. Losing the minus sign at the last step gives $-1$.",
           "check": [
             "Eq(2*2 + 3*-3 + 5*(1), 0)"
           ]
@@ -7077,7 +7077,7 @@
             "$-1$"
           ],
           "correctIndex": 3,
-          "explanation": "Perpendicular means the scalar product is zero: $2 \\cdot 4 + 3 \\cdot -1 + 5k = 0$, so $5 + 5k = 0$ and $k = -1$. Losing the minus sign at the last step gives $1$.",
+          "explanation": "Perpendicular means the scalar product is zero: $2 \\cdot 4 + 3 \\cdot (-1) + 5k = 0$, so $5 + 5k = 0$ and $k = -1$. Losing the minus sign at the last step gives $1$.",
           "check": [
             "Eq(2*4 + 3*-1 + 5*(-1), 0)"
           ]
@@ -7092,7 +7092,7 @@
             "$-5$"
           ],
           "correctIndex": 0,
-          "explanation": "Perpendicular means the scalar product is zero: $2 \\cdot -2 + 3 \\cdot 3 + 5k = 0$, so $5 + 5k = 0$ and $k = -1$. Losing the minus sign at the last step gives $1$.",
+          "explanation": "Perpendicular means the scalar product is zero: $2 \\cdot (-2) + 3 \\cdot 3 + 5k = 0$, so $5 + 5k = 0$ and $k = -1$. Losing the minus sign at the last step gives $1$.",
           "check": [
             "Eq(2*-2 + 3*3 + 5*(-1), 0)"
           ]
@@ -7137,7 +7137,7 @@
             "$9$"
           ],
           "correctIndex": 3,
-          "explanation": "Perpendicular means the scalar product is zero: $2 \\cdot 3 + 3 \\cdot 4 + -2k = 0$, so $18 + -2k = 0$ and $k = 9$. Losing the minus sign at the last step gives $-9$.",
+          "explanation": "Perpendicular means the scalar product is zero: $2 \\cdot 3 + 3 \\cdot 4 - 2k = 0$, so $18 - 2k = 0$ and $k = 9$. Losing the minus sign at the last step gives $-9$.",
           "check": [
             "Eq(2*3 + 3*4 + -2*(9), 0)"
           ]
@@ -7167,7 +7167,7 @@
             "$-18$"
           ],
           "correctIndex": 1,
-          "explanation": "Perpendicular means the scalar product is zero: $2 \\cdot 3 + 3 \\cdot 4 + -3k = 0$, so $18 + -3k = 0$ and $k = 6$. Losing the minus sign at the last step gives $-6$.",
+          "explanation": "Perpendicular means the scalar product is zero: $2 \\cdot 3 + 3 \\cdot 4 - 3k = 0$, so $18 - 3k = 0$ and $k = 6$. Losing the minus sign at the last step gives $-6$.",
           "check": [
             "Eq(2*3 + 3*4 + -3*(6), 0)"
           ]
@@ -7182,7 +7182,7 @@
             "$-14$"
           ],
           "correctIndex": 2,
-          "explanation": "Perpendicular means the scalar product is zero: $1 \\cdot 2 + -4 \\cdot -3 + 2k = 0$, so $14 + 2k = 0$ and $k = -7$. Losing the minus sign at the last step gives $7$.",
+          "explanation": "Perpendicular means the scalar product is zero: $1 \\cdot 2 + (-4) \\cdot (-3) + 2k = 0$, so $14 + 2k = 0$ and $k = -7$. Losing the minus sign at the last step gives $7$.",
           "check": [
             "Eq(1*2 + -4*-3 + 2*(-7), 0)"
           ]
@@ -7197,7 +7197,7 @@
             "$7$"
           ],
           "correctIndex": 3,
-          "explanation": "Perpendicular means the scalar product is zero: $1 \\cdot 2 + -4 \\cdot -3 + -2k = 0$, so $14 + -2k = 0$ and $k = 7$. Losing the minus sign at the last step gives $-7$.",
+          "explanation": "Perpendicular means the scalar product is zero: $1 \\cdot 2 + (-4) \\cdot (-3) - 2k = 0$, so $14 - 2k = 0$ and $k = 7$. Losing the minus sign at the last step gives $-7$.",
           "check": [
             "Eq(1*2 + -4*-3 + -2*(7), 0)"
           ]
@@ -7212,7 +7212,7 @@
             "$-8$"
           ],
           "correctIndex": 0,
-          "explanation": "Perpendicular means the scalar product is zero: $1 \\cdot 4 + -4 \\cdot -1 + 2k = 0$, so $8 + 2k = 0$ and $k = -4$. Losing the minus sign at the last step gives $4$.",
+          "explanation": "Perpendicular means the scalar product is zero: $1 \\cdot 4 + (-4) \\cdot (-1) + 2k = 0$, so $8 + 2k = 0$ and $k = -4$. Losing the minus sign at the last step gives $4$.",
           "check": [
             "Eq(1*4 + -4*-1 + 2*(-4), 0)"
           ]
@@ -7227,7 +7227,7 @@
             "$-8$"
           ],
           "correctIndex": 1,
-          "explanation": "Perpendicular means the scalar product is zero: $1 \\cdot 4 + -4 \\cdot -1 + -2k = 0$, so $8 + -2k = 0$ and $k = 4$. Losing the minus sign at the last step gives $-4$.",
+          "explanation": "Perpendicular means the scalar product is zero: $1 \\cdot 4 + (-4) \\cdot (-1) - 2k = 0$, so $8 - 2k = 0$ and $k = 4$. Losing the minus sign at the last step gives $-4$.",
           "check": [
             "Eq(1*4 + -4*-1 + -2*(4), 0)"
           ]
@@ -7242,7 +7242,7 @@
             "$-8$"
           ],
           "correctIndex": 2,
-          "explanation": "Perpendicular means the scalar product is zero: $1 \\cdot 4 + -4 \\cdot -1 + 4k = 0$, so $8 + 4k = 0$ and $k = -2$. Losing the minus sign at the last step gives $2$.",
+          "explanation": "Perpendicular means the scalar product is zero: $1 \\cdot 4 + (-4) \\cdot (-1) + 4k = 0$, so $8 + 4k = 0$ and $k = -2$. Losing the minus sign at the last step gives $2$.",
           "check": [
             "Eq(1*4 + -4*-1 + 4*(-2), 0)"
           ]
@@ -7257,7 +7257,7 @@
             "$2$"
           ],
           "correctIndex": 3,
-          "explanation": "Perpendicular means the scalar product is zero: $1 \\cdot 4 + -4 \\cdot -1 + -4k = 0$, so $8 + -4k = 0$ and $k = 2$. Losing the minus sign at the last step gives $-2$.",
+          "explanation": "Perpendicular means the scalar product is zero: $1 \\cdot 4 + (-4) \\cdot (-1) - 4k = 0$, so $8 - 4k = 0$ and $k = 2$. Losing the minus sign at the last step gives $-2$.",
           "check": [
             "Eq(1*4 + -4*-1 + -4*(2), 0)"
           ]
@@ -7272,7 +7272,7 @@
             "$14$"
           ],
           "correctIndex": 0,
-          "explanation": "Perpendicular means the scalar product is zero: $1 \\cdot -2 + -4 \\cdot 3 + 2k = 0$, so $-14 + 2k = 0$ and $k = 7$. Losing the minus sign at the last step gives $-7$.",
+          "explanation": "Perpendicular means the scalar product is zero: $1 \\cdot (-2) + (-4) \\cdot 3 + 2k = 0$, so $-14 + 2k = 0$ and $k = 7$. Losing the minus sign at the last step gives $-7$.",
           "check": [
             "Eq(1*-2 + -4*3 + 2*(7), 0)"
           ]
@@ -7287,7 +7287,7 @@
             "$14$"
           ],
           "correctIndex": 1,
-          "explanation": "Perpendicular means the scalar product is zero: $1 \\cdot -2 + -4 \\cdot 3 + -2k = 0$, so $-14 + -2k = 0$ and $k = -7$. Losing the minus sign at the last step gives $7$.",
+          "explanation": "Perpendicular means the scalar product is zero: $1 \\cdot (-2) + (-4) \\cdot 3 - 2k = 0$, so $-14 - 2k = 0$ and $k = -7$. Losing the minus sign at the last step gives $7$.",
           "check": [
             "Eq(1*-2 + -4*3 + -2*(-7), 0)"
           ]
@@ -7302,7 +7302,7 @@
             "$18$"
           ],
           "correctIndex": 2,
-          "explanation": "Perpendicular means the scalar product is zero: $1 \\cdot 2 + -4 \\cdot 5 + 2k = 0$, so $-18 + 2k = 0$ and $k = 9$. Losing the minus sign at the last step gives $-9$.",
+          "explanation": "Perpendicular means the scalar product is zero: $1 \\cdot 2 + (-4) \\cdot 5 + 2k = 0$, so $-18 + 2k = 0$ and $k = 9$. Losing the minus sign at the last step gives $-9$.",
           "check": [
             "Eq(1*2 + -4*5 + 2*(9), 0)"
           ]
@@ -7317,7 +7317,7 @@
             "$6$"
           ],
           "correctIndex": 3,
-          "explanation": "Perpendicular means the scalar product is zero: $1 \\cdot 2 + -4 \\cdot 5 + 3k = 0$, so $-18 + 3k = 0$ and $k = 6$. Losing the minus sign at the last step gives $-6$.",
+          "explanation": "Perpendicular means the scalar product is zero: $1 \\cdot 2 + (-4) \\cdot 5 + 3k = 0$, so $-18 + 3k = 0$ and $k = 6$. Losing the minus sign at the last step gives $-6$.",
           "check": [
             "Eq(1*2 + -4*5 + 3*(6), 0)"
           ]
@@ -7332,7 +7332,7 @@
             "$18$"
           ],
           "correctIndex": 0,
-          "explanation": "Perpendicular means the scalar product is zero: $1 \\cdot 2 + -4 \\cdot 5 + -2k = 0$, so $-18 + -2k = 0$ and $k = -9$. Losing the minus sign at the last step gives $9$.",
+          "explanation": "Perpendicular means the scalar product is zero: $1 \\cdot 2 + (-4) \\cdot 5 - 2k = 0$, so $-18 - 2k = 0$ and $k = -9$. Losing the minus sign at the last step gives $9$.",
           "check": [
             "Eq(1*2 + -4*5 + -2*(-9), 0)"
           ]
@@ -7347,7 +7347,7 @@
             "$18$"
           ],
           "correctIndex": 1,
-          "explanation": "Perpendicular means the scalar product is zero: $1 \\cdot 2 + -4 \\cdot 5 + 6k = 0$, so $-18 + 6k = 0$ and $k = 3$. Losing the minus sign at the last step gives $-3$.",
+          "explanation": "Perpendicular means the scalar product is zero: $1 \\cdot 2 + (-4) \\cdot 5 + 6k = 0$, so $-18 + 6k = 0$ and $k = 3$. Losing the minus sign at the last step gives $-3$.",
           "check": [
             "Eq(1*2 + -4*5 + 6*(3), 0)"
           ]
@@ -7362,7 +7362,7 @@
             "$18$"
           ],
           "correctIndex": 2,
-          "explanation": "Perpendicular means the scalar product is zero: $1 \\cdot 2 + -4 \\cdot 5 + -3k = 0$, so $-18 + -3k = 0$ and $k = -6$. Losing the minus sign at the last step gives $6$.",
+          "explanation": "Perpendicular means the scalar product is zero: $1 \\cdot 2 + (-4) \\cdot 5 - 3k = 0$, so $-18 - 3k = 0$ and $k = -6$. Losing the minus sign at the last step gives $6$.",
           "check": [
             "Eq(1*2 + -4*5 + -3*(-6), 0)"
           ]
@@ -7377,7 +7377,7 @@
             "$-5$"
           ],
           "correctIndex": 3,
-          "explanation": "Perpendicular means the scalar product is zero: $3 \\cdot 4 + 2 \\cdot -1 + 2k = 0$, so $10 + 2k = 0$ and $k = -5$. Losing the minus sign at the last step gives $5$.",
+          "explanation": "Perpendicular means the scalar product is zero: $3 \\cdot 4 + 2 \\cdot (-1) + 2k = 0$, so $10 + 2k = 0$ and $k = -5$. Losing the minus sign at the last step gives $5$.",
           "check": [
             "Eq(3*4 + 2*-1 + 2*(-5), 0)"
           ]
@@ -7392,7 +7392,7 @@
             "$-10$"
           ],
           "correctIndex": 0,
-          "explanation": "Perpendicular means the scalar product is zero: $3 \\cdot 4 + 2 \\cdot -1 + -2k = 0$, so $10 + -2k = 0$ and $k = 5$. Losing the minus sign at the last step gives $-5$.",
+          "explanation": "Perpendicular means the scalar product is zero: $3 \\cdot 4 + 2 \\cdot (-1) - 2k = 0$, so $10 - 2k = 0$ and $k = 5$. Losing the minus sign at the last step gives $-5$.",
           "check": [
             "Eq(3*4 + 2*-1 + -2*(5), 0)"
           ]
@@ -7407,7 +7407,7 @@
             "$-10$"
           ],
           "correctIndex": 1,
-          "explanation": "Perpendicular means the scalar product is zero: $3 \\cdot 4 + 2 \\cdot -1 + 5k = 0$, so $10 + 5k = 0$ and $k = -2$. Losing the minus sign at the last step gives $2$.",
+          "explanation": "Perpendicular means the scalar product is zero: $3 \\cdot 4 + 2 \\cdot (-1) + 5k = 0$, so $10 + 5k = 0$ and $k = -2$. Losing the minus sign at the last step gives $2$.",
           "check": [
             "Eq(3*4 + 2*-1 + 5*(-2), 0)"
           ]
@@ -7437,7 +7437,7 @@
             "$8$"
           ],
           "correctIndex": 3,
-          "explanation": "Perpendicular means the scalar product is zero: $3 \\cdot 2 + 2 \\cdot 5 + -2k = 0$, so $16 + -2k = 0$ and $k = 8$. Losing the minus sign at the last step gives $-8$.",
+          "explanation": "Perpendicular means the scalar product is zero: $3 \\cdot 2 + 2 \\cdot 5 - 2k = 0$, so $16 - 2k = 0$ and $k = 8$. Losing the minus sign at the last step gives $-8$.",
           "check": [
             "Eq(3*2 + 2*5 + -2*(8), 0)"
           ]
@@ -7467,7 +7467,7 @@
             "$-16$"
           ],
           "correctIndex": 1,
-          "explanation": "Perpendicular means the scalar product is zero: $3 \\cdot 2 + 2 \\cdot 5 + -4k = 0$, so $16 + -4k = 0$ and $k = 4$. Losing the minus sign at the last step gives $-4$.",
+          "explanation": "Perpendicular means the scalar product is zero: $3 \\cdot 2 + 2 \\cdot 5 - 4k = 0$, so $16 - 4k = 0$ and $k = 4$. Losing the minus sign at the last step gives $-4$.",
           "check": [
             "Eq(3*2 + 2*5 + -4*(4), 0)"
           ]
@@ -7497,7 +7497,7 @@
             "$7$"
           ],
           "correctIndex": 3,
-          "explanation": "Perpendicular means the scalar product is zero: $-2 \\cdot 2 + 5 \\cdot 5 + -3k = 0$, so $21 + -3k = 0$ and $k = 7$. Losing the minus sign at the last step gives $-7$.",
+          "explanation": "Perpendicular means the scalar product is zero: $-2 \\cdot 2 + 5 \\cdot 5 - 3k = 0$, so $21 - 3k = 0$ and $k = 7$. Losing the minus sign at the last step gives $-7$.",
           "check": [
             "Eq(-2*2 + 5*5 + -3*(7), 0)"
           ]
@@ -7527,7 +7527,7 @@
             "$-14$"
           ],
           "correctIndex": 1,
-          "explanation": "Perpendicular means the scalar product is zero: $-2 \\cdot 3 + 5 \\cdot 4 + -2k = 0$, so $14 + -2k = 0$ and $k = 7$. Losing the minus sign at the last step gives $-7$.",
+          "explanation": "Perpendicular means the scalar product is zero: $-2 \\cdot 3 + 5 \\cdot 4 - 2k = 0$, so $14 - 2k = 0$ and $k = 7$. Losing the minus sign at the last step gives $-7$.",
           "check": [
             "Eq(-2*3 + 5*4 + -2*(7), 0)"
           ]
@@ -7542,7 +7542,7 @@
             "$-5$"
           ],
           "correctIndex": 2,
-          "explanation": "Perpendicular means the scalar product is zero: $4 \\cdot 2 + 1 \\cdot -3 + 5k = 0$, so $5 + 5k = 0$ and $k = -1$. Losing the minus sign at the last step gives $1$.",
+          "explanation": "Perpendicular means the scalar product is zero: $4 \\cdot 2 + 1 \\cdot (-3) + 5k = 0$, so $5 + 5k = 0$ and $k = -1$. Losing the minus sign at the last step gives $1$.",
           "check": [
             "Eq(4*2 + 1*-3 + 5*(-1), 0)"
           ]
@@ -14664,7 +14664,7 @@
             "$100$"
           ],
           "correctIndex": 0,
-          "explanation": "Differentiate the outside, then multiply by the derivative of the inside: $f'(x) = 2(2x - 5)^{1}\\cdot 2$. At $x = 0$ the bracket is $-5$, so $f'(0) = 2 \\cdot -5 \\cdot 2 = -20$. Leaving off the inner derivative $2$ is the whole point of the chain rule.",
+          "explanation": "Differentiate the outside, then multiply by the derivative of the inside: $f'(x) = 2(2x - 5)^{1}\\cdot 2$. At $x = 0$ the bracket is $-5$, so $f'(0) = 2 \\cdot (-5) \\cdot 2 = -20$. Leaving off the inner derivative $2$ is the whole point of the chain rule.",
           "check": [
             "Eq(diff((2*x + (-5))**2, x).subs(x, 0), -20)"
           ]
@@ -14679,7 +14679,7 @@
             "$36$"
           ],
           "correctIndex": 1,
-          "explanation": "Differentiate the outside, then multiply by the derivative of the inside: $f'(x) = 2(2x - 5)^{1}\\cdot 2$. At $x = 1$ the bracket is $-3$, so $f'(1) = 2 \\cdot -3 \\cdot 2 = -12$. Leaving off the inner derivative $2$ is the whole point of the chain rule.",
+          "explanation": "Differentiate the outside, then multiply by the derivative of the inside: $f'(x) = 2(2x - 5)^{1}\\cdot 2$. At $x = 1$ the bracket is $-3$, so $f'(1) = 2 \\cdot (-3) \\cdot 2 = -12$. Leaving off the inner derivative $2$ is the whole point of the chain rule.",
           "check": [
             "Eq(diff((2*x + (-5))**2, x).subs(x, 1), -12)"
           ]
@@ -14694,7 +14694,7 @@
             "$4$"
           ],
           "correctIndex": 2,
-          "explanation": "Differentiate the outside, then multiply by the derivative of the inside: $f'(x) = 2(2x - 5)^{1}\\cdot 2$. At $x = 2$ the bracket is $-1$, so $f'(2) = 2 \\cdot -1 \\cdot 2 = -4$. Leaving off the inner derivative $2$ is the whole point of the chain rule.",
+          "explanation": "Differentiate the outside, then multiply by the derivative of the inside: $f'(x) = 2(2x - 5)^{1}\\cdot 2$. At $x = 2$ the bracket is $-1$, so $f'(2) = 2 \\cdot (-1) \\cdot 2 = -4$. Leaving off the inner derivative $2$ is the whole point of the chain rule.",
           "check": [
             "Eq(diff((2*x + (-5))**2, x).subs(x, 2), -4)"
           ]
@@ -14754,7 +14754,7 @@
             "$5000$"
           ],
           "correctIndex": 2,
-          "explanation": "Differentiate the outside, then multiply by the derivative of the inside: $f'(x) = 4(2x - 5)^{3}\\cdot 2$. At $x = 0$ the bracket is $-5$, so $f'(0) = 4 \\cdot -125 \\cdot 2 = -1000$. Leaving off the inner derivative $2$ is the whole point of the chain rule.",
+          "explanation": "Differentiate the outside, then multiply by the derivative of the inside: $f'(x) = 4(2x - 5)^{3}\\cdot 2$. At $x = 0$ the bracket is $-5$, so $f'(0) = 4 \\cdot (-125) \\cdot 2 = -1000$. Leaving off the inner derivative $2$ is the whole point of the chain rule.",
           "check": [
             "Eq(diff((2*x + (-5))**4, x).subs(x, 0), -1000)"
           ]
@@ -14769,7 +14769,7 @@
             "$-216$"
           ],
           "correctIndex": 3,
-          "explanation": "Differentiate the outside, then multiply by the derivative of the inside: $f'(x) = 4(2x - 5)^{3}\\cdot 2$. At $x = 1$ the bracket is $-3$, so $f'(1) = 4 \\cdot -27 \\cdot 2 = -216$. Leaving off the inner derivative $2$ is the whole point of the chain rule.",
+          "explanation": "Differentiate the outside, then multiply by the derivative of the inside: $f'(x) = 4(2x - 5)^{3}\\cdot 2$. At $x = 1$ the bracket is $-3$, so $f'(1) = 4 \\cdot (-27) \\cdot 2 = -216$. Leaving off the inner derivative $2$ is the whole point of the chain rule.",
           "check": [
             "Eq(diff((2*x + (-5))**4, x).subs(x, 1), -216)"
           ]
@@ -14784,7 +14784,7 @@
             "$8$"
           ],
           "correctIndex": 0,
-          "explanation": "Differentiate the outside, then multiply by the derivative of the inside: $f'(x) = 4(2x - 5)^{3}\\cdot 2$. At $x = 2$ the bracket is $-1$, so $f'(2) = 4 \\cdot -1 \\cdot 2 = -8$. Leaving off the inner derivative $2$ is the whole point of the chain rule.",
+          "explanation": "Differentiate the outside, then multiply by the derivative of the inside: $f'(x) = 4(2x - 5)^{3}\\cdot 2$. At $x = 2$ the bracket is $-1$, so $f'(2) = 4 \\cdot (-1) \\cdot 2 = -8$. Leaving off the inner derivative $2$ is the whole point of the chain rule.",
           "check": [
             "Eq(diff((2*x + (-5))**4, x).subs(x, 2), -8)"
           ]
@@ -14799,7 +14799,7 @@
             "$64$"
           ],
           "correctIndex": 1,
-          "explanation": "Differentiate the outside, then multiply by the derivative of the inside: $f'(x) = 2(2x - 4)^{1}\\cdot 2$. At $x = 0$ the bracket is $-4$, so $f'(0) = 2 \\cdot -4 \\cdot 2 = -16$. Leaving off the inner derivative $2$ is the whole point of the chain rule.",
+          "explanation": "Differentiate the outside, then multiply by the derivative of the inside: $f'(x) = 2(2x - 4)^{1}\\cdot 2$. At $x = 0$ the bracket is $-4$, so $f'(0) = 2 \\cdot (-4) \\cdot 2 = -16$. Leaving off the inner derivative $2$ is the whole point of the chain rule.",
           "check": [
             "Eq(diff((2*x + (-4))**2, x).subs(x, 0), -16)"
           ]
@@ -14814,7 +14814,7 @@
             "$16$"
           ],
           "correctIndex": 2,
-          "explanation": "Differentiate the outside, then multiply by the derivative of the inside: $f'(x) = 2(2x - 4)^{1}\\cdot 2$. At $x = 1$ the bracket is $-2$, so $f'(1) = 2 \\cdot -2 \\cdot 2 = -8$. Leaving off the inner derivative $2$ is the whole point of the chain rule.",
+          "explanation": "Differentiate the outside, then multiply by the derivative of the inside: $f'(x) = 2(2x - 4)^{1}\\cdot 2$. At $x = 1$ the bracket is $-2$, so $f'(1) = 2 \\cdot (-2) \\cdot 2 = -8$. Leaving off the inner derivative $2$ is the whole point of the chain rule.",
           "check": [
             "Eq(diff((2*x + (-4))**2, x).subs(x, 1), -8)"
           ]
@@ -14859,7 +14859,7 @@
             "$2048$"
           ],
           "correctIndex": 1,
-          "explanation": "Differentiate the outside, then multiply by the derivative of the inside: $f'(x) = 4(2x - 4)^{3}\\cdot 2$. At $x = 0$ the bracket is $-4$, so $f'(0) = 4 \\cdot -64 \\cdot 2 = -512$. Leaving off the inner derivative $2$ is the whole point of the chain rule.",
+          "explanation": "Differentiate the outside, then multiply by the derivative of the inside: $f'(x) = 4(2x - 4)^{3}\\cdot 2$. At $x = 0$ the bracket is $-4$, so $f'(0) = 4 \\cdot (-64) \\cdot 2 = -512$. Leaving off the inner derivative $2$ is the whole point of the chain rule.",
           "check": [
             "Eq(diff((2*x + (-4))**4, x).subs(x, 0), -512)"
           ]
@@ -14874,7 +14874,7 @@
             "$128$"
           ],
           "correctIndex": 2,
-          "explanation": "Differentiate the outside, then multiply by the derivative of the inside: $f'(x) = 4(2x - 4)^{3}\\cdot 2$. At $x = 1$ the bracket is $-2$, so $f'(1) = 4 \\cdot -8 \\cdot 2 = -64$. Leaving off the inner derivative $2$ is the whole point of the chain rule.",
+          "explanation": "Differentiate the outside, then multiply by the derivative of the inside: $f'(x) = 4(2x - 4)^{3}\\cdot 2$. At $x = 1$ the bracket is $-2$, so $f'(1) = 4 \\cdot (-8) \\cdot 2 = -64$. Leaving off the inner derivative $2$ is the whole point of the chain rule.",
           "check": [
             "Eq(diff((2*x + (-4))**4, x).subs(x, 1), -64)"
           ]
@@ -14889,7 +14889,7 @@
             "$-12$"
           ],
           "correctIndex": 3,
-          "explanation": "Differentiate the outside, then multiply by the derivative of the inside: $f'(x) = 2(2x - 3)^{1}\\cdot 2$. At $x = 0$ the bracket is $-3$, so $f'(0) = 2 \\cdot -3 \\cdot 2 = -12$. Leaving off the inner derivative $2$ is the whole point of the chain rule.",
+          "explanation": "Differentiate the outside, then multiply by the derivative of the inside: $f'(x) = 2(2x - 3)^{1}\\cdot 2$. At $x = 0$ the bracket is $-3$, so $f'(0) = 2 \\cdot (-3) \\cdot 2 = -12$. Leaving off the inner derivative $2$ is the whole point of the chain rule.",
           "check": [
             "Eq(diff((2*x + (-3))**2, x).subs(x, 0), -12)"
           ]
@@ -14904,7 +14904,7 @@
             "$4$"
           ],
           "correctIndex": 0,
-          "explanation": "Differentiate the outside, then multiply by the derivative of the inside: $f'(x) = 2(2x - 3)^{1}\\cdot 2$. At $x = 1$ the bracket is $-1$, so $f'(1) = 2 \\cdot -1 \\cdot 2 = -4$. Leaving off the inner derivative $2$ is the whole point of the chain rule.",
+          "explanation": "Differentiate the outside, then multiply by the derivative of the inside: $f'(x) = 2(2x - 3)^{1}\\cdot 2$. At $x = 1$ the bracket is $-1$, so $f'(1) = 2 \\cdot (-1) \\cdot 2 = -4$. Leaving off the inner derivative $2$ is the whole point of the chain rule.",
           "check": [
             "Eq(diff((2*x + (-3))**2, x).subs(x, 1), -4)"
           ]
@@ -14949,7 +14949,7 @@
             "$-216$"
           ],
           "correctIndex": 3,
-          "explanation": "Differentiate the outside, then multiply by the derivative of the inside: $f'(x) = 4(2x - 3)^{3}\\cdot 2$. At $x = 0$ the bracket is $-3$, so $f'(0) = 4 \\cdot -27 \\cdot 2 = -216$. Leaving off the inner derivative $2$ is the whole point of the chain rule.",
+          "explanation": "Differentiate the outside, then multiply by the derivative of the inside: $f'(x) = 4(2x - 3)^{3}\\cdot 2$. At $x = 0$ the bracket is $-3$, so $f'(0) = 4 \\cdot (-27) \\cdot 2 = -216$. Leaving off the inner derivative $2$ is the whole point of the chain rule.",
           "check": [
             "Eq(diff((2*x + (-3))**4, x).subs(x, 0), -216)"
           ]
@@ -14964,7 +14964,7 @@
             "$8$"
           ],
           "correctIndex": 0,
-          "explanation": "Differentiate the outside, then multiply by the derivative of the inside: $f'(x) = 4(2x - 3)^{3}\\cdot 2$. At $x = 1$ the bracket is $-1$, so $f'(1) = 4 \\cdot -1 \\cdot 2 = -8$. Leaving off the inner derivative $2$ is the whole point of the chain rule.",
+          "explanation": "Differentiate the outside, then multiply by the derivative of the inside: $f'(x) = 4(2x - 3)^{3}\\cdot 2$. At $x = 1$ the bracket is $-1$, so $f'(1) = 4 \\cdot (-1) \\cdot 2 = -8$. Leaving off the inner derivative $2$ is the whole point of the chain rule.",
           "check": [
             "Eq(diff((2*x + (-3))**4, x).subs(x, 1), -8)"
           ]
@@ -14979,7 +14979,7 @@
             "$16$"
           ],
           "correctIndex": 1,
-          "explanation": "Differentiate the outside, then multiply by the derivative of the inside: $f'(x) = 2(2x - 2)^{1}\\cdot 2$. At $x = 0$ the bracket is $-2$, so $f'(0) = 2 \\cdot -2 \\cdot 2 = -8$. Leaving off the inner derivative $2$ is the whole point of the chain rule.",
+          "explanation": "Differentiate the outside, then multiply by the derivative of the inside: $f'(x) = 2(2x - 2)^{1}\\cdot 2$. At $x = 0$ the bracket is $-2$, so $f'(0) = 2 \\cdot (-2) \\cdot 2 = -8$. Leaving off the inner derivative $2$ is the whole point of the chain rule.",
           "check": [
             "Eq(diff((2*x + (-2))**2, x).subs(x, 0), -8)"
           ]
@@ -15024,7 +15024,7 @@
             "$128$"
           ],
           "correctIndex": 0,
-          "explanation": "Differentiate the outside, then multiply by the derivative of the inside: $f'(x) = 4(2x - 2)^{3}\\cdot 2$. At $x = 0$ the bracket is $-2$, so $f'(0) = 4 \\cdot -8 \\cdot 2 = -64$. Leaving off the inner derivative $2$ is the whole point of the chain rule.",
+          "explanation": "Differentiate the outside, then multiply by the derivative of the inside: $f'(x) = 4(2x - 2)^{3}\\cdot 2$. At $x = 0$ the bracket is $-2$, so $f'(0) = 4 \\cdot (-8) \\cdot 2 = -64$. Leaving off the inner derivative $2$ is the whole point of the chain rule.",
           "check": [
             "Eq(diff((2*x + (-2))**4, x).subs(x, 0), -64)"
           ]
@@ -15054,7 +15054,7 @@
             "$4$"
           ],
           "correctIndex": 2,
-          "explanation": "Differentiate the outside, then multiply by the derivative of the inside: $f'(x) = 2(2x - 1)^{1}\\cdot 2$. At $x = 0$ the bracket is $-1$, so $f'(0) = 2 \\cdot -1 \\cdot 2 = -4$. Leaving off the inner derivative $2$ is the whole point of the chain rule.",
+          "explanation": "Differentiate the outside, then multiply by the derivative of the inside: $f'(x) = 2(2x - 1)^{1}\\cdot 2$. At $x = 0$ the bracket is $-1$, so $f'(0) = 2 \\cdot (-1) \\cdot 2 = -4$. Leaving off the inner derivative $2$ is the whole point of the chain rule.",
           "check": [
             "Eq(diff((2*x + (-1))**2, x).subs(x, 0), -4)"
           ]
@@ -15099,7 +15099,7 @@
             "$8$"
           ],
           "correctIndex": 1,
-          "explanation": "Differentiate the outside, then multiply by the derivative of the inside: $f'(x) = 4(2x - 1)^{3}\\cdot 2$. At $x = 0$ the bracket is $-1$, so $f'(0) = 4 \\cdot -1 \\cdot 2 = -8$. Leaving off the inner derivative $2$ is the whole point of the chain rule.",
+          "explanation": "Differentiate the outside, then multiply by the derivative of the inside: $f'(x) = 4(2x - 1)^{3}\\cdot 2$. At $x = 0$ the bracket is $-1$, so $f'(0) = 4 \\cdot (-1) \\cdot 2 = -8$. Leaving off the inner derivative $2$ is the whole point of the chain rule.",
           "check": [
             "Eq(diff((2*x + (-1))**4, x).subs(x, 0), -8)"
           ]
@@ -15205,7 +15205,7 @@
       "variants": [
         {
           "id": "IBHL-C6-v01",
-          "statement": "Find the area enclosed between $y = 1x$ and $y = 4x^2$.",
+          "statement": "Find the area enclosed between $y = x$ and $y = 4x^2$.",
           "options": [
             "$\\frac{1}{96}$",
             "$\\frac{1}{48}$",
@@ -15213,7 +15213,7 @@
             "$\\frac{1}{24}$"
           ],
           "correctIndex": 0,
-          "explanation": "The curves meet where $4x^2 = 1x$, at $x = 0$ and $x = \\frac{1}{4}$. Between those the line is above, so the area is $\\int_0^{\\frac{1}{4}}(1x - 4x^2)\\,dx = \\frac{1}{96}$. Integrating just one of the two curves — rather than their difference — is the error to watch for.",
+          "explanation": "The curves meet where $4x^2 = x$, at $x = 0$ and $x = \\frac{1}{4}$. Between those the line is above, so the area is $\\int_0^{\\frac{1}{4}}(x - 4x^2)\\,dx = \\frac{1}{96}$. Integrating just one of the two curves — rather than their difference — is the error to watch for.",
           "check": [
             "Eq(integrate(1*x - 4*x**2, (x, 0, Rational(1, 4))), Rational(1, 96))"
           ]

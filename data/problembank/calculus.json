@@ -1565,7 +1565,7 @@
             "$2x^2 + 3x$"
           ],
           "correctIndex": 0,
-          "explanation": "Expanding the top gives $1(2xh + h^2) + 3h$; dividing by $h$ leaves $2x + 1h + 3$, and letting $h \\to 0$ kills the middle term. The result is $2x + 3$ — the same answer the power rule gives, which is exactly why the power rule is allowed.",
+          "explanation": "Expanding the top gives $1(2xh + h^2) + 3h$; dividing by $h$ leaves $2x + h + 3$, and letting $h \\to 0$ kills the middle term. The result is $2x + 3$ — the same answer the power rule gives, which is exactly why the power rule is allowed.",
           "check": [
             "diff((1)*x**2 + (3)*x, x) - ((2)*x + (3)) == 0"
           ]
@@ -1580,7 +1580,7 @@
             "$4x^2 - x$"
           ],
           "correctIndex": 1,
-          "explanation": "Expanding the top gives $2(2xh + h^2) + -1h$; dividing by $h$ leaves $4x + 2h + -1$, and letting $h \\to 0$ kills the middle term. The result is $4x - 1$ — the same answer the power rule gives, which is exactly why the power rule is allowed.",
+          "explanation": "Expanding the top gives $2(2xh + h^2) - h$; dividing by $h$ leaves $4x + 2h + (-1)$, and letting $h \\to 0$ kills the middle term. The result is $4x - 1$ — the same answer the power rule gives, which is exactly why the power rule is allowed.",
           "check": [
             "diff((2)*x**2 + (-1)*x, x) - ((4)*x + (-1)) == 0"
           ]
@@ -1610,7 +1610,7 @@
             "$2x - 5$"
           ],
           "correctIndex": 3,
-          "explanation": "Expanding the top gives $1(2xh + h^2) + -5h$; dividing by $h$ leaves $2x + 1h + -5$, and letting $h \\to 0$ kills the middle term. The result is $2x - 5$ — the same answer the power rule gives, which is exactly why the power rule is allowed.",
+          "explanation": "Expanding the top gives $1(2xh + h^2) - 5h$; dividing by $h$ leaves $2x + h + (-5)$, and letting $h \\to 0$ kills the middle term. The result is $2x - 5$ — the same answer the power rule gives, which is exactly why the power rule is allowed.",
           "check": [
             "diff((1)*x**2 + (-5)*x, x) - ((2)*x + (-5)) == 0"
           ]
@@ -1655,7 +1655,7 @@
             "$10x^2 - 3x$"
           ],
           "correctIndex": 2,
-          "explanation": "Expanding the top gives $5(2xh + h^2) + -3h$; dividing by $h$ leaves $10x + 5h + -3$, and letting $h \\to 0$ kills the middle term. The result is $10x - 3$ — the same answer the power rule gives, which is exactly why the power rule is allowed.",
+          "explanation": "Expanding the top gives $5(2xh + h^2) - 3h$; dividing by $h$ leaves $10x + 5h + (-3)$, and letting $h \\to 0$ kills the middle term. The result is $10x - 3$ — the same answer the power rule gives, which is exactly why the power rule is allowed.",
           "check": [
             "diff((5)*x**2 + (-3)*x, x) - ((10)*x + (-3)) == 0"
           ]
@@ -1670,7 +1670,7 @@
             "$6x + 1$"
           ],
           "correctIndex": 3,
-          "explanation": "Expanding the top gives $3(2xh + h^2) + 1h$; dividing by $h$ leaves $6x + 3h + 1$, and letting $h \\to 0$ kills the middle term. The result is $6x + 1$ — the same answer the power rule gives, which is exactly why the power rule is allowed.",
+          "explanation": "Expanding the top gives $3(2xh + h^2) + h$; dividing by $h$ leaves $6x + 3h + 1$, and letting $h \\to 0$ kills the middle term. The result is $6x + 1$ — the same answer the power rule gives, which is exactly why the power rule is allowed.",
           "check": [
             "diff((3)*x**2 + (1)*x, x) - ((6)*x + (1)) == 0"
           ]
@@ -1685,7 +1685,7 @@
             "$2x^2 + 8x$"
           ],
           "correctIndex": 0,
-          "explanation": "Expanding the top gives $1(2xh + h^2) + 8h$; dividing by $h$ leaves $2x + 1h + 8$, and letting $h \\to 0$ kills the middle term. The result is $2x + 8$ — the same answer the power rule gives, which is exactly why the power rule is allowed.",
+          "explanation": "Expanding the top gives $1(2xh + h^2) + 8h$; dividing by $h$ leaves $2x + h + 8$, and letting $h \\to 0$ kills the middle term. The result is $2x + 8$ — the same answer the power rule gives, which is exactly why the power rule is allowed.",
           "check": [
             "diff((1)*x**2 + (8)*x, x) - ((2)*x + (8)) == 0"
           ]
@@ -1700,7 +1700,7 @@
             "$12x^2 - 2x$"
           ],
           "correctIndex": 1,
-          "explanation": "Expanding the top gives $6(2xh + h^2) + -2h$; dividing by $h$ leaves $12x + 6h + -2$, and letting $h \\to 0$ kills the middle term. The result is $12x - 2$ — the same answer the power rule gives, which is exactly why the power rule is allowed.",
+          "explanation": "Expanding the top gives $6(2xh + h^2) - 2h$; dividing by $h$ leaves $12x + 6h + (-2)$, and letting $h \\to 0$ kills the middle term. The result is $12x - 2$ — the same answer the power rule gives, which is exactly why the power rule is allowed.",
           "check": [
             "diff((6)*x**2 + (-2)*x, x) - ((12)*x + (-2)) == 0"
           ]
@@ -1730,7 +1730,7 @@
             "$8x - 6$"
           ],
           "correctIndex": 3,
-          "explanation": "Expanding the top gives $4(2xh + h^2) + -6h$; dividing by $h$ leaves $8x + 4h + -6$, and letting $h \\to 0$ kills the middle term. The result is $8x - 6$ — the same answer the power rule gives, which is exactly why the power rule is allowed.",
+          "explanation": "Expanding the top gives $4(2xh + h^2) - 6h$; dividing by $h$ leaves $8x + 4h + (-6)$, and letting $h \\to 0$ kills the middle term. The result is $8x - 6$ — the same answer the power rule gives, which is exactly why the power rule is allowed.",
           "check": [
             "diff((4)*x**2 + (-6)*x, x) - ((8)*x + (-6)) == 0"
           ]
@@ -2279,7 +2279,7 @@
             "$1$"
           ],
           "correctIndex": 1,
-          "explanation": "Chain rule: $f'(x) = 2(3x + 2)^{1} \\cdot 3$, and the inner value at $x = -1$ is $-1$, so $f'(-1) = 2 \\cdot -1^{1} \\cdot 3 = -6$. Forgetting the inner derivative $3$ gives $-2$.",
+          "explanation": "Chain rule: $f'(x) = 2(3x + 2)^{1} \\cdot 3$, and the inner value at $x = -1$ is $-1$, so $f'(-1) = 2 \\cdot (-1)^{1} \\cdot 3 = -6$. Forgetting the inner derivative $3$ gives $-2$.",
           "check": [
             "diff(((3)*x + (2))**2, x).subs(x, (-1)) == -6"
           ]
@@ -4664,7 +4664,7 @@
             "$16$"
           ],
           "correctIndex": 1,
-          "explanation": "Antidifferentiate term by term: $\\int(6x^2 - 3)dx = 2x^3 + -3x$. Evaluating from $0$ to $2$ gives $16 + -6 = 10$. Differentiating instead of integrating is the reflex to watch for on a question that looks this routine.",
+          "explanation": "Antidifferentiate term by term: $\\int(6x^2 - 3)dx = 2x^3 - 3x$. Evaluating from $0$ to $2$ gives $16 + (-6) = 10$. Differentiating instead of integrating is the reflex to watch for on a question that looks this routine.",
           "check": [
             "integrate((6)*x**2 + (-3), (x, 0, 2)) == Rational(10, 1)"
           ]
@@ -4694,7 +4694,7 @@
             "$5$"
           ],
           "correctIndex": 3,
-          "explanation": "Antidifferentiate term by term: $\\int(12x^2 + 1)dx = 4x^3 + 1x$. Evaluating from $0$ to $1$ gives $4 + 1 = 5$. Differentiating instead of integrating is the reflex to watch for on a question that looks this routine.",
+          "explanation": "Antidifferentiate term by term: $\\int(12x^2 + 1)dx = 4x^3 + x$. Evaluating from $0$ to $1$ gives $4 + 1 = 5$. Differentiating instead of integrating is the reflex to watch for on a question that looks this routine.",
           "check": [
             "integrate((12)*x**2 + (1), (x, 0, 1)) == Rational(5, 1)"
           ]
@@ -4709,7 +4709,7 @@
             "$8$"
           ],
           "correctIndex": 0,
-          "explanation": "Antidifferentiate term by term: $\\int(3x^2 - 6)dx = x^3 + -6x$. Evaluating from $0$ to $2$ gives $8 + -12 = -4$. Differentiating instead of integrating is the reflex to watch for on a question that looks this routine.",
+          "explanation": "Antidifferentiate term by term: $\\int(3x^2 - 6)dx = x^3 - 6x$. Evaluating from $0$ to $2$ gives $8 + (-12) = -4$. Differentiating instead of integrating is the reflex to watch for on a question that looks this routine.",
           "check": [
             "integrate((3)*x**2 + (-6), (x, 0, 2)) == Rational(-4, 1)"
           ]
@@ -4769,7 +4769,7 @@
             "$5$"
           ],
           "correctIndex": 0,
-          "explanation": "Antidifferentiate term by term: $\\int(15x^2 - 1)dx = 5x^3 + -1x$. Evaluating from $0$ to $1$ gives $5 + -1 = 4$. Differentiating instead of integrating is the reflex to watch for on a question that looks this routine.",
+          "explanation": "Antidifferentiate term by term: $\\int(15x^2 - 1)dx = 5x^3 - x$. Evaluating from $0$ to $1$ gives $5 + (-1) = 4$. Differentiating instead of integrating is the reflex to watch for on a question that looks this routine.",
           "check": [
             "integrate((15)*x**2 + (-1), (x, 0, 1)) == Rational(4, 1)"
           ]
@@ -4814,7 +4814,7 @@
             "$28$"
           ],
           "correctIndex": 3,
-          "explanation": "Antidifferentiate term by term: $\\int(12x^2 - 2)dx = 4x^3 + -2x$. Evaluating from $0$ to $2$ gives $32 + -4 = 28$. Differentiating instead of integrating is the reflex to watch for on a question that looks this routine.",
+          "explanation": "Antidifferentiate term by term: $\\int(12x^2 - 2)dx = 4x^3 - 2x$. Evaluating from $0$ to $2$ gives $32 + (-4) = 28$. Differentiating instead of integrating is the reflex to watch for on a question that looks this routine.",
           "check": [
             "integrate((12)*x**2 + (-2), (x, 0, 2)) == Rational(28, 1)"
           ]
@@ -6364,7 +6364,7 @@
         },
         {
           "id": "CALX-pow-v02",
-          "statement": "Differentiate $f(x) = 2x^{3} + -3$.",
+          "statement": "Differentiate $f(x) = 2x^{3} - 3$.",
           "options": [
             "$4$",
             "$6$",
@@ -6409,7 +6409,7 @@
         },
         {
           "id": "CALX-pow-v05",
-          "statement": "Differentiate $f(x) = 2x^{4} + -3$.",
+          "statement": "Differentiate $f(x) = 2x^{4} - 3$.",
           "options": [
             "$8$",
             "$6$",
@@ -6454,7 +6454,7 @@
         },
         {
           "id": "CALX-pow-v08",
-          "statement": "Differentiate $f(x) = 2x^{5} + -3$.",
+          "statement": "Differentiate $f(x) = 2x^{5} - 3$.",
           "options": [
             "$8$",
             "$2$",
@@ -6499,7 +6499,7 @@
         },
         {
           "id": "CALX-pow-v11",
-          "statement": "Differentiate $f(x) = 2x^{6} + -3$.",
+          "statement": "Differentiate $f(x) = 2x^{6} - 3$.",
           "options": [
             "$10$",
             "$2$",
@@ -6664,7 +6664,7 @@
         },
         {
           "id": "CALX-pow-v22",
-          "statement": "Differentiate $f(x) = 4x^{3} + -3$.",
+          "statement": "Differentiate $f(x) = 4x^{3} - 3$.",
           "options": [
             "$8$",
             "$12$",
@@ -6709,7 +6709,7 @@
         },
         {
           "id": "CALX-pow-v25",
-          "statement": "Differentiate $f(x) = 4x^{4} + -3$.",
+          "statement": "Differentiate $f(x) = 4x^{4} - 3$.",
           "options": [
             "$16$",
             "$12$",
@@ -6754,7 +6754,7 @@
         },
         {
           "id": "CALX-pow-v28",
-          "statement": "Differentiate $f(x) = 4x^{5} + -3$.",
+          "statement": "Differentiate $f(x) = 4x^{5} - 3$.",
           "options": [
             "$16$",
             "$4$",
@@ -6799,7 +6799,7 @@
         },
         {
           "id": "CALX-pow-v31",
-          "statement": "Differentiate $f(x) = 4x^{6} + -3$.",
+          "statement": "Differentiate $f(x) = 4x^{6} - 3$.",
           "options": [
             "$20$",
             "$4$",
@@ -6844,7 +6844,7 @@
         },
         {
           "id": "CALX-pow-v34",
-          "statement": "Differentiate $f(x) = 5x^{3} + -3$.",
+          "statement": "Differentiate $f(x) = 5x^{3} - 3$.",
           "options": [
             "$10$",
             "$15$",
@@ -7485,7 +7485,7 @@
             "$3$"
           ],
           "correctIndex": 2,
-          "explanation": "Expanding first is legitimate: $(2x + 1)(x - 1) = 2x^2 + -1x - 1$, whose derivative is $4x + -1$. The coefficient of $x$ is $4$ — twice the leading coefficient, because the $x^2$ term dominates the differentiation.",
+          "explanation": "Expanding first is legitimate: $(2x + 1)(x - 1) = 2x^2 - x - 1$, whose derivative is $4x + (-1)$. The coefficient of $x$ is $4$ — twice the leading coefficient, because the $x^2$ term dominates the differentiation.",
           "check": [
             "Eq(expand(diff((2*x + (1))*(x + (-1)), x)), 4*x + (-1))"
           ]
@@ -7515,7 +7515,7 @@
             "$3$"
           ],
           "correctIndex": 0,
-          "explanation": "Expanding first is legitimate: $(2x - 2)(x - 1) = 2x^2 + -4x + 2$, whose derivative is $4x + -4$. The coefficient of $x$ is $4$ — twice the leading coefficient, because the $x^2$ term dominates the differentiation.",
+          "explanation": "Expanding first is legitimate: $(2x - 2)(x - 1) = 2x^2 - 4x + 2$, whose derivative is $4x + (-4)$. The coefficient of $x$ is $4$ — twice the leading coefficient, because the $x^2$ term dominates the differentiation.",
           "check": [
             "Eq(expand(diff((2*x + (-2))*(x + (-1)), x)), 4*x + (-4))"
           ]
@@ -7575,7 +7575,7 @@
             "$3$"
           ],
           "correctIndex": 0,
-          "explanation": "Expanding first is legitimate: $(2x + 3)(x - 1) = 2x^2 + 1x - 3$, whose derivative is $4x + 1$. The coefficient of $x$ is $4$ — twice the leading coefficient, because the $x^2$ term dominates the differentiation.",
+          "explanation": "Expanding first is legitimate: $(2x + 3)(x - 1) = 2x^2 + x - 3$, whose derivative is $4x + 1$. The coefficient of $x$ is $4$ — twice the leading coefficient, because the $x^2$ term dominates the differentiation.",
           "check": [
             "Eq(expand(diff((2*x + (3))*(x + (-1)), x)), 4*x + (1))"
           ]
@@ -7605,7 +7605,7 @@
             "$3$"
           ],
           "correctIndex": 2,
-          "explanation": "Expanding first is legitimate: $(2x - 4)(x + 2) = 2x^2 + 0x - 8$, whose derivative is $4x + 0$. The coefficient of $x$ is $4$ — twice the leading coefficient, because the $x^2$ term dominates the differentiation.",
+          "explanation": "Expanding first is legitimate: $(2x - 4)(x + 2) = 2x^2 - 8$, whose derivative is $4x + 0$. The coefficient of $x$ is $4$ — twice the leading coefficient, because the $x^2$ term dominates the differentiation.",
           "check": [
             "Eq(expand(diff((2*x + (-4))*(x + (2)), x)), 4*x + (0))"
           ]
@@ -7620,7 +7620,7 @@
             "$4$"
           ],
           "correctIndex": 3,
-          "explanation": "Expanding first is legitimate: $(2x - 4)(x - 1) = 2x^2 + -6x + 4$, whose derivative is $4x + -6$. The coefficient of $x$ is $4$ — twice the leading coefficient, because the $x^2$ term dominates the differentiation.",
+          "explanation": "Expanding first is legitimate: $(2x - 4)(x - 1) = 2x^2 - 6x + 4$, whose derivative is $4x + (-6)$. The coefficient of $x$ is $4$ — twice the leading coefficient, because the $x^2$ term dominates the differentiation.",
           "check": [
             "Eq(expand(diff((2*x + (-4))*(x + (-1)), x)), 4*x + (-6))"
           ]
@@ -7710,7 +7710,7 @@
             "$4$"
           ],
           "correctIndex": 1,
-          "explanation": "Expanding first is legitimate: $(3x + 1)(x - 1) = 3x^2 + -2x - 1$, whose derivative is $6x + -2$. The coefficient of $x$ is $6$ — twice the leading coefficient, because the $x^2$ term dominates the differentiation.",
+          "explanation": "Expanding first is legitimate: $(3x + 1)(x - 1) = 3x^2 - 2x - 1$, whose derivative is $6x + (-2)$. The coefficient of $x$ is $6$ — twice the leading coefficient, because the $x^2$ term dominates the differentiation.",
           "check": [
             "Eq(expand(diff((3*x + (1))*(x + (-1)), x)), 6*x + (-2))"
           ]
@@ -7755,7 +7755,7 @@
             "$4$"
           ],
           "correctIndex": 0,
-          "explanation": "Expanding first is legitimate: $(3x - 2)(x - 1) = 3x^2 + -5x + 2$, whose derivative is $6x + -5$. The coefficient of $x$ is $6$ — twice the leading coefficient, because the $x^2$ term dominates the differentiation.",
+          "explanation": "Expanding first is legitimate: $(3x - 2)(x - 1) = 3x^2 - 5x + 2$, whose derivative is $6x + (-5)$. The coefficient of $x$ is $6$ — twice the leading coefficient, because the $x^2$ term dominates the differentiation.",
           "check": [
             "Eq(expand(diff((3*x + (-2))*(x + (-1)), x)), 6*x + (-5))"
           ]
@@ -7815,7 +7815,7 @@
             "$4$"
           ],
           "correctIndex": 0,
-          "explanation": "Expanding first is legitimate: $(3x + 3)(x - 1) = 3x^2 + 0x - 3$, whose derivative is $6x + 0$. The coefficient of $x$ is $6$ — twice the leading coefficient, because the $x^2$ term dominates the differentiation.",
+          "explanation": "Expanding first is legitimate: $(3x + 3)(x - 1) = 3x^2 - 3$, whose derivative is $6x + 0$. The coefficient of $x$ is $6$ — twice the leading coefficient, because the $x^2$ term dominates the differentiation.",
           "check": [
             "Eq(expand(diff((3*x + (3))*(x + (-1)), x)), 6*x + (0))"
           ]
@@ -7875,7 +7875,7 @@
             "$4$"
           ],
           "correctIndex": 0,
-          "explanation": "Expanding first is legitimate: $(3x - 4)(x - 1) = 3x^2 + -7x + 4$, whose derivative is $6x + -7$. The coefficient of $x$ is $6$ — twice the leading coefficient, because the $x^2$ term dominates the differentiation.",
+          "explanation": "Expanding first is legitimate: $(3x - 4)(x - 1) = 3x^2 - 7x + 4$, whose derivative is $6x + (-7)$. The coefficient of $x$ is $6$ — twice the leading coefficient, because the $x^2$ term dominates the differentiation.",
           "check": [
             "Eq(expand(diff((3*x + (-4))*(x + (-1)), x)), 6*x + (-7))"
           ]
@@ -7996,7 +7996,7 @@
       "variants": [
         {
           "id": "CALX-int-v01",
-          "statement": "Evaluate $\\displaystyle\\int_0^{3} 1x^{1}\\,dx$.",
+          "statement": "Evaluate $\\displaystyle\\int_0^{3} x\\,dx$.",
           "options": [
             "$\\frac{9}{2}$",
             "$9$",
@@ -8004,14 +8004,14 @@
             "$\\frac{3}{2}$"
           ],
           "correctIndex": 0,
-          "explanation": "Antidifferentiate then evaluate: $\\int 1x^{1}dx = \\frac{1}{2}x^{2}$, and at $x = 3$ this is $\\frac{1 \\cdot 9}{2} = \\frac{9}{2}$ (the lower limit contributes $0$). Forgetting to divide by the new exponent is the usual slip.",
+          "explanation": "Antidifferentiate then evaluate: $\\int x^{1}dx = \\frac{1}{2}x^{2}$, and at $x = 3$ this is $\\frac{1 \\cdot 9}{2} = \\frac{9}{2}$ (the lower limit contributes $0$). Forgetting to divide by the new exponent is the usual slip.",
           "check": [
             "Eq(integrate(1*x**1, (x, 0, 3)), Rational(9,2))"
           ]
         },
         {
           "id": "CALX-int-v02",
-          "statement": "Evaluate $\\displaystyle\\int_0^{4} 1x^{1}\\,dx$.",
+          "statement": "Evaluate $\\displaystyle\\int_0^{4} x\\,dx$.",
           "options": [
             "$16$",
             "$8$",
@@ -8019,14 +8019,14 @@
             "$2$"
           ],
           "correctIndex": 1,
-          "explanation": "Antidifferentiate then evaluate: $\\int 1x^{1}dx = \\frac{1}{2}x^{2}$, and at $x = 4$ this is $\\frac{1 \\cdot 16}{2} = 8$ (the lower limit contributes $0$). Forgetting to divide by the new exponent is the usual slip.",
+          "explanation": "Antidifferentiate then evaluate: $\\int x^{1}dx = \\frac{1}{2}x^{2}$, and at $x = 4$ this is $\\frac{1 \\cdot 16}{2} = 8$ (the lower limit contributes $0$). Forgetting to divide by the new exponent is the usual slip.",
           "check": [
             "Eq(integrate(1*x**1, (x, 0, 4)), Rational(8,1))"
           ]
         },
         {
           "id": "CALX-int-v03",
-          "statement": "Evaluate $\\displaystyle\\int_0^{5} 1x^{1}\\,dx$.",
+          "statement": "Evaluate $\\displaystyle\\int_0^{5} x\\,dx$.",
           "options": [
             "$25$",
             "$5$",
@@ -8034,14 +8034,14 @@
             "$\\frac{5}{2}$"
           ],
           "correctIndex": 2,
-          "explanation": "Antidifferentiate then evaluate: $\\int 1x^{1}dx = \\frac{1}{2}x^{2}$, and at $x = 5$ this is $\\frac{1 \\cdot 25}{2} = \\frac{25}{2}$ (the lower limit contributes $0$). Forgetting to divide by the new exponent is the usual slip.",
+          "explanation": "Antidifferentiate then evaluate: $\\int x^{1}dx = \\frac{1}{2}x^{2}$, and at $x = 5$ this is $\\frac{1 \\cdot 25}{2} = \\frac{25}{2}$ (the lower limit contributes $0$). Forgetting to divide by the new exponent is the usual slip.",
           "check": [
             "Eq(integrate(1*x**1, (x, 0, 5)), Rational(25,2))"
           ]
         },
         {
           "id": "CALX-int-v04",
-          "statement": "Evaluate $\\displaystyle\\int_0^{2} 1x^{2}\\,dx$.",
+          "statement": "Evaluate $\\displaystyle\\int_0^{2} x^{2}\\,dx$.",
           "options": [
             "$8$",
             "$4$",
@@ -8049,14 +8049,14 @@
             "$\\frac{8}{3}$"
           ],
           "correctIndex": 3,
-          "explanation": "Antidifferentiate then evaluate: $\\int 1x^{2}dx = \\frac{1}{3}x^{3}$, and at $x = 2$ this is $\\frac{1 \\cdot 8}{3} = \\frac{8}{3}$ (the lower limit contributes $0$). Forgetting to divide by the new exponent is the usual slip.",
+          "explanation": "Antidifferentiate then evaluate: $\\int x^{2}dx = \\frac{1}{3}x^{3}$, and at $x = 2$ this is $\\frac{1 \\cdot 8}{3} = \\frac{8}{3}$ (the lower limit contributes $0$). Forgetting to divide by the new exponent is the usual slip.",
           "check": [
             "Eq(integrate(1*x**2, (x, 0, 2)), Rational(8,3))"
           ]
         },
         {
           "id": "CALX-int-v05",
-          "statement": "Evaluate $\\displaystyle\\int_0^{3} 1x^{2}\\,dx$.",
+          "statement": "Evaluate $\\displaystyle\\int_0^{3} x^{2}\\,dx$.",
           "options": [
             "$9$",
             "$27$",
@@ -8064,14 +8064,14 @@
             "$3$"
           ],
           "correctIndex": 0,
-          "explanation": "Antidifferentiate then evaluate: $\\int 1x^{2}dx = \\frac{1}{3}x^{3}$, and at $x = 3$ this is $\\frac{1 \\cdot 27}{3} = 9$ (the lower limit contributes $0$). Forgetting to divide by the new exponent is the usual slip.",
+          "explanation": "Antidifferentiate then evaluate: $\\int x^{2}dx = \\frac{1}{3}x^{3}$, and at $x = 3$ this is $\\frac{1 \\cdot 27}{3} = 9$ (the lower limit contributes $0$). Forgetting to divide by the new exponent is the usual slip.",
           "check": [
             "Eq(integrate(1*x**2, (x, 0, 3)), Rational(9,1))"
           ]
         },
         {
           "id": "CALX-int-v06",
-          "statement": "Evaluate $\\displaystyle\\int_0^{4} 1x^{2}\\,dx$.",
+          "statement": "Evaluate $\\displaystyle\\int_0^{4} x^{2}\\,dx$.",
           "options": [
             "$64$",
             "$\\frac{64}{3}$",
@@ -8079,14 +8079,14 @@
             "$\\frac{16}{3}$"
           ],
           "correctIndex": 1,
-          "explanation": "Antidifferentiate then evaluate: $\\int 1x^{2}dx = \\frac{1}{3}x^{3}$, and at $x = 4$ this is $\\frac{1 \\cdot 64}{3} = \\frac{64}{3}$ (the lower limit contributes $0$). Forgetting to divide by the new exponent is the usual slip.",
+          "explanation": "Antidifferentiate then evaluate: $\\int x^{2}dx = \\frac{1}{3}x^{3}$, and at $x = 4$ this is $\\frac{1 \\cdot 64}{3} = \\frac{64}{3}$ (the lower limit contributes $0$). Forgetting to divide by the new exponent is the usual slip.",
           "check": [
             "Eq(integrate(1*x**2, (x, 0, 4)), Rational(64,3))"
           ]
         },
         {
           "id": "CALX-int-v07",
-          "statement": "Evaluate $\\displaystyle\\int_0^{5} 1x^{2}\\,dx$.",
+          "statement": "Evaluate $\\displaystyle\\int_0^{5} x^{2}\\,dx$.",
           "options": [
             "$125$",
             "$10$",
@@ -8094,14 +8094,14 @@
             "$\\frac{25}{3}$"
           ],
           "correctIndex": 2,
-          "explanation": "Antidifferentiate then evaluate: $\\int 1x^{2}dx = \\frac{1}{3}x^{3}$, and at $x = 5$ this is $\\frac{1 \\cdot 125}{3} = \\frac{125}{3}$ (the lower limit contributes $0$). Forgetting to divide by the new exponent is the usual slip.",
+          "explanation": "Antidifferentiate then evaluate: $\\int x^{2}dx = \\frac{1}{3}x^{3}$, and at $x = 5$ this is $\\frac{1 \\cdot 125}{3} = \\frac{125}{3}$ (the lower limit contributes $0$). Forgetting to divide by the new exponent is the usual slip.",
           "check": [
             "Eq(integrate(1*x**2, (x, 0, 5)), Rational(125,3))"
           ]
         },
         {
           "id": "CALX-int-v08",
-          "statement": "Evaluate $\\displaystyle\\int_0^{2} 1x^{3}\\,dx$.",
+          "statement": "Evaluate $\\displaystyle\\int_0^{2} x^{3}\\,dx$.",
           "options": [
             "$16$",
             "$6$",
@@ -8109,14 +8109,14 @@
             "$4$"
           ],
           "correctIndex": 3,
-          "explanation": "Antidifferentiate then evaluate: $\\int 1x^{3}dx = \\frac{1}{4}x^{4}$, and at $x = 2$ this is $\\frac{1 \\cdot 16}{4} = 4$ (the lower limit contributes $0$). Forgetting to divide by the new exponent is the usual slip.",
+          "explanation": "Antidifferentiate then evaluate: $\\int x^{3}dx = \\frac{1}{4}x^{4}$, and at $x = 2$ this is $\\frac{1 \\cdot 16}{4} = 4$ (the lower limit contributes $0$). Forgetting to divide by the new exponent is the usual slip.",
           "check": [
             "Eq(integrate(1*x**3, (x, 0, 2)), Rational(4,1))"
           ]
         },
         {
           "id": "CALX-int-v09",
-          "statement": "Evaluate $\\displaystyle\\int_0^{3} 1x^{3}\\,dx$.",
+          "statement": "Evaluate $\\displaystyle\\int_0^{3} x^{3}\\,dx$.",
           "options": [
             "$\\frac{81}{4}$",
             "$81$",
@@ -8124,14 +8124,14 @@
             "$\\frac{27}{4}$"
           ],
           "correctIndex": 0,
-          "explanation": "Antidifferentiate then evaluate: $\\int 1x^{3}dx = \\frac{1}{4}x^{4}$, and at $x = 3$ this is $\\frac{1 \\cdot 81}{4} = \\frac{81}{4}$ (the lower limit contributes $0$). Forgetting to divide by the new exponent is the usual slip.",
+          "explanation": "Antidifferentiate then evaluate: $\\int x^{3}dx = \\frac{1}{4}x^{4}$, and at $x = 3$ this is $\\frac{1 \\cdot 81}{4} = \\frac{81}{4}$ (the lower limit contributes $0$). Forgetting to divide by the new exponent is the usual slip.",
           "check": [
             "Eq(integrate(1*x**3, (x, 0, 3)), Rational(81,4))"
           ]
         },
         {
           "id": "CALX-int-v10",
-          "statement": "Evaluate $\\displaystyle\\int_0^{4} 1x^{3}\\,dx$.",
+          "statement": "Evaluate $\\displaystyle\\int_0^{4} x^{3}\\,dx$.",
           "options": [
             "$256$",
             "$64$",
@@ -8139,14 +8139,14 @@
             "$16$"
           ],
           "correctIndex": 1,
-          "explanation": "Antidifferentiate then evaluate: $\\int 1x^{3}dx = \\frac{1}{4}x^{4}$, and at $x = 4$ this is $\\frac{1 \\cdot 256}{4} = 64$ (the lower limit contributes $0$). Forgetting to divide by the new exponent is the usual slip.",
+          "explanation": "Antidifferentiate then evaluate: $\\int x^{3}dx = \\frac{1}{4}x^{4}$, and at $x = 4$ this is $\\frac{1 \\cdot 256}{4} = 64$ (the lower limit contributes $0$). Forgetting to divide by the new exponent is the usual slip.",
           "check": [
             "Eq(integrate(1*x**3, (x, 0, 4)), Rational(64,1))"
           ]
         },
         {
           "id": "CALX-int-v11",
-          "statement": "Evaluate $\\displaystyle\\int_0^{5} 1x^{3}\\,dx$.",
+          "statement": "Evaluate $\\displaystyle\\int_0^{5} x^{3}\\,dx$.",
           "options": [
             "$625$",
             "$15$",
@@ -8154,14 +8154,14 @@
             "$\\frac{125}{4}$"
           ],
           "correctIndex": 2,
-          "explanation": "Antidifferentiate then evaluate: $\\int 1x^{3}dx = \\frac{1}{4}x^{4}$, and at $x = 5$ this is $\\frac{1 \\cdot 625}{4} = \\frac{625}{4}$ (the lower limit contributes $0$). Forgetting to divide by the new exponent is the usual slip.",
+          "explanation": "Antidifferentiate then evaluate: $\\int x^{3}dx = \\frac{1}{4}x^{4}$, and at $x = 5$ this is $\\frac{1 \\cdot 625}{4} = \\frac{625}{4}$ (the lower limit contributes $0$). Forgetting to divide by the new exponent is the usual slip.",
           "check": [
             "Eq(integrate(1*x**3, (x, 0, 5)), Rational(625,4))"
           ]
         },
         {
           "id": "CALX-int-v12",
-          "statement": "Evaluate $\\displaystyle\\int_0^{3} 2x^{1}\\,dx$.",
+          "statement": "Evaluate $\\displaystyle\\int_0^{3} 2x\\,dx$.",
           "options": [
             "$18$",
             "$6$",
@@ -8176,7 +8176,7 @@
         },
         {
           "id": "CALX-int-v13",
-          "statement": "Evaluate $\\displaystyle\\int_0^{4} 2x^{1}\\,dx$.",
+          "statement": "Evaluate $\\displaystyle\\int_0^{4} 2x\\,dx$.",
           "options": [
             "$16$",
             "$32$",
@@ -8191,7 +8191,7 @@
         },
         {
           "id": "CALX-int-v14",
-          "statement": "Evaluate $\\displaystyle\\int_0^{5} 2x^{1}\\,dx$.",
+          "statement": "Evaluate $\\displaystyle\\int_0^{5} 2x\\,dx$.",
           "options": [
             "$50$",
             "$25$",
@@ -8326,7 +8326,7 @@
         },
         {
           "id": "CALX-int-v23",
-          "statement": "Evaluate $\\displaystyle\\int_0^{3} 3x^{1}\\,dx$.",
+          "statement": "Evaluate $\\displaystyle\\int_0^{3} 3x\\,dx$.",
           "options": [
             "$27$",
             "$9$",
@@ -8341,7 +8341,7 @@
         },
         {
           "id": "CALX-int-v24",
-          "statement": "Evaluate $\\displaystyle\\int_0^{4} 3x^{1}\\,dx$.",
+          "statement": "Evaluate $\\displaystyle\\int_0^{4} 3x\\,dx$.",
           "options": [
             "$48$",
             "$12$",
@@ -8356,7 +8356,7 @@
         },
         {
           "id": "CALX-int-v25",
-          "statement": "Evaluate $\\displaystyle\\int_0^{5} 3x^{1}\\,dx$.",
+          "statement": "Evaluate $\\displaystyle\\int_0^{5} 3x\\,dx$.",
           "options": [
             "$\\frac{75}{2}$",
             "$75$",
@@ -8491,7 +8491,7 @@
         },
         {
           "id": "CALX-int-v34",
-          "statement": "Evaluate $\\displaystyle\\int_0^{3} 4x^{1}\\,dx$.",
+          "statement": "Evaluate $\\displaystyle\\int_0^{3} 4x\\,dx$.",
           "options": [
             "$36$",
             "$18$",
@@ -8506,7 +8506,7 @@
         },
         {
           "id": "CALX-int-v35",
-          "statement": "Evaluate $\\displaystyle\\int_0^{4} 4x^{1}\\,dx$.",
+          "statement": "Evaluate $\\displaystyle\\int_0^{4} 4x\\,dx$.",
           "options": [
             "$64$",
             "$16$",
@@ -8521,7 +8521,7 @@
         },
         {
           "id": "CALX-int-v36",
-          "statement": "Evaluate $\\displaystyle\\int_0^{5} 4x^{1}\\,dx$.",
+          "statement": "Evaluate $\\displaystyle\\int_0^{5} 4x\\,dx$.",
           "options": [
             "$100$",
             "$20$",

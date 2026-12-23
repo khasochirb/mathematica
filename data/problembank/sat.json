@@ -243,7 +243,7 @@
             "$6$"
           ],
           "correctIndex": 0,
-          "explanation": "Distribute: $2x + 10$. Collect the $x$ terms: $-1x = 6$, so $x = -6$. Forgetting to distribute over $5$ is the classic slip here.",
+          "explanation": "Distribute: $2x + 10$. Collect the $x$ terms: $-x = 6$, so $x = -6$. Forgetting to distribute over $5$ is the classic slip here.",
           "check": [
             "Eq(2*((-6) + 5), 3*(-6) + (16))"
           ]
@@ -258,7 +258,7 @@
             "$4$"
           ],
           "correctIndex": 1,
-          "explanation": "Distribute: $2x + 4$. Collect the $x$ terms: $-1x = 4$, so $x = -4$. Forgetting to distribute over $2$ is the classic slip here.",
+          "explanation": "Distribute: $2x + 4$. Collect the $x$ terms: $-x = 4$, so $x = -4$. Forgetting to distribute over $2$ is the classic slip here.",
           "check": [
             "Eq(2*((-4) + 2), 3*(-4) + (8))"
           ]
@@ -273,7 +273,7 @@
             "$3$"
           ],
           "correctIndex": 2,
-          "explanation": "Distribute: $2x + 6$. Collect the $x$ terms: $-1x = 3$, so $x = -3$. Forgetting to distribute over $3$ is the classic slip here.",
+          "explanation": "Distribute: $2x + 6$. Collect the $x$ terms: $-x = 3$, so $x = -3$. Forgetting to distribute over $3$ is the classic slip here.",
           "check": [
             "Eq(2*((-3) + 3), 3*(-3) + (9))"
           ]
@@ -288,7 +288,7 @@
             "$-2$"
           ],
           "correctIndex": 3,
-          "explanation": "Distribute: $2x + 8$. Collect the $x$ terms: $-1x = 2$, so $x = -2$. Forgetting to distribute over $4$ is the classic slip here.",
+          "explanation": "Distribute: $2x + 8$. Collect the $x$ terms: $-x = 2$, so $x = -2$. Forgetting to distribute over $4$ is the classic slip here.",
           "check": [
             "Eq(2*((-2) + 4), 3*(-2) + (10))"
           ]
@@ -303,7 +303,7 @@
             "$-2$"
           ],
           "correctIndex": 0,
-          "explanation": "Distribute: $2x + 6$. Collect the $x$ terms: $-1x = -2$, so $x = 2$. Forgetting to distribute over $3$ is the classic slip here.",
+          "explanation": "Distribute: $2x + 6$. Collect the $x$ terms: $-x = -2$, so $x = 2$. Forgetting to distribute over $3$ is the classic slip here.",
           "check": [
             "Eq(2*((2) + 3), 3*(2) + (4))"
           ]
@@ -318,7 +318,7 @@
             "$-3$"
           ],
           "correctIndex": 1,
-          "explanation": "Distribute: $2x + 8$. Collect the $x$ terms: $-1x = -3$, so $x = 3$. Forgetting to distribute over $4$ is the classic slip here.",
+          "explanation": "Distribute: $2x + 8$. Collect the $x$ terms: $-x = -3$, so $x = 3$. Forgetting to distribute over $4$ is the classic slip here.",
           "check": [
             "Eq(2*((3) + 4), 3*(3) + (5))"
           ]
@@ -333,7 +333,7 @@
             "$-4$"
           ],
           "correctIndex": 2,
-          "explanation": "Distribute: $2x + 10$. Collect the $x$ terms: $-1x = -4$, so $x = 4$. Forgetting to distribute over $5$ is the classic slip here.",
+          "explanation": "Distribute: $2x + 10$. Collect the $x$ terms: $-x = -4$, so $x = 4$. Forgetting to distribute over $5$ is the classic slip here.",
           "check": [
             "Eq(2*((4) + 5), 3*(4) + (6))"
           ]
@@ -348,7 +348,7 @@
             "$5$"
           ],
           "correctIndex": 3,
-          "explanation": "Distribute: $2x + 2$. Collect the $x$ terms: $-1x = -5$, so $x = 5$. Forgetting to distribute over $1$ is the classic slip here.",
+          "explanation": "Distribute: $2x + 2$. Collect the $x$ terms: $-x = -5$, so $x = 5$. Forgetting to distribute over $1$ is the classic slip here.",
           "check": [
             "Eq(2*((5) + 1), 3*(5) + (-3))"
           ]
@@ -2932,7 +2932,7 @@
       "variants": [
         {
           "id": "SAT-ALG6-v01",
-          "statement": "For what value of $k$ does the system $2x + 1y = 5$ and $kx + 2y = 13$ have no solution?",
+          "statement": "For what value of $k$ does the system $2x + y = 5$ and $kx + 2y = 13$ have no solution?",
           "options": [
             "$4$",
             "$5$",
@@ -2948,7 +2948,7 @@
         },
         {
           "id": "SAT-ALG6-v02",
-          "statement": "For what value of $k$ does the system $2x + 1y = 7$ and $kx + 2y = 17$ have no solution?",
+          "statement": "For what value of $k$ does the system $2x + y = 7$ and $kx + 2y = 17$ have no solution?",
           "options": [
             "$5$",
             "$4$",
@@ -2964,7 +2964,7 @@
         },
         {
           "id": "SAT-ALG6-v03",
-          "statement": "For what value of $k$ does the system $2x + 1y = 11$ and $kx + 2y = 25$ have no solution?",
+          "statement": "For what value of $k$ does the system $2x + y = 11$ and $kx + 2y = 25$ have no solution?",
           "options": [
             "$5$",
             "$3$",
@@ -3028,7 +3028,7 @@
         },
         {
           "id": "SAT-ALG6-v07",
-          "statement": "For what value of $k$ does the system $2x + 1y = 5$ and $kx + 3y = 18$ have no solution?",
+          "statement": "For what value of $k$ does the system $2x + y = 5$ and $kx + 3y = 18$ have no solution?",
           "options": [
             "$7$",
             "$5$",
@@ -3044,7 +3044,7 @@
         },
         {
           "id": "SAT-ALG6-v08",
-          "statement": "For what value of $k$ does the system $2x + 1y = 7$ and $kx + 3y = 24$ have no solution?",
+          "statement": "For what value of $k$ does the system $2x + y = 7$ and $kx + 3y = 24$ have no solution?",
           "options": [
             "$7$",
             "$5$",
@@ -3060,7 +3060,7 @@
         },
         {
           "id": "SAT-ALG6-v09",
-          "statement": "For what value of $k$ does the system $2x + 1y = 11$ and $kx + 3y = 36$ have no solution?",
+          "statement": "For what value of $k$ does the system $2x + y = 11$ and $kx + 3y = 36$ have no solution?",
           "options": [
             "$6$",
             "$7$",
@@ -3124,7 +3124,7 @@
         },
         {
           "id": "SAT-ALG6-v13",
-          "statement": "For what value of $k$ does the system $2x + 1y = 5$ and $kx + 5y = 28$ have no solution?",
+          "statement": "For what value of $k$ does the system $2x + y = 5$ and $kx + 5y = 28$ have no solution?",
           "options": [
             "$10$",
             "$11$",
@@ -3140,7 +3140,7 @@
         },
         {
           "id": "SAT-ALG6-v14",
-          "statement": "For what value of $k$ does the system $2x + 1y = 7$ and $kx + 5y = 38$ have no solution?",
+          "statement": "For what value of $k$ does the system $2x + y = 7$ and $kx + 5y = 38$ have no solution?",
           "options": [
             "$11$",
             "$10$",
@@ -3156,7 +3156,7 @@
         },
         {
           "id": "SAT-ALG6-v15",
-          "statement": "For what value of $k$ does the system $2x + 1y = 11$ and $kx + 5y = 58$ have no solution?",
+          "statement": "For what value of $k$ does the system $2x + y = 11$ and $kx + 5y = 58$ have no solution?",
           "options": [
             "$11$",
             "$9$",
@@ -3220,7 +3220,7 @@
         },
         {
           "id": "SAT-ALG6-v19",
-          "statement": "For what value of $k$ does the system $3x + 1y = 5$ and $kx + 2y = 13$ have no solution?",
+          "statement": "For what value of $k$ does the system $3x + y = 5$ and $kx + 2y = 13$ have no solution?",
           "options": [
             "$7$",
             "$5$",
@@ -3236,7 +3236,7 @@
         },
         {
           "id": "SAT-ALG6-v20",
-          "statement": "For what value of $k$ does the system $3x + 1y = 7$ and $kx + 2y = 17$ have no solution?",
+          "statement": "For what value of $k$ does the system $3x + y = 7$ and $kx + 2y = 17$ have no solution?",
           "options": [
             "$7$",
             "$5$",
@@ -3252,7 +3252,7 @@
         },
         {
           "id": "SAT-ALG6-v21",
-          "statement": "For what value of $k$ does the system $3x + 1y = 11$ and $kx + 2y = 25$ have no solution?",
+          "statement": "For what value of $k$ does the system $3x + y = 11$ and $kx + 2y = 25$ have no solution?",
           "options": [
             "$6$",
             "$7$",
@@ -3316,7 +3316,7 @@
         },
         {
           "id": "SAT-ALG6-v25",
-          "statement": "For what value of $k$ does the system $3x + 1y = 5$ and $kx + 3y = 18$ have no solution?",
+          "statement": "For what value of $k$ does the system $3x + y = 5$ and $kx + 3y = 18$ have no solution?",
           "options": [
             "$9$",
             "$10$",
@@ -3332,7 +3332,7 @@
         },
         {
           "id": "SAT-ALG6-v26",
-          "statement": "For what value of $k$ does the system $3x + 1y = 7$ and $kx + 3y = 24$ have no solution?",
+          "statement": "For what value of $k$ does the system $3x + y = 7$ and $kx + 3y = 24$ have no solution?",
           "options": [
             "$10$",
             "$9$",
@@ -3348,7 +3348,7 @@
         },
         {
           "id": "SAT-ALG6-v27",
-          "statement": "For what value of $k$ does the system $3x + 1y = 11$ and $kx + 3y = 36$ have no solution?",
+          "statement": "For what value of $k$ does the system $3x + y = 11$ and $kx + 3y = 36$ have no solution?",
           "options": [
             "$10$",
             "$8$",
@@ -3364,7 +3364,7 @@
         },
         {
           "id": "SAT-ALG6-v28",
-          "statement": "For what value of $k$ does the system $3x + 1y = 5$ and $kx + 5y = 28$ have no solution?",
+          "statement": "For what value of $k$ does the system $3x + y = 5$ and $kx + 5y = 28$ have no solution?",
           "options": [
             "$16$",
             "$14$",
@@ -3380,7 +3380,7 @@
         },
         {
           "id": "SAT-ALG6-v29",
-          "statement": "For what value of $k$ does the system $3x + 1y = 7$ and $kx + 5y = 38$ have no solution?",
+          "statement": "For what value of $k$ does the system $3x + y = 7$ and $kx + 5y = 38$ have no solution?",
           "options": [
             "$15$",
             "$16$",
@@ -3396,7 +3396,7 @@
         },
         {
           "id": "SAT-ALG6-v30",
-          "statement": "For what value of $k$ does the system $3x + 1y = 11$ and $kx + 5y = 58$ have no solution?",
+          "statement": "For what value of $k$ does the system $3x + y = 11$ and $kx + 5y = 58$ have no solution?",
           "options": [
             "$16$",
             "$15$",
@@ -3412,7 +3412,7 @@
         },
         {
           "id": "SAT-ALG6-v31",
-          "statement": "For what value of $k$ does the system $4x + 1y = 5$ and $kx + 2y = 13$ have no solution?",
+          "statement": "For what value of $k$ does the system $4x + y = 5$ and $kx + 2y = 13$ have no solution?",
           "options": [
             "$9$",
             "$7$",
@@ -3428,7 +3428,7 @@
         },
         {
           "id": "SAT-ALG6-v32",
-          "statement": "For what value of $k$ does the system $4x + 1y = 7$ and $kx + 2y = 17$ have no solution?",
+          "statement": "For what value of $k$ does the system $4x + y = 7$ and $kx + 2y = 17$ have no solution?",
           "options": [
             "$9$",
             "$7$",
@@ -3444,7 +3444,7 @@
         },
         {
           "id": "SAT-ALG6-v33",
-          "statement": "For what value of $k$ does the system $4x + 1y = 11$ and $kx + 2y = 25$ have no solution?",
+          "statement": "For what value of $k$ does the system $4x + y = 11$ and $kx + 2y = 25$ have no solution?",
           "options": [
             "$8$",
             "$9$",
@@ -3525,7 +3525,7 @@
             "$-6$"
           ],
           "correctIndex": 0,
-          "explanation": "The slope is $\\dfrac{-11 - (-5)}{0 - (-2)} = -3$, so each step of $1$ in the input adds $-3$. From $f(0) = -11$, stepping to $2$ gives $f(2) = -11 + -3 \\cdot 2 = -17$.",
+          "explanation": "The slope is $\\dfrac{-11 - (-5)}{0 - (-2)} = -3$, so each step of $1$ in the input adds $-3$. From $f(0) = -11$, stepping to $2$ gives $f(2) = -11 + (-3) \\cdot 2 = -17$.",
           "check": [
             "Eq((-5) + -3*((0) - (-2)), -11)",
             "Eq((-5) + -3*((2) - (-2)), -17)"
@@ -3541,7 +3541,7 @@
             "$-6$"
           ],
           "correctIndex": 1,
-          "explanation": "The slope is $\\dfrac{-6 - (0)}{0 - (-2)} = -3$, so each step of $1$ in the input adds $-3$. From $f(0) = -6$, stepping to $2$ gives $f(2) = -6 + -3 \\cdot 2 = -12$.",
+          "explanation": "The slope is $\\dfrac{-6 - (0)}{0 - (-2)} = -3$, so each step of $1$ in the input adds $-3$. From $f(0) = -6$, stepping to $2$ gives $f(2) = -6 + (-3) \\cdot 2 = -12$.",
           "check": [
             "Eq((0) + -3*((0) - (-2)), -6)",
             "Eq((0) + -3*((2) - (-2)), -12)"
@@ -3557,7 +3557,7 @@
             "$-6$"
           ],
           "correctIndex": 2,
-          "explanation": "The slope is $\\dfrac{-2 - (4)}{0 - (-2)} = -3$, so each step of $1$ in the input adds $-3$. From $f(0) = -2$, stepping to $2$ gives $f(2) = -2 + -3 \\cdot 2 = -8$.",
+          "explanation": "The slope is $\\dfrac{-2 - (4)}{0 - (-2)} = -3$, so each step of $1$ in the input adds $-3$. From $f(0) = -2$, stepping to $2$ gives $f(2) = -2 + (-3) \\cdot 2 = -8$.",
           "check": [
             "Eq((4) + -3*((0) - (-2)), -2)",
             "Eq((4) + -3*((2) - (-2)), -8)"
@@ -3573,7 +3573,7 @@
             "$-5$"
           ],
           "correctIndex": 3,
-          "explanation": "The slope is $\\dfrac{1 - (7)}{0 - (-2)} = -3$, so each step of $1$ in the input adds $-3$. From $f(0) = 1$, stepping to $2$ gives $f(2) = 1 + -3 \\cdot 2 = -5$.",
+          "explanation": "The slope is $\\dfrac{1 - (7)}{0 - (-2)} = -3$, so each step of $1$ in the input adds $-3$. From $f(0) = 1$, stepping to $2$ gives $f(2) = 1 + (-3) \\cdot 2 = -5$.",
           "check": [
             "Eq((7) + -3*((0) - (-2)), 1)",
             "Eq((7) + -3*((2) - (-2)), -5)"
@@ -3589,7 +3589,7 @@
             "$-9$"
           ],
           "correctIndex": 0,
-          "explanation": "The slope is $\\dfrac{-14 - (-5)}{1 - (-2)} = -3$, so each step of $1$ in the input adds $-3$. From $f(1) = -14$, stepping to $3$ gives $f(3) = -14 + -3 \\cdot 2 = -20$.",
+          "explanation": "The slope is $\\dfrac{-14 - (-5)}{1 - (-2)} = -3$, so each step of $1$ in the input adds $-3$. From $f(1) = -14$, stepping to $3$ gives $f(3) = -14 + (-3) \\cdot 2 = -20$.",
           "check": [
             "Eq((-5) + -3*((1) - (-2)), -14)",
             "Eq((-5) + -3*((3) - (-2)), -20)"
@@ -3605,7 +3605,7 @@
             "$-9$"
           ],
           "correctIndex": 1,
-          "explanation": "The slope is $\\dfrac{-9 - (0)}{1 - (-2)} = -3$, so each step of $1$ in the input adds $-3$. From $f(1) = -9$, stepping to $3$ gives $f(3) = -9 + -3 \\cdot 2 = -15$.",
+          "explanation": "The slope is $\\dfrac{-9 - (0)}{1 - (-2)} = -3$, so each step of $1$ in the input adds $-3$. From $f(1) = -9$, stepping to $3$ gives $f(3) = -9 + (-3) \\cdot 2 = -15$.",
           "check": [
             "Eq((0) + -3*((1) - (-2)), -9)",
             "Eq((0) + -3*((3) - (-2)), -15)"
@@ -3621,7 +3621,7 @@
             "$-9$"
           ],
           "correctIndex": 2,
-          "explanation": "The slope is $\\dfrac{-5 - (4)}{1 - (-2)} = -3$, so each step of $1$ in the input adds $-3$. From $f(1) = -5$, stepping to $3$ gives $f(3) = -5 + -3 \\cdot 2 = -11$.",
+          "explanation": "The slope is $\\dfrac{-5 - (4)}{1 - (-2)} = -3$, so each step of $1$ in the input adds $-3$. From $f(1) = -5$, stepping to $3$ gives $f(3) = -5 + (-3) \\cdot 2 = -11$.",
           "check": [
             "Eq((4) + -3*((1) - (-2)), -5)",
             "Eq((4) + -3*((3) - (-2)), -11)"
@@ -3637,7 +3637,7 @@
             "$-8$"
           ],
           "correctIndex": 3,
-          "explanation": "The slope is $\\dfrac{-2 - (7)}{1 - (-2)} = -3$, so each step of $1$ in the input adds $-3$. From $f(1) = -2$, stepping to $3$ gives $f(3) = -2 + -3 \\cdot 2 = -8$.",
+          "explanation": "The slope is $\\dfrac{-2 - (7)}{1 - (-2)} = -3$, so each step of $1$ in the input adds $-3$. From $f(1) = -2$, stepping to $3$ gives $f(3) = -2 + (-3) \\cdot 2 = -8$.",
           "check": [
             "Eq((7) + -3*((1) - (-2)), -2)",
             "Eq((7) + -3*((3) - (-2)), -8)"
@@ -3653,7 +3653,7 @@
             "$-12$"
           ],
           "correctIndex": 0,
-          "explanation": "The slope is $\\dfrac{-17 - (-5)}{2 - (-2)} = -3$, so each step of $1$ in the input adds $-3$. From $f(2) = -17$, stepping to $4$ gives $f(4) = -17 + -3 \\cdot 2 = -23$.",
+          "explanation": "The slope is $\\dfrac{-17 - (-5)}{2 - (-2)} = -3$, so each step of $1$ in the input adds $-3$. From $f(2) = -17$, stepping to $4$ gives $f(4) = -17 + (-3) \\cdot 2 = -23$.",
           "check": [
             "Eq((-5) + -3*((2) - (-2)), -17)",
             "Eq((-5) + -3*((4) - (-2)), -23)"
@@ -3669,7 +3669,7 @@
             "$-12$"
           ],
           "correctIndex": 1,
-          "explanation": "The slope is $\\dfrac{-12 - (0)}{2 - (-2)} = -3$, so each step of $1$ in the input adds $-3$. From $f(2) = -12$, stepping to $4$ gives $f(4) = -12 + -3 \\cdot 2 = -18$.",
+          "explanation": "The slope is $\\dfrac{-12 - (0)}{2 - (-2)} = -3$, so each step of $1$ in the input adds $-3$. From $f(2) = -12$, stepping to $4$ gives $f(4) = -12 + (-3) \\cdot 2 = -18$.",
           "check": [
             "Eq((0) + -3*((2) - (-2)), -12)",
             "Eq((0) + -3*((4) - (-2)), -18)"
@@ -3685,7 +3685,7 @@
             "$-12$"
           ],
           "correctIndex": 2,
-          "explanation": "The slope is $\\dfrac{-8 - (4)}{2 - (-2)} = -3$, so each step of $1$ in the input adds $-3$. From $f(2) = -8$, stepping to $4$ gives $f(4) = -8 + -3 \\cdot 2 = -14$.",
+          "explanation": "The slope is $\\dfrac{-8 - (4)}{2 - (-2)} = -3$, so each step of $1$ in the input adds $-3$. From $f(2) = -8$, stepping to $4$ gives $f(4) = -8 + (-3) \\cdot 2 = -14$.",
           "check": [
             "Eq((4) + -3*((2) - (-2)), -8)",
             "Eq((4) + -3*((4) - (-2)), -14)"
@@ -3701,7 +3701,7 @@
             "$-11$"
           ],
           "correctIndex": 3,
-          "explanation": "The slope is $\\dfrac{-5 - (7)}{2 - (-2)} = -3$, so each step of $1$ in the input adds $-3$. From $f(2) = -5$, stepping to $4$ gives $f(4) = -5 + -3 \\cdot 2 = -11$.",
+          "explanation": "The slope is $\\dfrac{-5 - (7)}{2 - (-2)} = -3$, so each step of $1$ in the input adds $-3$. From $f(2) = -5$, stepping to $4$ gives $f(4) = -5 + (-3) \\cdot 2 = -11$.",
           "check": [
             "Eq((7) + -3*((2) - (-2)), -5)",
             "Eq((7) + -3*((4) - (-2)), -11)"
@@ -3717,7 +3717,7 @@
             "$-9$"
           ],
           "correctIndex": 0,
-          "explanation": "The slope is $\\dfrac{-11 - (-5)}{1 - (-1)} = -3$, so each step of $1$ in the input adds $-3$. From $f(1) = -11$, stepping to $3$ gives $f(3) = -11 + -3 \\cdot 2 = -17$.",
+          "explanation": "The slope is $\\dfrac{-11 - (-5)}{1 - (-1)} = -3$, so each step of $1$ in the input adds $-3$. From $f(1) = -11$, stepping to $3$ gives $f(3) = -11 + (-3) \\cdot 2 = -17$.",
           "check": [
             "Eq((-5) + -3*((1) - (-1)), -11)",
             "Eq((-5) + -3*((3) - (-1)), -17)"
@@ -3733,7 +3733,7 @@
             "$-9$"
           ],
           "correctIndex": 1,
-          "explanation": "The slope is $\\dfrac{-2 - (4)}{1 - (-1)} = -3$, so each step of $1$ in the input adds $-3$. From $f(1) = -2$, stepping to $3$ gives $f(3) = -2 + -3 \\cdot 2 = -8$.",
+          "explanation": "The slope is $\\dfrac{-2 - (4)}{1 - (-1)} = -3$, so each step of $1$ in the input adds $-3$. From $f(1) = -2$, stepping to $3$ gives $f(3) = -2 + (-3) \\cdot 2 = -8$.",
           "check": [
             "Eq((4) + -3*((1) - (-1)), -2)",
             "Eq((4) + -3*((3) - (-1)), -8)"
@@ -3749,7 +3749,7 @@
             "$-9$"
           ],
           "correctIndex": 2,
-          "explanation": "The slope is $\\dfrac{1 - (7)}{1 - (-1)} = -3$, so each step of $1$ in the input adds $-3$. From $f(1) = 1$, stepping to $3$ gives $f(3) = 1 + -3 \\cdot 2 = -5$.",
+          "explanation": "The slope is $\\dfrac{1 - (7)}{1 - (-1)} = -3$, so each step of $1$ in the input adds $-3$. From $f(1) = 1$, stepping to $3$ gives $f(3) = 1 + (-3) \\cdot 2 = -5$.",
           "check": [
             "Eq((7) + -3*((1) - (-1)), 1)",
             "Eq((7) + -3*((3) - (-1)), -5)"
@@ -3765,7 +3765,7 @@
             "$-20$"
           ],
           "correctIndex": 3,
-          "explanation": "The slope is $\\dfrac{-14 - (-5)}{2 - (-1)} = -3$, so each step of $1$ in the input adds $-3$. From $f(2) = -14$, stepping to $4$ gives $f(4) = -14 + -3 \\cdot 2 = -20$.",
+          "explanation": "The slope is $\\dfrac{-14 - (-5)}{2 - (-1)} = -3$, so each step of $1$ in the input adds $-3$. From $f(2) = -14$, stepping to $4$ gives $f(4) = -14 + (-3) \\cdot 2 = -20$.",
           "check": [
             "Eq((-5) + -3*((2) - (-1)), -14)",
             "Eq((-5) + -3*((4) - (-1)), -20)"
@@ -3781,7 +3781,7 @@
             "$-12$"
           ],
           "correctIndex": 0,
-          "explanation": "The slope is $\\dfrac{-5 - (4)}{2 - (-1)} = -3$, so each step of $1$ in the input adds $-3$. From $f(2) = -5$, stepping to $4$ gives $f(4) = -5 + -3 \\cdot 2 = -11$.",
+          "explanation": "The slope is $\\dfrac{-5 - (4)}{2 - (-1)} = -3$, so each step of $1$ in the input adds $-3$. From $f(2) = -5$, stepping to $4$ gives $f(4) = -5 + (-3) \\cdot 2 = -11$.",
           "check": [
             "Eq((4) + -3*((2) - (-1)), -5)",
             "Eq((4) + -3*((4) - (-1)), -11)"
@@ -3797,7 +3797,7 @@
             "$-12$"
           ],
           "correctIndex": 1,
-          "explanation": "The slope is $\\dfrac{-2 - (7)}{2 - (-1)} = -3$, so each step of $1$ in the input adds $-3$. From $f(2) = -2$, stepping to $4$ gives $f(4) = -2 + -3 \\cdot 2 = -8$.",
+          "explanation": "The slope is $\\dfrac{-2 - (7)}{2 - (-1)} = -3$, so each step of $1$ in the input adds $-3$. From $f(2) = -2$, stepping to $4$ gives $f(4) = -2 + (-3) \\cdot 2 = -8$.",
           "check": [
             "Eq((7) + -3*((2) - (-1)), -2)",
             "Eq((7) + -3*((4) - (-1)), -8)"
@@ -3813,7 +3813,7 @@
             "$-15$"
           ],
           "correctIndex": 2,
-          "explanation": "The slope is $\\dfrac{-17 - (-5)}{3 - (-1)} = -3$, so each step of $1$ in the input adds $-3$. From $f(3) = -17$, stepping to $5$ gives $f(5) = -17 + -3 \\cdot 2 = -23$.",
+          "explanation": "The slope is $\\dfrac{-17 - (-5)}{3 - (-1)} = -3$, so each step of $1$ in the input adds $-3$. From $f(3) = -17$, stepping to $5$ gives $f(5) = -17 + (-3) \\cdot 2 = -23$.",
           "check": [
             "Eq((-5) + -3*((3) - (-1)), -17)",
             "Eq((-5) + -3*((5) - (-1)), -23)"
@@ -3829,7 +3829,7 @@
             "$-14$"
           ],
           "correctIndex": 3,
-          "explanation": "The slope is $\\dfrac{-8 - (4)}{3 - (-1)} = -3$, so each step of $1$ in the input adds $-3$. From $f(3) = -8$, stepping to $5$ gives $f(5) = -8 + -3 \\cdot 2 = -14$.",
+          "explanation": "The slope is $\\dfrac{-8 - (4)}{3 - (-1)} = -3$, so each step of $1$ in the input adds $-3$. From $f(3) = -8$, stepping to $5$ gives $f(5) = -8 + (-3) \\cdot 2 = -14$.",
           "check": [
             "Eq((4) + -3*((3) - (-1)), -8)",
             "Eq((4) + -3*((5) - (-1)), -14)"
@@ -3845,7 +3845,7 @@
             "$-15$"
           ],
           "correctIndex": 0,
-          "explanation": "The slope is $\\dfrac{-5 - (7)}{3 - (-1)} = -3$, so each step of $1$ in the input adds $-3$. From $f(3) = -5$, stepping to $5$ gives $f(5) = -5 + -3 \\cdot 2 = -11$.",
+          "explanation": "The slope is $\\dfrac{-5 - (7)}{3 - (-1)} = -3$, so each step of $1$ in the input adds $-3$. From $f(3) = -5$, stepping to $5$ gives $f(5) = -5 + (-3) \\cdot 2 = -11$.",
           "check": [
             "Eq((7) + -3*((3) - (-1)), -5)",
             "Eq((7) + -3*((5) - (-1)), -11)"
@@ -3861,7 +3861,7 @@
             "$-15$"
           ],
           "correctIndex": 1,
-          "explanation": "The slope is $\\dfrac{-11 - (-5)}{3 - (1)} = -3$, so each step of $1$ in the input adds $-3$. From $f(3) = -11$, stepping to $5$ gives $f(5) = -11 + -3 \\cdot 2 = -17$.",
+          "explanation": "The slope is $\\dfrac{-11 - (-5)}{3 - (1)} = -3$, so each step of $1$ in the input adds $-3$. From $f(3) = -11$, stepping to $5$ gives $f(5) = -11 + (-3) \\cdot 2 = -17$.",
           "check": [
             "Eq((-5) + -3*((3) - (1)), -11)",
             "Eq((-5) + -3*((5) - (1)), -17)"
@@ -3877,7 +3877,7 @@
             "$-15$"
           ],
           "correctIndex": 2,
-          "explanation": "The slope is $\\dfrac{-2 - (4)}{3 - (1)} = -3$, so each step of $1$ in the input adds $-3$. From $f(3) = -2$, stepping to $5$ gives $f(5) = -2 + -3 \\cdot 2 = -8$.",
+          "explanation": "The slope is $\\dfrac{-2 - (4)}{3 - (1)} = -3$, so each step of $1$ in the input adds $-3$. From $f(3) = -2$, stepping to $5$ gives $f(5) = -2 + (-3) \\cdot 2 = -8$.",
           "check": [
             "Eq((4) + -3*((3) - (1)), -2)",
             "Eq((4) + -3*((5) - (1)), -8)"
@@ -3893,7 +3893,7 @@
             "$-5$"
           ],
           "correctIndex": 3,
-          "explanation": "The slope is $\\dfrac{1 - (7)}{3 - (1)} = -3$, so each step of $1$ in the input adds $-3$. From $f(3) = 1$, stepping to $5$ gives $f(5) = 1 + -3 \\cdot 2 = -5$.",
+          "explanation": "The slope is $\\dfrac{1 - (7)}{3 - (1)} = -3$, so each step of $1$ in the input adds $-3$. From $f(3) = 1$, stepping to $5$ gives $f(5) = 1 + (-3) \\cdot 2 = -5$.",
           "check": [
             "Eq((7) + -3*((3) - (1)), 1)",
             "Eq((7) + -3*((5) - (1)), -5)"
@@ -3909,7 +3909,7 @@
             "$-18$"
           ],
           "correctIndex": 0,
-          "explanation": "The slope is $\\dfrac{-14 - (-5)}{4 - (1)} = -3$, so each step of $1$ in the input adds $-3$. From $f(4) = -14$, stepping to $6$ gives $f(6) = -14 + -3 \\cdot 2 = -20$.",
+          "explanation": "The slope is $\\dfrac{-14 - (-5)}{4 - (1)} = -3$, so each step of $1$ in the input adds $-3$. From $f(4) = -14$, stepping to $6$ gives $f(6) = -14 + (-3) \\cdot 2 = -20$.",
           "check": [
             "Eq((-5) + -3*((4) - (1)), -14)",
             "Eq((-5) + -3*((6) - (1)), -20)"
@@ -3925,7 +3925,7 @@
             "$-18$"
           ],
           "correctIndex": 1,
-          "explanation": "The slope is $\\dfrac{-5 - (4)}{4 - (1)} = -3$, so each step of $1$ in the input adds $-3$. From $f(4) = -5$, stepping to $6$ gives $f(6) = -5 + -3 \\cdot 2 = -11$.",
+          "explanation": "The slope is $\\dfrac{-5 - (4)}{4 - (1)} = -3$, so each step of $1$ in the input adds $-3$. From $f(4) = -5$, stepping to $6$ gives $f(6) = -5 + (-3) \\cdot 2 = -11$.",
           "check": [
             "Eq((4) + -3*((4) - (1)), -5)",
             "Eq((4) + -3*((6) - (1)), -11)"
@@ -3941,7 +3941,7 @@
             "$-18$"
           ],
           "correctIndex": 2,
-          "explanation": "The slope is $\\dfrac{-2 - (7)}{4 - (1)} = -3$, so each step of $1$ in the input adds $-3$. From $f(4) = -2$, stepping to $6$ gives $f(6) = -2 + -3 \\cdot 2 = -8$.",
+          "explanation": "The slope is $\\dfrac{-2 - (7)}{4 - (1)} = -3$, so each step of $1$ in the input adds $-3$. From $f(4) = -2$, stepping to $6$ gives $f(6) = -2 + (-3) \\cdot 2 = -8$.",
           "check": [
             "Eq((7) + -3*((4) - (1)), -2)",
             "Eq((7) + -3*((6) - (1)), -8)"
@@ -3957,7 +3957,7 @@
             "$-23$"
           ],
           "correctIndex": 3,
-          "explanation": "The slope is $\\dfrac{-17 - (-5)}{5 - (1)} = -3$, so each step of $1$ in the input adds $-3$. From $f(5) = -17$, stepping to $7$ gives $f(7) = -17 + -3 \\cdot 2 = -23$.",
+          "explanation": "The slope is $\\dfrac{-17 - (-5)}{5 - (1)} = -3$, so each step of $1$ in the input adds $-3$. From $f(5) = -17$, stepping to $7$ gives $f(7) = -17 + (-3) \\cdot 2 = -23$.",
           "check": [
             "Eq((-5) + -3*((5) - (1)), -17)",
             "Eq((-5) + -3*((7) - (1)), -23)"
@@ -3973,7 +3973,7 @@
             "$-21$"
           ],
           "correctIndex": 0,
-          "explanation": "The slope is $\\dfrac{-8 - (4)}{5 - (1)} = -3$, so each step of $1$ in the input adds $-3$. From $f(5) = -8$, stepping to $7$ gives $f(7) = -8 + -3 \\cdot 2 = -14$.",
+          "explanation": "The slope is $\\dfrac{-8 - (4)}{5 - (1)} = -3$, so each step of $1$ in the input adds $-3$. From $f(5) = -8$, stepping to $7$ gives $f(7) = -8 + (-3) \\cdot 2 = -14$.",
           "check": [
             "Eq((4) + -3*((5) - (1)), -8)",
             "Eq((4) + -3*((7) - (1)), -14)"
@@ -3989,7 +3989,7 @@
             "$-21$"
           ],
           "correctIndex": 1,
-          "explanation": "The slope is $\\dfrac{-5 - (7)}{5 - (1)} = -3$, so each step of $1$ in the input adds $-3$. From $f(5) = -5$, stepping to $7$ gives $f(7) = -5 + -3 \\cdot 2 = -11$.",
+          "explanation": "The slope is $\\dfrac{-5 - (7)}{5 - (1)} = -3$, so each step of $1$ in the input adds $-3$. From $f(5) = -5$, stepping to $7$ gives $f(7) = -5 + (-3) \\cdot 2 = -11$.",
           "check": [
             "Eq((7) + -3*((5) - (1)), -5)",
             "Eq((7) + -3*((7) - (1)), -11)"
@@ -4005,7 +4005,7 @@
             "$-18$"
           ],
           "correctIndex": 2,
-          "explanation": "The slope is $\\dfrac{-11 - (-5)}{4 - (2)} = -3$, so each step of $1$ in the input adds $-3$. From $f(4) = -11$, stepping to $6$ gives $f(6) = -11 + -3 \\cdot 2 = -17$.",
+          "explanation": "The slope is $\\dfrac{-11 - (-5)}{4 - (2)} = -3$, so each step of $1$ in the input adds $-3$. From $f(4) = -11$, stepping to $6$ gives $f(6) = -11 + (-3) \\cdot 2 = -17$.",
           "check": [
             "Eq((-5) + -3*((4) - (2)), -11)",
             "Eq((-5) + -3*((6) - (2)), -17)"
@@ -4021,7 +4021,7 @@
             "$-12$"
           ],
           "correctIndex": 3,
-          "explanation": "The slope is $\\dfrac{-6 - (0)}{4 - (2)} = -3$, so each step of $1$ in the input adds $-3$. From $f(4) = -6$, stepping to $6$ gives $f(6) = -6 + -3 \\cdot 2 = -12$.",
+          "explanation": "The slope is $\\dfrac{-6 - (0)}{4 - (2)} = -3$, so each step of $1$ in the input adds $-3$. From $f(4) = -6$, stepping to $6$ gives $f(6) = -6 + (-3) \\cdot 2 = -12$.",
           "check": [
             "Eq((0) + -3*((4) - (2)), -6)",
             "Eq((0) + -3*((6) - (2)), -12)"
@@ -4037,7 +4037,7 @@
             "$-18$"
           ],
           "correctIndex": 0,
-          "explanation": "The slope is $\\dfrac{-2 - (4)}{4 - (2)} = -3$, so each step of $1$ in the input adds $-3$. From $f(4) = -2$, stepping to $6$ gives $f(6) = -2 + -3 \\cdot 2 = -8$.",
+          "explanation": "The slope is $\\dfrac{-2 - (4)}{4 - (2)} = -3$, so each step of $1$ in the input adds $-3$. From $f(4) = -2$, stepping to $6$ gives $f(6) = -2 + (-3) \\cdot 2 = -8$.",
           "check": [
             "Eq((4) + -3*((4) - (2)), -2)",
             "Eq((4) + -3*((6) - (2)), -8)"
@@ -4053,7 +4053,7 @@
             "$-18$"
           ],
           "correctIndex": 1,
-          "explanation": "The slope is $\\dfrac{1 - (7)}{4 - (2)} = -3$, so each step of $1$ in the input adds $-3$. From $f(4) = 1$, stepping to $6$ gives $f(6) = 1 + -3 \\cdot 2 = -5$.",
+          "explanation": "The slope is $\\dfrac{1 - (7)}{4 - (2)} = -3$, so each step of $1$ in the input adds $-3$. From $f(4) = 1$, stepping to $6$ gives $f(6) = 1 + (-3) \\cdot 2 = -5$.",
           "check": [
             "Eq((7) + -3*((4) - (2)), 1)",
             "Eq((7) + -3*((6) - (2)), -5)"
@@ -4069,7 +4069,7 @@
             "$-21$"
           ],
           "correctIndex": 2,
-          "explanation": "The slope is $\\dfrac{-14 - (-5)}{5 - (2)} = -3$, so each step of $1$ in the input adds $-3$. From $f(5) = -14$, stepping to $7$ gives $f(7) = -14 + -3 \\cdot 2 = -20$.",
+          "explanation": "The slope is $\\dfrac{-14 - (-5)}{5 - (2)} = -3$, so each step of $1$ in the input adds $-3$. From $f(5) = -14$, stepping to $7$ gives $f(7) = -14 + (-3) \\cdot 2 = -20$.",
           "check": [
             "Eq((-5) + -3*((5) - (2)), -14)",
             "Eq((-5) + -3*((7) - (2)), -20)"
@@ -4085,7 +4085,7 @@
             "$-15$"
           ],
           "correctIndex": 3,
-          "explanation": "The slope is $\\dfrac{-9 - (0)}{5 - (2)} = -3$, so each step of $1$ in the input adds $-3$. From $f(5) = -9$, stepping to $7$ gives $f(7) = -9 + -3 \\cdot 2 = -15$.",
+          "explanation": "The slope is $\\dfrac{-9 - (0)}{5 - (2)} = -3$, so each step of $1$ in the input adds $-3$. From $f(5) = -9$, stepping to $7$ gives $f(7) = -9 + (-3) \\cdot 2 = -15$.",
           "check": [
             "Eq((0) + -3*((5) - (2)), -9)",
             "Eq((0) + -3*((7) - (2)), -15)"
@@ -4723,7 +4723,7 @@
       "variants": [
         {
           "id": "SAT-ADV2-v01",
-          "statement": "If $\\dfrac{(x^{1} \\cdot x^{1})^{3}}{x^{1}} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
+          "statement": "If $\\dfrac{(x \\cdot x)^{3}}{x} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
           "options": [
             "$5$",
             "$2$",
@@ -4738,7 +4738,7 @@
         },
         {
           "id": "SAT-ADV2-v02",
-          "statement": "If $\\dfrac{(x^{1} \\cdot x^{1})^{3}}{x^{2}} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
+          "statement": "If $\\dfrac{(x \\cdot x)^{3}}{x^{2}} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
           "options": [
             "$1$",
             "$4$",
@@ -4753,7 +4753,7 @@
         },
         {
           "id": "SAT-ADV2-v03",
-          "statement": "If $\\dfrac{(x^{1} \\cdot x^{1})^{3}}{x^{3}} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
+          "statement": "If $\\dfrac{(x \\cdot x)^{3}}{x^{3}} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
           "options": [
             "$0$",
             "$9$",
@@ -4768,7 +4768,7 @@
         },
         {
           "id": "SAT-ADV2-v04",
-          "statement": "If $\\dfrac{(x^{1} \\cdot x^{1})^{3}}{x^{5}} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
+          "statement": "If $\\dfrac{(x \\cdot x)^{3}}{x^{5}} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
           "options": [
             "$-2$",
             "$11$",
@@ -4783,7 +4783,7 @@
         },
         {
           "id": "SAT-ADV2-v05",
-          "statement": "If $\\dfrac{(x^{1} \\cdot x^{2})^{2}}{x^{1}} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
+          "statement": "If $\\dfrac{(x \\cdot x^{2})^{2}}{x} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
           "options": [
             "$5$",
             "$3$",
@@ -4798,7 +4798,7 @@
         },
         {
           "id": "SAT-ADV2-v06",
-          "statement": "If $\\dfrac{(x^{1} \\cdot x^{2})^{2}}{x^{2}} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
+          "statement": "If $\\dfrac{(x \\cdot x^{2})^{2}}{x^{2}} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
           "options": [
             "$2$",
             "$4$",
@@ -4813,7 +4813,7 @@
         },
         {
           "id": "SAT-ADV2-v07",
-          "statement": "If $\\dfrac{(x^{1} \\cdot x^{2})^{2}}{x^{3}} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
+          "statement": "If $\\dfrac{(x \\cdot x^{2})^{2}}{x^{3}} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
           "options": [
             "$1$",
             "$9$",
@@ -4828,7 +4828,7 @@
         },
         {
           "id": "SAT-ADV2-v08",
-          "statement": "If $\\dfrac{(x^{1} \\cdot x^{2})^{2}}{x^{5}} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
+          "statement": "If $\\dfrac{(x \\cdot x^{2})^{2}}{x^{5}} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
           "options": [
             "$-1$",
             "$11$",
@@ -4843,7 +4843,7 @@
         },
         {
           "id": "SAT-ADV2-v09",
-          "statement": "If $\\dfrac{(x^{1} \\cdot x^{3})^{3}}{x^{1}} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
+          "statement": "If $\\dfrac{(x \\cdot x^{3})^{3}}{x} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
           "options": [
             "$11$",
             "$8$",
@@ -4858,7 +4858,7 @@
         },
         {
           "id": "SAT-ADV2-v10",
-          "statement": "If $\\dfrac{(x^{1} \\cdot x^{3})^{3}}{x^{2}} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
+          "statement": "If $\\dfrac{(x \\cdot x^{3})^{3}}{x^{2}} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
           "options": [
             "$7$",
             "$10$",
@@ -4873,7 +4873,7 @@
         },
         {
           "id": "SAT-ADV2-v11",
-          "statement": "If $\\dfrac{(x^{1} \\cdot x^{3})^{3}}{x^{3}} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
+          "statement": "If $\\dfrac{(x \\cdot x^{3})^{3}}{x^{3}} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
           "options": [
             "$6$",
             "$15$",
@@ -4888,7 +4888,7 @@
         },
         {
           "id": "SAT-ADV2-v12",
-          "statement": "If $\\dfrac{(x^{1} \\cdot x^{3})^{3}}{x^{5}} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
+          "statement": "If $\\dfrac{(x \\cdot x^{3})^{3}}{x^{5}} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
           "options": [
             "$4$",
             "$17$",
@@ -4903,7 +4903,7 @@
         },
         {
           "id": "SAT-ADV2-v13",
-          "statement": "If $\\dfrac{(x^{1} \\cdot x^{4})^{2}}{x^{1}} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
+          "statement": "If $\\dfrac{(x \\cdot x^{4})^{2}}{x} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
           "options": [
             "$9$",
             "$7$",
@@ -4918,7 +4918,7 @@
         },
         {
           "id": "SAT-ADV2-v14",
-          "statement": "If $\\dfrac{(x^{1} \\cdot x^{4})^{2}}{x^{2}} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
+          "statement": "If $\\dfrac{(x \\cdot x^{4})^{2}}{x^{2}} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
           "options": [
             "$6$",
             "$8$",
@@ -4933,7 +4933,7 @@
         },
         {
           "id": "SAT-ADV2-v15",
-          "statement": "If $\\dfrac{(x^{1} \\cdot x^{4})^{2}}{x^{3}} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
+          "statement": "If $\\dfrac{(x \\cdot x^{4})^{2}}{x^{3}} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
           "options": [
             "$5$",
             "$13$",
@@ -4948,7 +4948,7 @@
         },
         {
           "id": "SAT-ADV2-v16",
-          "statement": "If $\\dfrac{(x^{1} \\cdot x^{4})^{2}}{x^{5}} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
+          "statement": "If $\\dfrac{(x \\cdot x^{4})^{2}}{x^{5}} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
           "options": [
             "$3$",
             "$15$",
@@ -4963,7 +4963,7 @@
         },
         {
           "id": "SAT-ADV2-v17",
-          "statement": "If $\\dfrac{(x^{1} \\cdot x^{4})^{3}}{x^{1}} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
+          "statement": "If $\\dfrac{(x \\cdot x^{4})^{3}}{x} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
           "options": [
             "$14$",
             "$11$",
@@ -4978,7 +4978,7 @@
         },
         {
           "id": "SAT-ADV2-v18",
-          "statement": "If $\\dfrac{(x^{1} \\cdot x^{4})^{3}}{x^{2}} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
+          "statement": "If $\\dfrac{(x \\cdot x^{4})^{3}}{x^{2}} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
           "options": [
             "$10$",
             "$13$",
@@ -4993,7 +4993,7 @@
         },
         {
           "id": "SAT-ADV2-v19",
-          "statement": "If $\\dfrac{(x^{1} \\cdot x^{4})^{3}}{x^{3}} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
+          "statement": "If $\\dfrac{(x \\cdot x^{4})^{3}}{x^{3}} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
           "options": [
             "$9$",
             "$18$",
@@ -5008,7 +5008,7 @@
         },
         {
           "id": "SAT-ADV2-v20",
-          "statement": "If $\\dfrac{(x^{1} \\cdot x^{4})^{3}}{x^{5}} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
+          "statement": "If $\\dfrac{(x \\cdot x^{4})^{3}}{x^{5}} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
           "options": [
             "$7$",
             "$20$",
@@ -5023,7 +5023,7 @@
         },
         {
           "id": "SAT-ADV2-v21",
-          "statement": "If $\\dfrac{(x^{2} \\cdot x^{1})^{2}}{x^{1}} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
+          "statement": "If $\\dfrac{(x^{2} \\cdot x)^{2}}{x} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
           "options": [
             "$5$",
             "$3$",
@@ -5038,7 +5038,7 @@
         },
         {
           "id": "SAT-ADV2-v22",
-          "statement": "If $\\dfrac{(x^{2} \\cdot x^{1})^{2}}{x^{2}} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
+          "statement": "If $\\dfrac{(x^{2} \\cdot x)^{2}}{x^{2}} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
           "options": [
             "$2$",
             "$4$",
@@ -5053,7 +5053,7 @@
         },
         {
           "id": "SAT-ADV2-v23",
-          "statement": "If $\\dfrac{(x^{2} \\cdot x^{1})^{2}}{x^{3}} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
+          "statement": "If $\\dfrac{(x^{2} \\cdot x)^{2}}{x^{3}} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
           "options": [
             "$1$",
             "$9$",
@@ -5068,7 +5068,7 @@
         },
         {
           "id": "SAT-ADV2-v24",
-          "statement": "If $\\dfrac{(x^{2} \\cdot x^{1})^{2}}{x^{5}} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
+          "statement": "If $\\dfrac{(x^{2} \\cdot x)^{2}}{x^{5}} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
           "options": [
             "$-1$",
             "$11$",
@@ -5128,7 +5128,7 @@
         },
         {
           "id": "SAT-ADV2-v28",
-          "statement": "If $\\dfrac{(x^{2} \\cdot x^{3})^{3}}{x^{1}} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
+          "statement": "If $\\dfrac{(x^{2} \\cdot x^{3})^{3}}{x} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
           "options": [
             "$17$",
             "$16$",
@@ -5188,7 +5188,7 @@
         },
         {
           "id": "SAT-ADV2-v32",
-          "statement": "If $\\dfrac{(x^{2} \\cdot x^{4})^{2}}{x^{1}} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
+          "statement": "If $\\dfrac{(x^{2} \\cdot x^{4})^{2}}{x} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
           "options": [
             "$15$",
             "$13$",
@@ -5233,7 +5233,7 @@
         },
         {
           "id": "SAT-ADV2-v35",
-          "statement": "If $\\dfrac{(x^{2} \\cdot x^{4})^{3}}{x^{1}} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
+          "statement": "If $\\dfrac{(x^{2} \\cdot x^{4})^{3}}{x} = x^{n}$ for all $x \\ne 0$, what is the value of $n$?",
           "options": [
             "$23$",
             "$19$",
@@ -5865,7 +5865,7 @@
             "$28$"
           ],
           "correctIndex": 0,
-          "explanation": "$f(-3) = 1(-3)^2 - 5 \\cdot -3 - 4 = 9 + 15 - 4 = 20$. The sign of the middle term is where credit is usually lost.",
+          "explanation": "$f(-3) = 1(-3)^2 - 5 \\cdot (-3) - 4 = 9 + 15 - 4 = 20$. The sign of the middle term is where credit is usually lost.",
           "check": [
             "Eq(1*(-3)**2 + (-5)*(-3) + (-4), 20)"
           ]
@@ -5895,7 +5895,7 @@
             "$25$"
           ],
           "correctIndex": 2,
-          "explanation": "$f(-3) = 1(-3)^2 - 5 \\cdot -3 - 1 = 9 + 15 - 1 = 23$. The sign of the middle term is where credit is usually lost.",
+          "explanation": "$f(-3) = 1(-3)^2 - 5 \\cdot (-3) - 1 = 9 + 15 - 1 = 23$. The sign of the middle term is where credit is usually lost.",
           "check": [
             "Eq(1*(-3)**2 + (-5)*(-3) + (-1), 23)"
           ]
@@ -5910,7 +5910,7 @@
             "$13$"
           ],
           "correctIndex": 3,
-          "explanation": "$f(-2) = 1(-2)^2 - 5 \\cdot -2 - 1 = 4 + 10 - 1 = 13$. The sign of the middle term is where credit is usually lost.",
+          "explanation": "$f(-2) = 1(-2)^2 - 5 \\cdot (-2) - 1 = 4 + 10 - 1 = 13$. The sign of the middle term is where credit is usually lost.",
           "check": [
             "Eq(1*(-2)**2 + (-5)*(-2) + (-1), 13)"
           ]
@@ -5955,7 +5955,7 @@
             "$22$"
           ],
           "correctIndex": 2,
-          "explanation": "$f(-3) = 1(-3)^2 - 5 \\cdot -3 + 2 = 9 + 15 + 2 = 26$. The sign of the middle term is where credit is usually lost.",
+          "explanation": "$f(-3) = 1(-3)^2 - 5 \\cdot (-3) + 2 = 9 + 15 + 2 = 26$. The sign of the middle term is where credit is usually lost.",
           "check": [
             "Eq(1*(-3)**2 + (-5)*(-3) + (2), 26)"
           ]
@@ -5970,7 +5970,7 @@
             "$16$"
           ],
           "correctIndex": 3,
-          "explanation": "$f(-2) = 1(-2)^2 - 5 \\cdot -2 + 2 = 4 + 10 + 2 = 16$. The sign of the middle term is where credit is usually lost.",
+          "explanation": "$f(-2) = 1(-2)^2 - 5 \\cdot (-2) + 2 = 4 + 10 + 2 = 16$. The sign of the middle term is where credit is usually lost.",
           "check": [
             "Eq(1*(-2)**2 + (-5)*(-2) + (2), 16)"
           ]
@@ -6015,7 +6015,7 @@
             "$19$"
           ],
           "correctIndex": 2,
-          "explanation": "$f(-3) = 1(-3)^2 - 5 \\cdot -3 + 5 = 9 + 15 + 5 = 29$. The sign of the middle term is where credit is usually lost.",
+          "explanation": "$f(-3) = 1(-3)^2 - 5 \\cdot (-3) + 5 = 9 + 15 + 5 = 29$. The sign of the middle term is where credit is usually lost.",
           "check": [
             "Eq(1*(-3)**2 + (-5)*(-3) + (5), 29)"
           ]
@@ -6030,7 +6030,7 @@
             "$19$"
           ],
           "correctIndex": 3,
-          "explanation": "$f(-2) = 1(-2)^2 - 5 \\cdot -2 + 5 = 4 + 10 + 5 = 19$. The sign of the middle term is where credit is usually lost.",
+          "explanation": "$f(-2) = 1(-2)^2 - 5 \\cdot (-2) + 5 = 4 + 10 + 5 = 19$. The sign of the middle term is where credit is usually lost.",
           "check": [
             "Eq(1*(-2)**2 + (-5)*(-2) + (5), 19)"
           ]
@@ -6075,7 +6075,7 @@
             "$22$"
           ],
           "correctIndex": 2,
-          "explanation": "$f(-3) = 1(-3)^2 - 3 \\cdot -3 - 4 = 9 + 9 - 4 = 14$. The sign of the middle term is where credit is usually lost.",
+          "explanation": "$f(-3) = 1(-3)^2 - 3 \\cdot (-3) - 4 = 9 + 9 - 4 = 14$. The sign of the middle term is where credit is usually lost.",
           "check": [
             "Eq(1*(-3)**2 + (-3)*(-3) + (-4), 14)"
           ]
@@ -6090,7 +6090,7 @@
             "$17$"
           ],
           "correctIndex": 3,
-          "explanation": "$f(-3) = 1(-3)^2 - 3 \\cdot -3 - 1 = 9 + 9 - 1 = 17$. The sign of the middle term is where credit is usually lost.",
+          "explanation": "$f(-3) = 1(-3)^2 - 3 \\cdot (-3) - 1 = 9 + 9 - 1 = 17$. The sign of the middle term is where credit is usually lost.",
           "check": [
             "Eq(1*(-3)**2 + (-3)*(-3) + (-1), 17)"
           ]
@@ -6105,7 +6105,7 @@
             "$11$"
           ],
           "correctIndex": 0,
-          "explanation": "$f(-2) = 1(-2)^2 - 3 \\cdot -2 - 1 = 4 + 6 - 1 = 9$. The sign of the middle term is where credit is usually lost.",
+          "explanation": "$f(-2) = 1(-2)^2 - 3 \\cdot (-2) - 1 = 4 + 6 - 1 = 9$. The sign of the middle term is where credit is usually lost.",
           "check": [
             "Eq(1*(-2)**2 + (-3)*(-2) + (-1), 9)"
           ]
@@ -6135,7 +6135,7 @@
             "$16$"
           ],
           "correctIndex": 2,
-          "explanation": "$f(-3) = 1(-3)^2 - 3 \\cdot -3 + 2 = 9 + 9 + 2 = 20$. The sign of the middle term is where credit is usually lost.",
+          "explanation": "$f(-3) = 1(-3)^2 - 3 \\cdot (-3) + 2 = 9 + 9 + 2 = 20$. The sign of the middle term is where credit is usually lost.",
           "check": [
             "Eq(1*(-3)**2 + (-3)*(-3) + (2), 20)"
           ]
@@ -6150,7 +6150,7 @@
             "$12$"
           ],
           "correctIndex": 3,
-          "explanation": "$f(-2) = 1(-2)^2 - 3 \\cdot -2 + 2 = 4 + 6 + 2 = 12$. The sign of the middle term is where credit is usually lost.",
+          "explanation": "$f(-2) = 1(-2)^2 - 3 \\cdot (-2) + 2 = 4 + 6 + 2 = 12$. The sign of the middle term is where credit is usually lost.",
           "check": [
             "Eq(1*(-2)**2 + (-3)*(-2) + (2), 12)"
           ]
@@ -6165,7 +6165,7 @@
             "$13$"
           ],
           "correctIndex": 0,
-          "explanation": "$f(-3) = 1(-3)^2 - 3 \\cdot -3 + 5 = 9 + 9 + 5 = 23$. The sign of the middle term is where credit is usually lost.",
+          "explanation": "$f(-3) = 1(-3)^2 - 3 \\cdot (-3) + 5 = 9 + 9 + 5 = 23$. The sign of the middle term is where credit is usually lost.",
           "check": [
             "Eq(1*(-3)**2 + (-3)*(-3) + (5), 23)"
           ]
@@ -6180,7 +6180,7 @@
             "$5$"
           ],
           "correctIndex": 1,
-          "explanation": "$f(-2) = 1(-2)^2 - 3 \\cdot -2 + 5 = 4 + 6 + 5 = 15$. The sign of the middle term is where credit is usually lost.",
+          "explanation": "$f(-2) = 1(-2)^2 - 3 \\cdot (-2) + 5 = 4 + 6 + 5 = 15$. The sign of the middle term is where credit is usually lost.",
           "check": [
             "Eq(1*(-2)**2 + (-3)*(-2) + (5), 15)"
           ]
@@ -6210,7 +6210,7 @@
             "$11$"
           ],
           "correctIndex": 3,
-          "explanation": "$f(-3) = 1(-3)^2 - 2 \\cdot -3 - 4 = 9 + 6 - 4 = 11$. The sign of the middle term is where credit is usually lost.",
+          "explanation": "$f(-3) = 1(-3)^2 - 2 \\cdot (-3) - 4 = 9 + 6 - 4 = 11$. The sign of the middle term is where credit is usually lost.",
           "check": [
             "Eq(1*(-3)**2 + (-2)*(-3) + (-4), 11)"
           ]
@@ -6240,7 +6240,7 @@
             "$16$"
           ],
           "correctIndex": 1,
-          "explanation": "$f(-3) = 1(-3)^2 - 2 \\cdot -3 - 1 = 9 + 6 - 1 = 14$. The sign of the middle term is where credit is usually lost.",
+          "explanation": "$f(-3) = 1(-3)^2 - 2 \\cdot (-3) - 1 = 9 + 6 - 1 = 14$. The sign of the middle term is where credit is usually lost.",
           "check": [
             "Eq(1*(-3)**2 + (-2)*(-3) + (-1), 14)"
           ]
@@ -6255,7 +6255,7 @@
             "$9$"
           ],
           "correctIndex": 2,
-          "explanation": "$f(-2) = 1(-2)^2 - 2 \\cdot -2 - 1 = 4 + 4 - 1 = 7$. The sign of the middle term is where credit is usually lost.",
+          "explanation": "$f(-2) = 1(-2)^2 - 2 \\cdot (-2) - 1 = 4 + 4 - 1 = 7$. The sign of the middle term is where credit is usually lost.",
           "check": [
             "Eq(1*(-2)**2 + (-2)*(-2) + (-1), 7)"
           ]
@@ -6285,7 +6285,7 @@
             "$13$"
           ],
           "correctIndex": 0,
-          "explanation": "$f(-3) = 1(-3)^2 - 2 \\cdot -3 + 2 = 9 + 6 + 2 = 17$. The sign of the middle term is where credit is usually lost.",
+          "explanation": "$f(-3) = 1(-3)^2 - 2 \\cdot (-3) + 2 = 9 + 6 + 2 = 17$. The sign of the middle term is where credit is usually lost.",
           "check": [
             "Eq(1*(-3)**2 + (-2)*(-3) + (2), 17)"
           ]
@@ -6300,7 +6300,7 @@
             "$6$"
           ],
           "correctIndex": 1,
-          "explanation": "$f(-2) = 1(-2)^2 - 2 \\cdot -2 + 2 = 4 + 4 + 2 = 10$. The sign of the middle term is where credit is usually lost.",
+          "explanation": "$f(-2) = 1(-2)^2 - 2 \\cdot (-2) + 2 = 4 + 4 + 2 = 10$. The sign of the middle term is where credit is usually lost.",
           "check": [
             "Eq(1*(-2)**2 + (-2)*(-2) + (2), 10)"
           ]
@@ -6330,7 +6330,7 @@
             "$20$"
           ],
           "correctIndex": 3,
-          "explanation": "$f(-3) = 1(-3)^2 - 2 \\cdot -3 + 5 = 9 + 6 + 5 = 20$. The sign of the middle term is where credit is usually lost.",
+          "explanation": "$f(-3) = 1(-3)^2 - 2 \\cdot (-3) + 5 = 9 + 6 + 5 = 20$. The sign of the middle term is where credit is usually lost.",
           "check": [
             "Eq(1*(-3)**2 + (-2)*(-3) + (5), 20)"
           ]
@@ -6345,7 +6345,7 @@
             "$3$"
           ],
           "correctIndex": 0,
-          "explanation": "$f(-2) = 1(-2)^2 - 2 \\cdot -2 + 5 = 4 + 4 + 5 = 13$. The sign of the middle term is where credit is usually lost.",
+          "explanation": "$f(-2) = 1(-2)^2 - 2 \\cdot (-2) + 5 = 4 + 4 + 5 = 13$. The sign of the middle term is where credit is usually lost.",
           "check": [
             "Eq(1*(-2)**2 + (-2)*(-2) + (5), 13)"
           ]
@@ -6375,7 +6375,7 @@
             "$7$"
           ],
           "correctIndex": 2,
-          "explanation": "$f(-3) = 1(-3)^2 + 2 \\cdot -3 - 4 = 9 - 6 - 4 = -1$. The sign of the middle term is where credit is usually lost.",
+          "explanation": "$f(-3) = 1(-3)^2 + 2 \\cdot (-3) - 4 = 9 - 6 - 4 = -1$. The sign of the middle term is where credit is usually lost.",
           "check": [
             "Eq(1*(-3)**2 + (2)*(-3) + (-4), -1)"
           ]
@@ -21202,7 +21202,7 @@
             "$9$"
           ],
           "correctIndex": 2,
-          "explanation": "Multiply every term by $6$, the common denominator: $2x + 1x = 18$, so $3x = 18$ and $x = 6$. Adding the denominators instead of using their common multiple is the usual slip.",
+          "explanation": "Multiply every term by $6$, the common denominator: $2x + x = 18$, so $3x = 18$ and $x = 6$. Adding the denominators instead of using their common multiple is the usual slip.",
           "check": [
             "Eq(Rational(6,3) + Rational(6,6), 3)"
           ]
@@ -21217,7 +21217,7 @@
             "$12$"
           ],
           "correctIndex": 3,
-          "explanation": "Multiply every term by $6$, the common denominator: $2x + 1x = 36$, so $3x = 36$ and $x = 12$. Adding the denominators instead of using their common multiple is the usual slip.",
+          "explanation": "Multiply every term by $6$, the common denominator: $2x + x = 36$, so $3x = 36$ and $x = 12$. Adding the denominators instead of using their common multiple is the usual slip.",
           "check": [
             "Eq(Rational(12,3) + Rational(12,6), 6)"
           ]
@@ -21232,7 +21232,7 @@
             "$27$"
           ],
           "correctIndex": 0,
-          "explanation": "Multiply every term by $6$, the common denominator: $2x + 1x = 54$, so $3x = 54$ and $x = 18$. Adding the denominators instead of using their common multiple is the usual slip.",
+          "explanation": "Multiply every term by $6$, the common denominator: $2x + x = 54$, so $3x = 54$ and $x = 18$. Adding the denominators instead of using their common multiple is the usual slip.",
           "check": [
             "Eq(Rational(18,3) + Rational(18,6), 9)"
           ]
@@ -21247,7 +21247,7 @@
             "$36$"
           ],
           "correctIndex": 1,
-          "explanation": "Multiply every term by $6$, the common denominator: $2x + 1x = 72$, so $3x = 72$ and $x = 24$. Adding the denominators instead of using their common multiple is the usual slip.",
+          "explanation": "Multiply every term by $6$, the common denominator: $2x + x = 72$, so $3x = 72$ and $x = 24$. Adding the denominators instead of using their common multiple is the usual slip.",
           "check": [
             "Eq(Rational(24,3) + Rational(24,6), 12)"
           ]
@@ -21262,7 +21262,7 @@
             "$45$"
           ],
           "correctIndex": 2,
-          "explanation": "Multiply every term by $6$, the common denominator: $2x + 1x = 90$, so $3x = 90$ and $x = 30$. Adding the denominators instead of using their common multiple is the usual slip.",
+          "explanation": "Multiply every term by $6$, the common denominator: $2x + x = 90$, so $3x = 90$ and $x = 30$. Adding the denominators instead of using their common multiple is the usual slip.",
           "check": [
             "Eq(Rational(30,3) + Rational(30,6), 15)"
           ]
@@ -21277,7 +21277,7 @@
             "$36$"
           ],
           "correctIndex": 3,
-          "explanation": "Multiply every term by $6$, the common denominator: $2x + 1x = 108$, so $3x = 108$ and $x = 36$. Adding the denominators instead of using their common multiple is the usual slip.",
+          "explanation": "Multiply every term by $6$, the common denominator: $2x + x = 108$, so $3x = 108$ and $x = 36$. Adding the denominators instead of using their common multiple is the usual slip.",
           "check": [
             "Eq(Rational(36,3) + Rational(36,6), 18)"
           ]
@@ -21382,7 +21382,7 @@
             "$6$"
           ],
           "correctIndex": 2,
-          "explanation": "Multiply every term by $4$, the common denominator: $2x + 1x = 12$, so $3x = 12$ and $x = 4$. Adding the denominators instead of using their common multiple is the usual slip.",
+          "explanation": "Multiply every term by $4$, the common denominator: $2x + x = 12$, so $3x = 12$ and $x = 4$. Adding the denominators instead of using their common multiple is the usual slip.",
           "check": [
             "Eq(Rational(4,2) + Rational(4,4), 3)"
           ]
@@ -21397,7 +21397,7 @@
             "$8$"
           ],
           "correctIndex": 3,
-          "explanation": "Multiply every term by $4$, the common denominator: $2x + 1x = 24$, so $3x = 24$ and $x = 8$. Adding the denominators instead of using their common multiple is the usual slip.",
+          "explanation": "Multiply every term by $4$, the common denominator: $2x + x = 24$, so $3x = 24$ and $x = 8$. Adding the denominators instead of using their common multiple is the usual slip.",
           "check": [
             "Eq(Rational(8,2) + Rational(8,4), 6)"
           ]
@@ -21412,7 +21412,7 @@
             "$18$"
           ],
           "correctIndex": 0,
-          "explanation": "Multiply every term by $4$, the common denominator: $2x + 1x = 36$, so $3x = 36$ and $x = 12$. Adding the denominators instead of using their common multiple is the usual slip.",
+          "explanation": "Multiply every term by $4$, the common denominator: $2x + x = 36$, so $3x = 36$ and $x = 12$. Adding the denominators instead of using their common multiple is the usual slip.",
           "check": [
             "Eq(Rational(12,2) + Rational(12,4), 9)"
           ]
@@ -21427,7 +21427,7 @@
             "$24$"
           ],
           "correctIndex": 1,
-          "explanation": "Multiply every term by $4$, the common denominator: $2x + 1x = 48$, so $3x = 48$ and $x = 16$. Adding the denominators instead of using their common multiple is the usual slip.",
+          "explanation": "Multiply every term by $4$, the common denominator: $2x + x = 48$, so $3x = 48$ and $x = 16$. Adding the denominators instead of using their common multiple is the usual slip.",
           "check": [
             "Eq(Rational(16,2) + Rational(16,4), 12)"
           ]
@@ -21442,7 +21442,7 @@
             "$30$"
           ],
           "correctIndex": 2,
-          "explanation": "Multiply every term by $4$, the common denominator: $2x + 1x = 60$, so $3x = 60$ and $x = 20$. Adding the denominators instead of using their common multiple is the usual slip.",
+          "explanation": "Multiply every term by $4$, the common denominator: $2x + x = 60$, so $3x = 60$ and $x = 20$. Adding the denominators instead of using their common multiple is the usual slip.",
           "check": [
             "Eq(Rational(20,2) + Rational(20,4), 15)"
           ]
@@ -21457,7 +21457,7 @@
             "$24$"
           ],
           "correctIndex": 3,
-          "explanation": "Multiply every term by $4$, the common denominator: $2x + 1x = 72$, so $3x = 72$ and $x = 24$. Adding the denominators instead of using their common multiple is the usual slip.",
+          "explanation": "Multiply every term by $4$, the common denominator: $2x + x = 72$, so $3x = 72$ and $x = 24$. Adding the denominators instead of using their common multiple is the usual slip.",
           "check": [
             "Eq(Rational(24,2) + Rational(24,4), 18)"
           ]
@@ -22579,7 +22579,7 @@
             "$9$"
           ],
           "correctIndex": 0,
-          "explanation": "Point-slope form gives $y - 7 = -4(x - -4)$. Distributing the slope across BOTH terms leaves $y = -4x + -9$, so the intercept is $-9$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
+          "explanation": "Point-slope form gives $y - 7 = -4(x - (-4))$. Distributing the slope across BOTH terms leaves $y = -4x + (-9)$, so the intercept is $-9$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
           "check": [
             "Eq(-4*(-4) + (-9), 7)"
           ]
@@ -22594,7 +22594,7 @@
             "$5$"
           ],
           "correctIndex": 1,
-          "explanation": "Point-slope form gives $y - 11 = -4(x - -4)$. Distributing the slope across BOTH terms leaves $y = -4x + -5$, so the intercept is $-5$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
+          "explanation": "Point-slope form gives $y - 11 = -4(x - (-4))$. Distributing the slope across BOTH terms leaves $y = -4x + (-5)$, so the intercept is $-5$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
           "check": [
             "Eq(-4*(-4) + (-5), 11)"
           ]
@@ -22609,7 +22609,7 @@
             "$-2$"
           ],
           "correctIndex": 2,
-          "explanation": "Point-slope form gives $y - 18 = -4(x - -4)$. Distributing the slope across BOTH terms leaves $y = -4x + 2$, so the intercept is $2$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
+          "explanation": "Point-slope form gives $y - 18 = -4(x - (-4))$. Distributing the slope across BOTH terms leaves $y = -4x + 2$, so the intercept is $2$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
           "check": [
             "Eq(-4*(-4) + (2), 18)"
           ]
@@ -22624,7 +22624,7 @@
             "$7$"
           ],
           "correctIndex": 3,
-          "explanation": "Point-slope form gives $y - 23 = -4(x - -4)$. Distributing the slope across BOTH terms leaves $y = -4x + 7$, so the intercept is $7$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
+          "explanation": "Point-slope form gives $y - 23 = -4(x - (-4))$. Distributing the slope across BOTH terms leaves $y = -4x + 7$, so the intercept is $7$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
           "check": [
             "Eq(-4*(-4) + (7), 23)"
           ]
@@ -22639,7 +22639,7 @@
             "$-11$"
           ],
           "correctIndex": 0,
-          "explanation": "Point-slope form gives $y - 27 = -4(x - -4)$. Distributing the slope across BOTH terms leaves $y = -4x + 11$, so the intercept is $11$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
+          "explanation": "Point-slope form gives $y - 27 = -4(x - (-4))$. Distributing the slope across BOTH terms leaves $y = -4x + 11$, so the intercept is $11$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
           "check": [
             "Eq(-4*(-4) + (11), 27)"
           ]
@@ -22654,7 +22654,7 @@
             "$9$"
           ],
           "correctIndex": 1,
-          "explanation": "Point-slope form gives $y - -1 = -4(x - -2)$. Distributing the slope across BOTH terms leaves $y = -4x + -9$, so the intercept is $-9$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
+          "explanation": "Point-slope form gives $y - (-1) = -4(x - (-2))$. Distributing the slope across BOTH terms leaves $y = -4x + (-9)$, so the intercept is $-9$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
           "check": [
             "Eq(-4*(-2) + (-9), -1)"
           ]
@@ -22669,7 +22669,7 @@
             "$5$"
           ],
           "correctIndex": 2,
-          "explanation": "Point-slope form gives $y - 3 = -4(x - -2)$. Distributing the slope across BOTH terms leaves $y = -4x + -5$, so the intercept is $-5$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
+          "explanation": "Point-slope form gives $y - 3 = -4(x - (-2))$. Distributing the slope across BOTH terms leaves $y = -4x + (-5)$, so the intercept is $-5$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
           "check": [
             "Eq(-4*(-2) + (-5), 3)"
           ]
@@ -22684,7 +22684,7 @@
             "$2$"
           ],
           "correctIndex": 3,
-          "explanation": "Point-slope form gives $y - 10 = -4(x - -2)$. Distributing the slope across BOTH terms leaves $y = -4x + 2$, so the intercept is $2$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
+          "explanation": "Point-slope form gives $y - 10 = -4(x - (-2))$. Distributing the slope across BOTH terms leaves $y = -4x + 2$, so the intercept is $2$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
           "check": [
             "Eq(-4*(-2) + (2), 10)"
           ]
@@ -22699,7 +22699,7 @@
             "$-7$"
           ],
           "correctIndex": 0,
-          "explanation": "Point-slope form gives $y - 15 = -4(x - -2)$. Distributing the slope across BOTH terms leaves $y = -4x + 7$, so the intercept is $7$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
+          "explanation": "Point-slope form gives $y - 15 = -4(x - (-2))$. Distributing the slope across BOTH terms leaves $y = -4x + 7$, so the intercept is $7$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
           "check": [
             "Eq(-4*(-2) + (7), 15)"
           ]
@@ -22714,7 +22714,7 @@
             "$-11$"
           ],
           "correctIndex": 1,
-          "explanation": "Point-slope form gives $y - 19 = -4(x - -2)$. Distributing the slope across BOTH terms leaves $y = -4x + 11$, so the intercept is $11$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
+          "explanation": "Point-slope form gives $y - 19 = -4(x - (-2))$. Distributing the slope across BOTH terms leaves $y = -4x + 11$, so the intercept is $11$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
           "check": [
             "Eq(-4*(-2) + (11), 19)"
           ]
@@ -22729,7 +22729,7 @@
             "$9$"
           ],
           "correctIndex": 2,
-          "explanation": "Point-slope form gives $y - -13 = -4(x - 1)$. Distributing the slope across BOTH terms leaves $y = -4x + -9$, so the intercept is $-9$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
+          "explanation": "Point-slope form gives $y - (-13) = -4(x - 1)$. Distributing the slope across BOTH terms leaves $y = -4x + (-9)$, so the intercept is $-9$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
           "check": [
             "Eq(-4*(1) + (-9), -13)"
           ]
@@ -22744,7 +22744,7 @@
             "$-5$"
           ],
           "correctIndex": 3,
-          "explanation": "Point-slope form gives $y - -9 = -4(x - 1)$. Distributing the slope across BOTH terms leaves $y = -4x + -5$, so the intercept is $-5$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
+          "explanation": "Point-slope form gives $y - (-9) = -4(x - 1)$. Distributing the slope across BOTH terms leaves $y = -4x + (-5)$, so the intercept is $-5$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
           "check": [
             "Eq(-4*(1) + (-5), -9)"
           ]
@@ -22789,7 +22789,7 @@
             "$9$"
           ],
           "correctIndex": 2,
-          "explanation": "Point-slope form gives $y - -21 = -4(x - 3)$. Distributing the slope across BOTH terms leaves $y = -4x + -9$, so the intercept is $-9$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
+          "explanation": "Point-slope form gives $y - (-21) = -4(x - 3)$. Distributing the slope across BOTH terms leaves $y = -4x + (-9)$, so the intercept is $-9$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
           "check": [
             "Eq(-4*(3) + (-9), -21)"
           ]
@@ -22804,7 +22804,7 @@
             "$-5$"
           ],
           "correctIndex": 3,
-          "explanation": "Point-slope form gives $y - -17 = -4(x - 3)$. Distributing the slope across BOTH terms leaves $y = -4x + -5$, so the intercept is $-5$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
+          "explanation": "Point-slope form gives $y - (-17) = -4(x - 3)$. Distributing the slope across BOTH terms leaves $y = -4x + (-5)$, so the intercept is $-5$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
           "check": [
             "Eq(-4*(3) + (-5), -17)"
           ]
@@ -22819,7 +22819,7 @@
             "$-2$"
           ],
           "correctIndex": 0,
-          "explanation": "Point-slope form gives $y - -10 = -4(x - 3)$. Distributing the slope across BOTH terms leaves $y = -4x + 2$, so the intercept is $2$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
+          "explanation": "Point-slope form gives $y - (-10) = -4(x - 3)$. Distributing the slope across BOTH terms leaves $y = -4x + 2$, so the intercept is $2$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
           "check": [
             "Eq(-4*(3) + (2), -10)"
           ]
@@ -22834,7 +22834,7 @@
             "$-7$"
           ],
           "correctIndex": 1,
-          "explanation": "Point-slope form gives $y - -5 = -4(x - 3)$. Distributing the slope across BOTH terms leaves $y = -4x + 7$, so the intercept is $7$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
+          "explanation": "Point-slope form gives $y - (-5) = -4(x - 3)$. Distributing the slope across BOTH terms leaves $y = -4x + 7$, so the intercept is $7$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
           "check": [
             "Eq(-4*(3) + (7), -5)"
           ]
@@ -22849,7 +22849,7 @@
             "$-11$"
           ],
           "correctIndex": 2,
-          "explanation": "Point-slope form gives $y - -1 = -4(x - 3)$. Distributing the slope across BOTH terms leaves $y = -4x + 11$, so the intercept is $11$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
+          "explanation": "Point-slope form gives $y - (-1) = -4(x - 3)$. Distributing the slope across BOTH terms leaves $y = -4x + 11$, so the intercept is $11$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
           "check": [
             "Eq(-4*(3) + (11), -1)"
           ]
@@ -22864,7 +22864,7 @@
             "$-9$"
           ],
           "correctIndex": 3,
-          "explanation": "Point-slope form gives $y - -33 = -4(x - 6)$. Distributing the slope across BOTH terms leaves $y = -4x + -9$, so the intercept is $-9$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
+          "explanation": "Point-slope form gives $y - (-33) = -4(x - 6)$. Distributing the slope across BOTH terms leaves $y = -4x + (-9)$, so the intercept is $-9$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
           "check": [
             "Eq(-4*(6) + (-9), -33)"
           ]
@@ -22879,7 +22879,7 @@
             "$5$"
           ],
           "correctIndex": 0,
-          "explanation": "Point-slope form gives $y - -29 = -4(x - 6)$. Distributing the slope across BOTH terms leaves $y = -4x + -5$, so the intercept is $-5$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
+          "explanation": "Point-slope form gives $y - (-29) = -4(x - 6)$. Distributing the slope across BOTH terms leaves $y = -4x + (-5)$, so the intercept is $-5$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
           "check": [
             "Eq(-4*(6) + (-5), -29)"
           ]
@@ -22894,7 +22894,7 @@
             "$-2$"
           ],
           "correctIndex": 1,
-          "explanation": "Point-slope form gives $y - -22 = -4(x - 6)$. Distributing the slope across BOTH terms leaves $y = -4x + 2$, so the intercept is $2$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
+          "explanation": "Point-slope form gives $y - (-22) = -4(x - 6)$. Distributing the slope across BOTH terms leaves $y = -4x + 2$, so the intercept is $2$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
           "check": [
             "Eq(-4*(6) + (2), -22)"
           ]
@@ -22909,7 +22909,7 @@
             "$-7$"
           ],
           "correctIndex": 2,
-          "explanation": "Point-slope form gives $y - -17 = -4(x - 6)$. Distributing the slope across BOTH terms leaves $y = -4x + 7$, so the intercept is $7$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
+          "explanation": "Point-slope form gives $y - (-17) = -4(x - 6)$. Distributing the slope across BOTH terms leaves $y = -4x + 7$, so the intercept is $7$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
           "check": [
             "Eq(-4*(6) + (7), -17)"
           ]
@@ -22924,7 +22924,7 @@
             "$11$"
           ],
           "correctIndex": 3,
-          "explanation": "Point-slope form gives $y - -13 = -4(x - 6)$. Distributing the slope across BOTH terms leaves $y = -4x + 11$, so the intercept is $11$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
+          "explanation": "Point-slope form gives $y - (-13) = -4(x - 6)$. Distributing the slope across BOTH terms leaves $y = -4x + 11$, so the intercept is $11$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
           "check": [
             "Eq(-4*(6) + (11), -13)"
           ]
@@ -22939,7 +22939,7 @@
             "$9$"
           ],
           "correctIndex": 0,
-          "explanation": "Point-slope form gives $y - -41 = -4(x - 8)$. Distributing the slope across BOTH terms leaves $y = -4x + -9$, so the intercept is $-9$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
+          "explanation": "Point-slope form gives $y - (-41) = -4(x - 8)$. Distributing the slope across BOTH terms leaves $y = -4x + (-9)$, so the intercept is $-9$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
           "check": [
             "Eq(-4*(8) + (-9), -41)"
           ]
@@ -22954,7 +22954,7 @@
             "$5$"
           ],
           "correctIndex": 1,
-          "explanation": "Point-slope form gives $y - -37 = -4(x - 8)$. Distributing the slope across BOTH terms leaves $y = -4x + -5$, so the intercept is $-5$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
+          "explanation": "Point-slope form gives $y - (-37) = -4(x - 8)$. Distributing the slope across BOTH terms leaves $y = -4x + (-5)$, so the intercept is $-5$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
           "check": [
             "Eq(-4*(8) + (-5), -37)"
           ]
@@ -22969,7 +22969,7 @@
             "$-2$"
           ],
           "correctIndex": 2,
-          "explanation": "Point-slope form gives $y - -30 = -4(x - 8)$. Distributing the slope across BOTH terms leaves $y = -4x + 2$, so the intercept is $2$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
+          "explanation": "Point-slope form gives $y - (-30) = -4(x - 8)$. Distributing the slope across BOTH terms leaves $y = -4x + 2$, so the intercept is $2$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
           "check": [
             "Eq(-4*(8) + (2), -30)"
           ]
@@ -22984,7 +22984,7 @@
             "$7$"
           ],
           "correctIndex": 3,
-          "explanation": "Point-slope form gives $y - -25 = -4(x - 8)$. Distributing the slope across BOTH terms leaves $y = -4x + 7$, so the intercept is $7$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
+          "explanation": "Point-slope form gives $y - (-25) = -4(x - 8)$. Distributing the slope across BOTH terms leaves $y = -4x + 7$, so the intercept is $7$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
           "check": [
             "Eq(-4*(8) + (7), -25)"
           ]
@@ -22999,7 +22999,7 @@
             "$-11$"
           ],
           "correctIndex": 0,
-          "explanation": "Point-slope form gives $y - -21 = -4(x - 8)$. Distributing the slope across BOTH terms leaves $y = -4x + 11$, so the intercept is $11$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
+          "explanation": "Point-slope form gives $y - (-21) = -4(x - 8)$. Distributing the slope across BOTH terms leaves $y = -4x + 11$, so the intercept is $11$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
           "check": [
             "Eq(-4*(8) + (11), -21)"
           ]
@@ -23014,7 +23014,7 @@
             "$9$"
           ],
           "correctIndex": 1,
-          "explanation": "Point-slope form gives $y - 3 = -3(x - -4)$. Distributing the slope across BOTH terms leaves $y = -3x + -9$, so the intercept is $-9$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
+          "explanation": "Point-slope form gives $y - 3 = -3(x - (-4))$. Distributing the slope across BOTH terms leaves $y = -3x + (-9)$, so the intercept is $-9$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
           "check": [
             "Eq(-3*(-4) + (-9), 3)"
           ]
@@ -23029,7 +23029,7 @@
             "$5$"
           ],
           "correctIndex": 2,
-          "explanation": "Point-slope form gives $y - 7 = -3(x - -4)$. Distributing the slope across BOTH terms leaves $y = -3x + -5$, so the intercept is $-5$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
+          "explanation": "Point-slope form gives $y - 7 = -3(x - (-4))$. Distributing the slope across BOTH terms leaves $y = -3x + (-5)$, so the intercept is $-5$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
           "check": [
             "Eq(-3*(-4) + (-5), 7)"
           ]
@@ -23044,7 +23044,7 @@
             "$2$"
           ],
           "correctIndex": 3,
-          "explanation": "Point-slope form gives $y - 14 = -3(x - -4)$. Distributing the slope across BOTH terms leaves $y = -3x + 2$, so the intercept is $2$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
+          "explanation": "Point-slope form gives $y - 14 = -3(x - (-4))$. Distributing the slope across BOTH terms leaves $y = -3x + 2$, so the intercept is $2$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
           "check": [
             "Eq(-3*(-4) + (2), 14)"
           ]
@@ -23059,7 +23059,7 @@
             "$-7$"
           ],
           "correctIndex": 0,
-          "explanation": "Point-slope form gives $y - 19 = -3(x - -4)$. Distributing the slope across BOTH terms leaves $y = -3x + 7$, so the intercept is $7$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
+          "explanation": "Point-slope form gives $y - 19 = -3(x - (-4))$. Distributing the slope across BOTH terms leaves $y = -3x + 7$, so the intercept is $7$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
           "check": [
             "Eq(-3*(-4) + (7), 19)"
           ]
@@ -23074,7 +23074,7 @@
             "$-11$"
           ],
           "correctIndex": 1,
-          "explanation": "Point-slope form gives $y - 23 = -3(x - -4)$. Distributing the slope across BOTH terms leaves $y = -3x + 11$, so the intercept is $11$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
+          "explanation": "Point-slope form gives $y - 23 = -3(x - (-4))$. Distributing the slope across BOTH terms leaves $y = -3x + 11$, so the intercept is $11$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
           "check": [
             "Eq(-3*(-4) + (11), 23)"
           ]
@@ -23089,7 +23089,7 @@
             "$9$"
           ],
           "correctIndex": 2,
-          "explanation": "Point-slope form gives $y - -3 = -3(x - -2)$. Distributing the slope across BOTH terms leaves $y = -3x + -9$, so the intercept is $-9$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
+          "explanation": "Point-slope form gives $y - (-3) = -3(x - (-2))$. Distributing the slope across BOTH terms leaves $y = -3x + (-9)$, so the intercept is $-9$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
           "check": [
             "Eq(-3*(-2) + (-9), -3)"
           ]
@@ -23104,7 +23104,7 @@
             "$-5$"
           ],
           "correctIndex": 3,
-          "explanation": "Point-slope form gives $y - 1 = -3(x - -2)$. Distributing the slope across BOTH terms leaves $y = -3x + -5$, so the intercept is $-5$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
+          "explanation": "Point-slope form gives $y - 1 = -3(x - (-2))$. Distributing the slope across BOTH terms leaves $y = -3x + (-5)$, so the intercept is $-5$. Reading the point's $y$-value as the intercept is only right when the point has $x = 0$.",
           "check": [
             "Eq(-3*(-2) + (-5), 1)"
           ]
@@ -27772,7 +27772,7 @@
             "$1$"
           ],
           "correctIndex": 0,
-          "explanation": "Setting the two expressions equal gives $x^2 + -8x + (1 - c) = 0$. Tangent means exactly one solution, so the discriminant is zero: $64 - 4(1 - c) = 0$, giving $c = -15$.",
+          "explanation": "Setting the two expressions equal gives $x^2 - 8x + (1 - c) = 0$. Tangent means exactly one solution, so the discriminant is zero: $64 - 4(1 - c) = 0$, giving $c = -15$.",
           "check": [
             "Eq((-8)**2 - 4*1*((1) - (-15)), 0)"
           ]
@@ -27787,7 +27787,7 @@
             "$3$"
           ],
           "correctIndex": 1,
-          "explanation": "Setting the two expressions equal gives $x^2 + -8x + (3 - c) = 0$. Tangent means exactly one solution, so the discriminant is zero: $64 - 4(3 - c) = 0$, giving $c = -13$.",
+          "explanation": "Setting the two expressions equal gives $x^2 - 8x + (3 - c) = 0$. Tangent means exactly one solution, so the discriminant is zero: $64 - 4(3 - c) = 0$, giving $c = -13$.",
           "check": [
             "Eq((-8)**2 - 4*1*((3) - (-13)), 0)"
           ]
@@ -27802,7 +27802,7 @@
             "$7$"
           ],
           "correctIndex": 2,
-          "explanation": "Setting the two expressions equal gives $x^2 + -8x + (7 - c) = 0$. Tangent means exactly one solution, so the discriminant is zero: $64 - 4(7 - c) = 0$, giving $c = -9$.",
+          "explanation": "Setting the two expressions equal gives $x^2 - 8x + (7 - c) = 0$. Tangent means exactly one solution, so the discriminant is zero: $64 - 4(7 - c) = 0$, giving $c = -9$.",
           "check": [
             "Eq((-8)**2 - 4*1*((7) - (-9)), 0)"
           ]
@@ -27817,7 +27817,7 @@
             "$-5$"
           ],
           "correctIndex": 3,
-          "explanation": "Setting the two expressions equal gives $x^2 + -8x + (11 - c) = 0$. Tangent means exactly one solution, so the discriminant is zero: $64 - 4(11 - c) = 0$, giving $c = -5$.",
+          "explanation": "Setting the two expressions equal gives $x^2 - 8x + (11 - c) = 0$. Tangent means exactly one solution, so the discriminant is zero: $64 - 4(11 - c) = 0$, giving $c = -5$.",
           "check": [
             "Eq((-8)**2 - 4*1*((11) - (-5)), 0)"
           ]
@@ -27832,7 +27832,7 @@
             "$15$"
           ],
           "correctIndex": 0,
-          "explanation": "Setting the two expressions equal gives $x^2 + -8x + (15 - c) = 0$. Tangent means exactly one solution, so the discriminant is zero: $64 - 4(15 - c) = 0$, giving $c = -1$.",
+          "explanation": "Setting the two expressions equal gives $x^2 - 8x + (15 - c) = 0$. Tangent means exactly one solution, so the discriminant is zero: $64 - 4(15 - c) = 0$, giving $c = -1$.",
           "check": [
             "Eq((-8)**2 - 4*1*((15) - (-1)), 0)"
           ]
@@ -27847,7 +27847,7 @@
             "$1$"
           ],
           "correctIndex": 1,
-          "explanation": "Setting the two expressions equal gives $x^2 + -6x + (1 - c) = 0$. Tangent means exactly one solution, so the discriminant is zero: $36 - 4(1 - c) = 0$, giving $c = -8$.",
+          "explanation": "Setting the two expressions equal gives $x^2 - 6x + (1 - c) = 0$. Tangent means exactly one solution, so the discriminant is zero: $36 - 4(1 - c) = 0$, giving $c = -8$.",
           "check": [
             "Eq((-6)**2 - 4*1*((1) - (-8)), 0)"
           ]
@@ -27862,7 +27862,7 @@
             "$3$"
           ],
           "correctIndex": 2,
-          "explanation": "Setting the two expressions equal gives $x^2 + -6x + (3 - c) = 0$. Tangent means exactly one solution, so the discriminant is zero: $36 - 4(3 - c) = 0$, giving $c = -6$.",
+          "explanation": "Setting the two expressions equal gives $x^2 - 6x + (3 - c) = 0$. Tangent means exactly one solution, so the discriminant is zero: $36 - 4(3 - c) = 0$, giving $c = -6$.",
           "check": [
             "Eq((-6)**2 - 4*1*((3) - (-6)), 0)"
           ]
@@ -27877,7 +27877,7 @@
             "$-2$"
           ],
           "correctIndex": 3,
-          "explanation": "Setting the two expressions equal gives $x^2 + -6x + (7 - c) = 0$. Tangent means exactly one solution, so the discriminant is zero: $36 - 4(7 - c) = 0$, giving $c = -2$.",
+          "explanation": "Setting the two expressions equal gives $x^2 - 6x + (7 - c) = 0$. Tangent means exactly one solution, so the discriminant is zero: $36 - 4(7 - c) = 0$, giving $c = -2$.",
           "check": [
             "Eq((-6)**2 - 4*1*((7) - (-2)), 0)"
           ]
@@ -27892,7 +27892,7 @@
             "$11$"
           ],
           "correctIndex": 0,
-          "explanation": "Setting the two expressions equal gives $x^2 + -6x + (11 - c) = 0$. Tangent means exactly one solution, so the discriminant is zero: $36 - 4(11 - c) = 0$, giving $c = 2$.",
+          "explanation": "Setting the two expressions equal gives $x^2 - 6x + (11 - c) = 0$. Tangent means exactly one solution, so the discriminant is zero: $36 - 4(11 - c) = 0$, giving $c = 2$.",
           "check": [
             "Eq((-6)**2 - 4*1*((11) - (2)), 0)"
           ]
@@ -27907,7 +27907,7 @@
             "$15$"
           ],
           "correctIndex": 1,
-          "explanation": "Setting the two expressions equal gives $x^2 + -6x + (15 - c) = 0$. Tangent means exactly one solution, so the discriminant is zero: $36 - 4(15 - c) = 0$, giving $c = 6$.",
+          "explanation": "Setting the two expressions equal gives $x^2 - 6x + (15 - c) = 0$. Tangent means exactly one solution, so the discriminant is zero: $36 - 4(15 - c) = 0$, giving $c = 6$.",
           "check": [
             "Eq((-6)**2 - 4*1*((15) - (6)), 0)"
           ]
@@ -27922,7 +27922,7 @@
             "$1$"
           ],
           "correctIndex": 2,
-          "explanation": "Setting the two expressions equal gives $x^2 + -4x + (1 - c) = 0$. Tangent means exactly one solution, so the discriminant is zero: $16 - 4(1 - c) = 0$, giving $c = -3$.",
+          "explanation": "Setting the two expressions equal gives $x^2 - 4x + (1 - c) = 0$. Tangent means exactly one solution, so the discriminant is zero: $16 - 4(1 - c) = 0$, giving $c = -3$.",
           "check": [
             "Eq((-4)**2 - 4*1*((1) - (-3)), 0)"
           ]
@@ -27937,7 +27937,7 @@
             "$-1$"
           ],
           "correctIndex": 3,
-          "explanation": "Setting the two expressions equal gives $x^2 + -4x + (3 - c) = 0$. Tangent means exactly one solution, so the discriminant is zero: $16 - 4(3 - c) = 0$, giving $c = -1$.",
+          "explanation": "Setting the two expressions equal gives $x^2 - 4x + (3 - c) = 0$. Tangent means exactly one solution, so the discriminant is zero: $16 - 4(3 - c) = 0$, giving $c = -1$.",
           "check": [
             "Eq((-4)**2 - 4*1*((3) - (-1)), 0)"
           ]
@@ -27952,7 +27952,7 @@
             "$7$"
           ],
           "correctIndex": 0,
-          "explanation": "Setting the two expressions equal gives $x^2 + -4x + (7 - c) = 0$. Tangent means exactly one solution, so the discriminant is zero: $16 - 4(7 - c) = 0$, giving $c = 3$.",
+          "explanation": "Setting the two expressions equal gives $x^2 - 4x + (7 - c) = 0$. Tangent means exactly one solution, so the discriminant is zero: $16 - 4(7 - c) = 0$, giving $c = 3$.",
           "check": [
             "Eq((-4)**2 - 4*1*((7) - (3)), 0)"
           ]
@@ -27967,7 +27967,7 @@
             "$11$"
           ],
           "correctIndex": 1,
-          "explanation": "Setting the two expressions equal gives $x^2 + -4x + (11 - c) = 0$. Tangent means exactly one solution, so the discriminant is zero: $16 - 4(11 - c) = 0$, giving $c = 7$.",
+          "explanation": "Setting the two expressions equal gives $x^2 - 4x + (11 - c) = 0$. Tangent means exactly one solution, so the discriminant is zero: $16 - 4(11 - c) = 0$, giving $c = 7$.",
           "check": [
             "Eq((-4)**2 - 4*1*((11) - (7)), 0)"
           ]
@@ -27982,7 +27982,7 @@
             "$15$"
           ],
           "correctIndex": 2,
-          "explanation": "Setting the two expressions equal gives $x^2 + -4x + (15 - c) = 0$. Tangent means exactly one solution, so the discriminant is zero: $16 - 4(15 - c) = 0$, giving $c = 11$.",
+          "explanation": "Setting the two expressions equal gives $x^2 - 4x + (15 - c) = 0$. Tangent means exactly one solution, so the discriminant is zero: $16 - 4(15 - c) = 0$, giving $c = 11$.",
           "check": [
             "Eq((-4)**2 - 4*1*((15) - (11)), 0)"
           ]

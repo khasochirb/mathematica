@@ -1893,7 +1893,7 @@
             "$(5; 9)$"
           ],
           "correctIndex": 3,
-          "explanation": "Subtract componentwise, keeping the order: $(7 - 2;\\ 3 - -6) = (5; 9)$. Reversing the order gives $(-5; -9)$, which points the opposite way — $\\vec{u} - \\vec{v}$ runs from the tip of $\\vec{v}$ to the tip of $\\vec{u}$.",
+          "explanation": "Subtract componentwise, keeping the order: $(7 - 2;\\ 3 - (-6)) = (5; 9)$. Reversing the order gives $(-5; -9)$, which points the opposite way — $\\vec{u} - \\vec{v}$ runs from the tip of $\\vec{v}$ to the tip of $\\vec{u}$.",
           "check": [
             "(7) - (2) == 5",
             "(3) - (-6) == 9"
@@ -1909,7 +1909,7 @@
             "$(6; -4)$"
           ],
           "correctIndex": 0,
-          "explanation": "Subtract componentwise, keeping the order: $(1 - -5;\\ 8 - 4) = (6; 4)$. Reversing the order gives $(-6; -4)$, which points the opposite way — $\\vec{u} - \\vec{v}$ runs from the tip of $\\vec{v}$ to the tip of $\\vec{u}$.",
+          "explanation": "Subtract componentwise, keeping the order: $(1 - (-5);\\ 8 - 4) = (6; 4)$. Reversing the order gives $(-6; -4)$, which points the opposite way — $\\vec{u} - \\vec{v}$ runs from the tip of $\\vec{v}$ to the tip of $\\vec{u}$.",
           "check": [
             "(1) - (-5) == 6",
             "(8) - (4) == 4"
@@ -1941,7 +1941,7 @@
             "$(-8; -9)$"
           ],
           "correctIndex": 2,
-          "explanation": "Subtract componentwise, keeping the order: $(-3 - 5;\\ 2 - -7) = (-8; 9)$. Reversing the order gives $(8; -9)$, which points the opposite way — $\\vec{u} - \\vec{v}$ runs from the tip of $\\vec{v}$ to the tip of $\\vec{u}$.",
+          "explanation": "Subtract componentwise, keeping the order: $(-3 - 5;\\ 2 - (-7)) = (-8; 9)$. Reversing the order gives $(8; -9)$, which points the opposite way — $\\vec{u} - \\vec{v}$ runs from the tip of $\\vec{v}$ to the tip of $\\vec{u}$.",
           "check": [
             "(-3) - (5) == -8",
             "(2) - (-7) == 9"
@@ -1989,7 +1989,7 @@
             "$(6; -3)$"
           ],
           "correctIndex": 1,
-          "explanation": "Subtract componentwise, keeping the order: $(2 - -4;\\ 9 - 6) = (6; 3)$. Reversing the order gives $(-6; -3)$, which points the opposite way — $\\vec{u} - \\vec{v}$ runs from the tip of $\\vec{v}$ to the tip of $\\vec{u}$.",
+          "explanation": "Subtract componentwise, keeping the order: $(2 - (-4);\\ 9 - 6) = (6; 3)$. Reversing the order gives $(-6; -3)$, which points the opposite way — $\\vec{u} - \\vec{v}$ runs from the tip of $\\vec{v}$ to the tip of $\\vec{u}$.",
           "check": [
             "(2) - (-4) == 6",
             "(9) - (6) == 3"
@@ -2094,7 +2094,7 @@
             "$-4$"
           ],
           "correctIndex": 3,
-          "explanation": "Parallel vectors have proportional coordinates: $\\frac{k}{-10} = \\frac{2}{5}$, so $k = \\frac{2 \\cdot -10}{5} = -4$. Matching the wrong pair gives $\\frac{p\\,q}{r} = -1$ — the classic cross-multiplication slip.",
+          "explanation": "Parallel vectors have proportional coordinates: $\\frac{k}{-10} = \\frac{2}{5}$, so $k = \\frac{2 \\cdot (-10)}{5} = -4$. Matching the wrong pair gives $\\frac{p\\,q}{r} = -1$ — the classic cross-multiplication slip.",
           "check": [
             "((2)*(-10))/(5) == -4",
             "(5)*(-4) - (2)*(-10) == 0"
@@ -2126,7 +2126,7 @@
             "$12$"
           ],
           "correctIndex": 1,
-          "explanation": "Parallel vectors have proportional coordinates: $\\frac{k}{-9} = \\frac{4}{3}$, so $k = \\frac{4 \\cdot -9}{3} = -12$. Matching the wrong pair gives $\\frac{p\\,q}{r} = -\\frac{4}{3}$ — the classic cross-multiplication slip.",
+          "explanation": "Parallel vectors have proportional coordinates: $\\frac{k}{-9} = \\frac{4}{3}$, so $k = \\frac{4 \\cdot (-9)}{3} = -12$. Matching the wrong pair gives $\\frac{p\\,q}{r} = -\\frac{4}{3}$ — the classic cross-multiplication slip.",
           "check": [
             "((4)*(-9))/(3) == -12",
             "(3)*(-12) - (4)*(-9) == 0"
@@ -2190,7 +2190,7 @@
             "$20$"
           ],
           "correctIndex": 1,
-          "explanation": "Parallel vectors have proportional coordinates: $\\frac{k}{-8} = \\frac{5}{2}$, so $k = \\frac{5 \\cdot -8}{2} = -20$. Matching the wrong pair gives $\\frac{p\\,q}{r} = -\\frac{5}{4}$ — the classic cross-multiplication slip.",
+          "explanation": "Parallel vectors have proportional coordinates: $\\frac{k}{-8} = \\frac{5}{2}$, so $k = \\frac{5 \\cdot (-8)}{2} = -20$. Matching the wrong pair gives $\\frac{p\\,q}{r} = -\\frac{5}{4}$ — the classic cross-multiplication slip.",
           "check": [
             "((5)*(-8))/(2) == -20",
             "(2)*(-20) - (5)*(-8) == 0"
@@ -4156,7 +4156,7 @@
             "$(-2; 1; 4)$"
           ],
           "correctIndex": 2,
-          "explanation": "Average each coordinate: $\\left(\\frac{-2+6}{2}; \\frac{4+-2}{2}; \\frac{0+8}{2}\\right) = (2; 1; 4)$. Halving the difference $B - A$ gives half of $\\vec{AB}$, not the midpoint — the classic mix-up.",
+          "explanation": "Average each coordinate: $\\left(\\frac{-2+6}{2}; \\frac{4+ (-2)}{2}; \\frac{0+8}{2}\\right) = (2; 1; 4)$. Halving the difference $B - A$ gives half of $\\vec{AB}$, not the midpoint — the classic mix-up.",
           "check": [
             "((-2) + (6))/2 == 2",
             "((4) + (-2))/2 == 1",
@@ -4173,7 +4173,7 @@
             "$(2; 2; 5)$"
           ],
           "correctIndex": 3,
-          "explanation": "Average each coordinate: $\\left(\\frac{5+-1}{2}; \\frac{-1+5}{2}; \\frac{3+7}{2}\\right) = (2; 2; 5)$. Halving the difference $B - A$ gives half of $\\vec{AB}$, not the midpoint — the classic mix-up.",
+          "explanation": "Average each coordinate: $\\left(\\frac{5+ (-1)}{2}; \\frac{-1+5}{2}; \\frac{3+7}{2}\\right) = (2; 2; 5)$. Halving the difference $B - A$ gives half of $\\vec{AB}$, not the midpoint — the classic mix-up.",
           "check": [
             "((5) + (-1))/2 == 2",
             "((-1) + (5))/2 == 2",
@@ -4207,7 +4207,7 @@
             "$(4; 2; 4)$"
           ],
           "correctIndex": 1,
-          "explanation": "Average each coordinate: $\\left(\\frac{4+-2}{2}; \\frac{4+0}{2}; \\frac{2+6}{2}\\right) = (1; 2; 4)$. Halving the difference $B - A$ gives half of $\\vec{AB}$, not the midpoint — the classic mix-up.",
+          "explanation": "Average each coordinate: $\\left(\\frac{4+ (-2)}{2}; \\frac{4+0}{2}; \\frac{2+6}{2}\\right) = (1; 2; 4)$. Halving the difference $B - A$ gives half of $\\vec{AB}$, not the midpoint — the classic mix-up.",
           "check": [
             "((4) + (-2))/2 == 1",
             "((4) + (0))/2 == 2",
@@ -4224,7 +4224,7 @@
             "$(-3; 2; 2)$"
           ],
           "correctIndex": 2,
-          "explanation": "Average each coordinate: $\\left(\\frac{-3+7}{2}; \\frac{1+3}{2}; \\frac{5+-1}{2}\\right) = (2; 2; 2)$. Halving the difference $B - A$ gives half of $\\vec{AB}$, not the midpoint — the classic mix-up.",
+          "explanation": "Average each coordinate: $\\left(\\frac{-3+7}{2}; \\frac{1+3}{2}; \\frac{5+ (-1)}{2}\\right) = (2; 2; 2)$. Halving the difference $B - A$ gives half of $\\vec{AB}$, not the midpoint — the classic mix-up.",
           "check": [
             "((-3) + (7))/2 == 2",
             "((1) + (3))/2 == 2",
@@ -4258,7 +4258,7 @@
             "$(1; -2; -2)$"
           ],
           "correctIndex": 0,
-          "explanation": "Average each coordinate: $\\left(\\frac{1+5}{2}; \\frac{-5+1}{2}; \\frac{3+-7}{2}\\right) = (3; -2; -2)$. Halving the difference $B - A$ gives half of $\\vec{AB}$, not the midpoint — the classic mix-up.",
+          "explanation": "Average each coordinate: $\\left(\\frac{1+5}{2}; \\frac{-5+1}{2}; \\frac{3+ (-7)}{2}\\right) = (3; -2; -2)$. Halving the difference $B - A$ gives half of $\\vec{AB}$, not the midpoint — the classic mix-up.",
           "check": [
             "((1) + (5))/2 == 3",
             "((-5) + (1))/2 == -2",
@@ -4275,7 +4275,7 @@
             "$(-4; 4; 2)$"
           ],
           "correctIndex": 1,
-          "explanation": "Average each coordinate: $\\left(\\frac{-4+0}{2}; \\frac{2+6}{2}; \\frac{6+-2}{2}\\right) = (-2; 4; 2)$. Halving the difference $B - A$ gives half of $\\vec{AB}$, not the midpoint — the classic mix-up.",
+          "explanation": "Average each coordinate: $\\left(\\frac{-4+0}{2}; \\frac{2+6}{2}; \\frac{6+ (-2)}{2}\\right) = (-2; 4; 2)$. Halving the difference $B - A$ gives half of $\\vec{AB}$, not the midpoint — the classic mix-up.",
           "check": [
             "((-4) + (0))/2 == -2",
             "((2) + (6))/2 == 4",
@@ -4292,7 +4292,7 @@
             "$(3; 1; -2)$"
           ],
           "correctIndex": 2,
-          "explanation": "Average each coordinate: $\\left(\\frac{3+7}{2}; \\frac{3+-1}{2}; \\frac{-5+1}{2}\\right) = (5; 1; -2)$. Halving the difference $B - A$ gives half of $\\vec{AB}$, not the midpoint — the classic mix-up.",
+          "explanation": "Average each coordinate: $\\left(\\frac{3+7}{2}; \\frac{3+ (-1)}{2}; \\frac{-5+1}{2}\\right) = (5; 1; -2)$. Halving the difference $B - A$ gives half of $\\vec{AB}$, not the midpoint — the classic mix-up.",
           "check": [
             "((3) + (7))/2 == 5",
             "((3) + (-1))/2 == 1",
@@ -4309,7 +4309,7 @@
             "$(4; 2; 3)$"
           ],
           "correctIndex": 3,
-          "explanation": "Average each coordinate: $\\left(\\frac{2+6}{2}; \\frac{0+4}{2}; \\frac{8+-2}{2}\\right) = (4; 2; 3)$. Halving the difference $B - A$ gives half of $\\vec{AB}$, not the midpoint — the classic mix-up.",
+          "explanation": "Average each coordinate: $\\left(\\frac{2+6}{2}; \\frac{0+4}{2}; \\frac{8+ (-2)}{2}\\right) = (4; 2; 3)$. Halving the difference $B - A$ gives half of $\\vec{AB}$, not the midpoint — the classic mix-up.",
           "check": [
             "((2) + (6))/2 == 4",
             "((0) + (4))/2 == 2",
@@ -4352,7 +4352,7 @@
             "$(3; 3; 4)$"
           ],
           "correctIndex": 1,
-          "explanation": "Head minus tail, one coordinate at a time: $(3 - 0;\\ 2 - -1;\\ 1 - 5) = (3; 3; -4)$. Doing it the other way round gives $\\vec{BA}$, which is the same arrow reversed.",
+          "explanation": "Head minus tail, one coordinate at a time: $(3 - 0;\\ 2 - (-1);\\ 1 - 5) = (3; 3; -4)$. Doing it the other way round gives $\\vec{BA}$, which is the same arrow reversed.",
           "check": [
             "(3) - (0) == 3",
             "(2) - (-1) == 3",
@@ -4369,7 +4369,7 @@
             "$(5; -3; -5)$"
           ],
           "correctIndex": 2,
-          "explanation": "Head minus tail, one coordinate at a time: $(7 - 2;\\ 1 - 4;\\ 3 - -2) = (5; -3; 5)$. Doing it the other way round gives $\\vec{BA}$, which is the same arrow reversed.",
+          "explanation": "Head minus tail, one coordinate at a time: $(7 - 2;\\ 1 - 4;\\ 3 - (-2)) = (5; -3; 5)$. Doing it the other way round gives $\\vec{BA}$, which is the same arrow reversed.",
           "check": [
             "(7) - (2) == 5",
             "(1) - (4) == -3",
@@ -4386,7 +4386,7 @@
             "$(5; 5; -7)$"
           ],
           "correctIndex": 3,
-          "explanation": "Head minus tail, one coordinate at a time: $(2 - -3;\\ 5 - 0;\\ -1 - 6) = (5; 5; -7)$. Doing it the other way round gives $\\vec{BA}$, which is the same arrow reversed.",
+          "explanation": "Head minus tail, one coordinate at a time: $(2 - (-3);\\ 5 - 0;\\ -1 - 6) = (5; 5; -7)$. Doing it the other way round gives $\\vec{BA}$, which is the same arrow reversed.",
           "check": [
             "(2) - (-3) == 5",
             "(5) - (0) == 5",
@@ -4420,7 +4420,7 @@
             "$(7; 6; -7)$"
           ],
           "correctIndex": 1,
-          "explanation": "Head minus tail, one coordinate at a time: $(6 - -1;\\ 2 - -4;\\ 9 - 2) = (7; 6; 7)$. Doing it the other way round gives $\\vec{BA}$, which is the same arrow reversed.",
+          "explanation": "Head minus tail, one coordinate at a time: $(6 - (-1);\\ 2 - (-4);\\ 9 - 2) = (7; 6; 7)$. Doing it the other way round gives $\\vec{BA}$, which is the same arrow reversed.",
           "check": [
             "(6) - (-1) == 7",
             "(2) - (-4) == 6",
@@ -4437,7 +4437,7 @@
             "$(-6; 5; -8)$"
           ],
           "correctIndex": 2,
-          "explanation": "Head minus tail, one coordinate at a time: $(2 - 8;\\ 6 - 1;\\ 5 - -3) = (-6; 5; 8)$. Doing it the other way round gives $\\vec{BA}$, which is the same arrow reversed.",
+          "explanation": "Head minus tail, one coordinate at a time: $(2 - 8;\\ 6 - 1;\\ 5 - (-3)) = (-6; 5; 8)$. Doing it the other way round gives $\\vec{BA}$, which is the same arrow reversed.",
           "check": [
             "(2) - (8) == -6",
             "(6) - (1) == 5",
@@ -4471,7 +4471,7 @@
             "$(-5; 10; 10)$"
           ],
           "correctIndex": 0,
-          "explanation": "Head minus tail, one coordinate at a time: $(1 - 6;\\ 8 - -2;\\ -6 - 4) = (-5; 10; -10)$. Doing it the other way round gives $\\vec{BA}$, which is the same arrow reversed.",
+          "explanation": "Head minus tail, one coordinate at a time: $(1 - 6;\\ 8 - (-2);\\ -6 - 4) = (-5; 10; -10)$. Doing it the other way round gives $\\vec{BA}$, which is the same arrow reversed.",
           "check": [
             "(1) - (6) == -5",
             "(8) - (-2) == 10",
@@ -4488,7 +4488,7 @@
             "$(9; -5; -1)$"
           ],
           "correctIndex": 1,
-          "explanation": "Head minus tail, one coordinate at a time: $(4 - -5;\\ 0 - 5;\\ 3 - 2) = (9; -5; 1)$. Doing it the other way round gives $\\vec{BA}$, which is the same arrow reversed.",
+          "explanation": "Head minus tail, one coordinate at a time: $(4 - (-5);\\ 0 - 5;\\ 3 - 2) = (9; -5; 1)$. Doing it the other way round gives $\\vec{BA}$, which is the same arrow reversed.",
           "check": [
             "(4) - (-5) == 9",
             "(0) - (5) == -5",
@@ -4522,7 +4522,7 @@
             "$(9; -5; 6)$"
           ],
           "correctIndex": 3,
-          "explanation": "Head minus tail, one coordinate at a time: $(9 - 0;\\ 1 - 6;\\ 2 - -4) = (9; -5; 6)$. Doing it the other way round gives $\\vec{BA}$, which is the same arrow reversed.",
+          "explanation": "Head minus tail, one coordinate at a time: $(9 - 0;\\ 1 - 6;\\ 2 - (-4)) = (9; -5; 6)$. Doing it the other way round gives $\\vec{BA}$, which is the same arrow reversed.",
           "check": [
             "(9) - (0) == 9",
             "(1) - (6) == -5",
@@ -4771,7 +4771,7 @@
             "$2$"
           ],
           "correctIndex": 2,
-          "explanation": "Parallel means one vector is a single multiple of the other. Comparing the first components, $\\frac{6}{3} = 2$, and the second agrees, so the SAME multiplier must apply to the third: $t = 2 \\cdot -2 = -4$. A multiplier that works for only one coordinate is not parallelism.",
+          "explanation": "Parallel means one vector is a single multiple of the other. Comparing the first components, $\\frac{6}{3} = 2$, and the second agrees, so the SAME multiplier must apply to the third: $t = 2 \\cdot (-2) = -4$. A multiplier that works for only one coordinate is not parallelism.",
           "check": [
             "Rational(6, 3) == 2",
             "Rational(2, 1) == 2",
@@ -4856,7 +4856,7 @@
             "$-9$"
           ],
           "correctIndex": 3,
-          "explanation": "Parallel means one vector is a single multiple of the other. Comparing the first components, $\\frac{3}{1} = 3$, and the second agrees, so the SAME multiplier must apply to the third: $t = 3 \\cdot -3 = -9$. A multiplier that works for only one coordinate is not parallelism.",
+          "explanation": "Parallel means one vector is a single multiple of the other. Comparing the first components, $\\frac{3}{1} = 3$, and the second agrees, so the SAME multiplier must apply to the third: $t = 3 \\cdot (-3) = -9$. A multiplier that works for only one coordinate is not parallelism.",
           "check": [
             "Rational(3, 1) == 3",
             "Rational(18, 6) == 3",
@@ -4924,7 +4924,7 @@
             "$-4$"
           ],
           "correctIndex": 3,
-          "explanation": "Parallel means one vector is a single multiple of the other. Comparing the first components, $\\frac{8}{2} = 4$, and the second agrees, so the SAME multiplier must apply to the third: $t = 4 \\cdot -1 = -4$. A multiplier that works for only one coordinate is not parallelism.",
+          "explanation": "Parallel means one vector is a single multiple of the other. Comparing the first components, $\\frac{8}{2} = 4$, and the second agrees, so the SAME multiplier must apply to the third: $t = 4 \\cdot (-1) = -4$. A multiplier that works for only one coordinate is not parallelism.",
           "check": [
             "Rational(8, 2) == 4",
             "Rational(28, 7) == 4",
@@ -5025,7 +5025,7 @@
             "$-16$"
           ],
           "correctIndex": 1,
-          "explanation": "Set the dot product to zero: $(3)(2) + (2)(5) + -4 k = 0$, so $k = 4$. Flipping the sign when isolating $k$ gives $-4$ — the classic slip.",
+          "explanation": "Set the dot product to zero: $(3)(2) + (2)(5) + (-4) k = 0$, so $k = 4$. Flipping the sign when isolating $k$ gives $-4$ — the classic slip.",
           "check": [
             "(3)*(2) + (2)*(5) + (-4)*(4) == 0"
           ]
@@ -5115,7 +5115,7 @@
             "$1$"
           ],
           "correctIndex": 3,
-          "explanation": "Set the dot product to zero: $(4)(2) + (-1)(5) + -3 k = 0$, so $k = 1$. Flipping the sign when isolating $k$ gives $-1$ — the classic slip.",
+          "explanation": "Set the dot product to zero: $(4)(2) + (-1)(5) + (-3) k = 0$, so $k = 1$. Flipping the sign when isolating $k$ gives $-1$ — the classic slip.",
           "check": [
             "(4)*(2) + (-1)*(5) + (-3)*(1) == 0"
           ]
@@ -5184,7 +5184,7 @@
             "$12$"
           ],
           "correctIndex": 3,
-          "explanation": "Perpendicular means the dot product vanishes: $(2)(3) + (6)(1) + (-1)t = 0$, so $-1t = -12$ and $t = 12$. Note it is the component of $\\vec{u}$ that multiplies $t$ — matching the wrong pair is the usual slip.",
+          "explanation": "Perpendicular means the dot product vanishes: $(2)(3) + (6)(1) + (-1)t = 0$, so $-t = -12$ and $t = 12$. Note it is the component of $\\vec{u}$ that multiplies $t$ — matching the wrong pair is the usual slip.",
           "check": [
             "(2)*(3) + (6)*(1) + (-1)*Rational(12, 1) == 0"
           ]
@@ -5736,7 +5736,7 @@
             "$5$"
           ],
           "correctIndex": 2,
-          "explanation": "A scalar multiplies EVERY entry, so the entry at address $(2, 1)$ is $5 \\cdot -3 = -15$. Reading $m_{12}$ instead — row 1, column 2 — gives $20$; the row index always comes first.",
+          "explanation": "A scalar multiplies EVERY entry, so the entry at address $(2, 1)$ is $5 \\cdot (-3) = -15$. Reading $m_{12}$ instead — row 1, column 2 — gives $20$; the row index always comes first.",
           "check": [
             "(5)*(-3) == -15"
           ]
@@ -5826,7 +5826,7 @@
             "$21$"
           ],
           "correctIndex": 0,
-          "explanation": "A scalar multiplies EVERY entry, so the entry at address $(2, 1)$ is $3 \\cdot -1 = -3$. Reading $m_{12}$ instead — row 1, column 2 — gives $6$; the row index always comes first.",
+          "explanation": "A scalar multiplies EVERY entry, so the entry at address $(2, 1)$ is $3 \\cdot (-1) = -3$. Reading $m_{12}$ instead — row 1, column 2 — gives $6$; the row index always comes first.",
           "check": [
             "(3)*(-1) == -3"
           ]
@@ -6126,7 +6126,7 @@
             "$14$"
           ],
           "correctIndex": 2,
-          "explanation": "$c_{11}$ is row 1 of $A$ times column 1 of $B$: $3\\cdot2 + -1\\cdot3 = 3$. Stopping after the first product gives $6$ — the classic slip.",
+          "explanation": "$c_{11}$ is row 1 of $A$ times column 1 of $B$: $3\\cdot2 - 1\\cdot3 = 3$. Stopping after the first product gives $6$ — the classic slip.",
           "check": [
             "(3)*(2) + (-1)*(3) == 3"
           ]
@@ -6141,7 +6141,7 @@
             "$18$"
           ],
           "correctIndex": 3,
-          "explanation": "$c_{11}$ is row 1 of $A$ times column 1 of $B$: $2\\cdot-1 + 4\\cdot5 = 18$. Stopping after the first product gives $-2$ — the classic slip.",
+          "explanation": "$c_{11}$ is row 1 of $A$ times column 1 of $B$: $2\\cdot (-1) + 4\\cdot5 = 18$. Stopping after the first product gives $-2$ — the classic slip.",
           "check": [
             "(2)*(-1) + (4)*(5) == 18"
           ]
@@ -6201,7 +6201,7 @@
             "$3$"
           ],
           "correctIndex": 3,
-          "explanation": "$c_{11}$ is row 1 of $A$ times column 1 of $B$: $2\\cdot3 + -3\\cdot1 = 3$. Stopping after the first product gives $6$ — the classic slip.",
+          "explanation": "$c_{11}$ is row 1 of $A$ times column 1 of $B$: $2\\cdot3 - 3\\cdot1 = 3$. Stopping after the first product gives $6$ — the classic slip.",
           "check": [
             "(2)*(3) + (-3)*(1) == 3"
           ]
@@ -7273,7 +7273,7 @@
         },
         {
           "id": "VM-uniq-v02",
-          "statement": "How many solutions does the system $1x + 2y = 7$, $3x + 4y = 11$ have?",
+          "statement": "How many solutions does the system $x + 2y = 7$, $3x + 4y = 11$ have?",
           "options": [
             "no unique solution — the determinant is zero",
             "exactly one solution",
@@ -7288,7 +7288,7 @@
         },
         {
           "id": "VM-uniq-v03",
-          "statement": "How many solutions does the system $5x + 1y = 7$, $10x + 2y = 11$ have?",
+          "statement": "How many solutions does the system $5x + y = 7$, $10x + 2y = 11$ have?",
           "options": [
             "exactly one solution",
             "exactly two solutions",
@@ -7303,7 +7303,7 @@
         },
         {
           "id": "VM-uniq-v04",
-          "statement": "How many solutions does the system $3x + 2y = 7$, $1x + 4y = 11$ have?",
+          "statement": "How many solutions does the system $3x + 2y = 7$, $x + 4y = 11$ have?",
           "options": [
             "no unique solution — the determinant is zero",
             "exactly two solutions",
@@ -7333,7 +7333,7 @@
         },
         {
           "id": "VM-uniq-v06",
-          "statement": "How many solutions does the system $2x + 5y = 7$, $3x + 1y = 11$ have?",
+          "statement": "How many solutions does the system $2x + 5y = 7$, $3x + y = 11$ have?",
           "options": [
             "no unique solution — the determinant is zero",
             "exactly one solution",
@@ -7363,7 +7363,7 @@
         },
         {
           "id": "VM-uniq-v08",
-          "statement": "How many solutions does the system $1x + 3y = 7$, $2x + 5y = 11$ have?",
+          "statement": "How many solutions does the system $x + 3y = 7$, $2x + 5y = 11$ have?",
           "options": [
             "no unique solution — the determinant is zero",
             "exactly two solutions",
@@ -7393,7 +7393,7 @@
         },
         {
           "id": "VM-uniq-v10",
-          "statement": "How many solutions does the system $4x + 1y = 7$, $3x + 2y = 11$ have?",
+          "statement": "How many solutions does the system $4x + y = 7$, $3x + 2y = 11$ have?",
           "options": [
             "no unique solution — the determinant is zero",
             "exactly one solution",
@@ -7408,7 +7408,7 @@
         },
         {
           "id": "VM-uniq-v11",
-          "statement": "How many solutions does the system $2x + 8y = 7$, $1x + 4y = 11$ have?",
+          "statement": "How many solutions does the system $2x + 8y = 7$, $x + 4y = 11$ have?",
           "options": [
             "exactly one solution",
             "exactly two solutions",
@@ -10856,7 +10856,7 @@
         },
         {
           "id": "VMX-add-v04",
-          "statement": "If $\\vec{u} = \\langle 3,\\ 4 \\rangle$ and $\\vec{v} = \\langle 5,\\ -3 \\rangle$, find the $x$-component of $\\vec{u} + -1\\vec{v}$.",
+          "statement": "If $\\vec{u} = \\langle 3,\\ 4 \\rangle$ and $\\vec{v} = \\langle 5,\\ -3 \\rangle$, find the $x$-component of $\\vec{u} - \\vec{v}$.",
           "options": [
             "$2$",
             "$8$",
@@ -10864,7 +10864,7 @@
             "$-2$"
           ],
           "correctIndex": 3,
-          "explanation": "Scalar multiplication scales EVERY component, then addition is componentwise: the $x$-component is $3 + -1(5) = -2$. The scalar attaches to $\\vec{v}$, not to $\\vec{u}$.",
+          "explanation": "Scalar multiplication scales EVERY component, then addition is componentwise: the $x$-component is $3 - 1(5) = -2$. The scalar attaches to $\\vec{v}$, not to $\\vec{u}$.",
           "check": [
             "Eq(3 + -1*5, -2)"
           ]
@@ -10901,7 +10901,7 @@
         },
         {
           "id": "VMX-add-v07",
-          "statement": "If $\\vec{u} = \\langle 3,\\ 4 \\rangle$ and $\\vec{v} = \\langle -2,\\ 4 \\rangle$, find the $x$-component of $\\vec{u} + -1\\vec{v}$.",
+          "statement": "If $\\vec{u} = \\langle 3,\\ 4 \\rangle$ and $\\vec{v} = \\langle -2,\\ 4 \\rangle$, find the $x$-component of $\\vec{u} - \\vec{v}$.",
           "options": [
             "$-5$",
             "$1$",
@@ -10909,7 +10909,7 @@
             "$0$"
           ],
           "correctIndex": 2,
-          "explanation": "Scalar multiplication scales EVERY component, then addition is componentwise: the $x$-component is $3 + -1(-2) = 5$. The scalar attaches to $\\vec{v}$, not to $\\vec{u}$.",
+          "explanation": "Scalar multiplication scales EVERY component, then addition is componentwise: the $x$-component is $3 - 1(-2) = 5$. The scalar attaches to $\\vec{v}$, not to $\\vec{u}$.",
           "check": [
             "Eq(3 + -1*-2, 5)"
           ]
@@ -11006,7 +11006,7 @@
         },
         {
           "id": "VMX-add-v14",
-          "statement": "If $\\vec{u} = \\langle 2,\\ 5 \\rangle$ and $\\vec{v} = \\langle 5,\\ -3 \\rangle$, find the $x$-component of $\\vec{u} + -1\\vec{v}$.",
+          "statement": "If $\\vec{u} = \\langle 2,\\ 5 \\rangle$ and $\\vec{v} = \\langle 5,\\ -3 \\rangle$, find the $x$-component of $\\vec{u} - \\vec{v}$.",
           "options": [
             "$3$",
             "$-3$",
@@ -11014,7 +11014,7 @@
             "$8$"
           ],
           "correctIndex": 1,
-          "explanation": "Scalar multiplication scales EVERY component, then addition is componentwise: the $x$-component is $2 + -1(5) = -3$. The scalar attaches to $\\vec{v}$, not to $\\vec{u}$.",
+          "explanation": "Scalar multiplication scales EVERY component, then addition is componentwise: the $x$-component is $2 - 1(5) = -3$. The scalar attaches to $\\vec{v}$, not to $\\vec{u}$.",
           "check": [
             "Eq(2 + -1*5, -3)"
           ]
@@ -11051,7 +11051,7 @@
         },
         {
           "id": "VMX-add-v17",
-          "statement": "If $\\vec{u} = \\langle 2,\\ 5 \\rangle$ and $\\vec{v} = \\langle -2,\\ 4 \\rangle$, find the $x$-component of $\\vec{u} + -1\\vec{v}$.",
+          "statement": "If $\\vec{u} = \\langle 2,\\ 5 \\rangle$ and $\\vec{v} = \\langle -2,\\ 4 \\rangle$, find the $x$-component of $\\vec{u} - \\vec{v}$.",
           "options": [
             "$4$",
             "$-4$",
@@ -11059,7 +11059,7 @@
             "$1$"
           ],
           "correctIndex": 0,
-          "explanation": "Scalar multiplication scales EVERY component, then addition is componentwise: the $x$-component is $2 + -1(-2) = 4$. The scalar attaches to $\\vec{v}$, not to $\\vec{u}$.",
+          "explanation": "Scalar multiplication scales EVERY component, then addition is componentwise: the $x$-component is $2 - 1(-2) = 4$. The scalar attaches to $\\vec{v}$, not to $\\vec{u}$.",
           "check": [
             "Eq(2 + -1*-2, 4)"
           ]
@@ -11111,7 +11111,7 @@
         },
         {
           "id": "VMX-add-v21",
-          "statement": "If $\\vec{u} = \\langle -1,\\ 6 \\rangle$ and $\\vec{v} = \\langle 1,\\ 2 \\rangle$, find the $x$-component of $\\vec{u} + -1\\vec{v}$.",
+          "statement": "If $\\vec{u} = \\langle -1,\\ 6 \\rangle$ and $\\vec{v} = \\langle 1,\\ 2 \\rangle$, find the $x$-component of $\\vec{u} - \\vec{v}$.",
           "options": [
             "$-2$",
             "$2$",
@@ -11119,7 +11119,7 @@
             "$4$"
           ],
           "correctIndex": 0,
-          "explanation": "Scalar multiplication scales EVERY component, then addition is componentwise: the $x$-component is $-1 + -1(1) = -2$. The scalar attaches to $\\vec{v}$, not to $\\vec{u}$.",
+          "explanation": "Scalar multiplication scales EVERY component, then addition is componentwise: the $x$-component is $-1 - 1(1) = -2$. The scalar attaches to $\\vec{v}$, not to $\\vec{u}$.",
           "check": [
             "Eq(-1 + -1*1, -2)"
           ]
@@ -11156,7 +11156,7 @@
         },
         {
           "id": "VMX-add-v24",
-          "statement": "If $\\vec{u} = \\langle -1,\\ 6 \\rangle$ and $\\vec{v} = \\langle 5,\\ -3 \\rangle$, find the $x$-component of $\\vec{u} + -1\\vec{v}$.",
+          "statement": "If $\\vec{u} = \\langle -1,\\ 6 \\rangle$ and $\\vec{v} = \\langle 5,\\ -3 \\rangle$, find the $x$-component of $\\vec{u} - \\vec{v}$.",
           "options": [
             "$6$",
             "$4$",
@@ -11164,7 +11164,7 @@
             "$-6$"
           ],
           "correctIndex": 3,
-          "explanation": "Scalar multiplication scales EVERY component, then addition is componentwise: the $x$-component is $-1 + -1(5) = -6$. The scalar attaches to $\\vec{v}$, not to $\\vec{u}$.",
+          "explanation": "Scalar multiplication scales EVERY component, then addition is componentwise: the $x$-component is $-1 - 1(5) = -6$. The scalar attaches to $\\vec{v}$, not to $\\vec{u}$.",
           "check": [
             "Eq(-1 + -1*5, -6)"
           ]
@@ -11201,7 +11201,7 @@
         },
         {
           "id": "VMX-add-v27",
-          "statement": "If $\\vec{u} = \\langle -1,\\ 6 \\rangle$ and $\\vec{v} = \\langle -2,\\ 4 \\rangle$, find the $x$-component of $\\vec{u} + -1\\vec{v}$.",
+          "statement": "If $\\vec{u} = \\langle -1,\\ 6 \\rangle$ and $\\vec{v} = \\langle -2,\\ 4 \\rangle$, find the $x$-component of $\\vec{u} - \\vec{v}$.",
           "options": [
             "$-1$",
             "$-3$",
@@ -11209,7 +11209,7 @@
             "$2$"
           ],
           "correctIndex": 2,
-          "explanation": "Scalar multiplication scales EVERY component, then addition is componentwise: the $x$-component is $-1 + -1(-2) = 1$. The scalar attaches to $\\vec{v}$, not to $\\vec{u}$.",
+          "explanation": "Scalar multiplication scales EVERY component, then addition is componentwise: the $x$-component is $-1 - 1(-2) = 1$. The scalar attaches to $\\vec{v}$, not to $\\vec{u}$.",
           "check": [
             "Eq(-1 + -1*-2, 1)"
           ]
@@ -11276,7 +11276,7 @@
         },
         {
           "id": "VMX-add-v32",
-          "statement": "If $\\vec{u} = \\langle 7,\\ -2 \\rangle$ and $\\vec{v} = \\langle 1,\\ 2 \\rangle$, find the $x$-component of $\\vec{u} + -1\\vec{v}$.",
+          "statement": "If $\\vec{u} = \\langle 7,\\ -2 \\rangle$ and $\\vec{v} = \\langle 1,\\ 2 \\rangle$, find the $x$-component of $\\vec{u} - \\vec{v}$.",
           "options": [
             "$-6$",
             "$8$",
@@ -11284,7 +11284,7 @@
             "$6$"
           ],
           "correctIndex": 3,
-          "explanation": "Scalar multiplication scales EVERY component, then addition is componentwise: the $x$-component is $7 + -1(1) = 6$. The scalar attaches to $\\vec{v}$, not to $\\vec{u}$.",
+          "explanation": "Scalar multiplication scales EVERY component, then addition is componentwise: the $x$-component is $7 - 1(1) = 6$. The scalar attaches to $\\vec{v}$, not to $\\vec{u}$.",
           "check": [
             "Eq(7 + -1*1, 6)"
           ]
@@ -11321,7 +11321,7 @@
         },
         {
           "id": "VMX-add-v35",
-          "statement": "If $\\vec{u} = \\langle 7,\\ -2 \\rangle$ and $\\vec{v} = \\langle 5,\\ -3 \\rangle$, find the $x$-component of $\\vec{u} + -1\\vec{v}$.",
+          "statement": "If $\\vec{u} = \\langle 7,\\ -2 \\rangle$ and $\\vec{v} = \\langle 5,\\ -3 \\rangle$, find the $x$-component of $\\vec{u} - \\vec{v}$.",
           "options": [
             "$-2$",
             "$12$",
@@ -11329,7 +11329,7 @@
             "$1$"
           ],
           "correctIndex": 2,
-          "explanation": "Scalar multiplication scales EVERY component, then addition is componentwise: the $x$-component is $7 + -1(5) = 2$. The scalar attaches to $\\vec{v}$, not to $\\vec{u}$.",
+          "explanation": "Scalar multiplication scales EVERY component, then addition is componentwise: the $x$-component is $7 - 1(5) = 2$. The scalar attaches to $\\vec{v}$, not to $\\vec{u}$.",
           "check": [
             "Eq(7 + -1*5, 2)"
           ]
@@ -11368,7 +11368,7 @@
             "$9$"
           ],
           "correctIndex": 0,
-          "explanation": "The dot product multiplies MATCHING components and adds: $(3)(5) + (4)(-3) = 15 + -12 = 3$. Pairing across ($ad + bc$) is the determinant-style pattern, not the dot product.",
+          "explanation": "The dot product multiplies MATCHING components and adds: $(3)(5) + (4)(-3) = 15 + (-12) = 3$. Pairing across ($ad + bc$) is the determinant-style pattern, not the dot product.",
           "check": [
             "Eq(3*5 + 4*-3, 3)"
           ]
@@ -11413,7 +11413,7 @@
             "$-15$"
           ],
           "correctIndex": 3,
-          "explanation": "The dot product multiplies MATCHING components and adds: $(3)(3) + (4)(-6) = 9 + -24 = -15$. Pairing across ($ad + bc$) is the determinant-style pattern, not the dot product.",
+          "explanation": "The dot product multiplies MATCHING components and adds: $(3)(3) + (4)(-6) = 9 + (-24) = -15$. Pairing across ($ad + bc$) is the determinant-style pattern, not the dot product.",
           "check": [
             "Eq(3*3 + 4*-6, -15)"
           ]
@@ -11443,7 +11443,7 @@
             "$9$"
           ],
           "correctIndex": 1,
-          "explanation": "The dot product multiplies MATCHING components and adds: $(2)(5) + (5)(-3) = 10 + -15 = -5$. Pairing across ($ad + bc$) is the determinant-style pattern, not the dot product.",
+          "explanation": "The dot product multiplies MATCHING components and adds: $(2)(5) + (5)(-3) = 10 + (-15) = -5$. Pairing across ($ad + bc$) is the determinant-style pattern, not the dot product.",
           "check": [
             "Eq(2*5 + 5*-3, -5)"
           ]
@@ -11488,7 +11488,7 @@
             "$4$"
           ],
           "correctIndex": 0,
-          "explanation": "The dot product multiplies MATCHING components and adds: $(2)(3) + (5)(-6) = 6 + -30 = -24$. Pairing across ($ad + bc$) is the determinant-style pattern, not the dot product.",
+          "explanation": "The dot product multiplies MATCHING components and adds: $(2)(3) + (5)(-6) = 6 + (-30) = -24$. Pairing across ($ad + bc$) is the determinant-style pattern, not the dot product.",
           "check": [
             "Eq(2*3 + 5*-6, -24)"
           ]
@@ -11518,7 +11518,7 @@
             "$7$"
           ],
           "correctIndex": 2,
-          "explanation": "The dot product multiplies MATCHING components and adds: $(-1)(5) + (6)(-3) = -5 + -18 = -23$. Pairing across ($ad + bc$) is the determinant-style pattern, not the dot product.",
+          "explanation": "The dot product multiplies MATCHING components and adds: $(-1)(5) + (6)(-3) = -5 + (-18) = -23$. Pairing across ($ad + bc$) is the determinant-style pattern, not the dot product.",
           "check": [
             "Eq(-1*5 + 6*-3, -23)"
           ]
@@ -11578,7 +11578,7 @@
             "$2$"
           ],
           "correctIndex": 2,
-          "explanation": "The dot product multiplies MATCHING components and adds: $(-1)(3) + (6)(-6) = -3 + -36 = -39$. Pairing across ($ad + bc$) is the determinant-style pattern, not the dot product.",
+          "explanation": "The dot product multiplies MATCHING components and adds: $(-1)(3) + (6)(-6) = -3 + (-36) = -39$. Pairing across ($ad + bc$) is the determinant-style pattern, not the dot product.",
           "check": [
             "Eq(-1*3 + 6*-6, -39)"
           ]
@@ -11593,7 +11593,7 @@
             "$3$"
           ],
           "correctIndex": 3,
-          "explanation": "The dot product multiplies MATCHING components and adds: $(7)(1) + (-2)(2) = 7 + -4 = 3$. Pairing across ($ad + bc$) is the determinant-style pattern, not the dot product.",
+          "explanation": "The dot product multiplies MATCHING components and adds: $(7)(1) + (-2)(2) = 7 + (-4) = 3$. Pairing across ($ad + bc$) is the determinant-style pattern, not the dot product.",
           "check": [
             "Eq(7*1 + -2*2, 3)"
           ]
@@ -11623,7 +11623,7 @@
             "$7$"
           ],
           "correctIndex": 1,
-          "explanation": "The dot product multiplies MATCHING components and adds: $(7)(-2) + (-2)(4) = -14 + -8 = -22$. Pairing across ($ad + bc$) is the determinant-style pattern, not the dot product.",
+          "explanation": "The dot product multiplies MATCHING components and adds: $(7)(-2) + (-2)(4) = -14 + (-8) = -22$. Pairing across ($ad + bc$) is the determinant-style pattern, not the dot product.",
           "check": [
             "Eq(7*-2 + -2*4, -22)"
           ]
@@ -11638,7 +11638,7 @@
             "$12$"
           ],
           "correctIndex": 2,
-          "explanation": "The dot product multiplies MATCHING components and adds: $(7)(6) + (-2)(1) = 42 + -2 = 40$. Pairing across ($ad + bc$) is the determinant-style pattern, not the dot product.",
+          "explanation": "The dot product multiplies MATCHING components and adds: $(7)(6) + (-2)(1) = 42 + (-2) = 40$. Pairing across ($ad + bc$) is the determinant-style pattern, not the dot product.",
           "check": [
             "Eq(7*6 + -2*1, 40)"
           ]
@@ -11653,7 +11653,7 @@
             "$-14$"
           ],
           "correctIndex": 3,
-          "explanation": "The dot product multiplies MATCHING components and adds: $(7)(0) + (-2)(7) = 0 + -14 = -14$. Pairing across ($ad + bc$) is the determinant-style pattern, not the dot product.",
+          "explanation": "The dot product multiplies MATCHING components and adds: $(7)(0) + (-2)(7) = 0 + (-14) = -14$. Pairing across ($ad + bc$) is the determinant-style pattern, not the dot product.",
           "check": [
             "Eq(7*0 + -2*7, -14)"
           ]
@@ -11683,7 +11683,7 @@
             "$-5$"
           ],
           "correctIndex": 1,
-          "explanation": "The dot product multiplies MATCHING components and adds: $(-3)(1) + (-5)(2) = -3 + -10 = -13$. Pairing across ($ad + bc$) is the determinant-style pattern, not the dot product.",
+          "explanation": "The dot product multiplies MATCHING components and adds: $(-3)(1) + (-5)(2) = -3 + (-10) = -13$. Pairing across ($ad + bc$) is the determinant-style pattern, not the dot product.",
           "check": [
             "Eq(-3*1 + -5*2, -13)"
           ]
@@ -11713,7 +11713,7 @@
             "$-14$"
           ],
           "correctIndex": 3,
-          "explanation": "The dot product multiplies MATCHING components and adds: $(-3)(-2) + (-5)(4) = 6 + -20 = -14$. Pairing across ($ad + bc$) is the determinant-style pattern, not the dot product.",
+          "explanation": "The dot product multiplies MATCHING components and adds: $(-3)(-2) + (-5)(4) = 6 + (-20) = -14$. Pairing across ($ad + bc$) is the determinant-style pattern, not the dot product.",
           "check": [
             "Eq(-3*-2 + -5*4, -14)"
           ]
@@ -11728,7 +11728,7 @@
             "$-1$"
           ],
           "correctIndex": 0,
-          "explanation": "The dot product multiplies MATCHING components and adds: $(-3)(6) + (-5)(1) = -18 + -5 = -23$. Pairing across ($ad + bc$) is the determinant-style pattern, not the dot product.",
+          "explanation": "The dot product multiplies MATCHING components and adds: $(-3)(6) + (-5)(1) = -18 + (-5) = -23$. Pairing across ($ad + bc$) is the determinant-style pattern, not the dot product.",
           "check": [
             "Eq(-3*6 + -5*1, -23)"
           ]
@@ -11743,7 +11743,7 @@
             "$-1$"
           ],
           "correctIndex": 1,
-          "explanation": "The dot product multiplies MATCHING components and adds: $(-3)(0) + (-5)(7) = 0 + -35 = -35$. Pairing across ($ad + bc$) is the determinant-style pattern, not the dot product.",
+          "explanation": "The dot product multiplies MATCHING components and adds: $(-3)(0) + (-5)(7) = 0 + (-35) = -35$. Pairing across ($ad + bc$) is the determinant-style pattern, not the dot product.",
           "check": [
             "Eq(-3*0 + -5*7, -35)"
           ]

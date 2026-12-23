@@ -3990,7 +3990,7 @@
             "$-\\frac{4}{3}$"
           ],
           "correctIndex": 1,
-          "explanation": "Over the common denominator $12$: $-\\frac{3}{4} + -\\frac{2}{3} = -\\frac{17}{12}$.",
+          "explanation": "Over the common denominator $12$: $-\\frac{3}{4} + (-\\frac{2}{3}) = -\\frac{17}{12}$.",
           "check": [
             "Eq(Rational(-3, 4) + Rational(-2, 3), Rational(-17, 12))"
           ]
@@ -4020,7 +4020,7 @@
             "$-\\frac{1}{6}$"
           ],
           "correctIndex": 3,
-          "explanation": "Over the common denominator $6$: $\\frac{1}{2} + -\\frac{2}{3} = -\\frac{1}{6}$.",
+          "explanation": "Over the common denominator $6$: $\\frac{1}{2} + (-\\frac{2}{3}) = -\\frac{1}{6}$.",
           "check": [
             "Eq(Rational(1, 2) + Rational(-2, 3), Rational(-1, 6))"
           ]
@@ -4050,7 +4050,7 @@
             "$\\frac{3}{8}$"
           ],
           "correctIndex": 1,
-          "explanation": "Over the common denominator $4$: $\\frac{1}{2} + -\\frac{1}{4} = \\frac{1}{4}$.",
+          "explanation": "Over the common denominator $4$: $\\frac{1}{2} + (-\\frac{1}{4}) = \\frac{1}{4}$.",
           "check": [
             "Eq(Rational(1, 2) + Rational(-1, 4), Rational(1, 4))"
           ]
@@ -4080,7 +4080,7 @@
             "$-\\frac{11}{12}$"
           ],
           "correctIndex": 3,
-          "explanation": "Over the common denominator $12$: $-\\frac{2}{3} + -\\frac{1}{4} = -\\frac{11}{12}$.",
+          "explanation": "Over the common denominator $12$: $-\\frac{2}{3} + (-\\frac{1}{4}) = -\\frac{11}{12}$.",
           "check": [
             "Eq(Rational(-2, 3) + Rational(-1, 4), Rational(-11, 12))"
           ]
@@ -4110,7 +4110,7 @@
             "$\\frac{5}{8}$"
           ],
           "correctIndex": 1,
-          "explanation": "Over the common denominator $12$: $\\frac{5}{6} + -\\frac{1}{4} = \\frac{7}{12}$.",
+          "explanation": "Over the common denominator $12$: $\\frac{5}{6} + (-\\frac{1}{4}) = \\frac{7}{12}$.",
           "check": [
             "Eq(Rational(5, 6) + Rational(-1, 4), Rational(7, 12))"
           ]
@@ -4140,7 +4140,7 @@
             "$\\frac{5}{24}$"
           ],
           "correctIndex": 3,
-          "explanation": "Over the common denominator $24$: $\\frac{5}{6} + -\\frac{5}{8} = \\frac{5}{24}$.",
+          "explanation": "Over the common denominator $24$: $\\frac{5}{6} + (-\\frac{5}{8}) = \\frac{5}{24}$.",
           "check": [
             "Eq(Rational(5, 6) + Rational(-5, 8), Rational(5, 24))"
           ]
@@ -4170,7 +4170,7 @@
             "$-\\frac{27}{32}$"
           ],
           "correctIndex": 1,
-          "explanation": "Over the common denominator $8$: $-\\frac{1}{4} + -\\frac{5}{8} = -\\frac{7}{8}$.",
+          "explanation": "Over the common denominator $8$: $-\\frac{1}{4} + (-\\frac{5}{8}) = -\\frac{7}{8}$.",
           "check": [
             "Eq(Rational(-1, 4) + Rational(-5, 8), Rational(-7, 8))"
           ]
@@ -4200,7 +4200,7 @@
             "$-\\frac{1}{40}$"
           ],
           "correctIndex": 3,
-          "explanation": "Over the common denominator $40$: $\\frac{3}{5} + -\\frac{5}{8} = -\\frac{1}{40}$.",
+          "explanation": "Over the common denominator $40$: $\\frac{3}{5} + (-\\frac{5}{8}) = -\\frac{1}{40}$.",
           "check": [
             "Eq(Rational(3, 5) + Rational(-5, 8), Rational(-1, 40))"
           ]
@@ -4230,7 +4230,7 @@
             "$-\\frac{2}{25}$"
           ],
           "correctIndex": 1,
-          "explanation": "Over the common denominator $10$: $\\frac{3}{5} + -\\frac{7}{10} = -\\frac{1}{10}$.",
+          "explanation": "Over the common denominator $10$: $\\frac{3}{5} + (-\\frac{7}{10}) = -\\frac{1}{10}$.",
           "check": [
             "Eq(Rational(3, 5) + Rational(-7, 10), Rational(-1, 10))"
           ]
@@ -4260,7 +4260,7 @@
             "$-\\frac{53}{40}$"
           ],
           "correctIndex": 3,
-          "explanation": "Over the common denominator $40$: $-\\frac{5}{8} + -\\frac{7}{10} = -\\frac{53}{40}$.",
+          "explanation": "Over the common denominator $40$: $-\\frac{5}{8} + (-\\frac{7}{10}) = -\\frac{53}{40}$.",
           "check": [
             "Eq(Rational(-5, 8) + Rational(-7, 10), Rational(-53, 40))"
           ]
@@ -4290,7 +4290,7 @@
             "$-\\frac{2}{5}$"
           ],
           "correctIndex": 1,
-          "explanation": "Over the common denominator $70$: $\\frac{2}{7} + -\\frac{7}{10} = -\\frac{29}{70}$.",
+          "explanation": "Over the common denominator $70$: $\\frac{2}{7} + (-\\frac{7}{10}) = -\\frac{29}{70}$.",
           "check": [
             "Eq(Rational(2, 7) + Rational(-7, 10), Rational(-29, 70))"
           ]
@@ -4320,7 +4320,7 @@
             "$\\frac{5}{42}$"
           ],
           "correctIndex": 3,
-          "explanation": "Over the common denominator $42$: $\\frac{2}{7} + -\\frac{1}{6} = \\frac{5}{42}$.",
+          "explanation": "Over the common denominator $42$: $\\frac{2}{7} + (-\\frac{1}{6}) = \\frac{5}{42}$.",
           "check": [
             "Eq(Rational(2, 7) + Rational(-1, 6), Rational(5, 42))"
           ]
@@ -4350,7 +4350,7 @@
             "$-\\frac{17}{20}$"
           ],
           "correctIndex": 1,
-          "explanation": "Over the common denominator $30$: $-\\frac{7}{10} + -\\frac{1}{6} = -\\frac{13}{15}$.",
+          "explanation": "Over the common denominator $30$: $-\\frac{7}{10} + (-\\frac{1}{6}) = -\\frac{13}{15}$.",
           "check": [
             "Eq(Rational(-7, 10) + Rational(-1, 6), Rational(-13, 15))"
           ]
@@ -4380,7 +4380,7 @@
             "$\\frac{5}{18}$"
           ],
           "correctIndex": 3,
-          "explanation": "Over the common denominator $18$: $\\frac{4}{9} + -\\frac{1}{6} = \\frac{5}{18}$.",
+          "explanation": "Over the common denominator $18$: $\\frac{4}{9} + (-\\frac{1}{6}) = \\frac{5}{18}$.",
           "check": [
             "Eq(Rational(4, 9) + Rational(-1, 6), Rational(5, 18))"
           ]
@@ -4410,7 +4410,7 @@
             "$\\frac{1}{12}$"
           ],
           "correctIndex": 1,
-          "explanation": "Over the common denominator $72$: $\\frac{4}{9} + -\\frac{3}{8} = \\frac{5}{72}$.",
+          "explanation": "Over the common denominator $72$: $\\frac{4}{9} + (-\\frac{3}{8}) = \\frac{5}{72}$.",
           "check": [
             "Eq(Rational(4, 9) + Rational(-3, 8), Rational(5, 72))"
           ]
@@ -4440,7 +4440,7 @@
             "$-\\frac{13}{24}$"
           ],
           "correctIndex": 3,
-          "explanation": "Over the common denominator $24$: $-\\frac{1}{6} + -\\frac{3}{8} = -\\frac{13}{24}$.",
+          "explanation": "Over the common denominator $24$: $-\\frac{1}{6} + (-\\frac{3}{8}) = -\\frac{13}{24}$.",
           "check": [
             "Eq(Rational(-1, 6) + Rational(-3, 8), Rational(-13, 24))"
           ]
@@ -4470,7 +4470,7 @@
             "$\\frac{7}{32}$"
           ],
           "correctIndex": 1,
-          "explanation": "Over the common denominator $24$: $\\frac{7}{12} + -\\frac{3}{8} = \\frac{5}{24}$.",
+          "explanation": "Over the common denominator $24$: $\\frac{7}{12} + (-\\frac{3}{8}) = \\frac{5}{24}$.",
           "check": [
             "Eq(Rational(7, 12) + Rational(-3, 8), Rational(5, 24))"
           ]
@@ -4500,7 +4500,7 @@
             "$-\\frac{13}{60}$"
           ],
           "correctIndex": 3,
-          "explanation": "Over the common denominator $60$: $\\frac{7}{12} + -\\frac{4}{5} = -\\frac{13}{60}$.",
+          "explanation": "Over the common denominator $60$: $\\frac{7}{12} + (-\\frac{4}{5}) = -\\frac{13}{60}$.",
           "check": [
             "Eq(Rational(7, 12) + Rational(-4, 5), Rational(-13, 60))"
           ]
@@ -6750,13 +6750,13 @@
           "id": "g7-sn-v01",
           "statement": "Simplify $2x - 7 - 3x$.",
           "options": [
-            "$-1x - 7$",
+            "$-x - 7$",
             "$5x - 7$",
-            "$-1x + 7$",
-            "$-1x$"
+            "$-x + 7$",
+            "$-x$"
           ],
           "correctIndex": 0,
-          "explanation": "Only the $x$ terms combine: $2x - 3x = -1x$, and the $-7$ is unchanged.",
+          "explanation": "Only the $x$ terms combine: $2x - 3x = -x$, and the $-7$ is unchanged.",
           "check": [
             "Eq(2*2 + -7 - 3*2, -1*2 + -7)"
           ]
@@ -6781,12 +6781,12 @@
           "statement": "Simplify $2x - 4 - 3x$.",
           "options": [
             "$5x - 4$",
-            "$-1x + 4$",
-            "$-1x - 4$",
-            "$-1x$"
+            "$-x + 4$",
+            "$-x - 4$",
+            "$-x$"
           ],
           "correctIndex": 2,
-          "explanation": "Only the $x$ terms combine: $2x - 3x = -1x$, and the $-4$ is unchanged.",
+          "explanation": "Only the $x$ terms combine: $2x - 3x = -x$, and the $-4$ is unchanged.",
           "check": [
             "Eq(2*2 + -4 - 3*2, -1*2 + -4)"
           ]
@@ -6810,13 +6810,13 @@
           "id": "g7-sn-v05",
           "statement": "Simplify $2x - 2 - 3x$.",
           "options": [
-            "$-1x - 2$",
+            "$-x - 2$",
             "$5x - 2$",
-            "$-1x + 2$",
-            "$-1x$"
+            "$-x + 2$",
+            "$-x$"
           ],
           "correctIndex": 0,
-          "explanation": "Only the $x$ terms combine: $2x - 3x = -1x$, and the $-2$ is unchanged.",
+          "explanation": "Only the $x$ terms combine: $2x - 3x = -x$, and the $-2$ is unchanged.",
           "check": [
             "Eq(2*2 + -2 - 3*2, -1*2 + -2)"
           ]
@@ -6841,12 +6841,12 @@
           "statement": "Simplify $2x + 3 - 3x$.",
           "options": [
             "$5x + 3$",
-            "$-1x - 3$",
-            "$-1x + 3$",
-            "$-1x$"
+            "$-x - 3$",
+            "$-x + 3$",
+            "$-x$"
           ],
           "correctIndex": 2,
-          "explanation": "Only the $x$ terms combine: $2x - 3x = -1x$, and the $+3$ is unchanged.",
+          "explanation": "Only the $x$ terms combine: $2x - 3x = -x$, and the $+3$ is unchanged.",
           "check": [
             "Eq(2*2 + 3 - 3*2, -1*2 + 3)"
           ]
@@ -6870,13 +6870,13 @@
           "id": "g7-sn-v09",
           "statement": "Simplify $2x + 5 - 3x$.",
           "options": [
-            "$-1x + 5$",
+            "$-x + 5$",
             "$5x + 5$",
-            "$-1x - 5$",
-            "$-1x$"
+            "$-x - 5$",
+            "$-x$"
           ],
           "correctIndex": 0,
-          "explanation": "Only the $x$ terms combine: $2x - 3x = -1x$, and the $+5$ is unchanged.",
+          "explanation": "Only the $x$ terms combine: $2x - 3x = -x$, and the $+5$ is unchanged.",
           "check": [
             "Eq(2*2 + 5 - 3*2, -1*2 + 5)"
           ]
@@ -6901,12 +6901,12 @@
           "statement": "Simplify $2x + 8 - 3x$.",
           "options": [
             "$5x + 8$",
-            "$-1x - 8$",
-            "$-1x + 8$",
-            "$-1x$"
+            "$-x - 8$",
+            "$-x + 8$",
+            "$-x$"
           ],
           "correctIndex": 2,
-          "explanation": "Only the $x$ terms combine: $2x - 3x = -1x$, and the $+8$ is unchanged.",
+          "explanation": "Only the $x$ terms combine: $2x - 3x = -x$, and the $+8$ is unchanged.",
           "check": [
             "Eq(2*2 + 8 - 3*2, -1*2 + 8)"
           ]
@@ -6930,13 +6930,13 @@
           "id": "g7-sn-v13",
           "statement": "Simplify $3x - 7 - 2x$.",
           "options": [
-            "$1x - 7$",
+            "$x - 7$",
             "$5x - 7$",
-            "$1x + 7$",
-            "$1x$"
+            "$x + 7$",
+            "$x$"
           ],
           "correctIndex": 0,
-          "explanation": "Only the $x$ terms combine: $3x - 2x = 1x$, and the $-7$ is unchanged.",
+          "explanation": "Only the $x$ terms combine: $3x - 2x = x$, and the $-7$ is unchanged.",
           "check": [
             "Eq(3*2 + -7 - 2*2, 1*2 + -7)"
           ]
@@ -6946,12 +6946,12 @@
           "statement": "Simplify $3x - 7 - 4x$.",
           "options": [
             "$7x - 7$",
-            "$-1x - 7$",
-            "$-1x + 7$",
-            "$-1x$"
+            "$-x - 7$",
+            "$-x + 7$",
+            "$-x$"
           ],
           "correctIndex": 1,
-          "explanation": "Only the $x$ terms combine: $3x - 4x = -1x$, and the $-7$ is unchanged.",
+          "explanation": "Only the $x$ terms combine: $3x - 4x = -x$, and the $-7$ is unchanged.",
           "check": [
             "Eq(3*2 + -7 - 4*2, -1*2 + -7)"
           ]
@@ -6961,12 +6961,12 @@
           "statement": "Simplify $3x - 4 - 2x$.",
           "options": [
             "$5x - 4$",
-            "$1x + 4$",
-            "$1x - 4$",
-            "$1x$"
+            "$x + 4$",
+            "$x - 4$",
+            "$x$"
           ],
           "correctIndex": 2,
-          "explanation": "Only the $x$ terms combine: $3x - 2x = 1x$, and the $-4$ is unchanged.",
+          "explanation": "Only the $x$ terms combine: $3x - 2x = x$, and the $-4$ is unchanged.",
           "check": [
             "Eq(3*2 + -4 - 2*2, 1*2 + -4)"
           ]
@@ -6976,12 +6976,12 @@
           "statement": "Simplify $3x - 4 - 4x$.",
           "options": [
             "$7x - 4$",
-            "$-1x + 4$",
-            "$-1x$",
-            "$-1x - 4$"
+            "$-x + 4$",
+            "$-x$",
+            "$-x - 4$"
           ],
           "correctIndex": 3,
-          "explanation": "Only the $x$ terms combine: $3x - 4x = -1x$, and the $-4$ is unchanged.",
+          "explanation": "Only the $x$ terms combine: $3x - 4x = -x$, and the $-4$ is unchanged.",
           "check": [
             "Eq(3*2 + -4 - 4*2, -1*2 + -4)"
           ]
@@ -6990,13 +6990,13 @@
           "id": "g7-sn-v17",
           "statement": "Simplify $3x - 2 - 2x$.",
           "options": [
-            "$1x - 2$",
+            "$x - 2$",
             "$5x - 2$",
-            "$1x + 2$",
-            "$1x$"
+            "$x + 2$",
+            "$x$"
           ],
           "correctIndex": 0,
-          "explanation": "Only the $x$ terms combine: $3x - 2x = 1x$, and the $-2$ is unchanged.",
+          "explanation": "Only the $x$ terms combine: $3x - 2x = x$, and the $-2$ is unchanged.",
           "check": [
             "Eq(3*2 + -2 - 2*2, 1*2 + -2)"
           ]
@@ -7006,12 +7006,12 @@
           "statement": "Simplify $3x - 2 - 4x$.",
           "options": [
             "$7x - 2$",
-            "$-1x - 2$",
-            "$-1x + 2$",
-            "$-1x$"
+            "$-x - 2$",
+            "$-x + 2$",
+            "$-x$"
           ],
           "correctIndex": 1,
-          "explanation": "Only the $x$ terms combine: $3x - 4x = -1x$, and the $-2$ is unchanged.",
+          "explanation": "Only the $x$ terms combine: $3x - 4x = -x$, and the $-2$ is unchanged.",
           "check": [
             "Eq(3*2 + -2 - 4*2, -1*2 + -2)"
           ]
@@ -7021,12 +7021,12 @@
           "statement": "Simplify $3x + 3 - 2x$.",
           "options": [
             "$5x + 3$",
-            "$1x - 3$",
-            "$1x + 3$",
-            "$1x$"
+            "$x - 3$",
+            "$x + 3$",
+            "$x$"
           ],
           "correctIndex": 2,
-          "explanation": "Only the $x$ terms combine: $3x - 2x = 1x$, and the $+3$ is unchanged.",
+          "explanation": "Only the $x$ terms combine: $3x - 2x = x$, and the $+3$ is unchanged.",
           "check": [
             "Eq(3*2 + 3 - 2*2, 1*2 + 3)"
           ]
@@ -7036,12 +7036,12 @@
           "statement": "Simplify $3x + 3 - 4x$.",
           "options": [
             "$7x + 3$",
-            "$-1x - 3$",
-            "$-1x$",
-            "$-1x + 3$"
+            "$-x - 3$",
+            "$-x$",
+            "$-x + 3$"
           ],
           "correctIndex": 3,
-          "explanation": "Only the $x$ terms combine: $3x - 4x = -1x$, and the $+3$ is unchanged.",
+          "explanation": "Only the $x$ terms combine: $3x - 4x = -x$, and the $+3$ is unchanged.",
           "check": [
             "Eq(3*2 + 3 - 4*2, -1*2 + 3)"
           ]
@@ -7050,13 +7050,13 @@
           "id": "g7-sn-v21",
           "statement": "Simplify $3x + 5 - 2x$.",
           "options": [
-            "$1x + 5$",
+            "$x + 5$",
             "$5x + 5$",
-            "$1x - 5$",
-            "$1x$"
+            "$x - 5$",
+            "$x$"
           ],
           "correctIndex": 0,
-          "explanation": "Only the $x$ terms combine: $3x - 2x = 1x$, and the $+5$ is unchanged.",
+          "explanation": "Only the $x$ terms combine: $3x - 2x = x$, and the $+5$ is unchanged.",
           "check": [
             "Eq(3*2 + 5 - 2*2, 1*2 + 5)"
           ]
@@ -7066,12 +7066,12 @@
           "statement": "Simplify $3x + 5 - 4x$.",
           "options": [
             "$7x + 5$",
-            "$-1x + 5$",
-            "$-1x - 5$",
-            "$-1x$"
+            "$-x + 5$",
+            "$-x - 5$",
+            "$-x$"
           ],
           "correctIndex": 1,
-          "explanation": "Only the $x$ terms combine: $3x - 4x = -1x$, and the $+5$ is unchanged.",
+          "explanation": "Only the $x$ terms combine: $3x - 4x = -x$, and the $+5$ is unchanged.",
           "check": [
             "Eq(3*2 + 5 - 4*2, -1*2 + 5)"
           ]
@@ -7081,12 +7081,12 @@
           "statement": "Simplify $3x + 8 - 2x$.",
           "options": [
             "$5x + 8$",
-            "$1x - 8$",
-            "$1x + 8$",
-            "$1x$"
+            "$x - 8$",
+            "$x + 8$",
+            "$x$"
           ],
           "correctIndex": 2,
-          "explanation": "Only the $x$ terms combine: $3x - 2x = 1x$, and the $+8$ is unchanged.",
+          "explanation": "Only the $x$ terms combine: $3x - 2x = x$, and the $+8$ is unchanged.",
           "check": [
             "Eq(3*2 + 8 - 2*2, 1*2 + 8)"
           ]
@@ -7096,12 +7096,12 @@
           "statement": "Simplify $3x + 8 - 4x$.",
           "options": [
             "$7x + 8$",
-            "$-1x - 8$",
-            "$-1x$",
-            "$-1x + 8$"
+            "$-x - 8$",
+            "$-x$",
+            "$-x + 8$"
           ],
           "correctIndex": 3,
-          "explanation": "Only the $x$ terms combine: $3x - 4x = -1x$, and the $+8$ is unchanged.",
+          "explanation": "Only the $x$ terms combine: $3x - 4x = -x$, and the $+8$ is unchanged.",
           "check": [
             "Eq(3*2 + 8 - 4*2, -1*2 + 8)"
           ]
@@ -7126,12 +7126,12 @@
           "statement": "Simplify $4x - 7 - 3x$.",
           "options": [
             "$7x - 7$",
-            "$1x - 7$",
-            "$1x + 7$",
-            "$1x$"
+            "$x - 7$",
+            "$x + 7$",
+            "$x$"
           ],
           "correctIndex": 1,
-          "explanation": "Only the $x$ terms combine: $4x - 3x = 1x$, and the $-7$ is unchanged.",
+          "explanation": "Only the $x$ terms combine: $4x - 3x = x$, and the $-7$ is unchanged.",
           "check": [
             "Eq(4*2 + -7 - 3*2, 1*2 + -7)"
           ]
@@ -7156,12 +7156,12 @@
           "statement": "Simplify $4x - 4 - 3x$.",
           "options": [
             "$7x - 4$",
-            "$1x + 4$",
-            "$1x$",
-            "$1x - 4$"
+            "$x + 4$",
+            "$x$",
+            "$x - 4$"
           ],
           "correctIndex": 3,
-          "explanation": "Only the $x$ terms combine: $4x - 3x = 1x$, and the $-4$ is unchanged.",
+          "explanation": "Only the $x$ terms combine: $4x - 3x = x$, and the $-4$ is unchanged.",
           "check": [
             "Eq(4*2 + -4 - 3*2, 1*2 + -4)"
           ]
@@ -7186,12 +7186,12 @@
           "statement": "Simplify $4x - 2 - 3x$.",
           "options": [
             "$7x - 2$",
-            "$1x - 2$",
-            "$1x + 2$",
-            "$1x$"
+            "$x - 2$",
+            "$x + 2$",
+            "$x$"
           ],
           "correctIndex": 1,
-          "explanation": "Only the $x$ terms combine: $4x - 3x = 1x$, and the $-2$ is unchanged.",
+          "explanation": "Only the $x$ terms combine: $4x - 3x = x$, and the $-2$ is unchanged.",
           "check": [
             "Eq(4*2 + -2 - 3*2, 1*2 + -2)"
           ]
@@ -7216,12 +7216,12 @@
           "statement": "Simplify $4x + 3 - 3x$.",
           "options": [
             "$7x + 3$",
-            "$1x - 3$",
-            "$1x$",
-            "$1x + 3$"
+            "$x - 3$",
+            "$x$",
+            "$x + 3$"
           ],
           "correctIndex": 3,
-          "explanation": "Only the $x$ terms combine: $4x - 3x = 1x$, and the $+3$ is unchanged.",
+          "explanation": "Only the $x$ terms combine: $4x - 3x = x$, and the $+3$ is unchanged.",
           "check": [
             "Eq(4*2 + 3 - 3*2, 1*2 + 3)"
           ]
@@ -7246,12 +7246,12 @@
           "statement": "Simplify $4x + 5 - 3x$.",
           "options": [
             "$7x + 5$",
-            "$1x + 5$",
-            "$1x - 5$",
-            "$1x$"
+            "$x + 5$",
+            "$x - 5$",
+            "$x$"
           ],
           "correctIndex": 1,
-          "explanation": "Only the $x$ terms combine: $4x - 3x = 1x$, and the $+5$ is unchanged.",
+          "explanation": "Only the $x$ terms combine: $4x - 3x = x$, and the $+5$ is unchanged.",
           "check": [
             "Eq(4*2 + 5 - 3*2, 1*2 + 5)"
           ]
@@ -7276,12 +7276,12 @@
           "statement": "Simplify $4x + 8 - 3x$.",
           "options": [
             "$7x + 8$",
-            "$1x - 8$",
-            "$1x$",
-            "$1x + 8$"
+            "$x - 8$",
+            "$x$",
+            "$x + 8$"
           ],
           "correctIndex": 3,
-          "explanation": "Only the $x$ terms combine: $4x - 3x = 1x$, and the $+8$ is unchanged.",
+          "explanation": "Only the $x$ terms combine: $4x - 3x = x$, and the $+8$ is unchanged.",
           "check": [
             "Eq(4*2 + 8 - 3*2, 1*2 + 8)"
           ]

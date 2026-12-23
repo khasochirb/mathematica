@@ -20981,7 +20981,7 @@
             "$2n + 1$",
             "$2(n + 1)$",
             "$2n - 1$",
-            "$1n + 2$"
+            "$n + 2$"
           ],
           "correctIndex": 0,
           "explanation": "$2$ times the number is $2n$, and $1$ more than that adds $1$: $2n + 1$.",
@@ -21077,7 +21077,7 @@
             "$3(n + 1)$",
             "$3n - 1$",
             "$3n + 1$",
-            "$1n + 3$"
+            "$n + 3$"
           ],
           "correctIndex": 2,
           "explanation": "$3$ times the number is $3n$, and $1$ more than that adds $1$: $3n + 1$.",
@@ -21156,7 +21156,7 @@
           "options": [
             "$4(n + 1)$",
             "$4n - 1$",
-            "$1n + 4$",
+            "$n + 4$",
             "$4n + 1$"
           ],
           "correctIndex": 3,
@@ -21253,7 +21253,7 @@
             "$5(n + 1)$",
             "$5n + 1$",
             "$5n - 1$",
-            "$1n + 5$"
+            "$n + 5$"
           ],
           "correctIndex": 1,
           "explanation": "$5$ times the number is $5n$, and $1$ more than that adds $1$: $5n + 1$.",
@@ -21333,7 +21333,7 @@
             "$6(n + 1)$",
             "$6n - 1$",
             "$6n + 1$",
-            "$1n + 6$"
+            "$n + 6$"
           ],
           "correctIndex": 2,
           "explanation": "$6$ times the number is $6n$, and $1$ more than that adds $1$: $6n + 1$.",
@@ -21429,7 +21429,7 @@
             "$7n + 1$",
             "$7(n + 1)$",
             "$7n - 1$",
-            "$1n + 7$"
+            "$n + 7$"
           ],
           "correctIndex": 0,
           "explanation": "$7$ times the number is $7n$, and $1$ more than that adds $1$: $7n + 1$.",
@@ -21509,7 +21509,7 @@
             "$8(n + 1)$",
             "$8n + 1$",
             "$8n - 1$",
-            "$1n + 8$"
+            "$n + 8$"
           ],
           "correctIndex": 1,
           "explanation": "$8$ times the number is $8n$, and $1$ more than that adds $1$: $8n + 1$.",
@@ -23925,7 +23925,7 @@
             "$12$"
           ],
           "correctIndex": 0,
-          "explanation": "Same $y$, so the distance is the difference of the $x$-values: $|2 - -8| = 10$.",
+          "explanation": "Same $y$, so the distance is the difference of the $x$-values: $|2 - (-8)| = 10$.",
           "check": [
             "Eq(Abs(2 - -8), 10)"
           ]
@@ -23940,7 +23940,7 @@
             "$14$"
           ],
           "correctIndex": 1,
-          "explanation": "Same $y$, so the distance is the difference of the $x$-values: $|4 - -8| = 12$.",
+          "explanation": "Same $y$, so the distance is the difference of the $x$-values: $|4 - (-8)| = 12$.",
           "check": [
             "Eq(Abs(4 - -8), 12)"
           ]
@@ -23955,7 +23955,7 @@
             "$16$"
           ],
           "correctIndex": 2,
-          "explanation": "Same $y$, so the distance is the difference of the $x$-values: $|6 - -8| = 14$.",
+          "explanation": "Same $y$, so the distance is the difference of the $x$-values: $|6 - (-8)| = 14$.",
           "check": [
             "Eq(Abs(6 - -8), 14)"
           ]
@@ -23970,7 +23970,7 @@
             "$15$"
           ],
           "correctIndex": 3,
-          "explanation": "Same $y$, so the distance is the difference of the $x$-values: $|7 - -8| = 15$.",
+          "explanation": "Same $y$, so the distance is the difference of the $x$-values: $|7 - (-8)| = 15$.",
           "check": [
             "Eq(Abs(7 - -8), 15)"
           ]
@@ -23985,7 +23985,7 @@
             "$19$"
           ],
           "correctIndex": 0,
-          "explanation": "Same $y$, so the distance is the difference of the $x$-values: $|9 - -8| = 17$.",
+          "explanation": "Same $y$, so the distance is the difference of the $x$-values: $|9 - (-8)| = 17$.",
           "check": [
             "Eq(Abs(9 - -8), 17)"
           ]
@@ -24000,7 +24000,7 @@
             "$10$"
           ],
           "correctIndex": 1,
-          "explanation": "Same $y$, so the distance is the difference of the $x$-values: $|2 - -6| = 8$.",
+          "explanation": "Same $y$, so the distance is the difference of the $x$-values: $|2 - (-6)| = 8$.",
           "check": [
             "Eq(Abs(2 - -6), 8)"
           ]
@@ -24015,7 +24015,7 @@
             "$12$"
           ],
           "correctIndex": 2,
-          "explanation": "Same $y$, so the distance is the difference of the $x$-values: $|4 - -6| = 10$.",
+          "explanation": "Same $y$, so the distance is the difference of the $x$-values: $|4 - (-6)| = 10$.",
           "check": [
             "Eq(Abs(4 - -6), 10)"
           ]
@@ -24030,7 +24030,7 @@
             "$12$"
           ],
           "correctIndex": 3,
-          "explanation": "Same $y$, so the distance is the difference of the $x$-values: $|6 - -6| = 12$.",
+          "explanation": "Same $y$, so the distance is the difference of the $x$-values: $|6 - (-6)| = 12$.",
           "check": [
             "Eq(Abs(6 - -6), 12)"
           ]
@@ -24045,7 +24045,7 @@
             "$15$"
           ],
           "correctIndex": 0,
-          "explanation": "Same $y$, so the distance is the difference of the $x$-values: $|7 - -6| = 13$.",
+          "explanation": "Same $y$, so the distance is the difference of the $x$-values: $|7 - (-6)| = 13$.",
           "check": [
             "Eq(Abs(7 - -6), 13)"
           ]
@@ -24060,7 +24060,7 @@
             "$17$"
           ],
           "correctIndex": 1,
-          "explanation": "Same $y$, so the distance is the difference of the $x$-values: $|9 - -6| = 15$.",
+          "explanation": "Same $y$, so the distance is the difference of the $x$-values: $|9 - (-6)| = 15$.",
           "check": [
             "Eq(Abs(9 - -6), 15)"
           ]
@@ -24075,7 +24075,7 @@
             "$8$"
           ],
           "correctIndex": 2,
-          "explanation": "Same $y$, so the distance is the difference of the $x$-values: $|2 - -4| = 6$.",
+          "explanation": "Same $y$, so the distance is the difference of the $x$-values: $|2 - (-4)| = 6$.",
           "check": [
             "Eq(Abs(2 - -4), 6)"
           ]
@@ -24090,7 +24090,7 @@
             "$8$"
           ],
           "correctIndex": 3,
-          "explanation": "Same $y$, so the distance is the difference of the $x$-values: $|4 - -4| = 8$.",
+          "explanation": "Same $y$, so the distance is the difference of the $x$-values: $|4 - (-4)| = 8$.",
           "check": [
             "Eq(Abs(4 - -4), 8)"
           ]
@@ -24105,7 +24105,7 @@
             "$12$"
           ],
           "correctIndex": 0,
-          "explanation": "Same $y$, so the distance is the difference of the $x$-values: $|6 - -4| = 10$.",
+          "explanation": "Same $y$, so the distance is the difference of the $x$-values: $|6 - (-4)| = 10$.",
           "check": [
             "Eq(Abs(6 - -4), 10)"
           ]
@@ -24120,7 +24120,7 @@
             "$13$"
           ],
           "correctIndex": 1,
-          "explanation": "Same $y$, so the distance is the difference of the $x$-values: $|7 - -4| = 11$.",
+          "explanation": "Same $y$, so the distance is the difference of the $x$-values: $|7 - (-4)| = 11$.",
           "check": [
             "Eq(Abs(7 - -4), 11)"
           ]
@@ -24135,7 +24135,7 @@
             "$15$"
           ],
           "correctIndex": 2,
-          "explanation": "Same $y$, so the distance is the difference of the $x$-values: $|9 - -4| = 13$.",
+          "explanation": "Same $y$, so the distance is the difference of the $x$-values: $|9 - (-4)| = 13$.",
           "check": [
             "Eq(Abs(9 - -4), 13)"
           ]
@@ -24150,7 +24150,7 @@
             "$4$"
           ],
           "correctIndex": 3,
-          "explanation": "Same $y$, so the distance is the difference of the $x$-values: $|2 - -2| = 4$.",
+          "explanation": "Same $y$, so the distance is the difference of the $x$-values: $|2 - (-2)| = 4$.",
           "check": [
             "Eq(Abs(2 - -2), 4)"
           ]
@@ -24165,7 +24165,7 @@
             "$8$"
           ],
           "correctIndex": 0,
-          "explanation": "Same $y$, so the distance is the difference of the $x$-values: $|4 - -2| = 6$.",
+          "explanation": "Same $y$, so the distance is the difference of the $x$-values: $|4 - (-2)| = 6$.",
           "check": [
             "Eq(Abs(4 - -2), 6)"
           ]
@@ -24180,7 +24180,7 @@
             "$10$"
           ],
           "correctIndex": 1,
-          "explanation": "Same $y$, so the distance is the difference of the $x$-values: $|6 - -2| = 8$.",
+          "explanation": "Same $y$, so the distance is the difference of the $x$-values: $|6 - (-2)| = 8$.",
           "check": [
             "Eq(Abs(6 - -2), 8)"
           ]
@@ -24195,7 +24195,7 @@
             "$11$"
           ],
           "correctIndex": 2,
-          "explanation": "Same $y$, so the distance is the difference of the $x$-values: $|7 - -2| = 9$.",
+          "explanation": "Same $y$, so the distance is the difference of the $x$-values: $|7 - (-2)| = 9$.",
           "check": [
             "Eq(Abs(7 - -2), 9)"
           ]
@@ -24210,7 +24210,7 @@
             "$11$"
           ],
           "correctIndex": 3,
-          "explanation": "Same $y$, so the distance is the difference of the $x$-values: $|9 - -2| = 11$.",
+          "explanation": "Same $y$, so the distance is the difference of the $x$-values: $|9 - (-2)| = 11$.",
           "check": [
             "Eq(Abs(9 - -2), 11)"
           ]

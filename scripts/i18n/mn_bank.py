@@ -54,6 +54,8 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(ROOT, "scripts", "pb"))
+from tidy import tidy_variant  # noqa: E402
 SRC = os.path.join(ROOT, "data", "problembank")
 OUT = os.path.join(ROOT, "data", "problembank-mn")
 TABLES = os.path.join(ROOT, "i18n", "bank-tables")
@@ -163,12 +165,22 @@ def geo_labels(v):
     return labels
 
 
+def tidy_table(tab):
+    """Give the Mongolian the same typesetting tidy the English gets at build
+    (scripts/pb/tidy.py). It only rewrites maths, and the maths is shared, so
+    the English and Mongolian stay byte-equal inside $…$."""
+    for fid, mf in (tab.get("forms") or {}).items():
+        for v in (mf.get("variants") or {}).values():
+            tidy_variant(v, fid)
+
+
 def check_unit(corpus, unit, t=None, quiet=False):
     t = t or load_src(corpus)
     p = table_path(corpus, unit)
     if not os.path.exists(p):
         return None, [f"no table {os.path.relpath(p, ROOT)}"], []
     tab = json.load(open(p, encoding="utf-8"))
+    tidy_table(tab)
     errs, warns = [], []
     tu = tab.get("unit", {})
     for k in ("title",):

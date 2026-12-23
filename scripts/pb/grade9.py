@@ -947,16 +947,16 @@ def _g_inequality_words():
                 for n in (6, 9, 11, 14):
                     budget = base + rate * n + spare
                     raws.append({
-                        "statement": ("A hall costs $%d$ togrog to hire plus $%d$ "
-                                      "togrog per guest. With a budget of $%d$ "
-                                      "togrog, what is the greatest number of "
+                        "statement": ("A hall costs $%d$ tugrik to hire plus $%d$ "
+                                      "tugrik per guest. With a budget of $%d$ "
+                                      "tugrik, what is the greatest number of "
                                       "guests?" % (base, rate, budget)),
                         "correct": n,
                         # divided the whole budget by the rate · rounded up past
                         # the budget · off by one downward
                         "dvals": [Rational(budget, rate), n + 1, n - 1],
                         "explanation": ("The hire comes off first: $%d - %d = %d$ "
-                                        "togrog is left for guests, and that pays "
+                                        "tugrik is left for guests, and that pays "
                                         "for $%d$ of them at $%d$ each. One more "
                                         "would cost $%d$, past the budget — so an "
                                         "'at most' answer always rounds down."
@@ -1099,7 +1099,7 @@ def _g_slope_as_rate():
     """Interpreting the slope of a context line."""
     raws = []
     ctx = [("litres of fuel", "kilometre", "a car burns"),
-           ("togrog", "minute", "a call costs"),
+           ("tugrik", "minute", "a call costs"),
            ("centimetres", "week", "a seedling grows"),
            ("pages", "day", "a reader finishes")]
     for label, per, verb in ctx:
@@ -1186,8 +1186,8 @@ def _g_constraint_from_words():
                 continue
             for budget in (3000, 4500, 6000):
                 raws.append({
-                    "statement": ("Chairs cost $%d$ togrog and tables cost $%d$ "
-                                  "togrog. You may spend at most $%d$ togrog. Which "
+                    "statement": ("Chairs cost $%d$ tugrik and tables cost $%d$ "
+                                  "tugrik. You may spend at most $%d$ tugrik. Which "
                                   "inequality says so, with $c$ chairs and $t$ "
                                   "tables?" % (cost_a, cost_b, budget)),
                     "correct": "$%dc + %dt \\le %d$" % (cost_a, cost_b, budget),

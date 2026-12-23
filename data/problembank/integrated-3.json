@@ -10924,7 +10924,7 @@
             "$-126$"
           ],
           "correctIndex": 1,
-          "explanation": "Last term $a_{9} = 2 + 8 \\cdot (-2) = -14$. Sum $S_n = \\frac{(a_1 + a_n)n}{2} = \\frac{(2 + -14) \\cdot 9}{2} = -54$.",
+          "explanation": "Last term $a_{9} = 2 + 8 \\cdot (-2) = -14$. Sum $S_n = \\frac{(a_1 + a_n)n}{2} = \\frac{(2 + (-14)) \\cdot 9}{2} = -54$.",
           "check": [
             "2 + (9-1)*(-2) == -14",
             "Rational((2 + (-14))*9, 2) == -54"
@@ -11004,7 +11004,7 @@
             "$-144$"
           ],
           "correctIndex": 2,
-          "explanation": "Last term $a_{8} = 3 + 7 \\cdot (-3) = -18$. Sum $S_n = \\frac{(a_1 + a_n)n}{2} = \\frac{(3 + -18) \\cdot 8}{2} = -60$.",
+          "explanation": "Last term $a_{8} = 3 + 7 \\cdot (-3) = -18$. Sum $S_n = \\frac{(a_1 + a_n)n}{2} = \\frac{(3 + (-18)) \\cdot 8}{2} = -60$.",
           "check": [
             "3 + (8-1)*(-3) == -18",
             "Rational((3 + (-18))*8, 2) == -60"
@@ -11084,7 +11084,7 @@
             "$-150$"
           ],
           "correctIndex": 3,
-          "explanation": "Last term $a_{12} = 4 + 11 \\cdot (-3) = -29$. Sum $S_n = \\frac{(a_1 + a_n)n}{2} = \\frac{(4 + -29) \\cdot 12}{2} = -150$.",
+          "explanation": "Last term $a_{12} = 4 + 11 \\cdot (-3) = -29$. Sum $S_n = \\frac{(a_1 + a_n)n}{2} = \\frac{(4 + (-29)) \\cdot 12}{2} = -150$.",
           "check": [
             "4 + (12-1)*(-3) == -29",
             "Rational((4 + (-29))*12, 2) == -150"
@@ -11148,7 +11148,7 @@
             "$-16$"
           ],
           "correctIndex": 3,
-          "explanation": "Last term $a_{8} = 5 + 7 \\cdot (-2) = -9$. Sum $S_n = \\frac{(a_1 + a_n)n}{2} = \\frac{(5 + -9) \\cdot 8}{2} = -16$.",
+          "explanation": "Last term $a_{8} = 5 + 7 \\cdot (-2) = -9$. Sum $S_n = \\frac{(a_1 + a_n)n}{2} = \\frac{(5 + (-9)) \\cdot 8}{2} = -16$.",
           "check": [
             "5 + (8-1)*(-2) == -9",
             "Rational((5 + (-9))*8, 2) == -16"
@@ -11164,7 +11164,7 @@
             "$-555$"
           ],
           "correctIndex": 0,
-          "explanation": "Last term $a_{15} = 5 + 14 \\cdot (-3) = -37$. Sum $S_n = \\frac{(a_1 + a_n)n}{2} = \\frac{(5 + -37) \\cdot 15}{2} = -240$.",
+          "explanation": "Last term $a_{15} = 5 + 14 \\cdot (-3) = -37$. Sum $S_n = \\frac{(a_1 + a_n)n}{2} = \\frac{(5 + (-37)) \\cdot 15}{2} = -240$.",
           "check": [
             "5 + (15-1)*(-3) == -37",
             "Rational((5 + (-37))*15, 2) == -240"
@@ -11228,7 +11228,7 @@
             "$-280$"
           ],
           "correctIndex": 0,
-          "explanation": "Last term $a_{14} = 6 + 13 \\cdot (-2) = -20$. Sum $S_n = \\frac{(a_1 + a_n)n}{2} = \\frac{(6 + -20) \\cdot 14}{2} = -98$.",
+          "explanation": "Last term $a_{14} = 6 + 13 \\cdot (-2) = -20$. Sum $S_n = \\frac{(a_1 + a_n)n}{2} = \\frac{(6 + (-20)) \\cdot 14}{2} = -98$.",
           "check": [
             "6 + (14-1)*(-2) == -20",
             "Rational((6 + (-20))*14, 2) == -98"
@@ -11244,7 +11244,7 @@
             "$-264$"
           ],
           "correctIndex": 1,
-          "explanation": "Last term $a_{11} = 6 + 10 \\cdot (-3) = -24$. Sum $S_n = \\frac{(a_1 + a_n)n}{2} = \\frac{(6 + -24) \\cdot 11}{2} = -99$.",
+          "explanation": "Last term $a_{11} = 6 + 10 \\cdot (-3) = -24$. Sum $S_n = \\frac{(a_1 + a_n)n}{2} = \\frac{(6 + (-24)) \\cdot 11}{2} = -99$.",
           "check": [
             "6 + (11-1)*(-3) == -24",
             "Rational((6 + (-24))*11, 2) == -99"
@@ -11308,7 +11308,7 @@
             "$-9$"
           ],
           "correctIndex": 1,
-          "explanation": "Last term $a_{9} = 8 + 8 \\cdot (-2) = -8$. Sum $S_n = \\frac{(a_1 + a_n)n}{2} = \\frac{(8 + -8) \\cdot 9}{2} = 0$.",
+          "explanation": "Last term $a_{9} = 8 + 8 \\cdot (-2) = -8$. Sum $S_n = \\frac{(a_1 + a_n)n}{2} = \\frac{(8 + (-8)) \\cdot 9}{2} = 0$.",
           "check": [
             "8 + (9-1)*(-2) == -8",
             "Rational((8 + (-8))*9, 2) == 0"
@@ -11388,7 +11388,7 @@
             "$-88$"
           ],
           "correctIndex": 2,
-          "explanation": "Last term $a_{8} = 10 + 7 \\cdot (-3) = -11$. Sum $S_n = \\frac{(a_1 + a_n)n}{2} = \\frac{(10 + -11) \\cdot 8}{2} = -4$.",
+          "explanation": "Last term $a_{8} = 10 + 7 \\cdot (-3) = -11$. Sum $S_n = \\frac{(a_1 + a_n)n}{2} = \\frac{(10 + (-11)) \\cdot 8}{2} = -4$.",
           "check": [
             "10 + (8-1)*(-3) == -11",
             "Rational((10 + (-11))*8, 2) == -4"
@@ -23235,7 +23235,7 @@
             "$2$"
           ],
           "correctIndex": 2,
-          "explanation": "Vertex form does the work: $y = a(x - -1)^2 + 2$ with $a$ from the extra point — $10 = a(2)^2 + 2$ gives $a = 2$. At $x = 0$: $y = 2(1)^2 + 2 = 4$.",
+          "explanation": "Vertex form does the work: $y = a(x - (-1))^2 + 2$ with $a$ from the extra point — $10 = a(2)^2 + 2$ gives $a = 2$. At $x = 0$: $y = 2(1)^2 + 2 = 4$.",
           "check": [
             "Eq(2*(1 - -1)**2 + 2, 10)",
             "Eq(2*(0 - -1)**2 + 2, 4)"
@@ -23251,7 +23251,7 @@
             "$4$"
           ],
           "correctIndex": 3,
-          "explanation": "Vertex form does the work: $y = a(x - -1)^2 + 2$ with $a$ from the extra point — $20 = a(3)^2 + 2$ gives $a = 2$. At $x = 0$: $y = 2(1)^2 + 2 = 4$.",
+          "explanation": "Vertex form does the work: $y = a(x - (-1))^2 + 2$ with $a$ from the extra point — $20 = a(3)^2 + 2$ gives $a = 2$. At $x = 0$: $y = 2(1)^2 + 2 = 4$.",
           "check": [
             "Eq(2*(2 - -1)**2 + 2, 20)",
             "Eq(2*(0 - -1)**2 + 2, 4)"
@@ -23267,7 +23267,7 @@
             "$-3$"
           ],
           "correctIndex": 0,
-          "explanation": "Vertex form does the work: $y = a(x - -1)^2 - 3$ with $a$ from the extra point — $5 = a(2)^2 - 3$ gives $a = 2$. At $x = 0$: $y = 2(1)^2 - 3 = -1$.",
+          "explanation": "Vertex form does the work: $y = a(x - (-1))^2 - 3$ with $a$ from the extra point — $5 = a(2)^2 - 3$ gives $a = 2$. At $x = 0$: $y = 2(1)^2 - 3 = -1$.",
           "check": [
             "Eq(2*(1 - -1)**2 + -3, 5)",
             "Eq(2*(0 - -1)**2 + -3, -1)"
@@ -23283,7 +23283,7 @@
             "$-3$"
           ],
           "correctIndex": 1,
-          "explanation": "Vertex form does the work: $y = a(x - -1)^2 - 3$ with $a$ from the extra point — $15 = a(3)^2 - 3$ gives $a = 2$. At $x = 0$: $y = 2(1)^2 - 3 = -1$.",
+          "explanation": "Vertex form does the work: $y = a(x - (-1))^2 - 3$ with $a$ from the extra point — $15 = a(3)^2 - 3$ gives $a = 2$. At $x = 0$: $y = 2(1)^2 - 3 = -1$.",
           "check": [
             "Eq(2*(2 - -1)**2 + -3, 15)",
             "Eq(2*(0 - -1)**2 + -3, -1)"
@@ -23299,7 +23299,7 @@
             "$5$"
           ],
           "correctIndex": 2,
-          "explanation": "Vertex form does the work: $y = a(x - -1)^2 + 5$ with $a$ from the extra point — $13 = a(2)^2 + 5$ gives $a = 2$. At $x = 0$: $y = 2(1)^2 + 5 = 7$.",
+          "explanation": "Vertex form does the work: $y = a(x - (-1))^2 + 5$ with $a$ from the extra point — $13 = a(2)^2 + 5$ gives $a = 2$. At $x = 0$: $y = 2(1)^2 + 5 = 7$.",
           "check": [
             "Eq(2*(1 - -1)**2 + 5, 13)",
             "Eq(2*(0 - -1)**2 + 5, 7)"
@@ -23315,7 +23315,7 @@
             "$7$"
           ],
           "correctIndex": 3,
-          "explanation": "Vertex form does the work: $y = a(x - -1)^2 + 5$ with $a$ from the extra point — $23 = a(3)^2 + 5$ gives $a = 2$. At $x = 0$: $y = 2(1)^2 + 5 = 7$.",
+          "explanation": "Vertex form does the work: $y = a(x - (-1))^2 + 5$ with $a$ from the extra point — $23 = a(3)^2 + 5$ gives $a = 2$. At $x = 0$: $y = 2(1)^2 + 5 = 7$.",
           "check": [
             "Eq(2*(2 - -1)**2 + 5, 23)",
             "Eq(2*(0 - -1)**2 + 5, 7)"
@@ -23331,7 +23331,7 @@
             "$-1$"
           ],
           "correctIndex": 0,
-          "explanation": "Vertex form does the work: $y = a(x - -1)^2 - 1$ with $a$ from the extra point — $7 = a(2)^2 - 1$ gives $a = 2$. At $x = 0$: $y = 2(1)^2 - 1 = 1$.",
+          "explanation": "Vertex form does the work: $y = a(x - (-1))^2 - 1$ with $a$ from the extra point — $7 = a(2)^2 - 1$ gives $a = 2$. At $x = 0$: $y = 2(1)^2 - 1 = 1$.",
           "check": [
             "Eq(2*(1 - -1)**2 + -1, 7)",
             "Eq(2*(0 - -1)**2 + -1, 1)"
@@ -23347,7 +23347,7 @@
             "$-1$"
           ],
           "correctIndex": 1,
-          "explanation": "Vertex form does the work: $y = a(x - -1)^2 - 1$ with $a$ from the extra point — $17 = a(3)^2 - 1$ gives $a = 2$. At $x = 0$: $y = 2(1)^2 - 1 = 1$.",
+          "explanation": "Vertex form does the work: $y = a(x - (-1))^2 - 1$ with $a$ from the extra point — $17 = a(3)^2 - 1$ gives $a = 2$. At $x = 0$: $y = 2(1)^2 - 1 = 1$.",
           "check": [
             "Eq(2*(2 - -1)**2 + -1, 17)",
             "Eq(2*(0 - -1)**2 + -1, 1)"
@@ -23363,7 +23363,7 @@
             "$-3$"
           ],
           "correctIndex": 2,
-          "explanation": "Vertex form does the work: $y = a(x - -2)^2 - 3$ with $a$ from the extra point — $-1 = a(1)^2 - 3$ gives $a = 2$. At $x = 0$: $y = 2(2)^2 - 3 = 5$.",
+          "explanation": "Vertex form does the work: $y = a(x - (-2))^2 - 3$ with $a$ from the extra point — $-1 = a(1)^2 - 3$ gives $a = 2$. At $x = 0$: $y = 2(2)^2 - 3 = 5$.",
           "check": [
             "Eq(2*(-1 - -2)**2 + -3, -1)",
             "Eq(2*(0 - -2)**2 + -3, 5)"
@@ -23379,7 +23379,7 @@
             "$5$"
           ],
           "correctIndex": 3,
-          "explanation": "Vertex form does the work: $y = a(x - -2)^2 - 3$ with $a$ from the extra point — $15 = a(3)^2 - 3$ gives $a = 2$. At $x = 0$: $y = 2(2)^2 - 3 = 5$.",
+          "explanation": "Vertex form does the work: $y = a(x - (-2))^2 - 3$ with $a$ from the extra point — $15 = a(3)^2 - 3$ gives $a = 2$. At $x = 0$: $y = 2(2)^2 - 3 = 5$.",
           "check": [
             "Eq(2*(1 - -2)**2 + -3, 15)",
             "Eq(2*(0 - -2)**2 + -3, 5)"
@@ -23395,7 +23395,7 @@
             "$5$"
           ],
           "correctIndex": 0,
-          "explanation": "Vertex form does the work: $y = a(x - -2)^2 + 5$ with $a$ from the extra point — $7 = a(1)^2 + 5$ gives $a = 2$. At $x = 0$: $y = 2(2)^2 + 5 = 13$.",
+          "explanation": "Vertex form does the work: $y = a(x - (-2))^2 + 5$ with $a$ from the extra point — $7 = a(1)^2 + 5$ gives $a = 2$. At $x = 0$: $y = 2(2)^2 + 5 = 13$.",
           "check": [
             "Eq(2*(-1 - -2)**2 + 5, 7)",
             "Eq(2*(0 - -2)**2 + 5, 13)"
@@ -23411,7 +23411,7 @@
             "$5$"
           ],
           "correctIndex": 1,
-          "explanation": "Vertex form does the work: $y = a(x - -2)^2 + 5$ with $a$ from the extra point — $23 = a(3)^2 + 5$ gives $a = 2$. At $x = 0$: $y = 2(2)^2 + 5 = 13$.",
+          "explanation": "Vertex form does the work: $y = a(x - (-2))^2 + 5$ with $a$ from the extra point — $23 = a(3)^2 + 5$ gives $a = 2$. At $x = 0$: $y = 2(2)^2 + 5 = 13$.",
           "check": [
             "Eq(2*(1 - -2)**2 + 5, 23)",
             "Eq(2*(0 - -2)**2 + 5, 13)"
@@ -23427,7 +23427,7 @@
             "$-1$"
           ],
           "correctIndex": 2,
-          "explanation": "Vertex form does the work: $y = a(x - -2)^2 - 1$ with $a$ from the extra point — $1 = a(1)^2 - 1$ gives $a = 2$. At $x = 0$: $y = 2(2)^2 - 1 = 7$.",
+          "explanation": "Vertex form does the work: $y = a(x - (-2))^2 - 1$ with $a$ from the extra point — $1 = a(1)^2 - 1$ gives $a = 2$. At $x = 0$: $y = 2(2)^2 - 1 = 7$.",
           "check": [
             "Eq(2*(-1 - -2)**2 + -1, 1)",
             "Eq(2*(0 - -2)**2 + -1, 7)"
@@ -23443,7 +23443,7 @@
             "$7$"
           ],
           "correctIndex": 3,
-          "explanation": "Vertex form does the work: $y = a(x - -2)^2 - 1$ with $a$ from the extra point — $17 = a(3)^2 - 1$ gives $a = 2$. At $x = 0$: $y = 2(2)^2 - 1 = 7$.",
+          "explanation": "Vertex form does the work: $y = a(x - (-2))^2 - 1$ with $a$ from the extra point — $17 = a(3)^2 - 1$ gives $a = 2$. At $x = 0$: $y = 2(2)^2 - 1 = 7$.",
           "check": [
             "Eq(2*(1 - -2)**2 + -1, 17)",
             "Eq(2*(0 - -2)**2 + -1, 7)"
@@ -23468,7 +23468,7 @@
             "$-6$"
           ],
           "correctIndex": 0,
-          "explanation": "Substitute $-2$ everywhere: $2(-2)^3 + -5(-2) + -8 = -16 + 10 + -8 = -14$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $-62$.",
+          "explanation": "Substitute $-2$ everywhere: $2(-2)^3 - 5(-2) + (-8) = -16 + 10 + (-8) = -14$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $-62$.",
           "check": [
             "Eq(2*(-2)**3 + -5*(-2) + -8, -14)"
           ]
@@ -23483,7 +23483,7 @@
             "$3$"
           ],
           "correctIndex": 1,
-          "explanation": "Substitute $-1$ everywhere: $2(-1)^3 + -5(-1) + -8 = -2 + 5 + -8 = -5$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $-11$.",
+          "explanation": "Substitute $-1$ everywhere: $2(-1)^3 - 5(-1) + (-8) = -2 + 5 + (-8) = -5$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $-11$.",
           "check": [
             "Eq(2*(-1)**3 + -5*(-1) + -8, -5)"
           ]
@@ -23498,7 +23498,7 @@
             "$6$"
           ],
           "correctIndex": 2,
-          "explanation": "Substitute $2$ everywhere: $2(2)^3 + -5(2) + -8 = 16 + -10 + -8 = -2$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $46$.",
+          "explanation": "Substitute $2$ everywhere: $2(2)^3 - 5(2) + (-8) = 16 + (-10) + (-8) = -2$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $46$.",
           "check": [
             "Eq(2*(2)**3 + -5*(2) + -8, -2)"
           ]
@@ -23513,7 +23513,7 @@
             "$31$"
           ],
           "correctIndex": 3,
-          "explanation": "Substitute $3$ everywhere: $2(3)^3 + -5(3) + -8 = 54 + -15 + -8 = 31$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $193$.",
+          "explanation": "Substitute $3$ everywhere: $2(3)^3 - 5(3) + (-8) = 54 + (-15) + (-8) = 31$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $193$.",
           "check": [
             "Eq(2*(3)**3 + -5*(3) + -8, 31)"
           ]
@@ -23528,7 +23528,7 @@
             "$-6$"
           ],
           "correctIndex": 0,
-          "explanation": "Substitute $-2$ everywhere: $2(-2)^3 + -5(-2) + -3 = -16 + 10 + -3 = -9$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $-57$.",
+          "explanation": "Substitute $-2$ everywhere: $2(-2)^3 - 5(-2) + (-3) = -16 + 10 + (-3) = -9$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $-57$.",
           "check": [
             "Eq(2*(-2)**3 + -5*(-2) + -3, -9)"
           ]
@@ -23543,7 +23543,7 @@
             "$3$"
           ],
           "correctIndex": 1,
-          "explanation": "Substitute $-1$ everywhere: $2(-1)^3 + -5(-1) + -3 = -2 + 5 + -3 = 0$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $-6$.",
+          "explanation": "Substitute $-1$ everywhere: $2(-1)^3 - 5(-1) + (-3) = -2 + 5 + (-3) = 0$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $-6$.",
           "check": [
             "Eq(2*(-1)**3 + -5*(-1) + -3, 0)"
           ]
@@ -23558,7 +23558,7 @@
             "$6$"
           ],
           "correctIndex": 2,
-          "explanation": "Substitute $2$ everywhere: $2(2)^3 + -5(2) + -3 = 16 + -10 + -3 = 3$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $51$.",
+          "explanation": "Substitute $2$ everywhere: $2(2)^3 - 5(2) + (-3) = 16 + (-10) + (-3) = 3$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $51$.",
           "check": [
             "Eq(2*(2)**3 + -5*(2) + -3, 3)"
           ]
@@ -23573,7 +23573,7 @@
             "$36$"
           ],
           "correctIndex": 3,
-          "explanation": "Substitute $3$ everywhere: $2(3)^3 + -5(3) + -3 = 54 + -15 + -3 = 36$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $198$.",
+          "explanation": "Substitute $3$ everywhere: $2(3)^3 - 5(3) + (-3) = 54 + (-15) + (-3) = 36$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $198$.",
           "check": [
             "Eq(2*(3)**3 + -5*(3) + -3, 36)"
           ]
@@ -23588,7 +23588,7 @@
             "$-6$"
           ],
           "correctIndex": 0,
-          "explanation": "Substitute $-2$ everywhere: $2(-2)^3 + -5(-2) + 4 = -16 + 10 + 4 = -2$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $-50$.",
+          "explanation": "Substitute $-2$ everywhere: $2(-2)^3 - 5(-2) + 4 = -16 + 10 + 4 = -2$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $-50$.",
           "check": [
             "Eq(2*(-2)**3 + -5*(-2) + 4, -2)"
           ]
@@ -23603,7 +23603,7 @@
             "$3$"
           ],
           "correctIndex": 1,
-          "explanation": "Substitute $-1$ everywhere: $2(-1)^3 + -5(-1) + 4 = -2 + 5 + 4 = 7$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $1$.",
+          "explanation": "Substitute $-1$ everywhere: $2(-1)^3 - 5(-1) + 4 = -2 + 5 + 4 = 7$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $1$.",
           "check": [
             "Eq(2*(-1)**3 + -5*(-1) + 4, 7)"
           ]
@@ -23618,7 +23618,7 @@
             "$6$"
           ],
           "correctIndex": 2,
-          "explanation": "Substitute $2$ everywhere: $2(2)^3 + -5(2) + 4 = 16 + -10 + 4 = 10$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $58$.",
+          "explanation": "Substitute $2$ everywhere: $2(2)^3 - 5(2) + 4 = 16 + (-10) + 4 = 10$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $58$.",
           "check": [
             "Eq(2*(2)**3 + -5*(2) + 4, 10)"
           ]
@@ -23633,7 +23633,7 @@
             "$43$"
           ],
           "correctIndex": 3,
-          "explanation": "Substitute $3$ everywhere: $2(3)^3 + -5(3) + 4 = 54 + -15 + 4 = 43$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $205$.",
+          "explanation": "Substitute $3$ everywhere: $2(3)^3 - 5(3) + 4 = 54 + (-15) + 4 = 43$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $205$.",
           "check": [
             "Eq(2*(3)**3 + -5*(3) + 4, 43)"
           ]
@@ -23648,7 +23648,7 @@
             "$-6$"
           ],
           "correctIndex": 0,
-          "explanation": "Substitute $-2$ everywhere: $2(-2)^3 + -5(-2) + 7 = -16 + 10 + 7 = 1$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $-47$.",
+          "explanation": "Substitute $-2$ everywhere: $2(-2)^3 - 5(-2) + 7 = -16 + 10 + 7 = 1$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $-47$.",
           "check": [
             "Eq(2*(-2)**3 + -5*(-2) + 7, 1)"
           ]
@@ -23663,7 +23663,7 @@
             "$3$"
           ],
           "correctIndex": 1,
-          "explanation": "Substitute $-1$ everywhere: $2(-1)^3 + -5(-1) + 7 = -2 + 5 + 7 = 10$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $4$.",
+          "explanation": "Substitute $-1$ everywhere: $2(-1)^3 - 5(-1) + 7 = -2 + 5 + 7 = 10$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $4$.",
           "check": [
             "Eq(2*(-1)**3 + -5*(-1) + 7, 10)"
           ]
@@ -23678,7 +23678,7 @@
             "$6$"
           ],
           "correctIndex": 2,
-          "explanation": "Substitute $2$ everywhere: $2(2)^3 + -5(2) + 7 = 16 + -10 + 7 = 13$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $61$.",
+          "explanation": "Substitute $2$ everywhere: $2(2)^3 - 5(2) + 7 = 16 + (-10) + 7 = 13$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $61$.",
           "check": [
             "Eq(2*(2)**3 + -5*(2) + 7, 13)"
           ]
@@ -23693,7 +23693,7 @@
             "$46$"
           ],
           "correctIndex": 3,
-          "explanation": "Substitute $3$ everywhere: $2(3)^3 + -5(3) + 7 = 54 + -15 + 7 = 46$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $208$.",
+          "explanation": "Substitute $3$ everywhere: $2(3)^3 - 5(3) + 7 = 54 + (-15) + 7 = 46$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $208$.",
           "check": [
             "Eq(2*(3)**3 + -5*(3) + 7, 46)"
           ]
@@ -23708,7 +23708,7 @@
             "$-12$"
           ],
           "correctIndex": 0,
-          "explanation": "Substitute $-2$ everywhere: $2(-2)^3 + -2(-2) + -8 = -16 + 4 + -8 = -20$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $-68$.",
+          "explanation": "Substitute $-2$ everywhere: $2(-2)^3 - 2(-2) + (-8) = -16 + 4 + (-8) = -20$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $-68$.",
           "check": [
             "Eq(2*(-2)**3 + -2*(-2) + -8, -20)"
           ]
@@ -23723,7 +23723,7 @@
             "$0$"
           ],
           "correctIndex": 1,
-          "explanation": "Substitute $-1$ everywhere: $2(-1)^3 + -2(-1) + -8 = -2 + 2 + -8 = -8$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $-14$.",
+          "explanation": "Substitute $-1$ everywhere: $2(-1)^3 - 2(-1) + (-8) = -2 + 2 + (-8) = -8$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $-14$.",
           "check": [
             "Eq(2*(-1)**3 + -2*(-1) + -8, -8)"
           ]
@@ -23738,7 +23738,7 @@
             "$12$"
           ],
           "correctIndex": 2,
-          "explanation": "Substitute $2$ everywhere: $2(2)^3 + -2(2) + -8 = 16 + -4 + -8 = 4$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $52$.",
+          "explanation": "Substitute $2$ everywhere: $2(2)^3 - 2(2) + (-8) = 16 + (-4) + (-8) = 4$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $52$.",
           "check": [
             "Eq(2*(2)**3 + -2*(2) + -8, 4)"
           ]
@@ -23753,7 +23753,7 @@
             "$40$"
           ],
           "correctIndex": 3,
-          "explanation": "Substitute $3$ everywhere: $2(3)^3 + -2(3) + -8 = 54 + -6 + -8 = 40$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $202$.",
+          "explanation": "Substitute $3$ everywhere: $2(3)^3 - 2(3) + (-8) = 54 + (-6) + (-8) = 40$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $202$.",
           "check": [
             "Eq(2*(3)**3 + -2*(3) + -8, 40)"
           ]
@@ -23768,7 +23768,7 @@
             "$-12$"
           ],
           "correctIndex": 0,
-          "explanation": "Substitute $-2$ everywhere: $2(-2)^3 + -2(-2) + -3 = -16 + 4 + -3 = -15$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $-63$.",
+          "explanation": "Substitute $-2$ everywhere: $2(-2)^3 - 2(-2) + (-3) = -16 + 4 + (-3) = -15$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $-63$.",
           "check": [
             "Eq(2*(-2)**3 + -2*(-2) + -3, -15)"
           ]
@@ -23783,7 +23783,7 @@
             "$0$"
           ],
           "correctIndex": 1,
-          "explanation": "Substitute $-1$ everywhere: $2(-1)^3 + -2(-1) + -3 = -2 + 2 + -3 = -3$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $-9$.",
+          "explanation": "Substitute $-1$ everywhere: $2(-1)^3 - 2(-1) + (-3) = -2 + 2 + (-3) = -3$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $-9$.",
           "check": [
             "Eq(2*(-1)**3 + -2*(-1) + -3, -3)"
           ]
@@ -23798,7 +23798,7 @@
             "$12$"
           ],
           "correctIndex": 2,
-          "explanation": "Substitute $2$ everywhere: $2(2)^3 + -2(2) + -3 = 16 + -4 + -3 = 9$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $57$.",
+          "explanation": "Substitute $2$ everywhere: $2(2)^3 - 2(2) + (-3) = 16 + (-4) + (-3) = 9$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $57$.",
           "check": [
             "Eq(2*(2)**3 + -2*(2) + -3, 9)"
           ]
@@ -23813,7 +23813,7 @@
             "$45$"
           ],
           "correctIndex": 3,
-          "explanation": "Substitute $3$ everywhere: $2(3)^3 + -2(3) + -3 = 54 + -6 + -3 = 45$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $207$.",
+          "explanation": "Substitute $3$ everywhere: $2(3)^3 - 2(3) + (-3) = 54 + (-6) + (-3) = 45$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $207$.",
           "check": [
             "Eq(2*(3)**3 + -2*(3) + -3, 45)"
           ]
@@ -23828,7 +23828,7 @@
             "$-12$"
           ],
           "correctIndex": 0,
-          "explanation": "Substitute $-2$ everywhere: $2(-2)^3 + -2(-2) + 4 = -16 + 4 + 4 = -8$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $-56$.",
+          "explanation": "Substitute $-2$ everywhere: $2(-2)^3 - 2(-2) + 4 = -16 + 4 + 4 = -8$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $-56$.",
           "check": [
             "Eq(2*(-2)**3 + -2*(-2) + 4, -8)"
           ]
@@ -23843,7 +23843,7 @@
             "$0$"
           ],
           "correctIndex": 1,
-          "explanation": "Substitute $-1$ everywhere: $2(-1)^3 + -2(-1) + 4 = -2 + 2 + 4 = 4$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $-2$.",
+          "explanation": "Substitute $-1$ everywhere: $2(-1)^3 - 2(-1) + 4 = -2 + 2 + 4 = 4$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $-2$.",
           "check": [
             "Eq(2*(-1)**3 + -2*(-1) + 4, 4)"
           ]
@@ -23858,7 +23858,7 @@
             "$12$"
           ],
           "correctIndex": 2,
-          "explanation": "Substitute $2$ everywhere: $2(2)^3 + -2(2) + 4 = 16 + -4 + 4 = 16$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $64$.",
+          "explanation": "Substitute $2$ everywhere: $2(2)^3 - 2(2) + 4 = 16 + (-4) + 4 = 16$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $64$.",
           "check": [
             "Eq(2*(2)**3 + -2*(2) + 4, 16)"
           ]
@@ -23873,7 +23873,7 @@
             "$52$"
           ],
           "correctIndex": 3,
-          "explanation": "Substitute $3$ everywhere: $2(3)^3 + -2(3) + 4 = 54 + -6 + 4 = 52$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $214$.",
+          "explanation": "Substitute $3$ everywhere: $2(3)^3 - 2(3) + 4 = 54 + (-6) + 4 = 52$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $214$.",
           "check": [
             "Eq(2*(3)**3 + -2*(3) + 4, 52)"
           ]
@@ -23888,7 +23888,7 @@
             "$-12$"
           ],
           "correctIndex": 0,
-          "explanation": "Substitute $-2$ everywhere: $2(-2)^3 + -2(-2) + 7 = -16 + 4 + 7 = -5$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $-53$.",
+          "explanation": "Substitute $-2$ everywhere: $2(-2)^3 - 2(-2) + 7 = -16 + 4 + 7 = -5$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $-53$.",
           "check": [
             "Eq(2*(-2)**3 + -2*(-2) + 7, -5)"
           ]
@@ -23903,7 +23903,7 @@
             "$0$"
           ],
           "correctIndex": 1,
-          "explanation": "Substitute $-1$ everywhere: $2(-1)^3 + -2(-1) + 7 = -2 + 2 + 7 = 7$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $1$.",
+          "explanation": "Substitute $-1$ everywhere: $2(-1)^3 - 2(-1) + 7 = -2 + 2 + 7 = 7$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $1$.",
           "check": [
             "Eq(2*(-1)**3 + -2*(-1) + 7, 7)"
           ]
@@ -23918,7 +23918,7 @@
             "$12$"
           ],
           "correctIndex": 2,
-          "explanation": "Substitute $2$ everywhere: $2(2)^3 + -2(2) + 7 = 16 + -4 + 7 = 19$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $67$.",
+          "explanation": "Substitute $2$ everywhere: $2(2)^3 - 2(2) + 7 = 16 + (-4) + 7 = 19$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $67$.",
           "check": [
             "Eq(2*(2)**3 + -2*(2) + 7, 19)"
           ]
@@ -23933,7 +23933,7 @@
             "$55$"
           ],
           "correctIndex": 3,
-          "explanation": "Substitute $3$ everywhere: $2(3)^3 + -2(3) + 7 = 54 + -6 + 7 = 55$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $217$.",
+          "explanation": "Substitute $3$ everywhere: $2(3)^3 - 2(3) + 7 = 54 + (-6) + 7 = 55$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $217$.",
           "check": [
             "Eq(2*(3)**3 + -2*(3) + 7, 55)"
           ]
@@ -23948,7 +23948,7 @@
             "$-22$"
           ],
           "correctIndex": 0,
-          "explanation": "Substitute $-2$ everywhere: $2(-2)^3 + 3(-2) + -8 = -16 + -6 + -8 = -30$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $-78$.",
+          "explanation": "Substitute $-2$ everywhere: $2(-2)^3 + 3(-2) + (-8) = -16 + (-6) + (-8) = -30$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $-78$.",
           "check": [
             "Eq(2*(-2)**3 + 3*(-2) + -8, -30)"
           ]
@@ -23963,7 +23963,7 @@
             "$-5$"
           ],
           "correctIndex": 1,
-          "explanation": "Substitute $-1$ everywhere: $2(-1)^3 + 3(-1) + -8 = -2 + -3 + -8 = -13$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $-19$.",
+          "explanation": "Substitute $-1$ everywhere: $2(-1)^3 + 3(-1) + (-8) = -2 + (-3) + (-8) = -13$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $-19$.",
           "check": [
             "Eq(2*(-1)**3 + 3*(-1) + -8, -13)"
           ]
@@ -23978,7 +23978,7 @@
             "$22$"
           ],
           "correctIndex": 2,
-          "explanation": "Substitute $2$ everywhere: $2(2)^3 + 3(2) + -8 = 16 + 6 + -8 = 14$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $62$.",
+          "explanation": "Substitute $2$ everywhere: $2(2)^3 + 3(2) + (-8) = 16 + 6 + (-8) = 14$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $62$.",
           "check": [
             "Eq(2*(2)**3 + 3*(2) + -8, 14)"
           ]
@@ -23993,7 +23993,7 @@
             "$55$"
           ],
           "correctIndex": 3,
-          "explanation": "Substitute $3$ everywhere: $2(3)^3 + 3(3) + -8 = 54 + 9 + -8 = 55$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $217$.",
+          "explanation": "Substitute $3$ everywhere: $2(3)^3 + 3(3) + (-8) = 54 + 9 + (-8) = 55$. The exponent applies to $x$ ALONE, so cube first and multiply by $2$ afterwards — doing it the other way round gives $217$.",
           "check": [
             "Eq(2*(3)**3 + 3*(3) + -8, 55)"
           ]
@@ -24678,7 +24678,7 @@
         },
         {
           "id": "im3-vic-v04",
-          "statement": "The equation $x^3 + 1x^2 - 30x - 72 = 0$ has three real roots. What is their SUM?",
+          "statement": "The equation $x^3 + x^2 - 30x - 72 = 0$ has three real roots. What is their SUM?",
           "options": [
             "$1$",
             "$72$",
@@ -24726,7 +24726,7 @@
         },
         {
           "id": "im3-vic-v07",
-          "statement": "The equation $x^3 - 1x^2 - 26x - 24 = 0$ has three real roots. What is their SUM?",
+          "statement": "The equation $x^3 - x^2 - 26x - 24 = 0$ has three real roots. What is their SUM?",
           "options": [
             "$-1$",
             "$24$",
@@ -24758,7 +24758,7 @@
         },
         {
           "id": "im3-vic-v09",
-          "statement": "The equation $x^3 + 1x^2 - 10x + 8 = 0$ has three real roots. What is their SUM?",
+          "statement": "The equation $x^3 + x^2 - 10x + 8 = 0$ has three real roots. What is their SUM?",
           "options": [
             "$-1$",
             "$1$",
@@ -24774,7 +24774,7 @@
         },
         {
           "id": "im3-vic-v10",
-          "statement": "The equation $x^3 - 1x^2 - 14x + 24 = 0$ has three real roots. What is their SUM?",
+          "statement": "The equation $x^3 - x^2 - 14x + 24 = 0$ has three real roots. What is their SUM?",
           "options": [
             "$-1$",
             "$1$",
@@ -24934,7 +24934,7 @@
         },
         {
           "id": "im3-vic-v20",
-          "statement": "The equation $x^3 + 4x^2 + 1x - 6 = 0$ has three real roots. What is their SUM?",
+          "statement": "The equation $x^3 + 4x^2 + x - 6 = 0$ has three real roots. What is their SUM?",
           "options": [
             "$4$",
             "$6$",
@@ -24966,7 +24966,7 @@
         },
         {
           "id": "im3-vic-v22",
-          "statement": "The equation $x^3 - 1x^2 - 24x - 36 = 0$ has three real roots. What is their SUM?",
+          "statement": "The equation $x^3 - x^2 - 24x - 36 = 0$ has three real roots. What is their SUM?",
           "options": [
             "$-1$",
             "$1$",
@@ -25158,7 +25158,7 @@
         },
         {
           "id": "im3-vic-v34",
-          "statement": "The equation $x^3 - 6x^2 - 1x + 30 = 0$ has three real roots. What is their SUM?",
+          "statement": "The equation $x^3 - 6x^2 - x + 30 = 0$ has three real roots. What is their SUM?",
           "options": [
             "$-6$",
             "$6$",
@@ -25223,7 +25223,7 @@
             "$-24$"
           ],
           "correctIndex": 0,
-          "explanation": "The factor theorem: $(x + 4)$ divides $p(x)$ exactly when $p(-4) = 0$. So $1(-4)^3 + -6(-4) + k = 0$, giving $-40 + k = 0$ and $k = 40$. Note the factor $(x + 4)$ tests the value $-4$ — the OPPOSITE sign to the one in the bracket.",
+          "explanation": "The factor theorem: $(x + 4)$ divides $p(x)$ exactly when $p(-4) = 0$. So $1(-4)^3 - 6(-4) + k = 0$, giving $-40 + k = 0$ and $k = 40$. Note the factor $(x + 4)$ tests the value $-4$ — the OPPOSITE sign to the one in the bracket.",
           "check": [
             "Eq(1*(-4)**3 + -6*(-4) + (40), 0)"
           ]
@@ -25238,7 +25238,7 @@
             "$-8$"
           ],
           "correctIndex": 1,
-          "explanation": "The factor theorem: $(x + 4)$ divides $p(x)$ exactly when $p(-4) = 0$. So $1(-4)^3 + -2(-4) + k = 0$, giving $-56 + k = 0$ and $k = 56$. Note the factor $(x + 4)$ tests the value $-4$ — the OPPOSITE sign to the one in the bracket.",
+          "explanation": "The factor theorem: $(x + 4)$ divides $p(x)$ exactly when $p(-4) = 0$. So $1(-4)^3 - 2(-4) + k = 0$, giving $-56 + k = 0$ and $k = 56$. Note the factor $(x + 4)$ tests the value $-4$ — the OPPOSITE sign to the one in the bracket.",
           "check": [
             "Eq(1*(-4)**3 + -2*(-4) + (56), 0)"
           ]
@@ -25283,7 +25283,7 @@
             "$-18$"
           ],
           "correctIndex": 0,
-          "explanation": "The factor theorem: $(x + 3)$ divides $p(x)$ exactly when $p(-3) = 0$. So $1(-3)^3 + -6(-3) + k = 0$, giving $-9 + k = 0$ and $k = 9$. Note the factor $(x + 3)$ tests the value $-3$ — the OPPOSITE sign to the one in the bracket.",
+          "explanation": "The factor theorem: $(x + 3)$ divides $p(x)$ exactly when $p(-3) = 0$. So $1(-3)^3 - 6(-3) + k = 0$, giving $-9 + k = 0$ and $k = 9$. Note the factor $(x + 3)$ tests the value $-3$ — the OPPOSITE sign to the one in the bracket.",
           "check": [
             "Eq(1*(-3)**3 + -6*(-3) + (9), 0)"
           ]
@@ -25298,7 +25298,7 @@
             "$-6$"
           ],
           "correctIndex": 1,
-          "explanation": "The factor theorem: $(x + 3)$ divides $p(x)$ exactly when $p(-3) = 0$. So $1(-3)^3 + -2(-3) + k = 0$, giving $-21 + k = 0$ and $k = 21$. Note the factor $(x + 3)$ tests the value $-3$ — the OPPOSITE sign to the one in the bracket.",
+          "explanation": "The factor theorem: $(x + 3)$ divides $p(x)$ exactly when $p(-3) = 0$. So $1(-3)^3 - 2(-3) + k = 0$, giving $-21 + k = 0$ and $k = 21$. Note the factor $(x + 3)$ tests the value $-3$ — the OPPOSITE sign to the one in the bracket.",
           "check": [
             "Eq(1*(-3)**3 + -2*(-3) + (21), 0)"
           ]
@@ -25328,7 +25328,7 @@
             "$-4$"
           ],
           "correctIndex": 3,
-          "explanation": "The factor theorem: $(x + 2)$ divides $p(x)$ exactly when $p(-2) = 0$. So $1(-2)^3 + -6(-2) + k = 0$, giving $4 + k = 0$ and $k = -4$. Note the factor $(x + 2)$ tests the value $-2$ — the OPPOSITE sign to the one in the bracket.",
+          "explanation": "The factor theorem: $(x + 2)$ divides $p(x)$ exactly when $p(-2) = 0$. So $1(-2)^3 - 6(-2) + k = 0$, giving $4 + k = 0$ and $k = -4$. Note the factor $(x + 2)$ tests the value $-2$ — the OPPOSITE sign to the one in the bracket.",
           "check": [
             "Eq(1*(-2)**3 + -6*(-2) + (-4), 0)"
           ]
@@ -25373,7 +25373,7 @@
             "$-6$"
           ],
           "correctIndex": 2,
-          "explanation": "The factor theorem: $(x + 1)$ divides $p(x)$ exactly when $p(-1) = 0$. So $1(-1)^3 + -6(-1) + k = 0$, giving $5 + k = 0$ and $k = -5$. Note the factor $(x + 1)$ tests the value $-1$ — the OPPOSITE sign to the one in the bracket.",
+          "explanation": "The factor theorem: $(x + 1)$ divides $p(x)$ exactly when $p(-1) = 0$. So $1(-1)^3 - 6(-1) + k = 0$, giving $5 + k = 0$ and $k = -5$. Note the factor $(x + 1)$ tests the value $-1$ — the OPPOSITE sign to the one in the bracket.",
           "check": [
             "Eq(1*(-1)**3 + -6*(-1) + (-5), 0)"
           ]
@@ -25418,7 +25418,7 @@
             "$6$"
           ],
           "correctIndex": 1,
-          "explanation": "The factor theorem: $(x - 1)$ divides $p(x)$ exactly when $p(1) = 0$. So $1(1)^3 + -6(1) + k = 0$, giving $-5 + k = 0$ and $k = 5$. Note the factor $(x - 1)$ tests the value $1$ — the OPPOSITE sign to the one in the bracket.",
+          "explanation": "The factor theorem: $(x - 1)$ divides $p(x)$ exactly when $p(1) = 0$. So $1(1)^3 - 6(1) + k = 0$, giving $-5 + k = 0$ and $k = 5$. Note the factor $(x - 1)$ tests the value $1$ — the OPPOSITE sign to the one in the bracket.",
           "check": [
             "Eq(1*(1)**3 + -6*(1) + (5), 0)"
           ]
@@ -25463,7 +25463,7 @@
             "$12$"
           ],
           "correctIndex": 0,
-          "explanation": "The factor theorem: $(x - 2)$ divides $p(x)$ exactly when $p(2) = 0$. So $1(2)^3 + -6(2) + k = 0$, giving $-4 + k = 0$ and $k = 4$. Note the factor $(x - 2)$ tests the value $2$ — the OPPOSITE sign to the one in the bracket.",
+          "explanation": "The factor theorem: $(x - 2)$ divides $p(x)$ exactly when $p(2) = 0$. So $1(2)^3 - 6(2) + k = 0$, giving $-4 + k = 0$ and $k = 4$. Note the factor $(x - 2)$ tests the value $2$ — the OPPOSITE sign to the one in the bracket.",
           "check": [
             "Eq(1*(2)**3 + -6*(2) + (4), 0)"
           ]
@@ -25508,7 +25508,7 @@
             "$-9$"
           ],
           "correctIndex": 3,
-          "explanation": "The factor theorem: $(x - 3)$ divides $p(x)$ exactly when $p(3) = 0$. So $1(3)^3 + -6(3) + k = 0$, giving $9 + k = 0$ and $k = -9$. Note the factor $(x - 3)$ tests the value $3$ — the OPPOSITE sign to the one in the bracket.",
+          "explanation": "The factor theorem: $(x - 3)$ divides $p(x)$ exactly when $p(3) = 0$. So $1(3)^3 - 6(3) + k = 0$, giving $9 + k = 0$ and $k = -9$. Note the factor $(x - 3)$ tests the value $3$ — the OPPOSITE sign to the one in the bracket.",
           "check": [
             "Eq(1*(3)**3 + -6*(3) + (-9), 0)"
           ]
@@ -25523,7 +25523,7 @@
             "$6$"
           ],
           "correctIndex": 0,
-          "explanation": "The factor theorem: $(x - 3)$ divides $p(x)$ exactly when $p(3) = 0$. So $1(3)^3 + -2(3) + k = 0$, giving $21 + k = 0$ and $k = -21$. Note the factor $(x - 3)$ tests the value $3$ — the OPPOSITE sign to the one in the bracket.",
+          "explanation": "The factor theorem: $(x - 3)$ divides $p(x)$ exactly when $p(3) = 0$. So $1(3)^3 - 2(3) + k = 0$, giving $21 + k = 0$ and $k = -21$. Note the factor $(x - 3)$ tests the value $3$ — the OPPOSITE sign to the one in the bracket.",
           "check": [
             "Eq(1*(3)**3 + -2*(3) + (-21), 0)"
           ]
@@ -25553,7 +25553,7 @@
             "$24$"
           ],
           "correctIndex": 2,
-          "explanation": "The factor theorem: $(x - 4)$ divides $p(x)$ exactly when $p(4) = 0$. So $1(4)^3 + -6(4) + k = 0$, giving $40 + k = 0$ and $k = -40$. Note the factor $(x - 4)$ tests the value $4$ — the OPPOSITE sign to the one in the bracket.",
+          "explanation": "The factor theorem: $(x - 4)$ divides $p(x)$ exactly when $p(4) = 0$. So $1(4)^3 - 6(4) + k = 0$, giving $40 + k = 0$ and $k = -40$. Note the factor $(x - 4)$ tests the value $4$ — the OPPOSITE sign to the one in the bracket.",
           "check": [
             "Eq(1*(4)**3 + -6*(4) + (-40), 0)"
           ]
@@ -25568,7 +25568,7 @@
             "$-56$"
           ],
           "correctIndex": 3,
-          "explanation": "The factor theorem: $(x - 4)$ divides $p(x)$ exactly when $p(4) = 0$. So $1(4)^3 + -2(4) + k = 0$, giving $56 + k = 0$ and $k = -56$. Note the factor $(x - 4)$ tests the value $4$ — the OPPOSITE sign to the one in the bracket.",
+          "explanation": "The factor theorem: $(x - 4)$ divides $p(x)$ exactly when $p(4) = 0$. So $1(4)^3 - 2(4) + k = 0$, giving $56 + k = 0$ and $k = -56$. Note the factor $(x - 4)$ tests the value $4$ — the OPPOSITE sign to the one in the bracket.",
           "check": [
             "Eq(1*(4)**3 + -2*(4) + (-56), 0)"
           ]
@@ -25613,7 +25613,7 @@
             "$-24$"
           ],
           "correctIndex": 2,
-          "explanation": "The factor theorem: $(x + 4)$ divides $p(x)$ exactly when $p(-4) = 0$. So $2(-4)^3 + -6(-4) + k = 0$, giving $-104 + k = 0$ and $k = 104$. Note the factor $(x + 4)$ tests the value $-4$ — the OPPOSITE sign to the one in the bracket.",
+          "explanation": "The factor theorem: $(x + 4)$ divides $p(x)$ exactly when $p(-4) = 0$. So $2(-4)^3 - 6(-4) + k = 0$, giving $-104 + k = 0$ and $k = 104$. Note the factor $(x + 4)$ tests the value $-4$ — the OPPOSITE sign to the one in the bracket.",
           "check": [
             "Eq(2*(-4)**3 + -6*(-4) + (104), 0)"
           ]
@@ -25628,7 +25628,7 @@
             "$120$"
           ],
           "correctIndex": 3,
-          "explanation": "The factor theorem: $(x + 4)$ divides $p(x)$ exactly when $p(-4) = 0$. So $2(-4)^3 + -2(-4) + k = 0$, giving $-120 + k = 0$ and $k = 120$. Note the factor $(x + 4)$ tests the value $-4$ — the OPPOSITE sign to the one in the bracket.",
+          "explanation": "The factor theorem: $(x + 4)$ divides $p(x)$ exactly when $p(-4) = 0$. So $2(-4)^3 - 2(-4) + k = 0$, giving $-120 + k = 0$ and $k = 120$. Note the factor $(x + 4)$ tests the value $-4$ — the OPPOSITE sign to the one in the bracket.",
           "check": [
             "Eq(2*(-4)**3 + -2*(-4) + (120), 0)"
           ]
@@ -25673,7 +25673,7 @@
             "$-18$"
           ],
           "correctIndex": 2,
-          "explanation": "The factor theorem: $(x + 3)$ divides $p(x)$ exactly when $p(-3) = 0$. So $2(-3)^3 + -6(-3) + k = 0$, giving $-36 + k = 0$ and $k = 36$. Note the factor $(x + 3)$ tests the value $-3$ — the OPPOSITE sign to the one in the bracket.",
+          "explanation": "The factor theorem: $(x + 3)$ divides $p(x)$ exactly when $p(-3) = 0$. So $2(-3)^3 - 6(-3) + k = 0$, giving $-36 + k = 0$ and $k = 36$. Note the factor $(x + 3)$ tests the value $-3$ — the OPPOSITE sign to the one in the bracket.",
           "check": [
             "Eq(2*(-3)**3 + -6*(-3) + (36), 0)"
           ]
@@ -25688,7 +25688,7 @@
             "$48$"
           ],
           "correctIndex": 3,
-          "explanation": "The factor theorem: $(x + 3)$ divides $p(x)$ exactly when $p(-3) = 0$. So $2(-3)^3 + -2(-3) + k = 0$, giving $-48 + k = 0$ and $k = 48$. Note the factor $(x + 3)$ tests the value $-3$ — the OPPOSITE sign to the one in the bracket.",
+          "explanation": "The factor theorem: $(x + 3)$ divides $p(x)$ exactly when $p(-3) = 0$. So $2(-3)^3 - 2(-3) + k = 0$, giving $-48 + k = 0$ and $k = 48$. Note the factor $(x + 3)$ tests the value $-3$ — the OPPOSITE sign to the one in the bracket.",
           "check": [
             "Eq(2*(-3)**3 + -2*(-3) + (48), 0)"
           ]
@@ -25733,7 +25733,7 @@
             "$-12$"
           ],
           "correctIndex": 2,
-          "explanation": "The factor theorem: $(x + 2)$ divides $p(x)$ exactly when $p(-2) = 0$. So $2(-2)^3 + -6(-2) + k = 0$, giving $-4 + k = 0$ and $k = 4$. Note the factor $(x + 2)$ tests the value $-2$ — the OPPOSITE sign to the one in the bracket.",
+          "explanation": "The factor theorem: $(x + 2)$ divides $p(x)$ exactly when $p(-2) = 0$. So $2(-2)^3 - 6(-2) + k = 0$, giving $-4 + k = 0$ and $k = 4$. Note the factor $(x + 2)$ tests the value $-2$ — the OPPOSITE sign to the one in the bracket.",
           "check": [
             "Eq(2*(-2)**3 + -6*(-2) + (4), 0)"
           ]
@@ -25748,7 +25748,7 @@
             "$12$"
           ],
           "correctIndex": 3,
-          "explanation": "The factor theorem: $(x + 2)$ divides $p(x)$ exactly when $p(-2) = 0$. So $2(-2)^3 + -2(-2) + k = 0$, giving $-12 + k = 0$ and $k = 12$. Note the factor $(x + 2)$ tests the value $-2$ — the OPPOSITE sign to the one in the bracket.",
+          "explanation": "The factor theorem: $(x + 2)$ divides $p(x)$ exactly when $p(-2) = 0$. So $2(-2)^3 - 2(-2) + k = 0$, giving $-12 + k = 0$ and $k = 12$. Note the factor $(x + 2)$ tests the value $-2$ — the OPPOSITE sign to the one in the bracket.",
           "check": [
             "Eq(2*(-2)**3 + -2*(-2) + (12), 0)"
           ]
@@ -27522,9 +27522,9 @@
           "statement": "Simplify $\\dfrac{2x}{3} \\cdot \\dfrac{1}{2x^2}$ for $x \\ne 0$.",
           "options": [
             "$\\dfrac{1}{3x}$",
-            "$\\dfrac{1x}{3}$",
+            "$\\dfrac{x}{3}$",
             "$\\dfrac{1}{3x^2}$",
-            "$\\dfrac{3}{1x}$"
+            "$\\dfrac{3}{x}$"
           ],
           "correctIndex": 0,
           "explanation": "Multiply straight across: $\\dfrac{2x \\cdot 1}{3 \\cdot 2x^2} = \\dfrac{2x}{6x^2}$. One power of $x$ cancels, leaving $\\dfrac{1}{3x}$ after dividing the numbers by $2$. The $x$ ends up DOWNSTAIRS because the denominator carried the higher power.",
@@ -27551,10 +27551,10 @@
           "id": "im3-mrt-v03",
           "statement": "Simplify $\\dfrac{2x}{3} \\cdot \\dfrac{1}{4x^2}$ for $x \\ne 0$.",
           "options": [
-            "$\\dfrac{1x}{6}$",
+            "$\\dfrac{x}{6}$",
             "$\\dfrac{1}{6x^2}$",
             "$\\dfrac{1}{6x}$",
-            "$\\dfrac{6}{1x}$"
+            "$\\dfrac{6}{x}$"
           ],
           "correctIndex": 2,
           "explanation": "Multiply straight across: $\\dfrac{2x \\cdot 1}{3 \\cdot 4x^2} = \\dfrac{2x}{12x^2}$. One power of $x$ cancels, leaving $\\dfrac{1}{6x}$ after dividing the numbers by $2$. The $x$ ends up DOWNSTAIRS because the denominator carried the higher power.",
@@ -27596,10 +27596,10 @@
           "id": "im3-mrt-v06",
           "statement": "Simplify $\\dfrac{2x}{3} \\cdot \\dfrac{2}{4x^2}$ for $x \\ne 0$.",
           "options": [
-            "$\\dfrac{1x}{3}$",
+            "$\\dfrac{x}{3}$",
             "$\\dfrac{1}{3x}$",
             "$\\dfrac{1}{3x^2}$",
-            "$\\dfrac{3}{1x}$"
+            "$\\dfrac{3}{x}$"
           ],
           "correctIndex": 1,
           "explanation": "Multiply straight across: $\\dfrac{2x \\cdot 2}{3 \\cdot 4x^2} = \\dfrac{4x}{12x^2}$. One power of $x$ cancels, leaving $\\dfrac{1}{3x}$ after dividing the numbers by $4$. The $x$ ends up DOWNSTAIRS because the denominator carried the higher power.",
@@ -27626,9 +27626,9 @@
           "id": "im3-mrt-v08",
           "statement": "Simplify $\\dfrac{2x}{3} \\cdot \\dfrac{3}{4x^2}$ for $x \\ne 0$.",
           "options": [
-            "$\\dfrac{1x}{2}$",
+            "$\\dfrac{x}{2}$",
             "$\\dfrac{1}{2x^2}$",
-            "$\\dfrac{2}{1x}$",
+            "$\\dfrac{2}{x}$",
             "$\\dfrac{1}{2x}$"
           ],
           "correctIndex": 3,
@@ -27642,9 +27642,9 @@
           "statement": "Simplify $\\dfrac{2x}{5} \\cdot \\dfrac{1}{2x^2}$ for $x \\ne 0$.",
           "options": [
             "$\\dfrac{1}{5x}$",
-            "$\\dfrac{1x}{5}$",
+            "$\\dfrac{x}{5}$",
             "$\\dfrac{1}{5x^2}$",
-            "$\\dfrac{5}{1x}$"
+            "$\\dfrac{5}{x}$"
           ],
           "correctIndex": 0,
           "explanation": "Multiply straight across: $\\dfrac{2x \\cdot 1}{5 \\cdot 2x^2} = \\dfrac{2x}{10x^2}$. One power of $x$ cancels, leaving $\\dfrac{1}{5x}$ after dividing the numbers by $2$. The $x$ ends up DOWNSTAIRS because the denominator carried the higher power.",
@@ -27671,10 +27671,10 @@
           "id": "im3-mrt-v11",
           "statement": "Simplify $\\dfrac{2x}{5} \\cdot \\dfrac{1}{4x^2}$ for $x \\ne 0$.",
           "options": [
-            "$\\dfrac{1x}{10}$",
+            "$\\dfrac{x}{10}$",
             "$\\dfrac{1}{10x^2}$",
             "$\\dfrac{1}{10x}$",
-            "$\\dfrac{10}{1x}$"
+            "$\\dfrac{10}{x}$"
           ],
           "correctIndex": 2,
           "explanation": "Multiply straight across: $\\dfrac{2x \\cdot 1}{5 \\cdot 4x^2} = \\dfrac{2x}{20x^2}$. One power of $x$ cancels, leaving $\\dfrac{1}{10x}$ after dividing the numbers by $2$. The $x$ ends up DOWNSTAIRS because the denominator carried the higher power.",
@@ -27716,10 +27716,10 @@
           "id": "im3-mrt-v14",
           "statement": "Simplify $\\dfrac{2x}{5} \\cdot \\dfrac{2}{4x^2}$ for $x \\ne 0$.",
           "options": [
-            "$\\dfrac{1x}{5}$",
+            "$\\dfrac{x}{5}$",
             "$\\dfrac{1}{5x}$",
             "$\\dfrac{1}{5x^2}$",
-            "$\\dfrac{5}{1x}$"
+            "$\\dfrac{5}{x}$"
           ],
           "correctIndex": 1,
           "explanation": "Multiply straight across: $\\dfrac{2x \\cdot 2}{5 \\cdot 4x^2} = \\dfrac{4x}{20x^2}$. One power of $x$ cancels, leaving $\\dfrac{1}{5x}$ after dividing the numbers by $4$. The $x$ ends up DOWNSTAIRS because the denominator carried the higher power.",
@@ -27776,10 +27776,10 @@
           "id": "im3-mrt-v18",
           "statement": "Simplify $\\dfrac{2x}{7} \\cdot \\dfrac{1}{2x^2}$ for $x \\ne 0$.",
           "options": [
-            "$\\dfrac{1x}{7}$",
+            "$\\dfrac{x}{7}$",
             "$\\dfrac{1}{7x}$",
             "$\\dfrac{1}{7x^2}$",
-            "$\\dfrac{7}{1x}$"
+            "$\\dfrac{7}{x}$"
           ],
           "correctIndex": 1,
           "explanation": "Multiply straight across: $\\dfrac{2x \\cdot 1}{7 \\cdot 2x^2} = \\dfrac{2x}{14x^2}$. One power of $x$ cancels, leaving $\\dfrac{1}{7x}$ after dividing the numbers by $2$. The $x$ ends up DOWNSTAIRS because the denominator carried the higher power.",
@@ -27806,9 +27806,9 @@
           "id": "im3-mrt-v20",
           "statement": "Simplify $\\dfrac{2x}{7} \\cdot \\dfrac{1}{4x^2}$ for $x \\ne 0$.",
           "options": [
-            "$\\dfrac{1x}{14}$",
+            "$\\dfrac{x}{14}$",
             "$\\dfrac{1}{14x^2}$",
-            "$\\dfrac{14}{1x}$",
+            "$\\dfrac{14}{x}$",
             "$\\dfrac{1}{14x}$"
           ],
           "correctIndex": 3,
@@ -27851,10 +27851,10 @@
           "id": "im3-mrt-v23",
           "statement": "Simplify $\\dfrac{2x}{7} \\cdot \\dfrac{2}{4x^2}$ for $x \\ne 0$.",
           "options": [
-            "$\\dfrac{1x}{7}$",
+            "$\\dfrac{x}{7}$",
             "$\\dfrac{1}{7x^2}$",
             "$\\dfrac{1}{7x}$",
-            "$\\dfrac{7}{1x}$"
+            "$\\dfrac{7}{x}$"
           ],
           "correctIndex": 2,
           "explanation": "Multiply straight across: $\\dfrac{2x \\cdot 2}{7 \\cdot 4x^2} = \\dfrac{4x}{28x^2}$. One power of $x$ cancels, leaving $\\dfrac{1}{7x}$ after dividing the numbers by $4$. The $x$ ends up DOWNSTAIRS because the denominator carried the higher power.",
@@ -27911,10 +27911,10 @@
           "id": "im3-mrt-v27",
           "statement": "Simplify $\\dfrac{2x}{8} \\cdot \\dfrac{1}{2x^2}$ for $x \\ne 0$.",
           "options": [
-            "$\\dfrac{1x}{8}$",
+            "$\\dfrac{x}{8}$",
             "$\\dfrac{1}{8x^2}$",
             "$\\dfrac{1}{8x}$",
-            "$\\dfrac{8}{1x}$"
+            "$\\dfrac{8}{x}$"
           ],
           "correctIndex": 2,
           "explanation": "Multiply straight across: $\\dfrac{2x \\cdot 1}{8 \\cdot 2x^2} = \\dfrac{2x}{16x^2}$. One power of $x$ cancels, leaving $\\dfrac{1}{8x}$ after dividing the numbers by $2$. The $x$ ends up DOWNSTAIRS because the denominator carried the higher power.",
@@ -27926,9 +27926,9 @@
           "id": "im3-mrt-v28",
           "statement": "Simplify $\\dfrac{2x}{8} \\cdot \\dfrac{1}{3x^2}$ for $x \\ne 0$.",
           "options": [
-            "$\\dfrac{1x}{12}$",
+            "$\\dfrac{x}{12}$",
             "$\\dfrac{1}{12x^2}$",
-            "$\\dfrac{12}{1x}$",
+            "$\\dfrac{12}{x}$",
             "$\\dfrac{1}{12x}$"
           ],
           "correctIndex": 3,
@@ -27942,9 +27942,9 @@
           "statement": "Simplify $\\dfrac{2x}{8} \\cdot \\dfrac{1}{4x^2}$ for $x \\ne 0$.",
           "options": [
             "$\\dfrac{1}{16x}$",
-            "$\\dfrac{1x}{16}$",
+            "$\\dfrac{x}{16}$",
             "$\\dfrac{1}{16x^2}$",
-            "$\\dfrac{16}{1x}$"
+            "$\\dfrac{16}{x}$"
           ],
           "correctIndex": 0,
           "explanation": "Multiply straight across: $\\dfrac{2x \\cdot 1}{8 \\cdot 4x^2} = \\dfrac{2x}{32x^2}$. One power of $x$ cancels, leaving $\\dfrac{1}{16x}$ after dividing the numbers by $2$. The $x$ ends up DOWNSTAIRS because the denominator carried the higher power.",
@@ -27956,10 +27956,10 @@
           "id": "im3-mrt-v30",
           "statement": "Simplify $\\dfrac{2x}{8} \\cdot \\dfrac{2}{2x^2}$ for $x \\ne 0$.",
           "options": [
-            "$\\dfrac{1x}{4}$",
+            "$\\dfrac{x}{4}$",
             "$\\dfrac{1}{4x}$",
             "$\\dfrac{1}{4x^2}$",
-            "$\\dfrac{4}{1x}$"
+            "$\\dfrac{4}{x}$"
           ],
           "correctIndex": 1,
           "explanation": "Multiply straight across: $\\dfrac{2x \\cdot 2}{8 \\cdot 2x^2} = \\dfrac{4x}{16x^2}$. One power of $x$ cancels, leaving $\\dfrac{1}{4x}$ after dividing the numbers by $4$. The $x$ ends up DOWNSTAIRS because the denominator carried the higher power.",
@@ -27971,10 +27971,10 @@
           "id": "im3-mrt-v31",
           "statement": "Simplify $\\dfrac{2x}{8} \\cdot \\dfrac{2}{3x^2}$ for $x \\ne 0$.",
           "options": [
-            "$\\dfrac{1x}{6}$",
+            "$\\dfrac{x}{6}$",
             "$\\dfrac{1}{6x^2}$",
             "$\\dfrac{1}{6x}$",
-            "$\\dfrac{6}{1x}$"
+            "$\\dfrac{6}{x}$"
           ],
           "correctIndex": 2,
           "explanation": "Multiply straight across: $\\dfrac{2x \\cdot 2}{8 \\cdot 3x^2} = \\dfrac{4x}{24x^2}$. One power of $x$ cancels, leaving $\\dfrac{1}{6x}$ after dividing the numbers by $4$. The $x$ ends up DOWNSTAIRS because the denominator carried the higher power.",
@@ -27986,9 +27986,9 @@
           "id": "im3-mrt-v32",
           "statement": "Simplify $\\dfrac{2x}{8} \\cdot \\dfrac{2}{4x^2}$ for $x \\ne 0$.",
           "options": [
-            "$\\dfrac{1x}{8}$",
+            "$\\dfrac{x}{8}$",
             "$\\dfrac{1}{8x^2}$",
-            "$\\dfrac{8}{1x}$",
+            "$\\dfrac{8}{x}$",
             "$\\dfrac{1}{8x}$"
           ],
           "correctIndex": 3,
@@ -28016,10 +28016,10 @@
           "id": "im3-mrt-v34",
           "statement": "Simplify $\\dfrac{2x}{8} \\cdot \\dfrac{3}{3x^2}$ for $x \\ne 0$.",
           "options": [
-            "$\\dfrac{1x}{4}$",
+            "$\\dfrac{x}{4}$",
             "$\\dfrac{1}{4x}$",
             "$\\dfrac{1}{4x^2}$",
-            "$\\dfrac{4}{1x}$"
+            "$\\dfrac{4}{x}$"
           ],
           "correctIndex": 1,
           "explanation": "Multiply straight across: $\\dfrac{2x \\cdot 3}{8 \\cdot 3x^2} = \\dfrac{6x}{24x^2}$. One power of $x$ cancels, leaving $\\dfrac{1}{4x}$ after dividing the numbers by $6$. The $x$ ends up DOWNSTAIRS because the denominator carried the higher power.",
@@ -28046,9 +28046,9 @@
           "id": "im3-mrt-v36",
           "statement": "Simplify $\\dfrac{2x}{9} \\cdot \\dfrac{1}{2x^2}$ for $x \\ne 0$.",
           "options": [
-            "$\\dfrac{1x}{9}$",
+            "$\\dfrac{x}{9}$",
             "$\\dfrac{1}{9x^2}$",
-            "$\\dfrac{9}{1x}$",
+            "$\\dfrac{9}{x}$",
             "$\\dfrac{1}{9x}$"
           ],
           "correctIndex": 3,
@@ -29772,7 +29772,7 @@
       "variants": [
         {
           "id": "im3-hza-v01",
-          "statement": "What is the horizontal asymptote of $f(x) = \\dfrac{2x^2 + 1}{1x^2 - 5}$?",
+          "statement": "What is the horizontal asymptote of $f(x) = \\dfrac{2x^2 + 1}{x^2 - 5}$?",
           "options": [
             "$y = 2$",
             "$y = 0$",
@@ -29787,7 +29787,7 @@
         },
         {
           "id": "im3-hza-v02",
-          "statement": "What is the horizontal asymptote of $f(x) = \\dfrac{2x + 1}{1x^2 - 5}$?",
+          "statement": "What is the horizontal asymptote of $f(x) = \\dfrac{2x + 1}{x^2 - 5}$?",
           "options": [
             "$y = 2$",
             "$y = 0$",
@@ -29892,7 +29892,7 @@
         },
         {
           "id": "im3-hza-v09",
-          "statement": "What is the horizontal asymptote of $f(x) = \\dfrac{3x^2 + 1}{1x^2 - 5}$?",
+          "statement": "What is the horizontal asymptote of $f(x) = \\dfrac{3x^2 + 1}{x^2 - 5}$?",
           "options": [
             "$y = 3$",
             "$y = 0$",
@@ -29907,7 +29907,7 @@
         },
         {
           "id": "im3-hza-v10",
-          "statement": "What is the horizontal asymptote of $f(x) = \\dfrac{3x + 1}{1x^2 - 5}$?",
+          "statement": "What is the horizontal asymptote of $f(x) = \\dfrac{3x + 1}{x^2 - 5}$?",
           "options": [
             "$y = 3$",
             "$y = 0$",
@@ -30012,7 +30012,7 @@
         },
         {
           "id": "im3-hza-v17",
-          "statement": "What is the horizontal asymptote of $f(x) = \\dfrac{4x^2 + 1}{1x^2 - 5}$?",
+          "statement": "What is the horizontal asymptote of $f(x) = \\dfrac{4x^2 + 1}{x^2 - 5}$?",
           "options": [
             "$y = 4$",
             "$y = 0$",
@@ -30027,7 +30027,7 @@
         },
         {
           "id": "im3-hza-v18",
-          "statement": "What is the horizontal asymptote of $f(x) = \\dfrac{4x + 1}{1x^2 - 5}$?",
+          "statement": "What is the horizontal asymptote of $f(x) = \\dfrac{4x + 1}{x^2 - 5}$?",
           "options": [
             "$y = 4$",
             "$y = 0$",
@@ -30132,7 +30132,7 @@
         },
         {
           "id": "im3-hza-v25",
-          "statement": "What is the horizontal asymptote of $f(x) = \\dfrac{5x^2 + 1}{1x^2 - 5}$?",
+          "statement": "What is the horizontal asymptote of $f(x) = \\dfrac{5x^2 + 1}{x^2 - 5}$?",
           "options": [
             "$y = 5$",
             "$y = 0$",
@@ -30147,7 +30147,7 @@
         },
         {
           "id": "im3-hza-v26",
-          "statement": "What is the horizontal asymptote of $f(x) = \\dfrac{5x + 1}{1x^2 - 5}$?",
+          "statement": "What is the horizontal asymptote of $f(x) = \\dfrac{5x + 1}{x^2 - 5}$?",
           "options": [
             "$y = 5$",
             "$y = 0$",
@@ -30282,7 +30282,7 @@
         },
         {
           "id": "im3-hza-v35",
-          "statement": "What is the horizontal asymptote of $f(x) = \\dfrac{6x^2 + 1}{1x^2 - 5}$?",
+          "statement": "What is the horizontal asymptote of $f(x) = \\dfrac{6x^2 + 1}{x^2 - 5}$?",
           "options": [
             "$y = 0$",
             "$y = \\frac{1}{6}$",
@@ -30297,7 +30297,7 @@
         },
         {
           "id": "im3-hza-v36",
-          "statement": "What is the horizontal asymptote of $f(x) = \\dfrac{6x + 1}{1x^2 - 5}$?",
+          "statement": "What is the horizontal asymptote of $f(x) = \\dfrac{6x + 1}{x^2 - 5}$?",
           "options": [
             "$y = 6$",
             "$y = \\frac{1}{6}$",
@@ -40536,7 +40536,7 @@
         },
         {
           "id": "im3-bnt-v03",
-          "statement": "In the expansion of $(x + 2)^{4}$, what is the coefficient of $x^{1}$?",
+          "statement": "In the expansion of $(x + 2)^{4}$, what is the coefficient of $x$?",
           "options": [
             "$4$",
             "$16$",
@@ -40584,7 +40584,7 @@
         },
         {
           "id": "im3-bnt-v06",
-          "statement": "In the expansion of $(x + 3)^{4}$, what is the coefficient of $x^{1}$?",
+          "statement": "In the expansion of $(x + 3)^{4}$, what is the coefficient of $x$?",
           "options": [
             "$4$",
             "$108$",
@@ -40632,7 +40632,7 @@
         },
         {
           "id": "im3-bnt-v09",
-          "statement": "In the expansion of $(x + 2)^{5}$, what is the coefficient of $x^{1}$?",
+          "statement": "In the expansion of $(x + 2)^{5}$, what is the coefficient of $x$?",
           "options": [
             "$80$",
             "$5$",
@@ -40696,7 +40696,7 @@
         },
         {
           "id": "im3-bnt-v13",
-          "statement": "In the expansion of $(x + 3)^{5}$, what is the coefficient of $x^{1}$?",
+          "statement": "In the expansion of $(x + 3)^{5}$, what is the coefficient of $x$?",
           "options": [
             "$405$",
             "$5$",
@@ -40776,7 +40776,7 @@
         },
         {
           "id": "im3-bnt-v18",
-          "statement": "In the expansion of $(x + 2)^{6}$, what is the coefficient of $x^{1}$?",
+          "statement": "In the expansion of $(x + 2)^{6}$, what is the coefficient of $x$?",
           "options": [
             "$6$",
             "$192$",
@@ -40856,7 +40856,7 @@
         },
         {
           "id": "im3-bnt-v23",
-          "statement": "In the expansion of $(x + 3)^{6}$, what is the coefficient of $x^{1}$?",
+          "statement": "In the expansion of $(x + 3)^{6}$, what is the coefficient of $x$?",
           "options": [
             "$6$",
             "$729$",
@@ -40952,7 +40952,7 @@
         },
         {
           "id": "im3-bnt-v29",
-          "statement": "In the expansion of $(x + 2)^{7}$, what is the coefficient of $x^{1}$?",
+          "statement": "In the expansion of $(x + 2)^{7}$, what is the coefficient of $x$?",
           "options": [
             "$448$",
             "$7$",
@@ -41032,7 +41032,7 @@
         },
         {
           "id": "im3-bnt-v34",
-          "statement": "In the expansion of $(x + 3)^{7}$, what is the coefficient of $x^{1}$?",
+          "statement": "In the expansion of $(x + 3)^{7}$, what is the coefficient of $x$?",
           "options": [
             "$7$",
             "$5103$",

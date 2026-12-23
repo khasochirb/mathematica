@@ -13,6 +13,7 @@ Verify:      npm run verify:bank
 import importlib.util
 import json
 import os
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PB_DIR = os.path.join(ROOT, "scripts", "pb")
@@ -87,6 +88,9 @@ HUB_BANKS = {"sat", "ib-sl", "ib-hl"}
 
 # Units rebuilt with tutoring (hints, step-by-step solutions, per-option
 # diagnoses); see components/bank/Tutor.tsx.
+sys.path.insert(0, PB_DIR)
+from tidy import tidy_variant  # noqa: E402
+
 TUTOR_BUILDERS = ["g8_linear_equations_tutor.py", "a2_radicals_tutor.py"]
 
 
@@ -144,6 +148,24 @@ def main():
     for script in TUTOR_BUILDERS:
         print(f"tutor unit: {script}")
         runpy.run_path(os.path.join(ROOT, "scripts", "pb", script), run_name="__main__")
+
+    # Typesetting tidy (x - -4, 2 \cdot -3, 1x^2, -1^2 meant as (-1)^2): one
+    # pass over every written topic, tutor units included, so no builder has
+    # to remember. The Mongolian tables get the same pass in
+    # scripts/i18n/mn_bank.py, which keeps the shared maths byte-equal.
+    n_tidied = 0
+    for slug, _ in SUBJECTS:
+        path = os.path.join(OUT, f"{slug}.json")
+        topic = json.load(open(path, encoding="utf-8"))
+        for f in topic["forms"]:
+            for v in f["variants"]:
+                n_tidied += tidy_variant(v, f["id"])
+                opts = v.get("options") or []
+                assert len(set(opts)) == len(opts), f"{f['id']}/{v['id']}: options collide after tidy: {opts}"
+        with open(path, "w") as fh:
+            json.dump(topic, fh, indent=2, ensure_ascii=False)
+            fh.write("\n")
+    print(f"tidy: {n_tidied} variants retypeset")
 
 
 if __name__ == "__main__":

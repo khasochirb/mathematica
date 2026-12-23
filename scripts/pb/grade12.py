@@ -1415,7 +1415,7 @@ def _g_critical_points():
                 "correct": r1,
                 # gave the minimum · averaged them · used the y-value
                 "dvals": [r2, Rational(r1 + r2, 2), r1 * r2],
-                "explanation": ("$f'$ is a upward parabola with roots $%d$ and $%d$, "
+                "explanation": ("$f'$ is an upward parabola with roots $%d$ and $%d$, "
                                 "so it is positive, then negative, then positive. "
                                 "The sign change from $+$ to $-$ happens at the "
                                 "SMALLER root $%d$, and that is the local maximum; "

@@ -3028,7 +3028,7 @@
             "$-16$"
           ],
           "correctIndex": 0,
-          "explanation": "Power rule: $f'(x) = 3 \\cdot -2 x^{2} = -6x^{2}$, so $f'(2) = -24$. Both moves matter — multiply by the old exponent AND lower it by one.",
+          "explanation": "Power rule: $f'(x) = 3 \\cdot (-2) x^{2} = -6x^{2}$, so $f'(2) = -24$. Both moves matter — multiply by the old exponent AND lower it by one.",
           "check": [
             "Eq(diff(-2*x**3, x).subs(x, 2), -24)"
           ]
@@ -3043,7 +3043,7 @@
             "$2$"
           ],
           "correctIndex": 1,
-          "explanation": "Power rule: $f'(x) = 3 \\cdot -2 x^{2} = -6x^{2}$, so $f'(-1) = -6$. Both moves matter — multiply by the old exponent AND lower it by one.",
+          "explanation": "Power rule: $f'(x) = 3 \\cdot (-2) x^{2} = -6x^{2}$, so $f'(-1) = -6$. Both moves matter — multiply by the old exponent AND lower it by one.",
           "check": [
             "Eq(diff(-2*x**3, x).subs(x, -1), -6)"
           ]
@@ -3058,7 +3058,7 @@
             "$16$"
           ],
           "correctIndex": 2,
-          "explanation": "Power rule: $f'(x) = 3 \\cdot -2 x^{2} = -6x^{2}$, so $f'(-2) = -24$. Both moves matter — multiply by the old exponent AND lower it by one.",
+          "explanation": "Power rule: $f'(x) = 3 \\cdot (-2) x^{2} = -6x^{2}$, so $f'(-2) = -24$. Both moves matter — multiply by the old exponent AND lower it by one.",
           "check": [
             "Eq(diff(-2*x**3, x).subs(x, -2), -24)"
           ]
@@ -3073,7 +3073,7 @@
             "$-64$"
           ],
           "correctIndex": 3,
-          "explanation": "Power rule: $f'(x) = 4 \\cdot -2 x^{3} = -8x^{3}$, so $f'(2) = -64$. Both moves matter — multiply by the old exponent AND lower it by one.",
+          "explanation": "Power rule: $f'(x) = 4 \\cdot (-2) x^{3} = -8x^{3}$, so $f'(2) = -64$. Both moves matter — multiply by the old exponent AND lower it by one.",
           "check": [
             "Eq(diff(-2*x**4, x).subs(x, 2), -64)"
           ]
@@ -3088,7 +3088,7 @@
             "$-2$"
           ],
           "correctIndex": 0,
-          "explanation": "Power rule: $f'(x) = 4 \\cdot -2 x^{3} = -8x^{3}$, so $f'(-1) = 8$. Both moves matter — multiply by the old exponent AND lower it by one.",
+          "explanation": "Power rule: $f'(x) = 4 \\cdot (-2) x^{3} = -8x^{3}$, so $f'(-1) = 8$. Both moves matter — multiply by the old exponent AND lower it by one.",
           "check": [
             "Eq(diff(-2*x**4, x).subs(x, -1), 8)"
           ]
@@ -3103,7 +3103,7 @@
             "$-32$"
           ],
           "correctIndex": 1,
-          "explanation": "Power rule: $f'(x) = 4 \\cdot -2 x^{3} = -8x^{3}$, so $f'(-2) = 64$. Both moves matter — multiply by the old exponent AND lower it by one.",
+          "explanation": "Power rule: $f'(x) = 4 \\cdot (-2) x^{3} = -8x^{3}$, so $f'(-2) = 64$. Both moves matter — multiply by the old exponent AND lower it by one.",
           "check": [
             "Eq(diff(-2*x**4, x).subs(x, -2), 64)"
           ]
@@ -3352,7 +3352,7 @@
             "$-16$"
           ],
           "correctIndex": 3,
-          "explanation": "Chain rule: $f'(x) = 2(2x - 2)^{1} \\cdot 2$ — the outer power TIMES the inner derivative. At $x = -1$: $2 \\cdot -4 \\cdot 2 = -16$. Dropping the inner factor $2$ gives $-8$.",
+          "explanation": "Chain rule: $f'(x) = 2(2x - 2)^{1} \\cdot 2$ — the outer power TIMES the inner derivative. At $x = -1$: $2 \\cdot (-4) \\cdot 2 = -16$. Dropping the inner factor $2$ gives $-8$.",
           "check": [
             "Eq(diff((2*x + (-2))**2, x).subs(x, -1), -16)"
           ]
@@ -3457,7 +3457,7 @@
             "$9$"
           ],
           "correctIndex": 2,
-          "explanation": "Chain rule: $f'(x) = 2(2x - 1)^{1} \\cdot 2$ — the outer power TIMES the inner derivative. At $x = -1$: $2 \\cdot -3 \\cdot 2 = -12$. Dropping the inner factor $2$ gives $-6$.",
+          "explanation": "Chain rule: $f'(x) = 2(2x - 1)^{1} \\cdot 2$ — the outer power TIMES the inner derivative. At $x = -1$: $2 \\cdot (-3) \\cdot 2 = -12$. Dropping the inner factor $2$ gives $-6$.",
           "check": [
             "Eq(diff((2*x + (-1))**2, x).subs(x, -1), -12)"
           ]
@@ -3517,7 +3517,7 @@
             "$4$"
           ],
           "correctIndex": 2,
-          "explanation": "Chain rule: $f'(x) = 2(3x + 1)^{1} \\cdot 3$ — the outer power TIMES the inner derivative. At $x = -1$: $2 \\cdot -2 \\cdot 3 = -12$. Dropping the inner factor $3$ gives $-4$.",
+          "explanation": "Chain rule: $f'(x) = 2(3x + 1)^{1} \\cdot 3$ — the outer power TIMES the inner derivative. At $x = -1$: $2 \\cdot (-2) \\cdot 3 = -12$. Dropping the inner factor $3$ gives $-4$.",
           "check": [
             "Eq(diff((3*x + (1))**2, x).subs(x, -1), -12)"
           ]
@@ -3592,7 +3592,7 @@
             "$-30$"
           ],
           "correctIndex": 3,
-          "explanation": "Chain rule: $f'(x) = 2(3x - 2)^{1} \\cdot 3$ — the outer power TIMES the inner derivative. At $x = -1$: $2 \\cdot -5 \\cdot 3 = -30$. Dropping the inner factor $3$ gives $-10$.",
+          "explanation": "Chain rule: $f'(x) = 2(3x - 2)^{1} \\cdot 3$ — the outer power TIMES the inner derivative. At $x = -1$: $2 \\cdot (-5) \\cdot 3 = -30$. Dropping the inner factor $3$ gives $-10$.",
           "check": [
             "Eq(diff((3*x + (-2))**2, x).subs(x, -1), -30)"
           ]
@@ -3727,7 +3727,7 @@
             "$16$"
           ],
           "correctIndex": 0,
-          "explanation": "Chain rule: $f'(x) = 2(3x - 1)^{1} \\cdot 3$ — the outer power TIMES the inner derivative. At $x = -1$: $2 \\cdot -4 \\cdot 3 = -24$. Dropping the inner factor $3$ gives $-8$.",
+          "explanation": "Chain rule: $f'(x) = 2(3x - 1)^{1} \\cdot 3$ — the outer power TIMES the inner derivative. At $x = -1$: $2 \\cdot (-4) \\cdot 3 = -24$. Dropping the inner factor $3$ gives $-8$.",
           "check": [
             "Eq(diff((3*x + (-1))**2, x).subs(x, -1), -24)"
           ]
@@ -3787,7 +3787,7 @@
             "$1$"
           ],
           "correctIndex": 0,
-          "explanation": "Chain rule: $f'(x) = 2(-2x + 1)^{1} \\cdot -2$ — the outer power TIMES the inner derivative. At $x = 1$: $2 \\cdot -1 \\cdot -2 = 4$. Dropping the inner factor $-2$ gives $-2$.",
+          "explanation": "Chain rule: $f'(x) = 2(-2x + 1)^{1} \\cdot (-2)$ — the outer power TIMES the inner derivative. At $x = 1$: $2 \\cdot (-1) \\cdot (-2) = 4$. Dropping the inner factor $-2$ gives $-2$.",
           "check": [
             "Eq(diff((-2*x + (1))**2, x).subs(x, 1), 4)"
           ]
@@ -3802,7 +3802,7 @@
             "$9$"
           ],
           "correctIndex": 1,
-          "explanation": "Chain rule: $f'(x) = 2(-2x + 1)^{1} \\cdot -2$ — the outer power TIMES the inner derivative. At $x = 2$: $2 \\cdot -3 \\cdot -2 = 12$. Dropping the inner factor $-2$ gives $-6$.",
+          "explanation": "Chain rule: $f'(x) = 2(-2x + 1)^{1} \\cdot (-2)$ — the outer power TIMES the inner derivative. At $x = 2$: $2 \\cdot (-3) \\cdot (-2) = 12$. Dropping the inner factor $-2$ gives $-6$.",
           "check": [
             "Eq(diff((-2*x + (1))**2, x).subs(x, 2), 12)"
           ]
@@ -3817,7 +3817,7 @@
             "$9$"
           ],
           "correctIndex": 2,
-          "explanation": "Chain rule: $f'(x) = 2(-2x + 1)^{1} \\cdot -2$ — the outer power TIMES the inner derivative. At $x = -1$: $2 \\cdot 3 \\cdot -2 = -12$. Dropping the inner factor $-2$ gives $6$.",
+          "explanation": "Chain rule: $f'(x) = 2(-2x + 1)^{1} \\cdot (-2)$ — the outer power TIMES the inner derivative. At $x = -1$: $2 \\cdot 3 \\cdot (-2) = -12$. Dropping the inner factor $-2$ gives $6$.",
           "check": [
             "Eq(diff((-2*x + (1))**2, x).subs(x, -1), -12)"
           ]
@@ -3832,7 +3832,7 @@
             "$-54$"
           ],
           "correctIndex": 3,
-          "explanation": "Chain rule: $f'(x) = 3(-2x + 1)^{2} \\cdot -2$ — the outer power TIMES the inner derivative. At $x = 2$: $3 \\cdot 9 \\cdot -2 = -54$. Dropping the inner factor $-2$ gives $27$.",
+          "explanation": "Chain rule: $f'(x) = 3(-2x + 1)^{2} \\cdot (-2)$ — the outer power TIMES the inner derivative. At $x = 2$: $3 \\cdot 9 \\cdot (-2) = -54$. Dropping the inner factor $-2$ gives $27$.",
           "check": [
             "Eq(diff((-2*x + (1))**3, x).subs(x, 2), -54)"
           ]
@@ -5926,13 +5926,13 @@
           "id": "G12-IG1-v01",
           "statement": "Find $\\displaystyle\\int 3x^2\\,dx$.",
           "options": [
-            "$1x^3 + C$",
-            "$6x^1 + C$",
+            "$x^3 + C$",
+            "$6x + C$",
             "$3x^3 + C$",
-            "$1x^2 + C$"
+            "$x^2 + C$"
           ],
           "correctIndex": 0,
-          "explanation": "Raise the power, divide by the new power: $\\dfrac{3}{3}x^{3} + C = 1x^{3} + C$. Check by differentiating — it must give back $3x^2$.",
+          "explanation": "Raise the power, divide by the new power: $\\dfrac{3}{3}x^{3} + C = x^{3} + C$. Check by differentiating — it must give back $3x^2$.",
           "check": [
             "Eq(diff(1*x**3, x), 3*x**2)",
             "Eq(integrate(3*x**2, x), 1*x**3)"
@@ -5942,7 +5942,7 @@
           "id": "G12-IG1-v02",
           "statement": "Find $\\displaystyle\\int 6x^2\\,dx$.",
           "options": [
-            "$12x^1 + C$",
+            "$12x + C$",
             "$2x^3 + C$",
             "$6x^3 + C$",
             "$2x^2 + C$"
@@ -5958,7 +5958,7 @@
           "id": "G12-IG1-v03",
           "statement": "Find $\\displaystyle\\int 9x^2\\,dx$.",
           "options": [
-            "$18x^1 + C$",
+            "$18x + C$",
             "$9x^3 + C$",
             "$3x^3 + C$",
             "$3x^2 + C$"
@@ -5974,7 +5974,7 @@
           "id": "G12-IG1-v04",
           "statement": "Find $\\displaystyle\\int 12x^2\\,dx$.",
           "options": [
-            "$24x^1 + C$",
+            "$24x + C$",
             "$12x^3 + C$",
             "$4x^2 + C$",
             "$4x^3 + C$"
@@ -5991,7 +5991,7 @@
           "statement": "Find $\\displaystyle\\int 15x^2\\,dx$.",
           "options": [
             "$5x^3 + C$",
-            "$30x^1 + C$",
+            "$30x + C$",
             "$15x^3 + C$",
             "$5x^2 + C$"
           ],
@@ -6006,7 +6006,7 @@
           "id": "G12-IG1-v06",
           "statement": "Find $\\displaystyle\\int 18x^2\\,dx$.",
           "options": [
-            "$36x^1 + C$",
+            "$36x + C$",
             "$6x^3 + C$",
             "$18x^3 + C$",
             "$6x^2 + C$"
@@ -6022,7 +6022,7 @@
           "id": "G12-IG1-v07",
           "statement": "Find $\\displaystyle\\int 21x^2\\,dx$.",
           "options": [
-            "$42x^1 + C$",
+            "$42x + C$",
             "$21x^3 + C$",
             "$7x^3 + C$",
             "$7x^2 + C$"
@@ -6038,7 +6038,7 @@
           "id": "G12-IG1-v08",
           "statement": "Find $\\displaystyle\\int 24x^2\\,dx$.",
           "options": [
-            "$48x^1 + C$",
+            "$48x + C$",
             "$24x^3 + C$",
             "$8x^2 + C$",
             "$8x^3 + C$"
@@ -6054,13 +6054,13 @@
           "id": "G12-IG1-v09",
           "statement": "Find $\\displaystyle\\int 4x^3\\,dx$.",
           "options": [
-            "$1x^4 + C$",
+            "$x^4 + C$",
             "$12x^2 + C$",
             "$4x^4 + C$",
-            "$1x^3 + C$"
+            "$x^3 + C$"
           ],
           "correctIndex": 0,
-          "explanation": "Raise the power, divide by the new power: $\\dfrac{4}{4}x^{4} + C = 1x^{4} + C$. Check by differentiating — it must give back $4x^3$.",
+          "explanation": "Raise the power, divide by the new power: $\\dfrac{4}{4}x^{4} + C = x^{4} + C$. Check by differentiating — it must give back $4x^3$.",
           "check": [
             "Eq(diff(1*x**4, x), 4*x**3)",
             "Eq(integrate(4*x**3, x), 1*x**4)"
@@ -6182,13 +6182,13 @@
           "id": "G12-IG1-v17",
           "statement": "Find $\\displaystyle\\int 5x^4\\,dx$.",
           "options": [
-            "$1x^5 + C$",
+            "$x^5 + C$",
             "$20x^3 + C$",
             "$5x^5 + C$",
-            "$1x^4 + C$"
+            "$x^4 + C$"
           ],
           "correctIndex": 0,
-          "explanation": "Raise the power, divide by the new power: $\\dfrac{5}{5}x^{5} + C = 1x^{5} + C$. Check by differentiating — it must give back $5x^4$.",
+          "explanation": "Raise the power, divide by the new power: $\\dfrac{5}{5}x^{5} + C = x^{5} + C$. Check by differentiating — it must give back $5x^4$.",
           "check": [
             "Eq(diff(1*x**5, x), 5*x**4)",
             "Eq(integrate(5*x**4, x), 1*x**5)"
@@ -6325,7 +6325,7 @@
             "$5$"
           ],
           "correctIndex": 0,
-          "explanation": "An antiderivative is $x^2 + 1x$; evaluate at both limits: $(4 + 2) - (1 + 1) = 4$. Subtracting the lower limit's value is half the Fundamental Theorem — forgetting it gives $6$.",
+          "explanation": "An antiderivative is $x^2 + x$; evaluate at both limits: $(4 + 2) - (1 + 1) = 4$. Subtracting the lower limit's value is half the Fundamental Theorem — forgetting it gives $6$.",
           "check": [
             "Eq(integrate(2*x + (1), (x, 1, 2)), 4)"
           ]
@@ -6430,7 +6430,7 @@
             "$10$"
           ],
           "correctIndex": 3,
-          "explanation": "An antiderivative is $x^2 + 1x$; evaluate at both limits: $(9 + 3) - (1 + 1) = 10$. Subtracting the lower limit's value is half the Fundamental Theorem — forgetting it gives $12$.",
+          "explanation": "An antiderivative is $x^2 + x$; evaluate at both limits: $(9 + 3) - (1 + 1) = 10$. Subtracting the lower limit's value is half the Fundamental Theorem — forgetting it gives $12$.",
           "check": [
             "Eq(integrate(2*x + (1), (x, 1, 3)), 10)"
           ]
@@ -6505,7 +6505,7 @@
             "$27$"
           ],
           "correctIndex": 0,
-          "explanation": "An antiderivative is $x^2 + 1x$; evaluate at both limits: $(16 + 4) - (1 + 1) = 18$. Subtracting the lower limit's value is half the Fundamental Theorem — forgetting it gives $20$.",
+          "explanation": "An antiderivative is $x^2 + x$; evaluate at both limits: $(16 + 4) - (1 + 1) = 18$. Subtracting the lower limit's value is half the Fundamental Theorem — forgetting it gives $20$.",
           "check": [
             "Eq(integrate(2*x + (1), (x, 1, 4)), 18)"
           ]
@@ -6595,7 +6595,7 @@
             "$44$"
           ],
           "correctIndex": 2,
-          "explanation": "An antiderivative is $x^2 + 1x$; evaluate at both limits: $(25 + 5) - (1 + 1) = 28$. Subtracting the lower limit's value is half the Fundamental Theorem — forgetting it gives $30$.",
+          "explanation": "An antiderivative is $x^2 + x$; evaluate at both limits: $(25 + 5) - (1 + 1) = 28$. Subtracting the lower limit's value is half the Fundamental Theorem — forgetting it gives $30$.",
           "check": [
             "Eq(integrate(2*x + (1), (x, 1, 5)), 28)"
           ]
@@ -6700,7 +6700,7 @@
             "$65$"
           ],
           "correctIndex": 1,
-          "explanation": "An antiderivative is $x^2 + 1x$; evaluate at both limits: $(36 + 6) - (1 + 1) = 40$. Subtracting the lower limit's value is half the Fundamental Theorem — forgetting it gives $42$.",
+          "explanation": "An antiderivative is $x^2 + x$; evaluate at both limits: $(36 + 6) - (1 + 1) = 40$. Subtracting the lower limit's value is half the Fundamental Theorem — forgetting it gives $42$.",
           "check": [
             "Eq(integrate(2*x + (1), (x, 1, 6)), 40)"
           ]
@@ -6814,7 +6814,7 @@
             "$7$"
           ],
           "correctIndex": 0,
-          "explanation": "Distance is the integral of speed: $\\displaystyle\\int_0^{2} (2t + 3)\\,dt = \\left[1t^2 + 3t\\right]_0^{2} = 10$ m. Final-speed-times-time ($14$) pretends the speed never changed.",
+          "explanation": "Distance is the integral of speed: $\\displaystyle\\int_0^{2} (2t + 3)\\,dt = \\left[t^2 + 3t\\right]_0^{2} = 10$ m. Final-speed-times-time ($14$) pretends the speed never changed.",
           "check": [
             "Eq(integrate(2*t + 3, (t, 0, 2)), 10)"
           ]
@@ -6829,7 +6829,7 @@
             "$11$"
           ],
           "correctIndex": 1,
-          "explanation": "Distance is the integral of speed: $\\displaystyle\\int_0^{4} (2t + 3)\\,dt = \\left[1t^2 + 3t\\right]_0^{4} = 28$ m. Final-speed-times-time ($44$) pretends the speed never changed.",
+          "explanation": "Distance is the integral of speed: $\\displaystyle\\int_0^{4} (2t + 3)\\,dt = \\left[t^2 + 3t\\right]_0^{4} = 28$ m. Final-speed-times-time ($44$) pretends the speed never changed.",
           "check": [
             "Eq(integrate(2*t + 3, (t, 0, 4)), 28)"
           ]
@@ -6844,7 +6844,7 @@
             "$13$"
           ],
           "correctIndex": 2,
-          "explanation": "Distance is the integral of speed: $\\displaystyle\\int_0^{5} (2t + 3)\\,dt = \\left[1t^2 + 3t\\right]_0^{5} = 40$ m. Final-speed-times-time ($65$) pretends the speed never changed.",
+          "explanation": "Distance is the integral of speed: $\\displaystyle\\int_0^{5} (2t + 3)\\,dt = \\left[t^2 + 3t\\right]_0^{5} = 40$ m. Final-speed-times-time ($65$) pretends the speed never changed.",
           "check": [
             "Eq(integrate(2*t + 3, (t, 0, 5)), 40)"
           ]
@@ -6859,7 +6859,7 @@
             "$14$"
           ],
           "correctIndex": 3,
-          "explanation": "Distance is the integral of speed: $\\displaystyle\\int_0^{2} (2t + 5)\\,dt = \\left[1t^2 + 5t\\right]_0^{2} = 14$ m. Final-speed-times-time ($18$) pretends the speed never changed.",
+          "explanation": "Distance is the integral of speed: $\\displaystyle\\int_0^{2} (2t + 5)\\,dt = \\left[t^2 + 5t\\right]_0^{2} = 14$ m. Final-speed-times-time ($18$) pretends the speed never changed.",
           "check": [
             "Eq(integrate(2*t + 5, (t, 0, 2)), 14)"
           ]
@@ -6874,7 +6874,7 @@
             "$11$"
           ],
           "correctIndex": 0,
-          "explanation": "Distance is the integral of speed: $\\displaystyle\\int_0^{3} (2t + 5)\\,dt = \\left[1t^2 + 5t\\right]_0^{3} = 24$ m. Final-speed-times-time ($33$) pretends the speed never changed.",
+          "explanation": "Distance is the integral of speed: $\\displaystyle\\int_0^{3} (2t + 5)\\,dt = \\left[t^2 + 5t\\right]_0^{3} = 24$ m. Final-speed-times-time ($33$) pretends the speed never changed.",
           "check": [
             "Eq(integrate(2*t + 5, (t, 0, 3)), 24)"
           ]
@@ -6889,7 +6889,7 @@
             "$13$"
           ],
           "correctIndex": 1,
-          "explanation": "Distance is the integral of speed: $\\displaystyle\\int_0^{4} (2t + 5)\\,dt = \\left[1t^2 + 5t\\right]_0^{4} = 36$ m. Final-speed-times-time ($52$) pretends the speed never changed.",
+          "explanation": "Distance is the integral of speed: $\\displaystyle\\int_0^{4} (2t + 5)\\,dt = \\left[t^2 + 5t\\right]_0^{4} = 36$ m. Final-speed-times-time ($52$) pretends the speed never changed.",
           "check": [
             "Eq(integrate(2*t + 5, (t, 0, 4)), 36)"
           ]
@@ -6904,7 +6904,7 @@
             "$15$"
           ],
           "correctIndex": 2,
-          "explanation": "Distance is the integral of speed: $\\displaystyle\\int_0^{5} (2t + 5)\\,dt = \\left[1t^2 + 5t\\right]_0^{5} = 50$ m. Final-speed-times-time ($75$) pretends the speed never changed.",
+          "explanation": "Distance is the integral of speed: $\\displaystyle\\int_0^{5} (2t + 5)\\,dt = \\left[t^2 + 5t\\right]_0^{5} = 50$ m. Final-speed-times-time ($75$) pretends the speed never changed.",
           "check": [
             "Eq(integrate(2*t + 5, (t, 0, 5)), 50)"
           ]
@@ -6919,7 +6919,7 @@
             "$6$"
           ],
           "correctIndex": 3,
-          "explanation": "Distance is the integral of speed: $\\displaystyle\\int_0^{2} (2t + 1)\\,dt = \\left[1t^2 + 1t\\right]_0^{2} = 6$ m. Final-speed-times-time ($10$) pretends the speed never changed.",
+          "explanation": "Distance is the integral of speed: $\\displaystyle\\int_0^{2} (2t + 1)\\,dt = \\left[t^2 + t\\right]_0^{2} = 6$ m. Final-speed-times-time ($10$) pretends the speed never changed.",
           "check": [
             "Eq(integrate(2*t + 1, (t, 0, 2)), 6)"
           ]
@@ -6934,7 +6934,7 @@
             "$7$"
           ],
           "correctIndex": 0,
-          "explanation": "Distance is the integral of speed: $\\displaystyle\\int_0^{3} (2t + 1)\\,dt = \\left[1t^2 + 1t\\right]_0^{3} = 12$ m. Final-speed-times-time ($21$) pretends the speed never changed.",
+          "explanation": "Distance is the integral of speed: $\\displaystyle\\int_0^{3} (2t + 1)\\,dt = \\left[t^2 + t\\right]_0^{3} = 12$ m. Final-speed-times-time ($21$) pretends the speed never changed.",
           "check": [
             "Eq(integrate(2*t + 1, (t, 0, 3)), 12)"
           ]
@@ -6949,7 +6949,7 @@
             "$9$"
           ],
           "correctIndex": 1,
-          "explanation": "Distance is the integral of speed: $\\displaystyle\\int_0^{4} (2t + 1)\\,dt = \\left[1t^2 + 1t\\right]_0^{4} = 20$ m. Final-speed-times-time ($36$) pretends the speed never changed.",
+          "explanation": "Distance is the integral of speed: $\\displaystyle\\int_0^{4} (2t + 1)\\,dt = \\left[t^2 + t\\right]_0^{4} = 20$ m. Final-speed-times-time ($36$) pretends the speed never changed.",
           "check": [
             "Eq(integrate(2*t + 1, (t, 0, 4)), 20)"
           ]
@@ -6964,7 +6964,7 @@
             "$11$"
           ],
           "correctIndex": 2,
-          "explanation": "Distance is the integral of speed: $\\displaystyle\\int_0^{5} (2t + 1)\\,dt = \\left[1t^2 + 1t\\right]_0^{5} = 30$ m. Final-speed-times-time ($55$) pretends the speed never changed.",
+          "explanation": "Distance is the integral of speed: $\\displaystyle\\int_0^{5} (2t + 1)\\,dt = \\left[t^2 + t\\right]_0^{5} = 30$ m. Final-speed-times-time ($55$) pretends the speed never changed.",
           "check": [
             "Eq(integrate(2*t + 1, (t, 0, 5)), 30)"
           ]
@@ -6979,7 +6979,7 @@
             "$20$"
           ],
           "correctIndex": 3,
-          "explanation": "Distance is the integral of speed: $\\displaystyle\\int_0^{2} (2t + 8)\\,dt = \\left[1t^2 + 8t\\right]_0^{2} = 20$ m. Final-speed-times-time ($24$) pretends the speed never changed.",
+          "explanation": "Distance is the integral of speed: $\\displaystyle\\int_0^{2} (2t + 8)\\,dt = \\left[t^2 + 8t\\right]_0^{2} = 20$ m. Final-speed-times-time ($24$) pretends the speed never changed.",
           "check": [
             "Eq(integrate(2*t + 8, (t, 0, 2)), 20)"
           ]
@@ -6994,7 +6994,7 @@
             "$14$"
           ],
           "correctIndex": 0,
-          "explanation": "Distance is the integral of speed: $\\displaystyle\\int_0^{3} (2t + 8)\\,dt = \\left[1t^2 + 8t\\right]_0^{3} = 33$ m. Final-speed-times-time ($42$) pretends the speed never changed.",
+          "explanation": "Distance is the integral of speed: $\\displaystyle\\int_0^{3} (2t + 8)\\,dt = \\left[t^2 + 8t\\right]_0^{3} = 33$ m. Final-speed-times-time ($42$) pretends the speed never changed.",
           "check": [
             "Eq(integrate(2*t + 8, (t, 0, 3)), 33)"
           ]
@@ -7009,7 +7009,7 @@
             "$16$"
           ],
           "correctIndex": 1,
-          "explanation": "Distance is the integral of speed: $\\displaystyle\\int_0^{4} (2t + 8)\\,dt = \\left[1t^2 + 8t\\right]_0^{4} = 48$ m. Final-speed-times-time ($64$) pretends the speed never changed.",
+          "explanation": "Distance is the integral of speed: $\\displaystyle\\int_0^{4} (2t + 8)\\,dt = \\left[t^2 + 8t\\right]_0^{4} = 48$ m. Final-speed-times-time ($64$) pretends the speed never changed.",
           "check": [
             "Eq(integrate(2*t + 8, (t, 0, 4)), 48)"
           ]
@@ -7024,7 +7024,7 @@
             "$18$"
           ],
           "correctIndex": 2,
-          "explanation": "Distance is the integral of speed: $\\displaystyle\\int_0^{5} (2t + 8)\\,dt = \\left[1t^2 + 8t\\right]_0^{5} = 65$ m. Final-speed-times-time ($90$) pretends the speed never changed.",
+          "explanation": "Distance is the integral of speed: $\\displaystyle\\int_0^{5} (2t + 8)\\,dt = \\left[t^2 + 8t\\right]_0^{5} = 65$ m. Final-speed-times-time ($90$) pretends the speed never changed.",
           "check": [
             "Eq(integrate(2*t + 8, (t, 0, 5)), 65)"
           ]
@@ -7144,7 +7144,7 @@
             "$9$"
           ],
           "correctIndex": 2,
-          "explanation": "Distance is the integral of speed: $\\displaystyle\\int_0^{2} (4t + 1)\\,dt = \\left[2t^2 + 1t\\right]_0^{2} = 10$ m. Final-speed-times-time ($18$) pretends the speed never changed.",
+          "explanation": "Distance is the integral of speed: $\\displaystyle\\int_0^{2} (4t + 1)\\,dt = \\left[2t^2 + t\\right]_0^{2} = 10$ m. Final-speed-times-time ($18$) pretends the speed never changed.",
           "check": [
             "Eq(integrate(4*t + 1, (t, 0, 2)), 10)"
           ]
@@ -7159,7 +7159,7 @@
             "$21$"
           ],
           "correctIndex": 3,
-          "explanation": "Distance is the integral of speed: $\\displaystyle\\int_0^{3} (4t + 1)\\,dt = \\left[2t^2 + 1t\\right]_0^{3} = 21$ m. Final-speed-times-time ($39$) pretends the speed never changed.",
+          "explanation": "Distance is the integral of speed: $\\displaystyle\\int_0^{3} (4t + 1)\\,dt = \\left[2t^2 + t\\right]_0^{3} = 21$ m. Final-speed-times-time ($39$) pretends the speed never changed.",
           "check": [
             "Eq(integrate(4*t + 1, (t, 0, 3)), 21)"
           ]
@@ -7174,7 +7174,7 @@
             "$17$"
           ],
           "correctIndex": 0,
-          "explanation": "Distance is the integral of speed: $\\displaystyle\\int_0^{4} (4t + 1)\\,dt = \\left[2t^2 + 1t\\right]_0^{4} = 36$ m. Final-speed-times-time ($68$) pretends the speed never changed.",
+          "explanation": "Distance is the integral of speed: $\\displaystyle\\int_0^{4} (4t + 1)\\,dt = \\left[2t^2 + t\\right]_0^{4} = 36$ m. Final-speed-times-time ($68$) pretends the speed never changed.",
           "check": [
             "Eq(integrate(4*t + 1, (t, 0, 4)), 36)"
           ]
@@ -7189,7 +7189,7 @@
             "$21$"
           ],
           "correctIndex": 1,
-          "explanation": "Distance is the integral of speed: $\\displaystyle\\int_0^{5} (4t + 1)\\,dt = \\left[2t^2 + 1t\\right]_0^{5} = 55$ m. Final-speed-times-time ($105$) pretends the speed never changed.",
+          "explanation": "Distance is the integral of speed: $\\displaystyle\\int_0^{5} (4t + 1)\\,dt = \\left[2t^2 + t\\right]_0^{5} = 55$ m. Final-speed-times-time ($105$) pretends the speed never changed.",
           "check": [
             "Eq(integrate(4*t + 1, (t, 0, 5)), 55)"
           ]
@@ -7963,7 +7963,7 @@
             "$4$"
           ],
           "correctIndex": 1,
-          "explanation": "Magnitude is the hypotenuse: $\\sqrt{-3^2 + 4^2} = \\sqrt{25} = 5$ km. Walking $7$ km of path is not being $7$ km from the start — displacement cuts the corner.",
+          "explanation": "Magnitude is the hypotenuse: $\\sqrt{(-3)^2 + 4^2} = \\sqrt{25} = 5$ km. Walking $7$ km of path is not being $7$ km from the start — displacement cuts the corner.",
           "check": [
             "Eq(sqrt((-3)**2 + (4)**2), 5)"
           ]
@@ -7978,7 +7978,7 @@
             "$4$"
           ],
           "correctIndex": 2,
-          "explanation": "Magnitude is the hypotenuse: $\\sqrt{3^2 + -4^2} = \\sqrt{25} = 5$ km. Walking $7$ km of path is not being $7$ km from the start — displacement cuts the corner.",
+          "explanation": "Magnitude is the hypotenuse: $\\sqrt{3^2 + (-4)^2} = \\sqrt{25} = 5$ km. Walking $7$ km of path is not being $7$ km from the start — displacement cuts the corner.",
           "check": [
             "Eq(sqrt((3)**2 + (-4)**2), 5)"
           ]
@@ -8008,7 +8008,7 @@
             "$8$"
           ],
           "correctIndex": 0,
-          "explanation": "Magnitude is the hypotenuse: $\\sqrt{-6^2 + 8^2} = \\sqrt{100} = 10$ km. Walking $14$ km of path is not being $14$ km from the start — displacement cuts the corner.",
+          "explanation": "Magnitude is the hypotenuse: $\\sqrt{(-6)^2 + 8^2} = \\sqrt{100} = 10$ km. Walking $14$ km of path is not being $14$ km from the start — displacement cuts the corner.",
           "check": [
             "Eq(sqrt((-6)**2 + (8)**2), 10)"
           ]
@@ -8023,7 +8023,7 @@
             "$8$"
           ],
           "correctIndex": 1,
-          "explanation": "Magnitude is the hypotenuse: $\\sqrt{6^2 + -8^2} = \\sqrt{100} = 10$ km. Walking $14$ km of path is not being $14$ km from the start — displacement cuts the corner.",
+          "explanation": "Magnitude is the hypotenuse: $\\sqrt{6^2 + (-8)^2} = \\sqrt{100} = 10$ km. Walking $14$ km of path is not being $14$ km from the start — displacement cuts the corner.",
           "check": [
             "Eq(sqrt((6)**2 + (-8)**2), 10)"
           ]
@@ -8053,7 +8053,7 @@
             "$13$"
           ],
           "correctIndex": 3,
-          "explanation": "Magnitude is the hypotenuse: $\\sqrt{-5^2 + 12^2} = \\sqrt{169} = 13$ km. Walking $17$ km of path is not being $17$ km from the start — displacement cuts the corner.",
+          "explanation": "Magnitude is the hypotenuse: $\\sqrt{(-5)^2 + 12^2} = \\sqrt{169} = 13$ km. Walking $17$ km of path is not being $17$ km from the start — displacement cuts the corner.",
           "check": [
             "Eq(sqrt((-5)**2 + (12)**2), 13)"
           ]
@@ -8068,7 +8068,7 @@
             "$12$"
           ],
           "correctIndex": 0,
-          "explanation": "Magnitude is the hypotenuse: $\\sqrt{5^2 + -12^2} = \\sqrt{169} = 13$ km. Walking $17$ km of path is not being $17$ km from the start — displacement cuts the corner.",
+          "explanation": "Magnitude is the hypotenuse: $\\sqrt{5^2 + (-12)^2} = \\sqrt{169} = 13$ km. Walking $17$ km of path is not being $17$ km from the start — displacement cuts the corner.",
           "check": [
             "Eq(sqrt((5)**2 + (-12)**2), 13)"
           ]
@@ -8098,7 +8098,7 @@
             "$15$"
           ],
           "correctIndex": 2,
-          "explanation": "Magnitude is the hypotenuse: $\\sqrt{-8^2 + 15^2} = \\sqrt{289} = 17$ km. Walking $23$ km of path is not being $23$ km from the start — displacement cuts the corner.",
+          "explanation": "Magnitude is the hypotenuse: $\\sqrt{(-8)^2 + 15^2} = \\sqrt{289} = 17$ km. Walking $23$ km of path is not being $23$ km from the start — displacement cuts the corner.",
           "check": [
             "Eq(sqrt((-8)**2 + (15)**2), 17)"
           ]
@@ -8113,7 +8113,7 @@
             "$17$"
           ],
           "correctIndex": 3,
-          "explanation": "Magnitude is the hypotenuse: $\\sqrt{8^2 + -15^2} = \\sqrt{289} = 17$ km. Walking $23$ km of path is not being $23$ km from the start — displacement cuts the corner.",
+          "explanation": "Magnitude is the hypotenuse: $\\sqrt{8^2 + (-15)^2} = \\sqrt{289} = 17$ km. Walking $23$ km of path is not being $23$ km from the start — displacement cuts the corner.",
           "check": [
             "Eq(sqrt((8)**2 + (-15)**2), 17)"
           ]
@@ -8143,7 +8143,7 @@
             "$12$"
           ],
           "correctIndex": 1,
-          "explanation": "Magnitude is the hypotenuse: $\\sqrt{-9^2 + 12^2} = \\sqrt{225} = 15$ km. Walking $21$ km of path is not being $21$ km from the start — displacement cuts the corner.",
+          "explanation": "Magnitude is the hypotenuse: $\\sqrt{(-9)^2 + 12^2} = \\sqrt{225} = 15$ km. Walking $21$ km of path is not being $21$ km from the start — displacement cuts the corner.",
           "check": [
             "Eq(sqrt((-9)**2 + (12)**2), 15)"
           ]
@@ -8158,7 +8158,7 @@
             "$12$"
           ],
           "correctIndex": 2,
-          "explanation": "Magnitude is the hypotenuse: $\\sqrt{9^2 + -12^2} = \\sqrt{225} = 15$ km. Walking $21$ km of path is not being $21$ km from the start — displacement cuts the corner.",
+          "explanation": "Magnitude is the hypotenuse: $\\sqrt{9^2 + (-12)^2} = \\sqrt{225} = 15$ km. Walking $21$ km of path is not being $21$ km from the start — displacement cuts the corner.",
           "check": [
             "Eq(sqrt((9)**2 + (-12)**2), 15)"
           ]
@@ -8188,7 +8188,7 @@
             "$24$"
           ],
           "correctIndex": 0,
-          "explanation": "Magnitude is the hypotenuse: $\\sqrt{-7^2 + 24^2} = \\sqrt{625} = 25$ km. Walking $31$ km of path is not being $31$ km from the start — displacement cuts the corner.",
+          "explanation": "Magnitude is the hypotenuse: $\\sqrt{(-7)^2 + 24^2} = \\sqrt{625} = 25$ km. Walking $31$ km of path is not being $31$ km from the start — displacement cuts the corner.",
           "check": [
             "Eq(sqrt((-7)**2 + (24)**2), 25)"
           ]
@@ -8203,7 +8203,7 @@
             "$24$"
           ],
           "correctIndex": 1,
-          "explanation": "Magnitude is the hypotenuse: $\\sqrt{7^2 + -24^2} = \\sqrt{625} = 25$ km. Walking $31$ km of path is not being $31$ km from the start — displacement cuts the corner.",
+          "explanation": "Magnitude is the hypotenuse: $\\sqrt{7^2 + (-24)^2} = \\sqrt{625} = 25$ km. Walking $31$ km of path is not being $31$ km from the start — displacement cuts the corner.",
           "check": [
             "Eq(sqrt((7)**2 + (-24)**2), 25)"
           ]
@@ -8233,7 +8233,7 @@
             "$29$"
           ],
           "correctIndex": 3,
-          "explanation": "Magnitude is the hypotenuse: $\\sqrt{-20^2 + 21^2} = \\sqrt{841} = 29$ km. Walking $41$ km of path is not being $41$ km from the start — displacement cuts the corner.",
+          "explanation": "Magnitude is the hypotenuse: $\\sqrt{(-20)^2 + 21^2} = \\sqrt{841} = 29$ km. Walking $41$ km of path is not being $41$ km from the start — displacement cuts the corner.",
           "check": [
             "Eq(sqrt((-20)**2 + (21)**2), 29)"
           ]
@@ -8248,7 +8248,7 @@
             "$21$"
           ],
           "correctIndex": 0,
-          "explanation": "Magnitude is the hypotenuse: $\\sqrt{20^2 + -21^2} = \\sqrt{841} = 29$ km. Walking $41$ km of path is not being $41$ km from the start — displacement cuts the corner.",
+          "explanation": "Magnitude is the hypotenuse: $\\sqrt{20^2 + (-21)^2} = \\sqrt{841} = 29$ km. Walking $41$ km of path is not being $41$ km from the start — displacement cuts the corner.",
           "check": [
             "Eq(sqrt((20)**2 + (-21)**2), 29)"
           ]
@@ -8278,7 +8278,7 @@
             "$16$"
           ],
           "correctIndex": 2,
-          "explanation": "Magnitude is the hypotenuse: $\\sqrt{-12^2 + 16^2} = \\sqrt{400} = 20$ km. Walking $28$ km of path is not being $28$ km from the start — displacement cuts the corner.",
+          "explanation": "Magnitude is the hypotenuse: $\\sqrt{(-12)^2 + 16^2} = \\sqrt{400} = 20$ km. Walking $28$ km of path is not being $28$ km from the start — displacement cuts the corner.",
           "check": [
             "Eq(sqrt((-12)**2 + (16)**2), 20)"
           ]
@@ -8293,7 +8293,7 @@
             "$20$"
           ],
           "correctIndex": 3,
-          "explanation": "Magnitude is the hypotenuse: $\\sqrt{12^2 + -16^2} = \\sqrt{400} = 20$ km. Walking $28$ km of path is not being $28$ km from the start — displacement cuts the corner.",
+          "explanation": "Magnitude is the hypotenuse: $\\sqrt{12^2 + (-16)^2} = \\sqrt{400} = 20$ km. Walking $28$ km of path is not being $28$ km from the start — displacement cuts the corner.",
           "check": [
             "Eq(sqrt((12)**2 + (-16)**2), 20)"
           ]
@@ -8323,7 +8323,7 @@
             "$24$"
           ],
           "correctIndex": 1,
-          "explanation": "Magnitude is the hypotenuse: $\\sqrt{-10^2 + 24^2} = \\sqrt{676} = 26$ km. Walking $34$ km of path is not being $34$ km from the start — displacement cuts the corner.",
+          "explanation": "Magnitude is the hypotenuse: $\\sqrt{(-10)^2 + 24^2} = \\sqrt{676} = 26$ km. Walking $34$ km of path is not being $34$ km from the start — displacement cuts the corner.",
           "check": [
             "Eq(sqrt((-10)**2 + (24)**2), 26)"
           ]
@@ -8338,7 +8338,7 @@
             "$24$"
           ],
           "correctIndex": 2,
-          "explanation": "Magnitude is the hypotenuse: $\\sqrt{10^2 + -24^2} = \\sqrt{676} = 26$ km. Walking $34$ km of path is not being $34$ km from the start — displacement cuts the corner.",
+          "explanation": "Magnitude is the hypotenuse: $\\sqrt{10^2 + (-24)^2} = \\sqrt{676} = 26$ km. Walking $34$ km of path is not being $34$ km from the start — displacement cuts the corner.",
           "check": [
             "Eq(sqrt((10)**2 + (-24)**2), 26)"
           ]
@@ -12083,7 +12083,7 @@
             "$-15$"
           ],
           "correctIndex": 0,
-          "explanation": "Continuity means the two branches agree at $x = -3$: $2 \\cdot -3 + k = -3^2$, so $k = 9 - -6 = 15$. Matching SLOPES instead answers a different question.",
+          "explanation": "Continuity means the two branches agree at $x = -3$: $2 \\cdot (-3) + k = (-3)^2$, so $k = 9 - (-6) = 15$. Matching SLOPES instead answers a different question.",
           "check": [
             "Eq(2*(-3) + (15), (-3)**2)"
           ]
@@ -12098,7 +12098,7 @@
             "$-18$"
           ],
           "correctIndex": 1,
-          "explanation": "Continuity means the two branches agree at $x = -3$: $3 \\cdot -3 + k = -3^2$, so $k = 9 - -9 = 18$. Matching SLOPES instead answers a different question.",
+          "explanation": "Continuity means the two branches agree at $x = -3$: $3 \\cdot (-3) + k = (-3)^2$, so $k = 9 - (-9) = 18$. Matching SLOPES instead answers a different question.",
           "check": [
             "Eq(3*(-3) + (18), (-3)**2)"
           ]
@@ -12113,7 +12113,7 @@
             "$-21$"
           ],
           "correctIndex": 2,
-          "explanation": "Continuity means the two branches agree at $x = -3$: $4 \\cdot -3 + k = -3^2$, so $k = 9 - -12 = 21$. Matching SLOPES instead answers a different question.",
+          "explanation": "Continuity means the two branches agree at $x = -3$: $4 \\cdot (-3) + k = (-3)^2$, so $k = 9 - (-12) = 21$. Matching SLOPES instead answers a different question.",
           "check": [
             "Eq(4*(-3) + (21), (-3)**2)"
           ]
@@ -12128,7 +12128,7 @@
             "$24$"
           ],
           "correctIndex": 3,
-          "explanation": "Continuity means the two branches agree at $x = -3$: $5 \\cdot -3 + k = -3^2$, so $k = 9 - -15 = 24$. Matching SLOPES instead answers a different question.",
+          "explanation": "Continuity means the two branches agree at $x = -3$: $5 \\cdot (-3) + k = (-3)^2$, so $k = 9 - (-15) = 24$. Matching SLOPES instead answers a different question.",
           "check": [
             "Eq(5*(-3) + (24), (-3)**2)"
           ]
@@ -12143,7 +12143,7 @@
             "$-27$"
           ],
           "correctIndex": 0,
-          "explanation": "Continuity means the two branches agree at $x = -3$: $6 \\cdot -3 + k = -3^2$, so $k = 9 - -18 = 27$. Matching SLOPES instead answers a different question.",
+          "explanation": "Continuity means the two branches agree at $x = -3$: $6 \\cdot (-3) + k = (-3)^2$, so $k = 9 - (-18) = 27$. Matching SLOPES instead answers a different question.",
           "check": [
             "Eq(6*(-3) + (27), (-3)**2)"
           ]
@@ -12158,7 +12158,7 @@
             "$-30$"
           ],
           "correctIndex": 1,
-          "explanation": "Continuity means the two branches agree at $x = -3$: $7 \\cdot -3 + k = -3^2$, so $k = 9 - -21 = 30$. Matching SLOPES instead answers a different question.",
+          "explanation": "Continuity means the two branches agree at $x = -3$: $7 \\cdot (-3) + k = (-3)^2$, so $k = 9 - (-21) = 30$. Matching SLOPES instead answers a different question.",
           "check": [
             "Eq(7*(-3) + (30), (-3)**2)"
           ]
@@ -12173,7 +12173,7 @@
             "$-8$"
           ],
           "correctIndex": 2,
-          "explanation": "Continuity means the two branches agree at $x = -2$: $2 \\cdot -2 + k = -2^2$, so $k = 4 - -4 = 8$. Matching SLOPES instead answers a different question.",
+          "explanation": "Continuity means the two branches agree at $x = -2$: $2 \\cdot (-2) + k = (-2)^2$, so $k = 4 - (-4) = 8$. Matching SLOPES instead answers a different question.",
           "check": [
             "Eq(2*(-2) + (8), (-2)**2)"
           ]
@@ -12188,7 +12188,7 @@
             "$10$"
           ],
           "correctIndex": 3,
-          "explanation": "Continuity means the two branches agree at $x = -2$: $3 \\cdot -2 + k = -2^2$, so $k = 4 - -6 = 10$. Matching SLOPES instead answers a different question.",
+          "explanation": "Continuity means the two branches agree at $x = -2$: $3 \\cdot (-2) + k = (-2)^2$, so $k = 4 - (-6) = 10$. Matching SLOPES instead answers a different question.",
           "check": [
             "Eq(3*(-2) + (10), (-2)**2)"
           ]
@@ -12203,7 +12203,7 @@
             "$-12$"
           ],
           "correctIndex": 0,
-          "explanation": "Continuity means the two branches agree at $x = -2$: $4 \\cdot -2 + k = -2^2$, so $k = 4 - -8 = 12$. Matching SLOPES instead answers a different question.",
+          "explanation": "Continuity means the two branches agree at $x = -2$: $4 \\cdot (-2) + k = (-2)^2$, so $k = 4 - (-8) = 12$. Matching SLOPES instead answers a different question.",
           "check": [
             "Eq(4*(-2) + (12), (-2)**2)"
           ]
@@ -12218,7 +12218,7 @@
             "$-14$"
           ],
           "correctIndex": 1,
-          "explanation": "Continuity means the two branches agree at $x = -2$: $5 \\cdot -2 + k = -2^2$, so $k = 4 - -10 = 14$. Matching SLOPES instead answers a different question.",
+          "explanation": "Continuity means the two branches agree at $x = -2$: $5 \\cdot (-2) + k = (-2)^2$, so $k = 4 - (-10) = 14$. Matching SLOPES instead answers a different question.",
           "check": [
             "Eq(5*(-2) + (14), (-2)**2)"
           ]
@@ -12233,7 +12233,7 @@
             "$-16$"
           ],
           "correctIndex": 2,
-          "explanation": "Continuity means the two branches agree at $x = -2$: $6 \\cdot -2 + k = -2^2$, so $k = 4 - -12 = 16$. Matching SLOPES instead answers a different question.",
+          "explanation": "Continuity means the two branches agree at $x = -2$: $6 \\cdot (-2) + k = (-2)^2$, so $k = 4 - (-12) = 16$. Matching SLOPES instead answers a different question.",
           "check": [
             "Eq(6*(-2) + (16), (-2)**2)"
           ]
@@ -12248,7 +12248,7 @@
             "$18$"
           ],
           "correctIndex": 3,
-          "explanation": "Continuity means the two branches agree at $x = -2$: $7 \\cdot -2 + k = -2^2$, so $k = 4 - -14 = 18$. Matching SLOPES instead answers a different question.",
+          "explanation": "Continuity means the two branches agree at $x = -2$: $7 \\cdot (-2) + k = (-2)^2$, so $k = 4 - (-14) = 18$. Matching SLOPES instead answers a different question.",
           "check": [
             "Eq(7*(-2) + (18), (-2)**2)"
           ]
@@ -13181,7 +13181,7 @@
             "$\\frac{5}{2}$"
           ],
           "correctIndex": 0,
-          "explanation": "The quotient rule gives $f' = \\dfrac{u'v - uv'}{v^2}$. At $x = 0$: $v = 2$, so the numerator is $1 \\cdot 2 - 1 \\cdot -3 = 5$ and $f'(0) = \\frac{5}{4}$. Dividing the derivatives gives $1$, which is not the rule.",
+          "explanation": "The quotient rule gives $f' = \\dfrac{u'v - uv'}{v^2}$. At $x = 0$: $v = 2$, so the numerator is $1 \\cdot 2 - 1 \\cdot (-3) = 5$ and $f'(0) = \\frac{5}{4}$. Dividing the derivatives gives $1$, which is not the rule.",
           "check": [
             "Eq(1*2 - 1*(-3), 5)",
             "Eq(Rational(5, 4), Rational(5, 4))"
@@ -13197,7 +13197,7 @@
             "$\\frac{5}{3}$"
           ],
           "correctIndex": 1,
-          "explanation": "The quotient rule gives $f' = \\dfrac{u'v - uv'}{v^2}$. At $x = 1$: $v = 3$, so the numerator is $1 \\cdot 3 - 1 \\cdot -2 = 5$ and $f'(1) = \\frac{5}{9}$. Dividing the derivatives gives $1$, which is not the rule.",
+          "explanation": "The quotient rule gives $f' = \\dfrac{u'v - uv'}{v^2}$. At $x = 1$: $v = 3$, so the numerator is $1 \\cdot 3 - 1 \\cdot (-2) = 5$ and $f'(1) = \\frac{5}{9}$. Dividing the derivatives gives $1$, which is not the rule.",
           "check": [
             "Eq(1*3 - 1*(-2), 5)",
             "Eq(Rational(5, 9), Rational(5, 9))"
@@ -13213,7 +13213,7 @@
             "$\\frac{8}{5}$"
           ],
           "correctIndex": 2,
-          "explanation": "The quotient rule gives $f' = \\dfrac{u'v - uv'}{v^2}$. At $x = 0$: $v = 5$, so the numerator is $1 \\cdot 5 - 1 \\cdot -3 = 8$ and $f'(0) = \\frac{8}{25}$. Dividing the derivatives gives $1$, which is not the rule.",
+          "explanation": "The quotient rule gives $f' = \\dfrac{u'v - uv'}{v^2}$. At $x = 0$: $v = 5$, so the numerator is $1 \\cdot 5 - 1 \\cdot (-3) = 8$ and $f'(0) = \\frac{8}{25}$. Dividing the derivatives gives $1$, which is not the rule.",
           "check": [
             "Eq(1*5 - 1*(-3), 8)",
             "Eq(Rational(8, 25), Rational(8, 25))"
@@ -13229,7 +13229,7 @@
             "$\\frac{2}{9}$"
           ],
           "correctIndex": 3,
-          "explanation": "The quotient rule gives $f' = \\dfrac{u'v - uv'}{v^2}$. At $x = 1$: $v = 6$, so the numerator is $1 \\cdot 6 - 1 \\cdot -2 = 8$ and $f'(1) = \\frac{2}{9}$. Dividing the derivatives gives $1$, which is not the rule.",
+          "explanation": "The quotient rule gives $f' = \\dfrac{u'v - uv'}{v^2}$. At $x = 1$: $v = 6$, so the numerator is $1 \\cdot 6 - 1 \\cdot (-2) = 8$ and $f'(1) = \\frac{2}{9}$. Dividing the derivatives gives $1$, which is not the rule.",
           "check": [
             "Eq(1*6 - 1*(-2), 8)",
             "Eq(Rational(8, 36), Rational(2, 9))"
@@ -13245,7 +13245,7 @@
             "$4$"
           ],
           "correctIndex": 0,
-          "explanation": "The quotient rule gives $f' = \\dfrac{u'v - uv'}{v^2}$. At $x = 0$: $v = 2$, so the numerator is $1 \\cdot 2 - 2 \\cdot -3 = 8$ and $f'(0) = 2$. Dividing the derivatives gives $\\frac{1}{2}$, which is not the rule.",
+          "explanation": "The quotient rule gives $f' = \\dfrac{u'v - uv'}{v^2}$. At $x = 0$: $v = 2$, so the numerator is $1 \\cdot 2 - 2 \\cdot (-3) = 8$ and $f'(0) = 2$. Dividing the derivatives gives $\\frac{1}{2}$, which is not the rule.",
           "check": [
             "Eq(1*2 - 2*(-3), 8)",
             "Eq(Rational(8, 4), Rational(2, 1))"
@@ -13277,7 +13277,7 @@
             "$\\frac{11}{5}$"
           ],
           "correctIndex": 2,
-          "explanation": "The quotient rule gives $f' = \\dfrac{u'v - uv'}{v^2}$. At $x = 0$: $v = 5$, so the numerator is $1 \\cdot 5 - 2 \\cdot -3 = 11$ and $f'(0) = \\frac{11}{25}$. Dividing the derivatives gives $\\frac{1}{2}$, which is not the rule.",
+          "explanation": "The quotient rule gives $f' = \\dfrac{u'v - uv'}{v^2}$. At $x = 0$: $v = 5$, so the numerator is $1 \\cdot 5 - 2 \\cdot (-3) = 11$ and $f'(0) = \\frac{11}{25}$. Dividing the derivatives gives $\\frac{1}{2}$, which is not the rule.",
           "check": [
             "Eq(1*5 - 2*(-3), 11)",
             "Eq(Rational(11, 25), Rational(11, 25))"
@@ -13293,7 +13293,7 @@
             "$\\frac{11}{49}$"
           ],
           "correctIndex": 3,
-          "explanation": "The quotient rule gives $f' = \\dfrac{u'v - uv'}{v^2}$. At $x = 1$: $v = 7$, so the numerator is $1 \\cdot 7 - 2 \\cdot -2 = 11$ and $f'(1) = \\frac{11}{49}$. Dividing the derivatives gives $\\frac{1}{2}$, which is not the rule.",
+          "explanation": "The quotient rule gives $f' = \\dfrac{u'v - uv'}{v^2}$. At $x = 1$: $v = 7$, so the numerator is $1 \\cdot 7 - 2 \\cdot (-2) = 11$ and $f'(1) = \\frac{11}{49}$. Dividing the derivatives gives $\\frac{1}{2}$, which is not the rule.",
           "check": [
             "Eq(1*7 - 2*(-2), 11)",
             "Eq(Rational(11, 49), Rational(11, 49))"
@@ -13741,7 +13741,7 @@
             "$\\frac{7}{4}$"
           ],
           "correctIndex": 3,
-          "explanation": "The quotient rule gives $f' = \\dfrac{u'v - uv'}{v^2}$. At $x = 0$: $v = 2$, so the numerator is $2 \\cdot 2 - 1 \\cdot -3 = 7$ and $f'(0) = \\frac{7}{4}$. Dividing the derivatives gives $2$, which is not the rule.",
+          "explanation": "The quotient rule gives $f' = \\dfrac{u'v - uv'}{v^2}$. At $x = 0$: $v = 2$, so the numerator is $2 \\cdot 2 - 1 \\cdot (-3) = 7$ and $f'(0) = \\frac{7}{4}$. Dividing the derivatives gives $2$, which is not the rule.",
           "check": [
             "Eq(2*2 - 1*(-3), 7)",
             "Eq(Rational(7, 4), Rational(7, 4))"
@@ -13758,7 +13758,7 @@
       "variants": [
         {
           "id": "G12-DV5-v01",
-          "statement": "If $f(x) = 1x^3 - 5x^2 - 4x$, find $f''(-2)$.",
+          "statement": "If $f(x) = x^3 - 5x^2 - 4x$, find $f''(-2)$.",
           "options": [
             "$-22$",
             "$28$",
@@ -13773,7 +13773,7 @@
         },
         {
           "id": "G12-DV5-v02",
-          "statement": "If $f(x) = 1x^3 - 5x^2 - 4x$, find $f''(0)$.",
+          "statement": "If $f(x) = x^3 - 5x^2 - 4x$, find $f''(0)$.",
           "options": [
             "$-4$",
             "$-10$",
@@ -13788,7 +13788,7 @@
         },
         {
           "id": "G12-DV5-v03",
-          "statement": "If $f(x) = 1x^3 - 5x^2 - 4x$, find $f''(3)$.",
+          "statement": "If $f(x) = x^3 - 5x^2 - 4x$, find $f''(3)$.",
           "options": [
             "$-7$",
             "$6$",
@@ -13803,7 +13803,7 @@
         },
         {
           "id": "G12-DV5-v04",
-          "statement": "If $f(x) = 1x^3 - 5x^2 + 1x$, find $f''(-2)$.",
+          "statement": "If $f(x) = x^3 - 5x^2 + x$, find $f''(-2)$.",
           "options": [
             "$33$",
             "$6$",
@@ -13818,7 +13818,7 @@
         },
         {
           "id": "G12-DV5-v05",
-          "statement": "If $f(x) = 1x^3 - 5x^2 + 1x$, find $f''(0)$.",
+          "statement": "If $f(x) = x^3 - 5x^2 + x$, find $f''(0)$.",
           "options": [
             "$-10$",
             "$1$",
@@ -13833,7 +13833,7 @@
         },
         {
           "id": "G12-DV5-v06",
-          "statement": "If $f(x) = 1x^3 - 5x^2 + 1x$, find $f''(3)$.",
+          "statement": "If $f(x) = x^3 - 5x^2 + x$, find $f''(3)$.",
           "options": [
             "$-2$",
             "$8$",
@@ -13848,7 +13848,7 @@
         },
         {
           "id": "G12-DV5-v07",
-          "statement": "If $f(x) = 1x^3 - 5x^2 + 7x$, find $f''(-2)$.",
+          "statement": "If $f(x) = x^3 - 5x^2 + 7x$, find $f''(-2)$.",
           "options": [
             "$39$",
             "$6$",
@@ -13863,7 +13863,7 @@
         },
         {
           "id": "G12-DV5-v08",
-          "statement": "If $f(x) = 1x^3 - 5x^2 + 7x$, find $f''(0)$.",
+          "statement": "If $f(x) = x^3 - 5x^2 + 7x$, find $f''(0)$.",
           "options": [
             "$7$",
             "$6$",
@@ -13878,7 +13878,7 @@
         },
         {
           "id": "G12-DV5-v09",
-          "statement": "If $f(x) = 1x^3 - 5x^2 + 7x$, find $f''(3)$.",
+          "statement": "If $f(x) = x^3 - 5x^2 + 7x$, find $f''(3)$.",
           "options": [
             "$8$",
             "$4$",
@@ -13893,7 +13893,7 @@
         },
         {
           "id": "G12-DV5-v10",
-          "statement": "If $f(x) = 1x^3 - 2x^2 - 4x$, find $f''(-2)$.",
+          "statement": "If $f(x) = x^3 - 2x^2 - 4x$, find $f''(-2)$.",
           "options": [
             "$16$",
             "$-16$",
@@ -13908,7 +13908,7 @@
         },
         {
           "id": "G12-DV5-v11",
-          "statement": "If $f(x) = 1x^3 - 2x^2 - 4x$, find $f''(3)$.",
+          "statement": "If $f(x) = x^3 - 2x^2 - 4x$, find $f''(3)$.",
           "options": [
             "$11$",
             "$6$",
@@ -13923,7 +13923,7 @@
         },
         {
           "id": "G12-DV5-v12",
-          "statement": "If $f(x) = 1x^3 - 2x^2 + 1x$, find $f''(-2)$.",
+          "statement": "If $f(x) = x^3 - 2x^2 + x$, find $f''(-2)$.",
           "options": [
             "$21$",
             "$6$",
@@ -13938,7 +13938,7 @@
         },
         {
           "id": "G12-DV5-v13",
-          "statement": "If $f(x) = 1x^3 - 2x^2 + 1x$, find $f''(0)$.",
+          "statement": "If $f(x) = x^3 - 2x^2 + x$, find $f''(0)$.",
           "options": [
             "$-4$",
             "$1$",
@@ -13953,7 +13953,7 @@
         },
         {
           "id": "G12-DV5-v14",
-          "statement": "If $f(x) = 1x^3 - 2x^2 + 1x$, find $f''(3)$.",
+          "statement": "If $f(x) = x^3 - 2x^2 + x$, find $f''(3)$.",
           "options": [
             "$16$",
             "$14$",
@@ -13968,7 +13968,7 @@
         },
         {
           "id": "G12-DV5-v15",
-          "statement": "If $f(x) = 1x^3 - 2x^2 + 7x$, find $f''(-2)$.",
+          "statement": "If $f(x) = x^3 - 2x^2 + 7x$, find $f''(-2)$.",
           "options": [
             "$27$",
             "$6$",
@@ -13983,7 +13983,7 @@
         },
         {
           "id": "G12-DV5-v16",
-          "statement": "If $f(x) = 1x^3 - 2x^2 + 7x$, find $f''(0)$.",
+          "statement": "If $f(x) = x^3 - 2x^2 + 7x$, find $f''(0)$.",
           "options": [
             "$7$",
             "$6$",
@@ -13998,7 +13998,7 @@
         },
         {
           "id": "G12-DV5-v17",
-          "statement": "If $f(x) = 1x^3 - 2x^2 + 7x$, find $f''(3)$.",
+          "statement": "If $f(x) = x^3 - 2x^2 + 7x$, find $f''(3)$.",
           "options": [
             "$14$",
             "$22$",
@@ -14013,7 +14013,7 @@
         },
         {
           "id": "G12-DV5-v18",
-          "statement": "If $f(x) = 1x^3 + 3x^2 - 4x$, find $f''(-2)$.",
+          "statement": "If $f(x) = x^3 + 3x^2 - 4x$, find $f''(-2)$.",
           "options": [
             "$-4$",
             "$-6$",
@@ -14028,7 +14028,7 @@
         },
         {
           "id": "G12-DV5-v19",
-          "statement": "If $f(x) = 1x^3 + 3x^2 - 4x$, find $f''(3)$.",
+          "statement": "If $f(x) = x^3 + 3x^2 - 4x$, find $f''(3)$.",
           "options": [
             "$41$",
             "$6$",
@@ -14043,7 +14043,7 @@
         },
         {
           "id": "G12-DV5-v20",
-          "statement": "If $f(x) = 1x^3 + 3x^2 + 1x$, find $f''(-2)$.",
+          "statement": "If $f(x) = x^3 + 3x^2 + x$, find $f''(-2)$.",
           "options": [
             "$1$",
             "$6$",
@@ -14058,7 +14058,7 @@
         },
         {
           "id": "G12-DV5-v21",
-          "statement": "If $f(x) = 1x^3 + 3x^2 + 1x$, find $f''(3)$.",
+          "statement": "If $f(x) = x^3 + 3x^2 + x$, find $f''(3)$.",
           "options": [
             "$24$",
             "$46$",
@@ -14073,7 +14073,7 @@
         },
         {
           "id": "G12-DV5-v22",
-          "statement": "If $f(x) = 1x^3 + 3x^2 + 7x$, find $f''(-2)$.",
+          "statement": "If $f(x) = x^3 + 3x^2 + 7x$, find $f''(-2)$.",
           "options": [
             "$7$",
             "$-6$",
@@ -14088,7 +14088,7 @@
         },
         {
           "id": "G12-DV5-v23",
-          "statement": "If $f(x) = 1x^3 + 3x^2 + 7x$, find $f''(3)$.",
+          "statement": "If $f(x) = x^3 + 3x^2 + 7x$, find $f''(3)$.",
           "options": [
             "$52$",
             "$6$",
@@ -14103,7 +14103,7 @@
         },
         {
           "id": "G12-DV5-v24",
-          "statement": "If $f(x) = 1x^3 + 6x^2 - 4x$, find $f''(-2)$.",
+          "statement": "If $f(x) = x^3 + 6x^2 - 4x$, find $f''(-2)$.",
           "options": [
             "$-16$",
             "$6$",
@@ -14118,7 +14118,7 @@
         },
         {
           "id": "G12-DV5-v25",
-          "statement": "If $f(x) = 1x^3 + 6x^2 - 4x$, find $f''(0)$.",
+          "statement": "If $f(x) = x^3 + 6x^2 - 4x$, find $f''(0)$.",
           "options": [
             "$12$",
             "$-4$",
@@ -14133,7 +14133,7 @@
         },
         {
           "id": "G12-DV5-v26",
-          "statement": "If $f(x) = 1x^3 + 6x^2 - 4x$, find $f''(3)$.",
+          "statement": "If $f(x) = x^3 + 6x^2 - 4x$, find $f''(3)$.",
           "options": [
             "$59$",
             "$30$",
@@ -14148,7 +14148,7 @@
         },
         {
           "id": "G12-DV5-v27",
-          "statement": "If $f(x) = 1x^3 + 6x^2 + 1x$, find $f''(-2)$.",
+          "statement": "If $f(x) = x^3 + 6x^2 + x$, find $f''(-2)$.",
           "options": [
             "$-11$",
             "$6$",
@@ -14163,7 +14163,7 @@
         },
         {
           "id": "G12-DV5-v28",
-          "statement": "If $f(x) = 1x^3 + 6x^2 + 1x$, find $f''(0)$.",
+          "statement": "If $f(x) = x^3 + 6x^2 + x$, find $f''(0)$.",
           "options": [
             "$1$",
             "$6$",
@@ -14178,7 +14178,7 @@
         },
         {
           "id": "G12-DV5-v29",
-          "statement": "If $f(x) = 1x^3 + 6x^2 + 1x$, find $f''(3)$.",
+          "statement": "If $f(x) = x^3 + 6x^2 + x$, find $f''(3)$.",
           "options": [
             "$30$",
             "$64$",
@@ -14193,7 +14193,7 @@
         },
         {
           "id": "G12-DV5-v30",
-          "statement": "If $f(x) = 1x^3 + 6x^2 + 7x$, find $f''(-2)$.",
+          "statement": "If $f(x) = x^3 + 6x^2 + 7x$, find $f''(-2)$.",
           "options": [
             "$-5$",
             "$0$",
@@ -14208,7 +14208,7 @@
         },
         {
           "id": "G12-DV5-v31",
-          "statement": "If $f(x) = 1x^3 + 6x^2 + 7x$, find $f''(0)$.",
+          "statement": "If $f(x) = x^3 + 6x^2 + 7x$, find $f''(0)$.",
           "options": [
             "$7$",
             "$6$",
@@ -14223,7 +14223,7 @@
         },
         {
           "id": "G12-DV5-v32",
-          "statement": "If $f(x) = 1x^3 + 6x^2 + 7x$, find $f''(3)$.",
+          "statement": "If $f(x) = x^3 + 6x^2 + 7x$, find $f''(3)$.",
           "options": [
             "$70$",
             "$6$",
@@ -14283,7 +14283,7 @@
         },
         {
           "id": "G12-DV5-v36",
-          "statement": "If $f(x) = 2x^3 - 5x^2 + 1x$, find $f''(-2)$.",
+          "statement": "If $f(x) = 2x^3 - 5x^2 + x$, find $f''(-2)$.",
           "options": [
             "$45$",
             "$12$",
@@ -14315,7 +14315,7 @@
             "$15$"
           ],
           "correctIndex": 0,
-          "explanation": "$f'$ is a upward parabola with roots $-5$ and $-3$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $-5$, and that is the local maximum; $-3$ is the local minimum.",
+          "explanation": "$f'$ is an upward parabola with roots $-5$ and $-3$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $-5$, and that is the local maximum; $-3$ is the local minimum.",
           "check": [
             "Eq(3*((-5) - (-5))*((-5) - (-3)), 0)",
             "-5 < -3"
@@ -14331,7 +14331,7 @@
             "$10$"
           ],
           "correctIndex": 1,
-          "explanation": "$f'$ is a upward parabola with roots $-5$ and $-2$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $-5$, and that is the local maximum; $-2$ is the local minimum.",
+          "explanation": "$f'$ is an upward parabola with roots $-5$ and $-2$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $-5$, and that is the local maximum; $-2$ is the local minimum.",
           "check": [
             "Eq(3*((-5) - (-5))*((-5) - (-2)), 0)",
             "-5 < -2"
@@ -14347,7 +14347,7 @@
             "$5$"
           ],
           "correctIndex": 2,
-          "explanation": "$f'$ is a upward parabola with roots $-5$ and $-1$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $-5$, and that is the local maximum; $-1$ is the local minimum.",
+          "explanation": "$f'$ is an upward parabola with roots $-5$ and $-1$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $-5$, and that is the local maximum; $-1$ is the local minimum.",
           "check": [
             "Eq(3*((-5) - (-5))*((-5) - (-1)), 0)",
             "-5 < -1"
@@ -14363,7 +14363,7 @@
             "$-4$"
           ],
           "correctIndex": 3,
-          "explanation": "$f'$ is a upward parabola with roots $-4$ and $-2$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $-4$, and that is the local maximum; $-2$ is the local minimum.",
+          "explanation": "$f'$ is an upward parabola with roots $-4$ and $-2$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $-4$, and that is the local maximum; $-2$ is the local minimum.",
           "check": [
             "Eq(3*((-4) - (-4))*((-4) - (-2)), 0)",
             "-4 < -2"
@@ -14379,7 +14379,7 @@
             "$4$"
           ],
           "correctIndex": 0,
-          "explanation": "$f'$ is a upward parabola with roots $-4$ and $-1$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $-4$, and that is the local maximum; $-1$ is the local minimum.",
+          "explanation": "$f'$ is an upward parabola with roots $-4$ and $-1$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $-4$, and that is the local maximum; $-1$ is the local minimum.",
           "check": [
             "Eq(3*((-4) - (-4))*((-4) - (-1)), 0)",
             "-4 < -1"
@@ -14395,7 +14395,7 @@
             "$-8$"
           ],
           "correctIndex": 1,
-          "explanation": "$f'$ is a upward parabola with roots $-4$ and $2$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $-4$, and that is the local maximum; $2$ is the local minimum.",
+          "explanation": "$f'$ is an upward parabola with roots $-4$ and $2$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $-4$, and that is the local maximum; $2$ is the local minimum.",
           "check": [
             "Eq(3*((-4) - (-4))*((-4) - (2)), 0)",
             "-4 < 2"
@@ -14411,7 +14411,7 @@
             "$3$"
           ],
           "correctIndex": 2,
-          "explanation": "$f'$ is a upward parabola with roots $-3$ and $-1$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $-3$, and that is the local maximum; $-1$ is the local minimum.",
+          "explanation": "$f'$ is an upward parabola with roots $-3$ and $-1$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $-3$, and that is the local maximum; $-1$ is the local minimum.",
           "check": [
             "Eq(3*((-3) - (-3))*((-3) - (-1)), 0)",
             "-3 < -1"
@@ -14427,7 +14427,7 @@
             "$-3$"
           ],
           "correctIndex": 3,
-          "explanation": "$f'$ is a upward parabola with roots $-3$ and $2$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $-3$, and that is the local maximum; $2$ is the local minimum.",
+          "explanation": "$f'$ is an upward parabola with roots $-3$ and $2$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $-3$, and that is the local maximum; $2$ is the local minimum.",
           "check": [
             "Eq(3*((-3) - (-3))*((-3) - (2)), 0)",
             "-3 < 2"
@@ -14443,7 +14443,7 @@
             "$-9$"
           ],
           "correctIndex": 0,
-          "explanation": "$f'$ is a upward parabola with roots $-3$ and $3$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $-3$, and that is the local maximum; $3$ is the local minimum.",
+          "explanation": "$f'$ is an upward parabola with roots $-3$ and $3$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $-3$, and that is the local maximum; $3$ is the local minimum.",
           "check": [
             "Eq(3*((-3) - (-3))*((-3) - (3)), 0)",
             "-3 < 3"
@@ -14459,7 +14459,7 @@
             "$-4$"
           ],
           "correctIndex": 1,
-          "explanation": "$f'$ is a upward parabola with roots $-2$ and $2$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $-2$, and that is the local maximum; $2$ is the local minimum.",
+          "explanation": "$f'$ is an upward parabola with roots $-2$ and $2$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $-2$, and that is the local maximum; $2$ is the local minimum.",
           "check": [
             "Eq(3*((-2) - (-2))*((-2) - (2)), 0)",
             "-2 < 2"
@@ -14475,7 +14475,7 @@
             "$-6$"
           ],
           "correctIndex": 2,
-          "explanation": "$f'$ is a upward parabola with roots $-2$ and $3$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $-2$, and that is the local maximum; $3$ is the local minimum.",
+          "explanation": "$f'$ is an upward parabola with roots $-2$ and $3$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $-2$, and that is the local maximum; $3$ is the local minimum.",
           "check": [
             "Eq(3*((-2) - (-2))*((-2) - (3)), 0)",
             "-2 < 3"
@@ -14491,7 +14491,7 @@
             "$-2$"
           ],
           "correctIndex": 3,
-          "explanation": "$f'$ is a upward parabola with roots $-2$ and $4$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $-2$, and that is the local maximum; $4$ is the local minimum.",
+          "explanation": "$f'$ is an upward parabola with roots $-2$ and $4$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $-2$, and that is the local maximum; $4$ is the local minimum.",
           "check": [
             "Eq(3*((-2) - (-2))*((-2) - (4)), 0)",
             "-2 < 4"
@@ -14507,7 +14507,7 @@
             "$-2$"
           ],
           "correctIndex": 0,
-          "explanation": "$f'$ is a upward parabola with roots $-1$ and $2$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $-1$, and that is the local maximum; $2$ is the local minimum.",
+          "explanation": "$f'$ is an upward parabola with roots $-1$ and $2$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $-1$, and that is the local maximum; $2$ is the local minimum.",
           "check": [
             "Eq(3*((-1) - (-1))*((-1) - (2)), 0)",
             "-1 < 2"
@@ -14523,7 +14523,7 @@
             "$-3$"
           ],
           "correctIndex": 1,
-          "explanation": "$f'$ is a upward parabola with roots $-1$ and $3$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $-1$, and that is the local maximum; $3$ is the local minimum.",
+          "explanation": "$f'$ is an upward parabola with roots $-1$ and $3$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $-1$, and that is the local maximum; $3$ is the local minimum.",
           "check": [
             "Eq(3*((-1) - (-1))*((-1) - (3)), 0)",
             "-1 < 3"
@@ -14539,7 +14539,7 @@
             "$-4$"
           ],
           "correctIndex": 2,
-          "explanation": "$f'$ is a upward parabola with roots $-1$ and $4$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $-1$, and that is the local maximum; $4$ is the local minimum.",
+          "explanation": "$f'$ is an upward parabola with roots $-1$ and $4$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $-1$, and that is the local maximum; $4$ is the local minimum.",
           "check": [
             "Eq(3*((-1) - (-1))*((-1) - (4)), 0)",
             "-1 < 4"
@@ -14555,7 +14555,7 @@
             "$-1$"
           ],
           "correctIndex": 3,
-          "explanation": "$f'$ is a upward parabola with roots $-1$ and $5$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $-1$, and that is the local maximum; $5$ is the local minimum.",
+          "explanation": "$f'$ is an upward parabola with roots $-1$ and $5$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $-1$, and that is the local maximum; $5$ is the local minimum.",
           "check": [
             "Eq(3*((-1) - (-1))*((-1) - (5)), 0)",
             "-1 < 5"
@@ -14571,7 +14571,7 @@
             "$8$"
           ],
           "correctIndex": 0,
-          "explanation": "$f'$ is a upward parabola with roots $2$ and $4$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $2$, and that is the local maximum; $4$ is the local minimum.",
+          "explanation": "$f'$ is an upward parabola with roots $2$ and $4$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $2$, and that is the local maximum; $4$ is the local minimum.",
           "check": [
             "Eq(3*((2) - (2))*((2) - (4)), 0)",
             "2 < 4"
@@ -14587,7 +14587,7 @@
             "$10$"
           ],
           "correctIndex": 1,
-          "explanation": "$f'$ is a upward parabola with roots $2$ and $5$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $2$, and that is the local maximum; $5$ is the local minimum.",
+          "explanation": "$f'$ is an upward parabola with roots $2$ and $5$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $2$, and that is the local maximum; $5$ is the local minimum.",
           "check": [
             "Eq(3*((2) - (2))*((2) - (5)), 0)",
             "2 < 5"
@@ -14603,7 +14603,7 @@
             "$12$"
           ],
           "correctIndex": 2,
-          "explanation": "$f'$ is a upward parabola with roots $2$ and $6$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $2$, and that is the local maximum; $6$ is the local minimum.",
+          "explanation": "$f'$ is an upward parabola with roots $2$ and $6$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $2$, and that is the local maximum; $6$ is the local minimum.",
           "check": [
             "Eq(3*((2) - (2))*((2) - (6)), 0)",
             "2 < 6"
@@ -14619,7 +14619,7 @@
             "$2$"
           ],
           "correctIndex": 3,
-          "explanation": "$f'$ is a upward parabola with roots $2$ and $7$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $2$, and that is the local maximum; $7$ is the local minimum.",
+          "explanation": "$f'$ is an upward parabola with roots $2$ and $7$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $2$, and that is the local maximum; $7$ is the local minimum.",
           "check": [
             "Eq(3*((2) - (2))*((2) - (7)), 0)",
             "2 < 7"
@@ -14635,7 +14635,7 @@
             "$16$"
           ],
           "correctIndex": 0,
-          "explanation": "$f'$ is a upward parabola with roots $2$ and $8$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $2$, and that is the local maximum; $8$ is the local minimum.",
+          "explanation": "$f'$ is an upward parabola with roots $2$ and $8$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $2$, and that is the local maximum; $8$ is the local minimum.",
           "check": [
             "Eq(3*((2) - (2))*((2) - (8)), 0)",
             "2 < 8"
@@ -14651,7 +14651,7 @@
             "$15$"
           ],
           "correctIndex": 1,
-          "explanation": "$f'$ is a upward parabola with roots $3$ and $5$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $3$, and that is the local maximum; $5$ is the local minimum.",
+          "explanation": "$f'$ is an upward parabola with roots $3$ and $5$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $3$, and that is the local maximum; $5$ is the local minimum.",
           "check": [
             "Eq(3*((3) - (3))*((3) - (5)), 0)",
             "3 < 5"
@@ -14667,7 +14667,7 @@
             "$18$"
           ],
           "correctIndex": 2,
-          "explanation": "$f'$ is a upward parabola with roots $3$ and $6$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $3$, and that is the local maximum; $6$ is the local minimum.",
+          "explanation": "$f'$ is an upward parabola with roots $3$ and $6$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $3$, and that is the local maximum; $6$ is the local minimum.",
           "check": [
             "Eq(3*((3) - (3))*((3) - (6)), 0)",
             "3 < 6"
@@ -14683,7 +14683,7 @@
             "$3$"
           ],
           "correctIndex": 3,
-          "explanation": "$f'$ is a upward parabola with roots $3$ and $7$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $3$, and that is the local maximum; $7$ is the local minimum.",
+          "explanation": "$f'$ is an upward parabola with roots $3$ and $7$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $3$, and that is the local maximum; $7$ is the local minimum.",
           "check": [
             "Eq(3*((3) - (3))*((3) - (7)), 0)",
             "3 < 7"
@@ -14699,7 +14699,7 @@
             "$24$"
           ],
           "correctIndex": 0,
-          "explanation": "$f'$ is a upward parabola with roots $3$ and $8$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $3$, and that is the local maximum; $8$ is the local minimum.",
+          "explanation": "$f'$ is an upward parabola with roots $3$ and $8$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $3$, and that is the local maximum; $8$ is the local minimum.",
           "check": [
             "Eq(3*((3) - (3))*((3) - (8)), 0)",
             "3 < 8"
@@ -14715,7 +14715,7 @@
             "$27$"
           ],
           "correctIndex": 1,
-          "explanation": "$f'$ is a upward parabola with roots $3$ and $9$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $3$, and that is the local maximum; $9$ is the local minimum.",
+          "explanation": "$f'$ is an upward parabola with roots $3$ and $9$, so it is positive, then negative, then positive. The sign change from $+$ to $-$ happens at the SMALLER root $3$, and that is the local maximum; $9$ is the local minimum.",
           "check": [
             "Eq(3*((3) - (3))*((3) - (9)), 0)",
             "3 < 9"
@@ -15281,7 +15281,7 @@
       "variants": [
         {
           "id": "G12-AD5-v01",
-          "statement": "Where is $f(x) = 1x^3 - 9x^2 - 5x$ concave up?",
+          "statement": "Where is $f(x) = x^3 - 9x^2 - 5x$ concave up?",
           "options": [
             "$x > 3$",
             "$x < 3$",
@@ -15296,7 +15296,7 @@
         },
         {
           "id": "G12-AD5-v02",
-          "statement": "Where is $f(x) = 1x^3 - 9x^2 + 2x$ concave up?",
+          "statement": "Where is $f(x) = x^3 - 9x^2 + 2x$ concave up?",
           "options": [
             "$x < 3$",
             "$x > 3$",
@@ -15311,7 +15311,7 @@
         },
         {
           "id": "G12-AD5-v03",
-          "statement": "Where is $f(x) = 1x^3 - 9x^2 + 8x$ concave up?",
+          "statement": "Where is $f(x) = x^3 - 9x^2 + 8x$ concave up?",
           "options": [
             "$x < 3$",
             "$x > -3$",
@@ -15326,7 +15326,7 @@
         },
         {
           "id": "G12-AD5-v04",
-          "statement": "Where is $f(x) = 1x^3 - 6x^2 - 5x$ concave up?",
+          "statement": "Where is $f(x) = x^3 - 6x^2 - 5x$ concave up?",
           "options": [
             "$x < 2$",
             "$x > -2$",
@@ -15341,7 +15341,7 @@
         },
         {
           "id": "G12-AD5-v05",
-          "statement": "Where is $f(x) = 1x^3 - 6x^2 + 2x$ concave up?",
+          "statement": "Where is $f(x) = x^3 - 6x^2 + 2x$ concave up?",
           "options": [
             "$x > 2$",
             "$x < 2$",
@@ -15356,7 +15356,7 @@
         },
         {
           "id": "G12-AD5-v06",
-          "statement": "Where is $f(x) = 1x^3 - 6x^2 + 8x$ concave up?",
+          "statement": "Where is $f(x) = x^3 - 6x^2 + 8x$ concave up?",
           "options": [
             "$x < 2$",
             "$x > 2$",
@@ -15371,7 +15371,7 @@
         },
         {
           "id": "G12-AD5-v07",
-          "statement": "Where is $f(x) = 1x^3 - 3x^2 - 5x$ concave up?",
+          "statement": "Where is $f(x) = x^3 - 3x^2 - 5x$ concave up?",
           "options": [
             "$x < 1$",
             "$x > -1$",
@@ -15386,7 +15386,7 @@
         },
         {
           "id": "G12-AD5-v08",
-          "statement": "Where is $f(x) = 1x^3 - 3x^2 + 2x$ concave up?",
+          "statement": "Where is $f(x) = x^3 - 3x^2 + 2x$ concave up?",
           "options": [
             "$x < 1$",
             "$x > -1$",
@@ -15401,7 +15401,7 @@
         },
         {
           "id": "G12-AD5-v09",
-          "statement": "Where is $f(x) = 1x^3 - 3x^2 + 8x$ concave up?",
+          "statement": "Where is $f(x) = x^3 - 3x^2 + 8x$ concave up?",
           "options": [
             "$x > 1$",
             "$x < 1$",
@@ -15416,7 +15416,7 @@
         },
         {
           "id": "G12-AD5-v10",
-          "statement": "Where is $f(x) = 1x^3 + 3x^2 - 5x$ concave up?",
+          "statement": "Where is $f(x) = x^3 + 3x^2 - 5x$ concave up?",
           "options": [
             "$x < -1$",
             "$x > -1$",
@@ -15431,7 +15431,7 @@
         },
         {
           "id": "G12-AD5-v11",
-          "statement": "Where is $f(x) = 1x^3 + 3x^2 + 2x$ concave up?",
+          "statement": "Where is $f(x) = x^3 + 3x^2 + 2x$ concave up?",
           "options": [
             "$x < -1$",
             "$x > 1$",
@@ -15446,7 +15446,7 @@
         },
         {
           "id": "G12-AD5-v12",
-          "statement": "Where is $f(x) = 1x^3 + 3x^2 + 8x$ concave up?",
+          "statement": "Where is $f(x) = x^3 + 3x^2 + 8x$ concave up?",
           "options": [
             "$x < -1$",
             "$x > 1$",
@@ -15461,7 +15461,7 @@
         },
         {
           "id": "G12-AD5-v13",
-          "statement": "Where is $f(x) = 1x^3 + 6x^2 - 5x$ concave up?",
+          "statement": "Where is $f(x) = x^3 + 6x^2 - 5x$ concave up?",
           "options": [
             "$x > -2$",
             "$x < -2$",
@@ -15476,7 +15476,7 @@
         },
         {
           "id": "G12-AD5-v14",
-          "statement": "Where is $f(x) = 1x^3 + 6x^2 + 2x$ concave up?",
+          "statement": "Where is $f(x) = x^3 + 6x^2 + 2x$ concave up?",
           "options": [
             "$x < -2$",
             "$x > -2$",
@@ -15491,7 +15491,7 @@
         },
         {
           "id": "G12-AD5-v15",
-          "statement": "Where is $f(x) = 1x^3 + 6x^2 + 8x$ concave up?",
+          "statement": "Where is $f(x) = x^3 + 6x^2 + 8x$ concave up?",
           "options": [
             "$x < -2$",
             "$x > 2$",
@@ -15506,7 +15506,7 @@
         },
         {
           "id": "G12-AD5-v16",
-          "statement": "Where is $f(x) = 1x^3 + 12x^2 - 5x$ concave up?",
+          "statement": "Where is $f(x) = x^3 + 12x^2 - 5x$ concave up?",
           "options": [
             "$x < -4$",
             "$x > 4$",
@@ -15521,7 +15521,7 @@
         },
         {
           "id": "G12-AD5-v17",
-          "statement": "Where is $f(x) = 1x^3 + 12x^2 + 2x$ concave up?",
+          "statement": "Where is $f(x) = x^3 + 12x^2 + 2x$ concave up?",
           "options": [
             "$x > -4$",
             "$x < -4$",
@@ -15536,7 +15536,7 @@
         },
         {
           "id": "G12-AD5-v18",
-          "statement": "Where is $f(x) = 1x^3 + 12x^2 + 8x$ concave up?",
+          "statement": "Where is $f(x) = x^3 + 12x^2 + 8x$ concave up?",
           "options": [
             "$x < -4$",
             "$x > -4$",
@@ -17297,7 +17297,7 @@
       "variants": [
         {
           "id": "G12-IG6-v01",
-          "statement": "Evaluate $\\displaystyle\\int_0^{2} (1x^2 + 2)\\,dx$.",
+          "statement": "Evaluate $\\displaystyle\\int_0^{2} (x^2 + 2)\\,dx$.",
           "options": [
             "$\\frac{20}{3}$",
             "$8$",
@@ -17305,14 +17305,14 @@
             "$6$"
           ],
           "correctIndex": 0,
-          "explanation": "Antidifferentiate term by term: $\\dfrac{1x^3}{3} + 2x$, then evaluate at $2$: $\\frac{20}{3}$. Raising the power divides by the NEW power, which is $3$ here, not $2$.",
+          "explanation": "Antidifferentiate term by term: $\\dfrac{x^3}{3} + 2x$, then evaluate at $2$: $\\frac{20}{3}$. Raising the power divides by the NEW power, which is $3$ here, not $2$.",
           "check": [
             "Eq(Rational(1*8, 3) + 2*2, Rational(20, 3))"
           ]
         },
         {
           "id": "G12-IG6-v02",
-          "statement": "Evaluate $\\displaystyle\\int_0^{3} (1x^2 + 2)\\,dx$.",
+          "statement": "Evaluate $\\displaystyle\\int_0^{3} (x^2 + 2)\\,dx$.",
           "options": [
             "$\\frac{39}{2}$",
             "$15$",
@@ -17320,14 +17320,14 @@
             "$11$"
           ],
           "correctIndex": 1,
-          "explanation": "Antidifferentiate term by term: $\\dfrac{1x^3}{3} + 2x$, then evaluate at $3$: $15$. Raising the power divides by the NEW power, which is $3$ here, not $2$.",
+          "explanation": "Antidifferentiate term by term: $\\dfrac{x^3}{3} + 2x$, then evaluate at $3$: $15$. Raising the power divides by the NEW power, which is $3$ here, not $2$.",
           "check": [
             "Eq(Rational(1*27, 3) + 2*3, Rational(15, 1))"
           ]
         },
         {
           "id": "G12-IG6-v03",
-          "statement": "Evaluate $\\displaystyle\\int_0^{4} (1x^2 + 2)\\,dx$.",
+          "statement": "Evaluate $\\displaystyle\\int_0^{4} (x^2 + 2)\\,dx$.",
           "options": [
             "$40$",
             "$\\frac{64}{3}$",
@@ -17335,14 +17335,14 @@
             "$18$"
           ],
           "correctIndex": 2,
-          "explanation": "Antidifferentiate term by term: $\\dfrac{1x^3}{3} + 2x$, then evaluate at $4$: $\\frac{88}{3}$. Raising the power divides by the NEW power, which is $3$ here, not $2$.",
+          "explanation": "Antidifferentiate term by term: $\\dfrac{x^3}{3} + 2x$, then evaluate at $4$: $\\frac{88}{3}$. Raising the power divides by the NEW power, which is $3$ here, not $2$.",
           "check": [
             "Eq(Rational(1*64, 3) + 2*4, Rational(88, 3))"
           ]
         },
         {
           "id": "G12-IG6-v04",
-          "statement": "Evaluate $\\displaystyle\\int_0^{6} (1x^2 + 2)\\,dx$.",
+          "statement": "Evaluate $\\displaystyle\\int_0^{6} (x^2 + 2)\\,dx$.",
           "options": [
             "$120$",
             "$72$",
@@ -17350,14 +17350,14 @@
             "$84$"
           ],
           "correctIndex": 3,
-          "explanation": "Antidifferentiate term by term: $\\dfrac{1x^3}{3} + 2x$, then evaluate at $6$: $84$. Raising the power divides by the NEW power, which is $3$ here, not $2$.",
+          "explanation": "Antidifferentiate term by term: $\\dfrac{x^3}{3} + 2x$, then evaluate at $6$: $84$. Raising the power divides by the NEW power, which is $3$ here, not $2$.",
           "check": [
             "Eq(Rational(1*216, 3) + 2*6, Rational(84, 1))"
           ]
         },
         {
           "id": "G12-IG6-v05",
-          "statement": "Evaluate $\\displaystyle\\int_0^{2} (1x^2 + 5)\\,dx$.",
+          "statement": "Evaluate $\\displaystyle\\int_0^{2} (x^2 + 5)\\,dx$.",
           "options": [
             "$\\frac{38}{3}$",
             "$14$",
@@ -17365,14 +17365,14 @@
             "$9$"
           ],
           "correctIndex": 0,
-          "explanation": "Antidifferentiate term by term: $\\dfrac{1x^3}{3} + 5x$, then evaluate at $2$: $\\frac{38}{3}$. Raising the power divides by the NEW power, which is $3$ here, not $2$.",
+          "explanation": "Antidifferentiate term by term: $\\dfrac{x^3}{3} + 5x$, then evaluate at $2$: $\\frac{38}{3}$. Raising the power divides by the NEW power, which is $3$ here, not $2$.",
           "check": [
             "Eq(Rational(1*8, 3) + 5*2, Rational(38, 3))"
           ]
         },
         {
           "id": "G12-IG6-v06",
-          "statement": "Evaluate $\\displaystyle\\int_0^{3} (1x^2 + 5)\\,dx$.",
+          "statement": "Evaluate $\\displaystyle\\int_0^{3} (x^2 + 5)\\,dx$.",
           "options": [
             "$\\frac{57}{2}$",
             "$24$",
@@ -17380,14 +17380,14 @@
             "$14$"
           ],
           "correctIndex": 1,
-          "explanation": "Antidifferentiate term by term: $\\dfrac{1x^3}{3} + 5x$, then evaluate at $3$: $24$. Raising the power divides by the NEW power, which is $3$ here, not $2$.",
+          "explanation": "Antidifferentiate term by term: $\\dfrac{x^3}{3} + 5x$, then evaluate at $3$: $24$. Raising the power divides by the NEW power, which is $3$ here, not $2$.",
           "check": [
             "Eq(Rational(1*27, 3) + 5*3, Rational(24, 1))"
           ]
         },
         {
           "id": "G12-IG6-v07",
-          "statement": "Evaluate $\\displaystyle\\int_0^{4} (1x^2 + 5)\\,dx$.",
+          "statement": "Evaluate $\\displaystyle\\int_0^{4} (x^2 + 5)\\,dx$.",
           "options": [
             "$52$",
             "$\\frac{64}{3}$",
@@ -17395,14 +17395,14 @@
             "$21$"
           ],
           "correctIndex": 2,
-          "explanation": "Antidifferentiate term by term: $\\dfrac{1x^3}{3} + 5x$, then evaluate at $4$: $\\frac{124}{3}$. Raising the power divides by the NEW power, which is $3$ here, not $2$.",
+          "explanation": "Antidifferentiate term by term: $\\dfrac{x^3}{3} + 5x$, then evaluate at $4$: $\\frac{124}{3}$. Raising the power divides by the NEW power, which is $3$ here, not $2$.",
           "check": [
             "Eq(Rational(1*64, 3) + 5*4, Rational(124, 3))"
           ]
         },
         {
           "id": "G12-IG6-v08",
-          "statement": "Evaluate $\\displaystyle\\int_0^{6} (1x^2 + 5)\\,dx$.",
+          "statement": "Evaluate $\\displaystyle\\int_0^{6} (x^2 + 5)\\,dx$.",
           "options": [
             "$138$",
             "$72$",
@@ -17410,7 +17410,7 @@
             "$102$"
           ],
           "correctIndex": 3,
-          "explanation": "Antidifferentiate term by term: $\\dfrac{1x^3}{3} + 5x$, then evaluate at $6$: $102$. Raising the power divides by the NEW power, which is $3$ here, not $2$.",
+          "explanation": "Antidifferentiate term by term: $\\dfrac{x^3}{3} + 5x$, then evaluate at $6$: $102$. Raising the power divides by the NEW power, which is $3$ here, not $2$.",
           "check": [
             "Eq(Rational(1*216, 3) + 5*6, Rational(102, 1))"
           ]
@@ -18163,7 +18163,7 @@
             "$45^\\circ$"
           ],
           "correctIndex": 0,
-          "explanation": "Their dot product is $1 \\times -1 + 1 \\times 1 = 0$, and a zero dot product means the vectors are perpendicular.",
+          "explanation": "Their dot product is $1 \\times (-1) + 1 \\times 1 = 0$, and a zero dot product means the vectors are perpendicular.",
           "check": [
             "Eq(1*(-1) + 1*(1), 0)"
           ]
@@ -18210,7 +18210,7 @@
             "$90^\\circ$"
           ],
           "correctIndex": 3,
-          "explanation": "Their dot product is $1 \\times -2 + 2 \\times 1 = 0$, and a zero dot product means the vectors are perpendicular.",
+          "explanation": "Their dot product is $1 \\times (-2) + 2 \\times 1 = 0$, and a zero dot product means the vectors are perpendicular.",
           "check": [
             "Eq(1*(-2) + 2*(1), 0)"
           ]
@@ -18257,7 +18257,7 @@
             "$45^\\circ$"
           ],
           "correctIndex": 2,
-          "explanation": "Their dot product is $1 \\times -3 + 3 \\times 1 = 0$, and a zero dot product means the vectors are perpendicular.",
+          "explanation": "Their dot product is $1 \\times (-3) + 3 \\times 1 = 0$, and a zero dot product means the vectors are perpendicular.",
           "check": [
             "Eq(1*(-3) + 3*(1), 0)"
           ]
@@ -18304,7 +18304,7 @@
             "$45^\\circ$"
           ],
           "correctIndex": 1,
-          "explanation": "Their dot product is $1 \\times -6 + 6 \\times 1 = 0$, and a zero dot product means the vectors are perpendicular.",
+          "explanation": "Their dot product is $1 \\times (-6) + 6 \\times 1 = 0$, and a zero dot product means the vectors are perpendicular.",
           "check": [
             "Eq(1*(-6) + 6*(1), 0)"
           ]
@@ -18351,7 +18351,7 @@
             "$45^\\circ$"
           ],
           "correctIndex": 0,
-          "explanation": "Their dot product is $2 \\times -1 + 1 \\times 2 = 0$, and a zero dot product means the vectors are perpendicular.",
+          "explanation": "Their dot product is $2 \\times (-1) + 1 \\times 2 = 0$, and a zero dot product means the vectors are perpendicular.",
           "check": [
             "Eq(2*(-1) + 1*(2), 0)"
           ]
@@ -18398,7 +18398,7 @@
             "$90^\\circ$"
           ],
           "correctIndex": 3,
-          "explanation": "Their dot product is $2 \\times -2 + 2 \\times 2 = 0$, and a zero dot product means the vectors are perpendicular.",
+          "explanation": "Their dot product is $2 \\times (-2) + 2 \\times 2 = 0$, and a zero dot product means the vectors are perpendicular.",
           "check": [
             "Eq(2*(-2) + 2*(2), 0)"
           ]
@@ -18445,7 +18445,7 @@
             "$45^\\circ$"
           ],
           "correctIndex": 2,
-          "explanation": "Their dot product is $2 \\times -3 + 3 \\times 2 = 0$, and a zero dot product means the vectors are perpendicular.",
+          "explanation": "Their dot product is $2 \\times (-3) + 3 \\times 2 = 0$, and a zero dot product means the vectors are perpendicular.",
           "check": [
             "Eq(2*(-3) + 3*(2), 0)"
           ]
@@ -18492,7 +18492,7 @@
             "$45^\\circ$"
           ],
           "correctIndex": 1,
-          "explanation": "Their dot product is $2 \\times -6 + 6 \\times 2 = 0$, and a zero dot product means the vectors are perpendicular.",
+          "explanation": "Their dot product is $2 \\times (-6) + 6 \\times 2 = 0$, and a zero dot product means the vectors are perpendicular.",
           "check": [
             "Eq(2*(-6) + 6*(2), 0)"
           ]
@@ -18539,7 +18539,7 @@
             "$45^\\circ$"
           ],
           "correctIndex": 0,
-          "explanation": "Their dot product is $3 \\times -1 + 1 \\times 3 = 0$, and a zero dot product means the vectors are perpendicular.",
+          "explanation": "Their dot product is $3 \\times (-1) + 1 \\times 3 = 0$, and a zero dot product means the vectors are perpendicular.",
           "check": [
             "Eq(3*(-1) + 1*(3), 0)"
           ]
@@ -18586,7 +18586,7 @@
             "$90^\\circ$"
           ],
           "correctIndex": 3,
-          "explanation": "Their dot product is $3 \\times -2 + 2 \\times 3 = 0$, and a zero dot product means the vectors are perpendicular.",
+          "explanation": "Their dot product is $3 \\times (-2) + 2 \\times 3 = 0$, and a zero dot product means the vectors are perpendicular.",
           "check": [
             "Eq(3*(-2) + 2*(3), 0)"
           ]
@@ -18633,7 +18633,7 @@
             "$45^\\circ$"
           ],
           "correctIndex": 2,
-          "explanation": "Their dot product is $3 \\times -3 + 3 \\times 3 = 0$, and a zero dot product means the vectors are perpendicular.",
+          "explanation": "Their dot product is $3 \\times (-3) + 3 \\times 3 = 0$, and a zero dot product means the vectors are perpendicular.",
           "check": [
             "Eq(3*(-3) + 3*(3), 0)"
           ]
@@ -18680,7 +18680,7 @@
             "$45^\\circ$"
           ],
           "correctIndex": 1,
-          "explanation": "Their dot product is $3 \\times -6 + 6 \\times 3 = 0$, and a zero dot product means the vectors are perpendicular.",
+          "explanation": "Their dot product is $3 \\times (-6) + 6 \\times 3 = 0$, and a zero dot product means the vectors are perpendicular.",
           "check": [
             "Eq(3*(-6) + 6*(3), 0)"
           ]
@@ -18752,7 +18752,7 @@
             "$\\frac{1}{5}$"
           ],
           "correctIndex": 1,
-          "explanation": "The scalar projection is $\\dfrac{\\vec b \\cdot \\vec a}{|\\vec a|}$. Here the dot product is $1 \\cdot 3 + -1 \\cdot 4 = -1$ and $|\\vec a| = 5$, so the projection is $-\\frac{1}{5}$.",
+          "explanation": "The scalar projection is $\\dfrac{\\vec b \\cdot \\vec a}{|\\vec a|}$. Here the dot product is $1 \\cdot 3 + (-1) \\cdot 4 = -1$ and $|\\vec a| = 5$, so the projection is $-\\frac{1}{5}$.",
           "check": [
             "Eq(1*3 + -1*4, -1)",
             "Eq(3**2 + 4**2, 5**2)"
@@ -18800,7 +18800,7 @@
             "$-\\frac{2}{5}$"
           ],
           "correctIndex": 0,
-          "explanation": "The scalar projection is $\\dfrac{\\vec b \\cdot \\vec a}{|\\vec a|}$. Here the dot product is $2 \\cdot 3 + -1 \\cdot 4 = 2$ and $|\\vec a| = 5$, so the projection is $\\frac{2}{5}$.",
+          "explanation": "The scalar projection is $\\dfrac{\\vec b \\cdot \\vec a}{|\\vec a|}$. Here the dot product is $2 \\cdot 3 + (-1) \\cdot 4 = 2$ and $|\\vec a| = 5$, so the projection is $\\frac{2}{5}$.",
           "check": [
             "Eq(2*3 + -1*4, 2)",
             "Eq(3**2 + 4**2, 5**2)"
@@ -18848,7 +18848,7 @@
             "$1$"
           ],
           "correctIndex": 3,
-          "explanation": "The scalar projection is $\\dfrac{\\vec b \\cdot \\vec a}{|\\vec a|}$. Here the dot product is $3 \\cdot 3 + -1 \\cdot 4 = 5$ and $|\\vec a| = 5$, so the projection is $1$.",
+          "explanation": "The scalar projection is $\\dfrac{\\vec b \\cdot \\vec a}{|\\vec a|}$. Here the dot product is $3 \\cdot 3 + (-1) \\cdot 4 = 5$ and $|\\vec a| = 5$, so the projection is $1$.",
           "check": [
             "Eq(3*3 + -1*4, 5)",
             "Eq(3**2 + 4**2, 5**2)"
@@ -18896,7 +18896,7 @@
             "$2$"
           ],
           "correctIndex": 2,
-          "explanation": "The scalar projection is $\\dfrac{\\vec b \\cdot \\vec a}{|\\vec a|}$. Here the dot product is $-2 \\cdot 3 + -1 \\cdot 4 = -10$ and $|\\vec a| = 5$, so the projection is $-2$.",
+          "explanation": "The scalar projection is $\\dfrac{\\vec b \\cdot \\vec a}{|\\vec a|}$. Here the dot product is $-2 \\cdot 3 + (-1) \\cdot 4 = -10$ and $|\\vec a| = 5$, so the projection is $-2$.",
           "check": [
             "Eq(-2*3 + -1*4, -10)",
             "Eq(3**2 + 4**2, 5**2)"
@@ -18944,7 +18944,7 @@
             "$\\frac{1}{5}$"
           ],
           "correctIndex": 1,
-          "explanation": "The scalar projection is $\\dfrac{\\vec b \\cdot \\vec a}{|\\vec a|}$. Here the dot product is $1 \\cdot 6 + -1 \\cdot 8 = -2$ and $|\\vec a| = 10$, so the projection is $-\\frac{1}{5}$.",
+          "explanation": "The scalar projection is $\\dfrac{\\vec b \\cdot \\vec a}{|\\vec a|}$. Here the dot product is $1 \\cdot 6 + (-1) \\cdot 8 = -2$ and $|\\vec a| = 10$, so the projection is $-\\frac{1}{5}$.",
           "check": [
             "Eq(1*6 + -1*8, -2)",
             "Eq(6**2 + 8**2, 10**2)"
@@ -18992,7 +18992,7 @@
             "$-\\frac{2}{5}$"
           ],
           "correctIndex": 0,
-          "explanation": "The scalar projection is $\\dfrac{\\vec b \\cdot \\vec a}{|\\vec a|}$. Here the dot product is $2 \\cdot 6 + -1 \\cdot 8 = 4$ and $|\\vec a| = 10$, so the projection is $\\frac{2}{5}$.",
+          "explanation": "The scalar projection is $\\dfrac{\\vec b \\cdot \\vec a}{|\\vec a|}$. Here the dot product is $2 \\cdot 6 + (-1) \\cdot 8 = 4$ and $|\\vec a| = 10$, so the projection is $\\frac{2}{5}$.",
           "check": [
             "Eq(2*6 + -1*8, 4)",
             "Eq(6**2 + 8**2, 10**2)"
@@ -19040,7 +19040,7 @@
             "$1$"
           ],
           "correctIndex": 3,
-          "explanation": "The scalar projection is $\\dfrac{\\vec b \\cdot \\vec a}{|\\vec a|}$. Here the dot product is $3 \\cdot 6 + -1 \\cdot 8 = 10$ and $|\\vec a| = 10$, so the projection is $1$.",
+          "explanation": "The scalar projection is $\\dfrac{\\vec b \\cdot \\vec a}{|\\vec a|}$. Here the dot product is $3 \\cdot 6 + (-1) \\cdot 8 = 10$ and $|\\vec a| = 10$, so the projection is $1$.",
           "check": [
             "Eq(3*6 + -1*8, 10)",
             "Eq(6**2 + 8**2, 10**2)"
@@ -19088,7 +19088,7 @@
             "$2$"
           ],
           "correctIndex": 2,
-          "explanation": "The scalar projection is $\\dfrac{\\vec b \\cdot \\vec a}{|\\vec a|}$. Here the dot product is $-2 \\cdot 6 + -1 \\cdot 8 = -20$ and $|\\vec a| = 10$, so the projection is $-2$.",
+          "explanation": "The scalar projection is $\\dfrac{\\vec b \\cdot \\vec a}{|\\vec a|}$. Here the dot product is $-2 \\cdot 6 + (-1) \\cdot 8 = -20$ and $|\\vec a| = 10$, so the projection is $-2$.",
           "check": [
             "Eq(-2*6 + -1*8, -20)",
             "Eq(6**2 + 8**2, 10**2)"
@@ -19136,7 +19136,7 @@
             "$\\frac{7}{13}$"
           ],
           "correctIndex": 1,
-          "explanation": "The scalar projection is $\\dfrac{\\vec b \\cdot \\vec a}{|\\vec a|}$. Here the dot product is $1 \\cdot 5 + -1 \\cdot 12 = -7$ and $|\\vec a| = 13$, so the projection is $-\\frac{7}{13}$.",
+          "explanation": "The scalar projection is $\\dfrac{\\vec b \\cdot \\vec a}{|\\vec a|}$. Here the dot product is $1 \\cdot 5 + (-1) \\cdot 12 = -7$ and $|\\vec a| = 13$, so the projection is $-\\frac{7}{13}$.",
           "check": [
             "Eq(1*5 + -1*12, -7)",
             "Eq(5**2 + 12**2, 13**2)"
@@ -19184,7 +19184,7 @@
             "$\\frac{2}{13}$"
           ],
           "correctIndex": 0,
-          "explanation": "The scalar projection is $\\dfrac{\\vec b \\cdot \\vec a}{|\\vec a|}$. Here the dot product is $2 \\cdot 5 + -1 \\cdot 12 = -2$ and $|\\vec a| = 13$, so the projection is $-\\frac{2}{13}$.",
+          "explanation": "The scalar projection is $\\dfrac{\\vec b \\cdot \\vec a}{|\\vec a|}$. Here the dot product is $2 \\cdot 5 + (-1) \\cdot 12 = -2$ and $|\\vec a| = 13$, so the projection is $-\\frac{2}{13}$.",
           "check": [
             "Eq(2*5 + -1*12, -2)",
             "Eq(5**2 + 12**2, 13**2)"
@@ -19232,7 +19232,7 @@
             "$\\frac{3}{13}$"
           ],
           "correctIndex": 3,
-          "explanation": "The scalar projection is $\\dfrac{\\vec b \\cdot \\vec a}{|\\vec a|}$. Here the dot product is $3 \\cdot 5 + -1 \\cdot 12 = 3$ and $|\\vec a| = 13$, so the projection is $\\frac{3}{13}$.",
+          "explanation": "The scalar projection is $\\dfrac{\\vec b \\cdot \\vec a}{|\\vec a|}$. Here the dot product is $3 \\cdot 5 + (-1) \\cdot 12 = 3$ and $|\\vec a| = 13$, so the projection is $\\frac{3}{13}$.",
           "check": [
             "Eq(3*5 + -1*12, 3)",
             "Eq(5**2 + 12**2, 13**2)"
@@ -19280,7 +19280,7 @@
             "$\\frac{22}{13}$"
           ],
           "correctIndex": 2,
-          "explanation": "The scalar projection is $\\dfrac{\\vec b \\cdot \\vec a}{|\\vec a|}$. Here the dot product is $-2 \\cdot 5 + -1 \\cdot 12 = -22$ and $|\\vec a| = 13$, so the projection is $-\\frac{22}{13}$.",
+          "explanation": "The scalar projection is $\\dfrac{\\vec b \\cdot \\vec a}{|\\vec a|}$. Here the dot product is $-2 \\cdot 5 + (-1) \\cdot 12 = -22$ and $|\\vec a| = 13$, so the projection is $-\\frac{22}{13}$.",
           "check": [
             "Eq(-2*5 + -1*12, -22)",
             "Eq(5**2 + 12**2, 13**2)"
@@ -19862,7 +19862,7 @@
       "variants": [
         {
           "id": "G12-CS5-v01",
-          "statement": "What conic is $1x^2 + 1y^2 = 1$?",
+          "statement": "What conic is $x^2 + y^2 = 1$?",
           "options": [
             "a circle",
             "an ellipse",
@@ -19877,7 +19877,7 @@
         },
         {
           "id": "G12-CS5-v02",
-          "statement": "What conic is $1x^2 + 1y^2 = 4$?",
+          "statement": "What conic is $x^2 + y^2 = 4$?",
           "options": [
             "an ellipse",
             "a circle",
@@ -19892,7 +19892,7 @@
         },
         {
           "id": "G12-CS5-v03",
-          "statement": "What conic is $1x^2 + 1y^2 = 9$?",
+          "statement": "What conic is $x^2 + y^2 = 9$?",
           "options": [
             "an ellipse",
             "a hyperbola",
@@ -19907,7 +19907,7 @@
         },
         {
           "id": "G12-CS5-v04",
-          "statement": "What conic is $1x^2 - 1y^2 = 1$?",
+          "statement": "What conic is $x^2 - y^2 = 1$?",
           "options": [
             "an ellipse",
             "a circle",
@@ -19923,7 +19923,7 @@
         },
         {
           "id": "G12-CS5-v05",
-          "statement": "What conic is $1x^2 + 2y^2 = 1$?",
+          "statement": "What conic is $x^2 + 2y^2 = 1$?",
           "options": [
             "an ellipse",
             "a circle",
@@ -19939,7 +19939,7 @@
         },
         {
           "id": "G12-CS5-v06",
-          "statement": "What conic is $1x^2 + 2y^2 = 4$?",
+          "statement": "What conic is $x^2 + 2y^2 = 4$?",
           "options": [
             "a circle",
             "an ellipse",
@@ -19955,7 +19955,7 @@
         },
         {
           "id": "G12-CS5-v07",
-          "statement": "What conic is $1x^2 + 2y^2 = 9$?",
+          "statement": "What conic is $x^2 + 2y^2 = 9$?",
           "options": [
             "a circle",
             "a hyperbola",
@@ -19971,7 +19971,7 @@
         },
         {
           "id": "G12-CS5-v08",
-          "statement": "What conic is $1x^2 - 2y^2 = 1$?",
+          "statement": "What conic is $x^2 - 2y^2 = 1$?",
           "options": [
             "an ellipse",
             "a circle",
@@ -19987,7 +19987,7 @@
         },
         {
           "id": "G12-CS5-v09",
-          "statement": "What conic is $1x^2 + 3y^2 = 1$?",
+          "statement": "What conic is $x^2 + 3y^2 = 1$?",
           "options": [
             "an ellipse",
             "a circle",
@@ -20003,7 +20003,7 @@
         },
         {
           "id": "G12-CS5-v10",
-          "statement": "What conic is $1x^2 + 3y^2 = 4$?",
+          "statement": "What conic is $x^2 + 3y^2 = 4$?",
           "options": [
             "a circle",
             "an ellipse",
@@ -20019,7 +20019,7 @@
         },
         {
           "id": "G12-CS5-v11",
-          "statement": "What conic is $1x^2 + 3y^2 = 9$?",
+          "statement": "What conic is $x^2 + 3y^2 = 9$?",
           "options": [
             "a circle",
             "a hyperbola",
@@ -20035,7 +20035,7 @@
         },
         {
           "id": "G12-CS5-v12",
-          "statement": "What conic is $1x^2 - 3y^2 = 1$?",
+          "statement": "What conic is $x^2 - 3y^2 = 1$?",
           "options": [
             "an ellipse",
             "a circle",
@@ -20051,7 +20051,7 @@
         },
         {
           "id": "G12-CS5-v13",
-          "statement": "What conic is $1x^2 + 6y^2 = 1$?",
+          "statement": "What conic is $x^2 + 6y^2 = 1$?",
           "options": [
             "an ellipse",
             "a circle",
@@ -20067,7 +20067,7 @@
         },
         {
           "id": "G12-CS5-v14",
-          "statement": "What conic is $1x^2 + 6y^2 = 4$?",
+          "statement": "What conic is $x^2 + 6y^2 = 4$?",
           "options": [
             "a circle",
             "an ellipse",
@@ -20083,7 +20083,7 @@
         },
         {
           "id": "G12-CS5-v15",
-          "statement": "What conic is $1x^2 + 6y^2 = 9$?",
+          "statement": "What conic is $x^2 + 6y^2 = 9$?",
           "options": [
             "a circle",
             "a hyperbola",
@@ -20099,7 +20099,7 @@
         },
         {
           "id": "G12-CS5-v16",
-          "statement": "What conic is $1x^2 - 6y^2 = 1$?",
+          "statement": "What conic is $x^2 - 6y^2 = 1$?",
           "options": [
             "an ellipse",
             "a circle",
@@ -20115,7 +20115,7 @@
         },
         {
           "id": "G12-CS5-v17",
-          "statement": "What conic is $1x^2 + 9y^2 = 1$?",
+          "statement": "What conic is $x^2 + 9y^2 = 1$?",
           "options": [
             "an ellipse",
             "a circle",
@@ -20131,7 +20131,7 @@
         },
         {
           "id": "G12-CS5-v18",
-          "statement": "What conic is $1x^2 + 9y^2 = 4$?",
+          "statement": "What conic is $x^2 + 9y^2 = 4$?",
           "options": [
             "a circle",
             "an ellipse",
@@ -20147,7 +20147,7 @@
         },
         {
           "id": "G12-CS5-v19",
-          "statement": "What conic is $1x^2 + 9y^2 = 9$?",
+          "statement": "What conic is $x^2 + 9y^2 = 9$?",
           "options": [
             "a circle",
             "a hyperbola",
@@ -20163,7 +20163,7 @@
         },
         {
           "id": "G12-CS5-v20",
-          "statement": "What conic is $1x^2 - 9y^2 = 1$?",
+          "statement": "What conic is $x^2 - 9y^2 = 1$?",
           "options": [
             "an ellipse",
             "a circle",
@@ -20179,7 +20179,7 @@
         },
         {
           "id": "G12-CS5-v21",
-          "statement": "What conic is $2x^2 + 1y^2 = 1$?",
+          "statement": "What conic is $2x^2 + y^2 = 1$?",
           "options": [
             "an ellipse",
             "a circle",
@@ -20195,7 +20195,7 @@
         },
         {
           "id": "G12-CS5-v22",
-          "statement": "What conic is $2x^2 + 1y^2 = 4$?",
+          "statement": "What conic is $2x^2 + y^2 = 4$?",
           "options": [
             "a circle",
             "an ellipse",
@@ -20211,7 +20211,7 @@
         },
         {
           "id": "G12-CS5-v23",
-          "statement": "What conic is $2x^2 + 1y^2 = 9$?",
+          "statement": "What conic is $2x^2 + y^2 = 9$?",
           "options": [
             "a circle",
             "a hyperbola",
@@ -20227,7 +20227,7 @@
         },
         {
           "id": "G12-CS5-v24",
-          "statement": "What conic is $2x^2 - 1y^2 = 1$?",
+          "statement": "What conic is $2x^2 - y^2 = 1$?",
           "options": [
             "an ellipse",
             "a circle",

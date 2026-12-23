@@ -58331,7 +58331,7 @@
             "$(5; 9)$"
           ],
           "correctIndex": 1,
-          "explanation": "Add the vector to each coordinate: $(1 + 4; 6 + -3) = (5; 3)$. Subtracting the vector moves the point the wrong way.",
+          "explanation": "Add the vector to each coordinate: $(1 + 4; 6 + (-3)) = (5; 3)$. Subtracting the vector moves the point the wrong way.",
           "check": [
             "(1) + (4) == (5)",
             "(6) + (-3) == (3)"
@@ -58363,7 +58363,7 @@
             "$(-1; 1)$"
           ],
           "correctIndex": 3,
-          "explanation": "Add the vector to each coordinate: $(4 + -5; -1 + 2) = (-1; 1)$. Subtracting the vector moves the point the wrong way.",
+          "explanation": "Add the vector to each coordinate: $(4 + (-5); -1 + 2) = (-1; 1)$. Subtracting the vector moves the point the wrong way.",
           "check": [
             "(4) + (-5) == (-1)",
             "(-1) + (2) == (1)"
@@ -58395,7 +58395,7 @@
             "$(2; -4)$"
           ],
           "correctIndex": 1,
-          "explanation": "Add the vector to each coordinate: $(5 + -3; 2 + 6) = (2; 8)$. Subtracting the vector moves the point the wrong way.",
+          "explanation": "Add the vector to each coordinate: $(5 + (-3); 2 + 6) = (2; 8)$. Subtracting the vector moves the point the wrong way.",
           "check": [
             "(5) + (-3) == (2)",
             "(2) + (6) == (8)"
@@ -58411,7 +58411,7 @@
             "$(-2; 12)$"
           ],
           "correctIndex": 2,
-          "explanation": "Add the vector to each coordinate: $(-4 + 2; 7 + -5) = (-2; 2)$. Subtracting the vector moves the point the wrong way.",
+          "explanation": "Add the vector to each coordinate: $(-4 + 2; 7 + (-5)) = (-2; 2)$. Subtracting the vector moves the point the wrong way.",
           "check": [
             "(-4) + (2) == (-2)",
             "(7) + (-5) == (2)"
@@ -58427,7 +58427,7 @@
             "$(2; -5)$"
           ],
           "correctIndex": 3,
-          "explanation": "Add the vector to each coordinate: $(6 + -4; -3 + -2) = (2; -5)$. Subtracting the vector moves the point the wrong way.",
+          "explanation": "Add the vector to each coordinate: $(6 + (-4); -3 + (-2)) = (2; -5)$. Subtracting the vector moves the point the wrong way.",
           "check": [
             "(6) + (-4) == (2)",
             "(-3) + (-2) == (-5)"
@@ -58443,7 +58443,7 @@
             "$(7; 15)$"
           ],
           "correctIndex": 0,
-          "explanation": "Add the vector to each coordinate: $(2 + 5; 8 + -7) = (7; 1)$. Subtracting the vector moves the point the wrong way.",
+          "explanation": "Add the vector to each coordinate: $(2 + 5; 8 + (-7)) = (7; 1)$. Subtracting the vector moves the point the wrong way.",
           "check": [
             "(2) + (5) == (7)",
             "(8) + (-7) == (1)"
@@ -58475,7 +58475,7 @@
             "$(5; -3)$"
           ],
           "correctIndex": 2,
-          "explanation": "Add the vector to each coordinate: $(7 + -2; 1 + 4) = (5; 5)$. Subtracting the vector moves the point the wrong way.",
+          "explanation": "Add the vector to each coordinate: $(7 + (-2); 1 + 4) = (5; 5)$. Subtracting the vector moves the point the wrong way.",
           "check": [
             "(7) + (-2) == (5)",
             "(1) + (4) == (5)"
@@ -58507,7 +58507,7 @@
             "$(2; -7)$"
           ],
           "correctIndex": 0,
-          "explanation": "Add the vector to each coordinate: $(8 + -6; -5 + 2) = (2; -3)$. Subtracting the vector moves the point the wrong way.",
+          "explanation": "Add the vector to each coordinate: $(8 + (-6); -5 + 2) = (2; -3)$. Subtracting the vector moves the point the wrong way.",
           "check": [
             "(8) + (-6) == (2)",
             "(-5) + (2) == (-3)"
@@ -58523,7 +58523,7 @@
             "$(-1; 7)$"
           ],
           "correctIndex": 1,
-          "explanation": "Add the vector to each coordinate: $(-6 + 5; 4 + -3) = (-1; 1)$. Subtracting the vector moves the point the wrong way.",
+          "explanation": "Add the vector to each coordinate: $(-6 + 5; 4 + (-3)) = (-1; 1)$. Subtracting the vector moves the point the wrong way.",
           "check": [
             "(-6) + (5) == (-1)",
             "(4) + (-3) == (1)"
@@ -58539,7 +58539,7 @@
             "$(-1; 13)$"
           ],
           "correctIndex": 2,
-          "explanation": "Add the vector to each coordinate: $(3 + -4; 7 + -6) = (-1; 1)$. Subtracting the vector moves the point the wrong way.",
+          "explanation": "Add the vector to each coordinate: $(3 + (-4); 7 + (-6)) = (-1; 1)$. Subtracting the vector moves the point the wrong way.",
           "check": [
             "(3) + (-4) == (-1)",
             "(7) + (-6) == (1)"
@@ -59117,7 +59117,7 @@
             "$(-2; 15)$"
           ],
           "correctIndex": 1,
-          "explanation": "A dilation about the origin MULTIPLIES both coordinates by the factor: $(3 \\cdot -2;\\ 3 \\cdot 5) = (-6; 15)$. Adding the factor instead would be a translation, which changes size not at all.",
+          "explanation": "A dilation about the origin MULTIPLIES both coordinates by the factor: $(3 \\cdot (-2);\\ 3 \\cdot 5) = (-6; 15)$. Adding the factor instead would be a translation, which changes size not at all.",
           "check": [
             "3*(-2) == (-6)",
             "3*(5) == (15)"
@@ -59133,7 +59133,7 @@
             "$(6; -6)$"
           ],
           "correctIndex": 2,
-          "explanation": "A dilation about the origin MULTIPLIES both coordinates by the factor: $(2 \\cdot 6;\\ 2 \\cdot -3) = (12; -6)$. Adding the factor instead would be a translation, which changes size not at all.",
+          "explanation": "A dilation about the origin MULTIPLIES both coordinates by the factor: $(2 \\cdot 6;\\ 2 \\cdot (-3)) = (12; -6)$. Adding the factor instead would be a translation, which changes size not at all.",
           "check": [
             "2*(6) == (12)",
             "2*(-3) == (-6)"
@@ -59149,7 +59149,7 @@
             "$(-16; -4)$"
           ],
           "correctIndex": 3,
-          "explanation": "A dilation about the origin MULTIPLIES both coordinates by the factor: $(4 \\cdot -4;\\ 4 \\cdot -1) = (-16; -4)$. Adding the factor instead would be a translation, which changes size not at all.",
+          "explanation": "A dilation about the origin MULTIPLIES both coordinates by the factor: $(4 \\cdot (-4);\\ 4 \\cdot (-1)) = (-16; -4)$. Adding the factor instead would be a translation, which changes size not at all.",
           "check": [
             "4*(-4) == (-16)",
             "4*(-1) == (-4)"
@@ -59181,7 +59181,7 @@
             "$(-7; 6)$"
           ],
           "correctIndex": 1,
-          "explanation": "A dilation about the origin MULTIPLIES both coordinates by the factor: $(2 \\cdot -7;\\ 2 \\cdot 3) = (-14; 6)$. Adding the factor instead would be a translation, which changes size not at all.",
+          "explanation": "A dilation about the origin MULTIPLIES both coordinates by the factor: $(2 \\cdot (-7);\\ 2 \\cdot 3) = (-14; 6)$. Adding the factor instead would be a translation, which changes size not at all.",
           "check": [
             "2*(-7) == (-14)",
             "2*(3) == (6)"
@@ -59197,7 +59197,7 @@
             "$(1; -30)$"
           ],
           "correctIndex": 2,
-          "explanation": "A dilation about the origin MULTIPLIES both coordinates by the factor: $(5 \\cdot 1;\\ 5 \\cdot -6) = (5; -30)$. Adding the factor instead would be a translation, which changes size not at all.",
+          "explanation": "A dilation about the origin MULTIPLIES both coordinates by the factor: $(5 \\cdot 1;\\ 5 \\cdot (-6)) = (5; -30)$. Adding the factor instead would be a translation, which changes size not at all.",
           "check": [
             "5*(1) == (5)",
             "5*(-6) == (-30)"
@@ -59229,7 +59229,7 @@
             "$(-3; -15)$"
           ],
           "correctIndex": 0,
-          "explanation": "A dilation about the origin MULTIPLIES both coordinates by the factor: $(3 \\cdot -3;\\ 3 \\cdot -5) = (-9; -15)$. Adding the factor instead would be a translation, which changes size not at all.",
+          "explanation": "A dilation about the origin MULTIPLIES both coordinates by the factor: $(3 \\cdot (-3);\\ 3 \\cdot (-5)) = (-9; -15)$. Adding the factor instead would be a translation, which changes size not at all.",
           "check": [
             "3*(-3) == (-9)",
             "3*(-5) == (-15)"
@@ -59261,7 +59261,7 @@
             "$(-6; 6)$"
           ],
           "correctIndex": 2,
-          "explanation": "A dilation about the origin MULTIPLIES both coordinates by the factor: $(3 \\cdot -6;\\ 3 \\cdot 2) = (-18; 6)$. Adding the factor instead would be a translation, which changes size not at all.",
+          "explanation": "A dilation about the origin MULTIPLIES both coordinates by the factor: $(3 \\cdot (-6);\\ 3 \\cdot 2) = (-18; 6)$. Adding the factor instead would be a translation, which changes size not at all.",
           "check": [
             "3*(-6) == (-18)",
             "3*(2) == (6)"
@@ -59277,7 +59277,7 @@
             "$(14; -8)$"
           ],
           "correctIndex": 3,
-          "explanation": "A dilation about the origin MULTIPLIES both coordinates by the factor: $(2 \\cdot 7;\\ 2 \\cdot -4) = (14; -8)$. Adding the factor instead would be a translation, which changes size not at all.",
+          "explanation": "A dilation about the origin MULTIPLIES both coordinates by the factor: $(2 \\cdot 7;\\ 2 \\cdot (-4)) = (14; -8)$. Adding the factor instead would be a translation, which changes size not at all.",
           "check": [
             "2*(7) == (14)",
             "2*(-4) == (-8)"
@@ -60088,7 +60088,7 @@
             "$(-2; -4)$"
           ],
           "correctIndex": 0,
-          "explanation": "Average the endpoints: $\\left(\\frac{-3 + -5}{2}; \\frac{0 + -4}{2}\\right) = (-4; -2)$. Adding without halving gives $(-8; -4)$.",
+          "explanation": "Average the endpoints: $\\left(\\frac{-3 + (-5)}{2}; \\frac{0 + (-4)}{2}\\right) = (-4; -2)$. Adding without halving gives $(-8; -4)$.",
           "check": [
             "Rational((-3) + (-5), 2) == (-4)",
             "Rational((0) + (-4), 2) == (-2)"
@@ -60120,7 +60120,7 @@
             "$(1; 3)$"
           ],
           "correctIndex": 2,
-          "explanation": "Average the endpoints: $\\left(\\frac{7 + -1}{2}; \\frac{-1 + 3}{2}\\right) = (3; 1)$. Adding without halving gives $(6; 2)$.",
+          "explanation": "Average the endpoints: $\\left(\\frac{7 + (-1)}{2}; \\frac{-1 + 3}{2}\\right) = (3; 1)$. Adding without halving gives $(6; 2)$.",
           "check": [
             "Rational((7) + (-1), 2) == (3)",
             "Rational((-1) + (3), 2) == (1)"
@@ -60136,7 +60136,7 @@
             "$(2; -5)$"
           ],
           "correctIndex": 3,
-          "explanation": "Average the endpoints: $\\left(\\frac{0 + 4}{2}; \\frac{-2 + -8}{2}\\right) = (2; -5)$. Adding without halving gives $(4; -10)$.",
+          "explanation": "Average the endpoints: $\\left(\\frac{0 + 4}{2}; \\frac{-2 + (-8)}{2}\\right) = (2; -5)$. Adding without halving gives $(4; -10)$.",
           "check": [
             "Rational((0) + (4), 2) == (2)",
             "Rational((-2) + (-8), 2) == (-5)"
@@ -60152,7 +60152,7 @@
             "$(4; 1)$"
           ],
           "correctIndex": 0,
-          "explanation": "Average the endpoints: $\\left(\\frac{5 + -3}{2}; \\frac{5 + 3}{2}\\right) = (1; 4)$. Adding without halving gives $(2; 8)$.",
+          "explanation": "Average the endpoints: $\\left(\\frac{5 + (-3)}{2}; \\frac{5 + 3}{2}\\right) = (1; 4)$. Adding without halving gives $(2; 8)$.",
           "check": [
             "Rational((5) + (-3), 2) == (1)",
             "Rational((5) + (3), 2) == (4)"
@@ -60168,7 +60168,7 @@
             "$(-2; -8)$"
           ],
           "correctIndex": 1,
-          "explanation": "Average the endpoints: $\\left(\\frac{-7 + -9}{2}; \\frac{-3 + -1}{2}\\right) = (-8; -2)$. Adding without halving gives $(-16; -4)$.",
+          "explanation": "Average the endpoints: $\\left(\\frac{-7 + (-9)}{2}; \\frac{-3 + (-1)}{2}\\right) = (-8; -2)$. Adding without halving gives $(-16; -4)$.",
           "check": [
             "Rational((-7) + (-9), 2) == (-8)",
             "Rational((-3) + (-1), 2) == (-2)"
@@ -60184,7 +60184,7 @@
             "$(1; 7)$"
           ],
           "correctIndex": 2,
-          "explanation": "Average the endpoints: $\\left(\\frac{8 + 6}{2}; \\frac{3 + -1}{2}\\right) = (7; 1)$. Adding without halving gives $(14; 2)$.",
+          "explanation": "Average the endpoints: $\\left(\\frac{8 + 6}{2}; \\frac{3 + (-1)}{2}\\right) = (7; 1)$. Adding without halving gives $(14; 2)$.",
           "check": [
             "Rational((8) + (6), 2) == (7)",
             "Rational((3) + (-1), 2) == (1)"
@@ -60200,7 +60200,7 @@
             "$(-2; -5)$"
           ],
           "correctIndex": 3,
-          "explanation": "Average the endpoints: $\\left(\\frac{-4 + 0}{2}; \\frac{-5 + -5}{2}\\right) = (-2; -5)$. Adding without halving gives $(-4; -10)$.",
+          "explanation": "Average the endpoints: $\\left(\\frac{-4 + 0}{2}; \\frac{-5 + (-5)}{2}\\right) = (-2; -5)$. Adding without halving gives $(-4; -10)$.",
           "check": [
             "Rational((-4) + (0), 2) == (-2)",
             "Rational((-5) + (-5), 2) == (-5)"
@@ -60216,7 +60216,7 @@
             "$(4; -3)$"
           ],
           "correctIndex": 0,
-          "explanation": "Average the endpoints: $\\left(\\frac{1 + -7}{2}; \\frac{2 + 6}{2}\\right) = (-3; 4)$. Adding without halving gives $(-6; 8)$.",
+          "explanation": "Average the endpoints: $\\left(\\frac{1 + (-7)}{2}; \\frac{2 + 6}{2}\\right) = (-3; 4)$. Adding without halving gives $(-6; 8)$.",
           "check": [
             "Rational((1) + (-7), 2) == (-3)",
             "Rational((2) + (6), 2) == (4)"
@@ -60248,7 +60248,7 @@
             "$(-2; -4)$"
           ],
           "correctIndex": 2,
-          "explanation": "Average the endpoints: $\\left(\\frac{-6 + -2}{2}; \\frac{1 + -5}{2}\\right) = (-4; -2)$. Adding without halving gives $(-8; -4)$.",
+          "explanation": "Average the endpoints: $\\left(\\frac{-6 + (-2)}{2}; \\frac{1 + (-5)}{2}\\right) = (-4; -2)$. Adding without halving gives $(-8; -4)$.",
           "check": [
             "Rational((-6) + (-2), 2) == (-4)",
             "Rational((1) + (-5), 2) == (-2)"
@@ -60264,7 +60264,7 @@
             "$(-5; -8)$"
           ],
           "correctIndex": 3,
-          "explanation": "Average the endpoints: $\\left(\\frac{-1 + -9}{2}; \\frac{-7 + -9}{2}\\right) = (-5; -8)$. Adding without halving gives $(-10; -16)$.",
+          "explanation": "Average the endpoints: $\\left(\\frac{-1 + (-9)}{2}; \\frac{-7 + (-9)}{2}\\right) = (-5; -8)$. Adding without halving gives $(-10; -16)$.",
           "check": [
             "Rational((-1) + (-9), 2) == (-5)",
             "Rational((-7) + (-9), 2) == (-8)"
@@ -60312,7 +60312,7 @@
             "$(1; -1)$"
           ],
           "correctIndex": 2,
-          "explanation": "Average the endpoints: $\\left(\\frac{0 + -2}{2}; \\frac{-3 + 5}{2}\\right) = (-1; 1)$. Adding without halving gives $(-2; 2)$.",
+          "explanation": "Average the endpoints: $\\left(\\frac{0 + (-2)}{2}; \\frac{-3 + 5}{2}\\right) = (-1; 1)$. Adding without halving gives $(-2; 2)$.",
           "check": [
             "Rational((0) + (-2), 2) == (-1)",
             "Rational((-3) + (5), 2) == (1)"
@@ -60328,7 +60328,7 @@
             "$(7; 1)$"
           ],
           "correctIndex": 3,
-          "explanation": "Average the endpoints: $\\left(\\frac{5 + 9}{2}; \\frac{4 + -2}{2}\\right) = (7; 1)$. Adding without halving gives $(14; 2)$.",
+          "explanation": "Average the endpoints: $\\left(\\frac{5 + 9}{2}; \\frac{4 + (-2)}{2}\\right) = (7; 1)$. Adding without halving gives $(14; 2)$.",
           "check": [
             "Rational((5) + (9), 2) == (7)",
             "Rational((4) + (-2), 2) == (1)"
@@ -60344,7 +60344,7 @@
             "$(4; -3)$"
           ],
           "correctIndex": 0,
-          "explanation": "Average the endpoints: $\\left(\\frac{-2 + -4}{2}; \\frac{3 + 5}{2}\\right) = (-3; 4)$. Adding without halving gives $(-6; 8)$.",
+          "explanation": "Average the endpoints: $\\left(\\frac{-2 + (-4)}{2}; \\frac{3 + 5}{2}\\right) = (-3; 4)$. Adding without halving gives $(-6; 8)$.",
           "check": [
             "Rational((-2) + (-4), 2) == (-3)",
             "Rational((3) + (5), 2) == (4)"
@@ -60376,7 +60376,7 @@
             "$(-2; 4)$"
           ],
           "correctIndex": 2,
-          "explanation": "Average the endpoints: $\\left(\\frac{8 + 0}{2}; \\frac{2 + -6}{2}\\right) = (4; -2)$. Adding without halving gives $(8; -4)$.",
+          "explanation": "Average the endpoints: $\\left(\\frac{8 + 0}{2}; \\frac{2 + (-6)}{2}\\right) = (4; -2)$. Adding without halving gives $(8; -4)$.",
           "check": [
             "Rational((8) + (0), 2) == (4)",
             "Rational((2) + (-6), 2) == (-2)"
@@ -60408,7 +60408,7 @@
             "$(-5; 2)$"
           ],
           "correctIndex": 0,
-          "explanation": "Average the endpoints: $\\left(\\frac{6 + -2}{2}; \\frac{-7 + -3}{2}\\right) = (2; -5)$. Adding without halving gives $(4; -10)$.",
+          "explanation": "Average the endpoints: $\\left(\\frac{6 + (-2)}{2}; \\frac{-7 + (-3)}{2}\\right) = (2; -5)$. Adding without halving gives $(4; -10)$.",
           "check": [
             "Rational((6) + (-2), 2) == (2)",
             "Rational((-7) + (-3), 2) == (-5)"
@@ -60424,7 +60424,7 @@
             "$(4; -7)$"
           ],
           "correctIndex": 1,
-          "explanation": "Average the endpoints: $\\left(\\frac{-6 + -8}{2}; \\frac{0 + 8}{2}\\right) = (-7; 4)$. Adding without halving gives $(-14; 8)$.",
+          "explanation": "Average the endpoints: $\\left(\\frac{-6 + (-8)}{2}; \\frac{0 + 8}{2}\\right) = (-7; 4)$. Adding without halving gives $(-14; 8)$.",
           "check": [
             "Rational((-6) + (-8), 2) == (-7)",
             "Rational((0) + (8), 2) == (4)"
@@ -60456,7 +60456,7 @@
             "$(0; -2)$"
           ],
           "correctIndex": 3,
-          "explanation": "Average the endpoints: $\\left(\\frac{4 + -4}{2}; \\frac{-1 + -3}{2}\\right) = (0; -2)$. Adding without halving gives $(0; -4)$.",
+          "explanation": "Average the endpoints: $\\left(\\frac{4 + (-4)}{2}; \\frac{-1 + (-3)}{2}\\right) = (0; -2)$. Adding without halving gives $(0; -4)$.",
           "check": [
             "Rational((4) + (-4), 2) == (0)",
             "Rational((-1) + (-3), 2) == (-2)"
@@ -60488,7 +60488,7 @@
             "$(1; -2)$"
           ],
           "correctIndex": 1,
-          "explanation": "Average the endpoints: $\\left(\\frac{2 + -6}{2}; \\frac{5 + -3}{2}\\right) = (-2; 1)$. Adding without halving gives $(-4; 2)$.",
+          "explanation": "Average the endpoints: $\\left(\\frac{2 + (-6)}{2}; \\frac{5 + (-3)}{2}\\right) = (-2; 1)$. Adding without halving gives $(-4; 2)$.",
           "check": [
             "Rational((2) + (-6), 2) == (-2)",
             "Rational((5) + (-3), 2) == (1)"
@@ -60504,7 +60504,7 @@
             "$(-5; 6)$"
           ],
           "correctIndex": 2,
-          "explanation": "Average the endpoints: $\\left(\\frac{7 + 5}{2}; \\frac{-3 + -7}{2}\\right) = (6; -5)$. Adding without halving gives $(12; -10)$.",
+          "explanation": "Average the endpoints: $\\left(\\frac{7 + 5}{2}; \\frac{-3 + (-7)}{2}\\right) = (6; -5)$. Adding without halving gives $(12; -10)$.",
           "check": [
             "Rational((7) + (5), 2) == (6)",
             "Rational((-3) + (-7), 2) == (-5)"
@@ -60520,7 +60520,7 @@
             "$(-3; 4)$"
           ],
           "correctIndex": 3,
-          "explanation": "Average the endpoints: $\\left(\\frac{-5 + -1}{2}; \\frac{4 + 4}{2}\\right) = (-3; 4)$. Adding without halving gives $(-6; 8)$.",
+          "explanation": "Average the endpoints: $\\left(\\frac{-5 + (-1)}{2}; \\frac{4 + 4}{2}\\right) = (-3; 4)$. Adding without halving gives $(-6; 8)$.",
           "check": [
             "Rational((-5) + (-1), 2) == (-3)",
             "Rational((4) + (4), 2) == (4)"
@@ -60536,7 +60536,7 @@
             "$(-2; -4)$"
           ],
           "correctIndex": 0,
-          "explanation": "Average the endpoints: $\\left(\\frac{0 + -8}{2}; \\frac{-4 + 0}{2}\\right) = (-4; -2)$. Adding without halving gives $(-8; -4)$.",
+          "explanation": "Average the endpoints: $\\left(\\frac{0 + (-8)}{2}; \\frac{-4 + 0}{2}\\right) = (-4; -2)$. Adding without halving gives $(-8; -4)$.",
           "check": [
             "Rational((0) + (-8), 2) == (-4)",
             "Rational((-4) + (0), 2) == (-2)"
@@ -60552,7 +60552,7 @@
             "$(-5; 2)$"
           ],
           "correctIndex": 1,
-          "explanation": "Average the endpoints: $\\left(\\frac{3 + 1}{2}; \\frac{-6 + -4}{2}\\right) = (2; -5)$. Adding without halving gives $(4; -10)$.",
+          "explanation": "Average the endpoints: $\\left(\\frac{3 + 1}{2}; \\frac{-6 + (-4)}{2}\\right) = (2; -5)$. Adding without halving gives $(4; -10)$.",
           "check": [
             "Rational((3) + (1), 2) == (2)",
             "Rational((-6) + (-4), 2) == (-5)"
@@ -60568,7 +60568,7 @@
             "$(-2; 0)$"
           ],
           "correctIndex": 2,
-          "explanation": "Average the endpoints: $\\left(\\frac{1 + -1}{2}; \\frac{0 + -4}{2}\\right) = (0; -2)$. Adding without halving gives $(0; -4)$.",
+          "explanation": "Average the endpoints: $\\left(\\frac{1 + (-1)}{2}; \\frac{0 + (-4)}{2}\\right) = (0; -2)$. Adding without halving gives $(0; -4)$.",
           "check": [
             "Rational((1) + (-1), 2) == (0)",
             "Rational((0) + (-4), 2) == (-2)"
@@ -60584,7 +60584,7 @@
             "$(6; -5)$"
           ],
           "correctIndex": 3,
-          "explanation": "Average the endpoints: $\\left(\\frac{4 + 8}{2}; \\frac{-2 + -8}{2}\\right) = (6; -5)$. Adding without halving gives $(12; -10)$.",
+          "explanation": "Average the endpoints: $\\left(\\frac{4 + 8}{2}; \\frac{-2 + (-8)}{2}\\right) = (6; -5)$. Adding without halving gives $(12; -10)$.",
           "check": [
             "Rational((4) + (8), 2) == (6)",
             "Rational((-2) + (-8), 2) == (-5)"
@@ -60600,7 +60600,7 @@
             "$(-2; -4)$"
           ],
           "correctIndex": 0,
-          "explanation": "Average the endpoints: $\\left(\\frac{-3 + -5}{2}; \\frac{-3 + -1}{2}\\right) = (-4; -2)$. Adding without halving gives $(-8; -4)$.",
+          "explanation": "Average the endpoints: $\\left(\\frac{-3 + (-5)}{2}; \\frac{-3 + (-1)}{2}\\right) = (-4; -2)$. Adding without halving gives $(-8; -4)$.",
           "check": [
             "Rational((-3) + (-5), 2) == (-4)",
             "Rational((-3) + (-1), 2) == (-2)"
@@ -60616,7 +60616,7 @@
             "$(1; -6)$"
           ],
           "correctIndex": 1,
-          "explanation": "Average the endpoints: $\\left(\\frac{-5 + -7}{2}; \\frac{3 + -1}{2}\\right) = (-6; 1)$. Adding without halving gives $(-12; 2)$.",
+          "explanation": "Average the endpoints: $\\left(\\frac{-5 + (-7)}{2}; \\frac{3 + (-1)}{2}\\right) = (-6; 1)$. Adding without halving gives $(-12; 2)$.",
           "check": [
             "Rational((-5) + (-7), 2) == (-6)",
             "Rational((3) + (-1), 2) == (1)"
@@ -60632,7 +60632,7 @@
             "$(-5; 2)$"
           ],
           "correctIndex": 2,
-          "explanation": "Average the endpoints: $\\left(\\frac{0 + 4}{2}; \\frac{-5 + -5}{2}\\right) = (2; -5)$. Adding without halving gives $(4; -10)$.",
+          "explanation": "Average the endpoints: $\\left(\\frac{0 + 4}{2}; \\frac{-5 + (-5)}{2}\\right) = (2; -5)$. Adding without halving gives $(4; -10)$.",
           "check": [
             "Rational((0) + (4), 2) == (2)",
             "Rational((-5) + (-5), 2) == (-5)"
@@ -60648,7 +60648,7 @@
             "$(1; 4)$"
           ],
           "correctIndex": 3,
-          "explanation": "Average the endpoints: $\\left(\\frac{5 + -3}{2}; \\frac{2 + 6}{2}\\right) = (1; 4)$. Adding without halving gives $(2; 8)$.",
+          "explanation": "Average the endpoints: $\\left(\\frac{5 + (-3)}{2}; \\frac{2 + 6}{2}\\right) = (1; 4)$. Adding without halving gives $(2; 8)$.",
           "check": [
             "Rational((5) + (-3), 2) == (1)",
             "Rational((2) + (6), 2) == (4)"
@@ -61427,7 +61427,7 @@
             "$y = -x + 4$"
           ],
           "correctIndex": 1,
-          "explanation": "The slope is $\\dfrac{11 - (3)}{3 - (1)} = 4$. Substituting $(1; 3)$ gives $3 = 4 \\cdot 1 + b$, so $b = -1$. The second point confirms it: $4 \\cdot 3 + -1 = 11$. Only one line passes through both, so a wrong slope or a wrong intercept misses one of them.",
+          "explanation": "The slope is $\\dfrac{11 - (3)}{3 - (1)} = 4$. Substituting $(1; 3)$ gives $3 = 4 \\cdot 1 + b$, so $b = -1$. The second point confirms it: $4 \\cdot 3 + (-1) = 11$. Only one line passes through both, so a wrong slope or a wrong intercept misses one of them.",
           "check": [
             "4*(1) + (-1) == 3",
             "4*(3) + (-1) == 11"
@@ -61443,7 +61443,7 @@
             "$y = 9x + 2$"
           ],
           "correctIndex": 2,
-          "explanation": "The slope is $\\dfrac{13 - (5)}{2 - (-2)} = 2$. Substituting $(-2; 5)$ gives $5 = 2 \\cdot -2 + b$, so $b = 9$. The second point confirms it: $2 \\cdot 2 + 9 = 13$. Only one line passes through both, so a wrong slope or a wrong intercept misses one of them.",
+          "explanation": "The slope is $\\dfrac{13 - (5)}{2 - (-2)} = 2$. Substituting $(-2; 5)$ gives $5 = 2 \\cdot (-2) + b$, so $b = 9$. The second point confirms it: $2 \\cdot 2 + 9 = 13$. Only one line passes through both, so a wrong slope or a wrong intercept misses one of them.",
           "check": [
             "2*(-2) + (9) == 5",
             "2*(2) + (9) == 13"
@@ -61459,7 +61459,7 @@
             "$y = 3x - 4$"
           ],
           "correctIndex": 3,
-          "explanation": "The slope is $\\dfrac{5 - (-4)}{3 - (0)} = 3$. Substituting $(0; -4)$ gives $-4 = 3 \\cdot 0 + b$, so $b = -4$. The second point confirms it: $3 \\cdot 3 + -4 = 5$. Only one line passes through both, so a wrong slope or a wrong intercept misses one of them.",
+          "explanation": "The slope is $\\dfrac{5 - (-4)}{3 - (0)} = 3$. Substituting $(0; -4)$ gives $-4 = 3 \\cdot 0 + b$, so $b = -4$. The second point confirms it: $3 \\cdot 3 + (-4) = 5$. Only one line passes through both, so a wrong slope or a wrong intercept misses one of them.",
           "check": [
             "3*(0) + (-4) == -4",
             "3*(3) + (-4) == 5"
@@ -61475,7 +61475,7 @@
             "$y = -5x + 3$"
           ],
           "correctIndex": 0,
-          "explanation": "The slope is $\\dfrac{10 - (1)}{5 - (2)} = 3$. Substituting $(2; 1)$ gives $1 = 3 \\cdot 2 + b$, so $b = -5$. The second point confirms it: $3 \\cdot 5 + -5 = 10$. Only one line passes through both, so a wrong slope or a wrong intercept misses one of them.",
+          "explanation": "The slope is $\\dfrac{10 - (1)}{5 - (2)} = 3$. Substituting $(2; 1)$ gives $1 = 3 \\cdot 2 + b$, so $b = -5$. The second point confirms it: $3 \\cdot 5 + (-5) = 10$. Only one line passes through both, so a wrong slope or a wrong intercept misses one of them.",
           "check": [
             "3*(2) + (-5) == 1",
             "3*(5) + (-5) == 10"
@@ -61491,7 +61491,7 @@
             "$y = 4x - 2$"
           ],
           "correctIndex": 1,
-          "explanation": "The slope is $\\dfrac{2 - (6)}{1 - (-1)} = -2$. Substituting $(-1; 6)$ gives $6 = -2 \\cdot -1 + b$, so $b = 4$. The second point confirms it: $-2 \\cdot 1 + 4 = 2$. Only one line passes through both, so a wrong slope or a wrong intercept misses one of them.",
+          "explanation": "The slope is $\\dfrac{2 - (6)}{1 - (-1)} = -2$. Substituting $(-1; 6)$ gives $6 = -2 \\cdot (-1) + b$, so $b = 4$. The second point confirms it: $-2 \\cdot 1 + 4 = 2$. Only one line passes through both, so a wrong slope or a wrong intercept misses one of them.",
           "check": [
             "-2*(-1) + (4) == 6",
             "-2*(1) + (4) == 2"
@@ -61507,7 +61507,7 @@
             "$y = -16x + 4$"
           ],
           "correctIndex": 2,
-          "explanation": "The slope is $\\dfrac{8 - (0)}{6 - (4)} = 4$. Substituting $(4; 0)$ gives $0 = 4 \\cdot 4 + b$, so $b = -16$. The second point confirms it: $4 \\cdot 6 + -16 = 8$. Only one line passes through both, so a wrong slope or a wrong intercept misses one of them.",
+          "explanation": "The slope is $\\dfrac{8 - (0)}{6 - (4)} = 4$. Substituting $(4; 0)$ gives $0 = 4 \\cdot 4 + b$, so $b = -16$. The second point confirms it: $4 \\cdot 6 + (-16) = 8$. Only one line passes through both, so a wrong slope or a wrong intercept misses one of them.",
           "check": [
             "4*(4) + (-16) == 0",
             "4*(6) + (-16) == 8"
@@ -61523,7 +61523,7 @@
             "$y = 3x + 11$"
           ],
           "correctIndex": 3,
-          "explanation": "The slope is $\\dfrac{11 - (2)}{0 - (-3)} = 3$. Substituting $(-3; 2)$ gives $2 = 3 \\cdot -3 + b$, so $b = 11$. The second point confirms it: $3 \\cdot 0 + 11 = 11$. Only one line passes through both, so a wrong slope or a wrong intercept misses one of them.",
+          "explanation": "The slope is $\\dfrac{11 - (2)}{0 - (-3)} = 3$. Substituting $(-3; 2)$ gives $2 = 3 \\cdot (-3) + b$, so $b = 11$. The second point confirms it: $3 \\cdot 0 + 11 = 11$. Only one line passes through both, so a wrong slope or a wrong intercept misses one of them.",
           "check": [
             "3*(-3) + (11) == 2",
             "3*(0) + (11) == 11"
@@ -61539,7 +61539,7 @@
             "$y = -8x + 3$"
           ],
           "correctIndex": 0,
-          "explanation": "The slope is $\\dfrac{4 - (-5)}{4 - (1)} = 3$. Substituting $(1; -5)$ gives $-5 = 3 \\cdot 1 + b$, so $b = -8$. The second point confirms it: $3 \\cdot 4 + -8 = 4$. Only one line passes through both, so a wrong slope or a wrong intercept misses one of them.",
+          "explanation": "The slope is $\\dfrac{4 - (-5)}{4 - (1)} = 3$. Substituting $(1; -5)$ gives $-5 = 3 \\cdot 1 + b$, so $b = -8$. The second point confirms it: $3 \\cdot 4 + (-8) = 4$. Only one line passes through both, so a wrong slope or a wrong intercept misses one of them.",
           "check": [
             "3*(1) + (-8) == -5",
             "3*(4) + (-8) == 4"
@@ -61555,7 +61555,7 @@
             "$y = -22x + 5$"
           ],
           "correctIndex": 1,
-          "explanation": "The slope is $\\dfrac{13 - (3)}{7 - (5)} = 5$. Substituting $(5; 3)$ gives $3 = 5 \\cdot 5 + b$, so $b = -22$. The second point confirms it: $5 \\cdot 7 + -22 = 13$. Only one line passes through both, so a wrong slope or a wrong intercept misses one of them.",
+          "explanation": "The slope is $\\dfrac{13 - (3)}{7 - (5)} = 5$. Substituting $(5; 3)$ gives $3 = 5 \\cdot 5 + b$, so $b = -22$. The second point confirms it: $5 \\cdot 7 + (-22) = 13$. Only one line passes through both, so a wrong slope or a wrong intercept misses one of them.",
           "check": [
             "5*(5) + (-22) == 3",
             "5*(7) + (-22) == 13"
@@ -61571,7 +61571,7 @@
             "$y = -2x - 3$"
           ],
           "correctIndex": 2,
-          "explanation": "The slope is $\\dfrac{3 - (9)}{-2 - (-4)} = -3$. Substituting $(-4; 9)$ gives $9 = -3 \\cdot -4 + b$, so $b = -3$. The second point confirms it: $-3 \\cdot -2 + -3 = 3$. Only one line passes through both, so a wrong slope or a wrong intercept misses one of them.",
+          "explanation": "The slope is $\\dfrac{3 - (9)}{-2 - (-4)} = -3$. Substituting $(-4; 9)$ gives $9 = -3 \\cdot (-4) + b$, so $b = -3$. The second point confirms it: $-3 \\cdot (-2) + (-3) = 3$. Only one line passes through both, so a wrong slope or a wrong intercept misses one of them.",
           "check": [
             "-3*(-4) + (-3) == 9",
             "-3*(-2) + (-3) == 3"
@@ -61612,7 +61612,7 @@
             "$(7; 2)$"
           ],
           "correctIndex": 0,
-          "explanation": "Double the midpoint, then subtract $A$: $B = (2 \\cdot 5 - 2;\\ 2 \\cdot -1 - 3) = (8; -5)$. Doubling $A$ instead of $M$ is the classic slip.",
+          "explanation": "Double the midpoint, then subtract $A$: $B = (2 \\cdot 5 - 2;\\ 2 \\cdot (-1) - 3) = (8; -5)$. Doubling $A$ instead of $M$ is the classic slip.",
           "check": [
             "Rational((2) + (8), 2) == (5)",
             "Rational((3) + (-5), 2) == (-1)"
@@ -61628,7 +61628,7 @@
             "$(-4; 5)$"
           ],
           "correctIndex": 1,
-          "explanation": "Double the midpoint, then subtract $A$: $B = (2 \\cdot 0 - -4;\\ 2 \\cdot 4 - 1) = (4; 7)$. Doubling $A$ instead of $M$ is the classic slip.",
+          "explanation": "Double the midpoint, then subtract $A$: $B = (2 \\cdot 0 - (-4);\\ 2 \\cdot 4 - 1) = (4; 7)$. Doubling $A$ instead of $M$ is the classic slip.",
           "check": [
             "Rational((-4) + (4), 2) == (0)",
             "Rational((1) + (7), 2) == (4)"
@@ -61644,7 +61644,7 @@
             "$(6; 1)$"
           ],
           "correctIndex": 2,
-          "explanation": "Double the midpoint, then subtract $A$: $B = (2 \\cdot 1 - 5;\\ 2 \\cdot 3 - -2) = (-3; 8)$. Doubling $A$ instead of $M$ is the classic slip.",
+          "explanation": "Double the midpoint, then subtract $A$: $B = (2 \\cdot 1 - 5;\\ 2 \\cdot 3 - (-2)) = (-3; 8)$. Doubling $A$ instead of $M$ is the classic slip.",
           "check": [
             "Rational((5) + (-3), 2) == (1)",
             "Rational((-2) + (8), 2) == (3)"
@@ -61660,7 +61660,7 @@
             "$(2; 7)$"
           ],
           "correctIndex": 3,
-          "explanation": "Double the midpoint, then subtract $A$: $B = (2 \\cdot -2 - -6;\\ 2 \\cdot 2 - -3) = (2; 7)$. Doubling $A$ instead of $M$ is the classic slip.",
+          "explanation": "Double the midpoint, then subtract $A$: $B = (2 \\cdot (-2) - (-6);\\ 2 \\cdot 2 - (-3)) = (2; 7)$. Doubling $A$ instead of $M$ is the classic slip.",
           "check": [
             "Rational((-6) + (2), 2) == (-2)",
             "Rational((-3) + (7), 2) == (2)"
@@ -61676,7 +61676,7 @@
             "$(10; 2)$"
           ],
           "correctIndex": 0,
-          "explanation": "Double the midpoint, then subtract $A$: $B = (2 \\cdot 3 - 7;\\ 2 \\cdot -2 - 4) = (-1; -8)$. Doubling $A$ instead of $M$ is the classic slip.",
+          "explanation": "Double the midpoint, then subtract $A$: $B = (2 \\cdot 3 - 7;\\ 2 \\cdot (-2) - 4) = (-1; -8)$. Doubling $A$ instead of $M$ is the classic slip.",
           "check": [
             "Rational((7) + (-1), 2) == (3)",
             "Rational((4) + (-8), 2) == (-2)"
@@ -61692,7 +61692,7 @@
             "$(5; -6)$"
           ],
           "correctIndex": 1,
-          "explanation": "Double the midpoint, then subtract $A$: $B = (2 \\cdot 4 - 1;\\ 2 \\cdot -1 - -5) = (7; 3)$. Doubling $A$ instead of $M$ is the classic slip.",
+          "explanation": "Double the midpoint, then subtract $A$: $B = (2 \\cdot 4 - 1;\\ 2 \\cdot (-1) - (-5)) = (7; 3)$. Doubling $A$ instead of $M$ is the classic slip.",
           "check": [
             "Rational((1) + (7), 2) == (4)",
             "Rational((-5) + (3), 2) == (-1)"
@@ -61708,7 +61708,7 @@
             "$(-1; 7)$"
           ],
           "correctIndex": 2,
-          "explanation": "Double the midpoint, then subtract $A$: $B = (2 \\cdot 2 - -3;\\ 2 \\cdot 1 - 6) = (7; -4)$. Doubling $A$ instead of $M$ is the classic slip.",
+          "explanation": "Double the midpoint, then subtract $A$: $B = (2 \\cdot 2 - (-3);\\ 2 \\cdot 1 - 6) = (7; -4)$. Doubling $A$ instead of $M$ is the classic slip.",
           "check": [
             "Rational((-3) + (7), 2) == (2)",
             "Rational((6) + (-4), 2) == (1)"
@@ -61724,7 +61724,7 @@
             "$(-2; 9)$"
           ],
           "correctIndex": 3,
-          "explanation": "Double the midpoint, then subtract $A$: $B = (2 \\cdot 3 - 8;\\ 2 \\cdot 4 - -1) = (-2; 9)$. Doubling $A$ instead of $M$ is the classic slip.",
+          "explanation": "Double the midpoint, then subtract $A$: $B = (2 \\cdot 3 - 8;\\ 2 \\cdot 4 - (-1)) = (-2; 9)$. Doubling $A$ instead of $M$ is the classic slip.",
           "check": [
             "Rational((8) + (-2), 2) == (3)",
             "Rational((-1) + (9), 2) == (4)"
@@ -61740,7 +61740,7 @@
             "$(-6; -5)$"
           ],
           "correctIndex": 0,
-          "explanation": "Double the midpoint, then subtract $A$: $B = (2 \\cdot -1 - -5;\\ 2 \\cdot -1 - -4) = (3; 2)$. Doubling $A$ instead of $M$ is the classic slip.",
+          "explanation": "Double the midpoint, then subtract $A$: $B = (2 \\cdot (-1) - (-5);\\ 2 \\cdot (-1) - (-4)) = (3; 2)$. Doubling $A$ instead of $M$ is the classic slip.",
           "check": [
             "Rational((-5) + (3), 2) == (-1)",
             "Rational((-4) + (2), 2) == (-1)"
@@ -61756,7 +61756,7 @@
             "$(4; 7)$"
           ],
           "correctIndex": 1,
-          "explanation": "Double the midpoint, then subtract $A$: $B = (2 \\cdot -2 - 6;\\ 2 \\cdot 5 - 2) = (-10; 8)$. Doubling $A$ instead of $M$ is the classic slip.",
+          "explanation": "Double the midpoint, then subtract $A$: $B = (2 \\cdot (-2) - 6;\\ 2 \\cdot 5 - 2) = (-10; 8)$. Doubling $A$ instead of $M$ is the classic slip.",
           "check": [
             "Rational((6) + (-10), 2) == (-2)",
             "Rational((2) + (8), 2) == (5)"
@@ -61788,7 +61788,7 @@
             "$(2; -7)$"
           ],
           "correctIndex": 3,
-          "explanation": "Double the midpoint, then subtract $A$: $B = (2 \\cdot -3 - -8;\\ 2 \\cdot -2 - 3) = (2; -7)$. Doubling $A$ instead of $M$ is the classic slip.",
+          "explanation": "Double the midpoint, then subtract $A$: $B = (2 \\cdot (-3) - (-8);\\ 2 \\cdot (-2) - 3) = (2; -7)$. Doubling $A$ instead of $M$ is the classic slip.",
           "check": [
             "Rational((-8) + (2), 2) == (-3)",
             "Rational((3) + (-7), 2) == (-2)"
