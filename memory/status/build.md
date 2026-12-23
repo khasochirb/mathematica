@@ -14,6 +14,15 @@ touching any of those; it is not summarised here.
 
 ---
 
+## 2026-12-23 06:35 UTC — mode: ship
+**Did:**
+- Problem bank relaid out after Khas's two finals-review PDFs: lettered parts, A1/A2 numbering, side by side. New PDF style `bank` (40/60/80/100 problems, default); the 10-30 sheet with answer boxes is now "Worksheet".
+- Unit and mixed pages on the site use the same parts and numbers (`bankParts()` in `lib/bank-slots.ts`; `buildSlots` is gone). A problem opens in place when clicked.
+- Gates: vitest 1400/1400, tsc, build. After that run only one print-CSS line changed (build, tsc and the PDF tests re-run). Walked locally with a stand-in sign-in.
+**Landed where:** branch `claude/grade-6-math-verify-xe1tak` (7f51a97). NOT deployed. No migration.
+**Blocked on:** Khas: the deploy word, and approval of the new Mongolian wording.
+**Others should know:** content gap: outside Grade 8 linear equations and Algebra 2 radicals, a part is mostly one sentence with new numbers, which the denser layout makes obvious. Needs a content session.
+
 ## 23 Dec 2026 05:45 UTC — mode: ship
 **Did:**
 - Practice is write-in everywhere (bank, runner, mixed, SAT/IB topic practice, practice PDFs). Multiple choice only in tests and exams. `lib/bank-practice.ts` makes the practice version of a bank, `lib/written-answer.ts` marks typed answers; unclear ones the student compares and marks (`self_marked`).
