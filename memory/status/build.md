@@ -14,6 +14,12 @@ touching any of those; it is not summarised here.
 
 ---
 
+## 2026-12-23 16:00 UTC — mode: ship
+**Did:** Khas asked for the hub and courses pages to be tidied. ЭШ, SAT and IB now share one skeleton (progress, three doors: course / problem bank / practice PDFs, then the tests once). Removed on Khas's call: the general-maths card on SAT, the tests buttons, the coming-soon block on ЭШ. Also removed the same general-maths card from IB's Learn page. /math and /math/problem-bank are grouped by grade, subject and integrated year. Fixed on the way: Integrated Math 3 was described as three units (it has eight), the bank counted test-only problems, the ЭШ drill opened on a disabled choice.
+**Landed where:** branch `claude/grade-6-math-verify-xe1tak` (8b45315). NOT deployed. Grade 10 by kind is on the same branch, also not deployed.
+**Blocked on:** Khas saying deploy
+**Others should know:** no routes added or removed, no migrations. `components/hub/HubKit.tsx` owns the skeleton and `lib/hub-consistency.test.ts` pins it. The ЭШ practice page moved to `components/esh/EshPractice.tsx`. New Mongolian labels are mine, written inline.
+
 ## 2026-12-23 15:00 UTC — mode: content
 **Did:**
 - Grade 10 problem bank rewritten by kind: 7 units, 428 kinds, 1284 problems, both languages (`scripts/pb/g10/`).
