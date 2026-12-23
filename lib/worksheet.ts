@@ -143,7 +143,7 @@ export function pickSheets(topic: BankTopic, unitIds: string[], count: number, s
   const queues = unitIds.map((id) => {
     const forms = unitForms(topic, id);
     for (const f of forms) pools.set(f, distinctVariants(f, seen));
-    const byLevel = [1, 2, 3].map((l) => shuffle(forms.filter((f) => f.level === l), r));
+    const byLevel = [1, 2, 3].map((l) => shuffle(forms.filter((f) => Math.min(3, Math.max(1, f.level || 1)) === l), r));
     const out: BankForm[] = [];
     for (let i = 0; out.length < forms.length; i++) for (const b of byLevel) if (b[i]) out.push(b[i]);
     return out;

@@ -47,6 +47,7 @@ def P(mn, en, ans, wrong, why, hint, check, fig=None):
 
 class Part:
     def __init__(self, letter, level, title, note, skill, method):
+        assert level in (1, 2, 3), (letter, level)  # the sheet picker sorts by these three
         self.letter, self.level, self.title, self.note, self.skill, self.method = letter, level, title, note, skill, method
         self.kinds = []
         assert "$" not in "".join(title), title  # headings print as plain text

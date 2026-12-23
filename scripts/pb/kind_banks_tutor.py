@@ -21,6 +21,7 @@ MODULES = {
     "7": ["proportional", "rational", "equations", "percent", "geometry", "probability", "sampling"],
     "6": ["ratios", "fractions_unit", "decimals", "percentages", "integers", "factors", "expressions", "coordinate", "geometry", "data"],
     "9": ["equations", "inequalities", "functions", "models", "systems", "piecewise", "distributions"],
+    "10": ["polynomials", "quadratic_equations", "parabolas", "rational", "radicals", "exponential", "probability"],
 }
 
 if __name__ == "__main__":

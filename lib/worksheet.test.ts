@@ -30,6 +30,11 @@ describe("pickSheets", () => {
       expect(maxSheets(pools, 10)).toBe(MAX_SHEETS);
     }
   });
+  it("finishes when a type carries a level outside 1..3", () => {
+    const t = banks[0];
+    const odd = { ...t, forms: t.forms.map((f, i) => ({ ...f, level: [0, 4, 5][i % 3] as 1 })) };
+    expect(pickSheets(odd, [t.units[0].id], 10, 1, 1)?.[0]).toHaveLength(10);
+  });
   it("refuses what a pool cannot fill", () => {
     const t = banks[0];
     expect(pickSheets(t, [t.units[0].id], 100, 6, 1)).toBeNull();

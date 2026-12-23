@@ -5859,215 +5859,320 @@
     "blurb": "Unit-by-unit practice for the whole Grade 10 year — polynomials and factoring, quadratic equations and functions, rational expressions, radicals and rational exponents, exponential functions, and counting.",
     "courseLadder": true,
     "unitCount": 7,
-    "problemCount": 1465,
+    "problemCount": 1284,
     "forms": [
       {
-        "id": "g10-degree",
+        "id": "g10-po-A",
         "unit": "polynomials-and-factoring",
         "level": 1
       },
       {
-        "id": "g10-add-poly",
+        "id": "g10-po-B",
         "unit": "polynomials-and-factoring",
         "level": 1
       },
       {
-        "id": "g10-multiply-binomials",
+        "id": "g10-po-C",
         "unit": "polynomials-and-factoring",
         "level": 2
       },
       {
-        "id": "g10-special-products",
+        "id": "g10-po-D",
         "unit": "polynomials-and-factoring",
         "level": 2
       },
       {
-        "id": "g10-factor",
+        "id": "g10-po-E",
+        "unit": "polynomials-and-factoring",
+        "level": 1
+      },
+      {
+        "id": "g10-po-F",
         "unit": "polynomials-and-factoring",
         "level": 2
       },
       {
-        "id": "g10-zero-product",
+        "id": "g10-po-G",
+        "unit": "polynomials-and-factoring",
+        "level": 2
+      },
+      {
+        "id": "g10-po-H",
         "unit": "polynomials-and-factoring",
         "level": 3
       },
       {
-        "id": "g10-square-roots",
+        "id": "g10-po-Challenge",
+        "unit": "polynomials-and-factoring",
+        "level": 3
+      },
+      {
+        "id": "g10-qe-A",
         "unit": "quadratic-equations",
         "level": 1
       },
       {
-        "id": "g10-by-factoring",
+        "id": "g10-qe-B",
         "unit": "quadratic-equations",
         "level": 1
       },
       {
-        "id": "g10-complete-square",
+        "id": "g10-qe-C",
         "unit": "quadratic-equations",
         "level": 2
       },
       {
-        "id": "g10-formula",
+        "id": "g10-qe-D",
         "unit": "quadratic-equations",
         "level": 2
       },
       {
-        "id": "g10-discriminant",
+        "id": "g10-qe-E",
         "unit": "quadratic-equations",
         "level": 2
       },
       {
-        "id": "g10-choose-method",
+        "id": "g10-qe-F",
+        "unit": "quadratic-equations",
+        "level": 2
+      },
+      {
+        "id": "g10-qe-G",
         "unit": "quadratic-equations",
         "level": 3
       },
       {
-        "id": "g10-vertex-form",
+        "id": "g10-qe-H",
+        "unit": "quadratic-equations",
+        "level": 3
+      },
+      {
+        "id": "g10-qe-Challenge",
+        "unit": "quadratic-equations",
+        "level": 3
+      },
+      {
+        "id": "g10-qf-A",
         "unit": "quadratic-functions",
         "level": 1
       },
       {
-        "id": "g10-y-intercept",
+        "id": "g10-qf-B",
         "unit": "quadratic-functions",
         "level": 1
       },
       {
-        "id": "g10-axis",
+        "id": "g10-qf-C",
+        "unit": "quadratic-functions",
+        "level": 1
+      },
+      {
+        "id": "g10-qf-D",
         "unit": "quadratic-functions",
         "level": 2
       },
       {
-        "id": "g10-roots",
+        "id": "g10-qf-E",
         "unit": "quadratic-functions",
         "level": 2
       },
       {
-        "id": "g10-max-min",
+        "id": "g10-qf-F",
         "unit": "quadratic-functions",
         "level": 2
       },
       {
-        "id": "g10-expand-vertex",
+        "id": "g10-qf-G",
+        "unit": "quadratic-functions",
+        "level": 2
+      },
+      {
+        "id": "g10-qf-H",
         "unit": "quadratic-functions",
         "level": 3
       },
       {
-        "id": "g10-simplify-rational",
+        "id": "g10-qf-Challenge",
+        "unit": "quadratic-functions",
+        "level": 3
+      },
+      {
+        "id": "g10-re-A",
         "unit": "rational-expressions",
         "level": 1
       },
       {
-        "id": "g10-excluded",
+        "id": "g10-re-B",
         "unit": "rational-expressions",
         "level": 1
       },
       {
-        "id": "g10-multiply-rational",
+        "id": "g10-re-C",
+        "unit": "rational-expressions",
+        "level": 1
+      },
+      {
+        "id": "g10-re-D",
         "unit": "rational-expressions",
         "level": 2
       },
       {
-        "id": "g10-add-rational",
+        "id": "g10-re-E",
         "unit": "rational-expressions",
         "level": 2
       },
       {
-        "id": "g10-solve-rational",
+        "id": "g10-re-F",
         "unit": "rational-expressions",
         "level": 2
       },
       {
-        "id": "g10-work-rate",
+        "id": "g10-re-G",
+        "unit": "rational-expressions",
+        "level": 2
+      },
+      {
+        "id": "g10-re-H",
         "unit": "rational-expressions",
         "level": 3
       },
       {
-        "id": "g10-simplify-radical",
+        "id": "g10-re-Challenge",
+        "unit": "rational-expressions",
+        "level": 3
+      },
+      {
+        "id": "g10-ra-A",
         "unit": "radicals-and-rational-exponents",
         "level": 1
       },
       {
-        "id": "g10-radical-ops",
+        "id": "g10-ra-B",
+        "unit": "radicals-and-rational-exponents",
+        "level": 2
+      },
+      {
+        "id": "g10-ra-C",
         "unit": "radicals-and-rational-exponents",
         "level": 1
       },
       {
-        "id": "g10-rationalise",
+        "id": "g10-ra-D",
         "unit": "radicals-and-rational-exponents",
         "level": 2
       },
       {
-        "id": "g10-rational-exponents",
+        "id": "g10-ra-E",
         "unit": "radicals-and-rational-exponents",
         "level": 2
       },
       {
-        "id": "g10-radical-formula",
-        "unit": "radicals-and-rational-exponents",
-        "level": 2
-      },
-      {
-        "id": "g10-solve-radical",
+        "id": "g10-ra-F",
         "unit": "radicals-and-rational-exponents",
         "level": 3
       },
       {
-        "id": "g10-exponential-value",
+        "id": "g10-ra-G",
+        "unit": "radicals-and-rational-exponents",
+        "level": 3
+      },
+      {
+        "id": "g10-ra-H",
+        "unit": "radicals-and-rational-exponents",
+        "level": 3
+      },
+      {
+        "id": "g10-ra-Challenge",
+        "unit": "radicals-and-rational-exponents",
+        "level": 3
+      },
+      {
+        "id": "g10-ex-A",
         "unit": "exponential-functions",
         "level": 1
       },
       {
-        "id": "g10-growth-decay",
+        "id": "g10-ex-B",
         "unit": "exponential-functions",
         "level": 1
       },
       {
-        "id": "g10-exp-vs-linear",
+        "id": "g10-ex-C",
+        "unit": "exponential-functions",
+        "level": 1
+      },
+      {
+        "id": "g10-ex-D",
         "unit": "exponential-functions",
         "level": 2
       },
       {
-        "id": "g10-compound",
+        "id": "g10-ex-E",
         "unit": "exponential-functions",
         "level": 2
       },
       {
-        "id": "g10-half-life",
+        "id": "g10-ex-F",
         "unit": "exponential-functions",
         "level": 2
       },
       {
-        "id": "g10-build-model",
+        "id": "g10-ex-G",
+        "unit": "exponential-functions",
+        "level": 2
+      },
+      {
+        "id": "g10-ex-H",
         "unit": "exponential-functions",
         "level": 3
       },
       {
-        "id": "g10-counting",
+        "id": "g10-ex-Challenge",
+        "unit": "exponential-functions",
+        "level": 3
+      },
+      {
+        "id": "g10-pc-A",
         "unit": "probability-and-counting",
         "level": 1
       },
       {
-        "id": "g10-probability-basics",
+        "id": "g10-pc-B",
         "unit": "probability-and-counting",
         "level": 1
       },
       {
-        "id": "g10-permutations",
+        "id": "g10-pc-C",
         "unit": "probability-and-counting",
         "level": 2
       },
       {
-        "id": "g10-combinations",
+        "id": "g10-pc-D",
         "unit": "probability-and-counting",
         "level": 2
       },
       {
-        "id": "g10-compound-probability",
+        "id": "g10-pc-E",
         "unit": "probability-and-counting",
         "level": 2
       },
       {
-        "id": "g10-probability-counting",
+        "id": "g10-pc-F",
+        "unit": "probability-and-counting",
+        "level": 2
+      },
+      {
+        "id": "g10-pc-G",
+        "unit": "probability-and-counting",
+        "level": 2
+      },
+      {
+        "id": "g10-pc-H",
+        "unit": "probability-and-counting",
+        "level": 3
+      },
+      {
+        "id": "g10-pc-Challenge",
         "unit": "probability-and-counting",
         "level": 3
       }
