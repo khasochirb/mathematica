@@ -127,7 +127,7 @@ def _(b, e):
 # ---------------------------------------------------------------- B
 B = Part("B", 2, ("Зэргийн зэрэг", "Powers of powers"),
          ("Зэргийг зэрэг дэвшүүлэхэд илтгэгчийг үржүүлнэ.", "Raising a power to a power multiplies the exponents."),
-         ("Зэрэг, үржвэр, ноогдворыг зэрэг дэвшүүлэх.", "Raise a power, a product and a quotient to a power."),
+         ("Зэрэг, үржвэр, ногдворыг зэрэг дэвшүүлэх.", "Raise a power, a product and a quotient to a power."),
          ("Хаалтан доторх үржигдэхүүн бүр зэрэг дэвшинэ.", "Every factor in the brackets is raised."))
 
 

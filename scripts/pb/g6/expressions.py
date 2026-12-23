@@ -343,11 +343,11 @@ def _(e, g, bad, ck):
              (f"$x$ дээр хийсэн үйлдлийг урвуугаар нь буцаана: {g[0]}.", f"Undo what was done to $x$: {g[1]}."), ("$x$ дээр ямар үйлдэл хийсэн байна вэ?", "What was done to $x$?"), [ck])
 
 
-@C.kind("stripped-drill", 2, [(("$5(a + 2)$", "үржвэр", "product"), "a", "5*(4+2)", 30), (("$5a + 2$", "нийлбэр", "sum"), "a", "5*4+2", 22), (("$\\frac{a - 3}{4}$", "ноогдвор", "quotient"), "a", "(11-3)/4", 2)])
+@C.kind("stripped-drill", 2, [(("$5(a + 2)$", "үржвэр", "product"), "a", "5*(4+2)", 30), (("$5a + 2$", "нийлбэр", "sum"), "a", "5*4+2", 22), (("$\\frac{a - 3}{4}$", "ногдвор", "quotient"), "a", "(11-3)/4", 2)])
 def _(t, x, ck, v):
     e, mn, en = t
-    o = [("нийлбэр", "sum"), ("ялгавар", "difference"), ("үржвэр", "product"), ("ноогдвор", "quotient")]
-    return P(f"{e} илэрхийлэлд хамгийн сүүлд хийх үйлдлийн үр дүнг юу гэж нэрлэх вэ? Нийлбэр, ялгавар, үржвэр, ноогдвор гэсэн үгсийн нэгээр хариулаарай.", f"What is the result of the last operation in {e} called? Answer with one of the words sum, difference, product, quotient.", (mn, en),
+    o = [("нийлбэр", "sum"), ("ялгавар", "difference"), ("үржвэр", "product"), ("ногдвор", "quotient")]
+    return P(f"{e} илэрхийлэлд хамгийн сүүлд хийх үйлдлийн үр дүнг юу гэж нэрлэх вэ? Нийлбэр, ялгавар, үржвэр, ногдвор гэсэн үгсийн нэгээр хариулаарай.", f"What is the result of the last operation in {e} called? Answer with one of the words sum, difference, product, quotient.", (mn, en),
              [(w, "left-to-right", ("Хамгийн сүүлд хийх үйлдлийг дахин хараарай.", "Look again at which operation comes last.")) for w in o if w != (mn, en)],
              (f"Илэрхийллийг бодоход сүүлчийн үйлдэл нь {'үржүүлэх' if en == 'product' else 'нэмэх' if en == 'sum' else 'хуваах'}, үр дүн нь {mn}.", f"The last operation is {'multiplying' if en == 'product' else 'adding' if en == 'sum' else 'dividing'}, so the result is a {en}."),
              ("$a$-гийн оронд тоо тавьж, үйлдлийн дарааллыг хараарай.", "Put a number in place of $a$ and follow the order."), [f"Eq({ck}, {v})"])
