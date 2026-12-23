@@ -115,6 +115,34 @@ describe("the same value in another form is handed to the student", () => {
 
 // The whole corpus, both languages: an answer typed as authored is right, and
 // no authored wrong option is ever accepted.
+describe("absolute values and units", () => {
+  it("reads a number in front of an absolute value", () => {
+    expect(k("y=-2|x-1|+5", "$y = -2|x - 1| + 5$")).toBe("correct");
+    expect(k("1/2|x+2|-1", "$y = \\frac{1}{2}|x + 2| - 1$")).toBe("correct");
+    expect(k("-2|x+1|+5", "$y = -2|x - 1| + 5$")).toBe("incorrect");
+  });
+  it("does not take one unit for another", () => {
+    expect(k("6 cm²", "$6$ cm", ["$6$ cm²"])).toBe("incorrect");
+    expect(k("6 см", "$6$ cm", ["$6$ cm²"])).toBe("correct");
+    expect(k("6", "$6$ cm", ["$6$ cm²"])).toBe("correct");
+    expect(k("13.9 м^2", "$13.9$ м²")).toBe("correct");
+  });
+});
+
+describe("an unnamed function is not a number", () => {
+  it("tells a reflection in one axis from the other", () => {
+    expect(k("g(x) = -f(x)", "$g(x) = f(-x)$")).toBe("incorrect");
+    expect(k("f(-x)", "$g(x) = -f(x)$")).toBe("incorrect");
+    expect(k("f(x+2)-3", "$g(x) = f(x - 2) - 3$")).toBe("incorrect");
+  });
+  it("still takes the right one however it is typed", () => {
+    expect(k("f(-x)", "$g(x) = f(-x)$")).toBe("correct");
+    expect(k("-3 + 2f(x-2)", "$g(x) = 2f(x - 2) - 3$")).toBe("correct");
+    expect(k("f(g(x))", "$f(g(x))$")).toBe("correct");
+    expect(k("x(x+1)", "$x(x + 1)$")).toBe("correct");
+  });
+});
+
 describe("every practice problem", () => {
   const topics = [...getBankTopics(), getSatBankTopic(), getIbBankTopic("sl"), getIbBankTopic("hl")];
   const all = topics.flatMap((t) => {

@@ -582,3 +582,6 @@
 /* The problem bank's grid: formulas sized to the text, so rows stay short. */
 .problem-grid .katex { font-size: 1.1em; }
 .problem-grid .katex-display { margin: 0.35em 0; }
+/* Clocks, line graphs and bar charts bring a grey card from the lessons. In the
+   dense bank they sit on the page like every other figure. */
+.problem-grid .gm-fade.rounded-xl { background: transparent !important; border: 0 !important; padding: 0 !important; justify-content: flex-start !important; }

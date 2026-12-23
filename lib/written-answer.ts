@@ -150,7 +150,7 @@ function parseExpr(src: string): Node | null {
       if (s[i] === "*") { i++; parts.push(unary()); }
       else if (s[i] === "/") { i++; parts.push({ t: "inv", a: unary() }); }
       else if (i < s.length && /[\da-zA-Z(.]/.test(s[i])) parts.push(power()); // 2x, 3(x+1)
-      else if (s[i] === "|" && !inAbs && /^\|\s*[-\da-zA-Z(]/.test(s.slice(i)) && parts[0].t === "num" && parts.length === 1) parts.push(power()); // 4|x + 3|
+      else if (s[i] === "|" && !inAbs && /^\|\s*[-\da-zA-Z(]/.test(s.slice(i)) && parts.every((q) => !varsOf(q).size)) parts.push(power()); // 4|x + 3|, -2|x|, (1/2)|x|
       else break;
     }
     return parts.length === 1 ? parts[0] : { t: "mul", a: parts };
@@ -219,6 +219,11 @@ function parseExpr(src: string): Node | null {
       const call: Node = { t: "fn", f: name, a: arg };
       return exp ? { t: "pow", a: call, b: exp } : call;
     }
+    // f(-x) is the function f at -x, not f times -x: it is not -f(x).
+    if (/^[fg]\(/.test(s.slice(i))) {
+      const f = s[i++];
+      return { t: "fn", f, a: atom() };
+    }
     if (/[a-zA-Z]/.test(s[i] ?? "")) {
       let v = s[i++].toLowerCase();
       if (s[i] === "_") {
@@ -246,12 +251,21 @@ function parseExpr(src: string): Node | null {
   }
 }
 
+/** Stand-ins for "some function f": neither even, odd nor linear, so only equal arguments agree. */
+const UNKNOWN_FN: Record<string, (x: number) => number> = {
+  f: (x) => Math.sin(1.3 * x + 0.7) + 0.31 * x * x + 0.9 * x + 2.17,
+  g: (x) => Math.cos(0.8 * x + 0.4) + 0.23 * x * x - 1.1 * x + 3.41,
+};
+
 function varsOf(n: Node, out = new Set<string>()): Set<string> {
   if (n.t === "var") { if (n.v !== "pi") out.add(n.v); }
   else if (n.t === "add" || n.t === "mul") n.a.forEach((x) => varsOf(x, out));
   else if (n.t === "pow") { varsOf(n.a, out); varsOf(n.b, out); }
   else if (n.t === "root") { varsOf(n.n, out); varsOf(n.a, out); }
-  else if (n.t !== "num") varsOf(n.a as Node, out);
+  else if (n.t !== "num") {
+    if (n.t === "fn" && UNKNOWN_FN[n.f]) out.add(n.f);
+    varsOf(n.a as Node, out);
+  }
   return out;
 }
 
@@ -280,6 +294,7 @@ function value(n: Node, at: Record<string, number>): number {
       if (f === "cot") return 1 / Math.tan(a);
       if (f === "sec") return 1 / Math.cos(a);
       if (f === "csc") return 1 / Math.sin(a);
+      if (UNKNOWN_FN[f]) return UNKNOWN_FN[f](a);
       const g = { sin: Math.sin, cos: Math.cos, tan: Math.tan, arcsin: Math.asin, arccos: Math.acos, arctan: Math.atan, abs: Math.abs }[f];
       return g ? g(a) : NaN;
     }
@@ -551,8 +566,8 @@ const UNITS: Record<string, string> = { см: "cm", мм: "mm", км: "km", м: 
 /** The answer as plain maths, with its unit set aside (12π cm², 5 м). */
 function tidy(raw: string): { s: string; unit: string } {
   const s = plainMath(head(raw)).replace(/\s*\bonly\b/i, "").replace(/\s*%\s*/g, " ").replace(/\s*[.]$/, "").trim();
-  const m = /^(.*[\d)i])\s*(?<![a-zA-Z(])(cm|mm|km|m|см|мм|км|м|units?|нэгж|deg|degrees?|градус)(?:\s*\^\s*\(?\d\)?)?$/i.exec(s);
-  return m ? { s: m[1].trim(), unit: UNITS[m[2].toLowerCase()] ?? m[2].toLowerCase() } : { s, unit: "" };
+  const m = /^(.*[\d)i])\s*(?<![a-zA-Z(])(cm|mm|km|m|см|мм|км|м|units?|нэгж|deg|degrees?|градус)(?:\s*\^\s*\(?(\d)\)?)?$/i.exec(s);
+  return m ? { s: m[1].trim(), unit: (UNITS[m[2].toLowerCase()] ?? m[2].toLowerCase()) + (m[3] ?? "") } : { s, unit: "" };
 }
 
 /** A number and nothing but its unit: "$0.35$ кг", "$13.9$ м²", "$6$ cm", "$12$ сурагч". The number alone, or null. */
@@ -562,15 +577,18 @@ function withUnit(option: string): string | null {
 }
 
 function compareTo(input: string, option: string): Same {
+  // 6 cm² is not 6 cm. An answer typed without a unit is judged by its number.
+  const units = [tidy(input).unit, tidy(option).unit];
+  if (units[0] && units[1] && units[0] !== units[1]) return "unknown";
   if (checkNumericAnswer(input, option) === "correct") return "shape";
   // The question names the unit, so the bare number is the whole answer.
   const n = withUnit(option);
   if (n && parseNumericAnswer(input) !== null && checkNumericAnswer(input, n) === "correct") return "shape";
+  if (n && units[0] && units[0] === units[1] && checkNumericAnswer(tidy(input).s, n) === "correct") return "shape";
   if (wordy(option)) return sameWords(input, option);
   const w = tidy(option);
   const g = tidy(input);
   if (!g.s) return "unknown";
-  if (w.unit && g.unit && w.unit !== g.unit) return "unknown";
   const list = pieces(w.s, false);
   // "-3, 1" for the point (-3, 1) is one answer, not two.
   if (list.length === 1 && /^[a-zA-Z]?'?\s*=?\s*[([{].*[,;].*[)\]}]$/.test(list[0])) return sameSet([g.s], list);
