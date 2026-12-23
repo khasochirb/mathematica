@@ -91,7 +91,7 @@ HUB_BANKS = {"sat", "ib-sl", "ib-hl"}
 sys.path.insert(0, PB_DIR)
 from tidy import tidy_variant  # noqa: E402
 
-TUTOR_BUILDERS = ["g8_linear_equations_tutor.py", "a2_radicals_tutor.py", "g8_banks_tutor.py"]
+TUTOR_BUILDERS = ["g8_linear_equations_tutor.py", "a2_radicals_tutor.py", "kind_banks_tutor.py"]
 
 
 def main():

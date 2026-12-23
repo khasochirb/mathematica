@@ -133,6 +133,34 @@ def cube_fig(label=None):
                     ["ab", "bc", "cd", "da", "be", "ef", "fc", "fg", "gd"], label, 150)
 
 
+def geo_fig(pts, objects, show=(), height=170):
+    """A drawing from named points {"A": (x, y)}: only the points in `show` get a dot and letter.
+    Objects: seg, ang, circle, arc, polygon below, or a dict of lib/genmath-interactive.ts GeoObjectSpec."""
+    return {"mode": "geo", "geo": {"points": [{"id": i, "x": round(float(x), 4), "y": round(float(y), 4)} for i, (x, y) in pts.items()],
+                                   "hidePoints": [i for i in pts if i not in show], "height": height, "objects": list(objects)}}
+
+
+def seg(a, b, label=None, **kw):
+    return {"kind": "segment", "from": a, "to": b, **({"label": label} if label else {}), **kw}
+
+
+def ang(at, a, b, label=None, **kw):
+    return {"kind": "angle", "at": at, "from": a, "to": b, **({"label": label} if label else {}), **kw}
+
+
+def circle(at, r, **kw):
+    return {"kind": "circle", "at": at, "r": float(r), **kw}
+
+
+def arc(at, r, start, end, **kw):
+    """Anticlockwise from start to end degrees; sector=True joins it to the centre, fill=True shades."""
+    return {"kind": "arc", "at": at, "r": float(r), "start": float(start), "end": float(end), **kw}
+
+
+def polygon(*pts, **kw):
+    return {"kind": "polygon", "points": list(pts), **kw}
+
+
 # --- realise ---------------------------------------------------------------
 def _pair(t):
     return t if isinstance(t, tuple) else (t, t)
@@ -215,8 +243,8 @@ def type_name(e):
     return e.__class__.__name__
 
 
-def build_unit(course, mod):
-    """Replace a unit's forms in data/problembank/<course>.json and write its Mongolian table."""
+def build_unit(course, mod, dry=False):
+    """dry: run every check, write nothing. Otherwise replace a unit's forms in data/problembank/<course>.json and write its Mongolian table."""
     unit, prefix = mod.UNIT, mod.PREFIX
     bank_path = os.path.join(ROOT, "data", "problembank", f"{course}.json")
     bank = json.load(open(bank_path, encoding="utf-8"))
@@ -251,6 +279,9 @@ def build_unit(course, mod):
                                 "instruction": part.note[0], "variants": mns}
     if faults:
         raise SystemExit("\n".join(faults))
+    if dry:
+        print(f"{course}/{unit}: OK, {len(forms)} parts, {sum(len(p.kinds) for p in mod.PARTS)} kinds, {n} problems (nothing written)")
+        return forms, table_
     first = next(i for i, f in enumerate(bank["forms"]) if f["unit"] == unit)
     keep = [f for f in bank["forms"] if f["unit"] != unit]
     bank["forms"] = keep[:first] + forms + keep[first:]
