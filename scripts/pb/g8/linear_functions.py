@@ -357,12 +357,13 @@ def _(m, b, p):
              ("$x$-ийг орлуулаад гарсан $y$-ийг цэгийнхтэй жишнэ.", "Substitute $x$ and compare the $y$ you get."), [f"Eq({m}*({p[0]}) + ({b}), {v})"])
 
 
-@D.kind("figure", 2, [((1, 1), (-2, 3)), ((2, -3), (-1, 3)), ((-1, 4), (2, -2))])
+@D.kind("figure", 2, [((1, 1), (-2, 4)), ((2, -3), (-1, 3)), ((-1, 4), (2, -2))])
 def _(p, q):
     (m, b), (n, c) = p, q
     x = Q(c - b, m - n)
     y = m * x + b
-    return P("Хоёр шулуун аль цэгт огтлолцож байна вэ?" if x.q == 1 else "?", "At which point do the two lines cross?", f"${pt(x, y)}$",
+    assert x.q == 1, "the crossing point must sit on the grid to be read"
+    return P("Хоёр шулуун аль цэгт огтлолцож байна вэ?", "At which point do the two lines cross?", f"${pt(x, y)}$",
              [(f"${pt(y, x)}$", "swap-xy"), (f"${pt(0, b)}$", "swap-m-b", ("Энэ нь нэг шулууны $y$ тэнхлэгтэй огтлолцох цэг.", "That is where one line meets the $y$-axis.")), (f"${pt(0, c)}$", "swap-m-b", ("Энэ нь нэг шулууны $y$ тэнхлэгтэй огтлолцох цэг.", "That is where one line meets the $y$-axis.")), (f"${pt(-x, y)}$", "slope-sign")],
              (f"Огтлолцлын цэгээс хоёр тэнхлэг рүү уншина: $x = {x}$, $y = {y}$.", f"Read both axes from the crossing point: $x = {x}$, $y = {y}$."),
              ("Эхлээд $x$-ийг, дараа нь $y$-ийг бичнэ.", "Write $x$ first, then $y$."), [f"Eq({m}*({x}) + ({b}), {y})", f"Eq({n}*({x}) + ({c}), {y})"], fig=plane(lines=[p, q]))

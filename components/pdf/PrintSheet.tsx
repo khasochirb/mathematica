@@ -738,19 +738,9 @@ const BANK_PAGE = ((297 - 20 - 18 - 2) * 96) / 25.4;
  * column, then down the right. The CSS columns remain as the fallback.
  */
 function fitBankColumns(root: ParentNode) {
+  const sheet = root.querySelector<HTMLElement>(".pp-bank");
+  if (!sheet || sheet.querySelector(".bk-fitted")) return;
   const h = (e: Element) => e.getBoundingClientRect().height;
-  const all = Array.from(root.querySelectorAll<HTMLElement>(".pp-bank .bk-cols"));
-  if (!all.length) return;
-  let y = 0;
-  let above = root.querySelector(".mp-print")!.getBoundingClientRect().top;
-  // Measure everything before the first break changes the page.
-  const parts = all.map((cols) => {
-    const box = cols.getBoundingClientRect();
-    const head = box.top - above;
-    above = box.bottom;
-    const items = Array.from(cols.children) as HTMLElement[];
-    return { cols, sec: cols.closest<HTMLElement>(".pp-sec") ?? cols, head, items, hs: items.map(h) };
-  });
   const sum = (a: number[]) => a.reduce((s, x) => s + x, 0);
   /** The split of `hs` with the lowest taller column. */
   const balance = (hs: number[]) => {
@@ -761,35 +751,72 @@ function fitBankColumns(root: ParentNode) {
     }
     return best;
   };
-  parts.forEach(({ sec, cols, head, items, hs }) => {
-    // A part whose first problems do not fit starts on a new page.
-    if (y > 0 && y + head + Math.max(...hs.slice(0, 2)) > BANK_PAGE) {
-      sec.style.breakBefore = "page";
-      y = 0;
-    }
-    y += head;
+
+  /** Where every page and column starts, at the sizes now on screen. */
+  const plan = () => {
+    let y = 0;
+    let pages = 1;
+    let above = sheet.getBoundingClientRect().top + parseFloat(getComputedStyle(sheet).paddingTop);
+    const parts = Array.from(sheet.querySelectorAll<HTMLElement>(".bk-cols")).map((cols) => {
+      const box = cols.getBoundingClientRect();
+      const head = box.top - above;
+      above = box.bottom;
+      const items = Array.from(cols.children) as HTMLElement[];
+      const hs = items.map(h);
+      // A part whose first problems do not fit starts on a new page.
+      const newPage = y > 0 && y + head + Math.max(...hs.slice(0, 2)) > BANK_PAGE;
+      if (newPage) {
+        pages++;
+        y = 0;
+      }
+      y += head;
+      const rows: HTMLElement[][][] = [];
+      for (let from = 0; from < items.length; ) {
+        const rest = hs.slice(from);
+        // As many problems as this page can take in two level columns.
+        let n = rest.length;
+        let b = balance(rest);
+        while (n > 1 && b.height > BANK_PAGE - y) b = balance(rest.slice(0, --n));
+        const share = items.slice(from, from + n);
+        rows.push([share.slice(0, b.at), share.slice(b.at)]);
+        from += n;
+        if (from < items.length) pages++;
+        y = from < items.length ? 0 : y + b.height;
+      }
+      return { cols, newPage, rows };
+    });
+    return { parts, pages };
+  };
+
+  // A little tighter when that saves a page: no sheet of paper for one problem.
+  let best = plan();
+  sheet.classList.add("bk-tight");
+  const tight = plan();
+  if (tight.pages < best.pages) best = tight;
+  else sheet.classList.remove("bk-tight");
+
+  best.parts.forEach(({ cols, newPage, rows }) => {
+    if (newPage) (cols.closest<HTMLElement>(".pp-sec") ?? cols).style.breakBefore = "page";
     cols.classList.add("bk-fitted");
-    let from = 0;
-    while (from < items.length) {
-      const rest = hs.slice(from);
-      // As many problems as this page can take in two level columns.
-      let n = rest.length;
-      let b = balance(rest);
-      while (n > 1 && b.height > BANK_PAGE - y) b = balance(rest.slice(0, --n));
+    rows.forEach((columns, i) => {
       const row = document.createElement("div");
       row.className = "bk-row";
-      if (from > 0) row.style.breakBefore = "page";
-      const share = items.slice(from, from + n);
-      [share.slice(0, b.at), share.slice(b.at)].forEach((list) => {
+      if (i > 0) row.style.breakBefore = "page";
+      columns.forEach((list) => {
         const col = document.createElement("div");
         col.append(...list);
         row.append(col);
       });
       cols.append(row);
-      from += n;
-      y = from < items.length ? 0 : y + b.height;
-    }
+    });
   });
+
+  // The answers and the box under them share one page where they can.
+  const key = sheet.querySelector<HTMLElement>(".pp-key");
+  if (key && h(key) > BANK_PAGE) {
+    key.classList.add("bk-key-tight");
+    if (h(key) > BANK_PAGE) key.classList.remove("bk-key-tight");
+  }
 }
 
 function IbItem({ item, paper, section }: { item: SheetItem; paper: boolean; section: string }) {

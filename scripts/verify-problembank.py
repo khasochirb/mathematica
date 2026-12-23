@@ -128,7 +128,7 @@ for path in FILES:
                 failures.append(f"{vid}: duplicate variant id")
             else:
                 seen_ids.add(v["id"])
-            if not v.get("statement"):
+            if sum(c.isalnum() for c in v.get("statement") or "") < 3:
                 failures.append(f"{vid}: missing statement")
             opts = v.get("options")
             if not isinstance(opts, list) or len(opts) != 4:

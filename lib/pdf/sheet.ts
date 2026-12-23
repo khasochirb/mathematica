@@ -161,7 +161,7 @@ function sitePositions(practice: BankTopic, unitId: string): Map<string, string>
 
 // Fewer than this many problems a part and the headings outweigh the problems
 // (SAT has 20 topics): the bank then runs as one numbered list.
-const MIN_PART = 5;
+const MIN_PART = 4;
 
 /** Minutes for a generated paper: two a question, to the nearest five. */
 export const examMinutes = (count: number) => Math.ceil((count * 2) / 5) * 5;

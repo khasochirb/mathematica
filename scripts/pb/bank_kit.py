@@ -161,6 +161,7 @@ def _once(t):
 
 def _realise(vid, i, kind, type, difficulty, p, skill):
     ans = _pair(p["ans"])
+    assert all(len([c for c in t if c.isalnum()]) >= 5 for t in _pair(p["st"])), (vid, "the question is missing", p["st"])
     opts, seen = [], {ans[0], ans[1]}
     for w in p["wrong"]:
         text = _pair(w[0])

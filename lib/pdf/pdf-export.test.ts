@@ -123,6 +123,8 @@ describe("worksheet model", () => {
       expect(new Set(items.map((i) => i.statement + JSON.stringify(i.geoFigure ?? i.figure ?? ""))).size).toBe(60);
     }
     expect(bank({ units: [] }).sections.map((x) => x.title)).toEqual(resolveBank("8")!.topic.units.map((u) => u.title));
+    // The shortest bank sheet of one topic keeps its parts too (Khas, 23 Dec 2026).
+    for (const u of resolveBank("8")!.topic.units) expect(bank({ units: [u.id], count: 40 }).sections.length, u.id).toBeGreaterThanOrEqual(6);
     // Twenty topics share 60 problems: one list, and the key says which is which.
     const sat = bank({ bank: "sat", units: [] });
     expect(sat.sections).toHaveLength(1);

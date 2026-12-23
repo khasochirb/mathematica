@@ -241,6 +241,13 @@ export function printCss(sheet: Sheet, fonts: { sans: string; serif: string; mat
     .bk-item .pp-fig { margin: 1.2mm 0 0; max-width: 80mm; }
     .bk-item .pp-fig > div { justify-content: flex-start; }
     .bk-item .pp-fig svg { max-height: 42mm; }
+    .bk-tight .bk-item { padding: 0.95mm 0; }
+    .bk-tight .bk-item .pp-fig svg { max-height: 36mm; }
+    .bk-tight .bk-h { margin-top: 3.6mm; }
+    .pp-bank .bk-key-tight .pp-key-list { font-size: 8.5pt; line-height: 1.26; }
+    .pp-bank .bk-key-tight .pp-key-list li { padding: 0.12mm 0; }
+    .pp-bank .bk-key-tight .pp-key-sec { margin-bottom: 1.4mm; }
+    .pp-bank .bk-key-tight .pp-key-h { margin-bottom: 2.6mm; }
     .bk-item .katex-display { margin: 1mm 0; }
     .pp-bank .pp-key-list li > span { flex: 1; min-width: 0; }
     .pp-bank .pp-key-sh { flex-basis: 100%; }
