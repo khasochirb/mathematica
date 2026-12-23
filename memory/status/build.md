@@ -14,6 +14,17 @@ touching any of those; it is not summarised here.
 
 ---
 
+## 23 Dec 2026 05:45 UTC — mode: ship
+**Did:**
+- Practice is write-in everywhere (bank, runner, mixed, SAT/IB topic practice, practice PDFs). Multiple choice only in tests and exams. `lib/bank-practice.ts` makes the practice version of a bank, `lib/written-answer.ts` marks typed answers; unclear ones the student compares and marks (`self_marked`).
+- Square option letters on every test page and PDF (ЭШ PDF prints plain `A.` like the real booklet). Practice and test questions in Nimbus Roman.
+- ЭШ PDF rebuilt from the official 2026 booklet (eec.mn, variant A, layout only). IB PDF redone from knowledge of the format: ibo.org refuses automated visitors, so NOT compared with a real paper. On-screen IB test page unchanged.
+- Fixed: SAT problems with a data table printed raw `| a | b |` text (72 strings in the bank, 13 in lessons; live on production until deploy). Fixed about 24 problems that had two correct choices.
+- Gates: vitest 1399/1399, tsc, build, verify:bank, verify:genmath pass. verify:mn-terms fails only on hits in files this work did not touch. Walked locally with a stand-in sign-in, not a real account.
+**Landed where:** branch `claude/grade-6-math-verify-xe1tak` (ed8d5b6). NOT deployed. No migration.
+**Blocked on:** Khas: the deploy word, and approval of the new Mongolian wording.
+**Others should know:** new personal cloud environment "mathematica" allows eec.mn and ibo.org. Nimbus fonts are AGPL v3 with a document-embedding exception (`assets/fonts/nimbus/`).
+
 ## 2026-12-23 03:05 — mode: ship
 
 **Did:**
