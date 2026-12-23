@@ -409,7 +409,7 @@ YES = ("Тийм", "yes")
 @E.kind("direct", 1, [((2, 4, 5), 3), ((3, 6, 10), 4), ((1, 4, 8), 7)])
 def _(xs, k):
     ys = [k * x for x in xs]
-    return P(f"$y$ нь $x$-тэй пропорционал. Пропорционалын коэффициентыг олоорой.{tab(xs, ys)}", f"$y$ is proportional to $x$. Find the constant of proportionality.{tab(xs, ys)}",
+    return P(f"$y$ нь $x$-тэй пропорционал. Пропорционал коэффициентыг олоорой.{tab(xs, ys)}", f"$y$ is proportional to $x$. Find the constant of proportionality.{tab(xs, ys)}",
              f"${k}$", [(f"${rat(Q(1,k))}$", "slope-upside-down"), (f"${ys[0]}$", "slope-is-rise", ("$x$-д хуваах үлджээ.", "It still has to be divided by $x$.")), (f"${ys[1]-ys[0]}$", "slope-is-rise"), (f"${k+1}$", "one-step-off")],
              (f"$k = {F(ys[0], xs[0])} = {F(ys[1], xs[1])} = {F(ys[2], xs[2])} = {k}$.",) * 2, ("$y$-ийг $x$-д хуваана.", "Divide $y$ by $x$."), [f"Eq(Rational({y},{x}), {k})" for x, y in zip(xs, ys)])
 
