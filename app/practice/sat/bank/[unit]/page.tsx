@@ -3,7 +3,9 @@ import BankBrowser from "@/components/bank/BankBrowser";
 import BankGate from "@/components/bank/BankGate";
 import { SAT_BANK_CHROME } from "@/components/bank/bank-chrome";
 import { getSatBankTopic } from "@/lib/bank-data";
+import { slimTopic, unitTopic } from "@/lib/bank-payload";
 import { practiceTopic } from "@/lib/bank-practice";
+import { catalogSubject } from "@/lib/worksheet";
 import { getBankUnit } from "@/lib/problem-bank";
 
 export function generateStaticParams() {
@@ -23,7 +25,7 @@ export default function SatBankUnitPage({ params }: { params: { unit: string } }
   if (!unit) notFound();
   return (
     <BankGate topic={topic} unitId={unit.id} backHref={SAT_BANK_CHROME.topicBase}>
-      <BankBrowser topic={topic} unit={unit} chrome={SAT_BANK_CHROME} />
+      <BankBrowser topic={slimTopic(unitTopic(topic, unit.id))} catalog={catalogSubject(topic, null)} unit={unit} chrome={SAT_BANK_CHROME} />
     </BankGate>
   );
 }

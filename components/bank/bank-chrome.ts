@@ -20,7 +20,7 @@ export type BankChrome = {
   courseHref: string | null;
 };
 
-export function defaultBankChrome(topic: BankTopic): BankChrome {
+export function defaultBankChrome(topic: { slug: string }): BankChrome {
   return {
     topicBase: `/math/problem-bank/${topic.slug}`,
     backHref: "/math/problem-bank",

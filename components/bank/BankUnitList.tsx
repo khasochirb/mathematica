@@ -3,30 +3,27 @@
 import MathText from "@/components/esh/MathText";
 import { useLang } from "@/lib/lang-context";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, BookOpen, Shuffle } from "lucide-react";
 import TopicLink from "@/components/genmath/TopicLink";
 import WorksheetBuilder from "@/components/pdf/WorksheetBuilder";
-import { catalogSubject } from "@/lib/worksheet";
+import type { CatalogSubject } from "@/lib/worksheet";
+import { type BankOutline, outlineMastered } from "@/lib/bank-payload";
 import { useAuth } from "@/lib/auth-context";
-import {
-  type BankTopic,
-  type BankProgress,
-  loadBankProgress,
-  unitForms,
-  unitMastery, localizeTopic } from "@/lib/problem-bank";
+import { type BankProgress, loadBankProgress } from "@/lib/problem-bank";
 import { type BankChrome, defaultBankChrome } from "./bank-chrome";
 
 // The subject page: the course's units in taught order, each opening its own
 // problem collection. This mirrors /math/<subject> exactly — finish a unit in
 // the course, then come here to solidify it against the full collection.
-export default function BankUnitList({ topic: topicEn, topicMn, chrome }: { topic: BankTopic; topicMn?: BankTopic | null; chrome?: BankChrome }) {
+// It gets an outline, never the problems (lib/bank-payload.ts).
+export default function BankUnitList({ topic, catalog, chrome }: { topic: BankOutline; catalog: CatalogSubject; chrome?: BankChrome }) {
   const { lang } = useLang();
-  // Mongolian where the unit's rewrite has shipped; English otherwise.
-  const topic = useMemo(() => (lang === "mn" ? localizeTopic(topicEn, topicMn) : topicEn), [lang, topicEn, topicMn]);
   const c = chrome ?? defaultBankChrome(topic);
   const mn = lang === "mn";
+  // Mongolian where the unit's rewrite has shipped; English otherwise.
+  const title = (mn && topic.titleMn) || topic.title;
   const { user } = useAuth();
   // Opened from the ЭШ hub's bank list: the back arrow returns there.
   const [backHref, setBackHref] = useState(c.backHref);
@@ -40,7 +37,7 @@ export default function BankUnitList({ topic: topicEn, topicMn, chrome }: { topi
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [topic.slug, user?.id]);
 
-  const totalProblems = topic.forms.reduce((n, f) => n + f.variants.length, 0);
+  const totalProblems = topic.problems;
 
   return (
     <div className="min-h-screen pt-20" style={{ background: "var(--bg)" }}>
@@ -49,11 +46,11 @@ export default function BankUnitList({ topic: topicEn, topicMn, chrome }: { topi
           <Link href={backHref} className="p-2 rounded-md transition-colors" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg-2)" }}>
             <ArrowLeft className="w-4 h-4" />
           </Link>
-          <div className="eyebrow">{mn && c.eyebrowMn ? c.eyebrowMn : c.eyebrow} · {topic.title}</div>
+          <div className="eyebrow">{mn && c.eyebrowMn ? c.eyebrowMn : c.eyebrow} · {title}</div>
         </div>
 
         <h1 className="serif" style={{ fontWeight: 400, fontSize: "clamp(30px, 5vw, 48px)", letterSpacing: "-0.04em", lineHeight: 1.02, color: "var(--fg)" }}>
-          {topic.title}
+          {title}
         </h1>
         <p className="mt-3 mb-5" style={{ color: "var(--fg-1)", fontSize: 16, maxWidth: "58ch" }}>
           {mn ? (
@@ -61,7 +58,7 @@ export default function BankUnitList({ topic: topicEn, topicMn, chrome }: { topi
               <>
                 <b className="tabular">{totalProblems}</b> бодлогыг хичээлийн {topic.units.length} бүлгээр эмхэлсэн. Бүлгээ{" "}
                 <Link href={c.courseHref} style={{ color: "var(--accent)" }}>
-                  {topic.title}
+                  {title}
                 </Link>{" "}
                 хичээл дээр дуусгаад, энд нээж бодлогуудыг нь ажилла.
               </>
@@ -79,7 +76,7 @@ export default function BankUnitList({ topic: topicEn, topicMn, chrome }: { topi
             <>
               {" "}by the course&apos;s {topic.units.length} units. Finish a unit in the{" "}
               <Link href={c.courseHref} style={{ color: "var(--accent)" }}>
-                {topic.title} course
+                {title} course
               </Link>
               , then open it here and work the collection.
             </>
@@ -101,14 +98,15 @@ export default function BankUnitList({ topic: topicEn, topicMn, chrome }: { topi
               <Shuffle className="h-4 w-4" /> {mn ? "Холимог дасгал бодох" : "Practice mixed problems"}
             </Link>
           )}
-          <WorksheetBuilder subjects={[catalogSubject(topicEn, topicMn ?? null)]} className="btn btn-line" />
+          <WorksheetBuilder subjects={[catalog]} className="btn btn-line" />
         </div>
 
         <div className="space-y-3">
           {topic.units.map((u, i) => {
-            const forms = unitForms(topic, u.id);
-            const problems = forms.reduce((n, f) => n + f.variants.length, 0);
-            const m = progress ? unitMastery(topic, u.id, progress) : null;
+            const forms = u.formIds;
+            const problems = u.problems;
+            const blurb = (mn && u.blurbMn) || u.blurb;
+            const m = progress ? { mastered: outlineMastered(u, progress), total: forms.length } : null;
             const pct = m && m.total > 0 ? Math.round((m.mastered / m.total) * 100) : 0;
             return (
               <TopicLink
@@ -132,10 +130,10 @@ export default function BankUnitList({ topic: topicEn, topicMn, chrome }: { topi
                 </span>
                 <div className="flex-1 min-w-0">
                   <span className="serif" style={{ fontWeight: 400, fontSize: 19, letterSpacing: "-0.01em", color: "var(--fg)" }}>
-                    {u.title}
+                    {(mn && u.titleMn) || u.title}
                   </span>
-                  {u.blurb && (
-                    <p className="mt-1 text-[13px]" style={{ color: "var(--fg-2)" }}><MathText text={u.blurb} /></p>
+                  {blurb && (
+                    <p className="mt-1 text-[13px]" style={{ color: "var(--fg-2)" }}><MathText text={blurb} /></p>
                   )}
                   <div className="mt-2 flex items-center gap-2 flex-wrap text-[11px] mono" style={{ color: "var(--fg-3)" }}>
                     <span className="rounded-full px-2 py-0.5" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>

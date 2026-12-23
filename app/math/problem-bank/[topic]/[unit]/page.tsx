@@ -2,7 +2,9 @@ import { notFound } from "next/navigation";
 import BankBrowser from "@/components/bank/BankBrowser";
 import BankGate from "@/components/bank/BankGate";
 import { getBankTopic, getBankTopicMn, getBankTopics } from "@/lib/bank-data";
+import { slimTopic, unitTopic } from "@/lib/bank-payload";
 import { practiceTopic } from "@/lib/bank-practice";
+import { catalogSubject } from "@/lib/worksheet";
 import { getBankUnit } from "@/lib/problem-bank";
 
 export function generateStaticParams() {
@@ -31,7 +33,12 @@ export default function BankUnitPage({ params }: { params: { topic: string; unit
   if (!unit) notFound();
   return (
     <BankGate topic={topic} unitId={unit.id} backHref={`/math/problem-bank/${params.topic}`}>
-      <BankBrowser topic={topic} topicMn={practiceTopic(getBankTopicMn(topic.slug, unit.id))} unit={unit} />
+      <BankBrowser
+        topic={slimTopic(unitTopic(topic, unit.id))}
+        topicMn={slimTopic(practiceTopic(getBankTopicMn(topic.slug, unit.id)))}
+        unit={unit}
+        catalog={catalogSubject(topic, getBankTopicMn(topic.slug))}
+      />
     </BankGate>
   );
 }

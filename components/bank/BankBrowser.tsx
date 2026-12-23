@@ -22,7 +22,7 @@ import AnswerPrompt, { type AnswerOutcome } from "./AnswerPrompt";
 import { logBankAttempt } from "@/lib/learning-log";
 import { type BankChrome, defaultBankChrome, levelLabel } from "./bank-chrome";
 import { type BankPart, bankParts } from "@/lib/bank-slots";
-import { catalogSubject, similarVariant } from "@/lib/worksheet";
+import { type CatalogSubject, similarVariant } from "@/lib/worksheet";
 import WorksheetBuilder from "@/components/pdf/WorksheetBuilder";
 import RatioFigure from "@/components/genmath/interactive/RatioFigure";
 import { SelfAnswer } from "./Tutor";
@@ -33,7 +33,7 @@ import { SelfAnswer } from "./Tutor";
 // text until the student opens it; then the answer box, the verdict and the
 // solution appear in place. The practice set and the mixed page are where
 // kinds of problem are shuffled together.
-export default function BankBrowser({ topic: topicEn, topicMn, unit: unitEn, chrome }: { topic: BankTopic; topicMn?: BankTopic | null; unit: BankUnit; chrome?: BankChrome }) {
+export default function BankBrowser({ topic: topicEn, topicMn, unit: unitEn, catalog, chrome }: { topic: BankTopic; topicMn?: BankTopic | null; unit: BankUnit; catalog: CatalogSubject; chrome?: BankChrome }) {
   const { lang } = useLang();
   // Mongolian where the unit's rewrite has shipped; English otherwise.
   const topic = useMemo(() => (lang === "mn" ? localizeTopic(topicEn, topicMn) : topicEn), [lang, topicEn, topicMn]);
@@ -64,7 +64,7 @@ export default function BankBrowser({ topic: topicEn, topicMn, unit: unitEn, chr
           <h1 className="serif" style={{ fontWeight: 400, fontSize: "clamp(26px, 3.4vw, 36px)", letterSpacing: "-0.03em", lineHeight: 1.1, color: "var(--fg)" }}>
             {unit.title}
           </h1>
-          <WorksheetBuilder subjects={[catalogSubject(topicEn, topicMn ?? null)]} unitId={unit.id} />
+          <WorksheetBuilder subjects={[catalog]} unitId={unit.id} />
         </div>
 
         <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2.5">

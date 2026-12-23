@@ -3,7 +3,9 @@ import BankBrowser from "@/components/bank/BankBrowser";
 import BankGate from "@/components/bank/BankGate";
 import { IB_BANK_CHROME } from "@/components/bank/bank-chrome";
 import { getIbBankTopic, type IbBankTier } from "@/lib/bank-data";
+import { slimTopic, unitTopic } from "@/lib/bank-payload";
 import { practiceTopic } from "@/lib/bank-practice";
+import { catalogSubject } from "@/lib/worksheet";
 import { getBankUnit } from "@/lib/problem-bank";
 
 const TIERS: IbBankTier[] = ["sl", "hl"];
@@ -29,7 +31,7 @@ export default function IbBankUnitPage({ params }: { params: { tier: string; uni
   if (!unit) notFound();
   return (
     <BankGate topic={topic} unitId={unit.id} backHref={IB_BANK_CHROME[tier].topicBase}>
-      <BankBrowser topic={topic} unit={unit} chrome={IB_BANK_CHROME[tier]} />
+      <BankBrowser topic={slimTopic(unitTopic(topic, unit.id))} catalog={catalogSubject(topic, null)} unit={unit} chrome={IB_BANK_CHROME[tier]} />
     </BankGate>
   );
 }

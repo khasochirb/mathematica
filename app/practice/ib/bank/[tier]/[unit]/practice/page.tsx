@@ -3,6 +3,7 @@ import BankGate from "@/components/bank/BankGate";
 import BankRunner from "@/components/bank/BankRunner";
 import { IB_BANK_CHROME } from "@/components/bank/bank-chrome";
 import { getIbBankTopic, type IbBankTier } from "@/lib/bank-data";
+import { unitTopic } from "@/lib/bank-payload";
 import { practiceTopic } from "@/lib/bank-practice";
 import { getBankUnit } from "@/lib/problem-bank";
 
@@ -28,7 +29,7 @@ export default function IbBankUnitPracticePage({ params }: { params: { tier: str
   if (!unit) notFound();
   return (
     <BankGate topic={topic} unitId={unit.id} backHref={IB_BANK_CHROME[tier].topicBase}>
-      <BankRunner topic={topic} unit={unit} chrome={IB_BANK_CHROME[tier]} />
+      <BankRunner topic={unitTopic(topic, unit.id)} unit={unit} chrome={IB_BANK_CHROME[tier]} />
     </BankGate>
   );
 }

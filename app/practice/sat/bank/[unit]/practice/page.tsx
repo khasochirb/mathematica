@@ -3,6 +3,7 @@ import BankGate from "@/components/bank/BankGate";
 import BankRunner from "@/components/bank/BankRunner";
 import { SAT_BANK_CHROME } from "@/components/bank/bank-chrome";
 import { getSatBankTopic } from "@/lib/bank-data";
+import { unitTopic } from "@/lib/bank-payload";
 import { practiceTopic } from "@/lib/bank-practice";
 import { getBankUnit } from "@/lib/problem-bank";
 
@@ -21,7 +22,7 @@ export default function SatBankUnitPracticePage({ params }: { params: { unit: st
   if (!unit) notFound();
   return (
     <BankGate topic={topic} unitId={unit.id} backHref={SAT_BANK_CHROME.topicBase}>
-      <BankRunner topic={topic} unit={unit} chrome={SAT_BANK_CHROME} />
+      <BankRunner topic={unitTopic(topic, unit.id)} unit={unit} chrome={SAT_BANK_CHROME} />
     </BankGate>
   );
 }
