@@ -107,11 +107,39 @@ def table(head, rows):
 
 # --- figures ---------------------------------------------------------------
 def plane(x=(-6, 6), y=(-6, 6), **kw):
-    """A coordinate grid: lines=[(m, b) or (m, b, "k")], points=[(x, y) or (x, y, "A")], paths=[[(x, y), …]]."""
-    lines = [dict(m=float(l[0]), b=float(l[1]), **({"label": l[2]} if len(l) > 2 else {})) for l in kw.pop("lines", [])]
+    """A coordinate grid: lines=[(m, b) or (m, b, "k") or (m, b, "k" or None, True) for dashed], points=[(x, y) or (x, y, "A")],
+    paths=[[(x, y), …]], verticals=[dict(x=2, dashed=True)], regions=[region(…)], open=[(x, y)] for open end points."""
+    lines = [dict(m=float(l[0]), b=float(l[1]), **({"label": l[2]} if len(l) > 2 and l[2] else {}), **({"dashed": True} if len(l) > 3 and l[3] else {})) for l in kw.pop("lines", [])]
     spec = {"x": list(x), "y": list(y), **({"lines": lines} if lines else {}),
-            **{k: [list(p) if k == "points" else [list(q) for q in p] for p in kw.pop(k)] for k in ("points", "paths") if k in kw}, **kw}
+            **{k: [list(p) if k in ("points", "open") else [list(q) for q in p] for p in kw.pop(k)] for k in ("points", "paths", "regions", "open") if k in kw}, **kw}
     return {"mode": "plane", "plane": spec}
+
+
+def region(x, y, halves):
+    """The part of the grid where a*x + b*y <= c for every (a, b, c): one polygon for plane(regions=[…]).
+    The boundary lines are drawn separately: lines=[…] / verticals=[…], dashed=True when they are not included."""
+    poly = [(float(x[0]), float(y[0])), (float(x[1]), float(y[0])), (float(x[1]), float(y[1])), (float(x[0]), float(y[1]))]
+    for a, b, c in halves:
+        f = lambda p: float(a) * p[0] + float(b) * p[1] - float(c)
+        out = []
+        for p, q in zip(poly, poly[1:] + poly[:1]):
+            fp, fq = f(p), f(q)
+            if fp <= 1e-9:
+                out.append(p)
+            if (fp < -1e-9 and fq > 1e-9) or (fp > 1e-9 and fq < -1e-9):
+                t = fp / (fp - fq)
+                out.append((round(p[0] + t * (q[0] - p[0]), 6), round(p[1] + t * (q[1] - p[1]), 6)))
+        poly = out
+    assert len(poly) >= 3, f"empty region {halves}"
+    return poly
+
+
+def boxplots(rows, x, xStep, xl):
+    """rows = [((mn, en) or name or None, min, q1, median, q3, max), …]; xl = (mn, en). Returns the (mn, en) pair."""
+    assert all(x[0] <= r[1] <= r[2] <= r[3] <= r[4] <= r[5] <= x[1] for r in rows), "box plot out of order or off the axis"
+    nm = lambda l, k: l[k] if isinstance(l, tuple) else l
+    return tuple({"mode": "plane", "plane": {"x": list(x), "y": [0, 1], "xStep": xStep, "xLabel": xl[k], "boxes": [
+        {**dict(zip(("min", "q1", "median", "q3", "max"), map(float, r[1:]))), **({"label": nm(r[0], k)} if r[0] else {})} for r in rows]}} for k in (0, 1))
 
 
 def scatter(points, x, y, xl, yl, xStep, yStep, lines=()):

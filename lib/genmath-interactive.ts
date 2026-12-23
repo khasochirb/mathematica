@@ -129,6 +129,14 @@ export interface PlaneSpec {
   points?: [number, number, string?][];
   /** Joined-up points: a graph that is not one straight line. */
   paths?: [number, number][][];
+  /** x = a, top to bottom of the grid. */
+  verticals?: { x: number; label?: string; dashed?: boolean }[];
+  /** Shaded polygons, corner by corner: half-planes and the solutions of a system. */
+  regions?: [number, number][][];
+  /** Open end points: the graph stops here without reaching it. */
+  open?: [number, number][];
+  /** Box plots, one row each, over the x axis (only x, xStep and xLabel are used with them). */
+  boxes?: { min: number; q1: number; median: number; q3: number; max: number; label?: string }[];
 }
 export interface FigureSpec {
   mode: "groups" | "partToPart" | "partToWhole" | "cross" | "compareMix" | "fractionBar" | "decimalGrid" | "numberLine" | "decimalColumn" | "decimalArea" | "divideChain" | "percentBar" | "percentChange" | "percentChangeFinder" | "integerLine" | "integerAdd" | "geo" | "barChart" | "pictograph" | "lineGraph" | "clockFace" | "plane";
