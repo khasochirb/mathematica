@@ -28,6 +28,7 @@ Run: python3 scripts/exams/build_im_exams.py   (then npm run verify:exams)
 """
 import json
 import os
+import random
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -147,6 +148,31 @@ def _pick_for_unit(forms, exam_index, used):
     return picked
 
 
+def balanced_targets(n_questions, exam_id, n_options=4):
+    """Where each question's correct option goes: every letter equally often
+    (within one), seeded by the exam id so a rebuild is identical, and never
+    three of the same letter in a row. The bank stores options in authoring
+    order, which carried the authors' habits (one paper had A, B, D, D on a
+    loop and never C); the bank's own pages shuffle on display, the exam page
+    does not, so the exam fixes its order here."""
+    rng = random.Random(exam_id)
+    for _ in range(1000):
+        t = [i % n_options for i in range(n_questions)]
+        rng.shuffle(t)
+        if all(not (t[i] == t[i - 1] == t[i - 2]) for i in range(2, len(t))):
+            return t
+    raise SystemExit("%s: could not balance the answer letters" % exam_id)
+
+
+def place_correct(options, ci, target):
+    """The option order with the correct one moved to `target`, the others
+    keeping their relative order. Returns (options, correctIndex, order)
+    where order[k] is the bank index of the option shown at k."""
+    rest = [i for i in range(len(options)) if i != ci]
+    order = rest[:target] + [ci] + rest[target:]
+    return [options[i] for i in order], target, order
+
+
 def build_course(course):
     path = os.path.join(BANK, "%s.json" % course["slug"])
     with open(path) as fh:
@@ -158,6 +184,7 @@ def build_course(course):
     written = []
     for k in range(N_EXAMS):
         questions = []
+        exam_id = "%s-exam-%d" % (course["slug"], k + 1)
         for u in units:
             for f, v in _pick_for_unit(by_unit[u["id"]], k, used):
                 q = {
@@ -175,9 +202,11 @@ def build_course(course):
                 if v.get("geoFigure"):
                     q["geoFigure"] = v["geoFigure"]
                 questions.append(q)
+        for q, target in zip(questions, balanced_targets(len(questions), exam_id)):
+            q["options"], q["correctIndex"], q["optionOrder"] = place_correct(q["options"], q["correctIndex"], target)
         exam = {
             "meta": {
-                "examId": "%s-exam-%d" % (course["slug"], k + 1),
+                "examId": exam_id,
                 "course": course["slug"],
                 "courseTitle": course["title"],
                 "label": "%s — Practice Exam %d" % (course["title"], k + 1),

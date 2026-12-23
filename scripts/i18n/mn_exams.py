@@ -64,16 +64,21 @@ def build(exam, en_bank, mn_bank, meta):
     for q in out["questions"]:
         ef, ev, _ = en_bank[q["id"]]
         # The premise of this script: the exam question IS the bank variant.
-        for k in ("statement", "options", "explanation", "correctIndex"):
+        # The exam shows the bank's options in its own balanced order
+        # (optionOrder[k] = bank index shown at k); undo it to compare.
+        order = q.get("optionOrder") or list(range(len(q["options"])))
+        if [ev["options"][i] for i in order] != q["options"] or order[q["correctIndex"]] != ev["correctIndex"]:
+            raise SystemExit(f"{m['examId']} {q['id']}: options differ from the bank; cannot derive")
+        for k in ("statement", "explanation"):
             if q[k] != ev[k]:
                 raise SystemExit(f"{m['examId']} {q['id']}: {k} differs from the bank; cannot derive")
         if q.get("geoFigure") != ev.get("geoFigure"):
             raise SystemExit(f"{m['examId']} {q['id']}: figure differs from the bank")
         f, v, unit_title = mn_bank[q["id"]]
-        if v["correctIndex"] != q["correctIndex"] or len(v["options"]) != len(q["options"]):
+        if v["correctIndex"] != ev["correctIndex"] or len(v["options"]) != len(q["options"]):
             raise SystemExit(f"{m['examId']} {q['id']}: Mongolian variant disagrees on the key")
         q["statement"] = v["statement"]
-        q["options"] = v["options"]
+        q["options"] = [v["options"][i] for i in order]
         q["explanation"] = v["explanation"]
         q["skill"] = f["skill"]
         if unit_title:

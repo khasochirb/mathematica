@@ -27,6 +27,12 @@
       "explanation": "The denominator is the ROOT and the numerator is the POWER: $81^{3/4} = \\left(\\sqrt[4]{81}\\right)^{3} = 3^{3} = 27$. Taking the root and stopping ignores the numerator.",
       "check": [
         "Eq(Integer(81)**Rational(3,4), 27)"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
       ]
     },
     {
@@ -37,15 +43,21 @@
       "skill": "A rational plus an irrational is always irrational — but a radical is not automatically irrational.",
       "statement": "Is $\\sqrt{25} + \\sqrt{81}$ rational or irrational?",
       "options": [
-        "rational — it equals $14$",
         "irrational — it contains square roots",
         "irrational — a sum of roots is never rational",
+        "rational — it equals $14$",
         "rational — it equals $\\sqrt{106}$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "explanation": "Both are PERFECT squares: $\\sqrt{25} = 5$ and $\\sqrt{81} = 9$, so the sum is $14$ — rational. A radical sign does not by itself make a number irrational, and roots do not add under one radical.",
       "check": [
         "Eq(sqrt(25) + sqrt(81), 14)"
+      ],
+      "optionOrder": [
+        1,
+        2,
+        0,
+        3
       ]
     },
     {
@@ -56,15 +68,21 @@
       "skill": "Like radicals add like terms; multiplication combines under one root.",
       "statement": "Simplify $\\sqrt{2} \\times \\sqrt{11}$.",
       "options": [
-        "$\\sqrt{22}$",
         "$\\sqrt{13}$",
         "$2\\sqrt{11}$",
-        "$22$"
+        "$22$",
+        "$\\sqrt{22}$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "explanation": "Radicals MULTIPLY under one root: $\\sqrt{2}\\sqrt{11} = \\sqrt{2 \\times 11} = \\sqrt{22}$. Adding the radicands is the mirror-image of the addition error.",
       "check": [
         "Eq(sqrt(2)*sqrt(11), sqrt(22))"
+      ],
+      "optionOrder": [
+        1,
+        2,
+        3,
+        0
       ]
     },
     {
@@ -75,16 +93,22 @@
       "skill": "Rewrite the base as a power first; then the exponents cancel.",
       "statement": "Simplify $117649^{\\frac{1}{6}}$, giving an exact value.",
       "options": [
-        "$49$",
         "$7$",
+        "$49$",
         "$117649$",
         "$\\frac{117649}{6}$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Recognise the base as a perfect power: $117649 = 7^{6}$. Then $\\left(7^{6}\\right)^{\\frac{1}{6}} = 7^{\\frac{6}{6}} = 7^1 = 7$. A fractional exponent takes a ROOT — dividing the base by $6$ instead gives $\\frac{117649}{6}$, which is not it.",
       "check": [
         "Eq(7**6, 117649)",
         "Eq(117649**Rational(1, 6), 7)"
+      ],
+      "optionOrder": [
+        1,
+        0,
+        2,
+        3
       ]
     },
     {
@@ -95,15 +119,21 @@
       "skill": "The constant is the product of the two numbers; the middle coefficient is their sum.",
       "statement": "Expand $(x + 4)(x - 6)$.",
       "options": [
+        "$x^2 - 2x - 24$",
         "$x^2 - 24x - 2$",
         "$x^2 - 24$",
-        "$x^2 - 2x - 24$",
         "$x^2 - 2x - 23$"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "explanation": "Each term of the first bracket multiplies each of the second: $x^2 + 4x - 6x - 24$, and the middle terms combine to give $x^2 - 2x - 24$. The constant is the PRODUCT $-24$ and the middle coefficient is the SUM $-2$ — swapping them is the usual slip.",
       "check": [
         "Eq(expand((x + (4))*(x + (-6))), x**2 + (-2)*x + (-24))"
+      ],
+      "optionOrder": [
+        2,
+        0,
+        1,
+        3
       ]
     },
     {
@@ -114,15 +144,21 @@
       "skill": "Two numbers multiplying to c and adding to b — multiplication read backwards.",
       "statement": "Factor $x^2 + 10x + 25$ completely.",
       "options": [
-        "$(x + 5)(x + 5)$",
         "$(x - 5)(x - 5)$",
+        "$(x + 5)(x + 5)$",
         "$(x + 10)(x + 25)$",
         "$(x + 5)(x - 5)$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "Find two numbers multiplying to $25$ and adding to $10$: $5$ and $5$. So the factorisation is $(x + 5)(x + 5)$. Check by expanding — the signs must reproduce BOTH the middle term and the constant.",
       "check": [
         "Eq(expand((x + (5))*(x + (5))), x**2 + (10)*x + (25))"
+      ],
+      "optionOrder": [
+        1,
+        0,
+        2,
+        3
       ]
     },
     {
@@ -133,15 +169,21 @@
       "skill": "a² - b² = (a - b)(a + b); a repeated bracket would create a middle term.",
       "statement": "Factor $9x^2 - 36$.",
       "options": [
-        "$(3x - 6)(3x + 6)$",
         "$(3x - 6)^2$",
         "$(3x + 6)^2$",
+        "$(3x - 6)(3x + 6)$",
         "$(3x - 6)(3x - 6)$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "explanation": "Both parts are squares: $9x^2 = (3x)^2$ and $36 = 6^2$. A difference of squares factors as a SUM times a DIFFERENCE: $(3x - 6)(3x + 6)$. A repeated bracket would give a middle term, which this expression does not have.",
       "check": [
         "Eq(expand((3*x - 6)*(3*x + 6)), 9*x**2 - 36)"
+      ],
+      "optionOrder": [
+        1,
+        2,
+        0,
+        3
       ]
     },
     {
@@ -153,14 +195,20 @@
       "statement": "Expand $(4x + 7)^3$ and give the coefficient of $x^2$.",
       "options": [
         "$112$",
-        "$336$",
         "$588$",
-        "$343$"
+        "$343$",
+        "$336$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "The cube expands as $(px + q)^3 = p^3x^3 + 3p^2qx^2 + 3pq^2x + q^3$. With $p = 4$ and $q = 7$ the $x^2$ coefficient is $3(4)^2(7) = 336$. Dropping the $3$ — the number of ways to choose which bracket supplies the constant — is the usual error.",
       "check": [
         "Eq(expand((4*x + 7)**3), 64*x**3 + 336*x**2 + 588*x + 343)"
+      ],
+      "optionOrder": [
+        0,
+        2,
+        3,
+        1
       ]
     },
     {
@@ -181,6 +229,12 @@
       "check": [
         "(-2 - -2)**2 + 1 == 1",
         "(-2+1 - -2)**2 + 1 > 1"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
       ]
     },
     {
@@ -191,16 +245,22 @@
       "skill": "The sign inside the bracket is reversed; the one outside is not.",
       "statement": "The graph of $y = 2(x + 3)^2 - 6$ is the graph of $y = x^2$ after which transformation?",
       "options": [
-        "Stretched by a factor of 2, then moved 3 units left and 6 units down.",
         "Stretched by a factor of 2, then moved 3 units right and 6 units down.",
+        "Stretched by a factor of 2, then moved 3 units left and 6 units down.",
         "Stretched by a factor of 2, then moved 3 units left and 6 units up.",
         "Stretched by a factor of 2, then moved 6 units left and 3 units down."
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "Inside the bracket the sign is REVERSED: $(x + 3)^2$ moves the graph $3$ units left. Outside the bracket it is not: $- 6$ moves it $6$ units down. The vertex ends at $(-3,\\ -6)$, which is the fastest way to check.",
       "check": [
         "Eq(2*((-3) - (-3))**2 + (-6), -6)",
         "Eq(2*((-3) + 1 - (-3))**2 + (-6), -4)"
+      ],
+      "optionOrder": [
+        1,
+        0,
+        2,
+        3
       ]
     },
     {
@@ -211,15 +271,21 @@
       "skill": "x = -b/2a, minus included; substitute back for the y-coordinate.",
       "statement": "Find the $y$-coordinate of the vertex of $y = -x^2 - 8x + 3$.",
       "options": [
-        "$19$",
         "$-4$",
         "$3$",
+        "$19$",
         "$18$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "explanation": "The vertex sits at $x = -4$; substituting gives $y = 19$. The $x$-coordinate $-4$ answers a different question, and $c = 3$ is the $y$-INTERCEPT, not the vertex.",
       "check": [
         "Eq((-1)*Rational(-4,1)**2 + (-8)*Rational(-4,1) + (3), Rational(19,1))"
+      ],
+      "optionOrder": [
+        1,
+        2,
+        0,
+        3
       ]
     },
     {
@@ -230,16 +296,22 @@
       "skill": "The vertex is the maximum — and the question asks how high, not when.",
       "statement": "A ball's height in feet after $t$ seconds is $h(t) = -16t^2 + 32t + 15$. What is its MAXIMUM height?",
       "options": [
-        "$1$",
         "$31$",
+        "$1$",
         "$15$",
         "$16$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "The parabola opens downward, so the vertex is the maximum. It sits at $t = -\\dfrac{b}{2a} = \\dfrac{32}{32} = 1$ seconds, and the height there is $h(1) = 31$ feet. Reporting the TIME instead of the height is the standard error — the question asked how high, not when.",
       "check": [
         "Eq(Rational(32, 32), Rational(1, 1))",
         "Eq(-16*Rational(1, 1)**2 + 32*Rational(1, 1) + 15, Rational(31, 1))"
+      ],
+      "optionOrder": [
+        1,
+        0,
+        2,
+        3
       ]
     },
     {
@@ -252,14 +324,20 @@
       "options": [
         "$x = -2$",
         "$x = -22$ or $x = 10$",
-        "$x = -10$ or $x = -2$",
-        "$x = 2$ or $x = 10$"
+        "$x = 2$ or $x = 10$",
+        "$x = -10$ or $x = -2$"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "explanation": "Take the square root of both sides, remembering BOTH signs: $x + 6 = \\pm4$. That gives $x = -2$ and $x = -10$. Reporting only the positive root loses half the answer — and both do satisfy the original equation.",
       "check": [
         "Eq(((-2) - (-6))**2, 16)",
         "Eq(((-10) - (-6))**2, 16)"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        3,
+        2
       ]
     },
     {
@@ -270,16 +348,22 @@
       "skill": "Compute the discriminant first, then read both roots off the formula.",
       "statement": "Solve $x^2 + 7x + 12 = 0$. Give the LARGER root.",
       "options": [
-        "$-3$",
         "$-4$",
+        "$-3$",
         "$3$",
         "$-2$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "The discriminant is $7^2 - 4(1)(12) = 1$, so $x = \\frac{-7 \\pm \\sqrt{1}}{2}$ gives roots $-4$ and $-3$. The larger is $-3$.",
       "check": [
         "Eq(1*(-3)**2 + (7)*(-3) + (12), 0)",
         "Eq(1*(-4)**2 + (7)*(-4) + (12), 0)"
+      ],
+      "optionOrder": [
+        1,
+        0,
+        2,
+        3
       ]
     },
     {
@@ -290,17 +374,23 @@
       "skill": "Half the middle coefficient, squared — then un-square with both signs.",
       "statement": "Solve $x^2 + 2x - 8 = 0$ by completing the square.",
       "options": [
-        "$x = -4$ or $x = 2$",
         "$x = -2$ or $x = 4$",
         "$x = 2$",
-        "$x = -10$ or $x = 8$"
+        "$x = -10$ or $x = 8$",
+        "$x = -4$ or $x = 2$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "explanation": "Half of $2$ is $1$, and its square is $1$: $x^2 + 2x - 8 = (x + 1)^2 - 9$. Setting that to zero gives $(x + 1)^2 = 9$, so $x + 1 = \\pm3$ and $x = -4$ or $x = 2$.",
       "check": [
         "Eq(expand((x - (-1))**2 - 9), x**2 + (2)*x + (-8))",
         "Eq((2)**2 + 2*(2) + -8, 0)",
         "Eq((-4)**2 + 2*(-4) + -8, 0)"
+      ],
+      "optionOrder": [
+        1,
+        2,
+        3,
+        0
       ]
     },
     {
@@ -311,16 +401,22 @@
       "skill": "One root ⟺ D = 0; solve for the parameter.",
       "statement": "For which $m$ does $x^2 + 22x + m = 0$ have exactly ONE root?",
       "options": [
-        "$484$",
         "$121$",
+        "$484$",
         "$242$",
         "$22$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Exactly one root needs $D = 0$: $(22)^2 - 4m = 0 \\Rightarrow m = \\frac{484}{4} = 121$. Then $x^2 + 22x + 121 = (x + 11)^2$ — a perfect square kissing the axis.",
       "check": [
         "(22)**2 - 4*121 == 0",
         "expand((x + (11))**2) == x**2 + (22)*x + 121"
+      ],
+      "optionOrder": [
+        1,
+        0,
+        2,
+        3
       ]
     },
     {
@@ -331,12 +427,12 @@
       "skill": "Multiply both coordinates by the scale factor — adding it would be a translation.",
       "statement": "Dilate $A(3,\\ -5)$ about the origin with scale factor $\\frac{1}{3}$. Where does it land?",
       "options": [
-        "$(1,\\ -\\frac{5}{3})$",
         "$(\\frac{10}{3},\\ -\\frac{14}{3})$",
+        "$(1,\\ -\\frac{5}{3})$",
         "$(9,\\ -15)$",
         "$(1,\\ -5)$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "A dilation about the origin MULTIPLIES both coordinates by the scale factor: $(3 \\cdot \\frac{1}{3},\\ -5 \\cdot \\frac{1}{3}) = (1,\\ -\\frac{5}{3})$. Adding the factor is a translation, and dividing shrinks when you meant to grow.",
       "check": [
         "Eq(3*Rational(1,3), Rational(1,1))",
@@ -376,7 +472,13 @@
             "dashed": true
           }
         ]
-      }
+      },
+      "optionOrder": [
+        1,
+        0,
+        2,
+        3
+      ]
     },
     {
       "id": "im2-GEO-sim-v18",
@@ -386,12 +488,12 @@
       "skill": "Corresponding sides share one multiplier k — never an added amount.",
       "statement": "Two similar triangles: the first has sides $5$ and $8$; the side of the second corresponding to $5$ is $15$. Find the side corresponding to $8$.",
       "options": [
-        "$18$",
         "$24$",
+        "$18$",
         "$15$",
         "$23$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Scale factor $k = \\frac{15}{5}$. Corresponding sides multiply: $8\\cdot\\frac{15}{5} = 24$. Adding $10$ (the difference) is the classic wrong move — similarity multiplies, never adds.",
       "check": [
         "Rational(15,5)*8 == 24"
@@ -486,7 +588,13 @@
             "right": true
           }
         ]
-      }
+      },
+      "optionOrder": [
+        1,
+        0,
+        2,
+        3
+      ]
     },
     {
       "id": "im2-ss-v19",
@@ -496,12 +604,12 @@
       "skill": "A line parallel to one side cuts the other two proportionally.",
       "statement": "In $\\triangle ABC$, $DE \\parallel BC$ with $D$ on $AB$ and $E$ on $AC$. If $AD = 4$, $DB = 6$ and $AE = 4$, find $EC$.",
       "options": [
+        "$6$",
         "$\\frac{8}{3}$",
         "$\\frac{11}{2}$",
-        "$6$",
         "$14$"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "explanation": "The side-splitter theorem gives $\\frac{AD}{DB} = \\frac{AE}{EC}$, so $\\frac{4}{6} = \\frac{4}{EC}$ and $EC = 6$. Inverting one of the ratios is the usual slip.",
       "check": [
         "Eq(Rational(4,6), Rational(4, 1)/Rational(6,1))"
@@ -561,7 +669,13 @@
             "to": "E"
           }
         ]
-      }
+      },
+      "optionOrder": [
+        2,
+        0,
+        1,
+        3
+      ]
     },
     {
       "id": "im2-svl-v18",
@@ -572,14 +686,20 @@
       "statement": "Two similar solids have all lengths in the ratio $3 : 1$. The smaller has volume $108$ cm³. What is the volume of the larger?",
       "options": [
         "$324$",
-        "$2916$",
         "$972$",
-        "$108$"
+        "$108$",
+        "$2916$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Volume scales by the CUBE of the length factor: $3^3 = 27$, so the larger volume is $108 \\times 27 = 2916$ cm³. Areas would use the square and lengths the factor itself — the exponent always matches the dimension.",
       "check": [
         "Eq(108*Rational(3, 1)**3, Rational(2916, 1))"
+      ],
+      "optionOrder": [
+        0,
+        2,
+        3,
+        1
       ]
     },
     {
@@ -588,15 +708,15 @@
       "unitTitle": "Right-Triangle Trigonometry",
       "level": 1,
       "skill": "SOH: opposite = hypotenuse × sin(angle).",
-      "statement": "A right triangle has hypotenuse $8$ and an acute angle of $45°$. Find the side OPPOSITE the $45°$ angle.",
+      "statement": "A right triangle has hypotenuse $8$ and an acute angle of $45^\\circ$. Find the side OPPOSITE the $45^\\circ$ angle.",
       "options": [
+        "$4 \\sqrt{2}$",
         "$8$",
         "$8 \\sqrt{2}$",
-        "$4 \\sqrt{2}$",
         "$4$"
       ],
-      "correctIndex": 2,
-      "explanation": "The opposite side over the hypotenuse is the sine: side $= 8\\sin 45° = 4 \\sqrt{2}$.",
+      "correctIndex": 0,
+      "explanation": "The opposite side over the hypotenuse is the sine: side $= 8\\sin 45^\\circ = 4 \\sqrt{2}$.",
       "check": [
         "8*sin(rad(45)) == 4*sqrt(2)"
       ],
@@ -655,7 +775,13 @@
             "label": "45°"
           }
         ]
-      }
+      },
+      "optionOrder": [
+        2,
+        0,
+        1,
+        3
+      ]
     },
     {
       "id": "im2-GEO-spec-v18",
@@ -663,7 +789,7 @@
       "unitTitle": "Right-Triangle Trigonometry",
       "level": 2,
       "skill": "45-45-90: x, x, x√2. 30-60-90: x, x√3, 2x.",
-      "statement": "In a 30-60-90 triangle the shorter leg (opposite $30°$) is $8$. Find the hypotenuse.",
+      "statement": "In a 30-60-90 triangle the shorter leg (opposite $30^\\circ$) is $8$. Find the hypotenuse.",
       "options": [
         "$8\\sqrt{3}$",
         "$16$",
@@ -730,7 +856,13 @@
             "label": "30°"
           }
         ]
-      }
+      },
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
+      ]
     },
     {
       "id": "im2-TRIG-sc-v17",
@@ -740,16 +872,22 @@
       "skill": "Build the triangle from the triple; read the other ratios.",
       "statement": "An acute angle $\\alpha$ has $\\sin\\alpha = \\dfrac{20}{101}$. Find $\\cos\\alpha$.",
       "options": [
-        "$\\frac{99}{101}$",
         "$\\frac{20}{101}$",
         "$\\frac{20}{99}$",
-        "$\\frac{99}{20}$"
+        "$\\frac{99}{20}$",
+        "$\\frac{99}{101}$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "explanation": "Use the $20\\text{-}99\\text{-}101$ right triangle (legs $20$, $99$, hypotenuse $101$); read off $\\cos\\alpha = \\frac{99}{101}$.",
       "check": [
         "20**2 + 99**2 == 101**2",
         "Rational(20,101)**2 + Rational(99,101)**2 == 1"
+      ],
+      "optionOrder": [
+        1,
+        2,
+        3,
+        0
       ]
     },
     {
@@ -758,7 +896,7 @@
       "unitTitle": "Right-Triangle Trigonometry",
       "level": 3,
       "skill": "Find which triangle actually carries the quantity you were asked for.",
-      "statement": "A wire of length $24$ m runs from the ground to the top of a pole, making an angle of $30°$ with the ground. From the foot of the pole, a second wire runs horizontally $24$ m to a peg. What is the height of the pole?",
+      "statement": "A wire of length $24$ m runs from the ground to the top of a pole, making an angle of $30^\\circ$ with the ground. From the foot of the pole, a second wire runs horizontally $24$ m to a peg. What is the height of the pole?",
       "options": [
         "$24$",
         "$48$",
@@ -766,10 +904,16 @@
         "$8$"
       ],
       "correctIndex": 2,
-      "explanation": "The first wire is the hypotenuse of a right triangle whose vertical side is the pole. $\\sin 30° = \\frac{1}{2}$, so the pole is $24 \\times \\frac{1}{2} = 12$ m. The second wire is horizontal and shares only the pole's foot — it does not affect the height at all, which is what makes this a two-triangle question with a one-triangle answer.",
+      "explanation": "The first wire is the hypotenuse of a right triangle whose vertical side is the pole. $\\sin 30^\\circ = \\frac{1}{2}$, so the pole is $24 \\times \\frac{1}{2} = 12$ m. The second wire is horizontal and shares only the pole's foot — it does not affect the height at all, which is what makes this a two-triangle question with a one-triangle answer.",
       "check": [
         "Eq(Rational(24, 2), Rational(12, 1))",
         "Rational(12, 1) < 24"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
       ]
     },
     {
@@ -778,15 +922,15 @@
       "unitTitle": "Circles",
       "level": 1,
       "skill": "An inscribed angle is half the central angle on the same arc.",
-      "statement": "A central angle subtends arc $AB$ and measures $110°$. What is the measure of an inscribed angle subtending the SAME arc?",
+      "statement": "A central angle subtends arc $AB$ and measures $110^\\circ$. What is the measure of an inscribed angle subtending the SAME arc?",
       "options": [
-        "$55$",
         "$110$",
+        "$55$",
         "$220$",
         "$70$"
       ],
-      "correctIndex": 0,
-      "explanation": "An inscribed angle is HALF the central angle on the same arc: $\\frac{110}{2} = 55°$. Doubling instead of halving reverses the theorem.",
+      "correctIndex": 1,
+      "explanation": "An inscribed angle is HALF the central angle on the same arc: $\\frac{110}{2} = 55^\\circ$. Doubling instead of halving reverses the theorem.",
       "check": [
         "Eq(Rational(110,2), Rational(55,1))"
       ],
@@ -846,7 +990,13 @@
             "label": "110°"
           }
         ]
-      }
+      },
+      "optionOrder": [
+        1,
+        0,
+        2,
+        3
+      ]
     },
     {
       "id": "im2-tan-v18",
@@ -857,12 +1007,12 @@
       "statement": "$PT$ is tangent to a circle of centre $O$ at $T$. If the radius $OT = 24$ and the tangent length $PT = 7$, find $OP$.",
       "options": [
         "$31$",
-        "$25$",
         "$-17$",
+        "$25$",
         "$168$"
       ],
-      "correctIndex": 1,
-      "explanation": "A tangent meets the radius at the point of contact at $90°$, so $\\triangle OTP$ is right-angled at $T$: $OP = \\sqrt{24^2 + 7^2} = 25$. That right angle is the whole reason Pythagoras applies here.",
+      "correctIndex": 2,
+      "explanation": "A tangent meets the radius at the point of contact at $90^\\circ$, so $\\triangle OTP$ is right-angled at $T$: $OP = \\sqrt{24^2 + 7^2} = 25$. That right angle is the whole reason Pythagoras applies here.",
       "check": [
         "Eq(24**2 + 7**2, 25**2)"
       ],
@@ -911,7 +1061,13 @@
             "right": true
           }
         ]
-      }
+      },
+      "optionOrder": [
+        0,
+        2,
+        1,
+        3
+      ]
     },
     {
       "id": "im2-arc-v17",
@@ -919,17 +1075,23 @@
       "unitTitle": "Circles",
       "level": 2,
       "skill": "The angle's share of 360° times 2πr — not πr², which is area.",
-      "statement": "A circle has radius $9$. Find the length of an arc subtending a central angle of $30°$, as a multiple of $\\pi$.",
+      "statement": "A circle has radius $9$. Find the length of an arc subtending a central angle of $30^\\circ$, as a multiple of $\\pi$.",
       "options": [
-        "$\\frac{3}{2}$",
         "$\\frac{27}{4}$",
         "$\\frac{3}{4}$",
+        "$\\frac{3}{2}$",
         "$18$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "explanation": "Arc length is the fraction $\\frac{30}{360}$ of the whole circumference $2\\pi r = 18\\pi$: $\\frac{3}{2}\\pi$. Using $\\pi r^2$ there would give a sector AREA instead.",
       "check": [
         "Eq(Rational(30,360)*2*9, Rational(3,2))"
+      ],
+      "optionOrder": [
+        1,
+        2,
+        0,
+        3
       ]
     },
     {
@@ -950,6 +1112,12 @@
       "check": [
         "Eq(3*8, 4*6)",
         "Eq(Rational(24, 4), 6)"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
       ]
     },
     {
@@ -962,14 +1130,20 @@
       "options": [
         "$78$",
         "$11$",
-        "$45$",
-        "$15$"
+        "$15$",
+        "$45$"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "explanation": "Volume is base area times height: the base is $3 \\times 5 = 15$ cm², and stacking it $3$ cm high gives $45$ cm³. The look-alike $78$ is the SURFACE area, measured in square centimetres — a different quantity with different units.",
       "check": [
         "Eq(3*5*3, 45)",
         "Eq(3*5, 15)"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        3,
+        2
       ]
     },
     {
@@ -980,17 +1154,23 @@
       "skill": "A square root appears, and only the positive one is a length.",
       "statement": "A cylinder of height $5$ cm has volume $80\\pi$ cm³. What is its radius?",
       "options": [
-        "$4$",
         "$16$",
+        "$4$",
         "$80$",
         "$\\frac{16}{5}$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "From $80\\pi = \\pi r^2(5)$, divide by $5\\pi$ to get $r^2 = 16$, then take the POSITIVE square root: $r = 4$ cm. The negative root is discarded because a radius is a length, and stopping at $16$ reports an area-sized number as a length.",
       "check": [
         "Eq(pi*4**2*5, 80*pi)",
         "Eq(Rational(80, 5), 16)",
         "Eq(sqrt(16), 4)"
+      ],
+      "optionOrder": [
+        1,
+        0,
+        2,
+        3
       ]
     },
     {
@@ -1012,6 +1192,12 @@
         "Eq(2*5*1, 10)",
         "Eq(10*1000, 10000)",
         "Eq(100**3, 1000000)"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
       ]
     },
     {
@@ -1023,16 +1209,22 @@
       "statement": "A container is redesigned with every length multiplied by $4$. If the original held $60$ litres, how much does the new one hold?",
       "options": [
         "$240$",
-        "$3840$",
         "$960$",
-        "$60$"
+        "$60$",
+        "$3840$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Capacity is a VOLUME, so it scales by the cube of the length factor: $4^3 = 64$, giving $60 \\times 64 = 3840$ litres. The material needed only scales by $4^2 = 16$ — which is exactly why large containers cost less per litre than small ones.",
       "check": [
         "Eq(4**3, 64)",
         "Eq(60*64, 3840)",
         "4**3 > 4**2"
+      ],
+      "optionOrder": [
+        0,
+        2,
+        3,
+        1
       ]
     },
     {
@@ -1044,14 +1236,20 @@
       "statement": "How many equally likely outcomes are there when you use two eight-sided dice?",
       "options": [
         "$16$",
-        "$65$",
         "$64$",
+        "$65$",
         "$8$"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "Each of the $8$ outcomes of the first can pair with each of the $8$ of the second, so the counting principle MULTIPLIES: $8 \\times 8 = 64$. Adding would count the two experiments as alternatives rather than as a pair.",
       "check": [
         "Eq(8*8, 64)"
+      ],
+      "optionOrder": [
+        0,
+        2,
+        1,
+        3
       ]
     },
     {
@@ -1062,15 +1260,21 @@
       "skill": "Order matters or it does not — the factor between them is r!.",
       "statement": "From $6$ people, how many different ORDERED line-ups of $4$ can be formed?",
       "options": [
-        "$360$",
         "$15$",
         "$24$",
-        "$1296$"
+        "$1296$",
+        "$360$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "explanation": "Order matters, so this is a permutation: $6 \\times 5 \\times \\ldots$ down $4$ factors $= 360$. The unordered count is $15$ — smaller by exactly $4!$, the number of ways to shuffle each chosen group.",
       "check": [
         "Eq(factorial(6)/factorial(2), 360)"
+      ],
+      "optionOrder": [
+        1,
+        2,
+        3,
+        0
       ]
     },
     {
@@ -1090,6 +1294,12 @@
       "explanation": "Weight each outcome by its probability and add, with the loss counted as negative: $\\frac{1}{5}(2) - \\frac{4}{5}(5) = -\\frac{18}{5}$. Adding the loss instead of subtracting it turns a cost into a reward.",
       "check": [
         "Eq(Rational(1,5)*2 - Rational(4,5)*5, Rational(-18,5))"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
       ]
     },
     {
@@ -1101,15 +1311,21 @@
       "statement": "A bag holds $6$ red and $2$ blue counters. Two are drawn WITHOUT replacement. What is the probability that both are red?",
       "options": [
         "$\\frac{9}{16}$",
-        "$\\frac{15}{28}$",
         "$\\frac{15}{32}$",
+        "$\\frac{15}{28}$",
         "$\\frac{41}{28}$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "The first draw is red with probability $\\dfrac{6}{8}$. Without replacement the bag has changed: $5$ reds remain out of $7$ counters, so the second is red with probability $\\dfrac{5}{7}$. Multiply: $\\frac{15}{28}$. Using $\\dfrac{6}{8}$ twice would be the WITH-replacement answer.",
       "check": [
         "Eq(Rational(6, 8)*Rational(5, 7), Rational(15, 28))",
         "Eq(6 + 2, 8)"
+      ],
+      "optionOrder": [
+        0,
+        2,
+        1,
+        3
       ]
     }
   ]

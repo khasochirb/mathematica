@@ -18,15 +18,21 @@
       "skill": "Powers before products; substitute carefully.",
       "statement": "Evaluate $2a^2 - 6b$ when $a = 2$ and $b = 6$.",
       "options": [
-        "$-28$",
         "$-20$",
         "$44$",
-        "$-22$"
+        "$-22$",
+        "$-28$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "explanation": "Square first, multiply second: $2\\cdot 2^2 = 8$, then subtract $6\\cdot 6 = 36$: answer $-28$. The square belongs to $a$ alone, not to $2a$.",
       "check": [
         "2*2**2 - 6*6 == -28"
+      ],
+      "optionOrder": [
+        1,
+        2,
+        3,
+        0
       ]
     },
     {
@@ -37,15 +43,21 @@
       "skill": "Two units change at once, so two conversion factors apply.",
       "statement": "A speed of $27$ kilometres per hour is how many metres per second?",
       "options": [
-        "$\\frac{486}{5}$",
         "$\\frac{15}{2}$",
+        "$\\frac{486}{5}$",
         "$27$",
         "$27000$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Two conversions at once: $1$ km is $1000$ m and $1$ hour is $3600$ s, so multiply by $\\dfrac{1000}{3600} = \\dfrac{1}{3.6}$. Here $27 \\div 3.6 = \\frac{15}{2}$ m/s. Converting only one of the two units is the usual slip.",
       "check": [
         "Eq(Rational(27*1000, 3600), Rational(15, 2))"
+      ],
+      "optionOrder": [
+        1,
+        0,
+        2,
+        3
       ]
     },
     {
@@ -58,13 +70,19 @@
       "options": [
         "$6$",
         "$x$",
-        "$(x + 2)$",
-        "$5(x + 2) - 6$"
+        "$5(x + 2) - 6$",
+        "$(x + 2)$"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "explanation": "The first term is the product $5 \\cdot (x + 2)$, so its factors are $5$ and $(x + 2)$. $x$ alone is a term inside the bracket, not a factor of the whole product, and $6$ is a separate term.",
       "check": [
         "Eq(expand(5*(x + 2) - 6), 5*x + 4)"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        3,
+        2
       ]
     },
     {
@@ -73,17 +91,23 @@
       "unitTitle": "Quantities & the Structure of Expressions",
       "level": 3,
       "skill": "A one-off charge is a constant; a per-unit charge is a coefficient.",
-      "statement": "A taxi charges a flag-fall of $\\$12$ dollars and $\\$4$ dollars per kilometre. Write the cost as an expression in the number of kilometres, then find the cost for $8$ kilometres.",
+      "statement": "A taxi charges a flag-fall of $\\$12$ and $\\$4$ per kilometre. Write the cost as an expression in the number of kilometres, then find the cost for $8$ kilometres.",
       "options": [
         "$128$",
         "$16$",
-        "$32$",
-        "$44$"
+        "$44$",
+        "$32$"
       ],
-      "correctIndex": 3,
+      "correctIndex": 2,
       "explanation": "The fee is charged ONCE, so it is a constant; the rate is charged per kilometre, so it is a coefficient. The expression is $4x + 12$, and at $8$ it gives $12 + 32 = 44$. Multiplying the fee by the count too is the standard error.",
       "check": [
         "Eq(4*8 + 12, 44)"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        3,
+        2
       ]
     },
     {
@@ -94,15 +118,21 @@
       "skill": "Substitution always settles it, and it is never the wrong method.",
       "statement": "Which value of $x$ satisfies $2x - 7 = 3x - 4$?",
       "options": [
-        "$-3$",
         "$-2$",
         "$-4$",
+        "$-3$",
         "$3$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "explanation": "Substituting $x = -3$ makes the left side $-13$ and the right side $-13$ — equal, so it is the solution. Checking a candidate by substitution is always available and never wrong.",
       "check": [
         "Eq(2*(-3) + (-7), 3*(-3) + (-4))"
+      ],
+      "optionOrder": [
+        1,
+        2,
+        0,
+        3
       ]
     },
     {
@@ -113,15 +143,21 @@
       "skill": "AND intersects to a band; OR unions to two rays. |x| ≤ k is a band, |x| ≥ k is not.",
       "statement": "Describe the solution set of $-3 < x$ AND $x \\le 5$.",
       "options": [
-        "$x \\le -3$ or $x > 5$",
         "$-3 < x \\le 5$",
+        "$x \\le -3$ or $x > 5$",
         "$-3 \\le x < 5$",
         "all real numbers"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "AND means BOTH must hold, so the solution is the overlap: the numbers above $-3$ and at or below $5$. The endpoint style follows each symbol — strict at $-3$, inclusive at $5$.",
       "check": [
         "And(-3 < Rational(1,1), Rational(1,1) <= 5)"
+      ],
+      "optionOrder": [
+        1,
+        0,
+        2,
+        3
       ]
     },
     {
@@ -142,6 +178,12 @@
       "check": [
         "3*18 + 8 <= 62",
         "3*19 + 8 > 62"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
       ]
     },
     {
@@ -153,15 +195,21 @@
       "statement": "Solve $|x - 9| = 10$.",
       "options": [
         "$x = 19$ only",
+        "$x = -1$ or $x = 19$",
         "$x = -19$ or $x = 19$",
-        "$x = -2$ or $x = 20$",
-        "$x = -1$ or $x = 19$"
+        "$x = -2$ or $x = 20$"
       ],
-      "correctIndex": 3,
+      "correctIndex": 1,
       "explanation": "Absolute value asks which numbers sit $10$ away from zero, and there are TWO: $x - 9 = 10$ gives $x = 19$, and $x - 9 = -10$ gives $x = -1$. Solving only the positive case loses half the answer.",
       "check": [
         "Eq(Abs(1*Rational(19, 1) + (-9)), 10)",
         "Eq(Abs(1*Rational(-1, 1) + (-9)), 10)"
+      ],
+      "optionOrder": [
+        0,
+        3,
+        1,
+        2
       ]
     },
     {
@@ -173,14 +221,20 @@
       "statement": "An arithmetic sequence has $a_1 = 2$ and $a_{5} = 10$. Find the difference $d$.",
       "options": [
         "$3$",
-        "$2$",
         "$1$",
-        "$4$"
+        "$4$",
+        "$2$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "From $a_{5} = a_1 + 4d$: $10 = 2 + 4d$ $\\Rightarrow d = \\frac{8}{4} = 2$.",
       "check": [
         "Rational(10 - (2), 5 - 1) == 2"
+      ],
+      "optionOrder": [
+        0,
+        2,
+        3,
+        1
       ]
     },
     {
@@ -192,15 +246,21 @@
       "statement": "A function is given by the points $(-4, -3)$, $(-3, 1)$, $(-2, 5)$ and $(-1, 9)$. What is its DOMAIN?",
       "options": [
         "$\\{-3, 1, 5, 9\\}$",
-        "$\\{-4, -3, -2, -1\\}$",
         "$\\{-4, -1\\}$",
+        "$\\{-4, -3, -2, -1\\}$",
         "$\\{-7, -2, 3, 8\\}$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "The domain is the set of INPUTS — the first coordinate of each point: $-4, -3, -2, -1$. The second coordinates form the RANGE, which is a different set and a different question.",
       "check": [
         "Eq(-3 - -4, 1)",
         "Eq(1 - -3, 4)"
+      ],
+      "optionOrder": [
+        0,
+        2,
+        1,
+        3
       ]
     },
     {
@@ -211,16 +271,22 @@
       "skill": "One output per input. Repeating an OUTPUT is allowed.",
       "statement": "A relation consists of the pairs $(1, 8)$, $(3, 8)$ and $(5, 9)$. Is it a function, and why?",
       "options": [
+        "Yes — each input appears with exactly one output.",
         "No — two of the pairs share the same output.",
         "No — an input is paired with two different outputs.",
-        "Yes — each input appears with exactly one output.",
         "No — the outputs do not increase steadily."
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "explanation": "A function requires each INPUT to have exactly one output. The inputs $1$, $3$ and $5$ are all different, so the rule is satisfied. Two inputs sharing the OUTPUT $8$ is perfectly legal — that restriction runs the other way.",
       "check": [
         "Ne(1, 3)",
         "Ne(3, 5)"
+      ],
+      "optionOrder": [
+        2,
+        0,
+        1,
+        3
       ]
     },
     {
@@ -242,6 +308,12 @@
         "Eq(-5 + 5*(1 - 1), -5)",
         "Eq(-5 + 5*(2 - 1), 0)",
         "Eq(-5 + 5*(5 - 1), 15)"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
       ]
     },
     {
@@ -252,15 +324,21 @@
       "skill": "Set the OTHER variable to zero — the intercept you want is the one left standing.",
       "statement": "Find the $x$-intercept of the line $2x + 3y = 12$.",
       "options": [
-        "$6$",
         "$4$",
+        "$6$",
         "$\\frac{1}{6}$",
         "$-6$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "The $x$-intercept is where $y = 0$: $2x = 12$, so $x = 6$. Setting $x = 0$ instead gives the $y$-intercept $4$ — the classic swap.",
       "check": [
         "Eq(2*Rational(6,1), 12)"
+      ],
+      "optionOrder": [
+        1,
+        0,
+        2,
+        3
       ]
     },
     {
@@ -272,15 +350,21 @@
       "statement": "A line crosses the $x$-axis at $(-6, 0)$ and the $y$-axis at $(0, -3)$. What is its equation?",
       "options": [
         "$y = \\frac{1}{2}x - 3$",
-        "$y = -\\frac{1}{2}x - 3$",
         "$y = -\\frac{1}{2}x - 6$",
-        "$y = -2x - 3$"
+        "$y = -2x - 3$",
+        "$y = -\\frac{1}{2}x - 3$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Two points give the slope: $m = \\dfrac{-3 - 0}{0 - (-6)} = -\\frac{1}{2}$. The $y$-intercept is handed to you as $-3$, so $y = -\\frac{1}{2}x - 3$. Using the $x$-intercept as the constant is the standard mix-up.",
       "check": [
         "Eq(Rational(-1, 2)*(-6) + (-3), 0)",
         "Eq(Rational(-1, 2)*0 + (-3), -3)"
+      ],
+      "optionOrder": [
+        0,
+        2,
+        3,
+        1
       ]
     },
     {
@@ -300,6 +384,12 @@
       "explanation": "Perpendicular slopes are negative reciprocals: flip $\\frac{3}{4}$ to $\\frac{4}{3}$ and negate, giving $-\\frac{4}{3}$. Their product is $-1$. Negating without flipping (or flipping without negating) leaves a line that is not perpendicular.",
       "check": [
         "Eq(Rational(3,4)*Rational(-4,3), -1)"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
       ]
     },
     {
@@ -310,16 +400,22 @@
       "skill": "A model's domain is part of the model, not an afterthought.",
       "statement": "A candle burns down according to $y = -6x + 24$, where $y$ is the height in centimetres and $t$ is the time in hours. For what values of $t$ does this model make sense?",
       "options": [
+        "$0 \\le t \\le 4$",
         "$t \\ge 0$, with no upper limit",
         "$0 \\le t \\le 24$",
-        "$0 \\le t \\le 6$",
-        "$0 \\le t \\le 4$"
+        "$0 \\le t \\le 6$"
       ],
-      "correctIndex": 3,
+      "correctIndex": 0,
       "explanation": "The model starts at $t = 0$ and the quantity runs out when $y = 0$: $-6x + 24 = 0$ gives $t = 4$. Beyond that the formula predicts a NEGATIVE height in centimetres, which is where the candle is used up and the model stops describing anything. The domain of a model is part of the model.",
       "check": [
         "Eq(-6*4 + 24, 0)",
         "-6*5 + 24 < 0"
+      ],
+      "optionOrder": [
+        3,
+        0,
+        1,
+        2
       ]
     },
     {
@@ -330,15 +426,21 @@
       "skill": "Compare slopes first: different = one, same+different intercept = none, identical = infinite.",
       "statement": "How many solutions does the system $y = 2x + 3$ and $y = 2x + 7$ have?",
       "options": [
-        "none — the lines are parallel",
         "exactly one",
+        "none — the lines are parallel",
         "infinitely many",
         "exactly two"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "Both lines have slope $2$ but different intercepts ($3$ and $7$), so they are parallel and never meet — no solution.",
       "check": [
         "Ne(3, 7)"
+      ],
+      "optionOrder": [
+        1,
+        0,
+        2,
+        3
       ]
     },
     {
@@ -350,15 +452,21 @@
       "statement": "Solve the system $2x + 3y = 11$ and $5x + 5y = 15$ for $y$.",
       "options": [
         "$-2$",
-        "$5$",
         "$6$",
-        "$-5$"
+        "$-5$",
+        "$5$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Neither variable cancels as written, so scale first: multiplying the equations by $5$ and $2$ makes the $x$ terms match, and subtracting leaves one equation in $y$ alone. It solves to $y = 5$ (and then $x = -2$). Substituting both back into BOTH equations is the check.",
       "check": [
         "Eq(2*(-2) + 3*(5), 11)",
         "Eq(5*(-2) + 5*(5), 15)"
+      ],
+      "optionOrder": [
+        0,
+        2,
+        3,
+        1
       ]
     },
     {
@@ -381,6 +489,12 @@
         "2*2 + (-1)*5 == -1",
         "2 + 5 == 7",
         "1*-1 - 2*1 != 0"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
       ]
     },
     {
@@ -402,6 +516,12 @@
         "Eq(2*(-1) + 3*(7), 19)",
         "Eq((-1) + (7) + 3, 9)",
         "Eq((-1) + (7), 6)"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
       ]
     },
     {
@@ -412,15 +532,21 @@
       "skill": "Match the bases, then equate exponents.",
       "statement": "Solve: $2^{x} = 4$.",
       "options": [
-        "$2$",
         "$3$",
         "$1$",
-        "$4$"
+        "$4$",
+        "$2$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "explanation": "Write $4$ as a power of $2$: $4 = 2^{2}$. Equal bases $\\Rightarrow$ equal exponents: $x = 2$, so $x = 2$.",
       "check": [
         "2**(2 + 0) == 4"
+      ],
+      "optionOrder": [
+        1,
+        2,
+        3,
+        0
       ]
     },
     {
@@ -443,6 +569,12 @@
         "2**0 == 1",
         "2**2 == 4",
         "(2) == 2"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
       ]
     },
     {
@@ -453,15 +585,21 @@
       "skill": "Constant differences = linear; constant ratios = exponential. Exponential always wins eventually.",
       "statement": "Model A adds $5$ each step; Model B multiplies by $2$ each step. Over enough steps, which grows faster?",
       "options": [
+        "Model B — exponential eventually beats any linear",
         "Model A — it starts ahead",
         "they grow at the same rate",
-        "Model B — exponential eventually beats any linear",
         "Model A, because $5 > 2$"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "explanation": "Adding a constant gives LINEAR growth; multiplying by a constant $>1$ gives EXPONENTIAL growth. Exponential growth always overtakes linear growth eventually, however large the linear step or however small the head start.",
       "check": [
         "1*2**10 > 5*10"
+      ],
+      "optionOrder": [
+        2,
+        0,
+        1,
+        3
       ]
     },
     {
@@ -472,16 +610,22 @@
       "skill": "Whole periods mean the answer rounds UP.",
       "statement": "A population is modelled by $P = 3 \\cdot 2^{t}$, with $t$ in years. After how many WHOLE years does the population first exceed $900$?",
       "options": [
+        "$9$",
         "$8$",
         "$300$",
-        "$450$",
-        "$9$"
+        "$450$"
       ],
-      "correctIndex": 3,
+      "correctIndex": 0,
       "explanation": "At $t = 8$ the model gives $768$, still at most $900$; at $t = 9$ it gives $1536$, which is past it. So the answer is $9$ years. Because $t$ counts whole years, the answer must round UP — the model crosses the level part-way through the year.",
       "check": [
         "3*2**9 > 900",
         "3*2**8 <= 900"
+      ],
+      "optionOrder": [
+        3,
+        0,
+        1,
+        2
       ]
     },
     {
@@ -492,12 +636,12 @@
       "skill": "Apply the coordinate rule; every wrong option is a different rigid motion.",
       "statement": "The point $A(3,\\ 1)$ undergoes a reflection in the $x$-axis. What are the coordinates of its image?",
       "options": [
-        "$(3,\\ -1)$",
         "$(-3,\\ 1)$",
+        "$(3,\\ -1)$",
         "$(1,\\ 3)$",
         "$(-1,\\ 3)$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "This transformation keeps $x$ and negates $y$, so $(3,\\ 1) \\mapsto (3,\\ -1)$. Each wrong option is the image under a DIFFERENT rigid motion — the rule has to be applied, not guessed from the picture.",
       "check": [
         "Eq(3, 3)",
@@ -556,7 +700,13 @@
           "Oa",
           "Ob"
         ]
-      }
+      },
+      "optionOrder": [
+        1,
+        0,
+        2,
+        3
+      ]
     },
     {
       "id": "im1-tid-v02",
@@ -567,11 +717,11 @@
       "statement": "A single rigid motion maps $A(3,\\ 1)$ to $A'(-3,\\ 1)$. Which one?",
       "options": [
         "a reflection in the $x$-axis",
-        "a reflection in the $y$-axis",
         "a reflection in the line $y = x$",
-        "a rotation of $90°$ anticlockwise about the origin"
+        "a reflection in the $y$-axis",
+        "a rotation of $90^\\circ$ anticlockwise about the origin"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "Comparing the coordinates, the motion negates $x$ and keeps $y$: $(3,\\ 1) \\mapsto (-3,\\ 1)$. Check every candidate against BOTH coordinates — several motions agree on one of them.",
       "check": [
         "Eq(-3, -3)",
@@ -636,7 +786,13 @@
           "Oa",
           "Ob"
         ]
-      }
+      },
+      "optionOrder": [
+        0,
+        2,
+        1,
+        3
+      ]
     },
     {
       "id": "im1-cong-v03",
@@ -644,14 +800,14 @@
       "unitTitle": "Transformations & Congruence",
       "level": 2,
       "skill": "SSS, SAS, ASA, AAS, HL — and AAA, which proves similarity, not congruence.",
-      "statement": "In $\\triangle ABC$ and $\\triangle DEF$, $\\angle A = \\angle D = 40°$, $AB = DE = 7$ and $\\angle B = \\angle E = 65°$. Which criterion proves them congruent?",
+      "statement": "In $\\triangle ABC$ and $\\triangle DEF$, $\\angle A = \\angle D = 40^\\circ$, $AB = DE = 7$ and $\\angle B = \\angle E = 65^\\circ$. Which criterion proves them congruent?",
       "options": [
         "SSS",
-        "SAS",
         "ASA",
+        "SAS",
         "AAS"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "The equal side lies BETWEEN the two equal angles. AAA is never a congruence criterion — equal angles give SIMILAR triangles, which may differ in size.",
       "check": [
         "Eq(7, 7)"
@@ -694,7 +850,13 @@
             "to": "A"
           }
         ]
-      }
+      },
+      "optionOrder": [
+        0,
+        2,
+        1,
+        3
+      ]
     },
     {
       "id": "im1-aalg-v04",
@@ -706,15 +868,21 @@
       "options": [
         "$45$",
         "$-6$",
-        "$12$",
-        "$6$"
+        "$6$",
+        "$12$"
       ],
-      "correctIndex": 3,
-      "explanation": "Corresponding angles between parallel lines are EQUAL, so $2x + 33 = 4x + 21$. Collecting gives $2x = 12$, hence $x = 6$; both expressions then give $45°$, which is the check. Treating the pair as supplementary — making them sum to $180°$ — is the commonest wrong move, and it is what CO-INTERIOR angles do, not corresponding ones.",
+      "correctIndex": 2,
+      "explanation": "Corresponding angles between parallel lines are EQUAL, so $2x + 33 = 4x + 21$. Collecting gives $2x = 12$, hence $x = 6$; both expressions then give $45^\\circ$, which is the check. Treating the pair as supplementary — making them sum to $180^\\circ$ — is the commonest wrong move, and it is what CO-INTERIOR angles do, not corresponding ones.",
       "check": [
         "Eq(2*6 + 33, 4*6 + 21)",
         "Eq(2*6 + 33, 45)",
         "45 < 180"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        3,
+        2
       ]
     },
     {
@@ -725,15 +893,21 @@
       "skill": "Pythagoras on the horizontal and vertical gaps — never add the legs.",
       "statement": "Find the distance between $(0,\\ 0)$ and $(3,\\ 4)$.",
       "options": [
-        "$5$",
         "$7$",
+        "$5$",
         "$25$",
         "$4$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "The horizontal gap is $3$ and the vertical gap is $4$, so $d = \\sqrt{3^2 + 4^2} = \\sqrt{25} = 5$. Adding the legs gives the path along the grid, not the straight line.",
       "check": [
         "Eq(3**2 + 4**2, 5**2)"
+      ],
+      "optionOrder": [
+        1,
+        0,
+        2,
+        3
       ]
     },
     {
@@ -744,12 +918,12 @@
       "skill": "Slopes decide parallel and perpendicular; distances decide equal sides.",
       "statement": "Classify the quadrilateral with vertices $(0,\\ 0)$, $(4,\\ 0)$, $(4,\\ 4)$ and $(0,\\ 4)$, in that order.",
       "options": [
-        "a rectangle that is not a square",
         "a square",
+        "a rectangle that is not a square",
         "a parallelogram that is not a rectangle",
         "a trapezium (exactly one pair of parallel sides)"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Compare opposite sides by SLOPE (parallel?) and by LENGTH (equal?), then check whether adjacent sides are perpendicular. Those three tests separate every option here — this figure is a square.",
       "check": [
         "Eq(4, 4)"
@@ -803,7 +977,13 @@
             "to": "P"
           }
         ]
-      }
+      },
+      "optionOrder": [
+        1,
+        0,
+        2,
+        3
+      ]
     },
     {
       "id": "im1-part-v03",
@@ -823,6 +1003,12 @@
       "check": [
         "Eq(0 + Rational(1,3)*(8 - 0), Rational(8,3))",
         "Eq(0 + Rational(1,3)*(12 - 0), Rational(4,1))"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
       ]
     },
     {
@@ -833,16 +1019,22 @@
       "skill": "Equal slopes on both pairs of opposite sides, and nothing more.",
       "statement": "A quadrilateral has vertices $(0,\\ 0)$, $(4,\\ 0)$, $(11,\\ 7)$ and $(7,\\ 7)$, in order. Which single coordinate check PROVES it is a parallelogram?",
       "options": [
+        "Both pairs of opposite sides have equal slopes.",
         "All four sides have the same length.",
         "The four vertices are all in different quadrants.",
-        "The diagonals have equal length.",
-        "Both pairs of opposite sides have equal slopes."
+        "The diagonals have equal length."
       ],
-      "correctIndex": 3,
+      "correctIndex": 0,
       "explanation": "A parallelogram is DEFINED by both pairs of opposite sides being parallel, and parallel means equal slope — so that is the check that proves it and nothing more is needed. Equal side lengths would prove a RHOMBUS and equal diagonals a RECTANGLE; both are stronger claims than the question asks for, and neither follows from being a parallelogram.",
       "check": [
         "Eq(Rational((0) - (0), (4) - (0)), Rational((7) - (7), (11) - (7)))",
         "Eq((4) - (0), (11) - (7))"
+      ],
+      "optionOrder": [
+        3,
+        0,
+        1,
+        2
       ]
     },
     {
@@ -853,15 +1045,21 @@
       "skill": "Centre and spread answer different questions — read which one is asked.",
       "statement": "For the data set $4,\\ 8,\\ 15,\\ 16,\\ 23,\\ 42$, find the MEAN.",
       "options": [
-        "$18$",
         "$\\frac{31}{2}$",
+        "$18$",
         "$38$",
         "$42$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "Add and divide by the count: $\\frac{108}{6} = 18$. The median $\\frac{31}{2}$ is the middle value, a different measure of centre.",
       "check": [
         "Eq(Rational(108,6), Rational(18,1))"
+      ],
+      "optionOrder": [
+        1,
+        0,
+        2,
+        3
       ]
     },
     {
@@ -872,15 +1070,21 @@
       "skill": "IQR is Q3 - Q1; the fence sits 1.5 IQRs beyond the quartile.",
       "statement": "For $4,\\ 8,\\ 15,\\ 16,\\ 23,\\ 42$, the upper outlier fence is $Q_3 + 1.5 \\times IQR$. What is it?",
       "options": [
-        "$59$",
         "$\\frac{289}{4}$",
+        "$59$",
         "$\\frac{65}{2}$",
         "$112$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "$Q_3 = \\frac{65}{2}$ and $IQR = \\frac{53}{2}$, so the fence is $\\frac{65}{2} + 1.5 \\times \\frac{53}{2} = \\frac{289}{4}$. Any value above it is flagged as an outlier.",
       "check": [
         "Eq(Rational(65,2) + Rational(3,2)*Rational(53,2), Rational(289,4))"
+      ],
+      "optionOrder": [
+        1,
+        0,
+        2,
+        3
       ]
     },
     {
@@ -892,14 +1096,20 @@
       "statement": "Four numbers have mean $5$. Three of them are $3$, $7$ and $8$. Find the fourth.",
       "options": [
         "$5$",
-        "$20$",
         "$2$",
+        "$20$",
         "$-13$"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "A mean of $5$ over four numbers means the TOTAL is $4 \\times 5 = 20$. The three given add to $18$, so the fourth is $20 - 18 = 2$. Working with the total rather than the mean is what makes this one line.",
       "check": [
         "Eq(Rational(3 + 7 + 8 + 2, 4), 5)"
+      ],
+      "optionOrder": [
+        0,
+        2,
+        1,
+        3
       ]
     },
     {
@@ -920,6 +1130,12 @@
       "check": [
         "0.84 > 0",
         "0.84 < 1"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
       ]
     }
   ]

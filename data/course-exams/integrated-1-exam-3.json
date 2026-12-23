@@ -19,14 +19,20 @@
       "statement": "A block of mass $960$ g occupies $12$ cm$^3$. What is its density in g/cm$^3$?",
       "options": [
         "$\\frac{1}{80}$",
-        "$11520$",
         "$80$",
+        "$11520$",
         "$81$"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "Density is mass per unit volume: $\\frac{960}{12} = 80$ g/cm$^3$. Dividing volume by mass gives cm$^3$/g — the reciprocal unit, which is the usual slip.",
       "check": [
         "Eq(Rational(960,12), Rational(80,1))"
+      ],
+      "optionOrder": [
+        0,
+        2,
+        1,
+        3
       ]
     },
     {
@@ -37,15 +43,21 @@
       "skill": "Terms are separated by + and -; factors are multiplied. Naming the part is the skill.",
       "statement": "Rewritten to reveal its structure, $16x^2 - 81$ is a difference of two squares only when which condition holds?",
       "options": [
-        "both $16$ and $81$ are perfect squares",
         "$x$ is positive",
         "$16 > 81$",
+        "both $16$ and $81$ are perfect squares",
         "the expression has three terms"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "explanation": "$16x^2 - 81 = (4x)^2 - 9^2 = (4x - 9)(4x + 9)$. The pattern needs each part to BE a square; the sign of $x$ and the relative size of the coefficients are irrelevant.",
       "check": [
         "Eq(expand((4*x - 9)*(4*x + 9)), 16*x**2 - 81)"
+      ],
+      "optionOrder": [
+        1,
+        2,
+        0,
+        3
       ]
     },
     {
@@ -56,16 +68,22 @@
       "skill": "The length factor gets SQUARED, because two lengths were multiplied.",
       "statement": "A square field of side $8$ km has what area in square metres?",
       "options": [
-        "$64000000$",
         "$64000$",
         "$8000$",
-        "$64$"
+        "$64$",
+        "$64000000$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "explanation": "Side $8$ km is $8\\,000$ m, so the area is $(8\\,000)^2 = 64000000$ m². Equivalently $64$ km² times $1000^2 = 1\\,000\\,000$.",
       "check": [
         "Eq((8*1000)**2, 64000000)",
         "Eq(1000**2, 1000000)"
+      ],
+      "optionOrder": [
+        1,
+        2,
+        3,
+        0
       ]
     },
     {
@@ -76,15 +94,21 @@
       "skill": "Gather the letter on one side and factor it out before dividing.",
       "statement": "Solve $7x + p = 2x + q$ for $x$, where $p$ and $q$ are constants.",
       "options": [
-        "$x = \\dfrac{p - q}{5}$",
         "$x = \\dfrac{q - p}{5}$",
+        "$x = \\dfrac{p - q}{5}$",
         "$x = \\dfrac{q - p}{9}$",
         "$x = q - p$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "The unknown is on BOTH sides, so it cannot be isolated by moving constants alone. Gather it: $7x - 2x = q - p$, which is $5x = q - p$, so $x = \\dfrac{q - p}{5}$. Subtracting the two coefficients the other way flips the sign of the whole answer.",
       "check": [
         "Eq(7*Rational(16 - 4, 5) + 4, 2*Rational(16 - 4, 5) + 16)"
+      ],
+      "optionOrder": [
+        1,
+        0,
+        2,
+        3
       ]
     },
     {
@@ -97,13 +121,19 @@
       "options": [
         "$1$",
         "$-8$",
-        "$-1$",
-        "$-\\frac{9}{2}$"
+        "$-\\frac{9}{2}$",
+        "$-1$"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "explanation": "Take the constant across first: $-2x = 9 - (7) = 2$. Then divide by $-2$: $x = -1$. Dividing before moving the constant leaves $\\dfrac{9}{-2}$, a different number.",
       "check": [
         "Eq(-2*(-1) + (7), 9)"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        3,
+        2
       ]
     },
     {
@@ -114,16 +144,22 @@
       "skill": "A whole-object answer rounds DOWN, however close the next one is.",
       "statement": "At a park a fairground ride costs $\\$4$ and entry costs $\\$12$. With $\\$50$ to spend in total, what is the greatest number of rides affordable?",
       "options": [
-        "$9$",
         "$10$",
+        "$9$",
         "$12$",
         "$\\frac{25}{6}$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "The fee is paid once, leaving $50 - 12 = 38$ for the rides: $38 \\div 4 = \\frac{19}{2}$, and you cannot buy a fraction of one, so the answer rounds DOWN to $9$. Rounding up would overspend.",
       "check": [
         "4*9 + 12 <= 50",
         "4*10 + 12 > 50"
+      ],
+      "optionOrder": [
+        1,
+        0,
+        2,
+        3
       ]
     },
     {
@@ -134,15 +170,21 @@
       "skill": "Same slope and same intercept = identity; same slope, different intercept = no solution.",
       "statement": "How many solutions does $4(x + 7) = 4x + 28$ have?",
       "options": [
-        "infinitely many",
         "exactly one",
         "no solution",
-        "exactly two"
+        "exactly two",
+        "infinitely many"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "explanation": "Expanding the left: $4x + 28 = 4x + 28$ — the two sides are the SAME expression, so every $x$ works. An identity like this has infinitely many solutions.",
       "check": [
         "Eq(expand(4*(x + 7)), 4*x + 28)"
+      ],
+      "optionOrder": [
+        1,
+        2,
+        3,
+        0
       ]
     },
     {
@@ -164,6 +206,12 @@
         "Eq(2*(2) + (-5), -1)",
         "Eq(2*(8) + (-5), 11)",
         "Eq(8 - (2) - 1, 5)"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
       ]
     },
     {
@@ -174,15 +222,21 @@
       "skill": "f(x) is a NAME applied to an input, never f times x.",
       "statement": "The function $f$ is defined by $f(x) = 2x + 6$. What is $f(5)$?",
       "options": [
+        "$16$",
         "$40$",
         "$13$",
-        "$16$",
         "$-4$"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "explanation": "Function notation says: put $5$ wherever $x$ appears. $f(5) = 2(5) + (6) = 10 + (6) = 16$. The $f$ is a NAME, not a factor — $f(5)$ never means $f$ times $5$.",
       "check": [
         "Eq(2*(5) + (6), 16)"
+      ],
+      "optionOrder": [
+        2,
+        0,
+        1,
+        3
       ]
     },
     {
@@ -193,16 +247,22 @@
       "skill": "One output per input. Repeating an OUTPUT is allowed.",
       "statement": "A relation consists of the pairs $(1, 5)$, $(5, 5)$ and $(9, 6)$. Is it a function, and why?",
       "options": [
-        "Yes — each input appears with exactly one output.",
         "No — two of the pairs share the same output.",
+        "Yes — each input appears with exactly one output.",
         "No — an input is paired with two different outputs.",
         "No — the outputs do not increase steadily."
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "A function requires each INPUT to have exactly one output. The inputs $1$, $5$ and $9$ are all different, so the rule is satisfied. Two inputs sharing the OUTPUT $5$ is perfectly legal — that restriction runs the other way.",
       "check": [
         "Ne(1, 5)",
         "Ne(5, 9)"
+      ],
+      "optionOrder": [
+        1,
+        0,
+        2,
+        3
       ]
     },
     {
@@ -222,6 +282,12 @@
       "explanation": "Pair the ends: the first term is $1$, the $6$th is $26$, and every pair sums to $27$. So the total is $\\frac{6}{2}(1 + 26) = 81$. The LAST term $26$ is a different question from the total.",
       "check": [
         "Eq(Rational(6*(1 + 26), 2), 81)"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
       ]
     },
     {
@@ -233,16 +299,22 @@
       "statement": "In an arithmetic sequence the 5th term is $-22$ and the 12th term is $-50$. What is the FIRST term?",
       "options": [
         "$-4$",
-        "$-6$",
         "$-18$",
-        "$-2$"
+        "$-2$",
+        "$-6$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "The two terms are $7$ steps apart, so $d = \\dfrac{(-50) - (-22)}{12 - 5} = -4$. Now step back from the 5th term, which is $5 - 1 = 4$ steps after the first: $a_1 = (-22) - (4)(-4) = -6$. Stepping back only once is the usual slip.",
       "check": [
         "Eq(-6 + (5 - 1)*(-4), -22)",
         "Eq(-6 + (12 - 1)*(-4), -50)",
         "Eq(Rational(-50 - -22, 12 - 5), -4)"
+      ],
+      "optionOrder": [
+        0,
+        2,
+        3,
+        1
       ]
     },
     {
@@ -253,15 +325,21 @@
       "skill": "The slope scales x; the intercept is added once.",
       "statement": "For the line $y = -5x + 5$, find $y$ when $x = 3$.",
       "options": [
+        "$-10$",
         "$-20$",
         "$10$",
-        "$-10$",
         "$0$"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "explanation": "Substitute: $y = -5(3) + 5 = -10$. The slope multiplies $x$; the intercept is added once, not scaled.",
       "check": [
         "Eq(-5*3 + (5), -10)"
+      ],
+      "optionOrder": [
+        2,
+        0,
+        1,
+        3
       ]
     },
     {
@@ -281,6 +359,12 @@
       "explanation": "Perpendicular slopes are negative reciprocals: flip $\\frac{3}{8}$ to $\\frac{8}{3}$ and negate, giving $-\\frac{8}{3}$. Their product is $-1$. Negating without flipping (or flipping without negating) leaves a line that is not perpendicular.",
       "check": [
         "Eq(Rational(3,8)*Rational(-8,3), -1)"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
       ]
     },
     {
@@ -291,16 +375,22 @@
       "skill": "Set the two expressions equal; the gap closes at the rate difference.",
       "statement": "Plan A costs $\\$10$ up front plus $\\$8$ per month. Plan B costs $\\$22$ up front plus $\\$6$ per month. After how many months do they cost the same?",
       "options": [
-        "$6$",
         "$12$",
         "$2$",
+        "$6$",
         "$32$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "explanation": "Set the two costs equal: $10 + 8n = 22 + 6n$. Collecting gives $2n = 12$, so $n = 6$. The cheaper start-up plan is behind by $\\$12$ and catches up at $\\$2$ per month.",
       "check": [
         "Eq(10 + 8*6, 22 + 6*6)",
         "Eq(Rational(12, 2), 6)"
+      ],
+      "optionOrder": [
+        1,
+        2,
+        0,
+        3
       ]
     },
     {
@@ -321,6 +411,12 @@
       "check": [
         "Eq(20*8 + 15*18, 430)",
         "Eq(20 + 15, 35)"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
       ]
     },
     {
@@ -329,7 +425,7 @@
       "unitTitle": "Systems of Equations & Inequalities",
       "level": 1,
       "skill": "A solution must satisfy every equation, not just the convenient one.",
-      "statement": "Which ordered pair is the solution of the system $1x + 2y = 10$ and $x - y = -2$?",
+      "statement": "Which ordered pair is the solution of the system $x + 2y = 10$ and $x - y = -2$?",
       "options": [
         "$(4,\\ 2)$",
         "$(3,\\ 4)$",
@@ -341,6 +437,12 @@
       "check": [
         "Eq(1*(2) + 2*(4), 10)",
         "Eq((2) - (4), -2)"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
       ]
     },
     {
@@ -351,18 +453,24 @@
       "skill": "Eliminate one variable; always check the pair in BOTH equations.",
       "statement": "The system $\\begin{cases} 2x + y = 8 \\\\ x - y = 1 \\end{cases}$ has solution $(x; y)$. Find $x + y$.",
       "options": [
-        "$5$",
         "$3$",
         "$2$",
+        "$5$",
         "$1$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "explanation": "Eliminate one variable to get $x = 3$, $y = 2$ (check BOTH equations!), so $x + y = 5$.",
       "check": [
         "2*3 + (1)*2 == 8",
         "1*3 + (-1)*2 == 1",
         "3 + 2 == 5",
         "2*-1 - 1*1 != 0"
+      ],
+      "optionOrder": [
+        1,
+        2,
+        0,
+        3
       ]
     },
     {
@@ -373,16 +481,22 @@
       "skill": "A point qualifies only if EVERY inequality holds; corners come from boundary intersections.",
       "statement": "Is the point $(1,\\ 1)$ in the region defined by $y \\le x + 3$ AND $y \\le -2x + 9$?",
       "options": [
-        "yes — it satisfies both",
         "no — it fails at least one",
+        "yes — it satisfies both",
         "only the first holds",
         "only the second holds"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "Test both: $1 \\le 1(1) + 3 = 4$ is true, and $1 \\le -2(1) + 9 = 7$ is true. A point is in the region only when EVERY inequality holds.",
       "check": [
         "(1 <= 4)",
         "(1 <= 7)"
+      ],
+      "optionOrder": [
+        1,
+        0,
+        2,
+        3
       ]
     },
     {
@@ -394,15 +508,21 @@
       "statement": "For which value of $m$ does the system $\\begin{cases} x + 2y = 3 \\\\ 6x + my = 19 \\end{cases}$ have NO solution?",
       "options": [
         "$-12$",
-        "$12$",
         "$13$",
+        "$12$",
         "$8$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "No solution = parallel lines: coefficients proportional but constants not. $\\frac{6}{1} = \\frac{m}{2}$ gives $m = 12$, and $\\frac{19}{3} \\ne \\frac{6}{1}$ confirms they never meet.",
       "check": [
         "Rational(6*2,1) == 12",
         "Rational(19,3) != Rational(6,1)"
+      ],
+      "optionOrder": [
+        0,
+        2,
+        1,
+        3
       ]
     },
     {
@@ -415,13 +535,19 @@
       "options": [
         "$\\frac{7}{100}$",
         "$\\frac{100}{107}$",
-        "$\\frac{107}{100}$",
-        "$107$"
+        "$107$",
+        "$\\frac{107}{100}$"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "explanation": "Growing by $7\\%$ means keeping $100\\%$ and adding $7\\%$, so multiply by $1 + \\frac{7}{100} = \\frac{107}{100}$. The rate $\\frac{7}{100}$ alone is what you ADD, not what you multiply by.",
       "check": [
         "Eq(1 + Rational(7,100), Rational(107,100))"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        3,
+        2
       ]
     },
     {
@@ -432,16 +558,22 @@
       "skill": "Constant differences = linear; constant ratios = exponential. Exponential always wins eventually.",
       "statement": "A table shows $6,\\ 12,\\ 24,\\ 48$ at equal steps. Is this linear or exponential, and with what parameter?",
       "options": [
-        "exponential, ratio $2$",
         "linear, slope $6$",
         "exponential, ratio $6$",
-        "linear, slope $2$"
+        "linear, slope $2$",
+        "exponential, ratio $2$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "explanation": "Successive DIFFERENCES are $6, 12, 24$ — not constant, so not linear. Successive RATIOS are all $2$, so it is exponential with that common ratio.",
       "check": [
         "Eq(Rational(12,6), Rational(24,12))",
         "Eq(Rational(24,12), Rational(48,24))"
+      ],
+      "optionOrder": [
+        1,
+        2,
+        3,
+        0
       ]
     },
     {
@@ -452,16 +584,22 @@
       "skill": "A bigger start does not settle it — the base wins eventually.",
       "statement": "Model A is $y = 100 \\cdot 3^t$ and model B is $y = 50 \\cdot 4^t$. What is the value of the LARGER of the two at $t = 2$?",
       "options": [
-        "$900$",
         "$800$",
+        "$900$",
         "$600$",
         "$400$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "At $t = 2$, model A gives $100 \\cdot 3^{2} = 900$ and model B gives $50 \\cdot 4^{2} = 800$, so the first is larger. A bigger STARTING value does not settle it — the base wins eventually, and $t = 2$ may already be past the crossover.",
       "check": [
         "Eq(100*3**2, 900)",
         "Eq(50*4**2, 800)"
+      ],
+      "optionOrder": [
+        1,
+        0,
+        2,
+        3
       ]
     },
     {
@@ -473,14 +611,20 @@
       "statement": "A quantity multiplies by $64$ every year. By what factor does it multiply in each half-year period, of which there are $2$ in a year?",
       "options": [
         "$32$",
-        "$8$",
         "$64$",
+        "$8$",
         "$\\frac{65}{2}$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "The $2$ periods must MULTIPLY to the annual factor, not add to it: $x^{2} = 64$, so $x = 8$ (check: $8^{2} = 64$). Dividing the annual factor by $2$ treats compound growth as if it were linear, which is the whole distinction this unit is about.",
       "check": [
         "Eq(8**2, 64)"
+      ],
+      "optionOrder": [
+        0,
+        2,
+        1,
+        3
       ]
     },
     {
@@ -489,7 +633,7 @@
       "unitTitle": "Transformations & Congruence",
       "level": 1,
       "skill": "Apply the coordinate rule; every wrong option is a different rigid motion.",
-      "statement": "The point $A(5,\\ -3)$ undergoes a rotation of $180°$ about the origin. What are the coordinates of its image?",
+      "statement": "The point $A(5,\\ -3)$ undergoes a rotation of $180^\\circ$ about the origin. What are the coordinates of its image?",
       "options": [
         "$(-5,\\ 3)$",
         "$(5,\\ 3)$",
@@ -555,7 +699,13 @@
           "Oa",
           "Ob"
         ]
-      }
+      },
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
+      ]
     },
     {
       "id": "im1-cong-v18",
@@ -563,7 +713,7 @@
       "unitTitle": "Transformations & Congruence",
       "level": 2,
       "skill": "SSS, SAS, ASA, AAS, HL — and AAA, which proves similarity, not congruence.",
-      "statement": "In $\\triangle ABC$ and $\\triangle DEF$, $\\angle A = \\angle D = 38°$, $AB = DE = 9$ and $\\angle B = \\angle E = 55°$. Which criterion proves them congruent?",
+      "statement": "In $\\triangle ABC$ and $\\triangle DEF$, $\\angle A = \\angle D = 38^\\circ$, $AB = DE = 9$ and $\\angle B = \\angle E = 55^\\circ$. Which criterion proves them congruent?",
       "options": [
         "SSS",
         "ASA",
@@ -613,7 +763,13 @@
             "to": "A"
           }
         ]
-      }
+      },
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
+      ]
     },
     {
       "id": "im1-tid-v19",
@@ -625,10 +781,10 @@
       "options": [
         "a reflection in the $y$-axis",
         "a reflection in the line $y = x$",
-        "a reflection in the $x$-axis",
-        "a rotation of $90°$ anticlockwise about the origin"
+        "a rotation of $90^\\circ$ anticlockwise about the origin",
+        "a reflection in the $x$-axis"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "explanation": "Comparing the coordinates, the motion keeps $x$ and negates $y$: $(2,\\ 5) \\mapsto (2,\\ -5)$. Check every candidate against BOTH coordinates — several motions agree on one of them.",
       "check": [
         "Eq(2, 2)",
@@ -693,7 +849,13 @@
           "Oa",
           "Ob"
         ]
-      }
+      },
+      "optionOrder": [
+        0,
+        1,
+        3,
+        2
+      ]
     },
     {
       "id": "im1-tth-v18",
@@ -701,7 +863,7 @@
       "unitTitle": "Transformations & Congruence",
       "level": 3,
       "skill": "Exterior angle, isosceles base angles, and the midsegment's halving.",
-      "statement": "Two angles of a triangle measure $47°$ and $52°$. What is the EXTERIOR angle at the third vertex?",
+      "statement": "Two angles of a triangle measure $47^\\circ$ and $52^\\circ$. What is the EXTERIOR angle at the third vertex?",
       "options": [
         "$81$",
         "$99$",
@@ -709,11 +871,17 @@
         "$261$"
       ],
       "correctIndex": 1,
-      "explanation": "An exterior angle equals the sum of the two REMOTE interior angles: $47 + 52 = 99°$. The third INTERIOR angle is $180 - 47 - 52 = 81°$, and indeed $99 + 81 = 180$ — the two form a linear pair.",
+      "explanation": "An exterior angle equals the sum of the two REMOTE interior angles: $47 + 52 = 99^\\circ$. The third INTERIOR angle is $180 - 47 - 52 = 81^\\circ$, and indeed $99 + 81 = 180$ — the two form a linear pair.",
       "check": [
         "Eq(47 + 52, 99)",
         "Eq(180 - 47 - 52, 81)",
         "Eq(99 + 81, 180)"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
       ]
     },
     {
@@ -733,6 +901,12 @@
       "explanation": "Both points share the $x$-coordinate $6$, so the segment is vertical and its length is the difference of the heights: $-2 - (-7) = 5$.",
       "check": [
         "Eq((-2) - (-7), 5)"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
       ]
     },
     {
@@ -744,11 +918,11 @@
       "statement": "Classify the quadrilateral with vertices $(0,\\ 0)$, $(9,\\ 0)$, $(11,\\ 6)$ and $(2,\\ 6)$, in that order.",
       "options": [
         "a square",
-        "a parallelogram that is not a rectangle",
         "a rectangle that is not a square",
-        "a trapezium (exactly one pair of parallel sides)"
+        "a trapezium (exactly one pair of parallel sides)",
+        "a parallelogram that is not a rectangle"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Compare opposite sides by SLOPE (parallel?) and by LENGTH (equal?), then check whether adjacent sides are perpendicular. Those three tests separate every option here — this figure is a parallelogram that is not a rectangle.",
       "check": [
         "Eq(9, 9)"
@@ -802,7 +976,13 @@
             "to": "P"
           }
         ]
-      }
+      },
+      "optionOrder": [
+        0,
+        2,
+        3,
+        1
+      ]
     },
     {
       "id": "im1-ltp-v17",
@@ -821,6 +1001,12 @@
       "explanation": "A parallel line has slope $4$. Through $(5,\\ -1)$: $b = -1 - (4)(5) = -21$, so the line is $y = 4x - 21$.",
       "check": [
         "Eq(Rational(4,1)*5 + Rational(-21,1), -1)"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
       ]
     },
     {
@@ -831,16 +1017,22 @@
       "skill": "The bracket gives TWICE the area — the half is not optional.",
       "statement": "A triangle has vertices $(-3,\\ 1)$, $(1,\\ 1)$ and $(5,\\ -1)$. What is its area?",
       "options": [
-        "$8$",
         "$4$",
+        "$8$",
         "$2$",
         "$12$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Using the coordinate area formula, $\\text{Area} = \\frac{1}{2}\\left|x_A(y_B - y_C) + x_B(y_C - y_A) + x_C(y_A - y_B)\\right|$, the bracket comes to $8$ and half of it is $4$. Forgetting the half is the standard error — that quantity is twice the area, which is the area of the surrounding parallelogram.",
       "check": [
         "Eq(Abs((-3)*((1) - (-1)) + (1)*((-1) - (1)) + (5)*((1) - (1))), 8)",
         "Eq(Rational(8, 2), Rational(4, 1))"
+      ],
+      "optionOrder": [
+        1,
+        0,
+        2,
+        3
       ]
     },
     {
@@ -853,13 +1045,19 @@
       "options": [
         "$9$",
         "$16$",
-        "$22$",
-        "$11$"
+        "$11$",
+        "$22$"
       ],
-      "correctIndex": 3,
+      "correctIndex": 2,
       "explanation": "Add and divide by the count: $\\frac{66}{6} = 11$. The median $9$ is the middle value, a different measure of centre.",
       "check": [
         "Eq(Rational(66,6), Rational(11,1))"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        3,
+        2
       ]
     },
     {
@@ -870,15 +1068,21 @@
       "skill": "Turn the mean into a total, then subtract what you already have.",
       "statement": "Four numbers have mean $8$. Three of them are $1$, $6$ and $10$. Find the fourth.",
       "options": [
-        "$15$",
         "$8$",
         "$32$",
-        "$-9$"
+        "$-9$",
+        "$15$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "explanation": "A mean of $8$ over four numbers means the TOTAL is $4 \\times 8 = 32$. The three given add to $17$, so the fourth is $32 - 17 = 15$. Working with the total rather than the mean is what makes this one line.",
       "check": [
         "Eq(Rational(1 + 6 + 10 + 15, 4), 8)"
+      ],
+      "optionOrder": [
+        1,
+        2,
+        3,
+        0
       ]
     },
     {
@@ -889,15 +1093,21 @@
       "skill": "The centre moves with the shift; the spread does not move at all.",
       "statement": "A data set has mean $20$ and range $8$. Every value is increased by $2$. What is the new mean?",
       "options": [
-        "$22$",
         "$20$",
         "$10$",
+        "$22$",
         "$18$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "explanation": "Adding the same amount to every value slides the whole data set along: the mean moves with it, $20 + 2 = 22$, while the RANGE stays $8$ because every gap between values is unchanged. Shift affects centre, not spread.",
       "check": [
         "Eq(20 + (2), 22)"
+      ],
+      "optionOrder": [
+        1,
+        2,
+        0,
+        3
       ]
     },
     {
@@ -908,16 +1118,22 @@
       "skill": "Observed minus predicted — reversing it reverses the story.",
       "statement": "A line of best fit is $y = 2x + 1$. At $x = 8$ the observed value is $20$. What is the residual, and does the model over- or under-predict?",
       "options": [
-        "$-3$",
         "$3$",
+        "$-3$",
         "$17$",
         "$20$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Residual means observed MINUS predicted: the model predicts $2(8) + 1 = 17$, so the residual is $20 - 17 = 3$. A positive residual means the point sits above the line, so the model under-predicts there. Reversing the subtraction reverses the story.",
       "check": [
         "Eq(2*8 + 1, 17)",
         "Eq(20 - 17, 3)"
+      ],
+      "optionOrder": [
+        1,
+        0,
+        2,
+        3
       ]
     }
   ]

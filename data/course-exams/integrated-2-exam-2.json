@@ -20,14 +20,20 @@
       "options": [
         "$-16$",
         "$16$",
-        "$-\\frac{1}{16}$",
-        "$\\frac{1}{16}$"
+        "$\\frac{1}{16}$",
+        "$-\\frac{1}{16}$"
       ],
-      "correctIndex": 3,
+      "correctIndex": 2,
       "explanation": "A negative exponent flips the base into a reciprocal: $4^{-2} = \\dfrac{1}{4^{2}} = \\dfrac{1}{16}$. It never makes the answer negative — $4^{-2}$ and $-4^{2}$ are different quantities entirely.",
       "check": [
         "Eq(Rational(1, 4**2), Rational(1, 16))",
         "Eq(4**(-2), Rational(1, 16))"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        3,
+        2
       ]
     },
     {
@@ -38,16 +44,22 @@
       "skill": "The index becomes the denominator; the inner power the numerator.",
       "statement": "Write $\\sqrt[5]{3^{2}}$ using a rational exponent.",
       "options": [
-        "$3^{\\frac{2}{5}}$",
         "$3^{\\frac{5}{2}}$",
         "$3^{10}$",
-        "$3^{\\frac{7}{5}}$"
+        "$3^{\\frac{7}{5}}$",
+        "$3^{\\frac{2}{5}}$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "explanation": "The INDEX of the radical becomes the denominator and the power inside becomes the numerator: $\\sqrt[5]{3^{2}} = 3^{\\frac{2}{5}}$. Flipping the fraction is the commonest error, and it is easy to catch — a square root should give an exponent of $\\frac{1}{2}$, never $2$.",
       "check": [
         "Eq((3**2)**Rational(1, 5), 3**Rational(2, 5))",
         "Ne(Rational(2, 5), Rational(5, 2))"
+      ],
+      "optionOrder": [
+        1,
+        2,
+        3,
+        0
       ]
     },
     {
@@ -58,16 +70,22 @@
       "skill": "Multiply top and bottom by the radical — that is multiplying by 1.",
       "statement": "Write $\\dfrac{2}{\\sqrt{5}}$ with no radical in the denominator.",
       "options": [
-        "$\\dfrac{2\\sqrt{5}}{25}$",
         "$\\dfrac{2\\sqrt{5}}{5}$",
+        "$\\dfrac{2\\sqrt{5}}{25}$",
         "$2\\sqrt{5}$",
         "$\\dfrac{\\sqrt{5}}{2}$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Multiply top and bottom by $\\sqrt{5}$ — that is multiplying by $1$, so the value is unchanged: $\\dfrac{2}{\\sqrt{5}} \\cdot \\dfrac{\\sqrt{5}}{\\sqrt{5}} = \\dfrac{2\\sqrt{5}}{5}$, because $\\sqrt{5} \\cdot \\sqrt{5} = 5$, not $25$.",
       "check": [
         "Eq(sqrt(5)*sqrt(5), 5)",
         "Eq(simplify(Rational(2, 1)/sqrt(5) - 2*sqrt(5)/5), 0)"
+      ],
+      "optionOrder": [
+        1,
+        0,
+        2,
+        3
       ]
     },
     {
@@ -79,15 +97,21 @@
       "statement": "Let $a$ be the rational number $2$ and let $b = \\sqrt{5}$, which is irrational. Which of these MUST be irrational?",
       "options": [
         "$b \\cdot b$",
-        "$b - b$",
         "$a + b$",
+        "$b - b$",
         "$b^2 - 5$"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "If $a + b$ were rational, then $b = (a + b) - a$ would be a difference of two rationals and therefore rational — contradicting that $b$ is irrational. So $a + b$ must be irrational. The others are all rational: $b \\cdot b = 5$, $b - b = 0$, and $b^2 - 5 = 0$.",
       "check": [
         "Eq(sqrt(5)*sqrt(5), 5)",
         "Eq(sqrt(5)**2 - 5, 0)"
+      ],
+      "optionOrder": [
+        0,
+        2,
+        1,
+        3
       ]
     },
     {
@@ -99,14 +123,20 @@
       "statement": "Factor out the greatest common factor: $6x^2 + 21x$.",
       "options": [
         "$3(2x^2 + 7x)$",
+        "$3x(2x + 7)$",
         "$x(6x + 21)$",
-        "$6x(1x + 7)$",
-        "$3x(2x + 7)$"
+        "$6x(x + 7)$"
       ],
-      "correctIndex": 3,
+      "correctIndex": 1,
       "explanation": "The numeric GCF of $6$ and $21$ is $3$, and both terms carry at least one $x$, so the full common factor is $3x$: $3x(2x + 7)$. Pulling out only the number leaves an $x$ behind.",
       "check": [
         "Eq(expand(3*x*(2*x + 7)), 6*x**2 + 21*x)"
+      ],
+      "optionOrder": [
+        0,
+        3,
+        1,
+        2
       ]
     },
     {
@@ -117,15 +147,21 @@
       "skill": "Split the middle term into two whose product is ac and sum is b.",
       "statement": "Factor $x^2 + 9x + 20$ completely.",
       "options": [
-        "$(x + 4)(x + 5)$",
         "$(x + 5)(x + 4)$",
         "$(x - 4)(x - 5)$",
+        "$(x + 4)(x + 5)$",
         "$(x + 9)(x + 20)$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "explanation": "Split the middle term into two whose product is $1 \\times 20 = 20$ and whose sum is $9$: they are $5$ and $4$. Grouping in pairs and taking out the common factor from each leaves $(x + 4)(x + 5)$. Expanding is always the check.",
       "check": [
         "Eq(expand(((1)*x + (4))*((1)*x + (5))), (1)*x**2 + (9)*x + (20))"
+      ],
+      "optionOrder": [
+        1,
+        2,
+        0,
+        3
       ]
     },
     {
@@ -136,15 +172,21 @@
       "skill": "Constant a perfect square and middle term twice its root — that is the pattern.",
       "statement": "Factor completely: $x^2 - 10x + 25$.",
       "options": [
-        "$(x + 5)^2$",
         "$(x - 5)^2$",
+        "$(x + 5)^2$",
         "$((x - 5))((x + 5))$",
         "$((x - 5))((x - 10))$"
       ],
-      "correctIndex": 1,
-      "explanation": "The constant $25$ is $5^2$ and the middle coefficient $-10$ is $2 \\cdot -5$, which is exactly the perfect-square pattern $x^2 + 2kx + k^2 = (x + k)^2$. Here $k = -5$. The difference-of-squares factoring would leave no middle term at all.",
+      "correctIndex": 0,
+      "explanation": "The constant $25$ is $5^2$ and the middle coefficient $-10$ is $2 \\cdot (-5)$, which is exactly the perfect-square pattern $x^2 + 2kx + k^2 = (x + k)^2$. Here $k = -5$. The difference-of-squares factoring would leave no middle term at all.",
       "check": [
         "Eq(expand((x + (-5))**2), x**2 + (-10)*x + 25)"
+      ],
+      "optionOrder": [
+        1,
+        0,
+        2,
+        3
       ]
     },
     {
@@ -155,16 +197,22 @@
       "skill": "Polynomials are closed under +, - and x, but not under division.",
       "statement": "The polynomials $2x + 5$ and $3x + 1$ are combined. Which operation is NOT guaranteed to give another polynomial?",
       "options": [
+        "Division",
         "Addition",
         "Subtraction",
-        "Division",
         "Multiplication"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "explanation": "Polynomials are CLOSED under addition, subtraction and multiplication — the result always has whole-number exponents and a finite number of terms. Division is not closed: $\\dfrac{2x + 5}{3x + 1}$ is not a polynomial, in the same way that $\\dfrac{2}{3}$ is not an integer even though $2$ and $3$ are.",
       "check": [
         "Eq(expand(((2)*x + (5))*((3)*x + (1))), (6)*x**2 + (17)*x + (5))",
         "Ne(Rational(2, 3), floor(Rational(2, 3)))"
+      ],
+      "optionOrder": [
+        2,
+        0,
+        1,
+        3
       ]
     },
     {
@@ -184,6 +232,12 @@
       "explanation": "The $y$-axis is where $x = 0$, and substituting kills both the $x^2$ and the $x$ terms: $y = -7$. So the crossing is at $(0,\\ -7)$ — the constant term, read straight off. Putting the constant in the $x$ slot describes an $x$-intercept instead.",
       "check": [
         "Eq(1*0**2 + -5*0 + -7, -7)"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
       ]
     },
     {
@@ -194,15 +248,21 @@
       "skill": "Minus the sum for the x-coefficient, the product for the constant.",
       "statement": "Write a monic quadratic whose roots are $-6$ and $4$.",
       "options": [
-        "$x^2 + 2x - 24$",
         "$x^2 - 2x - 24$",
+        "$x^2 + 2x - 24$",
         "$x^2 + 2x + 24$",
         "$x^2 - 24x + 2$"
       ],
-      "correctIndex": 0,
-      "explanation": "$(x - -6)(x - 4)$ expands to $x^2 + 2x - 24$: the coefficient of $x$ is MINUS the sum of the roots and the constant is their product. Copying the sum without the sign change is the standard slip.",
+      "correctIndex": 1,
+      "explanation": "$(x - (-6))(x - 4)$ expands to $x^2 + 2x - 24$: the coefficient of $x$ is MINUS the sum of the roots and the constant is their product. Copying the sum without the sign change is the standard slip.",
       "check": [
         "Eq(expand((x - (-6))*(x - (4))), x**2 + (2)*x + (-24))"
+      ],
+      "optionOrder": [
+        1,
+        0,
+        2,
+        3
       ]
     },
     {
@@ -213,15 +273,21 @@
       "skill": "Half the middle coefficient, squared — the leftover is the vertex height.",
       "statement": "Complete the square to find the vertex of $y = x^2 + 8x + 13$, and give the $y$-coordinate of that vertex.",
       "options": [
-        "$-4$",
         "$-3$",
+        "$-4$",
         "$13$",
         "$3$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Half of $8$ is $4$, and $4^2 = 16$, so $y = (x + 4)^2 - 3$. The vertex is $(-4,\\ -3)$, so the $y$-coordinate asked for is $-3$. The $x$-coordinate is $-4$ — the two are easy to swap once the bracket is written.",
       "check": [
         "Eq(expand((x - (-4))**2 + (-3)), x**2 + (8)*x + (13))"
+      ],
+      "optionOrder": [
+        1,
+        0,
+        2,
+        3
       ]
     },
     {
@@ -244,6 +310,12 @@
         "Eq(3**7, 2187)",
         "2187 > 49",
         "3**20 > 1*20**2"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
       ]
     },
     {
@@ -256,14 +328,20 @@
       "options": [
         "$-20$",
         "$1$",
-        "$9$",
-        "$-1$"
+        "$-1$",
+        "$9$"
       ],
-      "correctIndex": 3,
-      "explanation": "A product is zero when a factor is zero: $x = -5$ or $x = 4$. Sum: $-1$. (Vieta agrees: for $x^2 + 1x - 20$, the root sum is $-1$.)",
+      "correctIndex": 2,
+      "explanation": "A product is zero when a factor is zero: $x = -5$ or $x = 4$. Sum: $-1$. (Vieta agrees: for $x^2 + x - 20$, the root sum is $-1$.)",
       "check": [
         "solve((x + 5)*(x - 4), x) == sorted([-5, 4])",
         "-5 + 4 == -1"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        3,
+        2
       ]
     },
     {
@@ -274,16 +352,22 @@
       "skill": "Substitute the line into the curve; one quadratic in x is left.",
       "statement": "Find the $x$-coordinates where $y = x^2 + 12x + 14$ meets $y = 3x - 6$.",
       "options": [
-        "$x = -5$ and $x = -4$",
         "$x = 4$ and $x = 5$",
         "$x = -4$ only",
-        "$x = -4$ and $x = -3$"
+        "$x = -4$ and $x = -3$",
+        "$x = -5$ and $x = -4$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "explanation": "Set the two expressions equal: $x^2 + 12x + 14 = 3x - 6$, which collects to $x^2 + 9x + 20 = 0$ and factors as $(x + 5)(x + 4) = 0$. So the curves meet where $x = -5$ and $x = -4$. Each $x$ then needs its $y$ from the LINE to give the actual points.",
       "check": [
         "Eq((-5)**2 + 12*(-5) + 14, 3*(-5) + -6)",
         "Eq((-4)**2 + 12*(-4) + 14, 3*(-4) + -6)"
+      ],
+      "optionOrder": [
+        1,
+        2,
+        3,
+        0
       ]
     },
     {
@@ -295,15 +379,21 @@
       "statement": "Solve: $x^2 + 3x < 0$.",
       "options": [
         "$x < -3 \\text{ or } x > 0$",
-        "$-3 < x < 0$",
         "$x < 0$",
-        "$0 < x < 3$"
+        "$0 < x < 3$",
+        "$-3 < x < 0$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Factor: $(x + 3)(x - 0) < 0$. An upward parabola is NEGATIVE between its roots: $-3 < x < 0$.",
       "check": [
         "(-2 - -3)*(-2 - 0) < 0",
         "(1 - -3)*(1 - 0) > 0"
+      ],
+      "optionOrder": [
+        0,
+        2,
+        3,
+        1
       ]
     },
     {
@@ -314,17 +404,23 @@
       "skill": "Set up, solve, then throw away the root the situation forbids.",
       "statement": "A rectangle is $7$ metres longer than it is wide and has an area of $44$ square metres. What is its WIDTH?",
       "options": [
+        "$4$",
         "$11$",
         "$22$",
-        "$4$",
         "$15$"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "explanation": "Let the width be $x$; the length is then $x + 7$ and the area gives $x(x + 7) = 44$, i.e. $x^2 + 7x - 44 = 0$. That factors with roots $4$ and $-11$ — and a width cannot be negative, so the width is $4$ m and the length $11$ m. Discarding the negative root is part of the answer, not an afterthought.",
       "check": [
         "Eq(4*(4 + 7), 44)",
         "Eq((4)**2 + 7*(4) - 44, 0)",
         "Eq((-11)**2 + 7*(-11) - 44, 0)"
+      ],
+      "optionOrder": [
+        2,
+        0,
+        1,
+        3
       ]
     },
     {
@@ -335,12 +431,12 @@
       "skill": "Multiply both coordinates by the scale factor — adding it would be a translation.",
       "statement": "Dilate $A(-4,\\ 2)$ about the origin with scale factor $\\frac{1}{2}$. Where does it land?",
       "options": [
-        "$(-2,\\ 1)$",
         "$(-\\frac{7}{2},\\ \\frac{5}{2})$",
         "$(-8,\\ 4)$",
+        "$(-2,\\ 1)$",
         "$(-2,\\ 2)$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "explanation": "A dilation about the origin MULTIPLIES both coordinates by the scale factor: $(-4 \\cdot \\frac{1}{2},\\ 2 \\cdot \\frac{1}{2}) = (-2,\\ 1)$. Adding the factor is a translation, and dividing shrinks when you meant to grow.",
       "check": [
         "Eq(-4*Rational(1,2), Rational(-2,1))",
@@ -380,7 +476,13 @@
             "dashed": true
           }
         ]
-      }
+      },
+      "optionOrder": [
+        1,
+        2,
+        0,
+        3
+      ]
     },
     {
       "id": "im2-ss-v10",
@@ -391,11 +493,11 @@
       "statement": "In $\\triangle ABC$, $DE \\parallel BC$ with $D$ on $AB$ and $E$ on $AC$. If $AD = 6$, $DB = 9$ and $AE = 4$, find $EC$.",
       "options": [
         "$\\frac{8}{3}$",
-        "$6$",
         "$\\frac{11}{2}$",
-        "$19$"
+        "$19$",
+        "$6$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "The side-splitter theorem gives $\\frac{AD}{DB} = \\frac{AE}{EC}$, so $\\frac{6}{9} = \\frac{4}{EC}$ and $EC = 6$. Inverting one of the ratios is the usual slip.",
       "check": [
         "Eq(Rational(6,9), Rational(4, 1)/Rational(6,1))"
@@ -455,7 +557,13 @@
             "to": "E"
           }
         ]
-      }
+      },
+      "optionOrder": [
+        0,
+        2,
+        3,
+        1
+      ]
     },
     {
       "id": "im2-GEO-sim-v11",
@@ -467,10 +575,10 @@
       "options": [
         "$7$",
         "$6$",
-        "$9$",
-        "$10$"
+        "$10$",
+        "$9$"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "explanation": "Scale factor $k = \\frac{6}{2}$. Corresponding sides multiply: $3\\cdot\\frac{6}{2} = 9$. Adding $4$ (the difference) is the classic wrong move — similarity multiplies, never adds.",
       "check": [
         "Rational(6,2)*3 == 9"
@@ -565,7 +673,13 @@
             "right": true
           }
         ]
-      }
+      },
+      "optionOrder": [
+        0,
+        1,
+        3,
+        2
+      ]
     },
     {
       "id": "im2-idm-v11",
@@ -575,16 +689,22 @@
       "skill": "Same sun angle, similar triangles, one proportion.",
       "statement": "At the same moment, a flagpole casts a shadow $21$ m long while a metre stick of height $1$ m casts a shadow $3$ m long. How tall is a flagpole?",
       "options": [
+        "$7$",
         "$19$",
         "$21$",
-        "$7$",
         "$\\frac{1}{7}$"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "explanation": "The sun's rays hit both objects at the same angle, so the two right triangles are similar and $\\dfrac{\\text{height}}{\\text{shadow}}$ is the same for each: $\\dfrac{h}{21} = \\dfrac{1}{3}$, giving $h = 7$ m. Setting up the proportion upside down is the usual error — check that both fractions put the same KIND of length on top.",
       "check": [
         "Eq(Rational(7, 21), Rational(1, 3))",
         "Eq(7*3, 1*21)"
+      ],
+      "optionOrder": [
+        2,
+        0,
+        1,
+        3
       ]
     },
     {
@@ -595,12 +715,12 @@
       "skill": "SOH-CAH-TOA: name the sides relative to the angle BEFORE dividing.",
       "statement": "In right triangle $ABC$ the right angle is at $B$, the side opposite $A$ is $5$, the side adjacent to $A$ is $12$ and the hypotenuse is $13$. Find $\\tan A$.",
       "options": [
-        "$\\frac{5}{12}$",
         "$\\frac{5}{13}$",
         "$\\frac{12}{13}$",
+        "$\\frac{5}{12}$",
         "$\\frac{13}{5}$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "explanation": "$\\tan A$ is opposite over adjacent: $\\frac{5}{12} = \\frac{5}{12}$. SOH-CAH-TOA — the wrong options are the OTHER two ratios, so naming the sides before dividing is what protects you.",
       "check": [
         "Eq(Rational(5,12), Rational(5,12))",
@@ -651,7 +771,13 @@
             "right": true
           }
         ]
-      }
+      },
+      "optionOrder": [
+        1,
+        2,
+        0,
+        3
+      ]
     },
     {
       "id": "im2-GEO-spec-v10",
@@ -659,14 +785,14 @@
       "unitTitle": "Right-Triangle Trigonometry",
       "level": 2,
       "skill": "45-45-90: x, x, x√2. 30-60-90: x, x√3, 2x.",
-      "statement": "In a 30-60-90 triangle the shorter leg (opposite $30°$) is $6$. Find the longer leg.",
+      "statement": "In a 30-60-90 triangle the shorter leg (opposite $30^\\circ$) is $6$. Find the longer leg.",
       "options": [
         "$6\\sqrt{2}$",
-        "$6\\sqrt{3}$",
         "$12$",
-        "$6$"
+        "$6$",
+        "$6\\sqrt{3}$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "The longer leg is the shorter leg times $\\sqrt3$: $6\\sqrt3 = 6\\sqrt{3}$.",
       "check": [
         "sqrt((2*6)**2 - 6**2) == 6*sqrt(3)"
@@ -726,7 +852,13 @@
             "label": "30°"
           }
         ]
-      }
+      },
+      "optionOrder": [
+        0,
+        2,
+        3,
+        1
+      ]
     },
     {
       "id": "im2-mlg-v10",
@@ -747,6 +879,12 @@
         "Eq(25**2 - 7**2, 24**2)",
         "Eq(7**2 + 24**2, 25**2)",
         "Ne(24, 18)"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
       ]
     },
     {
@@ -759,14 +897,20 @@
       "options": [
         "$\\frac{40}{41}$",
         "$\\frac{40}{9}$",
-        "$\\frac{9}{40}$",
-        "$\\frac{9}{41}$"
+        "$\\frac{9}{41}$",
+        "$\\frac{9}{40}$"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "explanation": "Sine is opposite over hypotenuse, so the opposite side is $9$ and the hypotenuse $41$. Pythagoras gives the adjacent side: $\\sqrt{41^2 - 9^2} = \\sqrt{1600} = 40$. Then tangent is opposite over adjacent: $\\dfrac{9}{40}$.",
       "check": [
         "Eq(9**2 + 40**2, 41**2)",
         "Eq(Rational(9, 41)/Rational(40, 41), Rational(9, 40))"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        3,
+        2
       ]
     },
     {
@@ -775,15 +919,15 @@
       "unitTitle": "Circles",
       "level": 1,
       "skill": "An inscribed angle is half the central angle on the same arc.",
-      "statement": "A central angle subtends arc $AB$ and measures $64°$. What is the measure of an inscribed angle subtending the SAME arc?",
+      "statement": "A central angle subtends arc $AB$ and measures $64^\\circ$. What is the measure of an inscribed angle subtending the SAME arc?",
       "options": [
-        "$32$",
         "$64$",
         "$128$",
+        "$32$",
         "$116$"
       ],
-      "correctIndex": 0,
-      "explanation": "An inscribed angle is HALF the central angle on the same arc: $\\frac{64}{2} = 32°$. Doubling instead of halving reverses the theorem.",
+      "correctIndex": 2,
+      "explanation": "An inscribed angle is HALF the central angle on the same arc: $\\frac{64}{2} = 32^\\circ$. Doubling instead of halving reverses the theorem.",
       "check": [
         "Eq(Rational(64,2), Rational(32,1))"
       ],
@@ -843,7 +987,13 @@
             "label": "64°"
           }
         ]
-      }
+      },
+      "optionOrder": [
+        1,
+        2,
+        0,
+        3
+      ]
     },
     {
       "id": "im2-tan-v10",
@@ -859,7 +1009,7 @@
         "$300$"
       ],
       "correctIndex": 1,
-      "explanation": "A tangent meets the radius at the point of contact at $90°$, so $\\triangle OTP$ is right-angled at $T$: $OP = \\sqrt{15^2 + 20^2} = 25$. That right angle is the whole reason Pythagoras applies here.",
+      "explanation": "A tangent meets the radius at the point of contact at $90^\\circ$, so $\\triangle OTP$ is right-angled at $T$: $OP = \\sqrt{15^2 + 20^2} = 25$. That right angle is the whole reason Pythagoras applies here.",
       "check": [
         "Eq(15**2 + 20**2, 25**2)"
       ],
@@ -908,7 +1058,13 @@
             "right": true
           }
         ]
-      }
+      },
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
+      ]
     },
     {
       "id": "im2-GEO-sect-v10",
@@ -916,17 +1072,23 @@
       "unitTitle": "Circles",
       "level": 2,
       "skill": "Sector = (angle/360) × πr².",
-      "statement": "Find the area of a $90°$ sector of a circle with radius $6$.",
+      "statement": "Find the area of a $90^\\circ$ sector of a circle with radius $6$.",
       "options": [
-        "$36\\pi$",
         "$9\\pi$",
+        "$36\\pi$",
         "$18\\pi$",
         "$27\\pi$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "A sector is a fraction of the disk: $\\frac{90}{360}\\cdot\\pi\\cdot 6^2 = 9\\pi$. The full disk is $36\\pi$.",
       "check": [
         "Rational(90,360)*pi*6**2 == 9*pi"
+      ],
+      "optionOrder": [
+        1,
+        0,
+        2,
+        3
       ]
     },
     {
@@ -938,14 +1100,20 @@
       "statement": "A sector of a circle of radius $4$ has area $\\frac{20}{3}\\pi$. What is its central angle, in degrees?",
       "options": [
         "$75$",
-        "$300$",
         "$150$",
+        "$300$",
         "$210$"
       ],
-      "correctIndex": 2,
-      "explanation": "A sector's area is the same FRACTION of the circle as its angle is of $360°$: $\\dfrac{\\theta}{360} \\cdot \\pi(4)^2 = \\frac{20}{3}\\pi$. Dividing out the $\\pi$ and the $16$ leaves $\\dfrac{\\theta}{360} = \\frac{5}{12}$, so $\\theta = 150°$. Running the formula backwards is one division, not a new rule.",
+      "correctIndex": 1,
+      "explanation": "A sector's area is the same FRACTION of the circle as its angle is of $360^\\circ$: $\\dfrac{\\theta}{360} \\cdot \\pi(4)^2 = \\frac{20}{3}\\pi$. Dividing out the $\\pi$ and the $16$ leaves $\\dfrac{\\theta}{360} = \\frac{5}{12}$, so $\\theta = 150^\\circ$. Running the formula backwards is one division, not a new rule.",
       "check": [
         "Eq(Rational(150, 360)*4**2, Rational(20, 3))"
+      ],
+      "optionOrder": [
+        0,
+        2,
+        1,
+        3
       ]
     },
     {
@@ -965,6 +1133,12 @@
       "explanation": "The base is a circle of area $\\pi(3)^2 = 9\\pi$ cm², and the volume carries that straight up through the height: $9\\pi \\times 12 = 108\\pi$ cm³. Using the diameter in place of the radius multiplies the answer by four.",
       "check": [
         "Eq(pi*3**2*12, 108*pi)"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
       ]
     },
     {
@@ -975,16 +1149,22 @@
       "skill": "Knowing the volume turns the formula into an equation.",
       "statement": "A cylinder of radius $3$ cm has volume $27\\pi$ cm³. What is its height?",
       "options": [
-        "$3$",
         "$9$",
+        "$3$",
         "$81$",
         "$\\frac{3}{4}$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "Substitute what you know: $27\\pi = \\pi(3)^2 h = 9\\pi h$. Dividing by $9\\pi$ leaves $h = 3$ cm. Note the $\\pi$ cancels entirely, which is why keeping answers in terms of $\\pi$ until the end keeps them exact.",
       "check": [
         "Eq(pi*3**2*3, 27*pi)",
         "Eq(Rational(27, 9), 3)"
+      ],
+      "optionOrder": [
+        1,
+        0,
+        2,
+        3
       ]
     },
     {
@@ -1004,6 +1184,12 @@
       "explanation": "Two circular ends give $2\\pi(4)^2 = 32\\pi$ cm², and the curved side unrolls into a rectangle of width $2\\pi(4)$ and height $8$, contributing $64\\pi$ cm². The total is $96\\pi$ cm². Counting only one end, or forgetting the ends entirely, are the two usual slips.",
       "check": [
         "Eq(2*pi*4**2 + 2*pi*4*8, 96*pi)"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
       ]
     },
     {
@@ -1024,6 +1210,12 @@
       "check": [
         "Eq(Rational(240000, 40), 6000)",
         "Eq(6000*40, 240000)"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
       ]
     },
     {
@@ -1035,14 +1227,20 @@
       "statement": "A bag holds $10$ marbles: $5$ are red, $1$ are blue and the rest are white. One marble is drawn at random. What is the probability it is red OR blue?",
       "options": [
         "$\\frac{1}{20}$",
+        "$\\frac{3}{5}$",
         "$\\frac{1}{2}$",
-        "$\\frac{2}{5}$",
-        "$\\frac{3}{5}$"
+        "$\\frac{2}{5}$"
       ],
-      "correctIndex": 3,
+      "correctIndex": 1,
       "explanation": "A marble cannot be both red and blue, so the two events are mutually exclusive and their probabilities simply ADD: $\\dfrac{5}{10} + \\dfrac{1}{10} = \\dfrac{6}{10} = \\frac{3}{5}$. Multiplying is what you do for 'and' on independent events, which is a different question.",
       "check": [
         "Eq(Rational(5, 10) + Rational(1, 10), Rational(3, 5))"
+      ],
+      "optionOrder": [
+        0,
+        3,
+        1,
+        2
       ]
     },
     {
@@ -1062,6 +1260,12 @@
       "explanation": "Replacement leaves the bag unchanged, so the draws are independent and the probabilities simply multiply: $\\frac{8}{20} \\times \\frac{8}{20} = \\frac{4}{25}$.",
       "check": [
         "Eq(Rational(8,20)*Rational(8,20), Rational(4,25))"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
       ]
     },
     {
@@ -1072,15 +1276,21 @@
       "skill": "Add and subtract the overlap; conditioning restricts the sample space.",
       "statement": "In a survey — Group 1: $40$ yes, $10$ no; Group 2: $20$ yes, $30$ no. Find $P(\\text{Group 1 OR yes})$.",
       "options": [
-        "$\\frac{11}{10}$",
         "$\\frac{7}{10}$",
+        "$\\frac{11}{10}$",
         "$\\frac{2}{5}$",
         "$\\frac{3}{10}$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "The addition rule subtracts the overlap so it is not counted twice: $\\frac{1}{2} + \\frac{3}{5} - \\frac{2}{5} = \\frac{7}{10}$. Adding without subtracting double-counts the $40$ people who are both.",
       "check": [
         "Eq(Rational(1,2) + Rational(3,5) - Rational(2,5), Rational(7,10))"
+      ],
+      "optionOrder": [
+        1,
+        0,
+        2,
+        3
       ]
     },
     {
@@ -1101,6 +1311,12 @@
       "check": [
         "Eq(Rational(12, 12 + 11), Rational(12, 23))",
         "Ne(Rational(12, 23), Rational(4, 7))"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
       ]
     }
   ]

@@ -27,6 +27,12 @@
       "explanation": "The roots are $-3$, $1$ and $-5$; the largest is $1$. Careful with negatives: $-5$ is the smallest root, not the largest.",
       "check": [
         "Max(-5, -3, 1) == 1"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
       ]
     },
     {
@@ -37,16 +43,22 @@
       "skill": "Read it off the coefficients; no solving required.",
       "statement": "The equation $x^3 - 4x^2 - 17x + 60 = 0$ has three real roots. What is their SUM?",
       "options": [
-        "$4$",
         "$-4$",
         "$-60$",
-        "$-17$"
+        "$-17$",
+        "$4$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "explanation": "For $x^3 + bx^2 + cx + d = 0$ the roots sum to $-b$ — expanding $(x - r_1)(x - r_2)(x - r_3)$ puts $-(r_1 + r_2 + r_3)$ in the $x^2$ slot. Here $b = -4$, so the sum is $4$. No solving is needed, and the product $-60$ answers a different question.",
       "check": [
         "Eq(expand((x - (-4))*(x - (5))*(x - (3))), x**3 + (-4)*x**2 + (-17)*x + (60))",
         "Eq((-4) + (5) + (3), 4)"
+      ],
+      "optionOrder": [
+        1,
+        2,
+        3,
+        0
       ]
     },
     {
@@ -63,9 +75,15 @@
         "$12$"
       ],
       "correctIndex": 0,
-      "explanation": "The factor theorem: $(x - 2)$ divides $p(x)$ exactly when $p(2) = 0$. So $1(2)^3 + -6(2) + k = 0$, giving $-4 + k = 0$ and $k = 4$. Note the factor $(x - 2)$ tests the value $2$ — the OPPOSITE sign to the one in the bracket.",
+      "explanation": "The factor theorem: $(x - 2)$ divides $p(x)$ exactly when $p(2) = 0$. So $1(2)^3 - 6(2) + k = 0$, giving $-4 + k = 0$ and $k = 4$. Note the factor $(x - 2)$ tests the value $2$ — the OPPOSITE sign to the one in the bracket.",
       "check": [
         "Eq(1*(2)**3 + -6*(2) + (4), 0)"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
       ]
     },
     {
@@ -77,15 +95,21 @@
       "statement": "Divide $x^3 + 4x^2 - 15x + 11$ by $(x - 2)$. What is the remainder?",
       "options": [
         "$49$",
-        "$5$",
         "$11$",
+        "$5$",
         "$-3$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "By the Remainder Theorem the remainder is $p(2) = 5$ — no long division needed. Evaluating at $x = -2$ (misreading the divisor's sign) gives $49$.",
       "check": [
         "rem(x**3 + (4)*x**2 + (-15)*x + (11), x - (2), x) == 5",
         "(2)**3 + (4)*(2)**2 + (-15)*(2) + (11) == 5"
+      ],
+      "optionOrder": [
+        0,
+        2,
+        1,
+        3
       ]
     },
     {
@@ -98,14 +122,20 @@
       "options": [
         "$x = -6$ and $x = 3$",
         "$x = -1$",
-        "$x = -3$ and $x = 6$",
-        "$x = -3$, $x = 6$ and $x = -1$"
+        "$x = -3$, $x = 6$ and $x = -1$",
+        "$x = -3$ and $x = 6$"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "explanation": "Division by zero is undefined, so the excluded values are exactly where the DENOMINATOR vanishes: $x = -3$ and $x = 6$. The numerator's zero at $x = -1$ makes the function zero, not undefined — a completely different thing.",
       "check": [
         "Eq(((-3) - (-3))*((-3) - (6)), 0)",
         "Eq(((6) - (-3))*((6) - (6)), 0)"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        3,
+        2
       ]
     },
     {
@@ -117,14 +147,20 @@
       "statement": "Simplify $\\dfrac{x^2 - 36}{x - 6}$, and state the restriction.",
       "options": [
         "$x - 6$, with $x \\neq 6$",
-        "$x + 6$, with $x \\neq 6$",
         "$x + 6$, with $x \\neq -6$",
-        "$x^2 - 6$, with $x \\neq 6$"
+        "$x^2 - 6$, with $x \\neq 6$",
+        "$x + 6$, with $x \\neq 6$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "The top is a difference of two squares: $x^2 - 36 = (x - 6)(x + 6)$. Cancelling the shared bracket leaves $x + 6$ — but only where the cancelled factor was not zero, so $x \\neq 6$ has to travel with the answer. Dropping the restriction quietly changes the function.",
       "check": [
         "((7)**2 - 36)/((7) - 6) == (7) + 6"
+      ],
+      "optionOrder": [
+        0,
+        2,
+        3,
+        1
       ]
     },
     {
@@ -144,6 +180,12 @@
       "explanation": "The common denominator is the PRODUCT of the two brackets. Rewriting each fraction over it gives $\\dfrac{1(x - 4) + 3(x - 5)}{(x - 5)(x - 4)}$, and the numerator collects to $4x - 19$. Adding the numerators without rewriting — or adding the denominators — are the two standard errors.",
       "check": [
         "Eq(simplify(Rational(1,1)/(x + (-5)) + Rational(3,1)/(x + (-4)) - ((4)*x + (-19))/((x + (-5))*(x + (-4)))), 0)"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
       ]
     },
     {
@@ -154,17 +196,23 @@
       "skill": "Cancelling a factor hides a value that was never allowed.",
       "statement": "Solve $\\dfrac{x^2 - 25}{x - 5} = 6$.",
       "options": [
-        "$x = 1$ and $x = 5$",
         "$x = 1$",
+        "$x = 1$ and $x = 5$",
         "$x = 5$",
         "There is no solution."
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "The numerator is a difference of squares: $\\dfrac{(x - 5)(x + 5)}{x - 5}$. Cancelling the shared factor leaves $x + 5 = 6$, so $x = 1$. The cancelled factor is the catch — $x = 5$ was never in the domain, so even if it satisfied the simplified equation it could not be a solution of the original.",
       "check": [
         "Eq(((1)**2 - 25)/((1) - 5), 6)",
         "Eq(expand((x - 5)*(x + 5)), x**2 - 25)",
         "Ne(1, 5)"
+      ],
+      "optionOrder": [
+        1,
+        0,
+        2,
+        3
       ]
     },
     {
@@ -177,14 +225,20 @@
       "options": [
         "$3$",
         "$1$",
-        "$2$",
-        "$7$"
+        "$7$",
+        "$2$"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "explanation": "$\\log_{7} 49$ asks: $7$ to what power gives $49$? Since $7^{2} = 49$, the answer is $2$.",
       "check": [
         "7**2 == 49",
         "log(49, 7) == 2"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        3,
+        2
       ]
     },
     {
@@ -195,16 +249,22 @@
       "skill": "log_b(…) = c means (…) = b^c; check the argument stays positive.",
       "statement": "Solve: $\\log_{2}(x - 2) = 4$.",
       "options": [
-        "$18$",
         "$14$",
         "$16$",
+        "$18$",
         "$10$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "explanation": "$\\log_{2}(x - 2) = 4$ means $x - 2 = 2^{4} = 16$, so $x = 18$. The argument $x - 2 = 16 > 0$, valid.",
       "check": [
         "2**4 - (-2) == 18",
         "18 + (-2) > 0"
+      ],
+      "optionOrder": [
+        1,
+        2,
+        0,
+        3
       ]
     },
     {
@@ -225,6 +285,12 @@
       "check": [
         "Eq(3*3**4, 243)",
         "Eq(log(81, 3), 4)"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
       ]
     },
     {
@@ -245,6 +311,12 @@
       "check": [
         "Eq(3*Rational(1, 1) + (-3), 0)",
         "3*(Rational(1, 1) + 1) + (-3) > 0"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
       ]
     },
     {
@@ -253,19 +325,25 @@
       "unitTitle": "Trigonometric Functions",
       "level": 1,
       "skill": "Sine is the y-coordinate, cosine the x — the signs follow.",
-      "statement": "The angle $\\theta = 80°$ lies in quadrant I. Is $\\tan\\theta$ positive or negative, and why?",
+      "statement": "The angle $\\theta = 80^\\circ$ lies in quadrant I. Is $\\tan\\theta$ positive or negative, and why?",
       "options": [
-        "Negative, because in quadrant I all three of the three ratios is/are positive.",
-        "Positive, because every ratio is positive for an angle under $360°$.",
         "Positive, because in quadrant I all three of the three ratios is/are positive.",
+        "Negative, because in quadrant I all three of the three ratios is/are positive.",
+        "Positive, because every ratio is positive for an angle under $360^\\circ$.",
         "Negative, because the angle is not in quadrant I."
       ],
-      "correctIndex": 2,
-      "explanation": "Sine is the $y$-coordinate on the unit circle, cosine the $x$-coordinate, and tangent their ratio. In quadrant I, all three of them is/are positive — so $\\tan80°$ is positive. The signs come from the COORDINATES; there is nothing extra to memorise.",
+      "correctIndex": 0,
+      "explanation": "Sine is the $y$-coordinate on the unit circle, cosine the $x$-coordinate, and tangent their ratio. In quadrant I, all three of them is/are positive — so $\\tan80^\\circ$ is positive. The signs come from the COORDINATES; there is nothing extra to memorise.",
       "check": [
         "Eq(80, 80)",
         "80 > 0",
         "80 < 361"
+      ],
+      "optionOrder": [
+        2,
+        0,
+        1,
+        3
       ]
     },
     {
@@ -285,6 +363,12 @@
       "explanation": "$\\sin x$ never leaves $[-1, 1]$, so $3\\sin x$ never leaves $[-3, 3]$, and adding $2$ lifts that to $[-1, 5]$. The maximum is $5$ — the midline plus the amplitude. The amplitude $3$ on its own is the maximum only when the midline sits at zero.",
       "check": [
         "Eq((2) + (3), 5)"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
       ]
     },
     {
@@ -295,15 +379,21 @@
       "skill": "Amplitude is |A|; the period of sin(Bx) is 2π/B — B squeezes, never stretches.",
       "statement": "State the period of $y = 3\\sin(3x)$.",
       "options": [
-        "$\\frac{2\\pi}{3}$",
         "$2\\pi$",
         "$6\\pi$",
+        "$\\frac{2\\pi}{3}$",
         "$\\frac{\\pi}{4}$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "explanation": "The period of $\\sin(Bx)$ is $\\dfrac{2\\pi}{B} = \\frac{2\\pi}{3}$: a bigger $B$ squeezes more cycles into the same space, so the period SHRINKS. Multiplying by $B$ instead of dividing is the standard slip.",
       "check": [
         "Eq(2*pi/3, 2*pi/3)"
+      ],
+      "optionOrder": [
+        1,
+        2,
+        0,
+        3
       ]
     },
     {
@@ -324,6 +414,12 @@
       "check": [
         "Eq(Rational(8,17)**2 + Rational(15,17)**2, 1)",
         "Lt(Rational(-8,17), 0)"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
       ]
     },
     {
@@ -335,15 +431,21 @@
       "statement": "The function $f$ is defined by $f(x) = 2x + 5$ for $x < -2$ and $f(x) = 4x + 7$ for $x \\ge -2$. What is $f(1)$?",
       "options": [
         "$7$",
-        "$18$",
         "$11$",
+        "$18$",
         "$1$"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "Check which condition $1$ satisfies: it is greater than or equal to $-2$, so the second rule applies and $f(1) = 11$. Using the other branch gives $7$ — the input decides the rule before any arithmetic starts.",
       "check": [
         "Eq(4*(1) + (7), 11)",
         "1 >= -2"
+      ],
+      "optionOrder": [
+        0,
+        2,
+        1,
+        3
       ]
     },
     {
@@ -355,15 +457,21 @@
       "statement": "If $f(x) = -2x + 3$, find $f^{-1}(-5)$.",
       "options": [
         "$13$",
-        "$4$",
         "$1$",
+        "$4$",
         "$-8$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "Undo $f$ in reverse: $f^{-1}(-5) = \\frac{-5 - (3)}{-2} = 4$. Plugging $-5$ into $f$ itself — the classic inverse slip — gives $13$.",
       "check": [
         "((-5) - (3))/(-2) == 4",
         "(-2)*(4) + (3) == -5"
+      ],
+      "optionOrder": [
+        0,
+        2,
+        1,
+        3
       ]
     },
     {
@@ -374,16 +482,22 @@
       "skill": "The INNER function's output must be legal for the outer one.",
       "statement": "If $g(x) = 3x - 6$ and $f(u) = \\sqrt{u}$, what is the domain of $f(g(x))$?",
       "options": [
-        "$x \\ge 2$",
         "$x \\le 2$",
+        "$x \\ge 2$",
         "$x \\ge -2$",
         "all real numbers"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "The composition is $\\sqrt{3x - 6}$, so what matters is that $g$'s OUTPUT is legal for $f$: the square root needs $3x - 6 \\ge 0$, which gives $x \\ge 2$. A composition's domain is decided by the inner function's values, not by its own domain alone.",
       "check": [
         "Eq(3*Rational(2, 1) + (-6), 0)",
         "3*(Rational(2, 1) + 1) + (-6) > 0"
+      ],
+      "optionOrder": [
+        1,
+        0,
+        2,
+        3
       ]
     },
     {
@@ -395,16 +509,22 @@
       "statement": "$f(-2) = 9$. What is $2f(-2) - 3$, and how does it differ from $2\\left(f(-2) - 3\\right)$?",
       "options": [
         "$12$",
-        "$15$",
         "$6$",
-        "$18$"
+        "$18$",
+        "$15$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "$2f(-2) - 3$ stretches FIRST and then shifts: $2(9) - 3 = 15$. Shifting first and then stretching gives $2(9 - 3) = 12$ — a different number, because the stretch multiplies the shift too. Order is part of the transformation.",
       "check": [
         "Eq(2*(9) + (-3), 15)",
         "Eq(2*((9) + (-3)), 12)",
         "Ne(15, 12)"
+      ],
+      "optionOrder": [
+        0,
+        2,
+        3,
+        1
       ]
     },
     {
@@ -417,13 +537,19 @@
       "options": [
         "$15$",
         "$10$",
-        "$20$",
-        "$35$"
+        "$35$",
+        "$20$"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "explanation": "Row $6$, position $3$ is $\\binom{6}{3} = 20$. Counting positions from $1$ instead of $0$ lands on $\\binom{6}{2} = 15$.",
       "check": [
         "binomial(6, 3) == 20"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        3,
+        2
       ]
     },
     {
@@ -434,15 +560,21 @@
       "skill": "S_n = b_1(qⁿ − 1)/(q − 1).",
       "statement": "Find the sum of the first $4$ terms of the geometric sequence with $b_1 = 5$, $q = 2$.",
       "options": [
-        "$80$",
         "$75$",
+        "$80$",
         "$40$",
         "$155$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "$S_n = b_1\\frac{q^n - 1}{q - 1} = 5 \\cdot \\frac{2^{4} - 1}{1} = 75$.",
       "check": [
         "5*(2**4 - 1)/(2 - 1) == 75"
+      ],
+      "optionOrder": [
+        1,
+        0,
+        2,
+        3
       ]
     },
     {
@@ -463,6 +595,12 @@
       "check": [
         "5 + (10-1)*(4) == 41",
         "Rational((5 + (41))*10, 2) == 230"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
       ]
     },
     {
@@ -474,15 +612,21 @@
       "statement": "A job starts at $\\$18000$ a year and rises by $\\$2000$ every year. What is the TOTAL earned over $6$ years?",
       "options": [
         "$28000$",
-        "$138000$",
         "$108000$",
+        "$138000$",
         "$12000$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "The salaries form an arithmetic sequence with first term $18000$ and common difference $2000$; the last is $18000 + 2000(5) = 28000$. The total is the SERIES sum, $\\dfrac{n}{2}(\\text{first} + \\text{last}) = \\dfrac{6}{2}(18000 + 28000) = 138000$. The final year's salary $28000$ is one term, not the total.",
       "check": [
         "Eq(Rational(6, 2)*(18000 + 28000), 138000)",
         "Eq(18000 + 2000*(6 - 1), 28000)"
+      ],
+      "optionOrder": [
+        0,
+        2,
+        1,
+        3
       ]
     },
     {
@@ -503,6 +647,12 @@
       "check": [
         "Eq(Rational(70, 5), Rational(14, 1))",
         "Eq(8 + 11 + 14 + 17 + 20, 70)"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
       ]
     },
     {
@@ -513,15 +663,21 @@
       "skill": "Observed in under about 5% of simulated trials — doubt the claim, not your luck.",
       "statement": "A die claimed fair shows a six $16$ times in $60$ rolls. In $250$ simulated trials run under the claim, $40$ trials were at least as extreme as the observed result. What is the right conclusion?",
       "options": [
-        "consistent with the claim — ordinary sampling variability explains it",
         "doubt the claim — results this extreme are too rare to blame on chance",
+        "consistent with the claim — ordinary sampling variability explains it",
         "the claim is proven false beyond doubt",
         "no conclusion is possible without a formula"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "Under the claim, results this extreme appeared in $\\frac{40}{250} = 16\\%$ of trials — above the $5\\%$ working line. Chance produces such results routinely, so the observation is no evidence against the claim. (Simulation gives evidence, never proof: the verdict is about plausibility.)",
       "check": [
         "Gt(Rational(40,250), Rational(1,20))"
+      ],
+      "optionOrder": [
+        1,
+        0,
+        2,
+        3
       ]
     },
     {
@@ -541,6 +697,12 @@
       "explanation": "Convert the endpoints to standard deviations from the mean, then apply the empirical rule: the tail below one standard deviation holds $\\frac{100 - 68}{2} = 16\\%$.",
       "check": [
         "Eq(Rational(100 - 68, 2), 16)"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
       ]
     },
     {
@@ -552,15 +714,21 @@
       "statement": "A simulation of $500$ runs assuming no real effect produced a result as extreme as the observed one on $2$ of them. Using a $5\\%$ threshold, what does this say?",
       "options": [
         "The observed result is fairly common under the no-effect model, so the evidence does not support an effect.",
-        "The observed result would be rare under the no-effect model, so the evidence supports an effect.",
         "The simulation proves there is an effect.",
-        "The simulation proves there is no effect."
+        "The simulation proves there is no effect.",
+        "The observed result would be rare under the no-effect model, so the evidence supports an effect."
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "The simulated proportion is $\\dfrac{2}{500} = \\frac{2}{5}\\%$, which is at or below the $5\\%$ threshold. So a result this extreme would be unusual by chance alone, and the evidence supports a real effect. Note that a simulation never PROVES anything either way — it measures how surprising the data would be if nothing were going on.",
       "check": [
         "Eq(Rational(2, 500), Rational(1, 250))",
         "Rational(1, 250) <= Rational(5, 100)"
+      ],
+      "optionOrder": [
+        0,
+        2,
+        3,
+        1
       ]
     },
     {
@@ -572,14 +740,20 @@
       "statement": "A model gives the temperature in degrees as $y = 3x + 25$, where $t$ is hours after midnight. What does the model predict at $t = 7$?",
       "options": [
         "$196$",
-        "$35$",
         "$46$",
+        "$35$",
         "$21$"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "Substitute $t = 7$: $3(7) + 25 = 21 + 25 = 46$. The constant $25$ is the value at $t = 0$ and is added ONCE, not multiplied by the time.",
       "check": [
         "Eq(3*7 + 25, 46)"
+      ],
+      "optionOrder": [
+        0,
+        2,
+        1,
+        3
       ]
     },
     {
@@ -590,16 +764,22 @@
       "skill": "Slope from the two points, intercept from either — then predict.",
       "statement": "A candle is $52$ cm tall $2$ hours after lighting and $40$ cm after $5$ hours. If the change is linear, how tall (cm) is it after $8$ hours?",
       "options": [
-        "$28$",
         "$36$",
         "$92$",
-        "$52$"
+        "$52$",
+        "$28$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "explanation": "Slope from the two readings: $m = \\frac{40 - 52}{5 - 2} = -4$ per unit, and $52 = -4 \\cdot 2 + b$ gives $b = 60$. So $y = -4x + 60$, and at $x = 8$: $28$.",
       "check": [
         "Eq(Rational(40 - 52, 5 - 2), -4)",
         "Eq(-4*8 + 60, 28)"
+      ],
+      "optionOrder": [
+        1,
+        2,
+        3,
+        0
       ]
     },
     {
@@ -610,15 +790,21 @@
       "skill": "A · b^x: exponentiate the base first, then scale by A; negative x means reciprocal.",
       "statement": "If $f(x) = 2 \\cdot 3^x$, find $f(3)$.",
       "options": [
-        "$54$",
         "$18$",
+        "$54$",
         "$27$",
         "$24$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "$f(3) = 2 \\cdot 3^{3} = 2 \\cdot 27 = 54$. Multiplying instead of exponentiating — $2 \\cdot 3 \\cdot 3$ — gives $18$.",
       "check": [
         "(2) * Rational(3)**(3) == Rational(54, 1)"
+      ],
+      "optionOrder": [
+        1,
+        0,
+        2,
+        3
       ]
     },
     {
@@ -630,15 +816,21 @@
       "statement": "A parabola has vertex $(3,\\ -3)$ and passes through $(5,\\ 5)$. What is its $y$-intercept?",
       "options": [
         "$6$",
-        "$15$",
         "$21$",
+        "$15$",
         "$-3$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "Vertex form does the work: $y = a(x - 3)^2 - 3$ with $a$ from the extra point — $5 = a(2)^2 - 3$ gives $a = 2$. At $x = 0$: $y = 2(-3)^2 - 3 = 15$.",
       "check": [
         "Eq(2*(5 - 3)**2 + -3, 5)",
         "Eq(2*(0 - 3)**2 + -3, 15)"
+      ],
+      "optionOrder": [
+        0,
+        2,
+        1,
+        3
       ]
     }
   ]

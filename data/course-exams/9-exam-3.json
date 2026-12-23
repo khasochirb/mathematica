@@ -11,559 +11,727 @@
   },
   "questions": [
     {
-      "id": "G9-EQ1-v17",
+      "id": "G9-EQ1-v16",
       "unit": "equations-and-formulas",
       "unitTitle": "Equations & Formulas",
       "level": 1,
       "skill": "Collect x-terms on one side without a sign slip.",
-      "statement": "Solve $4x - 2 = 2x - 12$.",
+      "statement": "Solve $4x - 2 = x + 10$.",
       "options": [
-        "$-5$",
-        "$-\\frac{5}{3}$",
-        "$-7$",
-        "$5$"
+        "$4$",
+        "$\\frac{12}{5}$",
+        "$\\frac{8}{3}$",
+        "$-4$"
       ],
       "correctIndex": 0,
-      "explanation": "Move the $x$-terms to one side: $2x = -10$, so $x = -5$. Adding $2x$ instead of subtracting it is the usual slip.",
+      "explanation": "Move the $x$-terms to one side: $3x = 12$, so $x = 4$. Adding $1x$ instead of subtracting it is the usual slip.",
       "check": [
-        "Eq(4*(-5) + (-2), 2*(-5) + (-12))"
-      ]
-    },
-    {
-      "id": "G9-EQ2-v20",
-      "unit": "equations-and-formulas",
-      "unitTitle": "Equations & Formulas",
-      "level": 2,
-      "skill": "Rearrange a formula for a chosen letter.",
-      "statement": "Solve $y = 5x + 7$ for $x$.",
-      "options": [
-        "$x = \\dfrac{y}{5} - 7$",
-        "$x = \\dfrac{y + 7}{5}$",
-        "$x = 5(y - 7)$",
-        "$x = \\dfrac{y - 7}{5}$"
+        "Eq(4*(4) + (-2), 1*(4) + (10))"
       ],
-      "correctIndex": 3,
-      "explanation": "Undo in reverse order: subtract $7$ first, then divide the WHOLE side by $5$: $x = \\dfrac{y - 7}{5}$. Dividing before subtracting leaves the $7$ undivided.",
-      "check": [
-        "Eq((5*x + 7 - 7)/5, x)"
+      "optionOrder": [
+        3,
+        0,
+        1,
+        2
       ]
     },
     {
-      "id": "G9-EQ2-v22",
+      "id": "G9-EQ5-v18",
       "unit": "equations-and-formulas",
       "unitTitle": "Equations & Formulas",
       "level": 2,
-      "skill": "Rearrange a formula for a chosen letter.",
-      "statement": "Solve $P = 5a + 2b$ for $b$.",
+      "skill": "When the x-terms cancel, the constants decide: none, or every x.",
+      "statement": "How many solutions has $3x - 5 = 3x - 9$?",
       "options": [
-        "$b = \\dfrac{P}{2} - 5a$",
-        "$b = \\dfrac{P - 5a}{2}$",
-        "$b = \\dfrac{P + 5a}{2}$",
-        "$b = 2(P - 5a)$"
+        "exactly one",
+        "none — the sides never meet",
+        "infinitely many — every $x$ works",
+        "exactly two"
       ],
       "correctIndex": 1,
-      "explanation": "Isolate the $b$-term: $P - 5a = 2b$, then divide by $2$: $b = \\dfrac{P - 5a}{2}$.",
+      "explanation": "Subtract $3x$ from both sides and the $x$ disappears, leaving $-5 = -9$ — false. Equal slopes with different constants are parallel lines, so they never cross.",
       "check": [
-        "Eq((5*a + 2*b - 5*a)/2, b)"
+        "Ne(-5, -9)",
+        "Eq(3 - 3, 0)"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
       ]
     },
     {
-      "id": "G9-EQ3-v20",
+      "id": "G9-EQ2-v19",
+      "unit": "equations-and-formulas",
+      "unitTitle": "Equations & Formulas",
+      "level": 2,
+      "skill": "Rearrange a formula for a chosen letter.",
+      "statement": "Solve $y = 5x + 5$ for $x$.",
+      "options": [
+        "$x = \\dfrac{y - 5}{5}$",
+        "$x = \\dfrac{y}{5} - 5$",
+        "$x = \\dfrac{y + 5}{5}$",
+        "$x = 5(y - 5)$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Undo in reverse order: subtract $5$ first, then divide the WHOLE side by $5$: $x = \\dfrac{y - 5}{5}$. Dividing before subtracting leaves the $5$ undivided.",
+      "check": [
+        "Eq((5*x + 5 - 5)/5, x)"
+      ],
+      "optionOrder": [
+        2,
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "G9-EQ6-v19",
       "unit": "equations-and-formulas",
       "unitTitle": "Equations & Formulas",
       "level": 3,
-      "skill": "Closing-the-gap motion: rates add.",
-      "statement": "Two cars start $600$ km apart and drive toward each other, one at $50$ km/h and the other at $70$ km/h. After how many hours do they meet?",
+      "skill": "Name the smallest, write the sum, solve — the quotient is the middle.",
+      "statement": "4 consecutive integers add to $54$. What is the SMALLEST of them?",
       "options": [
-        "$30$",
-        "$\\frac{60}{7}$",
-        "$12$",
-        "$5$"
+        "$15$",
+        "$\\frac{27}{2}$",
+        "$13$",
+        "$12$"
       ],
       "correctIndex": 3,
-      "explanation": "Together they close the gap at $50 + 70 = 120$ km/h, so $t = \\dfrac{600}{120} = 5$ hours. Rates ADD when the motion is toward each other — subtracting is the chasing-problem formula.",
+      "explanation": "Call the smallest $n$. The 4 of them add to $4n + 6 = 54$, so $n = 12$. Dividing $54$ by 4 gives the MIDDLE value, not the smallest.",
       "check": [
-        "Eq(Rational(600, 50 + 70), 5)"
+        "Eq(4*12 + 6, 54)",
+        "Eq(54, 54)"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        3,
+        2
       ]
     },
     {
-      "id": "G9-IN1-v17",
+      "id": "G9-IN1-v16",
       "unit": "inequalities-and-absolute-value",
       "unitTitle": "Inequalities & Absolute Value",
       "level": 1,
       "skill": "Solve ax + b < c — flip when dividing by a negative.",
-      "statement": "Solve the inequality $2x - 3 < -1$.",
+      "statement": "Solve the inequality $2x + 1 < 3$.",
       "options": [
-        "$x < 1$",
         "$x > 1$",
+        "$x < 1$",
         "$x < -1$",
         "$x = 1$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "Isolate: $2x < 2$, so dividing by $2$ keeps the direction: $x < 1$. ",
       "check": [
-        "Eq(2*(1) + (-3), -1)"
-      ]
-    },
-    {
-      "id": "G9-IN2-v20",
-      "unit": "inequalities-and-absolute-value",
-      "unitTitle": "Inequalities & Absolute Value",
-      "level": 2,
-      "skill": "Both branches of |x - a| = b.",
-      "statement": "Solve $|x + 4| = 3$.",
-      "options": [
-        "$x = -1$",
-        "$x = 7$ or $x = 1$",
-        "$x = 7$ or $x = -1$",
-        "$x = -1$ or $x = -7$"
+        "Eq(2*(1) + (1), 3)"
       ],
-      "correctIndex": 3,
-      "explanation": "The expression inside is $3$ away from zero, two ways: $x + 4 = 3$ gives $x = -1$, and $x + 4 = -3$ gives $x = -7$. An absolute-value equation with a positive right side always has BOTH branches.",
-      "check": [
-        "Eq(Abs(-1 - (-4)), 3)",
-        "Eq(Abs(-7 - (-4)), 3)"
+      "optionOrder": [
+        0,
+        3,
+        1,
+        2
       ]
     },
     {
-      "id": "G9-IN2-v22",
+      "id": "G9-IN5-v18",
       "unit": "inequalities-and-absolute-value",
       "unitTitle": "Inequalities & Absolute Value",
       "level": 2,
-      "skill": "Both branches of |x - a| = b.",
-      "statement": "Solve $|x - 6| = 1$.",
+      "skill": "Whatever you do, do it to all three parts.",
+      "statement": "Solve $-9 < x - 4 < 0$.",
       "options": [
-        "$x = 7$",
-        "$x = 7$ or $x = 5$",
-        "$x = -5$ or $x = -7$",
-        "$x = -5$ or $x = 7$"
+        "$-13 < x < -4$",
+        "$-5 < x < 4$",
+        "$-5 < x < 0$",
+        "$4 < x < -5$"
       ],
       "correctIndex": 1,
-      "explanation": "The expression inside is $1$ away from zero, two ways: $x - 6 = 1$ gives $x = 7$, and $x - 6 = -1$ gives $x = 5$. An absolute-value equation with a positive right side always has BOTH branches.",
+      "explanation": "Subtract $-4$ from ALL THREE parts: $-5 < x < 4$. Moving only one end is the commonest slip — a compound inequality is two inequalities travelling together.",
       "check": [
-        "Eq(Abs(7 - (6)), 1)",
-        "Eq(Abs(5 - (6)), 1)"
+        "-5 < 4",
+        "Eq((0) - (-9), 9)"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
       ]
     },
     {
-      "id": "G9-IN3-v20",
+      "id": "G9-IN2-v19",
+      "unit": "inequalities-and-absolute-value",
+      "unitTitle": "Inequalities & Absolute Value",
+      "level": 2,
+      "skill": "Both branches of |x - a| = b.",
+      "statement": "Solve $|x + 4| = 2$.",
+      "options": [
+        "$x = -2$",
+        "$x = 6$ or $x = 2$",
+        "$x = -2$ or $x = -6$",
+        "$x = 6$ or $x = -2$"
+      ],
+      "correctIndex": 2,
+      "explanation": "The expression inside is $2$ away from zero, two ways: $x + 4 = 2$ gives $x = -2$, and $x + 4 = -2$ gives $x = -6$. An absolute-value equation with a positive right side always has BOTH branches.",
+      "check": [
+        "Eq(Abs(-2 - (-4)), 2)",
+        "Eq(Abs(-6 - (-4)), 2)"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "G9-IN6-v19",
       "unit": "inequalities-and-absolute-value",
       "unitTitle": "Inequalities & Absolute Value",
       "level": 3,
-      "skill": "Inside vs outside: ≤ traps, ≥ throws out.",
-      "statement": "Solve $|x - 5| \\le 5$.",
+      "skill": "\"At most\" rounds DOWN — rounding up breaks the budget.",
+      "statement": "A hall costs $200$ tugrik to hire plus $40$ tugrik per guest. With a budget of $653$ tugrik, what is the greatest number of guests?",
       "options": [
-        "$x \\le 0$ or $x \\ge 10$",
-        "$-10 \\le x \\le 0$",
-        "$x \\le 10$",
-        "$0 \\le x \\le 10$"
+        "$\\frac{653}{40}$",
+        "$12$",
+        "$10$",
+        "$11$"
       ],
       "correctIndex": 3,
-      "explanation": "\"Within $5$ of $5$\" is a single interval: $0 \\le x \\le 10$. The two-piece answer belongs to $|x - 5| \\ge 5$ — $\\le$ traps you INSIDE, $\\ge$ throws you OUTSIDE.",
+      "explanation": "The hire comes off first: $653 - 200 = 453$ tugrik is left for guests, and that pays for $11$ of them at $40$ each. One more would cost $680$, past the budget — so an 'at most' answer always rounds down.",
       "check": [
-        "Eq(Abs(0 - (5)), 5)",
-        "Eq(Abs(10 - (5)), 5)",
-        "Abs(5 - (5)) < 5"
+        "200 + 40*11 <= 653",
+        "200 + 40*12 > 653"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        3,
+        2
       ]
     },
     {
-      "id": "G9-FN1-v17",
+      "id": "G9-FN1-v16",
       "unit": "introduction-to-functions",
       "unitTitle": "Introduction to Functions",
       "level": 1,
       "skill": "Substitute and follow the order of operations.",
-      "statement": "Let $g(x) = 2x^2 + 7$. Find $g(2)$.",
+      "statement": "Let $g(x) = 2x^2 - 1$. Find $g(-3)$.",
       "options": [
-        "$15$",
-        "$23$",
-        "$1$",
-        "$11$"
-      ],
-      "correctIndex": 0,
-      "explanation": "Substitute and square FIRST: $g(2) = 2 \\cdot 4 + 7 = 15$. Squaring $2 \\cdot 2$ instead of just $2$ gives $23$.",
-      "check": [
-        "Eq(2*(2)**2 + (7), 15)"
-      ]
-    },
-    {
-      "id": "G9-FN2-v20",
-      "unit": "introduction-to-functions",
-      "unitTitle": "Introduction to Functions",
-      "level": 2,
-      "skill": "Fractions exclude a point; roots need x ≥ a.",
-      "statement": "What is the domain of $f(x) = \\sqrt{x + 2}$?",
-      "options": [
-        "$x > -2$",
-        "$x \\ge 2$",
-        "all real numbers except $x = -2$",
-        "$x \\ge -2$"
+        "$35$",
+        "$19$",
+        "$-7$",
+        "$17$"
       ],
       "correctIndex": 3,
-      "explanation": "The expression under the root must be $\\ge 0$: $x + 2 \\ge 0$ gives $x \\ge -2$ — and $x = -2$ itself IS allowed ($\\sqrt{0} = 0$), so the inequality is not strict.",
+      "explanation": "Substitute and square FIRST: $g(-3) = 2 \\cdot 9 - 1 = 17$. Squaring $2 \\cdot (-3)$ instead of just $-3$ gives $35$.",
       "check": [
-        "Eq(sqrt((-2) + 2), 0)"
+        "Eq(2*(-3)**2 + (-1), 17)"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
       ]
     },
     {
-      "id": "G9-FN2-v22",
+      "id": "G9-FN5-v18",
+      "unit": "introduction-to-functions",
+      "unitTitle": "Introduction to Functions",
+      "level": 2,
+      "skill": "The range is the outputs — and three pairs do not make an interval.",
+      "statement": "A function is given by the pairs $(2,\\ 5)$, $(4,\\ 9)$, $(6,\\ 13)$. What is its range?",
+      "options": [
+        "$\\{5,\\ 9,\\ 13\\}$",
+        "$\\{2,\\ 4,\\ 6\\}$",
+        "$[5,\\ 13]$",
+        "$\\{2,\\ 9,\\ 6\\}$"
+      ],
+      "correctIndex": 0,
+      "explanation": "The range is the set of OUTPUTS — the second coordinate of each pair: $5$, $9$ and $13$. The inputs $2$, $4$, $6$ are the domain. With only three pairs the function is not defined between them, so an interval would claim too much.",
+      "check": [
+        "Eq(2*(2) + 1, 5)",
+        "Eq(2*(6) + 1, 13)"
+      ],
+      "optionOrder": [
+        1,
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "G9-FN2-v19",
       "unit": "introduction-to-functions",
       "unitTitle": "Introduction to Functions",
       "level": 2,
       "skill": "Fractions exclude a point; roots need x ≥ a.",
-      "statement": "What is the domain of $f(x) = 2\\sqrt{x + 2}$?",
+      "statement": "What is the domain of $f(x) = \\dfrac{1}{x + 2}$?",
       "options": [
-        "$x > -2$",
+        "all real numbers except $x = -2$",
+        "all real numbers except $x = 2$",
         "$x \\ge -2$",
-        "$x \\ge 2$",
-        "all real numbers except $x = -2$"
+        "all real numbers"
       ],
-      "correctIndex": 1,
-      "explanation": "The expression under the root must be $\\ge 0$: $x + 2 \\ge 0$ gives $x \\ge -2$ — and $x = -2$ itself IS allowed ($\\sqrt{0} = 0$), so the inequality is not strict.",
+      "correctIndex": 0,
+      "explanation": "Division by zero is the only danger: the denominator is zero at $x = -2$, and every other input is fine. $x \\ge -2$ is the SQUARE-ROOT rule, not the fraction rule.",
       "check": [
-        "Eq(sqrt((-2) + 2), 0)"
+        "Eq((-2) + 2, 0)"
+      ],
+      "optionOrder": [
+        2,
+        0,
+        1,
+        3
       ]
     },
     {
-      "id": "G9-FN3-v20",
+      "id": "G9-FN6-v19",
       "unit": "introduction-to-functions",
       "unitTitle": "Introduction to Functions",
       "level": 3,
-      "skill": "Input for a given output — invert, don't evaluate.",
-      "statement": "Let $f(x) = 3x - 3$. Find the value of $x$ for which $f(x) = -9$.",
+      "skill": "Inside out: g first, then f.",
+      "statement": "If $g(x) = 2x + 3$ and $f(x) = 5x - 4$, what is $f(g(-2))$?",
       "options": [
-        "$-30$",
-        "$-4$",
-        "$-6$",
-        "$-2$"
+        "$-25$",
+        "$-15$",
+        "$-14$",
+        "$-9$"
       ],
       "correctIndex": 3,
-      "explanation": "Set $3x - 3 = -9$ and solve: $3x = -6$, so $x = -2$. Computing $f(-9) = -30$ answers the OPPOSITE question — output for input, not input for output.",
+      "explanation": "Work from the inside out: $g(-2) = -1$, then $f(-1) = -9$. Applying $f$ first gives a different number entirely — composition is not commutative.",
       "check": [
-        "Eq(3*(-2) + (-3), -9)"
+        "Eq(2*(-2) + (3), -1)",
+        "Eq(5*(-1) - 4, -9)"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        3,
+        2
       ]
     },
     {
-      "id": "G9-LM1-v17",
+      "id": "G9-LM1-v16",
       "unit": "linear-models-and-variation",
       "unitTitle": "Linear Models & Variation",
       "level": 1,
       "skill": "Constant ratio: y = kx.",
-      "statement": "$y$ varies directly with $x$, and $y = 6$ when $x = 2$. Find $y$ when $x = 3$.",
+      "statement": "$y$ varies directly with $x$, and $y = 16$ when $x = 8$. Find $y$ when $x = 12$.",
       "options": [
-        "$9$",
-        "$4$",
-        "$7$",
-        "$3$"
+        "$24$",
+        "$\\frac{32}{3}$",
+        "$20$",
+        "$2$"
       ],
       "correctIndex": 0,
-      "explanation": "Direct variation keeps the RATIO constant: $k = \\dfrac{6}{2} = 3$, so $y = 3 \\cdot 3 = 9$. Keeping the PRODUCT constant instead is inverse variation — that gives $4$.",
+      "explanation": "Direct variation keeps the RATIO constant: $k = \\dfrac{16}{8} = 2$, so $y = 2 \\cdot 12 = 24$. Keeping the PRODUCT constant instead is inverse variation — that gives $\\frac{32}{3}$.",
       "check": [
-        "Eq(Rational(6, 2) * 3, 9)"
-      ]
-    },
-    {
-      "id": "G9-LM2-v20",
-      "unit": "linear-models-and-variation",
-      "unitTitle": "Linear Models & Variation",
-      "level": 2,
-      "skill": "Constant product: y = k/x.",
-      "statement": "$y$ varies inversely with $x$, and $y = 20$ when $x = 3$. Find $y$ when $x = 5$.",
-      "options": [
-        "$\\frac{100}{3}$",
-        "$60$",
-        "$18$",
-        "$12$"
+        "Eq(Rational(16, 8) * 12, 24)"
       ],
-      "correctIndex": 3,
-      "explanation": "Inverse variation keeps the PRODUCT constant: $k = 20 \\cdot 3 = 60$, so $y = \\dfrac{60}{5} = 12$. Scaling $y$ up with $x$ is DIRECT variation.",
-      "check": [
-        "Eq(Rational(60, 5), 12)",
-        "Eq(20*3, 12*5)"
+      "optionOrder": [
+        3,
+        0,
+        1,
+        2
       ]
     },
     {
-      "id": "G9-LM2-v22",
+      "id": "G9-LM5-v18",
       "unit": "linear-models-and-variation",
       "unitTitle": "Linear Models & Variation",
       "level": 2,
-      "skill": "Constant product: y = k/x.",
-      "statement": "$y$ varies inversely with $x$, and $y = 15$ when $x = 4$. Find $y$ when $x = 12$.",
+      "skill": "Substitute into the whole model, starting amount included.",
+      "statement": "A tank holds $y = 4x + 12$ litres after $x$ hours. How much does it hold after $8$ hours?",
       "options": [
-        "$45$",
-        "$5$",
-        "$60$",
-        "$7$"
+        "$32$",
+        "$44$",
+        "$128$",
+        "$24$"
       ],
       "correctIndex": 1,
-      "explanation": "Inverse variation keeps the PRODUCT constant: $k = 15 \\cdot 4 = 60$, so $y = \\dfrac{60}{12} = 5$. Scaling $y$ up with $x$ is DIRECT variation.",
+      "explanation": "Substitute: $4 \\times 8 + 12 = 44$ litres. Leaving the $12$ out answers how much was ADDED, not how much is in the tank.",
       "check": [
-        "Eq(Rational(60, 12), 5)",
-        "Eq(15*4, 5*12)"
+        "Eq(4*8 + 12, 44)"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
       ]
     },
     {
-      "id": "G9-LM3-v20",
+      "id": "G9-LM2-v19",
+      "unit": "linear-models-and-variation",
+      "unitTitle": "Linear Models & Variation",
+      "level": 2,
+      "skill": "Constant product: y = k/x.",
+      "statement": "$y$ varies inversely with $x$, and $y = 20$ when $x = 3$. Find $y$ when $x = 12$.",
+      "options": [
+        "$80$",
+        "$5$",
+        "$60$",
+        "$11$"
+      ],
+      "correctIndex": 1,
+      "explanation": "Inverse variation keeps the PRODUCT constant: $k = 20 \\cdot 3 = 60$, so $y = \\dfrac{60}{12} = 5$. Scaling $y$ up with $x$ is DIRECT variation.",
+      "check": [
+        "Eq(Rational(60, 12), 5)",
+        "Eq(20*3, 5*12)"
+      ],
+      "optionOrder": [
+        0,
+        2,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "G9-LM6-v19",
       "unit": "linear-models-and-variation",
       "unitTitle": "Linear Models & Variation",
       "level": 3,
-      "skill": "Rate from the difference, base fee from a point.",
-      "statement": "A tutor charges $30$ dollars for a $2$-hour booking and $50$ dollars for a $6$-hour booking. The charge $C$ is a linear function of the hours $x$. Which model is correct?",
+      "skill": "Find k from the first pair, then use it — never scale z directly.",
+      "statement": "$z$ varies jointly as $x$ and $y$. When $x = 2$ and $y = 4$, $z = 32$. Find $z$ when $x = 4$ and $y = 7$.",
       "options": [
-        "$C = \\dfrac{50}{6}x$",
-        "$C = 5x + 30$",
-        "$C = 15x$",
-        "$C = 5x + 20$"
+        "$64$",
+        "$56$",
+        "$37$",
+        "$112$"
       ],
       "correctIndex": 3,
-      "explanation": "The rate is $\\dfrac{50 - 30}{6 - 2} = 5$ dollars per hour, and the base fee follows: $30 - 5 \\cdot 2 = 20$. So $C = 5x + 20$. A line through the origin would mean no base fee — but the two prices aren't proportional to the hours.",
+      "explanation": "Find the constant first: $k = \\dfrac{32}{2 \\times 4} = 4$. Then $z = 4 \\times 4 \\times 7 = 112$.",
       "check": [
-        "Eq(Rational(50 - 30, 6 - 2), 5)",
-        "Eq(5*2 + 20, 30)",
-        "Eq(5*6 + 20, 50)"
+        "Eq(4*2*4, 32)",
+        "Eq(4*4*7, 112)"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        3,
+        2
       ]
     },
     {
-      "id": "G9-SI1-v17",
+      "id": "G9-SI1-v16",
       "unit": "inequalities-in-two-variables",
       "unitTitle": "Systems of Inequalities",
       "level": 1,
       "skill": "Substitute the point into the inequality.",
-      "statement": "Which point is a solution of the inequality $x + 2y \\le 12$?",
+      "statement": "Which point is a solution of the inequality $x + 2y \\le 10$?",
       "options": [
+        "$(10,\\ 10)$",
         "$(1,\\ 1)$",
-        "$(12,\\ 12)$",
-        "$(12,\\ 1)$",
-        "$(1,\\ 12)$"
-      ],
-      "correctIndex": 0,
-      "explanation": "Substitute each point: $1 \\cdot 1 + 2 \\cdot 1 = 3 \\le 12$ ✓ — the others push the left side past $12$. Testing the point IS the whole method; no graph needed.",
-      "check": [
-        "1*1 + 2*1 <= 12",
-        "1*12 + 2*12 > 12",
-        "1*12 + 2*1 > 12",
-        "1*1 + 2*12 > 12"
-      ]
-    },
-    {
-      "id": "G9-SI2-v20",
-      "unit": "inequalities-in-two-variables",
-      "unitTitle": "Systems of Inequalities",
-      "level": 2,
-      "skill": "A solution must pass EVERY constraint.",
-      "statement": "Which point satisfies BOTH $x + y \\le 7$ and $x - y \\ge 3$?",
-      "options": [
-        "$(8,\\ 0)$",
-        "$(1,\\ 0)$",
-        "$(7,\\ 7)$",
-        "$(5,\\ 1)$"
-      ],
-      "correctIndex": 3,
-      "explanation": "A system needs BOTH checks to pass: $5 + 1 = 6 \\le 7$ ✓ and $5 - 1 = 4 \\ge 3$ ✓. Each wrong option passes one test and fails the other — always test every constraint.",
-      "check": [
-        "5 + 1 <= 7",
-        "5 - 1 >= 3",
-        "8 + 0 > 7",
-        "1 - 0 < 3"
-      ]
-    },
-    {
-      "id": "G9-SI2-v22",
-      "unit": "inequalities-in-two-variables",
-      "unitTitle": "Systems of Inequalities",
-      "level": 2,
-      "skill": "A solution must pass EVERY constraint.",
-      "statement": "Which point satisfies BOTH $x + y \\le 9$ and $x - y \\ge 1$?",
-      "options": [
-        "$(10,\\ 0)$",
-        "$(3,\\ 1)$",
-        "$(-1,\\ 0)$",
-        "$(9,\\ 9)$"
+        "$(10,\\ 1)$",
+        "$(1,\\ 10)$"
       ],
       "correctIndex": 1,
-      "explanation": "A system needs BOTH checks to pass: $3 + 1 = 4 \\le 9$ ✓ and $3 - 1 = 2 \\ge 1$ ✓. Each wrong option passes one test and fails the other — always test every constraint.",
+      "explanation": "Substitute each point: $1 \\cdot 1 + 2 \\cdot 1 = 3 \\le 10$ ✓ — the others push the left side past $10$. Testing the point IS the whole method; no graph needed.",
       "check": [
-        "3 + 1 <= 9",
-        "3 - 1 >= 1",
-        "10 + 0 > 9",
-        "-1 - 0 < 1"
+        "1*1 + 2*1 <= 10",
+        "1*10 + 2*10 > 10",
+        "1*10 + 2*1 > 10",
+        "1*1 + 2*10 > 10"
+      ],
+      "optionOrder": [
+        0,
+        3,
+        1,
+        2
       ]
     },
     {
-      "id": "G9-SI3-v20",
+      "id": "G9-SI5-v18",
+      "unit": "inequalities-in-two-variables",
+      "unitTitle": "Systems of Inequalities",
+      "level": 2,
+      "skill": "Above means greater; dashed means the line is excluded.",
+      "statement": "A region is bounded by the line $y = 2x - 1$, drawn dashed, and the shading lies above it. Which inequality is it?",
+      "options": [
+        "$y < 2x - 1$",
+        "$y > 2x + 1$",
+        "$y > 2x - 1$",
+        "$x > 2x - 1$"
+      ],
+      "correctIndex": 2,
+      "explanation": "Shading above the line means $y$ is GREATER than the line's value, and a dashed boundary means the line is not part of the region — so the sign is $>$.",
+      "check": [
+        "Eq(2*0 + -1, -1)"
+      ],
+      "optionOrder": [
+        0,
+        2,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "G9-SI2-v19",
+      "unit": "inequalities-in-two-variables",
+      "unitTitle": "Systems of Inequalities",
+      "level": 2,
+      "skill": "A solution must pass EVERY constraint.",
+      "statement": "Which point satisfies BOTH $x + y \\le 7$ and $x - y \\ge -1$?",
+      "options": [
+        "$(1,\\ 1)$",
+        "$(8,\\ 0)$",
+        "$(-3,\\ 0)$",
+        "$(7,\\ 7)$"
+      ],
+      "correctIndex": 0,
+      "explanation": "A system needs BOTH checks to pass: $1 + 1 = 2 \\le 7$ ✓ and $1 - 1 = 0 \\ge -1$ ✓. Each wrong option passes one test and fails the other — always test every constraint.",
+      "check": [
+        "1 + 1 <= 7",
+        "1 - 1 >= -1",
+        "8 + 0 > 7",
+        "-3 - 0 < -1"
+      ],
+      "optionOrder": [
+        2,
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "G9-SI6-v19",
       "unit": "inequalities-in-two-variables",
       "unitTitle": "Systems of Inequalities",
       "level": 3,
-      "skill": "Evaluate the objective at every vertex.",
-      "statement": "A feasible region has vertices $(0,\\ 0)$, $(8,\\ 0)$, $(0,\\ 2)$ and $(5,\\ 4)$. What is the maximum value of $P = 2x + 3y$ on this region?",
+      "skill": "On the x-axis y is zero — divide by the x-coefficient.",
+      "statement": "The region $x \\ge 0$, $y \\ge 0$, $3x + 2y \\le 72$ is a triangle. Where does it meet the $x$-axis?",
       "options": [
-        "$16$",
-        "$6$",
-        "$0$",
-        "$22$"
+        "$(36,\\ 0)$",
+        "$(0,\\ 36)$",
+        "$(24,\\ 0)$",
+        "$(72,\\ 0)$"
       ],
-      "correctIndex": 3,
-      "explanation": "A linear objective is maximized at a VERTEX, so evaluate $P$ at all four: $0, 16, 6, 22$. The largest is $22$. Checking only some corners is how the maximum gets missed.",
+      "correctIndex": 2,
+      "explanation": "On the $x$-axis $y = 0$, so the boundary reads $3x = 72$ and $x = 24$. Dividing by $2$ instead would answer the $y$-axis question.",
       "check": [
-        "Eq(Max(0, 16, 6, 22), 22)"
+        "Eq(3*Rational(72, 3) + 2*0, 72)"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
       ]
     },
     {
-      "id": "G9-PW1-v17",
+      "id": "G9-PW1-v16",
       "unit": "piecewise-and-absolute-value-graphs",
       "unitTitle": "Piecewise & Absolute-Value Graphs",
       "level": 1,
       "skill": "|x - h| + k puts the vertex at (h, k).",
-      "statement": "What is the vertex of the graph of $y = |x + 1| - 3$?",
+      "statement": "What is the vertex of the graph of $y = |x + 1| + 2$?",
       "options": [
-        "$(-1,\\ -3)$",
-        "$(1,\\ -3)$",
-        "$(-1,\\ 3)$",
-        "$(-3,\\ -1)$"
+        "$(-1,\\ 2)$",
+        "$(1,\\ 2)$",
+        "$(-1,\\ -2)$",
+        "$(2,\\ -1)$"
       ],
       "correctIndex": 0,
-      "explanation": "The V sits where the inside is zero: $x = -1$, at height $y = -3$ — vertex $(-1,\\ -3)$. Inside the absolute value the sign works backward — $|x + 1|$ puts the vertex at $-1$.",
+      "explanation": "The V sits where the inside is zero: $x = -1$, at height $y = 2$ — vertex $(-1,\\ 2)$. Inside the absolute value the sign works backward — $|x + 1|$ puts the vertex at $-1$.",
       "check": [
         "Eq(Abs(-1 - (-1)), 0)",
-        "Eq(Abs(0) + (-3), -3)"
+        "Eq(Abs(0) + (2), 2)"
+      ],
+      "optionOrder": [
+        3,
+        0,
+        1,
+        2
       ]
     },
     {
-      "id": "G9-PW2-v20",
+      "id": "G9-PW5-v18",
+      "unit": "piecewise-and-absolute-value-graphs",
+      "unitTitle": "Piecewise & Absolute-Value Graphs",
+      "level": 2,
+      "skill": "Inside the bars moves it the opposite way; outside moves it as written.",
+      "statement": "Describe the graph of $y = 3|x + 4| + 0$.",
+      "options": [
+        "a V with vertex $(4,\\ 0)$, opening upward",
+        "a V with vertex $(-4,\\ 0)$, opening downward",
+        "a V with vertex $(-4,\\ 0)$, opening upward",
+        "a V with vertex $(0,\\ -4)$, opening upward"
+      ],
+      "correctIndex": 2,
+      "explanation": "Inside the bars, $x + 4$ moves the vertex to $x = -4$ — the opposite sign to the one written. The $+0$ outside moves it to $y = 0$, and the coefficient $3$ being positive opens the V upward.",
+      "check": [
+        "Eq(3*Abs(-4 - -4) + 0, 0)"
+      ],
+      "optionOrder": [
+        0,
+        2,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "G9-PW2-v19",
       "unit": "piecewise-and-absolute-value-graphs",
       "unitTitle": "Piecewise & Absolute-Value Graphs",
       "level": 2,
       "skill": "Pick the branch the input belongs to — boundaries included.",
-      "statement": "Let $f(x) = \\begin{cases} x + 4 & x < 2 \\\\ -x + 8 & x \\ge 2 \\end{cases}$. Find $f(4)$.",
+      "statement": "Let $f(x) = \\begin{cases} x + 4 & x < 2 \\\\ -x + 8 & x \\ge 2 \\end{cases}$. Find $f(0)$.",
       "options": [
         "$8$",
+        "$4$",
         "$6$",
-        "$2$",
-        "$4$"
-      ],
-      "correctIndex": 3,
-      "explanation": "$x = 4$ is at least $2$, so the second branch applies: $f(4) = 4$. At the boundary itself the \"$\\ge$\" branch owns the point — that's what the equals sign decides.",
-      "check": [
-        "Eq(-1*(4) + (8), 4)"
-      ]
-    },
-    {
-      "id": "G9-PW2-v22",
-      "unit": "piecewise-and-absolute-value-graphs",
-      "unitTitle": "Piecewise & Absolute-Value Graphs",
-      "level": 2,
-      "skill": "Pick the branch the input belongs to — boundaries included.",
-      "statement": "Let $f(x) = \\begin{cases} x + 4 & x < 2 \\\\ 2x + 5 & x \\ge 2 \\end{cases}$. Find $f(2)$.",
-      "options": [
-        "$6$",
-        "$9$",
-        "$\\frac{15}{2}$",
         "$2$"
       ],
       "correctIndex": 1,
-      "explanation": "$x = 2$ is at least $2$, so the second branch applies: $f(2) = 9$. At the boundary itself the \"$\\ge$\" branch owns the point — that's what the equals sign decides.",
+      "explanation": "$x = 0$ is less than $2$, so the first branch applies: $f(0) = 4$. At the boundary itself the \"$\\ge$\" branch owns the point — that's what the equals sign decides.",
       "check": [
-        "Eq(2*(2) + (5), 9)"
+        "Eq(1*(0) + (4), 4)"
+      ],
+      "optionOrder": [
+        0,
+        2,
+        1,
+        3
       ]
     },
     {
-      "id": "G9-PW3-v20",
+      "id": "G9-PW6-v19",
       "unit": "piecewise-and-absolute-value-graphs",
       "unitTitle": "Piecewise & Absolute-Value Graphs",
       "level": 3,
-      "skill": "\"Or part thereof\" rounds up, never proportionally.",
-      "statement": "A courier charges ₮$700$ for the first $2$ kg and ₮$150$ for each ADDITIONAL kilogram or part of one. What does a package weighing $\\frac{9}{2}$ kg cost, in tögrög?",
+      "skill": "Vertex gives h and k; a second point gives the steepness.",
+      "statement": "A V has vertex $(0,\\ -1)$ and passes through $(2,\\ 5)$. What is its equation?",
       "options": [
-        "$1000$",
-        "$1075$",
-        "$450$",
-        "$1150$"
+        "$y = 3|x + 0| - 1$",
+        "$y = 4|x - 0| - 1$",
+        "$y = 3|x - 0| - 1$",
+        "$y = 3|x - 0| + 1$"
       ],
-      "correctIndex": 3,
-      "explanation": "Beyond the first $2$ kg there are $\\frac{5}{2}$ kg extra, and \"or part of one\" ROUNDS UP: $3$ started kilograms. Cost $= 700 + 150 \\cdot 3 = 1150$. A step tariff jumps at each cut — it never charges proportionally.",
+      "correctIndex": 2,
+      "explanation": "The vertex fixes $h = 0$ and $k = -1$, so the shape is $y = a|x - 0| - 1$. The extra point is $2$ across and $6$ up from the vertex, so $a = 6 \\div 2 = 3$.",
       "check": [
-        "Eq(700 + 150*ceiling(Rational(9,2) - 2), 1150)"
+        "Eq(3*Abs((2) - (0)) + (-1), 5)",
+        "Eq(3*Abs((0) - (0)) + (-1), -1)"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
       ]
     },
     {
-      "id": "G9-DD1-v17",
+      "id": "G9-DD1-v16",
       "unit": "data-distributions",
       "unitTitle": "Data Distributions",
       "level": 1,
       "skill": "The middle POSITION, not the middle value.",
-      "statement": "Find the median of the data set $6, 7, 9, 10, 13, 16, 20$.",
+      "statement": "Find the median of the data set $5, 6, 8, 9, 12, 15, 19$.",
       "options": [
-        "$10$",
-        "$\\frac{81}{7}$",
-        "$13$",
-        "$9$"
+        "$\\frac{74}{7}$",
+        "$12$",
+        "$9$",
+        "$8$"
       ],
-      "correctIndex": 0,
-      "explanation": "Seven values are already ordered, so the median is the 4th: $10$ — three below it, three above. The mean ($\\frac{81}{7}$) weighs the VALUES; the median only counts positions.",
+      "correctIndex": 2,
+      "explanation": "Seven values are already ordered, so the median is the 4th: $9$ — three below it, three above. The mean ($\\frac{74}{7}$) weighs the VALUES; the median only counts positions.",
       "check": [
-        "Eq(10, 10)",
-        "9 < 10",
-        "10 <= 13"
+        "Eq(9, 9)",
+        "8 < 9",
+        "9 <= 12"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        3,
+        2
       ]
     },
     {
-      "id": "G9-DD2-v20",
+      "id": "G9-DD5-v18",
       "unit": "data-distributions",
       "unitTitle": "Data Distributions",
       "level": 2,
-      "skill": "Medians of the halves; IQR = Q3 - Q1.",
-      "statement": "For the data set $12, 12, 14, 18, 20, 24, 26, 28$, find the interquartile range (IQR).",
+      "skill": "One extreme value drags the mean and leaves the median alone.",
+      "statement": "A set is $3$, $6$, $9$, $90$. Which is larger, its mean or its median — and by how much?",
       "options": [
-        "$16$",
-        "$25$",
-        "$19$",
-        "$12$"
+        "the median, by $\\frac{39}{2}$",
+        "they are equal",
+        "the mean, by $\\frac{165}{2}$",
+        "the mean, by $\\frac{39}{2}$"
       ],
       "correctIndex": 3,
-      "explanation": "Split the ordered data in half: the lower half's median is $Q_1 = 13$ and the upper half's is $Q_3 = 25$, so IQR $= 25 - 13 = 12$. The RANGE ($16$) uses the extremes — exactly the values the IQR is built to ignore.",
+      "explanation": "The median is the middle pair averaged: $\\frac{15}{2}$. The mean is $108 \\div 4 = 27$, dragged upward by the single large value $90$. A median barely notices one outlier; a mean always does.",
       "check": [
-        "Eq(Rational(12 + 14, 2), Rational(13,1))",
-        "Eq(Rational(24 + 26, 2), Rational(25,1))",
-        "Eq(Rational(25,1) - Rational(13,1), Rational(12,1))"
+        "Rational(108, 4) > Rational(15, 2)",
+        "Eq(Rational(108, 4) - Rational(15, 2), Rational(78, 4))"
+      ],
+      "optionOrder": [
+        0,
+        2,
+        3,
+        1
       ]
     },
     {
-      "id": "G9-DD2-v22",
+      "id": "G9-DD2-v19",
       "unit": "data-distributions",
       "unitTitle": "Data Distributions",
       "level": 2,
       "skill": "Medians of the halves; IQR = Q3 - Q1.",
-      "statement": "For the data set $7, 9, 11, 15, 17, 19, 23, 29$, find the interquartile range (IQR).",
+      "statement": "For the data set $8, 8, 10, 14, 16, 20, 22, 24$, find the interquartile range (IQR).",
       "options": [
-        "$22$",
-        "$11$",
+        "$16$",
         "$21$",
-        "$16$"
+        "$12$",
+        "$15$"
       ],
-      "correctIndex": 1,
-      "explanation": "Split the ordered data in half: the lower half's median is $Q_1 = 10$ and the upper half's is $Q_3 = 21$, so IQR $= 21 - 10 = 11$. The RANGE ($22$) uses the extremes — exactly the values the IQR is built to ignore.",
+      "correctIndex": 2,
+      "explanation": "Split the ordered data in half: the lower half's median is $Q_1 = 9$ and the upper half's is $Q_3 = 21$, so IQR $= 21 - 9 = 12$. The RANGE ($16$) uses the extremes — exactly the values the IQR is built to ignore.",
       "check": [
-        "Eq(Rational(9 + 11, 2), Rational(10,1))",
-        "Eq(Rational(19 + 23, 2), Rational(21,1))",
-        "Eq(Rational(21,1) - Rational(10,1), Rational(11,1))"
+        "Eq(Rational(8 + 10, 2), Rational(9,1))",
+        "Eq(Rational(20 + 22, 2), Rational(21,1))",
+        "Eq(Rational(21,1) - Rational(9,1), Rational(12,1))"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        2,
+        3
       ]
     },
     {
-      "id": "G9-DD3-v20",
+      "id": "G9-DD6-v19",
       "unit": "data-distributions",
       "unitTitle": "Data Distributions",
       "level": 3,
-      "skill": "Q3 + 1.5·IQR marks the upper fence.",
-      "statement": "A data set has $Q_1 = 20$ and $Q_3 = 30$. Above what value is a data point considered an outlier (using the $1.5 \\cdot \\text{IQR}$ rule)?",
+      "skill": "Spread is the IQR — sitting higher on the scale is not being wider.",
+      "statement": "Group A has $Q_1 = 20$ and $Q_3 = 26$; group B has $Q_1 = 24$ and $Q_3 = 28$. Which group's middle half is more spread out?",
       "options": [
-        "$40$",
-        "$35$",
-        "$15$",
-        "$45$"
+        "group B",
+        "they are equally spread",
+        "group B, because its values are larger",
+        "group A"
       ],
       "correctIndex": 3,
-      "explanation": "IQR $= 30 - 20 = 10$, so the upper fence is $Q_3 + 1.5 \\cdot 10 = 30 + 15 = 45$. The fence hangs off $Q_3$, not $Q_1$ — and the $1.5$ is the whole point of the rule.",
+      "explanation": "Spread of the middle half is the IQR, $Q_3 - Q_1$: group A has $26 - 20 = 6$ and group B has $28 - 24 = 4$. Group B sitting higher on the scale says nothing about its spread.",
       "check": [
-        "Eq(30 + Rational(3,2)*10, Rational(45,1))"
+        "Eq(26 - 20, 6)",
+        "Eq(28 - 24, 4)",
+        "6 > 4"
+      ],
+      "optionOrder": [
+        0,
+        1,
+        3,
+        2
       ]
     }
   ]
