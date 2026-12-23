@@ -14,6 +14,16 @@ touching any of those; it is not summarised here.
 
 ---
 
+## 2026-12-23 15:00 UTC — mode: content
+**Did:**
+- Grade 10 problem bank rewritten by kind: 7 units, 428 kinds, 1284 problems, both languages (`scripts/pb/g10/`).
+- Every problem solved again from the Mongolian by a reader who did not write it (12 of them not fully blind): no wrong key. Feedback and wording fixed.
+- Found and fixed a hang: `pickSheets` looped forever when a part had a level outside 1..3. No published grade had one; `bank_kit.Part` now refuses it and `lib/worksheet.test.ts` covers it.
+- Checked: verify:bank, 1489 vitest, tsc, build; 14 booklets (7 units, two languages) measured for overflow, the Mongolian ones looked at. Not looked at: signed-in unit pages.
+**Landed where:** branch `claude/grade-6-math-verify-xe1tak` (d52cdfa). Not on main, not deployed. No migration.
+**Blocked on:** Khas's word to deploy Grade 10.
+**Others should know:** Grades 11 and 12 not started; Khas asked for the next grade only.
+
 ## 2026-12-23 14:25 UTC — mode: ship
 **Did:**
 - Deployed the Grade 6, 7 and 9 problem banks, shared figure and `MathText` fixes, small Grade 8 wording fixes, and answer-checker changes. Khas gave the word.
