@@ -14,6 +14,26 @@ touching any of those; it is not summarised here.
 
 ---
 
+## 2026-12-23 15:00 UTC — mode: content
+**Did:**
+- Grade 10 problem bank rewritten by kind: 7 units, 428 kinds, 1284 problems, both languages (`scripts/pb/g10/`).
+- Every problem solved again from the Mongolian by a reader who did not write it (12 of them not fully blind): no wrong key. Feedback and wording fixed.
+- Found and fixed a hang: `pickSheets` looped forever when a part had a level outside 1..3. No published grade had one; `bank_kit.Part` now refuses it and `lib/worksheet.test.ts` covers it.
+- Checked: verify:bank, 1489 vitest, tsc, build; 14 booklets (7 units, two languages) measured for overflow, the Mongolian ones looked at. Not looked at: signed-in unit pages.
+**Landed where:** branch `claude/grade-6-math-verify-xe1tak` (d52cdfa). Not on main, not deployed. No migration.
+**Blocked on:** Khas's word to deploy Grade 10.
+**Others should know:** Grades 11 and 12 not started; Khas asked for the next grade only.
+
+## 2026-12-23 14:25 UTC — mode: ship
+**Did:**
+- Deployed the Grade 6, 7 and 9 problem banks, shared figure and `MathText` fixes, small Grade 8 wording fixes, and answer-checker changes. Khas gave the word.
+- Before it: every problem in Grades 6, 7 and 9 was solved again from the Mongolian by a reader without the key. One wrong key and one false worked solution found and fixed, plus feedback and wording.
+- Answer checker: a bare number is accepted when the key carries a unit; an unfinished form listed as a mistake (45/100) is now marked wrong.
+- Gates: verify:bank, 1474 vitest, tsc, build, verify:genmath, verify-practice-test --all-esh.
+**Landed where:** main c7995c4, production `dpl_Ffyki8HGaet3oMtwSGs8qg91KoTc` READY. `/api/health/flags` and `/math/problem-bank` checked, no runtime errors in the hour. Not checked: signed-in pages. Rollback point 2bd5401. No migration.
+**Blocked on:** nothing.
+**Others should know:** Khas cannot read every problem, so the independent check is the review for Mongolian content. Grade 10 is being written on the branch and is not in this deploy.
+
 ## 2026-12-23 13:00 UTC — mode: content
 **Did:**
 - Grade 6 problem bank rewritten by kind: 10 units, 575 kinds, 1725 problems. Grade 9: 7 units, 410 kinds, 1230 problems. Both languages (`scripts/pb/g6/`, `scripts/pb/g9/`).
