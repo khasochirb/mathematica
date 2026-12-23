@@ -14,6 +14,16 @@ touching any of those; it is not summarised here.
 
 ---
 
+## 2026-12-23 02:00 — mode: ship (migration)
+**Did:** Applied `018_contact_messages.sql` to production on the owner's "Add contact table", via `apply_migration` (ledger `20261223015109 contact_messages`). The contact form now has somewhere to store messages.
+- Verified: `anon` and `authenticated` are refused SELECT and INSERT (42501); `service_role` can insert. Test rolled back, 0 rows.
+
+**Landed where:** the table is applied to production. The matching code is on the branch @ `f5bdf43`, NOT deployed: `contact_messages` in `SERVER_USER_TABLES`, a health sentinel, FLAG-011 closed. tsc and vitest 1246/1246 pass.
+
+**Blocked on:** the owner: a deploy word for that small commit; a test message through the live form (not tested end to end).
+
+**Others should know:** until it deploys, account deletion still removes these rows through the FK cascade; it just does not count them in its check. Messages are stored, not emailed, so someone has to read the table.
+
 ## 2026-12-23 01:50 — mode: ship (deploy)
 **Did:** Deployed the polish pass on the owner's "Deploy now".
 - Range: `37a2c2b..ac6a03e` → READY (`dpl_DDeQiAKH5PZQH1gUqTmzJGbJv1Yx`).
