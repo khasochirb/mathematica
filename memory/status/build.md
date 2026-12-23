@@ -14,6 +14,15 @@ touching any of those; it is not summarised here.
 
 ---
 
+## 2026-12-23 11:26 UTC — mode: ship
+**Did:**
+- Deployed on Khas's word ("it's good to deploy"), which also approved the waiting Mongolian: practice PDF generator, write-in practice, SAT/IB/ЭШ paper designs, dense problem bank layout, Grade 8 rewritten by kind, Algebra 2 radicals, footer.
+- Production checked: deployment READY, `/api/health/flags` answers, problem bank pages serve the new Grade 8 content, no runtime errors in the first minutes.
+- NOT checked on production: making a PDF while signed in (needs an account; checked locally only).
+**Landed where:** production, 5f85225..9947e40 (`dpl_ELFj8yoeKFf2VhYb75y49fDAVzc8`). Rollback point: 5f85225. No migration.
+**Blocked on:** nothing.
+**Others should know:** next is a content session on the same branch: the other grades and courses rewritten by kind, Grade 7 first. It stays off main until Khas says deploy.
+
 ## 2026-12-23 10:58 UTC — mode: content
 **Did:**
 - Khas confirmed the bank PDF design: the 100-problem Grade 8 sheet (lettered parts, blue headings). Treat that layout as settled.
