@@ -14,6 +14,15 @@ touching any of those; it is not summarised here.
 
 ---
 
+## 2026-12-23 13:00 UTC — mode: content
+**Did:**
+- Grade 6 problem bank rewritten by kind: 10 units, 575 kinds, 1725 problems. Grade 9: 7 units, 410 kinds, 1230 problems. Both languages (`scripts/pb/g6/`, `scripts/pb/g9/`).
+- Shared drawing code: line names outside the grid, point letters clear of lines, readable axis numbers, no dashes under factor-tree numbers. `MathText`: `|-3|` spacing, an opening quote stays with its formula. These touch every grade.
+- Checked: verify:bank, 1468 tests, tsc, build; a 60-problem PDF of all 17 units measured for overflow and looked at in Mongolian. Not looked at: the signed-in unit pages on the site.
+**Landed where:** branch `claude/grade-6-math-verify-xe1tak` (8d9ab64). Not on main, not deployed. No migration.
+**Blocked on:** Khas reading the Mongolian of Grades 6, 7 and 9, then the word to deploy.
+**Others should know:** Khas said stop at Grade 9. Do not start 10, 11 or 12 without a new word; this replaces the order in the entry below.
+
 ## 2026-12-23 11:58 UTC — mode: content
 **Did:**
 - Grade 7 problem bank rewritten by kind: 7 units, 397 kinds, 1191 problems, both languages (`scripts/pb/g7/`, run by `scripts/pb/kind_banks_tutor.py`).
