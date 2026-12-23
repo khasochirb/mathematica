@@ -31,7 +31,7 @@ MASTERY = {
         ("Логарифмын доторх илэрхийллийг эерэг биш болгодог шийдийг хасахгүй үлдээх.", "Keeping a root that makes the inside of a logarithm zero or negative."),
         ("Логарифм хэмжүүрийн заалтын ялгаврыг харьцаа болгож хувиргахгүй байх.", "Not turning a difference on a log scale into a ratio."),
     ],
-    "canDo": ("Хэд хэдэн логарифмыг нэг болгон хурааж тэгшитгэл бодоод шийдээ шалгаж, хариуг $\\log_2 5$ гэх мэтээр яг бичиж, логарифм хэмжүүрийн заалтаас харьцаа олно.",
+    "canDo": ("Хэд хэдэн логарифмыг нэг болгон хурааж тэгшитгэл бодоод шийдээ шалгаж, хариуны яг утгыг $\\log_2 5$ гэх мэтээр бичиж, логарифм хэмжүүрийн заалтаас харьцаа олно.",
               "Collect logarithms to solve an equation, check the roots, write exact answers such as $\\log_2 5$, and turn readings on a log scale into a ratio."),
 }
 WHY.update({
@@ -147,7 +147,7 @@ def _(i):
     x, y, b, sx = [("81", "4", 3, "81"), (F(1, 8), "-3", 2, "Rational(1,8)"), ("7", F(1, 2), 49, "7")][i]
     w = [[(m(Q(81, 4)), "divide"), ("$9$", "arith", ("$9^2 = 81$. Дөрөвдүгээр зэрэг нь $81$ болох тоог олно.", "$9^2 = 81$. Find the number whose fourth power is $81$.")), ("$324$", "multiply")],
          [("$-2$", "sign", ("Суурь эерэг тоо байх ёстой.", "The base has to be positive.")), (m(F(1, 2)), "upside-down", ("$\\left(\\frac{1}{2}\\right)^{-3} = 8$. Сөрөг илтгэгч урвуу тоо өгнө.", "$\\left(\\frac{1}{2}\\right)^{-3} = 8$. A negative exponent gives the reciprocal.")), ("$8$", "swap-base", ("$8^{-1} = \\frac{1}{8}$. Илтгэгч нь $-3$ байх ёстой.", "$8^{-1} = \\frac{1}{8}$, but the exponent has to be $-3$."))],
-         [(m(F(7, 2)), "multiply"), ("$\\sqrt{7}$", "upside-down", ("Квадрат язгуур нь $7$ болох тоог олно, $7$-ын язгуурыг биш.", "Find the number whose square root is $7$, not the square root of $7$.")), ("$14$", "divide")]][i]
+         [(m(F(7, 2)), "multiply"), ("$\\sqrt{7}$", "upside-down", (f"Квадрат язгуур нь $7$ болох тоог олно, {W(7, 'gen')} язгуурыг биш.", "Find the number whose square root is $7$, not the square root of $7$.")), ("$14$", "divide")]][i]
     how = [("$b^4 = 81 = 3^4$, иймд $b = 3$.", "$b^4 = 81 = 3^4$, so $b = 3$."), ("$b^{-3} = \\frac{1}{8}$, эндээс $b^3 = 8$, $b = 2$.", "$b^{-3} = \\frac{1}{8}$, so $b^3 = 8$ and $b = 2$."), ("$b^{\\frac{1}{2}} = \\sqrt{b} = 7$, иймд $b = 49$.", "$b^{\\frac{1}{2}} = \\sqrt{b} = 7$, so $b = 49$.")][i]
     return P(f"$\\log_b {x} = {y}$ бол суурь $b$-г олоорой.", f"Find the base $b$ if $\\log_b {x} = {y}$.", f"${b}$", w, how,
              ("Тэнцэтгэлийг зэрэг ашиглан бичээрэй.", "Write it as a power."), [f"Eq({b}**Rational('{ {'4': '4', '-3': '-3'}.get(y, '1/2') }'), {sx})"])
@@ -165,7 +165,7 @@ def _(b, p, q):
 
 # ---------------------------------------------------------------- B
 B = Part("B", 1, ("Логарифмын утгыг олох", "Evaluating logarithms"),
-         ("$\\log_b 1 = 0$, $\\log_b b = 1$. Суурьгүй бичсэн $\\log$ нь $10$ суурьтай.", "$\\log_b 1 = 0$ and $\\log_b b = 1$. When no base is written, $\\log$ has base $10$."),
+         ("$\\log_b 1 = 0$, $\\log_b b = 1$. Суурьгүй бичсэн $\\log$ нь $10$ суурьтай. Үүнийг $\\lg$ гэж бас бичдэг.", "$\\log_b 1 = 0$ and $\\log_b b = 1$. When no base is written, $\\log$ has base $10$. It is also written $\\lg$."),
          ("Урвуу тоо, язгуур, арвын зэргийн логарифмыг олох, логарифмуудыг жиших.", "Find logarithms of reciprocals, roots and powers of ten, and compare logarithms."),
          ("Доторх тоог суурийн зэрэг болгож бичнэ. Урвуу тоо бол илтгэгч сөрөг, язгуур бол бутархай.", "Write the number inside as a power of the base. A reciprocal gives a negative exponent and a root a fraction."))
 
@@ -270,7 +270,7 @@ def _(b, e, p, q):
     w = {2: [(t(3, 1), "sign", sgn), (t(-1, 3), "arith", ("$x$ ба $y$-ийн илтгэгчийг сольжээ.", "The exponents of $x$ and $y$ are swapped.")), (t(-3, 1), "sign", sgn)],
          3: [(t(2, Q(1, 2)), "arith", ("$x$ ба $y$-ийн илтгэгчийг сольжээ.", "The exponents of $x$ and $y$ are swapped.")), (t(-2, 2), "power-law", ("Язгуур бол $\\frac{1}{2}$ зэрэг.", "A square root is the power $\\frac{1}{2}$.")), (t(2, 2), "power-law", ("Язгуур бол $\\frac{1}{2}$ зэрэг.", "A square root is the power $\\frac{1}{2}$."))],
          5: [(t(1, 4), "sign", sgn), (t(-1, 4), "sign", ("$y^4$ ч мөн хуваарьт байна.", "$y^4$ is in the denominator too.")), (t(-4, -1), "arith", ("$x$ ба $y$-ийн илтгэгчийг сольжээ.", "The exponents of $x$ and $y$ are swapped."))]}[b]
-    return P(f"$\\log_{b} {e} = m\\log_{b} x + n\\log_{b} y$ бол $m$ ба $n$-г олоорой. $x > 0$, $y > 0$.", f"$\\log_{b} {e} = m\\log_{b} x + n\\log_{b} y$ with $x > 0$ and $y > 0$. Find $m$ and $n$.",
+    return P(f"$\\log_{b} {e} = m\\log_{b} x + n\\log_{b} y$ бол $m$ ба $n$-ийг олоорой. $x > 0$, $y > 0$.", f"$\\log_{b} {e} = m\\log_{b} x + n\\log_{b} y$ with $x > 0$ and $y > 0$. Find $m$ and $n$.",
              t(p, q), w, (f"${e.strip('()')} = x^{{{rat(p)}}} \\cdot y^{{{rat(q)}}}$. Илтгэгчүүд өмнө нь гарна: {t(p, q)}.", f"${e.strip('()')} = x^{{{rat(p)}}} \\cdot y^{{{rat(q)}}}$. The exponents come out in front: {t(p, q)}."),
              ("Доторхыг $x$ ба $y$-ийн зэргийн үржвэр болгож бичээрэй.", "Write the inside as a product of powers of $x$ and $y$."), [f"Eq({b}**(4*{S(p)} + 3*{S(q)}), ({b}**4)**{S(p)} * ({b}**3)**{S(q)})", f"Eq(4*{S(p)} + 3*{S(q)}, { {2: 'log(Rational((2**4)**3, 2**3), 2)', 3: 'log((3**3)**2*3**2, 3)', 5: '-(4 + 3*4)'}[b] })"])
 
@@ -282,7 +282,7 @@ def _(i):
         ("\\log_2 60 - \\log_2 p = \\log_2 12", 5, "\\frac{60}{p} = 12,\\ p = 5", [("$48$", "quotient-law", ("Логарифмуудыг хасахад доторх тоонууд хуваагдана.", "Subtracting logarithms divides the numbers inside.")), ("$720$", "quotient-law", (f"{W(60, 'acc')} $p$-д хуваахад $12$ гарна.", "$60$ divided by $p$ makes $12$.")), (m(F(1, 5)), "upside-down")], "Eq(Rational(60,5), 12)"),
         ("2\\log_7 p = \\log_7 36", 6, "p^2 = 36,\\ p = 6", [("$18$", "power-law"), ("$-6$", "domain"), ("$1296$", "power-law", ("$p$-гийн квадрат $36$ болно. $36$-гийн квадратыг авахгүй.", "The square of $p$ is $36$. Do not square $36$."))], "Eq(6**2, 36)")][i]
     return P(f"${e}$ бол $p$-г олоорой.", f"Find $p$ if ${e}$.", f"${v}$", w, (f"${how}$.",) * 2,
-             ("Зүүн талыг нэг логарифм болгоорой.", "Make the left side one logarithm."), [ch])
+             ("Өмнөх $2$ тоог илтгэгч болгож логарифмын дотор оруулаарай.", "Move the $2$ in front inside the logarithm as an exponent.") if i == 2 else ("Зүүн талыг нэг логарифм болгоорой.", "Make the left side one logarithm."), [ch])
 
 
 @C.kind("find-the-mistake", 2, [(2, 4, 2, 5), (3, 2, 3, 3), (2, 2, 4, 4)])
@@ -317,7 +317,7 @@ def _(b, x, i, n):
 
 # ---------------------------------------------------------------- D
 D = Part("D", 2, ("Чанар ашиглан бодох", "Computing with the laws"),
-         ("Хурааж нэг логарифм болгох эсвэл мэдэгдэж буй логарифмууд руу задална.", "Collect into one logarithm, or expand into logarithms you know."),
+         ("Хурааж нэг логарифм болгоно, эсвэл мэдэгдэж буй логарифмууд руу задална.", "Collect into one logarithm, or expand into logarithms you know."),
          ("Логарифмын чанараар утга олох, логарифмыг бусад логарифмаар илэрхийлэх.", "Find values with the log laws and express one logarithm through others."),
          ("Доторх тоог үржигдэхүүнд задлаарай. Хүснэгтийн тоонуудаас үржвэр, ногдвороор гаргана.", "Factor the number inside and build it from the known numbers by multiplying and dividing."))
 
@@ -328,7 +328,7 @@ def _(i):
         ("\\log_6 8 + \\log_6 27", 3, "\\log_6 (8 \\cdot 27) = \\log_6 216 = 3", [("$216$", "unfinished", ("Энэ нь доторх тоо. Логарифмыг нь олно.", "That is the number inside. Find its logarithm.")), ("$36$", "divide"), ("$2$", "off-one"), ("$4$", "off-one")], ["Eq(6**3, 8*27)"]),
         ("\\log_3 162 - \\log_3 2", 4, "\\log_3 \\frac{162}{2} = \\log_3 81 = 4", [("$81$", "unfinished", ("Энэ нь доторх тоо. Логарифмыг нь олно.", "That is the number inside. Find its logarithm.")), ("$27$", "divide"), ("$3$", "off-one"), ("$5$", "off-one")], ["Eq(3**4, Rational(162,2))"]),
         ("2\\log_{12} 3 + \\log_{12} 16", 2, "\\log_{12} (3^2 \\cdot 16) = \\log_{12} 144 = 2", [("$144$", "unfinished", ("Энэ нь доторх тоо. Логарифмыг нь олно.", "That is the number inside. Find its logarithm.")), ("$12$", "divide"), ("$3$", "off-one"), ("$1$", "off-one")], ["Eq(12**2, 3**2*16)"])][i]
-    return P(f"Хураагаад утгыг нь олоорой: ${e}$.", f"Collect into one logarithm and find the value: ${e}$.", f"${v}$", w, (f"${how}$.",) * 2, ("Тус тусад нь бодоход бүхэл гарахгүй. Эхлээд нэгтгээрэй.", "Separately they are not whole numbers. Combine them first."), ch)
+    return P(f"Хураагаад утгыг нь олоорой: ${e}$.", f"Collect into one logarithm and find the value: ${e}$.", f"${v}$", w, (f"${how}$.",) * 2, ("Тус тусад нь бодоход бүхэл тоо гарахгүй. Эхлээд нэгтгээрэй.", "Separately they are not whole numbers. Combine them first."), ch)
 
 
 @D.kind("figure", 2, [0, 1, 2])
@@ -393,14 +393,14 @@ def _(a, n, l, v):
 
 # ---------------------------------------------------------------- E
 E = Part("E", 2, ("Илтгэгч тэгшитгэл", "Exponential equations"),
-         ("Зэргийг ганцааранг нь үлдээгээд суурийг тааруулах эсвэл логарифм авна.", "Get the power alone, then match the bases or take a logarithm."),
+         ("Зэргийг ганцааранг нь үлдээгээд суурийг тааруулна, эсвэл логарифм авна.", "Get the power alone, then match the bases or take a logarithm."),
          ("Илтгэгч тэгшитгэлийг ижил суурь болон логарифмаар бодож, загварт хэрэглэх.", "Solve exponential equations with equal bases or logarithms and use them in models."),
          ("$b^x = c$ бол $x = \\log_b c$. Суурь ижил бол илтгэгчүүд тэнцүү.", "If $b^x = c$ then $x = \\log_b c$. With equal bases the exponents are equal."))
 
 
 @E.kind("direct", 1, [(3, 2, -1, 14, 5), (2, 3, 4, 18, 7), (4, 7, 3, 15, 3)])
 def _(k, b, c, d, v):
-    return P(f"${k} \\cdot {b}^x {sg(c)} = {d}$ тэгшитгэлийг бодоорой. Хариуг логарифмаар яг бичээрэй.", f"Solve ${k} \\cdot {b}^x {sg(c)} = {d}$. Write the exact answer as a logarithm.",
+    return P(f"${k} \\cdot {b}^x {sg(c)} = {d}$ тэгшитгэлийг бодоорой. Хариуны яг утгыг логарифмаар бичээрэй.", f"Solve ${k} \\cdot {b}^x {sg(c)} = {d}$. Write the exact answer as a logarithm.",
              f"$x = {L(b, v)}$", [(f"$x = {L(v, b)}$", "swap-base"), (f"$x = {rat(Q(v, b))}$", "divide"), (f"$x = {L(b, d - c)}$", "unfinished", (f"Логарифм авахын өмнө {W(k, 'dat')} хуваах үлджээ.", f"Divide by ${k}$ before taking the logarithm.")), (f"$x = {L(b, d)}$", "unfinished", ("Зэргийг ганцааранг нь үлдээгээгүй байна.", "The power is not alone yet."))],
              (f"${k} \\cdot {b}^x = {d-c}$, ${b}^x = {v}$, $x = {L(b, v)}$.",) * 2, (f"Эхлээд ${b}^x$-ийг ганцааранг нь үлдээгээрэй.", f"First get ${b}^x$ on its own."), [f"Eq({k}*{v} + ({c}), {d})"])
 
@@ -417,7 +417,7 @@ def _(i):
 
 @E.kind("figure", 2, [(2, 6), (3, 5), (4, 7)])
 def _(b, c):
-    return P(f"Зурагт $y = {b}^x$ функцийн график ба $y = {c}$ шулуун өгчээ. Тэдний огтлолцлын цэгийн $x$ координатыг логарифмаар яг бичээрэй.", f"The graph of $y = {b}^x$ and the line $y = {c}$ are shown. Write the exact $x$-coordinate of the point where they meet, as a logarithm.",
+    return P(f"Зурагт $y = {b}^x$ функцийн график ба $y = {c}$ шулуун өгчээ. Тэдний огтлолцлын цэгийн $x$ координатын яг утгыг логарифмаар бичээрэй.", f"The graph of $y = {b}^x$ and the line $y = {c}$ are shown. Write the exact $x$-coordinate of the point where they meet, as a logarithm.",
              f"${L(b, c)}$", [(f"${L(c, b)}$", "swap-base"), (m(Q(c, b)), "divide"), (f"${b}^{c}$", "swap-base", ("Энэ нь зэргийн утга. $x$ нь илтгэгч.", "That is the value of a power. $x$ is the exponent."))],
              (f"Огтлолцлын цэгт ${b}^x = {c}$, иймд $x = {L(b, c)}$.", f"Where they meet, ${b}^x = {c}$, so $x = {L(b, c)}$."),
              ("Огтлолцлын цэгт хоёр $y$ тэнцүү.", "At the point where they meet the two values of $y$ are equal."), [f"Eq({b}**(log({c})/log({b})), {c})"], fig=plane(x=(-3, 5), y=(-1, 9), paths=curve(lambda t: b ** t, (-3, 5), (-1, 9)), lines=[(0, c, None, True)]))
@@ -429,7 +429,7 @@ def _(i):
         ("2^x \\cdot 5^x = 1000", Q(3), "10^x = 1000,\\ x = 3", [("$100$", "divide"), (m(F(3, 2)), "arith", ("Илтгэгчүүдийг нэмжээ. Суурь өөр, илтгэгч ижил тул сууриудыг үржүүлнэ.", "The exponents were added. The exponents are equal, so multiply the bases.")), ("$2$", "off-one"), ("$4$", "off-one")], ["Eq(2**3*5**3, 1000)"]),
         ("4^x \\cdot 25^x = 10", Q(1, 2), "100^x = 10,\\ x = \\frac{1}{2}", [(m(F(1, 4)), "arith", ("Илтгэгчүүдийг нэмжээ. Суурь өөр, илтгэгч ижил тул сууриудыг үржүүлнэ.", "The exponents were added. The exponents are equal, so multiply the bases.")), ("$2$", "upside-down"), (m(F(1, 10)), "divide")], ["Eq(4**Rational(1,2)*25**Rational(1,2), 10)"]),
         ("\\frac{12^x}{3^x} = 32", Q(5, 2), "4^x = 32,\\ 2^{2x} = 2^5,\\ x = \\frac{5}{2}", [("$8$", "divide"), ("$5$", "unfinished", ("$32 = 2^5$, гэхдээ суурь нь $4$.", "$32 = 2^5$, but the base is $4$.")), (m(F(2, 5)), "upside-down")], ["Eq(4**Rational(5,2), 32)", "Eq(12/3, 4)"])][i]
-    return P(f"${e}$ тэгшитгэлийг бодоорой.", f"Solve ${e}$.", m(v), w, (f"${how}$.",) * 2, ("Илтгэгч ижил үед сууриудыг үржүүлэх эсвэл хувааж болно.", "When the exponents are equal, the bases can be multiplied or divided."), ch)
+    return P(f"${e}$ тэгшитгэлийг бодоорой.", f"Solve ${e}$.", m(v), w, (f"${how}$.",) * 2, ("Илтгэгч ижил үед сууриудыг үржүүлж эсвэл хувааж болно.", "When the exponents are equal, the bases can be multiplied or divided."), ch)
 
 
 @E.kind("recall", 3, [(2, 6, 8, (2, 4), (1, 2)), (3, 10, 9, (1, 9), (0, 2)), (2, 4, -32, (-4, 8), (None, 3))])
@@ -456,7 +456,7 @@ def _(a, z, b, wm, we, k, r, l):
     q = z // a
     v = k + Q(l)
     return P(f"Шилэн саванд ${a}$ бактери байв. Тоо нь цаг бүр {wm} дахин нэмэгдэнэ. Хэдэн цагийн дараа ${big(z)}$ болох вэ? ${L(b, r)} \\approx {l}$ гэж аваад хариуг аравны нэгийн нарийвчлалтай бичээрэй.", f"A jar holds ${a}$ bacteria. The number {we} every hour. After how many hours does it reach ${big(z)}$? Take ${L(b, r)} \\approx {l}$ and give one decimal place.",
-             f"${nd(v)}$", [(f"${l}$", "unfinished", (f"Энэ нь зөвхөн ${L(b, r)}$. ${b**k}$ гэсэн үржигдэхүүн үлджээ.", f"That is only ${L(b, r)}$. The factor ${b**k}$ is left out.")), (f"${nd(k*Q(l))}$", "product-law", ("Логарифмуудыг үржүүлжээ. Үржвэрийн логарифм нь нийлбэр.", "The logarithms were multiplied. The logarithm of a product is a sum.")), (m(Q(q, b)), "divide", ("Тогтмол хэмжээгээр биш, дахин өсөж байгаа тул хуваахгүй, логарифм авна.", "It grows by a factor, not by a fixed amount, so take a logarithm instead of dividing."))],
+             f"${nd(v)}$", [(f"${l}$", "unfinished", (f"Энэ нь зөвхөн ${L(b, r)}$. ${b**k}$ гэсэн үржигдэхүүн үлджээ.", f"That is only ${L(b, r)}$. The factor ${b**k}$ is left out.")), (f"${nd(k*Q(l))}$", "product-law", ("Логарифмуудыг үржүүлжээ. Үржвэрийн логарифм нь нийлбэр.", "The logarithms were multiplied. The logarithm of a product is a sum.")), (m(Q(q, b)), "divide", ("Тоо тогтмол хэмжээгээр биш, тогтмол харьцаагаар өсөж байна. Тиймээс хуваахгүй, логарифм авна.", "It grows by a factor, not by a fixed amount, so take a logarithm instead of dividing."))],
              (f"${b}^t = {F(big(z), a)} = {q}$, $t = {L(b, q)} = {L(b, b**k)} + {L(b, r)} \\approx {k} + {l} = {nd(v)}$.",) * 2, (f"${b}^t$ хэдтэй тэнцүү болохыг олоод логарифмыг нь задлаарай.", f"Find what ${b}^t$ equals and expand its logarithm."), [f"Eq(Rational({z},{a}), {b}**{k}*{r})", f"Abs({b}**Rational('{nd(v)}') - {q}) < {q}*Rational(1,10)"])
 
 
@@ -550,7 +550,7 @@ def _(b, x, y):
     n = b ** y
     a = n // x - x
     return P(f"$x = {x}$ нь ${L(b, 'x')} + {L(b, '(x + a)')} = {y}$ тэгшитгэлийн шийд бол $a$-г олоорой.", f"$x = {x}$ is a solution of ${L(b, 'x')} + {L(b, '(x + a)')} = {y}$. Find $a$.",
-             f"${a}$", [(f"${n//x}$", "unfinished", ("Энэ нь $x + a$-ийн утга.", "That is the value of $x + a$.")), (f"${n-2*x}$", "product-law"), (m(Q(b * y, x) - x), "multiply", (f"${b}^{y}$-ийн оронд ${b} \\cdot {y}$ авчээ.", f"${b} \\cdot {y}$ was used instead of ${b}^{y}$."))],
+             f"${a}$", [(f"${n//x}$", "unfinished", ("Энэ нь $x + a$ илэрхийллийн утга.", "That is the value of $x + a$.")), (f"${n-2*x}$", "product-law"), (m(Q(b * y, x) - x), "multiply", (f"${b}^{y}$-ийн оронд ${b} \\cdot {y}$ авчээ.", f"${b} \\cdot {y}$ was used instead of ${b}^{y}$."))],
              (f"${x}({x} + a) = {b}^{y} = {n}$, ${x} + a = {n//x}$, $a = {a}$.",) * 2, (f"Зүүн талыг хураагаад $x = {x}$ орлуулаарай.", f"Collect the left side and put in $x = {x}$."), [f"Eq({x}*({x}+{a}), {b}**{y})", f"{x}+{a} > 0"])
 
 
@@ -586,7 +586,7 @@ def _(p, k, s):
     v = Q(p) - s * d
     mn = ("нэмэгдвэл", "is multiplied by") if s > 0 else ("багасвал", "is divided by")
     return P(f"рН нэгээр буурахад уусмалын хүчиллэг $10$ дахин нэмэгддэг. Уусмалын рН ${p}$ байв. Хүчиллэг нь ${k}$ дахин {mn[0]} рН хэд болох вэ?", f"When the pH falls by one, the acidity of a solution becomes $10$ times as great. A solution has pH ${p}$. What does the pH become if the acidity {mn[1]} ${k}$?",
-             f"${nd(v)}$", [(f"${nd(Q(p) + s*d)}$", "sign", ("Чиглэлийг эсрэгээр авчээ. Хүчиллэг их байх тусам рН бага.", "The direction is wrong. The more acid a solution, the lower its pH.")), (f"${nd(Q(p) - s*(d+1))}$", "off-one", ("Нэг алхам илүү хийжээ. Хэдэн удаа $10$ дахин өөрчлөгдсөнийг тоолоорой.", "One step too many. Count how many factors of $10$ there are.")), (f"${nd(Q(p)*k) if s < 0 else nd(Q(p)/k)}$", "linear-scale", ("рН-ийг өөрийг нь үржүүлэх эсвэл хуваахгүй. Алхмын тоогоор өөрчилнө.", "Do not multiply or divide the pH itself. Change it by the number of steps."))],
+             f"${nd(v)}$", [(f"${nd(Q(p) + s*d)}$", "sign", ("Чиглэлийг эсрэгээр авчээ. Хүчиллэг их байх тусам рН бага.", "The direction is wrong. The more acid a solution, the lower its pH.")), (f"${nd(Q(p) - s*(d+1))}$", "off-one", ("Нэг алхам илүү хийжээ. Хэдэн удаа $10$ дахин өөрчлөгдсөнийг тоолоорой.", "One step too many. Count how many factors of $10$ there are.")), (f"${nd(Q(p)*k) if s < 0 else nd(Q(p)/k)}$", "linear-scale", ("рН-ийг өөрийг нь үржүүлэхгүй, хуваахгүй. Алхмын тоогоор өөрчилнө.", "Do not multiply or divide the pH itself. Change it by the number of steps."))],
              (f"${k} = 10^{d}$ тул рН {W(d, 'ins')} {'буурна' if s > 0 else 'нэмэгдэнэ'}: ${p} {'-' if s > 0 else '+'} {d} = {nd(v)}$.", f"${k} = 10^{d}$, so the pH {'falls' if s > 0 else 'rises'} by ${d}$: ${p} {'-' if s > 0 else '+'} {d} = {nd(v)}$."),
              (f"${k}$ нь $10$-ын хэддүгээр зэрэг вэ?".replace("$10$-ын", W(10, "gen")), f"Which power of $10$ is ${k}$?"), [f"Eq(10**{d}, {k})", f"Eq(Rational('{p}') - ({s})*{d}, {S(v)})"])
 
@@ -691,7 +691,7 @@ def _(b, x, y):
     y, ys = Q(y), rat(y)
     f = plane(x=(-1, 10), y=(-2, 4), paths=curve(lg(b), (0.03, 10), (-2, 4), 300) + [[(1, 0), (x, float(y)), (x, 0), (1, 0)]], points=[(1, 0, "A"), (x, float(y), "B"), (x, 0, "C")])
     return P(f"$A$ ба $B$ цэг $y = \\log_{b} x$ функцийн график дээр, $A$ ба $C$ цэг $x$ тэнхлэг дээр оршино. $BC$ нь $x$ тэнхлэгт перпендикуляр, $B$ цэгийн $x$ координат ${x}$. $ABC$ гурвалжны талбайг олоорой.", f"$A$ and $B$ are on the graph of $y = \\log_{b} x$, and $A$ and $C$ are on the $x$-axis. $BC$ is perpendicular to the $x$-axis, and the $x$-coordinate of $B$ is ${x}$. Find the area of triangle $ABC$.",
-             m(s), [(m(2 * s), "arith", ("Гурвалжны талбайд хагасыг нь авна.", "For a triangle take half.")), (m(Q(x * y, 2)), "arith", ("$A$ цэг координатын эх биш: $\\log_b 1 = 0$ тул $A(1,\\ 0)$.", "$A$ is not the origin: $\\log_b 1 = 0$, so it is $A(1,\\ 0)$.")), (m(Q((x - 1) * x, 2)), "unfinished", ("$BC$-ийн урт $B$ цэгийн $x$ биш, логарифм нь.", "The length of $BC$ is the logarithm, not the $x$ of $B$."))],
+             m(s), [(m(2 * s), "arith", ("Гурвалжны талбайд хагасыг нь авна.", "For a triangle take half.")), (m(Q(x * y, 2)), "arith", ("$A$ цэг координатын эх биш: $\\log_b 1 = 0$ тул $A(1,\\ 0)$.", "$A$ is not the origin: $\\log_b 1 = 0$, so it is $A(1,\\ 0)$.")), (m(Q((x - 1) * x, 2)), "unfinished", ("$BC$-гийн урт $B$ цэгийн $x$ биш, логарифм нь.", "The length of $BC$ is the logarithm, not the $x$ of $B$."))],
              (f"$A(1,\\ 0)$, $AC = {x} - 1 = {x-1}$, $BC = \\log_{b} {x} = {ys}$. Талбай нь $\\frac{{1}}{{2}} \\cdot {x-1} \\cdot {ys} = {rat(s)}$.", f"$A(1,\\ 0)$, $AC = {x} - 1 = {x-1}$, $BC = \\log_{b} {x} = {ys}$. The area is $\\frac{{1}}{{2}} \\cdot {x-1} \\cdot {ys} = {rat(s)}$."),
              ("$A$ ба $B$ цэгийн координатыг логарифмаар олоорой.", "Find the coordinates of $A$ and $B$ from the logarithm."), [f"Eq({b}**{S(y)}, {x})", f"Eq(({x}-1)*{S(y)}/2, {S(s)})"], fig=f)
 
