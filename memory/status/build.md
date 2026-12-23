@@ -14,6 +14,16 @@ touching any of those; it is not summarised here.
 
 ---
 
+## 2026-12-23 10:58 UTC — mode: content
+**Did:**
+- Khas confirmed the bank PDF design: the 100-problem Grade 8 sheet (lettered parts, blue headings). Treat that layout as settled.
+- 40-problem sheets of one topic had dropped the part headings; they keep them now (`MIN_PART` 4 in `lib/pdf/sheet.ts`). Sheets tighten slightly when that saves a page.
+- One linear functions problem printed only "?" in Mongolian; fixed, and the generator and `verify:bank` now fail on a missing question.
+- Gates: vitest 1416/1416, tsc, build, verify:bank. Sheets rendered and viewed.
+**Landed where:** branch `claude/grade-6-math-verify-xe1tak` (9b07c0c). NOT deployed. No migration.
+**Blocked on:** Khas: the deploy word, and approval of the new Mongolian.
+**Others should know:** nothing new.
+
 ## 2026-12-23 07:34 UTC — mode: content
 **Did:**
 - Grade 8 problem bank: the six remaining units rewritten by kind (real numbers, exponents, roots, linear functions, systems, scatter plots). 322 kinds, three number sets each, 966 problems, MN and EN. A sheet shows every kind once before repeating one.
