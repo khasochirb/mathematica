@@ -14,6 +14,18 @@ touching any of those; it is not summarised here.
 
 ---
 
+## 2026-12-23 03:05 — mode: ship
+
+**Did:**
+- Practice PDF generator (hub, subject, unit, mixed pages): topics, mix or exam; 1-6 different PDFs; 10-30 problems; MN or EN. No problem repeats within a set.
+- On-screen mixed practice at `/math/problem-bank/<subject>/mixed` (nested, no new top-level route), regenerate button on each problem.
+- New worksheet design; geometry labels no longer sit on lines (shared diagram component, so lessons change too).
+- «Үгэн бодлого» is now «өгүүлбэртэй бодлого» everywhere, enforced by `mn_terms.py` (a small content fix Khas ordered, carried in this ship session). Stars removed from the Grade 8 sample pack (v2).
+**Checked:** tsc, vitest 1275/1275, verify:bank, verify:genmath, build; signed-in walk on a production build against a local stand-in for auth. Real Supabase sign-in not exercised. `verify:mn-terms` still fails on the older «хэв маяг» hits only.
+**Landed where:** branch `claude/grade-6-math-verify-xe1tak` at `f561121`. Not merged, not deployed. No migration.
+**Blocked on:** Khas: read the new Mongolian UI/PDF wording, then the deploy word.
+**Others should know:** PDF limit is 40 per account per hour (was 20). `/api/pdf` source kind `bank` is replaced by `set` (docs/pdf-export.md).
+
 ## 2026-12-23 02:26 — mode: content
 **Did:** Built the sample topic pack the owner asked for ("Build Grade 8 sample"): `topic-packs/G8-ALG-04/`, Grade 8 linear equations in Mongolian. Seven PDFs: topic sheet, practice set (26), quiz (12), problem bank (97), and worked solutions for the last three. Rebuild steps are in `topic-packs/README.md`.
 - An independent solver without the key matched every answer (97 bank, 26 practice, 12 quiz, 10 pre-check).
