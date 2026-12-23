@@ -45,7 +45,7 @@ WHY.update({
     "not-updated": ("Эхний бөмбөгийг авсны дараа уутанд үлдсэн тоо өөрчлөгдөнө.", "After the first draw the numbers in the bag change."),
     "wrong-operation": ("Буруу үйлдэл хийжээ. Бутархай ямар тооны хэсгийг заасныг хараарай.", "The wrong operation was used. See what the fraction is a part of."),
     "arith": ("Тооцоонд алдаа гарсан байна.", "There is a slip in the calculation."),
-    "expect-exact": ("Магадлал амлалт биш. Цөөн туршилтад үр дүн их хэлбэлзэнэ.", "Probability is not a promise. With few trials results swing a lot."),
+    "expect-exact": ("Цөөн туршилтад үр дүн их хэлбэлзэнэ. Тиймээс үндэслэл сул.", "With few trials results swing a lot, so the evidence is weak."),
     "overlap": ("Хоёр нөхцөлийг зэрэг хангах үр дүнг хоёр удаа тоолжээ.", "Outcomes that satisfy both conditions were counted twice."),
     "wrong-reason": ("Энэ шалтгаан буруу.", "This reason is not right."),
 })
@@ -164,7 +164,7 @@ def _(labs, c, ok):
              ("Нийт хэсэг ба таатай хэсгийг тус тусад нь тоолоорой.", "Count all the sectors, then the favourable ones."), [eq(f"({'+'.join(str(int(ok(v))) for v in labs)})/{n}", Q(k, n))], fig=spinner(labs))
 
 
-@A.kind("recall", 2, [(("$6$-гийн хуваагч", "a divisor of $6$"), (1, 2, 3, 6)), (("анхны тоо", "a prime number"), (2, 3, 5)), (("$3$-д хуваагддаг тоо", "a multiple of $3$"), (3, 6))])
+@A.kind("recall", 2, [(("$6$-гийн хуваагч", "a divisor of $6$"), (1, 2, 3, 6)), (("анхны тоо", "a prime number"), (2, 3, 5)), (("$3$-т хуваагддаг тоо", "a multiple of $3$"), (3, 6))])
 def _(c, good):
     k = len(good)
     tests = {4: "6 % v == 0", 3: "v in (2, 3, 5)", 2: "v % 3 == 0"}
@@ -198,16 +198,16 @@ def _(n, a, b, mode):
     else:
         st = (f"Уутанд ${n}$ бөмбөг бий. Улаан бөмбөг гарах магадлал ${f}$. " + ("Улаан биш хэдэн бөмбөг байна вэ?" if mode else "Хэдэн улаан бөмбөг байна вэ?"), f"A bag holds ${n}$ balls. The probability of taking a red ball is ${f}$. " + ("How many balls are not red?" if mode else "How many red balls are there?"))
         ans = n - r if mode else r
-        bad = ws((n - ans, "complement-given", ("Энэ нь бусад бөмбөгийн тоо.", "That is the number of the other balls.")), (n // b, "one-of-all", (f"Бөмбөгийг ${b}$ тэнцүү хэсэгт хуваахад гарах нэг хэсэг.", f"That is one of ${b}$ equal parts of the balls.")), (a, "arith", ("Хүртвэр нь бөмбөгийн тоо биш.", "The numerator is not the number of balls.")), (n - b, "wrong-operation"))
+        bad = ws((n - ans, "complement-given", ("Энэ нь улаан бөмбөгийн тоо. Улаан биш бөмбөгийг асуусан.", "That is the number of red balls. The question asks for the balls that are not red.") if mode else ("Энэ нь бусад бөмбөгийн тоо.", "That is the number of the other balls.")), (n // b, "one-of-all", (f"Бөмбөгийг ${b}$ тэнцүү хэсэгт хуваахад гарах нэг хэсэг.", f"That is one of ${b}$ equal parts of the balls.")), (a, "arith", ("Хүртвэр нь бөмбөгийн тоо биш.", "The numerator is not the number of balls.")), (n - b, "wrong-operation"))
         why = f"${n} \\cdot {f} = {r}$" + (f", ${n} - {r} = {n - r}$." if mode else ".")
     return P(*st, m(ans), bad, (why,) * 2, ("Улаан бөмбөгийн тоог нийт тоонд хуваахад өгсөн бутархай гарна.", "Red balls divided by all balls gives the fraction."), [eq(f"{r}/{n}", Q(a, b)), eq(f"{n}-{r}" if mode == 1 else (n if mode == 2 else r), ans)])
 
 
 @A.kind("figure", 2, [("cards", 3, (0.3, 0.5, 0.7, 0.8)), ("coin", 5, (0.2, 0.4, 0.5, 1)), ("sure", 10, (0, 0.1, 0.9, 1))])
 def _(ev, k, xs):
-    t = {"cards": ("$1$-ээс $10$ хүртэл дугаарласан $10$ картаас нэгийг авахад $7$-оос их тоо гарах", "taking a number greater than $7$ from $10$ cards numbered $1$ to $10$"),
+    t = {"cards": ("$1$-ээс $10$ хүртэл дугаарласан $10$ картаас нэгийг авахад $7$-гоос их тоо гарах", "taking a number greater than $7$ from $10$ cards numbered $1$ to $10$"),
          "coin": ("Зоос шидэхэд сүлдтэй тал буух", "getting heads when a coin is tossed"),
-         "sure": ("$10$ улаан бөмбөгтэй уутнаас улаан бөмбөг гарах", "taking a red ball from a bag that holds $10$ red balls only")}[ev]
+         "sure": ("Зөвхөн $10$ улаан бөмбөгтэй уутнаас улаан бөмбөг гарах", "taking a red ball from a bag that holds $10$ red balls only")}[ev]
     v = Q(k, 10)
     i = [Q(str(x)) for x in xs].index(v)
     L = "ABCD"
@@ -240,7 +240,7 @@ def _(xs, i, v):
 
 # ---------------------------------------------------------------- B
 B = Part("B", 1, ("Гүйцээлт ба нийцгүй үзэгдэл", "Complements and events that cannot happen together"),
-         ("Үзэгдэл болох ба болохгүй байх магадлалын нийлбэр $1$.", "An event and its complement have probabilities that add up to $1$."),
+         ("Үзэгдлийн гүйцээлтийг эсрэг үзэгдэл ч гэнэ. Үзэгдэл ба түүний гүйцээлтийн магадлалын нийлбэр $1$.", "The complement of an event is also called the opposite event. An event and its complement have probabilities that add up to $1$."),
          ("Гүйцээлтийн магадлал олох, нийцгүй үзэгдлийн магадлалыг нэмэх.", "Find the probability of a complement and add the probabilities of events that cannot happen together."),
          ("Болохгүй байх магадлалыг олохдоо $1$-ээс хасна.", "To find the probability that something does not happen, subtract from $1$."))
 
@@ -262,7 +262,7 @@ def _(t, p, a, i):
 def _(i):
     st = [("Шоо шидэв. «$4$-өөс их тоо буух» үзэгдлийн гүйцээлтэд ямар тоонууд орох вэ?", "A die is rolled. Which numbers belong to the complement of “a number greater than $4$”?"),
           ("$1$-ээс $8$ хүртэл дугаарласан картаас нэгийг авна. «Тэгш тоо гарах» үзэгдлийн гүйцээлтэд ямар тоонууд орох вэ?", "One card is taken from cards numbered $1$ to $8$. Which numbers belong to the complement of “an even number”?"),
-          ("$1$-ээс $9$ хүртэл дугаарласан картаас нэгийг авна. «$3$-д хуваагддаг тоо гарах» үзэгдлийн гүйцээлтэд ямар тоонууд орох вэ?", "One card is taken from cards numbered $1$ to $9$. Which numbers belong to the complement of “a multiple of $3$”?")][i]
+          ("$1$-ээс $9$ хүртэл дугаарласан картаас нэгийг авна. «$3$-т хуваагддаг тоо гарах» үзэгдлийн гүйцээлтэд ямар тоонууд орох вэ?", "One card is taken from cards numbered $1$ to $9$. Which numbers belong to the complement of “a multiple of $3$”?")][i]
     n, ok = [(6, lambda v: v > 4), (8, lambda v: v % 2 == 0), (9, lambda v: v % 3 == 0)][i]
     yes, no = [v for v in range(1, n + 1) if ok(v)], [v for v in range(1, n + 1) if not ok(v)]
     j = lambda xs: "$" + ",\\ ".join(map(str, xs)) + "$"
@@ -381,7 +381,7 @@ def _(ds, k):
     w = {2: ("хоёр", "two"), 3: ("гурван", "three")}[k]
     steps = " \\cdot ".join(str(L - i) for i in range(k))
     return P(f"{lst(ds)} цифрүүдээр {w[0]} оронтой тоо бичнэ. Нэг цифрийг хоёр удаа ашиглахгүй. Хэдэн өөр тоо бичиж болох вэ?", f"Write a {w[1]}-digit number with the digits {lst(ds)}. No digit is used twice. How many different numbers can be made?",
-             f"${n}$", [(f"${L ** k}$", "not-updated", ("Ашигласан цифрийг дахин тоолжээ.", "A digit that was already used was counted again.")), (f"${sum(L - i for i in range(k))}$", "added-stages"), (f"${n // 2}$", "order-ignored", ("Цифрийн байрыг солиход өөр тоо гарна.", "Swapping digits makes a different number.")), (f"${L}$", "one-stage"), (f"${n + L}$", "arith")],
+             f"${n}$", [(f"${L ** k}$", "not-updated", ("Ашигласан цифрийг дахин тоолжээ.", "A digit that was already used was counted again.")), (f"${sum(L - i for i in range(k))}$", "added-stages"), (f"${n // 2}$", "order-ignored", ("Гурав дахь цифрийн сонголтыг тооцоогүй байна.", "The choice of the third digit was left out.") if k == 3 else ("Цифрийн байрыг солиход өөр тоо гарна.", "Swapping digits makes a different number.")), (f"${L}$", "one-stage"), (f"${n + L}$", "arith")],
              (f"Эхний цифрийг ${L}$ янзаар сонгоно. Дараагийнх бүрд сонголт нэгээр цөөрнө: ${steps} = {n}$.", f"There are ${L}$ choices for the first digit and one fewer each time: ${steps} = {n}$."),
              ("Эхний цифрийг сонгосны дараа хэдэн цифр үлдэх вэ?", "How many digits are left after the first choice?"), [eq(steps.replace(" \\cdot ", "*"), n)])
 
@@ -410,7 +410,7 @@ def _(xs, ys, w):
     k = sum(test(x * y) for x in xs for y in ys)
     s = sum(test(x * y) for x in xs for y in ys[:-1])
     T = table(["$\\times$", *[f"${x}$" for x in xs]], [[f"${y}$", *[f"${x * y}$" if y != ys[-1] else "?" for x in xs]] for y in ys])
-    return P(f"Тэнцүү хэсгүүдтэй хоёр эргэгчийг эргүүлж, гарсан тоонуудыг үржүүлнэ. Хүснэгтийн сүүлийн мөрийг нөхөөд, үржвэр {cond[0]} байх магадлалыг олоорой.{T}", f"Two spinners with equal sectors are spun and the numbers are multiplied. Fill in the last row and find the probability that the product is {cond[1]}.{T}",
+    return P(f"Тэнцүү хэсгүүдтэй хоёр эргэгчийг эргүүлж, гарсан тоонуудыг үржүүлнэ. Хүснэгтийн сүүлийн мөрийг бөглөөгүй байна. Үржвэр {cond[0]} байх магадлал хэд вэ?{T}", f"Two spinners with equal sectors are spun and the numbers are multiplied. The last row of the table is not filled in. What is the probability that the product is {cond[1]}?{T}",
              m(Q(k, n)), ws((Q(s, n), "miscount", ("Сүүлийн мөрийг тоолоогүй байна.", "The last row was not counted.")), (Q(n - k, n), "complement-given"), (Q(k, n - k), "part-to-part"), (Q(k + 1, n), "miscount")),
              (f"Сүүлийн мөр: {lst([x * ys[-1] for x in xs])}. ${n}$ үржвэрийн ${k}$ нь таатай: ${k} \\div {n} = {rat(Q(k, n))}$.", f"The last row is {lst([x * ys[-1] for x in xs])}. ${k}$ of the ${n}$ products are favourable: ${k} \\div {n} = {rat(Q(k, n))}$."),
              ("Хүснэгтэд нийт хэдэн үржвэр байна вэ?", "How many products are there in the table?"), [eq(f"({'+'.join(str(int(test(x * y))) for x in xs for y in ys)})/({len(xs)}*{len(ys)})", Q(k, n))])
@@ -422,7 +422,7 @@ def _(c, least):
     k = sum((t.count("A") >= c) if least else (t.count("A") == c) for t in outs)
     q = ("дор хаяж нэг удаа", "at least once") if least else {2: ("яг хоёр удаа", "exactly twice"), 3: ("гурван удаа", "all three times")}[c]
     return P(f"Эргэгч $A$, $B$ гэсэн хоёр тэнцүү хэсэгтэй. Гурван удаа эргүүлэхэд гарах бүх үр дүнг схемд үзүүлэв. $A$ {q[0]} гарах магадлал хэд вэ?", f"A spinner has two equal sectors, $A$ and $B$. The tree shows every outcome of three spins. What is the probability of getting $A$ {q[1]}?",
-             m(Q(k, 8)), ws((Q(1, 4), "not-equally-likely", ("$A$ гарах тоогоор ялгасан дөрвөн тохиолдол адил боломжтой биш.", "The four possible numbers of $A$ are not equally likely.")), (Q(k, 6), "added-stages", ("Нийт үр дүн $2 + 2 + 2$ биш, $2 \\cdot 2 \\cdot 2$.", "There are $2 \\cdot 2 \\cdot 2$ outcomes, not $2 + 2 + 2$.")), (Q(8 - k, 8), "complement-given"), (Q(1, 2), "one-stage")),
+             m(Q(k, 8)), ws((Q(3, 4) if least else Q(1, 4), "not-equally-likely", ("$A$ гарах тоогоор ялгасан дөрвөн тохиолдол адил боломжтой биш.", "The four possible numbers of $A$ are not equally likely.")), (Q(k, 6), "added-stages", ("Нийт үр дүн $2 + 2 + 2$ биш, $2 \\cdot 2 \\cdot 2$.", "There are $2 \\cdot 2 \\cdot 2$ outcomes, not $2 + 2 + 2$.")), (Q(8 - k, 8), "complement-given"), (Q(1, 2), "one-stage")),
              (f"Нийт $2 \\cdot 2 \\cdot 2 = 8$ замын ${k}$ нь таатай. Магадлал нь ${rat(Q(k, 8))}$.", f"There are $2 \\cdot 2 \\cdot 2 = 8$ paths and ${k}$ of them fit. The probability is ${rat(Q(k, 8))}$."),
              ("Зүүн талаас төгсгөл хүртэлх зам бүрийг уншаарай.", "Read each path from the left to an end."), [eq(f"({'+'.join(str(int((t.count('A') >= c) if least else (t.count('A') == c))) for t in outs)})/2**3", Q(k, 8))],
              fig=tree([[("A", ""), ("B", "")]] * 3, height=210))
@@ -447,10 +447,10 @@ def _(n):
     t = n * (n - 1) // 2
     k = n - 1
     lm, le = ", ".join(a for a, _ in N), ", ".join(b for _, b in N[:-1]) + " and " + N[-1][1]
-    return P(f"{lm} нарын дундаас хоёр хүнийг сугалаагаар жижүүр болгоно. Боломжит бүх хосыг бичиж, Бат жижүүр болох магадлалыг олоорой.", f"Two of {le} are chosen by lot to be on duty. List all the possible pairs and find the probability that Bat is chosen.",
-             m(Q(k, t)), ws((Q(1, n), "one-stage", ("Нэг биш, хоёр хүн сонгож байна.", "Two people are chosen, not one.")), (Q(1, t), "one-of-all"), (Q(t - k, t), "complement-given"), (Q(k, n * n), "order-ignored", ("Ижил хосыг давхар тоолжээ.", "Pairs were counted more than once.")), (Q(k, t + 1), "miscount")),
+    return P(f"{lm} нарын дундаас хоёр хүнийг сугалаагаар жижүүр болгоно. Бат жижүүр болох магадлал хэд вэ?", f"Two of {le} are chosen by lot to be on duty. What is the probability that Bat is chosen?",
+             m(Q(k, t)), ws((Q(1, n), "one-stage", ("Нэг биш, хоёр хүн сонгож байна.", "Two people are chosen, not one.")), (Q(1, t), "one-of-all"), (Q(t - k, t), "complement-given"), (Q(k, n * n), "order-ignored", ("Нэг хүн өөртэйгөө хос болохгүй. Боломжит хосуудыг бичээд дахин тоолоорой.", "Nobody makes a pair with himself or herself. List the possible pairs and count again.")), (Q(k, t + 1), "miscount")),
              (f"Нийт ${t}$ хос гарна. Баттай хос ${k}$. Магадлал нь ${rat(Q(k, t))}$.", f"There are ${t}$ pairs. Bat is in ${k}$ of them. The probability is ${rat(Q(k, t))}$."),
-             ("Хосод хүмүүсийн дараалал хамаагүй.", "The order of the two people in a pair does not matter."), [eq(f"{k}/({'+'.join(str(i) for i in range(1, n))})", Q(k, t))])
+             ("Боломжит бүх хосыг бичээрэй. Хосод хүмүүсийн дараалал хамаагүй.", "List all the possible pairs. The order of the two people in a pair does not matter."), [eq(f"{k}/({'+'.join(str(i) for i in range(1, n))})", Q(k, t))])
 
 
 @D.kind("reverse", 3, [(16,), (10,), (24,)])
@@ -473,7 +473,7 @@ E = Part("E", 2, ("Нийлмэл үзэгдэл", "Compound events"),
 def _(p):
     a = p * p // 100
     return P(f"Сурын харваачийн сум байг онох магадлал ${p}\\%$. Харвалтууд бие биеэсээ хамаарахгүй. Хоёр сум хоёулаа онох магадлал хэдэн хувь вэ?", f"An archer hits the target with probability ${p}\\%$, and the shots are independent. What is the probability, in percent, that two shots both hit?",
-             f"${a}\\%$", [(f"${p}\\%$", "one-stage"), (f"${2 * p - 100}\\%$", "added-stages"), (f"${p // 2}\\%$", "wrong-operation", ("Хагаслах биш, өөрөөр нь үржүүлнэ.", "Do not halve. Multiply it by itself.")), (f"${100 - a}\\%$", "complement-given")],
+             f"${a}\\%$", [(f"${p}\\%$", "one-stage"), (f"${2 * p - 100}\\%$", "added-stages", ("Алдах хувийг $100\\%$-иас хоёр удаа хасжээ. Онох магадлалуудыг үржүүлэх хэрэгтэй.", "The percent of misses was subtracted from $100\\%$ twice. Multiply the probabilities of a hit.")), (f"${p // 2}\\%$", "wrong-operation", ("Хагаслах биш, өөрөөр нь үржүүлнэ.", "Do not halve. Multiply it by itself.")), (f"${100 - a}\\%$", "complement-given")],
              (f"${p / 100:g} \\cdot {p / 100:g} = {a / 100:g} = {a}\\%$.",) * 2, ("Хувийг аравтын бутархай болгоорой.", "Turn the percent into a decimal."), [eq(f"({p}/100)**2", Q(a, 100))])
 
 
@@ -501,7 +501,7 @@ def _(r, b):
     n = r + b
     v = Q(r * (r - 1), n * (n - 1))
     return P(f"Уутанд ${r}$ улаан, ${b}$ цагаан бөмбөг бий. Хоёр бөмбөгийг дараалан авч, буцааж хийхгүй. Хоёулаа улаан байх магадлал хэд вэ?", f"A bag holds ${r}$ red and ${b}$ white balls. Two balls are taken one after the other and not put back. What is the probability that both are red?",
-             m(v), ws((Q(r * r, n * n), "not-updated"), (Q(r, n) + Q(r - 1, n - 1), "added-stages") if Q(r, n) + Q(r - 1, n - 1) <= 1 else (Q(r, n), "one-stage"), (Q(2, n), "one-of-all"), (Q(r * (r - 1), n * n), "not-updated", ("Нийт бөмбөгийн тоо ч бас нэгээр цөөрнө.", "The number of all balls also goes down by one."))),
+             m(v), ws((Q(r * r, n * n), "not-updated"), (Q(r, n) + Q(r - 1, n - 1), "added-stages") if Q(r, n) + Q(r - 1, n - 1) <= 1 else (Q(r, n), "one-stage"), (Q(2, n), "one-of-all", ("Авсан бөмбөгийн тоог нийт тоонд хуваажээ. Хоёр алхмын магадлалыг үржүүлээрэй.", "The number of balls taken was divided by the total. Multiply the probabilities of the two steps.")), (Q(r * (r - 1), n * n), "not-updated", ("Нийт бөмбөгийн тоо ч бас нэгээр цөөрнө.", "The number of all balls also goes down by one."))),
              (f"$\\frac{{{r}}}{{{n}}} \\cdot \\frac{{{r - 1}}}{{{n - 1}}} = {rat(v)}$.",) * 2, ("Эхний улаан бөмбөгийг авсны дараа хэдэн улаан, нийт хэдэн бөмбөг үлдэх вэ?", "After the first red ball, how many red balls and how many balls are left?"), [eq(f"({r}/{n})*({r - 1}/{n - 1})", v)])
 
 
@@ -519,7 +519,7 @@ def _(a, b):
     p, q = Q(*a), Q(*b)
     v = (1 - p) * q
     f = lambda x: f"{x.p}/{x.q}"
-    return P("Модны схемд хоёр хараат бус алхмын магадлалыг бичжээ. Асуултын тэмдэгтэй магадлалыг олоод, эхлээд $B$, дараа нь $K$ гарах магадлалыг олоорой.", "The tree shows the probabilities of two independent steps. Find the missing one, then find the probability of $B$ followed by $K$.",
+    return P("Модны схемд хоёр хараат бус алхмын магадлалыг бичжээ. Нэг магадлалын оронд асуултын тэмдэг байна. Эхлээд $B$, дараа нь $K$ гарах магадлал хэд вэ?", "The tree shows the probabilities of two independent steps. One of them is replaced by a question mark. What is the probability of $B$ followed by $K$?",
              m(v), ws((p * q, "other-event", ("Энэ нь $A$, дараа нь $K$ гарах магадлал.", "That is the probability of $A$ followed by $K$.")), (1 - p, "one-stage", ("Энэ нь зөвхөн $B$ гарах магадлал.", "That is only the probability of $B$.")), ((1 - p) * (1 - q), "other-event"), (Q(1, 4), "not-equally-likely")),
              (f"$P(B) = 1 - {rat(p)} = {rat(1 - p)}$. ${rat(1 - p)} \\cdot {rat(q)} = {rat(v)}$.",) * 2, ("Нэг цэгээс салсан салааны магадлалын нийлбэр $1$.", "Branches from one point add up to $1$."), [eq(f"(1 - {p})*({q})", v)],
              fig=tree([[("A", f(p)), ("B", "?")], [("K", f(q)), ("L", f(1 - q))]], height=230, dx=7, gap=3.4))
@@ -570,12 +570,12 @@ def _(w, n, k):
           "die": (f"Шоог ${n}$ удаа шидэхэд ${k}$ удаа $6$ буув.", f"A die was rolled ${n}$ times and showed $6$ on ${k}$ of them."),
           "spin": (f"Тэнцүү $5$ хэсгийн нэг нь улаан эргэгчийг ${n}$ удаа эргүүлэхэд ${k}$ удаа улаан гарав.", f"A spinner has $5$ equal sectors and one is red. In ${n}$ spins it stopped on red ${k}$ times.")}[w]
     return P(st[0] + " Энэ тоо онолын магадлалаар бодсон тооноос хэдээр зөрж байна вэ?", st[1] + " By how much does this differ from the number expected from the theoretical probability?",
-             m(d), ws((e, "one-stage", ("Энэ нь хүлээгдэх тоо. Зөрүүг олоорой.", "That is the expected number. Find the difference.")), (n - k, "complement-given", ("Энэ нь бусад үр дүнгийн тоо.", "That is how many times it did not happen.")), (n - k - e if n - k != 2 * e else e + 1, "arith"), (k + e, "arith"), (abs(n - 2 * k), "part-to-part", ("Болсон ба болоогүй тоог жишжээ.", "This compares how often it happened with how often it did not."))),
+             m(d), ws((e, "one-stage", ("Энэ нь хүлээгдэх тоо. Зөрүүг олоорой.", "That is the expected number. Find the difference.")), (n - k, "complement-given", ("Энэ нь бусад үр дүнгийн тоо.", "That is how many times it did not happen.")), (n - k - e if n - k != 2 * e else e + 1, "arith", *([("Хэдээр зөрж байгааг эерэг тоогоор бичнэ. Их тооноос багыг нь хасаарай.", "Write the difference as a positive number. Subtract the smaller number from the greater.")] if n - k < e else [])), (k + e, "arith"), (abs(n - 2 * k), "part-to-part", ("Болсон ба болоогүй тоог жишжээ.", "This compares how often it happened with how often it did not."))),
              (f"Хүлээгдэх тоо ${rat(p)} \\cdot {n} = {e}$. Зөрүү ${max(k, e)} - {min(k, e)} = {d}$.", f"The expected number is ${rat(p)} \\cdot {n} = {e}$. The difference is ${max(k, e)} - {min(k, e)} = {d}$."),
              ("Онолын магадлалыг туршилтын тоогоор үржүүлээрэй.", "Multiply the theoretical probability by the number of trials."), [eq(f"Abs({k} - {n}*{p})", d)])
 
 
-@G_.kind("figure", 2, [([9, 7, 5, 6, 6, 6, 6, 6, 6, 6], 6), ([0, 5, 4, 3, 3, 3, 3, 3, 3, 3], 3), ([10, 6, 7, 7, 7, 7, 7, 7, 7, 7], 7)])
+@G_.kind("figure", 2, [([9, 7, 5, 6, 6, 6, 6, 6, 6, 6], 6), ([1, 2, 3, 3, 3, 3, 3, 3, 3, 3], 3), ([10, 6, 7, 7, 7, 7, 7, 7, 7, 7], 7)])
 def _(f, v):
     heads = [a * (i + 1) for i, a in enumerate(f)]  # the counts behind the curve must be possible
     assert all(0 <= b - a <= 10 for a, b in zip(heads, heads[1:]))
@@ -598,7 +598,7 @@ def _(a, b, k):
              (f"$\\frac{{{a}}}{{{b}}} \\cdot n = {k}$, $n = {k} \\cdot {b} \\div {a} = {n}$.",) * 2, ("Тоглолтын тоог $n$ гэж тэмдэглээд тэгшитгэл бичээрэй.", "Call the number of games $n$ and write an equation."), [eq(f"{a}/{b}*{n}", k)])
 
 
-@G_.kind("modelling", 3, [(400, 1000, 10, 5000), (300, 2000, 15, 10000), (250, 1000, 25, 8000)])
+@G_.kind("modelling", 3, [(400, 1000, 10, 6000), (300, 2000, 15, 10000), (250, 1000, 25, 8000)])
 def _(n, c, d, z):
     w = n // d
     v = n * c - w * z
@@ -614,8 +614,8 @@ def _(a, k, b):
     kk = k * b // a
     return P(f"Сараа зоосыг ${a}$ удаа шидэхэд ${k}$ удаа, Тэмүүлэн өөр зоосыг ${b}$ удаа шидэхэд ${kk}$ удаа сүлдтэй тал буув. Хэний зоос гажигтай гэж дүгнэх үндэслэл илүү хүчтэй вэ? Яагаад?", f"Saraa tossed a coin ${a}$ times and got ${k}$ heads. Temuulen tossed another coin ${b}$ times and got ${kk}$ heads. For whose coin is there stronger evidence that it is unfair? Why?",
              ("Тэмүүлэнгийнх, туршилтын тоо олон", "Temuulen's, there are many more tosses"),
-             [(("Сараагийнх, туршилтын тоо цөөн", "Saraa's, there are fewer tosses"), "expect-exact"), (("адилхан, харьцангуй давтамж нь тэнцүү", "the same, the relative frequencies are equal"), "expect-exact", ("Давтамж тэнцүү ч цөөн шидэлтэд ийм зөрүү амархан гардаг.", "The frequencies are equal, but such a gap is common in few tosses.")), (("аль нь ч биш, зоос үргэлж шударга", "neither, coins are always fair"), "wrong-reason")],
-             (f"Хоёулангийнх нь давтамж ${rat(Q(k, a))}$. ${a}$ шидэлтэд ийм зөрүү санамсаргүй гарч болно. ${b}$ шидэлтэд давтамж ${rat(Q(1, 2))}$ орчимд байх ёстой.", f"Both relative frequencies are ${rat(Q(k, a))}$. In ${a}$ tosses such a gap can come by chance. In ${b}$ tosses the frequency of a fair coin should be near ${rat(Q(1, 2))}$."),
+             [(("Сараагийнх, туршилтын тоо цөөн", "Saraa's, there are fewer tosses"), "expect-exact"), (("адилхан, харьцангуй давтамж нь тэнцүү", "the same, the relative frequencies are equal"), "expect-exact", ("Давтамж тэнцүү ч цөөн шидэлтэд ийм зөрүү амархан гардаг.", "The frequencies are equal, but such a gap is common in few tosses.")), (("аль нь ч биш, зоос үргэлж шударга", "neither, coins are always fair"), "wrong-reason", ("Зоос гажигтай байж болно. Давтамжийг $\\frac{1}{2}$-тэй харьцуулаарай.", "A coin can be unfair. Compare the frequency with $\\frac{1}{2}$."))],
+             (f"Хоёулангийнх нь давтамж ${rat(Q(k, a))}$. ${a}$ шидэлтэд ийм зөрүү санамсаргүй гарч болно. ${b}$ шидэлтэд шударга зоосны давтамж ${rat(Q(1, 2))}$ орчимд байх ёстой.", f"Both relative frequencies are ${rat(Q(k, a))}$. In ${a}$ tosses such a gap can come by chance. In ${b}$ tosses the frequency of a fair coin should be near ${rat(Q(1, 2))}$."),
              ("Туршилт олшрох тусам харьцангуй давтамж яах ёстой вэ?", "What should happen to the relative frequency as trials increase?"), [eq(f"{k}/{a}", f"{kk}/{b}"), f"{b} > {a}", f"Ne({k}/{a}, 1/2)"])
 
 
@@ -630,7 +630,7 @@ G = Part("G", 2, ("Алдааг олоорой", "Find the mistake"),
 def _(r, b):
     n = r + b
     return P(f"Уутанд ${r}$ улаан, ${b}$ цэнхэр бөмбөг бий. Ану улаан бөмбөг гарах магадлалыг $\\frac{{{r}}}{{{b}}}$ гэж бичжээ. Алдааг засаж, зөв магадлалыг бичээрэй.", f"A bag holds ${r}$ red and ${b}$ blue balls. Anu wrote $\\frac{{{r}}}{{{b}}}$ for the probability of red. Correct the mistake and write the right probability.",
-             m(Q(r, n)), ws((Q(b, n), "complement-given"), (Q(1, 2), "not-equally-likely"), (Q(1, r), "one-of-all"), (Q(1, n), "one-of-all")),
+             m(Q(r, n)), ws((Q(b, n), "complement-given"), (Q(1, 2), "not-equally-likely"), (Q(1, n), "one-of-all")),
              (f"Ану цэнхэр бөмбөгийн тоонд хуваажээ. Нийт ${r} + {b} = {n}$ бөмбөгт хуваана: ${rat(Q(r, n))}$.", f"Anu divided by the number of blue balls. Divide by all ${r} + {b} = {n}$ balls: ${rat(Q(r, n))}$."),
              ("Хуваарьт ямар тоо байх ёстой вэ?", "Which number belongs in the denominator?"), [eq(f"{r}/({r}+{b})", Q(r, n))])
 
@@ -662,7 +662,7 @@ def _(r, n):
     a = Q(r, n)
     v = Q(r * (r - 1), n * (n - 1))
     F_ = f"\\frac{{{r}}}{{{n}}}"
-    return P(f"Хайрцагт ${n}$ чихэр байгаагийн ${r}$ нь шоколадтай. Билгүүн хоёр чихэр дараалан идэв. Хоёулаа шоколадтай байх магадлалыг ${F_} \\cdot {F_}$ гэж бодсон нь буруу. Зөв магадлалыг олоорой.", f"${r}$ of the ${n}$ sweets in a box are chocolates. Bilguun eats two sweets, one after the other. The probability that both are chocolates is not ${F_} \\cdot {F_}$. Find the right probability.",
+    return P(f"Хайрцагт ${n}$ чихэр байгаагийн ${r}$ нь шоколадтай. Билгүүн харалгүй хоёр чихэр дараалан авч идэв. Хоёулаа шоколадтай байх магадлалыг ${F_} \\cdot {F_}$ гэж бодсон нь буруу. Зөв магадлалыг олоорой.", f"${r}$ of the ${n}$ sweets in a box are chocolates. Bilguun takes two sweets without looking, one after the other, and eats them. The probability that both are chocolates is not ${F_} \\cdot {F_}$. Find the right probability.",
              m(v), ws((a * a, "not-updated", ("Нэг чихэр идсэний дараа чихэр нэгээр цөөрнө.", "After one sweet is eaten there is one fewer.")), (a, "one-stage"), (Q(r * (r - 1), n * n), "not-updated", ("Нэг чихэр идсэний дараа чихэр нэгээр цөөрнө.", "After one sweet is eaten there is one fewer.")), (Q(r - 1, n - 1), "one-stage"), (Q(1, n), "one-of-all")),
              (f"Эхний чихрийг идсэний дараа ${n - 1}$ чихэр, ${r - 1}$ шоколадтай нь үлдэнэ: ${F_} \\cdot \\frac{{{r - 1}}}{{{n - 1}}} = {rat(v)}$.", f"After the first sweet is eaten ${n - 1}$ are left, ${r - 1}$ of them chocolates: ${F_} \\cdot \\frac{{{r - 1}}}{{{n - 1}}} = {rat(v)}$."),
              ("Идсэн чихэр хайрцагт буцаж орох уу?", "Does an eaten sweet go back into the box?"), [eq(f"({r}/{n})*(({r}-1)/({n}-1))", v)])
@@ -688,9 +688,11 @@ def _(w, k):
     b = [v for v in range(1, 7) if v > k]
     u = sorted(set(a) | set(b))
     s = len(a) + len(b)
+    c = [f"${v}$" for v in a if v in b]
+    both = (" ба ".join(c), f"The number {c[0]} satisfies both conditions and was" if len(c) == 1 else f"The numbers {' and '.join(c)} satisfy both conditions and were")
     return P(f"Шоо шидэв. {nm[0]} эсвэл {W(k, 'abl')} их тоо буух магадлалыг Мөнхөө $\\frac{{{len(a)}}}{{6}} + \\frac{{{len(b)}}}{{6}} = {rat(Q(s, 6))}$ гэж бодов. Алдааг засаж, зөв магадлалыг олоорой.", f"A die is rolled. For {nm[1]} or a number greater than ${k}$ Munkhuu wrote $\\frac{{{len(a)}}}{{6}} + \\frac{{{len(b)}}}{{6}} = {rat(Q(s, 6))}$. Correct the mistake and find the right probability.",
-             m(Q(len(u), 6)), ws((Q(s, 6), "overlap"), (Q(s - len(u), 6), "other-event", ("Энэ нь хоёр нөхцөлийг зэрэг хангах тоонуудынх.", "That is for numbers that satisfy both conditions.")), (Q(len(a) * len(b), 36), "wrong-operation"), (Q(1, 2), "one-stage")),
-             (f"{lst(sorted(set(a) & set(b)))} хоёр нөхцөлийг хоёуланг нь хангах тул давхар тоологджээ. Таатай тоонууд: {lst(u)}. Магадлал нь ${rat(Q(len(u), 6))}$.", f"Numbers that satisfy both conditions, {lst(sorted(set(a) & set(b)))}, were counted twice. The favourable numbers are {lst(u)}. The probability is ${rat(Q(len(u), 6))}$."),
+             m(Q(len(u), 6)), ws((Q(s, 6), "overlap"), (Q(s - len(u), 6), "other-event", ("Энэ нь хоёр нөхцөлийг зэрэг хангах тоонуудынх.", "That is for numbers that satisfy both conditions.")), (Q(len(a) * len(b), 36), "wrong-operation", ("«Эсвэл» гэсэн үед хоёр магадлалыг үржүүлэхгүй. Таатай тоонуудыг тоолоорой.", "With “or” the two probabilities are not multiplied. Count the favourable numbers.")), (Q(1, 2), "one-stage")),
+             (f"{both[0]} нь хоёр нөхцөлийг зэрэг хангах тул давхар тоологджээ. Таатай тоонууд: {lst(u)}. Магадлал нь ${rat(Q(len(u), 6))}$.", f"{both[1]} counted twice. The favourable numbers are {lst(u)}. The probability is ${rat(Q(len(u), 6))}$."),
              ("Таатай тоонуудыг нэг нэгээр нь бичээрэй.", "Write out the favourable numbers one by one."), [eq(f"({'+'.join(str(int(t(v) or v > k)) for v in range(1, 7))})/6", Q(len(u), 6))])
 
 
@@ -706,7 +708,7 @@ def _(p, q):
     a, b = p * (1 - q), (1 - p) * q
     v = a + b
     return P(f"Бат бодлогыг зөв бодох магадлал ${rat(p)}$, Сарааных ${rat(q)}$. Тэд тус тусдаа бодно. Яг нэг нь зөв бодох магадлал хэд вэ?", f"Bat solves a problem correctly with probability ${rat(p)}$ and Saraa with probability ${rat(q)}$. They work separately. What is the probability that exactly one of them is right?",
-             m(v), ws((p * q, "other-event", ("Энэ нь хоёулаа зөв бодох магадлал.", "That is the probability that both are right.")), (a, "one-stage", ("Зөвхөн Бат зөв бодох тохиолдлыг тооцжээ.", "This covers only the case where Bat is right.")), (b, "one-stage", ("Зөвхөн Сараа зөв бодох тохиолдлыг тооцжээ.", "This covers only the case where Saraa is right.")), (1 - p * q, "complement-given")),
+             m(v), ws((p * q, "other-event", ("Энэ нь хоёулаа зөв бодох магадлал.", "That is the probability that both are right.")), (a, "one-stage", ("Зөвхөн Бат зөв бодох тохиолдлыг тооцжээ.", "This covers only the case where Bat is right.")), (b, "one-stage", ("Зөвхөн Сараа зөв бодох тохиолдлыг тооцжээ.", "This covers only the case where Saraa is right.")), (1 - p * q, "complement-given", ("Энэ нь хоёулаа зөв бодохоос бусад бүх тохиолдлын магадлал. Хоёулаа буруу бодох тохиолдлыг хасаарай.", "That is the probability of everything except both being right. Take away the case where both are wrong."))),
              (f"Зөвхөн Бат: ${rat(p)} \\cdot {rat(1 - q)} = {rat(a)}$. Зөвхөн Сараа: ${rat(1 - p)} \\cdot {rat(q)} = {rat(b)}$. Нийлбэр нь ${rat(v)}$.", f"Only Bat: ${rat(p)} \\cdot {rat(1 - q)} = {rat(a)}$. Only Saraa: ${rat(1 - p)} \\cdot {rat(q)} = {rat(b)}$. Together ${rat(v)}$."),
              ("Хоёр тохиолдол бий: нэг нь зөв, нөгөө нь буруу.", "There are two cases: one is right and the other wrong."), [eq(f"1 - ({p})*({q}) - (1-{p})*(1-{q})", v)])
 
@@ -728,7 +730,7 @@ def _(p, i):
     st = [("Тоглогч торгуулийн шидэлтийн $35\\%$-ийг оруулдаг.", "A player scores on $35\\%$ of free throws."), ("Автобус хоцрох магадлал $12\\%$.", "A bus is late with probability $12\\%$."), ("Тарьсан мод ургах магадлал $80\\%$.", "A planted tree grows with probability $80\\%$.")][i]
     s = f"{p - 1:02d}"
     return P(f"{st[0]} Үүнийг $00$-ээс $99$ хүртэлх санамсаргүй тоогоор загварчилна. $00$-ээс эхлээд хэд хүртэлх тоо энэ үзэгдлийг төлөөлөх вэ?", f"{st[1]} To simulate this you use random numbers from $00$ to $99$. The numbers from $00$ up to which number should stand for this event?",
-             f"${s}$", [(f"${p}$", "miscount", (f"$00$-ийг мөн тоолвол энэ нь ${p + 1}$ тоо болно.", f"Counting $00$ as well, that is ${p + 1}$ numbers.")), (f"${99 - p}$", "complement-given"), (f"${p + 1}$", "miscount"), ("$49$", "not-equally-likely")],
+             f"${s}$", [(f"${p}$", "miscount", (f"$00$-ийг мөн тоолвол энэ нь ${p + 1}$ тоо болно.", f"Counting $00$ as well, that is ${p + 1}$ numbers.")), (f"${99 - p}$", "complement-given", ("Энэ нь эсрэг үзэгдэлд тохирох хариу.", "That answer fits the opposite event.")), (f"${p + 1}$", "miscount"), ("$49$", "not-equally-likely")],
              (f"$100$ тооны ${p}$ нь хэрэгтэй. $00$-ээс ${s}$ хүртэл яг ${p}$ тоо бий.", f"You need ${p}$ of the $100$ numbers. From $00$ to ${s}$ there are exactly ${p}$ numbers."),
              ("$00$ ч бас нэг тоо гэдгийг санаарай.", "Remember that $00$ is a number too."), [eq(f"({int(s)} - 0 + 1)/100", Q(p, 100))])
 

@@ -13,7 +13,7 @@
 // So a right answer is never marked wrong for how it was typed, and a guess is
 // never marked right. Pure module: lib/written-answer.test.ts pins the rules.
 
-import { checkNumericAnswer } from "@/lib/bank-answer";
+import { checkNumericAnswer, checkVariantNumber, parseNumericAnswer } from "@/lib/bank-answer";
 
 export type WrittenVerdict = { kind: "correct" | "incorrect" } | { kind: "compare"; sameValue: boolean };
 
@@ -555,8 +555,17 @@ function tidy(raw: string): { s: string; unit: string } {
   return m ? { s: m[1].trim(), unit: UNITS[m[2].toLowerCase()] ?? m[2].toLowerCase() } : { s, unit: "" };
 }
 
+/** A number and nothing but its unit: "$0.35$ кг", "$13.9$ м²", "$6$ cm", "$12$ сурагч". The number alone, or null. */
+function withUnit(option: string): string | null {
+  const m = /^\s*(\$[^$]+\$)(?:\\?%)?\s*(?:[a-zA-Z\u0400-\u04ff₮°]+(?:\/[a-zA-Z\u0400-\u04ff]+)?[²³]?\s*){1,3}$/.exec(option);
+  return m && parseNumericAnswer(m[1]) !== null ? m[1] : null;
+}
+
 function compareTo(input: string, option: string): Same {
   if (checkNumericAnswer(input, option) === "correct") return "shape";
+  // The question names the unit, so the bare number is the whole answer.
+  const n = withUnit(option);
+  if (n && parseNumericAnswer(input) !== null && checkNumericAnswer(input, n) === "correct") return "shape";
   if (wordy(option)) return sameWords(input, option);
   const w = tidy(option);
   const g = tidy(input);
@@ -567,6 +576,8 @@ function compareTo(input: string, option: string): Same {
   if (list.length === 1 && /^[a-zA-Z]?'?\s*=?\s*[([{].*[,;].*[)\]}]$/.test(list[0])) return sameSet([g.s], list);
   let mine = pieces(g.s, false);
   if (list.length > 1 && mine.length < list.length) mine = pieces(g.s, true);
+  // "1 2 3 6" for a list: numbers with only spaces between them.
+  if (list.length > 1 && mine.length === 1 && /^-?[\d.]+(?: -?[\d.]+)+$/.test(g.s)) mine = g.s.split(" ");
   return sameSet(mine, list);
 }
 
@@ -580,6 +591,7 @@ export function checkWritten(input: string, v: { options: string[]; correctIndex
   const sign = (s: string) => ({ "<": "<", ">": ">", "=": "=" } as Record<string, string>)[s.trim()];
   const want = sign(plainMath(correct));
   if (want) return sign(input) === want ? CORRECT : sign(input) ? INCORRECT : COMPARE;
+  if (checkVariantNumber(input, v) === "incorrect") return INCORRECT;
   const same = compareTo(input, correct);
   if (same === "shape") return CORRECT;
   if (same === "value" || same === "near") return { kind: "compare", sameValue: true };

@@ -55,6 +55,8 @@ WHY.update({
     "repeats-mistake": ("Энэ нь яг засах ёстой алдаа.", "That is the very mistake to correct."),
 })
 
+ALL3 = ("Гурвууланг нь тооцоод жишээрэй.", "Work out all three, then compare.")
+
 
 # --- helpers ---------------------------------------------------------------
 def D(v):
@@ -249,7 +251,7 @@ def _(a, u, ue, b, v, ve, k, w, we):
     if b == 1:
         ve = ve.rstrip("s")
     return P(f"${a}$ {u} ба ${b}$ {v} гэсэн хоёр {w} харьцааг энэ дарааллаар нь, хамгийн энгийн хэлбэрээр бичээрэй.", f"Two {we} are ${a}$ {ue} and ${b}$ {ve}. Write the ratio of the first to the second in simplest form.",
-             rt(s, t), [(rt(*low(a, b)), "unit-conversion"), (rt(t, s), "order-swapped"), (rt(s, t - s), "whole-for-part"), (rt(*low(a, b * 10)), "unit-conversion")],
+             rt(s, t), [(rt(*low(a, b)), "unit-conversion"), (rt(t, s), "order-swapped"), (rt(s, t - s), "whole-for-part", ("Хоёр дахь хэмжээг бүтнээр нь авна. Эхний хэмжээг түүнээс хасахгүй.", "Take the whole of the second amount. Do not subtract the first from it.")), (rt(*low(a, b * 10)), "unit-conversion")],
              (f"${b}$ {v} нь ${b*k}$ {u}. {rt(a, b*k)} буюу {rt(s, t)}.", f"${b}$ {ve} is ${b*k}$ {ue}. {rt(a, b*k)} is {rt(s, t)}."), ("Хоёуланг нь ижил нэгжээр бичээрэй.", "Write both in the same unit."), [f"Eq(Rational({a}, {b}*{k}), Rational({s},{t}))", f"Eq(gcd({s},{t}), 1)"])
 
 
@@ -283,8 +285,8 @@ def _(a, b):
     s, t = low(a, b)
     p = next(k for k in (2, 3, 5, 7) if a % k == 0 and b % k == 0)
     return P(f"{rt(a, b)} харьцааг хамгийн энгийн хэлбэрт оруулаарай.", f"Write the ratio {rt(a, b)} in simplest form.",
-             rt(s, t), [(rt(a // p, b // p), "not-simplest"), (rt(t, s), "order-swapped"), (rt(s, b // p), "one-side-only"), (rt(s + 1, t + 1), "arith")],
-             (f"${a}$ ба ${b}$ хоёрын хамгийн их ерөнхий хуваагч ${a // s}$: ${a} \\div {a // s} = {s}$, ${b} \\div {a // s} = {t}$.", f"The greatest common factor of ${a}$ and ${b}$ is ${a // s}$: ${a} \\div {a // s} = {s}$, ${b} \\div {a // s} = {t}$."), ("Хоёулаа хуваагддаг хамгийн их тоо хэд вэ?", "What is the largest number that divides both?"), [f"Eq(Rational({a},{b}), Rational({s},{t}))", f"Eq(gcd({s},{t}), 1)"])
+             rt(s, t), [(rt(a // p, b // p), "not-simplest"), (rt(t, s), "order-swapped"), (rt(s, b // p), "one-side-only", ("Хоёр тоог өөр өөр тоонд хуваажээ. Ижил тоонд хуваана.", "The two numbers were divided by different numbers. Divide both by the same one.")), (rt(s + 1, t + 1), "arith")],
+             (f"${a}$ ба ${b}$ хоёрын хамгийн их ерөнхий хуваагч ${a // s}$: ${a} \\div {a // s} = {s}$, ${b} \\div {a // s} = {t}$.", f"The greatest common factor of ${a}$ and ${b}$ is ${a // s}$: ${a} \\div {a // s} = {s}$, ${b} \\div {a // s} = {t}$."), ("Хоёр тоо хоёулаа хуваагддаг хамгийн их тоо хэд вэ?", "What is the largest number that divides both?"), [f"Eq(Rational({a},{b}), Rational({s},{t}))", f"Eq(gcd({s},{t}), 1)"])
 
 
 @B.kind("reverse", 2, [("3 : 5 = \\square : 40", 24, 3, 5, 8, 38), ("\\square : 7 = 18 : 42", 3, 18, 42, Q(1, 6), 0), ("8 : \\square = 40 : 25", 5, 40, 25, Q(1, 5), 0)])
@@ -294,9 +296,12 @@ def _(s, v, a, b, k, add):
     x, y = [Q(z.split(" : ")[0]) / Q(z.split(" : ")[1]) for z in fill.split(" = ")]
     how = f"\\cdot {k}" if k > 1 else f"\\div {1 / Q(k)}"
     base = a if s.startswith(("3", "\\")) else b
+    m = k if k > 1 else 1 / Q(k)
+    hi = b * k if k > 1 else (b if base == a else a)
+    lo = hi // m
     return P(f"Дутуу тоог олоорой: ${s}$.", f"Find the missing number: ${s}$.",
              v, [(add, "added-instead"), (base, "one-side-only"), (v + 1, "arith"), (v * 2, "arith"), (k if k > 1 else 1 / Q(k), "one-step-only", ("Энэ нь хэд дахин ялгаатайг заана.", "That is how many times larger it is."))],
-             (f"Мэдэгдэж байгаа хосоос хоёр тал ${1 / Q(k) if k < 1 else k}$ дахин ялгаатай. ${base} {how} = {v}$.", f"The known pair shows that the sides differ ${1 / Q(k) if k < 1 else k}$ times. ${base} {how} = {v}$."), ("Хоёулаа мэдэгдэж байгаа байрын тоонуудыг жишээрэй.", "Compare the two numbers in the position where both are known."), [f"Eq({q(x)}, {q(y)})", f"Eq({base}*{q(k)}, {v})"])
+             (f"${hi}$ нь {W(lo, 'abl')} ${m}$ дахин их. ${base} {how} = {v}$.", f"${hi}$ is ${m}$ times ${lo}$. ${base} {how} = {v}$."), ("Хоёулаа мэдэгдэж байгаа байрын тоонуудыг жишээрэй.", "Compare the two numbers in the position where both are known."), [f"Eq({q(x)}, {q(y)})", f"Eq({base}*{q(k)}, {v})"])
 
 
 @B.kind("figure", 2, [(3, 4, (1, 2, 4, 5), 2, 15), (2, 5, (2, 3, 5, 8), 1, 14), (5, 6, (1, 3, 4, 6), 3, 34)])
@@ -317,7 +322,7 @@ def _(a, b):
     m, n = int(Q(a) * 10), int(Q(b) * 10)
     s, t = low(m, n)
     return P(f"{rt(a, b)} харьцааг бүхэл тоонуудаар, хамгийн энгийн хэлбэрээр бичээрэй.", f"Write the ratio {rt(a, b)} with whole numbers in simplest form.",
-             rt(s, t), [(rt(m, n), "not-simplest"), (rt(t, s), "order-swapped"), (rt(m, n * 10) if m < 10 else rt(m, 9 * 10), "one-side-only"), (rt(s, t + 1), "arith"), (rt(s + 1, t), "arith")],
+             rt(s, t), [(rt(m, n), "not-simplest"), (rt(t, s), "order-swapped"), (rt(m, n * 10) if m < 10 else rt(m, 9 * 10), "one-side-only", ("Хоёр тоог өөр өөр тоогоор үржүүлжээ. Ижил тоогоор үржүүлнэ.", "The two numbers were multiplied by different numbers. Multiply both by the same one.")), (rt(s, t + 1), "arith"), (rt(s + 1, t), "arith")],
              (f"Хоёуланг {W(10, 'ins')} үржүүлбэл {rt(m, n)}. Хялбарчилбал {rt(s, t)}.", f"Multiplying both by $10$ gives {rt(m, n)}. In simplest form it is {rt(s, t)}."), ("Аравтын цэггүй болгохын тулд хоёуланг нь ижил тоогоор үржүүлээрэй.", "Multiply both by the same number to lose the decimal points."), [f"Eq({q(Q(a))}/{q(Q(b))}, Rational({s},{t}))", f"Eq(gcd({s},{t}), 1)"])
 
 
@@ -335,7 +340,7 @@ def _(w, h, W2):
     v = W2 * h // w
     x = w + 2
     return P(f"Гэрэл зургийг томруулахад өргөн ба өндрийн харьцаа хэвээр байна. Жижиг зургийг зурж үзүүлэв. Том зургийн өргөн ${W2}$ нүд бол өндөр нь хэдэн нүд вэ?", f"When a photo is enlarged, the ratio of width to height stays the same. The small photo is drawn. The large one is ${W2}$ squares wide. How many squares high is it?",
-             v, [(h + W2 - w, "added-instead"), (h, "one-side-only"), (W2 * w // h if W2 * w % h == 0 else W2 + h, "upside-down"), (v + 1, "arith")],
+             v, [(h + W2 - w, "added-instead"), (h, "one-side-only"), (Q(W2 * w, h), "upside-down"), (v + 1, "arith")],
              (f"Жижиг зураг {rt(w, h)}. Өргөн ${D(Q(W2, w))}$ дахин ихэссэн тул өндөр нь ${h} \\cdot {D(Q(W2, w))} = {v}$.", f"The small photo is {rt(w, h)}. The width grew ${D(Q(W2, w))}$ times, so the height is ${h} \\cdot {D(Q(W2, w))} = {v}$."), ("Өргөн нь хэд дахин ихэссэн бэ?", "How many times wider did it get?"), [f"Eq(Rational({w},{h}), Rational({W2},{v}))"],
              fig=plane(x=(0, w + 2), y=(0, h + 2), bare=True, paths=[[(1, 1), (1 + w, 1), (1 + w, 1 + h), (1, 1 + h), (1, 1)]]))
 
@@ -402,7 +407,7 @@ def _(*ps):
     r = sorted(v)
     tb = rows([("Тоглогч", "Player"), ("Оноосон", "Scored"), ("Нийт шидэлт", "Throws")], [[n, f"${a}$", f"${b}$"] for n, (a, b) in zip(ns, ps)])
     return P(f"Хамгийн амжилттай шидсэн тоглогчийг олоод, түүний оноосон ба нийт шидэлтийн харьцааг хамгийн энгийн хэлбэрээр бичээрэй.{tb[0]}", f"Find the player who threw most successfully. Write that player's ratio of scored throws to all throws in simplest form.{tb[1]}",
-             rt(s, t), [(rt(r[1].p, r[1].q), "wrong-choice"), (rt(r[0].p, r[0].q), "wrong-choice"), (rt(s, t - s), "part-for-whole"), (rt(t, s), "order-swapped")],
+             rt(s, t), [(rt(r[1].p, r[1].q), "wrong-choice", ALL3), (rt(r[0].p, r[0].q), "wrong-choice", ALL3), (rt(s, t - s), "part-for-whole", ("Оноосон тоог оноогүй шидэлттэй биш, нийт шидэлттэй харьцуулна.", "Compare the scored throws with all the throws, not with the missed ones.")), (rt(t, s), "order-swapped")],
              ("; ".join(f"${a} : {b} = {x.p} : {x.q}$" for (a, b), x in zip(ps, v)) + f". Хамгийн их нь {rt(s, t)}.", "; ".join(f"${a} : {b} = {x.p} : {x.q}$" for (a, b), x in zip(ps, v)) + f". The largest is {rt(s, t)}."), ("Нийт шидэлтийн тоо өөр өөр тул оноосон тоог шууд жишиж болохгүй.", "The numbers of throws differ, so the scores cannot be compared directly."), [f"Eq(Max({', '.join(q(x) for x in v)}), Rational({s},{t}))"])
 
 
@@ -482,7 +487,7 @@ def _(s, e, a, b):
     t, d = e - s, b - a
     v = Q(d, t)
     tb = rows([("Цаг", "Time"), ("Километрийн заалт", "Kilometre reading")], [[f"${s}{{:}}00$", f"${big(a)}$"], [f"${e}{{:}}00$", f"${big(b)}$"]])
-    return P(f"Жолооч замд гарах, хүрэх үедээ машины километрийн заалтыг тэмдэглэв. Машин дунджаар цагт хэдэн километр явсан бэ?{tb[0]}", f"A driver wrote down the car's kilometre reading at the start and at the end of a trip. How many kilometres an hour did the car travel on average?{tb[1]}",
+    return P(f"Жолооч замд гарахдаа болон очих газартаа хүрэхдээ машины километрийн заалтыг тэмдэглэв. Машин дунджаар цагт хэдэн километр явсан бэ?{tb[0]}", f"A driver wrote down the car's kilometre reading at the start and at the end of a trip. How many kilometres an hour did the car travel on average?{tb[1]}",
              v, [(d, "forgot-to-divide"), (Q(d, e), "misread", ("Цагийн заалтад биш, өнгөрсөн хугацаанд хуваана.", "Divide by the time that passed, not by the clock reading.")), (Q(d, t + 1), "arith"), (d - t, "difference-not-ratio")],
              (f"Зам: ${big(b)} - {big(a)} = {d}$ км. Хугацаа: ${e} - {s} = {t}$ цаг. ${d} \\div {t} = {D(v)}$ км/ц.", f"Distance: ${big(b)} - {big(a)} = {d}$ km. Time: ${e} - {s} = {t}$ hours. ${d} \\div {t} = {D(v)}$ km/h."), ("Хэдэн километр, хэдэн цаг явсныг эхлээд олоорой.", "First find how many kilometres and how many hours."), [f"Eq(Rational({b}-{a}, {e}-{s}), {q(v)})"])
 
@@ -504,7 +509,7 @@ def _(it, *ps):
     t = rows([("Савлагаа", "Pack"), ("Жин (кг)", "Mass (kg)"), ("Үнэ (төгрөг)", "Price (tugriks)")], [[f"${n}$", f"${m}$", f"${big(p)}$"] for n, (m, p) in zip("ABC", ps)])
     an = lambda j, x: f"${'ABC'[j]}$, ${big(x)}$"
     return P(f"{it[0]} гурван өөр савлагаатай. Аль савлагааны $1$ кг нь хамгийн хямд вэ? Савлагааны нэр ба тэр үнийг төгрөгөөр бичээрэй.{t[0]}", f"There are three packs of {it[1]}. In which pack is $1$ kg cheapest? Write the pack and that price in tugriks.{t[1]}",
-             an(i, v[i]), [(an(o[0], v[o[0]]), "wrong-choice"), (an(o[1], v[o[1]]), "wrong-choice"), (an(c, ps[c][1]), "forgot-to-divide")],
+             an(i, v[i]), [(an(o[0], v[o[0]]), "wrong-choice", ALL3), (an(o[1], v[o[1]]), "wrong-choice", ALL3), (an(c, ps[c][1]), "forgot-to-divide")],
              ("; ".join(f"${n}$: ${big(p)} \\div {m} = {big(x)}$" for n, (m, p), x in zip("ABC", ps, v)) + ".",) * 2, ("Үнэ бүрийг жинд нь хуваагаарай.", "Divide each price by the mass."), [f"Eq(Min({', '.join(f'Rational({p},{m})' for m, p in ps)}), {v[i]})"])
 
 
@@ -512,7 +517,7 @@ def _(it, *ps):
 def _(s, d, w, we):
     v = Q(d * 60, s)
     return P(f"{w} цагт ${s}$ км {'гүйнэ' if we == 'runner' else 'явна'}. ${d}$ км замыг хэдэн минутад туулах вэ?", f"A {we} covers ${s}$ km in an hour. How many minutes does it take to cover ${d}$ km?",
-             v, [(s * d, "multiplied-not-divided"), (Q(s, d), "unit-conversion", ("Хэдэн минут болохыг асуусан.", "The question asks for minutes.")), (Q(60, d), "one-step-only"), (Q(60, s), "one-step-only", ("Энэ нь $1$ км туулах хугацаа.", "That is the time for $1$ km."))],
+             v, [(s * d, "multiplied-not-divided"), (Q(s, d), "unit-conversion", ("Хэдэн минут болохыг асуусан.", "The question asks for minutes.")), (Q(60, d), "one-step-only", ("$60$ минутыг замын уртад биш, цагт явсан километрт хуваана.", "Divide $60$ minutes by the kilometres covered in an hour, not by the length of the trip.")), (Q(60, s), "one-step-only", ("Энэ нь $1$ км туулах хугацаа.", "That is the time for $1$ km."))],
              (f"$1$ км-т $60 \\div {s} = {D(Q(60, s))}$ минут. ${d} \\cdot {D(Q(60, s))} = {D(v)}$ минут.", f"$1$ km takes $60 \\div {s} = {D(Q(60, s))}$ minutes. ${d} \\cdot {D(Q(60, s))} = {D(v)}$ minutes."), ("$1$ км туулахад хэдэн минут болох вэ?", "How many minutes does $1$ km take?"), [f"Eq(Rational({s},60)*{q(v)}, {d})"])
 
 
@@ -652,9 +657,15 @@ def _(a, b):
 @G.kind("find-the-mistake", 2, [(5, 20), (4, 16), (3, 15)])
 def _(d, t):
     w, v = t // d, Q(d * 60, t)
+    if 60 % t:
+        why = (f"${w}$ нь $1$ км-т зарцуулсан минут. $1$ цаг нь $60$ минут: $60 \\div {w} = {D(v)}$ км/ц.", f"${w}$ is the number of minutes for $1$ km. An hour is $60$ minutes: $60 \\div {w} = {D(v)}$ km/h.")
+        hint = (f"$1$ км-т ${w}$ минут зарцуулжээ. $60$ минутад хэдэн километр гүйх вэ?", f"$1$ km took ${w}$ minutes. How many kilometres is that in $60$ minutes?")
+    else:
+        why = (f"${w}$ нь $1$ км-т зарцуулсан минут. $1$ цагт ${t}$ минут $60 \\div {t} = {60 // t}$ удаа багтана: ${d} \\cdot {60 // t} = {D(v)}$ км/ц.", f"${w}$ is the number of minutes for $1$ km. $60 \\div {t} = {60 // t}$, so in an hour it is ${d} \\cdot {60 // t} = {D(v)}$ km/h.")
+        hint = (f"$1$ цагт ${t}$ минут хэдэн удаа багтах вэ?", f"How many times does ${t}$ minutes fit in $1$ hour?")
     return P(f"Гүйгч ${d}$ км замыг ${t}$ минутад гүйв. Сүхээ «${t} \\div {d} = {w}$ тул цагт ${w}$ км гүйжээ» гэв. Цагт хэдэн километр гүйсэн бэ?", f"A runner covers ${d}$ km in ${t}$ minutes. Sukhee says: “${t} \\div {d} = {w}$, so that is ${w}$ km an hour.” How many kilometres an hour is it really?",
              v, [(w, "repeats-mistake"), (d * t, "multiplied-not-divided"), (Q(60, d), "upside-down"), (d + 60 - t, "added-instead")],
-             (f"${w}$ нь $1$ км-т зарцуулсан минут. $1$ цагт ${t}$ минут $60 \\div {t} = {60 // t}$ удаа багтана: ${d} \\cdot {60 // t} = {D(v)}$ км/ц.", f"${w}$ is the number of minutes for $1$ km. $60 \\div {t} = {60 // t}$, so in an hour it is ${d} \\cdot {60 // t} = {D(v)}$ km/h."), (f"$1$ цагт ${t}$ минут хэдэн удаа багтах вэ?", f"How many times does ${t}$ minutes fit in $1$ hour?"), [f"Eq({q(v)}*Rational({t},60), {d})", f"Ne({w}, {q(v)})"])
+             why, hint, [f"Eq({q(v)}*Rational({t},60), {d})", f"Ne({w}, {q(v)})"])
 
 
 @G.kind("find-the-mistake", 2, [(4, 6400, 10, 14500), (3, 5400, 8, 13600), (6, 9000, 15, 21000)])
@@ -662,7 +673,7 @@ def _(a, p, b, r):
     u, v = Q(p, a), Q(r, b)
     return P(f"${a}$ дэвтэртэй боодол ${big(p)}$ төгрөг, ${b}$ дэвтэртэй боодол ${big(r)}$ төгрөг. Марал «${big(p)} < {big(r)}$ тул жижиг боодлын дэвтэр хямд» гэв. Хямд боодлын нэг дэвтэр нь хэдэн төгрөг вэ?", f"A pack of ${a}$ notebooks costs ${big(p)}$ tugriks and a pack of ${b}$ costs ${big(r)}$. Maral says: “${big(p)} < {big(r)}$, so notebooks in the small pack are cheaper.” How many tugriks is one notebook in the pack that is really cheaper?",
              v, [(u, "wrong-choice", ("Энэ нь жижиг боодлын нэг дэвтрийн үнэ.", "That is one notebook in the small pack.")), (abs(r - p), "difference-not-ratio"), (Q(r - p, b - a), "difference-not-ratio"), (r, "forgot-to-divide")],
-             (f"Боодлын тоо өөр тул нэг дэвтрийн үнийг жишнэ: ${big(p)} \\div {a} = {big(u)}$, ${big(r)} \\div {b} = {big(v)}$. Том боодол хямд.", f"The packs differ in size, so compare one notebook: ${big(p)} \\div {a} = {big(u)}$, ${big(r)} \\div {b} = {big(v)}$. The large pack is cheaper."), ("Боодол бүрийн нэг дэвтрийн үнийг олоорой.", "Find the price of one notebook in each pack."), [f"Eq(Min(Rational({p},{a}), Rational({r},{b})), {v})"])
+             (f"Боодол дахь дэвтрийн тоо өөр тул нэг дэвтрийн үнийг жишнэ: ${big(p)} \\div {a} = {big(u)}$, ${big(r)} \\div {b} = {big(v)}$. Том боодол хямд.", f"The packs differ in size, so compare one notebook: ${big(p)} \\div {a} = {big(u)}$, ${big(r)} \\div {b} = {big(v)}$. The large pack is cheaper."), ("Боодол бүрийн нэг дэвтрийн үнийг олоорой.", "Find the price of one notebook in each pack."), [f"Eq(Min(Rational({p},{a}), Rational({r},{b})), {v})"])
 
 
 @G.kind("find-the-mistake", 2, [(1, 3, 24), (2, 4, 48), (1, 5, 30)])
@@ -746,7 +757,7 @@ def _(m, k, st, top):
     f = tuple(plane(x=(0, 5), y=(0, top), data=True, xStep=1, yStep=st, xLabel=("Хугацаа (цаг)", "Time (hours)")[j], yLabel=("Зам (км)", "Distance (km)")[j], lines=[(m, 0, "A"), (k, 0, "B")]) for j in (0, 1))
     far = 6
     return P(f"$A$ ба $B$ нэг газраас нэг зүгт зэрэг гарч, тогтмол хурдтай явна. ${far}$ цагийн дараа $A$ нь $B$-ээс хэдэн километр түрүүлсэн байх вэ?", f"$A$ and $B$ leave the same place together, in the same direction, and keep a steady speed. How many kilometres ahead of $B$ is $A$ after ${far}$ hours?",
-             (m - k) * far, [(m - k, "one-step-only", ("Энэ нь нэг цагийн дараах ялгаа.", "That is the gap after one hour.")), (m * far, "one-step-only", ("Энэ нь $A$-ийн явсан зам.", "That is how far $A$ went.")), ((m - k) * 5, "misread", ("Энэ нь $5$ цагийн дараах ялгаа.", "That is the gap after $5$ hours.")), ((m + k) * far, "added-instead", ("Нэг зүгт явж байгаа тул хасна.", "They go the same way, so subtract."))],
+             (m - k) * far, [(m - k, "one-step-only", ("Энэ нь нэг цагийн дараах ялгаа.", "That is the gap after one hour.")), (m * far, "one-step-only", ("Энэ нь $A$-гийн явсан зам.", "That is how far $A$ went.")), ((m - k) * 5, "misread", ("Энэ нь $5$ цагийн дараах ялгаа.", "That is the gap after $5$ hours.")), ((m + k) * far, "added-instead", ("Нэг зүгт явж байгаа тул хасна.", "They go the same way, so subtract."))],
              (f"$2$ цагт $A$ ${2*m}$ км, $B$ ${2*k}$ км явсан тул хурд нь ${m}$ ба ${k}$ км/ц. ${m} - {k} = {m-k}$, ${m-k} \\cdot {far} = {(m-k)*far}$ км.", f"In $2$ hours $A$ goes ${2*m}$ km and $B$ goes ${2*k}$ km, so the speeds are ${m}$ and ${k}$ km/h. ${m} - {k} = {m-k}$, ${m-k} \\cdot {far} = {(m-k)*far}$ km."), ("График дээрээс хоёр хурдыг олоорой.", "Read the two speeds from the graph."), [f"Eq(Rational({2*m},2)*{far} - Rational({2*k},2)*{far}, {(m-k)*far})", f"Eq(Mod({2*m},{st}), 0)", f"Eq(Mod({2*k},{st}), 0)"], fig=f)
 
 
@@ -785,7 +796,7 @@ def _(a, b, k):
              (f"Анхны ялгавар ${k} + {k} = {2*k}$ шагай, энэ нь ${a} - {b} = {a-b}$ хэсэг. Нэг хэсэг ${2*k} \\div {a-b} = {o}$. Нийт ${o} \\cdot {a+b} = {v}$.", f"The first difference was ${k} + {k} = {2*k}$ bones, which is ${a} - {b} = {a-b}$ parts. One part is ${2*k} \\div {a-b} = {o}$. In all ${o} \\cdot {a+b} = {v}$."), ("Өгөхөөс өмнө Ганаа хэдээр илүү байсан бэ?", "How many more did Ganaa have before giving any away?"), [f"Eq({o*a} - {k}, {o*b} + {k})", f"Eq({o*a} + {o*b}, {v})"])
 
 
-@X.kind("multi-step", 4, [(4, 3, 24, 6, 5), (3, 5, 30, 10, 4), (5, 2, 40, 3, 6)])
+@X.kind("multi-step", 4, [(4, 3, 24, 6, 5), (3, 5, 30, 10, 4), (5, 2, 20, 3, 6)])
 def _(a, t, n, b, s):
     u = Q(n, a * t)
     v = u * b * s

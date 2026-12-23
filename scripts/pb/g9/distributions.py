@@ -45,7 +45,7 @@ WHY.update({
     "q-not-iqr": ("Энэ нь нэг квартил. Хоёр квартилын зөрүүг олно.", "That is one quartile. Find the difference of the two."),
     "half-box": ("Хайрцгийн зөвхөн нэг хагасыг авчээ.", "Only one half of the box was used."),
     "median-taken": ("Медиан ба квартилыг андуурчээ.", "The median and a quartile were mixed up."),
-    "peak-names": ("Хазайлтыг оргил биш, урт сүүл нэрлэнэ.", "The long tail names the skew, not the peak."),
+    "peak-names": ("Хазайлтыг оргилоор биш, урт сүүлээр нь нэрлэнэ.", "The long tail names the skew, not the peak."),
     "wrong-shape": ("Диаграммын хоёр талыг харьцуулаарай.", "Compare the two sides of the diagram."),
     "long-is-many": ("Хэсэг урт байх нь утгууд нь сийрэг гэсэн үг. Хэсэг бүрд утгын дөрөвний нэг оршино.", "A long section means the values are spread out. Each section holds a quarter of them."),
     "no-1.5": ("КХД-ыг $1.5$-аар үржүүлээгүй байна.", "The IQR was not multiplied by $1.5$."),
@@ -193,10 +193,10 @@ A = Part("A", 1, ("Цэгэн диаграмм ба гистограмм", "Dot 
 def _(c, v):
     hi = [k for k in c if k > v]
     a = sum(c[k] for k in hi)
-    return P(f"Цэгэн диаграммд сурагчдын долоо хоногт спортоор хичээллэсэн цагийг үзүүлэв. {W(v, 'abl')} олон цаг хичээллэсэн хэдэн сурагч байна вэ?",
+    return P(f"Цэгэн диаграммд сурагчдын долоо хоногт спортоор хичээллэсэн цагийг үзүүлэв. ${v}$ цагаас илүү хичээллэсэн хэдэн сурагч байна вэ?",
              f"The dot plot shows how many hours a week some pupils do sport. How many pupils do sport for more than ${v}$ hours?",
              m(a), ws((a + c[v], "edge-value"), (len(hi), "columns-not-dots"), (sum(c.values()) - a, "the-rest"), (c[v], "one-step-short", (f"Энэ нь яг ${v}$ цаг хичээллэсэн сурагчид.", f"Those are the pupils with exactly ${v}$ hours.")), (a + 1, "arith")),
-             (f"${v}$-ийн баруун талын цэгүүдийг тоолно: ${' + '.join(str(c[k]) for k in hi)} = {a}$.", f"Count the dots to the right of ${v}$: ${' + '.join(str(c[k]) for k in hi)} = {a}$."),
+             (f"{W(v, 'gen')} баруун талын цэгүүдийг тоолно: ${' + '.join(str(c[k]) for k in hi)} = {a}$.", f"Count the dots to the right of ${v}$: ${' + '.join(str(c[k]) for k in hi)} = {a}$."),
              (f"Яг ${v}$ цаг хичээллэсэн сурагчид орох уу?", f"Do pupils with exactly ${v}$ hours count?"),
              [eq("+".join(str(c[k]) for k in hi), a), eq(f"{sum(c.values())}-" + "-".join(str(c[k]) for k in c if k <= v), a)],
              fig=dots(c, (min(c) - 1, max(c) + 1), ("Цаг", "Hours")))
@@ -205,10 +205,10 @@ def _(c, v):
 @A.kind("figure", 2, [((4, 7, 6, 3), 2, 5), ((3, 5, 8, 6, 3), 2, 5), ((2, 6, 9, 5, 2, 1), 3, 10)])
 def _(cs, k, w):
     t, a, n = k * w, sum(cs[:k]), sum(cs)
-    return P(f"Гистограммд зорчигчдын автобус хүлээсэн хугацааг үзүүлэв. Зорчигчдын хэдэн хувь нь {W(t, 'abl')} бага минут хүлээсэн бэ? {EDGE[0]}",
+    return P(f"Гистограммд зорчигчдын автобус хүлээсэн хугацааг үзүүлэв. Зорчигчдын хэдэн хувь нь ${t}$ минутаас бага хүлээсэн бэ? {EDGE[0]}",
              f"The histogram shows how long some passengers waited for a bus. What percent of them waited less than ${t}$ minutes? {EDGE[1]}",
              pc(Q(100 * a, n)), ws((Q(100 * k, len(cs)), "bars-not-values"), (100 - Q(100 * a, n), "the-rest"), (a, "not-percent"), (Q(100 * cs[k - 1], n), "one-step-short", ("Зөвхөн нэг интервалыг авчээ.", "Only one interval was used.")), (Q(100 * a, n) + 5, "arith"), f=pc),
-             (f"Нийт ${' + '.join(map(str, cs))} = {n}$ зорчигч. {W(t, 'abl')} бага: ${' + '.join(map(str, cs[:k]))} = {a}$. $\\frac{{{a}}}{{{n}}} = {n_(Q(100 * a, n))}\\%$.", f"There are ${' + '.join(map(str, cs))} = {n}$ passengers. Less than ${t}$: ${' + '.join(map(str, cs[:k]))} = {a}$. $\\frac{{{a}}}{{{n}}} = {n_(Q(100 * a, n))}\\%$."),
+             (f"Нийт ${' + '.join(map(str, cs))} = {n}$ зорчигч. ${t}$ минутаас бага: ${' + '.join(map(str, cs[:k]))} = {a}$. $\\frac{{{a}}}{{{n}}} = {n_(Q(100 * a, n))}\\%$.", f"There are ${' + '.join(map(str, cs))} = {n}$ passengers. Less than ${t}$: ${' + '.join(map(str, cs[:k]))} = {a}$. $\\frac{{{a}}}{{{n}}} = {n_(Q(100 * a, n))}\\%$."),
              ("Эхлээд бүх баганын өндрийг нэмээрэй.", "First add the heights of all the bars."), [eq(f"100*{cx(cs[:k])}/{cx(cs)}", Q(100 * a, n))],
              fig=hist(0, w, cs, ("Минут", "Minutes"), ("Зорчигчийн тоо", "Passengers")))
 
@@ -244,7 +244,7 @@ def _(n, cs, r):
 @A.kind("figure", 2, [((2, 5, 6, 8, 4, 1), 5), ((1, 3, 7, 4, 5, 2), 10), ((3, 3, 2, 7, 9, 4), 2)])
 def _(cs, w):
     v = [cs[i] + cs[i + 1] for i in (0, 2, 4)]
-    return P(f"Гистограммын интервалын өргөн ${w}$. Мөн өгөгдлөөр интервалын өргөнийг {W(2 * w, 'ins')} авч дахин зурвал баганууд ямар өндөртэй болох вэ? Зүүнээс нь эхлэн бичээрэй.",
+    return P(f"Гистограммын интервалын өргөн ${w}$. Энэ өгөгдлөөр интервалын өргөнийг {W(2 * w, 'ins')} авч гистограммыг дахин зурвал баганууд ямар өндөртэй болох вэ? Зүүнээс нь эхлэн бичээрэй.",
              f"The intervals of this histogram are ${w}$ wide. The same data is drawn again with intervals ${2 * w}$ wide. How high are the new bars, from left to right?",
              seq(v), [(seq([Q(x, 2) for x in v]), "wrong-idea", ("Өндрүүдийг дундажлахгүй, нэмнэ.", "The heights are added, not averaged.")), (seq([max(cs[i], cs[i + 1]) for i in (0, 2, 4)]), "wrong-idea", ("Хос бүрийн зөвхөн өндөр баганыг авчээ.", "Only the taller bar of each pair was used.")), (seq([2 * c for c in cs[:3]]), "wrong-idea", ("Багана бүрийг хоёр дахин өсгөхгүй. Зэргэлдээ хоёрыг нэгтгэнэ.", "Bars are not doubled. Neighbours are joined.")), (seq([v[0], v[1] + 1, v[2] - 1]), "arith")],
              (f"Зэргэлдээ хоёр интервал нэг болно: ${cs[0]} + {cs[1]} = {v[0]}$, ${cs[2]} + {cs[3]} = {v[1]}$, ${cs[4]} + {cs[5]} = {v[2]}$.", f"Two neighbouring intervals become one: ${cs[0]} + {cs[1]} = {v[0]}$, ${cs[2]} + {cs[3]} = {v[1]}$, ${cs[4]} + {cs[5]} = {v[2]}$."),
@@ -260,10 +260,12 @@ def _(cs, w, a):
     i = next(j for j in range(len(cs)) if sum(cs[:j + 1]) >= p)
     I = lambda j: f"${iv(a + j * w, a + (j + 1) * w)}$"
     top, mid = cs.index(max(cs)), len(cs) // 2
+    assert i, "the solution counts the values before the median's interval"
+    pre = " + ".join(map(str, cs[:i])) + (f" = {sum(cs[:i])}" if i > 1 else "")
     ways = [(I(top), "wrong-idea", ("Энэ бол хамгийн өндөр багана. Медиан тэнд заавал байхгүй.", "That is the tallest bar. The median need not be there.")), (I(mid), "bars-not-values"), (I(i + 1 if i + 1 < len(cs) else i - 1), "arith"), (I(i - 1 if i else 4), "arith"), (I(0), "wrong-idea"), (I(4), "wrong-idea")]
     return P(f"Гистограммд ${n}$ сурагчийн оноог үзүүлэв. Медиан аль интервалд байна вэ?", f"The histogram shows the scores of ${n}$ pupils. Which interval contains the median?",
              I(i), ways,
-             (f"${n}$ утгын голынх нь ${p}$-р байранд байна. Эхний {'интервалд' if i == 0 else 'интервалуудад'} ${' + '.join(map(str, cs[:i + 1]))} = {sum(cs[:i + 1])}$ утга багтах тул медиан {I(i)} интервалд байна.", f"The middle of ${n}$ values is number ${p}$. Up to this interval there are ${' + '.join(map(str, cs[:i + 1]))} = {sum(cs[:i + 1])}$ values, so the median is in {I(i)}."),
+             (f"${n}$ утгын голынх нь ${p}$-р байранд байна. {I(i)} интервалаас өмнө ${pre}$ утга, түүнийг оруулбал ${sum(cs[:i + 1])}$ утга байна. Тиймээс ${p}$-р утга {I(i)} интервалд орно.", f"The middle of ${n}$ values is number ${p}$. There are ${pre}$ values before {I(i)} and ${sum(cs[:i + 1])}$ with it included. So value number ${p}$ is in {I(i)}."),
              ("Голын утга хэддүгээр байранд байх вэ? Баганын өндрийг зүүнээс нэмээрэй.", "Which place is the middle value in? Add the bar heights from the left."),
              [eq(f"({cx(cs)}+1)/2", p), f"{sum(cs[:i])} < {p}", f"{cx(cs[:i + 1])} >= {p}"], fig=hist(a, w, cs, ("Оноо", "Score")))
 
@@ -292,7 +294,8 @@ def _(cs, s, why):
     ch = {"r": [f"{cs[1]} > {cs[2]}", f"{cx(cs[:2])} > {cx(cs[4:])}"], "l": [f"{cs[5]} > {cs[4]}", f"{cx(cs[5:])} > {cx(cs[:3])}"], "b": [f"{cs[1]} > {cs[3]}", f"{cs[5]} > {cs[3]}"]}[s]
     return P("Гистограммын хэлбэрийг нэг үг эсвэл хэллэгээр нэрлээрэй.", "Name the shape of this histogram in a word or two.",
              SHAPES[s], [(SHAPES[tag], "peak-names" if s != "b" else "wrong-shape"), *[(SHAPES[t], "wrong-shape") for t in "subr" if t not in (s, tag)]],
-             (f"Гистограмм {why[0]} тул {SHAPES[s][0]}.", f"The histogram {why[1]}, so it is {SHAPES[s][1]}."),
+             (f"Гистограмм {why[0]} тул {SHAPES[s][0]}.", f"The histogram {why[1]}, so it is {SHAPES[s][1]}.") if s != "b" else
+             (f"Гистограммд ${iv(10, 20)}$ ба ${iv(50, 60)}$ дээр хоёр тусдаа оргил байна. Ийм хэлбэрийг {SHAPES[s][0]} гэнэ.", f"The histogram {why[1]}, at ${iv(10, 20)}$ and ${iv(50, 60)}$. This shape is called {SHAPES[s][1]}."),
              ("Урт сүүл аль талд байна вэ? Хэдэн оргил байна вэ?", "Where is the long tail? How many peaks are there?"), ch,
              fig=hist(0, 10, cs, ("Утга", "Value"), ("Давтамж", "Frequency")))
 
@@ -335,7 +338,7 @@ def _(c, sgn):
     a, md = Q(T, n), med(s)
     d = abs(a - md)
     assert (a > md) == (sgn > 0)
-    return P("Цэгэн диаграммын дундаж ба медианыг олоорой. Тэдгээрийн зөрүү хэд вэ? (Ихээс нь багыг нь хасна.)", "Find the mean and the median of the dot plot. What is their difference (larger minus smaller)?",
+    return P("Цэгэн диаграммын дундаж ба медианы зөрүү хэд вэ? (Ихээс нь багыг нь хасна.)", "What is the difference between the mean and the median of the dot plot (larger minus smaller)?",
              m(d), ws((a, "one-step-short", ("Энэ нь дундаж.", "That is the mean.")), (md, "one-step-short", ("Энэ нь медиан.", "That is the median.")), (abs(Q(sum(c), len(c)) - md), "columns-not-dots", ("Давтагдсан утга бүрийг тоолоогүй байна.", "Repeated values were counted only once.")), (d + 1, "arith"), (d + Q(1, 2), "arith")),
              (f"Дундаж ${T} \\div {n} = {n_(a)}$, медиан {m(md)}. Зөрүү нь {m(d)}. Урт сүүл {'баруун' if sgn > 0 else 'зүүн'} талд байгаа тул дундаж {'их' if sgn > 0 else 'бага'} гарчээ.", f"The mean is ${T} \\div {n} = {n_(a)}$ and the median is {m(md)}. The difference is {m(d)}. The long tail is on the {'right' if sgn > 0 else 'left'}, so the mean is {'larger' if sgn > 0 else 'smaller'}."),
              ("Цэг бүр нэг утга. Давтагдсаныг бүгдийг нь нэмээрэй.", "Each dot is one value. Add the repeated ones too."), [eq(f"Abs(({'+'.join(f'{v}*{k}' for v, k in c.items())})/{cx(c.values())} - {mx(s)})", d)],
@@ -349,8 +352,8 @@ def _(c, r, v):
     got = sum(1 for x in s if abs(x - md) <= r)
     assert got == v
     a = Q(sum(s), len(s))
-    return P(f"Цэгэн диаграммд зугаалгад оролцсон хүмүүсийн насыг үзүүлэв. Наснуудын медианыг олоорой. Нас нь медианаас {W(r, 'abl')} илүүгүй жилийн зөрүүтэй хэдэн хүн байна вэ?",
-             f"The dot plot shows the ages of the people on a picnic. Find the median age. How many people are within ${r}$ years of it?",
+    return P(f"Цэгэн диаграммд зугаалгад оролцсон хүмүүсийн насыг үзүүлэв. Нас нь наснуудын медианаас ${r}$ жилээс илүүгүй зөрөх хэдэн хүн байна вэ?",
+             f"The dot plot shows the ages of the people on a picnic. How many people are within ${r}$ years of the median age?",
              m(v), ws((len(s) // 2, "wrong-idea", ("Медианы ойролцоо олон хүн байх албагүй.", "There need not be many people near the median.")), (max(c.values()), "wrong-idea", ("Энэ нь хамгийн өндөр баганын цэгийн тоо.", "That is the height of the tallest column.")), (len(s), "one-step-short", ("Энэ нь нийт хүний тоо.", "That is everyone.")), (v + 2, "arith")),
              (f"Медиан {m(md)}. Түүнд ойр насны {'ганц хүн байна' if v else 'хүн алга, хариу ' + m(0)}. Хоёр оргилтой өгөгдөлд медиан ихэнх хүний насыг төлөөлж чадахгүй.", f"The median is {m(md)}. {'Only one person is' if v else 'Nobody is'} close to it{'' if v else ', so the answer is ' + m(0)}. When there are two peaks, the median may describe almost nobody."),
              ("Медианыг олоод, түүний хоёр талыг диаграммаас хараарай.", "Find the median, then look on both sides of it."),
@@ -439,7 +442,7 @@ def _(a, b, xs):
 
 # --- D ---------------------------------------------------------------------
 D = Part("D", 2, ("Квартил ба КХД", "Quartiles and the IQR"),
-         ("Квартил хоорондын далайц (КХД) нь дээд ба доод квартилын зөрүү. Тэгш тооны утгыг хоёр тэнцүү хагаст хуваана, сондгой бол голын утгыг орхино.", "The interquartile range (IQR) is the upper quartile minus the lower quartile. Cut an even number of values into two halves. With an odd number, leave the middle value out."),
+         ("Квартил хоорондын далайц (КХД) нь дээд ба доод квартилын зөрүү. Утгын тоо тэгш бол өгөгдлийг хоёр тэнцүү хагаст хуваана, сондгой бол голын утгыг аль ч хагаст оруулахгүй.", "The interquartile range (IQR) is the upper quartile minus the lower quartile. Cut an even number of values into two equal halves. With an odd number, the middle value goes in neither half."),
          ("Квартил, КХД-ыг жагсаалт, хүснэгт, диаграммаас олж, тэдгээрээс буцааж бодох.", "Find quartiles and the IQR from a list, a table or a diagram, and work backwards from them."),
          ("Эрэмбэлж, медианаар хоёр хувааж, хагас бүрийн медианыг олно.", "Order the data, cut it at the median, and find the median of each half."))
 
@@ -460,7 +463,7 @@ def _(xs):
     s = sorted(xs)
     raw = abs(med(xs[4:]) - med(xs[:4]))
     v = f[3] - f[1]
-    return P(f"Найман сурагч гэрийн даалгавраа хийхэд дараах минутыг зарцуулжээ: {lst(xs)}. {HM[0]} Квартил хоорондын далайцыг (КХД) олоорой.", f"Eight pupils finished their homework in these numbers of minutes: {lst(xs)}. {HM[1]} Find the interquartile range (IQR).",
+    return P(f"Найман сурагчийн гэрийн даалгавраа хийхэд зарцуулсан хугацаа (минутаар): {lst(xs)}. {HM[0]} Квартил хоорондын далайцыг (КХД) олоорой.", f"Eight pupils finished their homework in these numbers of minutes: {lst(xs)}. {HM[1]} Find the interquartile range (IQR).",
              m(v), ws((s[-1] - s[0], "whole-range"), (raw, "unsorted"), (s[6] - s[2], "one-middle"), (f[3] - f[2], "half-box"), (s[5] - s[1], "one-middle")),
              (f"Эрэмбэлбэл {seq(s)}. $Q_1 = \\frac{{{s[1]} + {s[2]}}}{{2}} = {n_(f[1])}$, $Q_3 = \\frac{{{s[5]} + {s[6]}}}{{2}} = {n_(f[3])}$, КХД нь ${n_(f[3])} - {n_(f[1])} = {n_(v)}$.", f"In order: {seq(s)}. $Q_1 = \\frac{{{s[1]} + {s[2]}}}{{2}} = {n_(f[1])}$ and $Q_3 = \\frac{{{s[5]} + {s[6]}}}{{2}} = {n_(f[3])}$, so the IQR is ${n_(f[3])} - {n_(f[1])} = {n_(v)}$."),
              ("Эхлээд эрэмбэлээд дөрөв дөрвөөр нь хуваагаарай.", "Order the numbers, then split them four and four."), [eq(f"{q3x(xs)}-{q1x(xs)}", v)])
@@ -478,16 +481,18 @@ def _(c):
              fig=dots(c, (0, max(c) + 1), ("Номын тоо", "Books")))
 
 
-@D.kind("figure", 2, [((10, 20, 30, 40, 50), (3, 6, 4, 4, 7)), ((36, 37, 38, 39, 40), (7, 6, 3, 5, 3)), ((1, 2, 3, 4, 5), (2, 4, 6, 7, 9))])
+@D.kind("figure", 2, [((10, 20, 30, 40, 50), (2, 9, 6, 4, 3)), ((36, 37, 38, 39, 40), (8, 6, 5, 3, 2)), ((1, 2, 3, 4, 5), (2, 4, 6, 7, 9))])
 def _(vs, cs):
     s = pull(dict(zip(vs, cs)))
     f = five(s)
     n, v = len(s), f[3] - f[1]
     st = vs[1] - vs[0]
+    naive = med(vs[3:]) - med(vs[:2])  # the listed values without their frequencies
+    assert naive != v, "ignoring the frequencies must not give the key"
     q = n // 4
     tb = lambda k: table([("Утга", "Value")[k], *map(m, vs)], [[("Давтамж", "Frequency")[k], *map(m, cs)]])
     return P(f"Хүснэгтэд өгсөн өгөгдлийн КХД-ыг олоорой.{tb(0)}", f"Find the IQR of the data in the table.{tb(1)}",
-             m(v), ws((vs[-1] - vs[0], "whole-range"), (cs[3] - cs[1], "wrong-idea", ("Давтамжуудыг хасчээ. КХД-ыг утгаар олно.", "The frequencies were subtracted. The IQR uses the values.")) if cs[3] > cs[1] else (f[3], "q-not-iqr"), (vs[3] - vs[1], "wrong-idea", ("Давтамжийг тооцоогүй байна.", "The frequencies were not used.")), (f[1], "q-not-iqr"), (v + st, "arith"), (f[3], "q-not-iqr"), (f[2], "median-taken")),
+             m(v), ws((vs[-1] - vs[0], "whole-range"), (naive, "wrong-idea", ("Давтамжийг тооцоогүй байна.", "The frequencies were not used.")), (f[3], "q-not-iqr"), (f[3] - f[2], "half-box", ("Энэ нь $Q_3$ ба медианы зөрүү.", "That is the difference of $Q_3$ and the median.")), (f[1], "q-not-iqr"), (v + st, "arith"), (f[2], "median-taken")),
              (f"Нийт ${n}$ утга, хагас бүрд ${n // 2}$. $Q_1$ нь ${q}$ ба ${q + 1}$-р байрын утгын дундаж: {m(f[1])}. $Q_3$ нь ${n // 2 + q}$ ба ${n // 2 + q + 1}$-р байрынх: {m(f[3])}. КХД нь {m(v)}.", f"There are ${n}$ values, ${n // 2}$ in each half. $Q_1$ is the average of numbers ${q}$ and ${q + 1}$: {m(f[1])}. $Q_3$ comes from numbers ${n // 2 + q}$ and ${n // 2 + q + 1}$: {m(f[3])}. The IQR is {m(v)}."),
              ("Нийт хэдэн утга байна вэ? Хагас бүрийн голын байрыг олоорой.", "How many values are there? Find the middle places of each half."), [eq(f"{q3x(s)}-{q1x(s)}", v), eq(cx(cs), n)])
 
@@ -517,7 +522,7 @@ def _(xs, y):
     ys = [*xs[:-1], y]
     v = f[3] - f[1]
     r = y - xs[0]
-    return P(f"{lst(xs)} өгөгдлийн хамгийн их утгыг {W(y, 'ins')} сольжээ. Шинэ далайц ба КХД хэд вэ?", f"In the data {lst(xs)} the greatest value is replaced by ${y}$. What are the new range and IQR?",
+    return P(f"{lst(xs)} өгөгдлийн хамгийн их утгын оронд ${y}$ гэж бичжээ. Шинэ далайц ба КХД хэд вэ?", f"In the data {lst(xs)} the greatest value is replaced by ${y}$. What are the new range and IQR?",
              ri(r, v), [(ri(f[4] - f[0], v), "one-step-short", ("Далайц хамгийн их утгаас хамаарна. Шинээр бодоорой.", "The range depends on the greatest value. Work it out again.")), (ri(r, r), "wrong-idea", ("КХД хоёр захын утгыг ашигладаггүй.", "The IQR does not use the end values.")), (ri(r, v + y - xs[-1]), "wrong-idea", ("Хамгийн их утга өөрчлөгдөхөд $Q_3$ хөдлөхгүй.", "Changing the greatest value does not move $Q_3$.")), (ri(y, v), "arith", ("Хамгийн бага утгыг хасаагүй байна.", "The least value was not subtracted."))],
              (f"Далайц ${y} - {xs[0]} = {r}$. $Q_1 = {n_(f[1])}$, $Q_3 = {n_(f[3])}$ хэвээр тул КХД ${n_(f[3])} - {n_(f[1])} = {n_(v)}$ хэвээр үлдэнэ.", f"The range is ${y} - {xs[0]} = {r}$. $Q_1 = {n_(f[1])}$ and $Q_3 = {n_(f[3])}$ do not change, so the IQR is still ${n_(f[3])} - {n_(f[1])} = {n_(v)}$."),
              ("Аль хэмжигдэхүүн хамгийн их утгыг ашигладаг вэ?", "Which of the two uses the greatest value?"), [eq(f"{q3x(ys)}-{q1x(ys)}", v), eq(f"{y}-{xs[0]}", r)])
@@ -537,15 +542,15 @@ def _(md, i, k, c):
 @D.kind("explain", 2, [
     (("КХД нь далайцаас их байж болох уу? Шалтгааныг бичээрэй.", "Can the IQR be greater than the range? Give a reason."),
      ("Үгүй. Хоёр квартил хоёулаа захын утгуудын хооронд байна.", "No. Both quartiles lie between the end values."),
-     [(("Тийм. КХД бүх утгыг ашигладаг.", "Yes. The IQR uses all the values."), "wrong-idea"), (("Тийм. Өгөгдөл хазайсан үед.", "Yes. When the data is skewed."), "wrong-idea"), (("Заримдаа. Онцгой утгатай үед.", "Sometimes. When there is an outlier."), "wrong-idea", ("Онцгой утга далайцыг ихэсгэнэ, КХД-ыг биш.", "An outlier makes the range larger, not the IQR."))],
+     [(("Тийм. КХД бүх утгыг ашигладаг.", "Yes. The IQR uses all the values."), "wrong-idea", ("КХД зөвхөн хоёр квартилаас хамаарна.", "The IQR depends only on the two quartiles.")), (("Тийм. Өгөгдөл хазайсан үед.", "Yes. When the data is skewed."), "wrong-idea", ("Өгөгдөл хазайсан ч квартилууд хамгийн бага ба хамгийн их утгын хооронд байна.", "Even in skewed data the quartiles lie between the least and greatest values.")), (("Заримдаа. Онцгой утгатай үед.", "Sometimes. When there is an outlier."), "wrong-idea", ("Онцгой утга далайцыг ихэсгэнэ, КХД-ыг биш.", "An outlier makes the range larger, not the IQR."))],
      ("$Q_1$ хамгийн бага утгаас багагүй, $Q_3$ хамгийн их утгаас ихгүй. Тиймээс $Q_3 - Q_1$ далайцаас хэтрэхгүй.", "$Q_1$ is not below the least value and $Q_3$ is not above the greatest. So $Q_3 - Q_1$ cannot be more than the range."), None),
     (("Далайц нь $0$ биш боловч КХД нь $0$ байх өгөгдөл байж болох уу? Шалтгааныг бичээрэй.", "Can a data set have IQR $0$ but a range that is not $0$? Give a reason."),
      ("Тийм. Голын хагасын утгууд бүгд ижил байж болно.", "Yes. The values in the middle half can all be equal."),
-     [(("Үгүй. Утгууд ялгаатай бол КХД эерэг.", "No. If values differ, the IQR is positive."), "wrong-idea"), (("Үгүй. КХД далайцын хагастай тэнцүү.", "No. The IQR is half the range."), "wrong-idea"), (("Хэзээ ч биш. Квартилууд үргэлж ялгаатай.", "Never. The quartiles are always different."), "wrong-idea")],
+     [(("Үгүй. Утгууд ялгаатай бол КХД эерэг.", "No. If values differ, the IQR is positive."), "wrong-idea", ("$1, 5, 5, 5, 5, 5, 9$ өгөгдлөөр шалгаарай.", "Check it with the data $1, 5, 5, 5, 5, 5, 9$.")), (("Үгүй. КХД далайцын хагастай тэнцүү.", "No. The IQR is half the range."), "wrong-idea", ("$1, 5, 5, 5, 5, 5, 9$ өгөгдлөөр шалгаарай.", "Check it with the data $1, 5, 5, 5, 5, 5, 9$.")), (("Хэзээ ч биш. Квартилууд үргэлж ялгаатай.", "Never. The quartiles are always different."), "wrong-idea", ("$1, 5, 5, 5, 5, 5, 9$ өгөгдлөөр шалгаарай.", "Check it with the data $1, 5, 5, 5, 5, 5, 9$."))],
      ("Жишээ нь $1, 5, 5, 5, 5, 5, 9$ өгөгдөлд $Q_1 = Q_3 = 5$, харин далайц нь $8$.", "For example in $1, 5, 5, 5, 5, 5, 9$ we have $Q_1 = Q_3 = 5$, while the range is $8$."), [eq(q3x([1, 5, 5, 5, 5, 5, 9]) + "-" + q1x([1, 5, 5, 5, 5, 5, 9]), 0), "Ne(9-1, 0)"]),
     (("Медиан нь $Q_1$-тэй тэнцүү байж болох уу? Шалтгааныг бичээрэй.", "Can the median be equal to $Q_1$? Give a reason."),
-     ("Тийм. Хоёрын хоорондох утгууд ижил байж болно.", "Yes. The values between them can be equal."),
-     [(("Үгүй. Медиан үргэлж $Q_1$-ээс их.", "No. The median is always greater than $Q_1$."), "wrong-idea"), (("Үгүй. Медиан хайрцгийн яг голд байна.", "No. The median is in the middle of the box."), "wrong-idea"), (("Хэзээ ч биш. Хагасууд өөр утгатай.", "Never. The halves have different values."), "wrong-idea")],
+     ("Тийм. $Q_1$ ба медианы хоорондох утгууд ижил байж болно.", "Yes. The values between $Q_1$ and the median can be equal."),
+     [(("Үгүй. Медиан үргэлж $Q_1$-ээс их.", "No. The median is always greater than $Q_1$."), "wrong-idea", ("$2, 4, 4, 4, 7, 7, 9$ өгөгдлөөр шалгаарай.", "Check it with the data $2, 4, 4, 4, 7, 7, 9$.")), (("Үгүй. Медиан хайрцгийн яг голд байна.", "No. The median is in the middle of the box."), "wrong-idea", ("$2, 4, 4, 4, 7, 7, 9$ өгөгдлөөр шалгаарай.", "Check it with the data $2, 4, 4, 4, 7, 7, 9$.")), (("Хэзээ ч биш. Хагасууд өөр утгатай.", "Never. The halves have different values."), "wrong-idea", ("$2, 4, 4, 4, 7, 7, 9$ өгөгдлөөр шалгаарай.", "Check it with the data $2, 4, 4, 4, 7, 7, 9$."))],
      ("Жишээ нь $2, 4, 4, 4, 7, 7, 9$ өгөгдөлд $Q_1 = 4$, медиан нь ч $4$.", "For example in $2, 4, 4, 4, 7, 7, 9$ we have $Q_1 = 4$ and the median is also $4$."), [eq(q1x([2, 4, 4, 4, 7, 7, 9]), mx([2, 4, 4, 4, 7, 7, 9]))])])
 def _(st, ans, wrong, why, check):
     return P(st[0], st[1], ans, wrong, why, ("Долоон тоотой жижиг жишээ зохиож шалгаарай.", "Try a small example with seven numbers."), check)
@@ -564,7 +569,7 @@ def _(f, x, st, xl):
     return P("Хайрцган диаграммаас далайц ба КХД-ыг олоорой.", "Find the range and the IQR from the box plot.",
              ri(r, v), [(ri(v, r), "wrong-idea", ("Далайц ба КХД-ыг сольжээ.", "The range and the IQR have changed places.")), (ri(r, f[3] - f[2]), "half-box"), (ri(x[1] - x[0], v), "wrong-idea", ("Тэнхлэгийн урт биш, сүүлүүдийн үзүүрийн зөрүүг олно.", "Use the ends of the whiskers, not the ends of the axis.")), (ri(f[4], v), "arith", ("Хамгийн бага утгыг хасаагүй байна.", "The least value was not subtracted."))],
              (f"Далайц ${f[4]} - {par_(f[0])} = {r}$. КХД ${f[3]} - {par_(f[1])} = {v}$.", f"Range: ${f[4]} - {par_(f[0])} = {r}$. IQR: ${f[3]} - {par_(f[1])} = {v}$."),
-             ("Далайц нь сүүлүүдийн үзүүр хоорондын, КХД нь хайрцгийн урт.", "The range runs between the ends of the whiskers, the IQR is the length of the box."), [eq(f"{f[4]}-({f[0]})", r), eq(f"{f[3]}-({f[1]})", v)], fig=boxplots([(None, *f)], x, st, xl))
+             ("Далайц нь сүүлүүдийн үзүүр хоорондын зай, КХД нь хайрцгийн урт.", "The range runs between the ends of the whiskers, the IQR is the length of the box."), [eq(f"{f[4]}-({f[0]})", r), eq(f"{f[3]}-({f[1]})", v)], fig=boxplots([(None, *f)], x, st, xl))
 
 
 def par_(v):
@@ -766,11 +771,12 @@ G = Part("G", 2, ("Алдааг олоорой", "Find the mistake"),
          ("Алхам бүрийг өөрөө хийгээд, аль нь зөрж байгааг харна.", "Do each step yourself and see where it differs."))
 
 
-@G.kind("find-the-mistake", 1, [((7, 3, 11, 5, 14, 9, 16, 12), ("Бат", "Bat")), ((20, 8, 15, 12, 6, 18, 9, 25), ("Сараа", "Saraa")), ((31, 26, 40, 22, 35, 28, 44, 37), ("Тэмүүлэн", "Temuulen"))])
+@G.kind("find-the-mistake", 1, [((7, 3, 11, 9, 14, 5, 16, 12), ("Бат", "Bat")), ((20, 8, 15, 12, 6, 18, 9, 25), ("Сараа", "Saraa")), ((31, 26, 40, 22, 35, 28, 44, 37), ("Тэмүүлэн", "Temuulen"))])
 def _(xs, w):
     f = five(xs, loose=True)
     raw = Q(xs[1] + xs[2], 2)
     s = sorted(xs)
+    assert med(sorted(xs[:4])) != f[1], "ordering only the first four must not give the key"
     return P(f"{w[0]} {lst(xs)} өгөгдлийн доод хагасыг {seq(xs[:4])} гэж аваад $Q_1 = \\frac{{{xs[1]} + {xs[2]}}}{{2}} = {n_(raw)}$ гэж бичив. {HM[0]} Зөв $Q_1$ хэд вэ?",
              f"For the data {lst(xs)}, {w[1]} took {seq(xs[:4])} as the lower half and wrote $Q_1 = \\frac{{{xs[1]} + {xs[2]}}}{{2}} = {n_(raw)}$. {HM[1]} What is the right $Q_1$?",
              m(f[1]), ws((med(sorted(xs[:4])), "unsorted", ("Зөвхөн эхний дөрвөн тоог эрэмбэлжээ. Бүх өгөгдлийг эрэмбэлнэ.", "Only the first four numbers were ordered. Order all the data.")), (f[3], "wrong-idea", ("Энэ нь $Q_3$.", "That is $Q_3$.")), (s[1], "one-middle"), (f[2], "median-taken"), (s[2], "one-middle")),
@@ -785,7 +791,7 @@ def _(cs, s):
     a, b = SHAPES[s], SHAPES["l" if r else "r"]
     return P(f"«Ихэнх утга {side[0]} талд овоорсон тул гистограмм {side[0]} тийш хазайсан» гэж Ану хэлэв. Алдааг засаж, хэлбэрийг зөв нэрлээрэй.", f"Anu says: “Most values are piled up on the {side[1]}, so the histogram is {side[1]}-skewed.” Correct her mistake and name the shape.",
              a, [(b, "peak-names"), (SHAPES["s"], "wrong-shape"), (SHAPES["b"], "wrong-shape")],
-             (f"Хазайлтыг овоорсон тал биш, урт сүүл нэрлэнэ. Сүүл нь {'баруун' if r else 'зүүн'} талд байна.", f"The long tail names the skew, not the pile. The tail is on the {'right' if r else 'left'}."),
+             (f"Хазайлтыг овоорсон талаар биш, урт сүүлээр нь нэрлэнэ. Сүүл нь {'баруун' if r else 'зүүн'} талд байна.", f"The long tail names the skew, not the pile. The tail is on the {'right' if r else 'left'}."),
              ("Урт сүүл аль талд байна вэ?", "On which side is the long tail?"), [f"{cx(cs[:2])} {'>' if r else '<'} {cx(cs[-2:])}", f"{cs[1]} > {cs[-1]}" if r else f"{cs[-2]} > {cs[0]}"],
              fig=hist(0, 5, cs, ("Утга", "Value"), ("Давтамж", "Frequency")))
 
@@ -819,7 +825,7 @@ def _(a, md, b, side):
 def _(cs, w, k):
     n, a = sum(cs), sum(cs[:k])
     v, bad = Q(100 * a, n), Q(100 * k, len(cs))
-    return P(f"Гистограммд ажилтнуудын замд зарцуулсан минутыг үзүүлэв. Нараа: «Таван баганын ${k}$ нь {W(k * w, 'gen')} зүүн талд байгаа тул ажилтнуудын ${n_(bad)}\\%$ нь {W(k * w, 'abl')} бага минут зарцуулсан». Алдааг засаж, зөв хувийг олоорой. {EDGE[0]}",
+    return P(f"Гистограммд ажилтнуудын замд зарцуулсан минутыг үзүүлэв. Нараа: «Таван баганын ${k}$ нь {W(k * w, 'gen')} зүүн талд байгаа тул ажилтнуудын ${n_(bad)}\\%$ нь ${k * w}$ минутаас бага зарцуулсан». Алдааг засаж, зөв хувийг олоорой. {EDGE[0]}",
              f"The histogram shows how many minutes some workers travel. Naraa says: “${k}$ of the five bars are to the left of ${k * w}$, so ${n_(bad)}\\%$ of the workers travel less than ${k * w}$ minutes.” Correct her mistake and find the right percent. {EDGE[1]}",
              pc(v), ws((100 - v, "the-rest"), (a, "not-percent"), (Q(100 * cs[k - 1], n), "one-step-short", ("Зөвхөн нэг интервалыг авчээ.", "Only one interval was used.")), (v + 10, "arith"), (v - 10, "arith"), f=pc),
              (f"Баганыг биш, баганад байгаа хүнийг тоолно: ${' + '.join(map(str, cs[:k]))} = {a}$, нийт ${n}$. $\\frac{{{a}}}{{{n}}} = {n_(v)}\\%$.", f"Count the people in the bars, not the bars: ${' + '.join(map(str, cs[:k]))} = {a}$ out of ${n}$. $\\frac{{{a}}}{{{n}}} = {n_(v)}\\%$."),
@@ -894,9 +900,10 @@ def _(a, b):
     p, q = Q(100 * a[3], n), Q(100 * b[3], k)
     L, v, o, u = ("A", p, "B", q) if p > q else ("B", q, "A", p)
     t = lambda x, y: f"${x},\\ {n_(y)}\\%$"
+    more = ("Сурагчийн тоо олон байх нь хувь нь өндөр гэсэн үг биш.", "More pupils does not mean a higher percent.") if (b[3] > a[3]) == (o == "B") else ("Энэ бол хоёр хувийн бага нь. Өндөр хувийг асуусан.", "That is the lower of the two percents. The question asks for the higher one.")
     tb = lambda j: table([("Оноо", "Score")[j], *[f"${iv(s, s + 10)}$" for s in (0, 10, 20, 30)]], [[("$A$ анги", "Class $A$")[j], *map(m, a)], [("$B$ анги", "Class $B$")[j], *map(m, b)]])
     return P(f"Хүснэгтэд хоёр ангийн сурагчдын тоог оноогоор нь бүлэглэв. $30$ ба түүнээс дээш оноо авсан сурагчийн эзлэх хувь аль ангид өндөр вэ? Хувийг нь хамт бичээрэй.{tb(0)}", f"The table groups the pupils of two classes by score. In which class is the percent of pupils with $30$ or more higher? Give that percent too.{tb(1)}",
-             t(L, v), [(t(o, u), "wrong-idea", ("Сурагчийн тоо олон байх нь хувь нь өндөр гэсэн үг биш.", "More pupils does not mean a higher percent.")), (t(o, v), "wrong-group"), (t(L, u), "wrong-group"), (t(L, 100 - v), "the-rest")],
+             t(L, v), [(t(o, u), "wrong-idea", more), (t(o, v), "wrong-group"), (t(L, u), "wrong-group"), (t(L, 100 - v), "the-rest")],
              (f"$A$: $\\frac{{{a[3]}}}{{{n}}} = {n_(p)}\\%$. $B$: $\\frac{{{b[3]}}}{{{k}}} = {n_(q)}\\%$. ${L}$ ангид өндөр.", f"$A$: $\\frac{{{a[3]}}}{{{n}}} = {n_(p)}\\%$. $B$: $\\frac{{{b[3]}}}{{{k}}} = {n_(q)}\\%$. It is higher in class ${L}$."),
              ("Хоёр ангийн сурагчдын нийт тоо ижил үү?", "Do the two classes have the same number of pupils?"), [eq(f"Max(Rational({100 * a[3]},{n}), Rational({100 * b[3]},{k}))", v), eq(cx(a), n), eq(cx(b), k)])
 
@@ -963,7 +970,7 @@ def _(cs, w, a):
     lo = (a + (k - 1) * w) - (a + w - 1)
     return P(f"Гистограммын бүх утга бүхэл тоо. {EDGE[0]} Энэ өгөгдлийн далайцын байж болох хамгийн бага ба хамгийн их утгыг олоорой.", f"All the values in this histogram are whole numbers. {EDGE[1]} Find the least and the greatest possible range of the data.",
              seq([lo, hi]), [(seq([lo - 1, hi + 1]), "edge-value", ("Бүхэл тоо ба интервалын захыг анхаараарай.", "Think about whole numbers and the ends of the intervals.")), (seq([w * (k - 1), w * k]), "edge-value", ("Баруун захын утга интервалд орохгүй.", "The right end is not in the interval.")), (seq([lo, hi + 1]), "edge-value", ("Баруун захын утга интервалд орохгүй.", "The right end is not in the interval.")), (seq([0, hi]), "wrong-idea", ("Эхний ба сүүлчийн интервал хоёуланд нь утга бий.", "There are values in both the first and the last interval."))],
-             (f"Хамгийн бага утга {W(a, 'abl')} ${a + w - 1}$ хүртэл, хамгийн их утга {W(a + (k - 1) * w, 'abl')} ${a + k * w - 1}$ хүртэл байж болно. Бага далайц ${a + (k - 1) * w} - {a + w - 1} = {lo}$, их далайц ${a + k * w - 1} - {a} = {hi}$.", f"The least value can be from ${a}$ to ${a + w - 1}$ and the greatest from ${a + (k - 1) * w}$ to ${a + k * w - 1}$. Smallest range: ${a + (k - 1) * w} - {a + w - 1} = {lo}$. Largest range: ${a + k * w - 1} - {a} = {hi}$."),
+             (f"Хамгийн бага утга багадаа ${a}$, ихдээ ${a + w - 1}$ байж болно. Хамгийн их утга багадаа ${a + (k - 1) * w}$, ихдээ ${a + k * w - 1}$ байж болно. Хамгийн бага далайц ${a + (k - 1) * w} - {a + w - 1} = {lo}$, хамгийн их далайц ${a + k * w - 1} - {a} = {hi}$.", f"The least value can be from ${a}$ to ${a + w - 1}$ and the greatest from ${a + (k - 1) * w}$ to ${a + k * w - 1}$. Smallest range: ${a + (k - 1) * w} - {a + w - 1} = {lo}$. Largest range: ${a + k * w - 1} - {a} = {hi}$."),
              ("Хамгийн бага ба хамгийн их утга аль интервалд байгаа вэ? Тэд хэр ойр, хэр хол байж болох вэ?", "In which intervals are the least and greatest values? How close and how far apart can they be?"), [eq(f"({a}+{k - 1}*{w})-({a}+{w}-1)", lo), eq(f"({a}+{k}*{w}-1)-{a}", hi)],
              fig=hist(a, w, cs, ("Утга", "Value"), ("Давтамж", "Frequency")))
 

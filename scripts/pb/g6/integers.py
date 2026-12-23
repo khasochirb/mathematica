@@ -38,7 +38,7 @@ WHY.update({
     "order-reversed": ("Дараалал урвуу байна.", "The order is reversed."),
     "sizes-only": ("Тэмдгийг орхиж, абсолют утгаар нь бодожээ.", "The signs were dropped and only the sizes were used."),
     "end-value": ("Захын тоог буруу тоолжээ.", "An end value was counted wrongly."),
-    "abs-kept-sign": ("Абсолют утга нь тэгээс хүртэлх зай, сөрөг байж болохгүй.", "Absolute value is a distance from zero, so it is never negative."),
+    "abs-kept-sign": ("Абсолют утга нь тэг хүртэлх зай, сөрөг байж болохгүй.", "Absolute value is a distance from zero, so it is never negative."),
     "added-sizes": ("Тэмдэг өөр үед абсолют утгуудыг хасна, нэмэхгүй.", "When the signs differ, subtract the sizes, do not add them."),
     "subtracted-sizes": ("Тэмдэг ижил үед абсолют утгуудыг нэмнэ.", "When the signs are the same, add the sizes."),
     "minus-negative": ("Сөрөг тоог хасах нь эсрэг тоог нь нэмэхтэй адил.", "Subtracting a negative is adding its opposite."),
@@ -169,7 +169,7 @@ def _(t, i):
     val = {"3.5": "Rational(7,2)", "\\frac{1}{2}": "Rational(1,2)", "-0.4": "Rational(-2,5)"}[t[i]]
     rest = [x for j, x in enumerate(t) if j != i]
     return P(f"{L(t)} тоонуудын нэг нь бүхэл тоо биш. Түүнийг бичээрэй.", f"One of {L(t)} is not an integer. Write it.", n(t[i]),
-             [(n(x), "sign-lost" if x[0] == "-" else "wrong-operation", ("Сөрөг бүхэл тоо ч бүхэл тоо.", "Negative whole numbers are integers too.") if x[0] == "-" else ("Тэг бол бүхэл тоо.", "Zero is an integer.") if x == "0" else ("Энэ бол бүхэл тоо.", "This is an integer.")) for x in rest],
+             [(n(x), "sign-lost" if x[0] == "-" else "wrong-operation", ("Энэ бол сөрөг бүхэл тоо.", "This is a negative integer.") if x[0] == "-" else ("Тэг бол бүхэл тоо.", "Zero is an integer.") if x == "0" else ("Энэ бол бүхэл тоо.", "This is an integer.")) for x in rest],
              (f"${t[i]}$ нь ${lo}$ ба ${lo+1}$ хоёрын хооронд байрлана. Бусад нь бүхэл тоо.", f"${t[i]}$ lies between ${lo}$ and ${lo+1}$. The others are integers."),
              ("Аль нь хоёр бүхэл тооны хооронд орших вэ?", "Which one lies between two whole numbers?"), [f"{lo} < {val}", f"{val} < {lo+1}"])
 
@@ -223,7 +223,7 @@ def _(t, s, m, good, bad):
     return P(f"$-{t}\\square\\ {s}\\ {{-{m}}}$ үнэн болгох бүх цифрийг бичээрэй.", f"Write every digit that makes $-{t}\\square\\ {s}\\ {{-{m}}}$ true.", L(good),
              [(L(bad), "negatives-order"), (L(eq), "end-value", (f"$-{m}$ өөрөөсөө их ч биш, бага ч биш.", f"$-{m}$ is neither larger nor smaller than itself.")), (n(good[-1]), "one-only"), (n(good[0]), "one-only")],
              (f"{' ба '.join(f'$-{t}{g} {s} -{m}$' for g in good)}. Сөрөг тооны абсолют утга {'их' if s == '<' else 'бага'} байх тусам тоо өөрөө {'бага' if s == '<' else 'их'}.", f"{' and '.join(f'$-{t}{g} {s} -{m}$' for g in good)}. The {'larger' if s == '<' else 'smaller'} the size of a negative, the {'smaller' if s == '<' else 'larger'} the number."),
-             (f"Тоо $-{m}$ тооноос аль талд байх ёстой вэ?", f"On which side of $-{m}$ must the number be?"), [f"-{t}{g} {s} -{m}" for g in good] + [f"Not(-{t}{g} {s} -{m})" for g in bad])
+             (f"Бидний хайж буй тоо $-{m}$ тооноос аль талд байх ёстой вэ?", f"On which side of $-{m}$ must the number we want be?"), [f"-{t}{g} {s} -{m}" for g in good] + [f"Not(-{t}{g} {s} -{m})" for g in bad])
 
 
 @B.kind("figure", 3, [(-6, 6, -5, 2), (-5, 7, -2, 4), (-7, 7, -6, -3)])
@@ -238,8 +238,8 @@ def _(lo, hi, a, b):
 
 
 @B.kind("explain", 2, [("Хамгийн их сөрөг бүхэл тоог", "Write the largest negative integer", -1, ((0, "Тэг сөрөг тоо биш.", "Zero is not negative."), (-9, "Энэ тооноос их сөрөг тоо бий.", "There are larger negative numbers."), (-100, "Энэ тооноос их сөрөг тоо бий.", "There are larger negative numbers.")), "Сөрөг тоонуудаас тэгт хамгийн ойр нь", "The negative integer nearest zero is", ["-1 < 0", "Eq(-1 + 1, 0)"]),
-                         ("Хоёр оронтой хамгийн бага бүхэл тоог", "Write the smallest two-digit integer", -99, ((10, "Хоёр оронтой сөрөг тоо ч бий.", "There are negative two-digit numbers too."), (-10, "Энэ нь хоёр оронтой хамгийн их сөрөг тоо.", "That is the largest negative two-digit number."), (99, "Энэ нь хамгийн их нь.", "That is the largest one.")), "Сөрөг талд тэгээс хамгийн хол хоёр оронтой тоо нь", "The two-digit number furthest from zero on the negative side is", ["-99 < -10", "-99 < 10", "Eq(-99 - 1, -100)"]),
-                         ("Гурван оронтой хамгийн их сөрөг бүхэл тоог", "Write the largest negative three-digit integer", -100, ((-999, "Энэ нь хамгийн бага нь.", "That is the smallest one."), (-99, "Энэ тоо хоёр оронтой.", "This number has two digits."), (100, "Энэ тоо эерэг.", "This number is positive.")), "Гурван оронтой сөрөг тоонуудаас тэгт хамгийн ойр нь", "The negative three-digit number nearest zero is", ["-100 > -999", "Eq(-100 + 1, -99)"])])
+                         ("Хоёр оронтой хамгийн бага бүхэл тоог", "Write the smallest two-digit integer", -99, ((10, "Хоёр оронтой сөрөг тоо ч бий.", "There are negative two-digit numbers too."), (-10, "Энэ нь хоёр оронтой хамгийн их сөрөг тоо.", "That is the largest negative two-digit number."), (99, "Энэ бол хоёр оронтой хамгийн их тоо.", "That is the largest two-digit number.")), "Сөрөг талд тэгээс хамгийн хол хоёр оронтой тоо нь", "The two-digit number furthest from zero on the negative side is", ["-99 < -10", "-99 < 10", "Eq(-99 - 1, -100)"]),
+                         ("Гурван оронтой хамгийн их сөрөг бүхэл тоог", "Write the largest negative three-digit integer", -100, ((-999, "Энэ бол гурван оронтой хамгийн бага тоо.", "That is the smallest three-digit number."), (-99, "Энэ тоо хоёр оронтой.", "This number has two digits."), (100, "Энэ тоо эерэг.", "This number is positive.")), "Гурван оронтой сөрөг тоонуудаас тэгт хамгийн ойр нь", "The negative three-digit number nearest zero is", ["-100 > -999", "Eq(-100 + 1, -99)"])])
 def _(mn, en, v, wr, wm, we, ck):
     return P(f"{mn} бичээрэй.", f"{en}.", n(v), [(n(w), "negatives-order", (a, b)) for w, a, b in wr], (f"{wm} ${v}$.", f"{we} ${v}$."),
              ("Тоон шулуун дээр хаана байрлахыг төсөөлөөрэй.", "Picture where it is on the number line."), ck)
@@ -257,7 +257,7 @@ def _(a, s, b):
     v = abs(a) + s * abs(b)
     o = "+" if s > 0 else "-"
     return P(f"Бодоорой: $|{a}| {o} |{b}|$.", f"Work out $|{a}| {o} |{b}|$.", n(v),
-             [(n(a + s * b), "abs-kept-sign"), (n(abs(a) - s * abs(b)), "wrong-operation"), (n(-v), "sign-lost"), (n(-abs(a) - abs(b)), "abs-kept-sign")],
+             [(n(a + s * b), "abs-kept-sign"), (n(abs(a) - s * abs(b)), "wrong-operation"), (n(-v), "sign-lost"), (n(-abs(a) - abs(b)), "abs-kept-sign", *([(f"Хоёр абсолют утгыг олоод хасаарай: ${abs(a)} - {abs(b)}$.", f"Find the two absolute values, then subtract: ${abs(a)} - {abs(b)}$.")] if v < 0 else []))],
              (f"$|{a}| = {abs(a)}$, $|{b}| = {abs(b)}$. ${abs(a)} {o} {abs(b)} = {v}$.",) * 2, ("Абсолют утга бүрийг эхлээд олоорой.", "Find each absolute value first."), [f"Eq(Abs({a}) {o} Abs({b}), {v})"])
 
 
@@ -265,17 +265,18 @@ def _(a, s, b):
 def _(e, v):
     return P(f"${e}$ илэрхийллийн утгыг олоорой.", f"Find the value of ${e}$.", n(v),
              [(n(-v), "abs-kept-sign" if v > 0 else "sign-lost", ("Абсолют утга сөрөг байж болохгүй.", "An absolute value is never negative.") if v > 0 else ("Абсолют утгын өмнөх хасах тэмдэг хэвээр үлдэнэ.", "The minus in front of the absolute value stays.")), ("$0$", "arith"), (n(2 * v), "wrong-operation")],
-             ((f"$|{abs(v)}| = {abs(v)}$ буюу эхлээд эерэг тоо гарна. Өмнөх хасах тэмдэг хэвээр: ${v}$." if v < 0 else f"$-(-3) = 3$, $|3| = 3$."), (f"The absolute value is positive, $|{abs(v)}| = {abs(v)}$. The minus in front stays: ${v}$." if v < 0 else f"$-(-3) = 3$ and $|3| = 3$.")),
+             ((f"${e[1:]} = {abs(v)}$. Өмнөх хасах тэмдэг хэвээр: ${v}$." if v < 0 else f"$-(-3) = 3$, $|3| = 3$."), (f"${e[1:]} = {abs(v)}$. The minus in front stays: ${v}$." if v < 0 else f"$-(-3) = 3$ and $|3| = 3$.")),
              ("Аль тэмдэг абсолют утгын дотор, аль нь гадна байна вэ?", "Which sign is inside the bars and which is outside?"), [f"Eq({'-Abs(-7)' if v == -7 else '-Abs(5)' if v == -5 else 'Abs(-(-3))'}, {v})"])
 
 
 @C.kind("reverse", 1, [(0, 14), (3, 10), (-4, 2)])
 def _(k, r):
     x = r - k
+    st = f"{r} {'-' if k > 0 else '+'} {abs(k)} = " if k else ""
     e = "|x|" + (f" + {k}" if k > 0 else f" - {-k}" if k < 0 else "")
     return P(f"${e} = {r}$ байх бүх бүхэл тоо $x$-ийг бичээрэй.", f"Write every integer $x$ for which ${e} = {r}$.", L((-x, x)),
              [(n(x), "one-only"), (n(-x), "one-only"), (L((-r, r)) if k else L((-x - 1, x + 1)), "arith")],
-             (f"$|x| = {x}$. Тэгээс ${x}$ нэгж зайтай хоёр тоо бий: ${-x}$ ба ${x}$.", f"$|x| = {x}$. Two numbers are ${x}$ units from zero: ${-x}$ and ${x}$."),
+             (f"$|x| = {st}{x}$. Тэгээс ${x}$ нэгж зайтай хоёр тоо бий: ${-x}$ ба ${x}$.", f"$|x| = {st}{x}$. Two numbers are ${x}$ units from zero: ${-x}$ and ${x}$."),
              ("Тэгээс ижил зайтай хэдэн тоо байдаг вэ?", "How many numbers are at the same distance from zero?"), [f"Eq(Abs({-x}) + ({k}), {r})", f"Eq(Abs({x}) + ({k}), {r})"])
 
 
@@ -284,7 +285,7 @@ def _(m, s):
     t = m if s == "\\le" else m - 1
     k = 2 * t + 1
     return P(f"$|n| {s} {m}$ байх хэдэн бүхэл тоо $n$ байдаг вэ?", f"How many integers $n$ satisfy $|n| {s} {m}$?", n(k),
-             [(n(k - 1), "end-value", ("Тэгийг тоолоогүй байна.", "Zero was not counted.")), (n(t), "one-only", ("Сөрөг тоонуудыг тоолоогүй байна.", "The negative numbers were not counted.")), (n(k + 2) if s == "<" else n(k - 2), "end-value"), (n(t + 1), "one-only")],
+             [(n(k - 1), "end-value", ("Тэгийг тоолоогүй байна.", "Zero was not counted.")), (n(t), "one-only", ("Сөрөг тоонууд ба тэгийг тоолоогүй байна.", "The negative numbers and zero were not counted.")), (n(k + 2) if s == "<" else n(k - 2), "end-value"), (n(t + 1), "one-only")],
              (f"${-t}$ тооноос ${t}$ хүртэл: сөрөг ${t}$, эерэг ${t}$, бас тэг. Нийт ${k}$.", f"From ${-t}$ to ${t}$: ${t}$ negative, ${t}$ positive and zero. That makes ${k}$."),
              ("Сөрөг, эерэг тоонууд, тэгийг тус тусад нь тоолоорой.", "Count the negatives, the positives and zero."), [f"Eq({t} - (-{t}) + 1, {k})", f"Abs(-{t}) {'<=' if s != '<' else '<'} {m}", f"Not(Abs({t+1}) {'<=' if s != '<' else '<'} {m})"])
 
@@ -294,7 +295,7 @@ def _(d, up):
     h = d // 2
     v = h if up else -h
     return P(f"Хоёр эсрэг тоо тоон шулуун дээр хоорондоо ${d}$ нэгж зайтай. {'Их' if up else 'Бага'} тоог нь бичээрэй.", f"Two opposite numbers are ${d}$ units apart on the number line. Write the {'larger' if up else 'smaller'} one.", n(v),
-             [(n(-v), "sign-lost", ("Нөгөө тоог нь бичжээ.", "That is the other number.")), (n(2 * v), "arith", ("Хоорондын зай нь тэгээс хүртэлх зайг хоёр дахин авсантай тэнцүү.", "The distance between them is twice the distance to zero.")), (n(-2 * v), "arith")],
+             [(n(-v), "sign-lost", ("Нөгөө тоог нь бичжээ.", "That is the other number.")), (n(2 * v), "arith", ("Хоорондын зай нь тэг хүртэлх зайг хоёр дахин авсантай тэнцүү.", "The distance between them is twice the distance to zero.")), (n(-2 * v), "arith")],
              (f"Тэг нь яг дунд нь: ${d} \\div 2 = {h}$. Тоонууд нь ${-h}$ ба ${h}$.", f"Zero is exactly in the middle: ${d} \\div 2 = {h}$. The numbers are ${-h}$ and ${h}$."),
              ("Тэг хаана байрлах вэ?", "Where is zero?"), [f"Eq({h} - (-{h}), {d})"])
 
@@ -304,8 +305,8 @@ def _(v, y):
     pts = [(2 + 3 * i, h, "ABC"[i]) for i, h in enumerate(v)]
     i = max(range(3), key=lambda j: abs(v[j]))
     r = sorted((j for j in range(3) if j != i), key=lambda j: -abs(v[j]))
-    return P("Нуурын гадарга $0$ м түвшинд байна. $A$, $B$, $C$ цэгүүдээс гадаргаас хамгийн хол байгааг нь олж, түвшнийг нь бичээрэй.", "The surface of the lake is at $0$ m. Which of $A$, $B$, $C$ is furthest from the surface? Write its level.", metre(v[i]),
-             [(metre(-v[i]), "sign-lost"), (metre(v[r[0]]), "sizes-only", ("Тэгээс хүртэлх зайг нь жишээрэй.", "Compare the distances from zero.")), (metre(v[r[1]]), "sizes-only", ("Тэгээс хүртэлх зайг нь жишээрэй.", "Compare the distances from zero."))],
+    return P("Нуурын гадарга $0$ м түвшинд байна. $A$, $B$, $C$ цэгийн аль нь гадаргаас хамгийн хол байна вэ? Түвшнийг нь бичээрэй.", "The surface of the lake is at $0$ m. Which of $A$, $B$, $C$ is furthest from the surface? Write its level.", metre(v[i]),
+             [(metre(-v[i]), "sign-lost"), (metre(v[r[0]]), "sizes-only", ("Тэг хүртэлх зайг нь жишээрэй.", "Compare the distances from zero.")), (metre(v[r[1]]), "sizes-only", ("Тэг хүртэлх зайг нь жишээрэй.", "Compare the distances from zero."))],
              (f"Гадарга хүртэлх зай: $|{v[0]}| = {abs(v[0])}$, $|{v[1]}| = {abs(v[1])}$, $|{v[2]}| = {abs(v[2])}$ м. Хамгийн хол нь ${'ABC'[i]}$, түвшин нь ${v[i]}$ м.", f"Distances to the surface: $|{v[0]}| = {abs(v[0])}$, $|{v[1]}| = {abs(v[1])}$, $|{v[2]}| = {abs(v[2])}$ m. The furthest is ${'ABC'[i]}$, at ${v[i]}$ m."),
              ("Дээш, доош хамаагүй, зөвхөн зайг хараарай.", "Up or down does not matter, look only at the distance."), [f"Eq(Max({','.join(f'Abs({x})' for x in v)}), Abs({v[i]}))"], fig=levels(pts, y))
 
@@ -402,9 +403,8 @@ def _(a, b):
 def _(a, b):
     s = a + b
     w = -(abs(a) + abs(b))
-    r = lambda v: (f"${v}$, абсолют утгуудыг хасах ёстой", f"${v}$, the sizes should be subtracted")
-    return P(f"Билгүүн ${a} {signed(b)} = {w}$ гэж бодов. Зөв хариуг бичиж, алдааг нь хэлээрэй.", f"Bilguun wrote ${a} {signed(b)} = {w}$. Write the right answer and say what went wrong.", r(s),
-             [(r(-s), "sign-lost"), ((f"${-w}$, зөвхөн тэмдэг нь буруу", f"${-w}$, only the sign is wrong"), "added-sizes"), ((f"${w}$, алдаагүй", f"${w}$, there is no mistake"), "added-sizes")],
+    return P(f"Билгүүн ${a} {signed(b)} = {w}$ гэж бодов. Зөв хариуг бичээрэй.", f"Bilguun wrote ${a} {signed(b)} = {w}$. Write the right answer.", n(s),
+             [(n(-s), "sign-lost"), (n(-w), "added-sizes"), (n(w), "added-sizes")],
              (f"Тэмдэг өөр тул хасна: ${max(abs(a), abs(b))} - {min(abs(a), abs(b))} = {abs(s)}$. Абсолют утга ихтэй нь сөрөг тул ${s}$.", f"The signs differ, so subtract: ${max(abs(a), abs(b))} - {min(abs(a), abs(b))} = {abs(s)}$. The larger size is negative, so ${s}$."),
              ("Хоёр тооны тэмдгийг хараарай.", "Look at the two signs."), [f"Eq({a} + ({b}), {s})", f"Ne({w}, {s})"])
 
@@ -429,7 +429,7 @@ def _(a, b):
 def _(a, b):
     s = a - b
     return P(f"Бодоорой: ${a} - {br(b)}$.", f"Work out ${a} - {br(b)}$.", n(s),
-             [(n(-s), "order-reversed", ("Хасах дарааллыг сольжээ.", "The subtraction was done the wrong way round.")), (n(a + b), "minus-negative" if b < 0 else "wrong-operation"), (n(-a - b), "sign-lost"), (n(s - 1), "arith")],
+             [(n(-s), "order-reversed", ("Хасах дарааллыг сольжээ.", "The subtraction was done the wrong way round.")), (n(a + b), "minus-negative" if b < 0 else "wrong-operation"), (n(-a - b), "sign-lost", ("Эхний тооны тэмдэг хэвээр үлдэнэ.", "The sign of the first number stays the same.")), (n(s - 1), "arith")],
              (f"${a} - {br(b)} = {a} {signed(-b)} = {s}$.",) * 2, ("Хасахын оронд эсрэг тоог нэмээрэй.", "Add the opposite instead."), [f"Eq({a} - ({b}), {s})"])
 
 
@@ -470,7 +470,7 @@ def _(a, b):
     rows = ((("Өчигдөр", "Yesterday"), a), (("Өнөөдөр", "Today"), b))
     i = s[0]
     return P(f"Хоёр өдрийн температур:{ctable(0, *rows)}Температур хамгийн их буурсан хотын өөрчлөлтийг тэмдэгтэй тоогоор бичээрэй.", f"Temperatures on two days:{ctable(1, *rows)}In one city the temperature fell the most. Write its change as a signed number.", deg(d[i]),
-             [(deg(-d[i]), "sign-lost", ("Буурсан тул өөрчлөлт сөрөг.", "It fell, so the change is negative.")), (deg(a[i] + b[i]), "minus-negative"), (deg(d[s[1]]), "missed-term", ("Дөрвөн хотын өөрчлөлтийг бүгдийг нь бодоорой.", "Work out the change in all four cities.")), (deg(min(b)), "missed-term", ("Энэ нь өнөөдрийн температур, өөрчлөлт биш.", "That is today's temperature, not the change."))],
+             [(deg(-d[i]), "sign-lost", ("Буурсан тул өөрчлөлт сөрөг.", "It fell, so the change is negative.")), (deg(a[i] + b[i]), "minus-negative", *([("Өчигдрийн температурыг нэмэхгүй, хасна.", "Subtract yesterday's temperature, do not add it.")] if a[i] > 0 else [])), (deg(d[s[1]]), "missed-term", ("Дөрвөн хотын өөрчлөлтийг бүгдийг нь бодоорой.", "Work out the change in all four cities.")), (deg(min(b)), "missed-term", ("Энэ нь өнөөдрийн температур, өөрчлөлт биш.", "That is today's temperature, not the change."))],
              ("Өнөөдрийнхөөс өчигдрийнхийг хасна: " + ", ".join(f"${y} - {br(x)} = {y-x}$" for x, y in zip(a, b)) + f". Хамгийн их буурсан нь {CITY[i][0]}, ${d[i]}$.", "Today minus yesterday: " + ", ".join(f"${y} - {br(x)} = {y-x}$" for x, y in zip(a, b)) + f". The largest fall is in {CITY[i][1]}, ${d[i]}$."),
              ("Өөрчлөлт нь шинэ утгаас хуучин утгыг хассантай тэнцүү.", "The change is the new value minus the old one."), [f"Eq(Min({','.join(f'({y}) - ({x})' for x, y in zip(a, b))}), {d[i]})"])
 
@@ -480,7 +480,7 @@ def _(a, b):
     s, w = a - b, a + b
     return P(f"Анужин ${a} - ({b}) = {a} - {-b} = {w}$ гэж бодов. Алдааг засаж, зөв хариуг бичээрэй.",
              f"Anujin wrote ${a} - ({b}) = {a} - {-b} = {w}$. Correct the mistake and write the right answer.", n(s),
-             [(n(w), "minus-negative"), (n(-s), "sign-lost"), (n(-w), "sign-lost")],
+             [(n(w), "minus-negative"), (n(-s), "sign-lost"), (n(-w), "sign-lost", ("Эхний тооны тэмдэг хэвээр үлдэнэ.", "The sign of the first number stays the same."))],
              (f"$-({b})$ нь ${-b}$ болно. Тиймээс ${a} - ({b}) = {a} + {-b} = {s}$.", f"$-({b})$ becomes ${-b}$, so ${a} - ({b}) = {a} + {-b} = {s}$."),
              ("Хаалтын өмнөх хасах тэмдэг юу хийдэг вэ?", "What does the minus in front of the bracket do?"), [f"Eq({a} - ({b}), {s})", f"Ne({s}, {w})"])
 
@@ -570,7 +570,7 @@ def _(a, b, c):
     w = lambda d: ("дулаар", "хүйтэр")[d < 0]
     e = lambda d: ("rose", "fell")[d < 0]
     return P(f"Өглөө ${a}^\\circ$ байв. Үд гэхэд ${abs(b)}^\\circ$-аар {w(b)}ч, орой нь ${abs(c)}^\\circ$-аар {w(c)}лээ. Орой хэдэн градус болсон бэ?", f"It was ${a}^\\circ$ in the morning. By noon it {e(b)} by ${abs(b)}^\\circ$ and by evening it {e(c)} by ${abs(c)}^\\circ$. What was the temperature in the evening?", deg(s),
-             [(deg(a + b - c), "sign-lost"), (deg(a + b), "missed-term", ("Энэ нь үдийн температур.", "That is the noon temperature.")), (deg(-s), "sign-lost"), (deg(a - b + c), "sign-lost")],
+             [(deg(a + b - c), "sign-lost", ("Орой хүйтэрсэн тул сүүлийн өөрчлөлтийг хасна.", "It got colder by evening, so subtract the last change.") if c < 0 else ("Орой дулаарсан тул сүүлийн өөрчлөлтийг нэмнэ.", "It got warmer by evening, so add the last change.")), (deg(a + b), "missed-term", ("Энэ нь үдийн температур.", "That is the noon temperature.")), (deg(-s), "sign-lost"), (deg(a - b + c), "sign-lost")],
              (f"${a} {signed(b)} {signed(c)} = {s}$ градус.", f"${a} {signed(b)} {signed(c)} = {s}$ degrees."),
              ("Дулаарахыг нэмнэ, хүйтрэхийг хасна.", "Add when it gets warmer, subtract when it gets colder."), [f"Eq({a} + ({b}) + ({c}), {s})"])
 
@@ -639,7 +639,7 @@ def _(v, x):
     t = sum(know) + x
     m = lambda a: (f"${a}$ мянган төгрөг", f"${a}$ thousand tugriks")
     tb = lambda k: table([("Долоо хоног", "Week")[k], "$1$", "$2$", "$3$", "$4$"], [[("Ашиг", "Profit")[k], *["$\\square$" if a is None else n(a) for a in v]]])
-    return P(f"Мухлагийн ашгийг мянган төгрөгөөр бичжээ. Сөрөг тоо нь алдагдал.{tb(0)}Дөрвөн долоо хоногийн нийт ашиг ${t}$ мянган төгрөг. ${i+1}$ {'дугаар' if i == 2 else 'дүгээр'} долоо хоногийн ашгийг олоорой.", f"A kiosk's profit is given in thousands of tugriks. A negative number is a loss.{tb(1)}The total for the four weeks is ${t}$ thousand tugriks. Find the profit in week ${i+1}$.", m(x),
+    return P(f"Мухлагийн ашгийг мянган төгрөгөөр бичжээ. Сөрөг тоо нь алдагдал.{tb(0)}Дөрвөн долоо хоногийн нийт ашиг ${t}$ мянган төгрөг. ${i+1}$ {'дугаар' if i == 2 else 'дүгээр'} долоо хоногийн ашгийг мянган төгрөгөөр олоорой.", f"A kiosk's profit is given in thousands of tugriks. A negative number is a loss.{tb(1)}The total for the four weeks is ${t}$ thousand tugriks. Find the profit in week ${i+1}$, in thousands of tugriks.", m(x),
              [(m(sum(know)), "missed-term", ("Энэ нь бусад гурван долоо хоногийн нийлбэр.", "That is the sum of the other three weeks.")), (m(-x), "sign-lost"), (m(t + sum(know)), "wrong-operation"), (m(t - sum(map(abs, know))), "sizes-only")],
              (f"Мэдэгдэж байгаа гурвынх: ${total(know)} = {sum(know)}$. ${t} - {br(sum(know))} = {x}$ мянган төгрөг.", f"The three known weeks: ${total(know)} = {sum(know)}$. ${t} - {br(sum(know))} = {x}$ thousand tugriks."),
              ("Эхлээд мэдэгдэж байгаа гурван тоог нэмээрэй.", "Add the three known numbers first."), [f"Eq({'+'.join(f'({a})' for a in know)} + ({x}), {t})"])
@@ -666,7 +666,7 @@ def _(a, b, i):
 def _(a, b, c):
     s = a + b * c
     return P(f"Бодоорой: ${a} {signed(b)} {X_} {br(c)}$.", f"Work out ${a} {signed(b)} {X_} {br(c)}$.", n(s),
-             [(n((a + b) * c), "order-of-operations"), (n(a - b * c), "sign-lost"), (n(-s), "sign-lost"), (n(s + 2), "arith")],
+             [(n((a + b) * c), "order-of-operations"), (n(a - b * c), "sign-lost", ("Үржвэрийн тэмдгийг дахин шалгаарай.", "Check the sign of the product again.")), (n(-s), "sign-lost"), (n(s + 2), "arith")],
              (f"${b} {X_} {br(c)} = {b*c}$. ${a} {signed(b*c)} = {s}$.",) * 2, ("Эхлээд үржүүлээрэй.", "Multiply first."), [f"Eq({a} + ({b})*({c}), {s})"])
 
 
@@ -678,7 +678,7 @@ def _(xs, k, c, z):
     t = table(["$x$", *map(n, xs), n(z)], [["$y$", *[n(f(x)) for x in xs], "$\\square$"]])
     v = f(z)
     return P(f"Дүрэм: {rm.replace(f'${br(k)}$', f'${k}$')}.{t}Хоосон нүдний тоог олоорой.", f"The rule: {re_.replace(f'${br(k)}$', f'${k}$')}.{t}Find the missing number.", n(v),
-             [(n(k * z), "missed-term", ("Хоёр дахь алхам дутуу байна.", "The second step is missing.")), (n(-k * z + c), "sign-lost"), (n(k * (z + c)), "order-of-operations"), (n(k * z - c), "sign-lost")],
+             [(n(k * z), "missed-term", ("Хоёр дахь алхам дутуу байна.", "The second step is missing.")), (n(-k * z + c), "sign-lost", ("Үржвэрийн тэмдгийг дахин шалгаарай.", "Check the sign of the product again.")), (n(k * (z + c)), "order-of-operations"), (n(k * z - c), "sign-lost")],
              (f"${z} {X_} {br(k)} = {k*z}$, ${k*z} {'+' if c > 0 else '-'} {abs(c)} = {v}$.",) * 2, ("Дүрмийг бичсэн дарааллаар нь хийгээрэй.", "Follow the rule in the order it is written."), [f"Eq(({k})*({z}) + ({c}), {v})", f"Eq(({k})*({xs[0]}) + ({c}), {f(xs[0])})"])
 
 
@@ -761,7 +761,7 @@ def _(v):
     c = {t: t[0] * t[1] * t[2] for t in combinations(v, 3)}
     b = max(c, key=c.get)
     return P(f"{L(v)} тооноос гурвыг нь авч үржүүлнэ. Гарч болох хамгийн их үржвэрийг олоорой.", f"Take three of the numbers {L(v)} and multiply them. What is the largest product you can get?", n(c[b]),
-             [(n(v[2] * v[3] * v[4]), "sizes-only", ("Хоёр сөрөг тооны үржвэр эерэг болохыг ашиглаарай.", "Use the fact that two negatives give a positive product.")), (n(v[0] * v[1] * v[2]) if v[0] * v[1] * v[2] != c[b] else None, "even-count"), (n(-c[b]), "sign-lost"), (n(v[0] * v[1]), "missed-term"), (n(v[0] * v[3] * v[4]), "even-count")],
+             [(n(v[2] * v[3] * v[4]), "sizes-only", ("Хоёр сөрөг тооны үржвэр эерэг болохыг ашиглаарай.", "Use the fact that two negatives give a positive product.")), (n(v[0] * v[1] * v[2]) if v[0] * v[1] * v[2] != c[b] else None, "even-count", *([("Эерэг тоонуудаас хамгийн ихийг нь аваарай.", "Take the largest of the positive numbers.")] if v[0] * v[1] * v[2] > 0 else [])), (n(-c[b]), "sign-lost"), (n(v[0] * v[1]), "missed-term"), (n(v[0] * v[3] * v[4]), "even-count")],
              (f"Хоёр сөрөг, нэг эерэг тоог авна: ${b[0]} {X_} ({b[1]}) {X_} {b[2]} = {c[b]}$.", f"Take two negatives and one positive: ${b[0]} {X_} ({b[1]}) {X_} {b[2]} = {c[b]}$."),
              ("Сөрөг тоо хэдийг авбал үржвэр эерэг гарах вэ?", "How many negatives give a positive product?"), [f"Eq(Max({','.join(map(str, c.values()))}), ({b[0]})*({b[1]})*({b[2]}))"])
 

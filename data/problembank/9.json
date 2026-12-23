@@ -1938,7 +1938,7 @@
             "$6$"
           ],
           "correctIndex": 1,
-          "explanation": "The least common denominator of $4$, $6$ and $3$ is $12$.",
+          "explanation": "The least common multiple of $4$, $6$ and $3$ is $12$.",
           "hints": [
             "You need a number that every denominator divides."
           ],
@@ -2132,7 +2132,7 @@
             "The $12$ L is not all pure juice.",
             "The percents were not turned into decimals.",
             null,
-            "The amounts differ, so the percents cannot simply be averaged."
+            "The percents cannot simply be added. Find the pure juice in each drink separately."
           ],
           "check": [
             "Eq(Rational(6,1), Rational(50, 100)*12)",
@@ -2162,7 +2162,7 @@
             "$18$"
           ],
           "correctIndex": 3,
-          "explanation": "The least common denominator of $6$, $9$ and $2$ is $18$.",
+          "explanation": "The least common multiple of $6$, $9$ and $2$ is $18$.",
           "hints": [
             "You need a number that every denominator divides."
           ],
@@ -2356,7 +2356,7 @@
             null,
             "The $5$ L is not all pure juice.",
             "The percents were not turned into decimals.",
-            "The amounts differ, so the percents cannot simply be averaged."
+            "The percents cannot simply be added. Find the pure juice in each drink separately."
           ],
           "check": [
             "Eq(Rational(1,2), Rational(10, 100)*5)",
@@ -2386,7 +2386,7 @@
             "$10$"
           ],
           "correctIndex": 1,
-          "explanation": "The least common denominator of $10$, $4$ and $5$ is $20$.",
+          "explanation": "The least common multiple of $10$, $4$ and $5$ is $20$.",
           "hints": [
             "You need a number that every denominator divides."
           ],
@@ -2429,7 +2429,7 @@
           ],
           "whyWrong": [
             "Every term is multiplied, the whole numbers too.",
-            "The number in front multiplies both terms in the bracket.",
+            "The $10$ cancels the denominator, so $x + 7$ stays as it is.",
             null,
             "A sign was lost."
           ],
@@ -2439,7 +2439,7 @@
           ],
           "misconceptions": [
             "multiplied-one-term",
-            "distribute-first-term-only",
+            "wrong-operation",
             null,
             "sign-lost"
           ],
@@ -2580,7 +2580,7 @@
             "The $8$ L is not all pure juice.",
             "The percents were not turned into decimals.",
             null,
-            "The amounts differ, so the percents cannot simply be averaged."
+            "The percents cannot simply be added. Find the pure juice in each drink separately."
           ],
           "check": [
             "Eq(Rational(2,1), Rational(25, 100)*8)",
@@ -3598,7 +3598,7 @@
             "one solution, $x = 1$"
           ],
           "correctIndex": 0,
-          "explanation": "$3x + 6$. Taking away $3x$ leaves $6$, which is true, so every number is a solution.",
+          "explanation": "With the bracket opened the left side is $3x + 6$, exactly the same as the right side, so every number is a solution.",
           "hints": [
             "Open the bracket and collect the variable."
           ],
@@ -3778,7 +3778,7 @@
           "whyWrong": [
             null,
             "Try $n = 0$ and another number.",
-            "Try a simple number.",
+            "Substitute $0$ to check.",
             "Substitute $1$ to check."
           ],
           "check": [
@@ -4023,7 +4023,7 @@
           ],
           "whyWrong": [
             "Try it with two different numbers.",
-            "Try a simple number.",
+            "Substitute $0$ to check.",
             null,
             "Substitute $1$ to check."
           ],
@@ -6125,9 +6125,9 @@
             "Write both ages at that time using $x$."
           ],
           "whyWrong": [
-            "The child's age changes too.",
+            "The mother's age changes too.",
             null,
-            "It still has to be divided by the coefficient of $x$.",
+            "That is the child's age at that time.",
             "There is a slip in the calculation."
           ],
           "check": [
@@ -6136,7 +6136,7 @@
           "misconceptions": [
             "distribute-first-term-only",
             null,
-            "forgot-to-divide",
+            "partial-answer",
             "arith"
           ],
           "type": "modelling",
@@ -6274,8 +6274,8 @@
           ],
           "whyWrong": [
             null,
-            "The denominators cannot simply be added.",
-            "Only one of the purchases was used.",
+            "That is the money she spent.",
+            "That is the money spent on the book.",
             "Only one of the purchases was used."
           ],
           "check": [
@@ -6283,7 +6283,7 @@
           ],
           "misconceptions": [
             null,
-            "wrong-operation",
+            "partial-answer",
             "partial-answer",
             "partial-answer"
           ],
@@ -6481,8 +6481,8 @@
           "options": [
             "$12$ years",
             "$8$ years",
-            "$24$ years",
-            "$19$ years"
+            "$19$ years",
+            "$24$ years"
           ],
           "correctIndex": 0,
           "explanation": "$45 + x = 3(7 + x)$, $x = 12$. At that time they are $57$ and $19$ years old.",
@@ -6491,9 +6491,9 @@
           ],
           "whyWrong": [
             null,
-            "The child's age changes too.",
-            "It still has to be divided by the coefficient of $x$.",
-            "That is the child's age at that time."
+            "The mother's age changes too.",
+            "That is the child's age at that time.",
+            "It still has to be divided by the coefficient of $x$."
           ],
           "check": [
             "Eq(45 + (12), 3*(7 + (12)))"
@@ -6501,8 +6501,8 @@
           "misconceptions": [
             null,
             "distribute-first-term-only",
-            "forgot-to-divide",
-            "partial-answer"
+            "partial-answer",
+            "forgot-to-divide"
           ],
           "type": "modelling",
           "kind": "3",
@@ -6627,8 +6627,8 @@
           "id": "g9-eq-F-6b",
           "statement": "Maral spent a quarter of her money on a book and a third of what she had at first on food, and $15\\,000$ tugriks were left. How much did she have at first?",
           "options": [
-            "$105\\,000$ tugriks",
             "$21\\,000$ tugriks",
+            "$105\\,000$ tugriks",
             "$180\\,000$ tugriks",
             "$36\\,000$ tugriks"
           ],
@@ -6638,8 +6638,8 @@
             "What do the two parts and the rest add up to?"
           ],
           "whyWrong": [
-            "The denominators cannot simply be added.",
             "That is the money she spent.",
+            "The denominators cannot simply be added.",
             "It still has to be divided by the coefficient of $x$.",
             null
           ],
@@ -6647,8 +6647,8 @@
             "Eq(Rational(36000,1)/4 + Rational(36000,1)/3 + 15000, Rational(36000,1))"
           ],
           "misconceptions": [
-            "wrong-operation",
             "partial-answer",
+            "wrong-operation",
             "forgot-to-divide",
             null
           ],
@@ -6845,8 +6845,8 @@
           "statement": "A mother is $52$ and her child is $24$. How many years ago was the mother $5$ times as old as the child?",
           "options": [
             "$\\frac{68}{5}$ years",
-            "$68$ years",
             "$7$ years",
+            "$68$ years",
             "$17$ years"
           ],
           "correctIndex": 3,
@@ -6855,9 +6855,9 @@
             "Write both ages at that time using $x$."
           ],
           "whyWrong": [
-            "The child's age changes too.",
-            "It still has to be divided by the coefficient of $x$.",
+            "The mother's age changes too.",
             "That is the child's age at that time.",
+            "It still has to be divided by the coefficient of $x$.",
             null
           ],
           "check": [
@@ -6865,8 +6865,8 @@
           ],
           "misconceptions": [
             "distribute-first-term-only",
-            "forgot-to-divide",
             "partial-answer",
+            "forgot-to-divide",
             null
           ],
           "type": "modelling",
@@ -6992,8 +6992,8 @@
           "id": "g9-eq-F-6c",
           "statement": "Maral spent half of her money on a book and a fifth of what she had at first on food, and $12\\,000$ tugriks were left. How much did she have at first?",
           "options": [
-            "$84\\,000$ tugriks",
             "$28\\,000$ tugriks",
+            "$84\\,000$ tugriks",
             "$40\\,000$ tugriks",
             "$120\\,000$ tugriks"
           ],
@@ -7003,8 +7003,8 @@
             "What do the two parts and the rest add up to?"
           ],
           "whyWrong": [
-            "The denominators cannot simply be added.",
             "That is the money she spent.",
+            "The denominators cannot simply be added.",
             null,
             "It still has to be divided by the coefficient of $x$."
           ],
@@ -7012,8 +7012,8 @@
             "Eq(Rational(40000,1)/2 + Rational(40000,1)/5 + 12000, Rational(40000,1))"
           ],
           "misconceptions": [
-            "wrong-operation",
             "partial-answer",
+            "wrong-operation",
             null,
             "forgot-to-divide"
           ],
@@ -8577,13 +8577,13 @@
             "$a = \\frac{P + 2b}{2}$"
           ],
           "correctIndex": 2,
-          "explanation": "The term $2b$ has to be divided by $2$ as well: $a = \\frac{P - 2b}{2}$.",
+          "explanation": "The term $P$ has to be divided by $2$ as well: $a = \\frac{P - 2b}{2}$.",
           "hints": [
             "Was every term divided?"
           ],
           "whyWrong": [
             "Every term has to be divided.",
-            "The wrong operation was used.",
+            "It still has to be divided by $2$.",
             null,
             "The wrong inverse operation was used."
           ],
@@ -8592,7 +8592,7 @@
           ],
           "misconceptions": [
             "divided-one-term",
-            "wrong-operation",
+            "forgot-to-divide",
             null,
             "wrong-inverse"
           ],
@@ -9195,7 +9195,7 @@
             "The second one is the moment they meet.",
             "The first one is the moment they meet.",
             null,
-            "The second time they have covered the whole road and more."
+            "The second time they have driven $320 + 80$ km together."
           ],
           "check": [
             "Eq(320 - 160*Rational(3,2), 80)",
@@ -9345,7 +9345,7 @@
             "The second one is the moment they meet.",
             "The first one is the moment they meet.",
             null,
-            "The second time they have covered the whole road and more."
+            "The second time they have driven $240 + 30$ km together."
           ],
           "check": [
             "Eq(240 - 120*Rational(7,4), 30)",
@@ -9495,7 +9495,7 @@
             "The second one is the moment they meet.",
             "The first one is the moment they meet.",
             null,
-            "The second time they have covered the whole road and more."
+            "The second time they have driven $200 + 30$ km together."
           ],
           "check": [
             "Eq(200 - 100*Rational(17,10), 30)",
@@ -12044,7 +12044,7 @@
           "correctIndex": 2,
           "explanation": "The lines cross at $x = -1$. The condition holds for $x > -1$.",
           "hints": [
-            "On which side of the crossing point is line $a$ higher?"
+            "On which side of the crossing point is line $a$ lower?"
           ],
           "whyWrong": [
             "The solutions are on the other side. Test one number.",
@@ -15322,7 +15322,7 @@
           ],
           "whyWrong": [
             "Do the two conditions go with “and” or with “or”?",
-            "The solutions are on the other side. Test one number.",
+            "The numbers in this interval satisfy neither condition.",
             "Do the two conditions go with “and” or with “or”?",
             null
           ],
@@ -22180,7 +22180,7 @@
           "whyWrong": [
             "That is the number that fail.",
             "A measurement can also be too small.",
-            "That does not fit here.",
+            "Check whether each sample lies in the allowed range.",
             null
           ],
           "check": [
@@ -22538,7 +22538,7 @@
         },
         {
           "id": "g9-ia-F-2b",
-          "statement": "A product passes if its measurement $x$ satisfies $|x - 20| \\le 0.3$.\n\n| Sample | $1$ | $2$ | $3$ | $4$ | $5$ |\n| --- | --- | --- | --- | --- | --- |\n| Width (mm) | $20.2$ | $19.6$ | $20.3$ | $19.8$ | $20.4$ |\n\nHow many samples pass?",
+          "statement": "A product passes if its measurement $x$ satisfies $|x - 20| \\le 0.3$.\n\n| Sample | $1$ | $2$ | $3$ | $4$ | $5$ |\n| --- | --- | --- | --- | --- | --- |\n| Diameter (mm) | $20.2$ | $19.6$ | $20.3$ | $19.8$ | $20.4$ |\n\nHow many samples pass?",
           "options": [
             "$2$",
             "$4$",
@@ -22553,7 +22553,7 @@
           "whyWrong": [
             "That is the number that fail.",
             "A measurement can also be too small.",
-            "That does not fit here.",
+            "Check whether each sample lies in the allowed range.",
             null
           ],
           "check": [
@@ -23302,8 +23302,8 @@
           "statement": "In $1 < 3 - 2x \\le 9$ Maral subtracted $3$ from the middle part and wrote $1 < -2x \\le 9$. Correct the mistake and find the solution.",
           "options": [
             "$-\\frac{9}{2} \\le x < -\\frac{1}{2}$",
-            "$-1 < x \\le 3$",
             "$-3 < x \\le 1$",
+            "$-1 < x \\le 3$",
             "$-3 \\le x < 1$"
           ],
           "correctIndex": 3,
@@ -23313,8 +23313,8 @@
           ],
           "whyWrong": [
             "The same step is done to all three parts.",
-            "A sign was lost.",
             "Each sign moves together with its own end.",
+            "A sign was lost.",
             null
           ],
           "check": [
@@ -23327,8 +23327,8 @@
           ],
           "misconceptions": [
             "only-one-part",
-            "sign-lost",
             "boundary",
+            "sign-lost",
             null
           ],
           "type": "find-the-mistake",
@@ -24233,9 +24233,9 @@
           "statement": "In $-5 \\le 4 - 3x < 10$ Maral subtracted $4$ from the middle part and wrote $-5 \\le -3x < 10$. Correct the mistake and find the solution.",
           "options": [
             "$-\\frac{10}{3} < x \\le \\frac{5}{3}$",
-            "$-3 \\le x < 2$",
+            "$-2 \\le x < 3$",
             "$-2 < x \\le 3$",
-            "$-2 \\le x < 3$"
+            "$-3 \\le x < 2$"
           ],
           "correctIndex": 2,
           "explanation": "Subtract $4$ from all three parts: $-9 \\le -3x < 6$. Divide by $-3$: $-2 < x \\le 3$.",
@@ -24244,9 +24244,9 @@
           ],
           "whyWrong": [
             "The same step is done to all three parts.",
-            "A sign was lost.",
+            "Each sign moves together with its own end.",
             null,
-            "Each sign moves together with its own end."
+            "A sign was lost."
           ],
           "check": [
             "Eq(And(-5 <= 4 - 3*(Rational(-5,2)), 4 - 3*(Rational(-5,2)) < 10), False)",
@@ -24258,9 +24258,9 @@
           ],
           "misconceptions": [
             "only-one-part",
-            "sign-lost",
+            "boundary",
             null,
-            "boundary"
+            "sign-lost"
           ],
           "type": "find-the-mistake",
           "kind": "2",
@@ -25016,7 +25016,7 @@
           "whyWrong": [
             "The same step is done to all three parts.",
             null,
-            "A sign was lost.",
+            "Each sign moves together with its own end.",
             "The same step is done to all three parts."
           ],
           "check": [
@@ -25030,7 +25030,7 @@
           "misconceptions": [
             "only-one-part",
             null,
-            "sign-lost",
+            "boundary",
             "only-one-part"
           ],
           "type": "find-the-mistake",
@@ -27150,7 +27150,7 @@
           ],
           "whyWrong": [
             "The graph has two points at this $x$.",
-            "The input and the output are swapped.",
+            "The graph was misread. Look at both axes again.",
             null,
             "That is the $y$ of the corner."
           ],
@@ -27189,7 +27189,7 @@
           ],
           "misconceptions": [
             "partial-answer",
-            "swap-io",
+            "misread",
             null,
             "misread"
           ],
@@ -27217,8 +27217,8 @@
           ],
           "whyWrong": [
             "The graph was misread. Look at both axes again.",
-            "Outputs may repeat. Look for one input with two different outputs.",
-            "Outputs may repeat. Look for one input with two different outputs.",
+            "These two points have different $x$. Look for two points with the same $x$.",
+            "These two points have different $x$. Look for two points with the same $x$.",
             null
           ],
           "figure": {
@@ -27445,7 +27445,7 @@
           "whyWrong": [
             null,
             "The graph has two points at this $x$.",
-            "The input and the output are swapped.",
+            "The graph was misread. Look at both axes again.",
             "That is the $y$ of the corner."
           ],
           "figure": {
@@ -27484,7 +27484,7 @@
           "misconceptions": [
             null,
             "partial-answer",
-            "swap-io",
+            "misread",
             "misread"
           ],
           "type": "figure",
@@ -27512,8 +27512,8 @@
           "whyWrong": [
             "The graph was misread. Look at both axes again.",
             null,
-            "Outputs may repeat. Look for one input with two different outputs.",
-            "Outputs may repeat. Look for one input with two different outputs."
+            "These two points have different $x$. Look for two points with the same $x$.",
+            "These two points have different $x$. Look for two points with the same $x$."
           ],
           "figure": {
             "mode": "plane",
@@ -27589,7 +27589,7 @@
           ],
           "whyWrong": [
             "A negative value works too.",
-            "The input and the output are swapped.",
+            "Nothing is squared here. Find the $y$ with $|y| = 4$.",
             null,
             "There is a slip in the arithmetic. Check it again."
           ],
@@ -27738,7 +27738,7 @@
           ],
           "whyWrong": [
             "The graph has two points at this $x$.",
-            "The input and the output are swapped.",
+            "The graph was misread. Look at both axes again.",
             null,
             "That is the $y$ of the corner."
           ],
@@ -27777,7 +27777,7 @@
           ],
           "misconceptions": [
             "partial-answer",
-            "swap-io",
+            "misread",
             null,
             "misread"
           ],
@@ -27805,8 +27805,8 @@
           ],
           "whyWrong": [
             "The graph was misread. Look at both axes again.",
-            "Outputs may repeat. Look for one input with two different outputs.",
-            "Outputs may repeat. Look for one input with two different outputs.",
+            "These two points have different $x$. Look for two points with the same $x$.",
+            "These two points have different $x$. Look for two points with the same $x$.",
             null
           ],
           "figure": {
@@ -27884,7 +27884,7 @@
           "whyWrong": [
             null,
             "A negative value works too.",
-            "The input and the output are swapped.",
+            "Do not square. Find the $y$ whose square is $25$.",
             "There is a slip in the arithmetic. Check it again."
           ],
           "check": [
@@ -27915,7 +27915,7 @@
             "$a = -4$"
           ],
           "correctIndex": 1,
-          "explanation": "The input $4$ appears twice, so its outputs must be equal: $2a + 9 = a + 3$, $a = -6$, $a = -6$.",
+          "explanation": "The input $4$ appears twice, so its outputs must be equal: $2a + 9 = a + 3$, $a = -6$.",
           "hints": [
             "What must be true of the two outputs of the repeated input?"
           ],
@@ -28009,8 +28009,8 @@
           ],
           "whyWrong": [
             "The steps were done in the wrong order.",
-            "The steps were done in the wrong order.",
-            "The steps were done in the wrong order.",
+            "The square of a difference is not the difference of the squares.",
+            "The $3$ was subtracted twice.",
             null
           ],
           "check": [
@@ -28234,7 +28234,7 @@
             "The steps were done in the wrong order.",
             null,
             "Squaring is not doubling.",
-            "The steps were done in the wrong order."
+            "Only the input is squared, not the $5$."
           ],
           "check": [
             "Eq(2**2 + 5 - 9, 0)"
@@ -28242,7 +28242,7 @@
           "misconceptions": [
             "order",
             null,
-            "sign-square",
+            "order",
             "order"
           ],
           "type": "open",
@@ -28329,33 +28329,33 @@
         },
         {
           "id": "g9-fn-B-5b",
-          "statement": "Use the table to find $f(g(1))$.\n\n| $x$ | $1$ | $2$ | $3$ | $4$ | $5$ |\n| --- | --- | --- | --- | --- | --- |\n| $f(x)$ | $2$ | $4$ | $5$ | $1$ | $3$ |\n| $g(x)$ | $5$ | $3$ | $4$ | $2$ | $1$ |\n\n",
+          "statement": "Use the table to find $f(g(2))$.\n\n| $x$ | $1$ | $2$ | $3$ | $4$ | $5$ |\n| --- | --- | --- | --- | --- | --- |\n| $f(x)$ | $2$ | $4$ | $5$ | $1$ | $3$ |\n| $g(x)$ | $5$ | $3$ | $4$ | $2$ | $1$ |\n\n",
           "options": [
-            "$3$",
             "$5$",
-            "$10$",
-            "$2$"
+            "$2$",
+            "$3$",
+            "$12$"
           ],
           "correctIndex": 0,
-          "explanation": "$g(1) = 5$, then $f(5) = 3$.",
+          "explanation": "$g(2) = 3$, then $f(3) = 5$.",
           "hints": [
-            "The output $g(1)$ becomes the input of $f$."
+            "The output $g(2)$ becomes the input of $f$."
           ],
           "whyWrong": [
             null,
-            "That is $g(1)$. It still has to go into $f$.",
-            "The bracket after $f$ is not multiplication. It holds the input.",
-            "That is only part of the answer."
+            "Find the inside one, $g$, first.",
+            "That is $g(2)$. It still has to go into $f$.",
+            "The bracket after $f$ is not multiplication. It holds the input."
           ],
           "check": [
-            "Eq(Tuple(5, 3, 4, 2, 1)[0], 5)",
-            "Eq(Tuple(2, 4, 5, 1, 3)[4], 3)"
+            "Eq(Tuple(5, 3, 4, 2, 1)[1], 3)",
+            "Eq(Tuple(2, 4, 5, 1, 3)[2], 5)"
           ],
           "misconceptions": [
             null,
+            "order",
             "partial-answer",
-            "product",
-            "partial-answer"
+            "product"
           ],
           "type": "figure",
           "kind": "5",
@@ -28455,8 +28455,8 @@
           ],
           "whyWrong": [
             "The steps were done in the wrong order.",
-            "The steps were done in the wrong order.",
-            "The steps were done in the wrong order.",
+            "The $x$ is divided by $2$ too.",
+            "Multiplied instead of dividing.",
             null
           ],
           "check": [
@@ -28492,7 +28492,7 @@
           ],
           "whyWrong": [
             null,
-            "The square of a negative is positive. Substitute it in brackets.",
+            "$(-4)^2 = 16$, but the minus sign in front stays: $-(-4)^2 = -16$.",
             "A sign was lost.",
             "The constant term was left out."
           ],
@@ -28552,27 +28552,27 @@
         },
         {
           "id": "g9-fn-B-5c",
-          "statement": "Use the table to find $f(g(4))$.\n\n| $x$ | $1$ | $2$ | $3$ | $4$ | $5$ |\n| --- | --- | --- | --- | --- | --- |\n| $f(x)$ | $5$ | $1$ | $4$ | $3$ | $2$ |\n| $g(x)$ | $2$ | $5$ | $1$ | $4$ | $3$ |\n\n",
+          "statement": "Use the table to find $f(g(5))$.\n\n| $x$ | $1$ | $2$ | $3$ | $4$ | $5$ |\n| --- | --- | --- | --- | --- | --- |\n| $f(x)$ | $5$ | $1$ | $4$ | $3$ | $2$ |\n| $g(x)$ | $2$ | $5$ | $1$ | $4$ | $3$ |\n\n",
           "options": [
-            "$1$",
-            "$4$",
+            "$5$",
             "$3$",
-            "$12$"
+            "$4$",
+            "$6$"
           ],
           "correctIndex": 2,
-          "explanation": "$g(4) = 4$, then $f(4) = 3$.",
+          "explanation": "$g(5) = 3$, then $f(3) = 4$.",
           "hints": [
-            "The output $g(4)$ becomes the input of $f$."
+            "The output $g(5)$ becomes the input of $f$."
           ],
           "whyWrong": [
             "Find the inside one, $g$, first.",
-            "That is $g(4)$. It still has to go into $f$.",
+            "That is $g(5)$. It still has to go into $f$.",
             null,
             "The bracket after $f$ is not multiplication. It holds the input."
           ],
           "check": [
-            "Eq(Tuple(2, 5, 1, 4, 3)[3], 4)",
-            "Eq(Tuple(5, 1, 4, 3, 2)[3], 3)"
+            "Eq(Tuple(2, 5, 1, 4, 3)[4], 3)",
+            "Eq(Tuple(5, 1, 4, 3, 2)[2], 4)"
           ],
           "misconceptions": [
             "order",
@@ -28806,7 +28806,7 @@
             null,
             "The square of a negative is positive. Substitute it in brackets.",
             "A sign was lost.",
-            "The bracket after $f$ is not multiplication. It holds the input."
+            "The bracket after $h$ is not multiplication. It holds the input."
           ],
           "check": [
             "Eq(1*(-3)**2 + (-1)*(-3), 12)",
@@ -29029,7 +29029,7 @@
             "The square of a negative is positive. Substitute it in brackets.",
             "A sign was lost.",
             null,
-            "The bracket after $f$ is not multiplication. It holds the input."
+            "The bracket after $h$ is not multiplication. It holds the input."
           ],
           "check": [
             "Eq(1*(-5)**2 + (4)*(-5), 5)",
@@ -29252,7 +29252,7 @@
             null,
             "The square of a negative is positive. Substitute it in brackets.",
             "A sign was lost.",
-            "The bracket after $f$ is not multiplication. It holds the input."
+            "The bracket after $h$ is not multiplication. It holds the input."
           ],
           "check": [
             "Eq(3*(-1)**2 + (-2)*(-1), 5)",
@@ -29565,7 +29565,7 @@
         },
         {
           "id": "g9-fn-D-5a",
-          "statement": "A minibus has $14$ seats. Each person pays $3000$ tugriks, so $n$ passengers pay $R(n) = 3000n$ tugriks. There may be no passengers at all. How many numbers are in the domain?",
+          "statement": "A minibus has $14$ passenger seats. Each person pays $3000$ tugriks, so $n$ passengers pay $R(n) = 3000n$ tugriks. There may be no passengers at all. How many numbers are in the domain?",
           "options": [
             "$14$",
             "$42\\,000$",
@@ -30527,7 +30527,7 @@
             "$2$ is an output. Start on the $y$-axis."
           ],
           "whyWrong": [
-            "That is $f(2)$.",
+            "The horizontal line $y = 2$ meets the graph twice.",
             "The horizontal line $y = 2$ meets the graph twice.",
             null,
             "The graph was misread. Look at both axes again."
@@ -30566,7 +30566,7 @@
             "Eq(4 + Rational(-1,1)*(Rational(0,1) - (-2)), Rational(2,1))"
           ],
           "misconceptions": [
-            "swap-io",
+            "partial-answer",
             "partial-answer",
             null,
             "misread"
@@ -31452,9 +31452,9 @@
           ],
           "whyWrong": [
             null,
-            "That is $f(-1)$.",
+            "The horizontal line $y = -1$ meets the graph twice.",
             "The graph was misread. Look at both axes again.",
-            "That is only part of the answer."
+            "The horizontal line $y = -1$ meets the graph twice."
           ],
           "figure": {
             "mode": "plane",
@@ -31491,7 +31491,7 @@
           ],
           "misconceptions": [
             null,
-            "swap-io",
+            "partial-answer",
             "misread",
             "partial-answer"
           ],
@@ -32143,7 +32143,7 @@
         },
         {
           "id": "g9-fn-F-6a",
-          "statement": "The graph shows the temperature during a day. Write the interval of $t$ in which it was rising as an inequality.",
+          "statement": "The graph shows the temperature during a day. Write the interval of $t$ in which it was rising as an inequality. Leave out the two end times.",
           "options": [
             "$3 < t < 8$",
             "$2 < t < 12$",
@@ -32419,7 +32419,7 @@
           "whyWrong": [
             "There is a slip in the arithmetic. Check it again.",
             null,
-            "A sign was lost.",
+            "The $x^2$ term was left out.",
             "There is a slip in the arithmetic. Check it again."
           ],
           "check": [
@@ -32428,7 +32428,7 @@
           "misconceptions": [
             "arith",
             null,
-            "sign-lost",
+            "arith",
             "arith"
           ],
           "type": "compare",
@@ -32560,7 +32560,7 @@
         },
         {
           "id": "g9-fn-F-6b",
-          "statement": "The graph shows the temperature during a day. Write the interval of $t$ in which it was falling as an inequality.",
+          "statement": "The graph shows the temperature during a day. Write the interval of $t$ in which it was falling as an inequality. Leave out the two end times.",
           "options": [
             "$4 < t < 9$",
             "$4 < t < 10$",
@@ -32836,8 +32836,8 @@
           "whyWrong": [
             "There is a slip in the arithmetic. Check it again.",
             null,
-            "A sign was lost.",
-            "There is a slip in the arithmetic. Check it again."
+            "There is a slip in the arithmetic. Check it again.",
+            "A sign was lost."
           ],
           "check": [
             "Eq(expand(2*x*(x-1) - 2*x**2 + 2*x), 0)"
@@ -32845,8 +32845,8 @@
           "misconceptions": [
             "arith",
             null,
-            "sign-lost",
-            "arith"
+            "arith",
+            "sign-lost"
           ],
           "type": "compare",
           "kind": "3",
@@ -32977,7 +32977,7 @@
         },
         {
           "id": "g9-fn-F-6c",
-          "statement": "The graph shows the temperature during a day. Write the interval of $t$ in which it was rising as an inequality.",
+          "statement": "The graph shows the temperature during a day. Write the interval of $t$ in which it was rising as an inequality. Leave out the two end times.",
           "options": [
             "$2 < t < 7$",
             "$2 < t < 14$",
@@ -33952,7 +33952,7 @@
           "whyWrong": [
             "There is a slip in the arithmetic. Check it again.",
             "The constant term was left out.",
-            "A sign was lost.",
+            "That is Sukhee's wrong answer. The $1$ is added to the input, not to the output.",
             null
           ],
           "check": [
@@ -34418,7 +34418,7 @@
             "true only for linear functions"
           ],
           "correctIndex": 1,
-          "explanation": "$f(x) = 5$ is linear and has $f(2) = f(6)$, while $f(x) = (x - 4)^2$ is not linear.",
+          "explanation": "A constant function $f(x) = 5$ is linear ($y = 0 \\cdot x + 5$) with $f(2) = f(6)$, so the statement is false. $f(x) = (x - 4)^2$ is not linear and has $f(2) = f(6)$, so it is true.",
           "hints": [
             "Look for one example where it holds and one where it fails."
           ],
@@ -35384,15 +35384,15 @@
         },
         {
           "id": "g9-fn-Challenge-3b",
-          "statement": "The inputs are $\\{1,\\ 2\\}$ and the outputs come from $\\{a,\\ b,\\ c,\\ d\\}$. How many different functions are there? Not every output has to be used.",
+          "statement": "The inputs are $\\{1,\\ 2\\}$ and the outputs come from $\\{a,\\ b,\\ c\\}$. How many different functions are there? Not every output has to be used.",
           "options": [
+            "$6$",
             "$8$",
-            "$15$",
-            "$16$",
-            "$12$"
+            "$9$",
+            "$4$"
           ],
           "correctIndex": 2,
-          "explanation": "Each input has $4$ choices: $4 \\cdot 4 = 16$.",
+          "explanation": "Each input has $3$ choices: $3 \\cdot 3 = 9$.",
           "hints": [
             "How many choices are there for the input $1$? For $2$?"
           ],
@@ -35400,16 +35400,16 @@
             "The choices for the inputs multiply, they do not add.",
             "The input and the output are swapped.",
             null,
-            "Outputs may repeat. Look for one input with two different outputs."
+            "There is a slip in the arithmetic. Check it again."
           ],
           "check": [
-            "Eq(4**2, 16)"
+            "Eq(3**2, 9)"
           ],
           "misconceptions": [
             "arith",
             "swap-io",
             null,
-            "output-repeat"
+            "arith"
           ],
           "type": "multi-step",
           "kind": "3",
@@ -35496,15 +35496,15 @@
         },
         {
           "id": "g9-fn-Challenge-3c",
-          "statement": "The inputs are $\\{1,\\ 2,\\ 3,\\ 4\\}$ and the outputs come from $\\{a,\\ b\\}$. How many different functions are there? Not every output has to be used.",
+          "statement": "The inputs are $\\{1,\\ 2,\\ 3,\\ 4\\}$ and the outputs come from $\\{a,\\ b,\\ c\\}$. How many different functions are there? Not every output has to be used.",
           "options": [
-            "$8$",
-            "$16$",
-            "$15$",
-            "$14$"
+            "$12$",
+            "$81$",
+            "$64$",
+            "$78$"
           ],
           "correctIndex": 1,
-          "explanation": "Each input has $2$ choices: $2 \\cdot 2 \\cdot 2 \\cdot 2 = 16$.",
+          "explanation": "Each input has $3$ choices: $3 \\cdot 3 \\cdot 3 \\cdot 3 = 81$.",
           "hints": [
             "How many choices are there for the input $1$? For $2$?"
           ],
@@ -35512,10 +35512,10 @@
             "The choices for the inputs multiply, they do not add.",
             null,
             "The input and the output are swapped.",
-            "Outputs may repeat. Look for one input with two different outputs."
+            "The functions with only one output were left out. Not every output has to be used."
           ],
           "check": [
-            "Eq(2**4, 16)"
+            "Eq(3**4, 81)"
           ],
           "misconceptions": [
             "arith",
@@ -35601,7 +35601,7 @@
             "That is the time left after the graph ends.",
             null,
             "One step out.",
-            "The starting value and the rate are swapped."
+            "That is how many litres leak in an hour, not a time."
           ],
           "figure": {
             "mode": "plane",
@@ -35662,7 +35662,7 @@
         },
         {
           "id": "g9-lm-A-3a",
-          "statement": "Binding a book costs $C = 750n + 2000$ tugriks, where $n$ is the number of pages. By how much does the cost rise if the book gets $4$ more pages?",
+          "statement": "Printing and binding a book costs $C = 750n + 2000$ tugriks, where $n$ is the number of pages. By how much does the cost rise if the book gets $4$ more pages?",
           "options": [
             "$5000$ tugriks",
             "$750$ tugriks",
@@ -35865,7 +35865,7 @@
           "whyWrong": [
             "That is the time left after the graph ends.",
             "One step out.",
-            "The starting value and the rate are swapped.",
+            "That is how many litres leak in an hour, not a time.",
             null
           ],
           "figure": {
@@ -35927,7 +35927,7 @@
         },
         {
           "id": "g9-lm-A-3b",
-          "statement": "Binding a book costs $C = 1200n + 5000$ tugriks, where $n$ is the number of pages. By how much does the cost rise if the book gets $3$ more pages?",
+          "statement": "Printing and binding a book costs $C = 1200n + 5000$ tugriks, where $n$ is the number of pages. By how much does the cost rise if the book gets $3$ more pages?",
           "options": [
             "$3600$ tugriks",
             "$8600$ tugriks",
@@ -36131,7 +36131,7 @@
             "That is the time left after the graph ends.",
             null,
             "One step out.",
-            "The starting value and the rate are swapped."
+            "That is how many litres leak in an hour, not a time."
           ],
           "figure": {
             "mode": "plane",
@@ -36192,7 +36192,7 @@
         },
         {
           "id": "g9-lm-A-3c",
-          "statement": "Binding a book costs $C = 400n + 3500$ tugriks, where $n$ is the number of pages. By how much does the cost rise if the book gets $6$ more pages?",
+          "statement": "Printing and binding a book costs $C = 400n + 3500$ tugriks, where $n$ is the number of pages. By how much does the cost rise if the book gets $6$ more pages?",
           "options": [
             "$5900$ tugriks",
             "$400$ tugriks",
@@ -36792,12 +36792,12 @@
         },
         {
           "id": "g9-lm-B-4b",
-          "statement": "An oven was at $35$ degrees after $1$ minutes and $80$ degrees after $4$ minutes. Predict the temperature at $6$ minutes with a linear model. It was really $118$ degrees. How much too high or too low was the prediction?",
+          "statement": "An oven was at $35$ degrees after $1$ minute and $80$ degrees after $4$ minutes. Predict the temperature at $6$ minutes with a linear model. It was really $118$ degrees. How much too high or too low was the prediction?",
           "options": [
             "$8$ degrees too low",
             "$8$ degrees too high",
             "$23$ degrees too low",
-            "$38$ degrees too high"
+            "$38$ degrees too low"
           ],
           "correctIndex": 0,
           "explanation": "The rate is $15$ degrees a minute. Prediction: $80 + 15 \\cdot 2 = 110$. $110 - 118 = -8$.",
@@ -37091,7 +37091,7 @@
           "options": [
             "$4$ degrees too low",
             "$12$ degrees too high",
-            "$20$ degrees too low",
+            "$20$ degrees too high",
             "$4$ degrees too high"
           ],
           "correctIndex": 3,
@@ -38512,7 +38512,7 @@
             "$24$"
           ],
           "correctIndex": 0,
-          "explanation": "To keep the product $xy$ the same, $y$ changes by the same factor the other way: $y = 5$.",
+          "explanation": "The product $xy$ is constant. When $x$ is multiplied by $4$, $y$ is divided by $4$: $20 : 4 = 5$.",
           "hints": [
             "What must happen to $y$ to keep the product the same?"
           ],
@@ -38996,7 +38996,7 @@
             "$36$"
           ],
           "correctIndex": 3,
-          "explanation": "To keep the product $xy$ the same, $y$ changes by the same factor the other way: $y = 36$.",
+          "explanation": "The product $xy$ is constant. When $x$ is divided by $3$, $y$ is multiplied by $3$: $12 \\cdot 3 = 36$.",
           "hints": [
             "What must happen to $y$ to keep the product the same?"
           ],
@@ -39480,7 +39480,7 @@
             "$\\frac{93}{2}$"
           ],
           "correctIndex": 2,
-          "explanation": "To keep the product $xy$ the same, $y$ changes by the same factor the other way: $y = 30$.",
+          "explanation": "The product $xy$ is constant. When $x$ is multiplied by $1.5$, $y$ is divided by $1.5$: $45 : 1.5 = 30$.",
           "hints": [
             "What must happen to $y$ to keep the product the same?"
           ],
@@ -39616,10 +39616,10 @@
             "Work out $\\frac{y}{x}$ and $xy$ in every column."
           ],
           "whyWrong": [
-            "Check both $\\frac{y}{x}$ and $xy$ for every pair.",
+            "Check both $\\frac{y}{x}$ and $xy$ in every column.",
             null,
-            "Check both $\\frac{y}{x}$ and $xy$ for every pair.",
-            "Check both $\\frac{y}{x}$ and $xy$ for every pair."
+            "Check both $\\frac{y}{x}$ and $xy$ in every column.",
+            "Check both $\\frac{y}{x}$ and $xy$ in every column."
           ],
           "check": [
             "Eq(2*30, 60)",
@@ -39655,10 +39655,10 @@
             "Get $y$ alone."
           ],
           "whyWrong": [
-            "Check both $\\frac{y}{x}$ and $xy$ for every pair.",
+            "Check whether $\\frac{y}{x}$ or $xy$ is constant.",
             "There is a slip in the calculation.",
             null,
-            "Check both $\\frac{y}{x}$ and $xy$ for every pair."
+            "Check whether $\\frac{y}{x}$ or $xy$ is constant."
           ],
           "check": [
             "Eq(simplify((y*x - 10).subs(y, 10/x)), 0)"
@@ -39693,7 +39693,7 @@
           ],
           "whyWrong": [
             "Falling is not enough. The product must be constant.",
-            "Check both $\\frac{y}{x}$ and $xy$ for every pair.",
+            "Check whether $\\frac{y}{x}$ or $xy$ is constant.",
             "The graph misses the origin.",
             null
           ],
@@ -39761,9 +39761,9 @@
           ],
           "whyWrong": [
             null,
-            "Check both $\\frac{y}{x}$ and $xy$ for every pair.",
-            "Check both $\\frac{y}{x}$ and $xy$ for every pair.",
-            "Check both $\\frac{y}{x}$ and $xy$ for every pair."
+            "Check whether $\\frac{y}{x}$ or $xy$ is constant.",
+            "Check whether $\\frac{y}{x}$ or $xy$ is constant.",
+            "Check whether $\\frac{y}{x}$ or $xy$ is constant."
           ],
           "check": [
             "Ne(Rational(20000*1+15000,1), Rational(20000*2+15000,2))",
@@ -39793,7 +39793,7 @@
             "true only when $k > 0$"
           ],
           "correctIndex": 1,
-          "explanation": "True for $xy = 12$, false for $y = 12 - x$.",
+          "explanation": "True for $xy = 12$ ($x > 0$), false for $y = 12 - x$.",
           "hints": [
             "Try it on a few formulas."
           ],
@@ -39801,7 +39801,7 @@
             "Look for an example and for a counterexample.",
             null,
             "Look for an example and for a counterexample.",
-            "It does not depend on the sign of $k$."
+            "Not every falling relation is an inverse variation: $y = 12 - x$ falls too."
           ],
           "check": [
             "Eq(2*6, 3*4)",
@@ -39950,9 +39950,9 @@
           ],
           "whyWrong": [
             null,
-            "Check both $\\frac{y}{x}$ and $xy$ for every pair.",
+            "Check both $\\frac{y}{x}$ and $xy$ in every column.",
             "The division is upside down.",
-            "Check both $\\frac{y}{x}$ and $xy$ for every pair."
+            "Check both $\\frac{y}{x}$ and $xy$ in every column."
           ],
           "check": [
             "Eq(Rational(3,2), Rational(3,2))",
@@ -39988,10 +39988,10 @@
             "Get $y$ alone."
           ],
           "whyWrong": [
-            "Check both $\\frac{y}{x}$ and $xy$ for every pair.",
+            "Check whether $\\frac{y}{x}$ or $xy$ is constant.",
             null,
             "There is a slip in the calculation.",
-            "Check both $\\frac{y}{x}$ and $xy$ for every pair."
+            "Check whether $\\frac{y}{x}$ or $xy$ is constant."
           ],
           "check": [
             "Eq(simplify((y - 7*x).subs(y, 7*x)), 0)"
@@ -40026,7 +40026,7 @@
           ],
           "whyWrong": [
             "Falling is not enough. The product must be constant.",
-            "Check both $\\frac{y}{x}$ and $xy$ for every pair.",
+            "Check whether $\\frac{y}{x}$ or $xy$ is constant.",
             null,
             "The graph misses the origin."
           ],
@@ -40093,9 +40093,9 @@
             "What happens to $y$ when $x$ is doubled?"
           ],
           "whyWrong": [
-            "Check both $\\frac{y}{x}$ and $xy$ for every pair.",
-            "Check both $\\frac{y}{x}$ and $xy$ for every pair.",
-            "Check both $\\frac{y}{x}$ and $xy$ for every pair.",
+            "Check whether $\\frac{y}{x}$ or $xy$ is constant.",
+            "Check whether $\\frac{y}{x}$ or $xy$ is constant.",
+            "Check whether $\\frac{y}{x}$ or $xy$ is constant.",
             null
           ],
           "check": [
@@ -40280,9 +40280,9 @@
             "Work out $\\frac{y}{x}$ and $xy$ in every column."
           ],
           "whyWrong": [
-            "Check both $\\frac{y}{x}$ and $xy$ for every pair.",
-            "Check both $\\frac{y}{x}$ and $xy$ for every pair.",
-            "Check both $\\frac{y}{x}$ and $xy$ for every pair.",
+            "Check both $\\frac{y}{x}$ and $xy$ in every column.",
+            "Check both $\\frac{y}{x}$ and $xy$ in every column.",
+            "Check both $\\frac{y}{x}$ and $xy$ in every column.",
             null
           ],
           "check": [
@@ -40322,9 +40322,9 @@
           ],
           "whyWrong": [
             null,
-            "Check both $\\frac{y}{x}$ and $xy$ for every pair.",
+            "Check whether $\\frac{y}{x}$ or $xy$ is constant.",
             "There is a slip in the calculation.",
-            "Check both $\\frac{y}{x}$ and $xy$ for every pair."
+            "Check whether $\\frac{y}{x}$ or $xy$ is constant."
           ],
           "check": [
             "Eq(simplify((4*x*y - 36).subs(y, 9/x)), 0)"
@@ -40360,7 +40360,7 @@
           "whyWrong": [
             "Falling is not enough. The product must be constant.",
             null,
-            "Check both $\\frac{y}{x}$ and $xy$ for every pair.",
+            "Check whether $\\frac{y}{x}$ or $xy$ is constant.",
             "The graph misses the origin."
           ],
           "figure": {
@@ -40426,10 +40426,10 @@
             "What happens to $y$ when $x$ is doubled?"
           ],
           "whyWrong": [
-            "Check both $\\frac{y}{x}$ and $xy$ for every pair.",
-            "Check both $\\frac{y}{x}$ and $xy$ for every pair.",
+            "Check whether $\\frac{y}{x}$ or $xy$ is constant.",
+            "Check whether $\\frac{y}{x}$ or $xy$ is constant.",
             null,
-            "Check both $\\frac{y}{x}$ and $xy$ for every pair."
+            "Check whether $\\frac{y}{x}$ or $xy$ is constant."
           ],
           "check": [
             "Eq(Rational(2400*3,3), Rational(2400*7,7))"
@@ -40893,7 +40893,7 @@
           "whyWrong": [
             "That is the new speed. The question asks for the increase.",
             null,
-            "Here you multiply or divide, not add or subtract.",
+            "Find the distance first, then divide it by the new time.",
             "There is a slip in the calculation."
           ],
           "check": [
@@ -40989,7 +40989,7 @@
         },
         {
           "id": "g9-lm-F-7a",
-          "statement": "The graph shows the cost of two internet plans, $a$ and $b$. Which plan is cheaper for $6$ gigabytes, and by how much?",
+          "statement": "The graph shows the cost of two internet plans, $a$ and $b$. Which plan is cheaper for $6$ gigabytes, and by how many thousand tugriks?",
           "options": [
             "plan $b$, by $4$ thousand tugriks",
             "plan $a$, by $4$ thousand tugriks",
@@ -41381,7 +41381,7 @@
           "whyWrong": [
             "That is the new speed. The question asks for the increase.",
             null,
-            "Here you multiply or divide, not add or subtract.",
+            "Find the distance first, then divide it by the new time.",
             "There is a slip in the calculation."
           ],
           "check": [
@@ -41477,7 +41477,7 @@
         },
         {
           "id": "g9-lm-F-7b",
-          "statement": "The graph shows the cost of two internet plans, $a$ and $b$. Which plan is cheaper for $5$ gigabytes, and by how much?",
+          "statement": "The graph shows the cost of two internet plans, $a$ and $b$. Which plan is cheaper for $5$ gigabytes, and by how many thousand tugriks?",
           "options": [
             "plan $a$, by $6$ thousand tugriks",
             "plan $b$, by $6$ thousand tugriks",
@@ -41869,7 +41869,7 @@
           "whyWrong": [
             "That is the new speed. The question asks for the increase.",
             null,
-            "Here you multiply or divide, not add or subtract.",
+            "Find the distance first, then divide it by the new time.",
             "It was treated as direct variation. It is not."
           ],
           "check": [
@@ -41965,7 +41965,7 @@
         },
         {
           "id": "g9-lm-F-7c",
-          "statement": "The graph shows the cost of two internet plans, $a$ and $b$. Which plan is cheaper for $2$ gigabytes, and by how much?",
+          "statement": "The graph shows the cost of two internet plans, $a$ and $b$. Which plan is cheaper for $2$ gigabytes, and by how many thousand tugriks?",
           "options": [
             "plan $b$, by $6$ thousand tugriks",
             "plan $a$, by $6$ thousand tugriks",
@@ -42176,7 +42176,7 @@
             "$24$ cm"
           ],
           "correctIndex": 0,
-          "explanation": "$h = 0$ when $t = \\frac{24}{3} = 8$. By $10$ hours the candle has already burned out.",
+          "explanation": "$h = 0$ when $t = \\frac{24}{3} = 8$. After $10$ hours the candle has already burned out.",
           "hints": [
             "When does the candle run out?"
           ],
@@ -42221,7 +42221,7 @@
           "whyWrong": [
             "It was treated as inverse variation. It is not.",
             null,
-            "The starting value was left out.",
+            "The first $y$ in the table is not the value at $x = 0$.",
             "Is it rising or falling? Check the sign."
           ],
           "check": [
@@ -42404,7 +42404,7 @@
             "$20$ cm"
           ],
           "correctIndex": 2,
-          "explanation": "$h = 0$ when $t = \\frac{20}{2} = 10$. By $13$ hours the candle has already burned out.",
+          "explanation": "$h = 0$ when $t = \\frac{20}{2} = 10$. After $13$ hours the candle has already burned out.",
           "hints": [
             "When does the candle run out?"
           ],
@@ -42448,7 +42448,7 @@
           ],
           "whyWrong": [
             "It was treated as inverse variation. It is not.",
-            "The starting value was left out.",
+            "The first $y$ in the table is not the value at $x = 0$.",
             "Is it rising or falling? Check the sign.",
             null
           ],
@@ -42632,7 +42632,7 @@
             "$35$ cm"
           ],
           "correctIndex": 0,
-          "explanation": "$h = 0$ when $t = \\frac{35}{5} = 7$. By $9$ hours the candle has already burned out.",
+          "explanation": "$h = 0$ when $t = \\frac{35}{5} = 7$. After $9$ hours the candle has already burned out.",
           "hints": [
             "When does the candle run out?"
           ],
@@ -42677,7 +42677,7 @@
           "whyWrong": [
             "It was treated as inverse variation. It is not.",
             null,
-            "The starting value was left out.",
+            "The first $y$ in the table is not the value at $x = 0$.",
             "Is it rising or falling? Check the sign."
           ],
           "check": [
@@ -42740,7 +42740,7 @@
         },
         {
           "id": "g9-lm-G-6c",
-          "statement": "Hiring a hall for $1$ hours costs $18\\,000$ tugriks. Of this, $6000$ tugriks is a fixed fee that does not depend on time. Temuulen says “$5$ hours cost $5$ times as much, $90\\,000$ tugriks”. Find the right cost.",
+          "statement": "Hiring a hall for $1$ hour costs $18\\,000$ tugriks. Of this, $6000$ tugriks is a fixed fee that does not depend on time. Temuulen says “$5$ hours cost $5$ times as much, $90\\,000$ tugriks”. Find the right cost.",
           "options": [
             "$90\\,000$ tugriks",
             "$60\\,000$ tugriks",
@@ -43053,7 +43053,7 @@
           "whyWrong": [
             "The ticket price was not removed.",
             null,
-            "Is it rising or falling? Check the sign.",
+            "The ticket price has to be subtracted, not added.",
             "There is a slip in the calculation."
           ],
           "check": [
@@ -43359,7 +43359,7 @@
         },
         {
           "id": "g9-lm-H-6b",
-          "statement": "On a class trip the $180\\,000$ tugrik bus was shared equally and everyone bought a $8000$ tugrik museum ticket. Each person spent $20\\,000$ tugriks. How many people went?",
+          "statement": "On a class trip the $180\\,000$ tugrik bus was shared equally and everyone bought an $8000$ tugrik museum ticket. Each person spent $20\\,000$ tugriks. How many people went?",
           "options": [
             "$15$ people",
             "$9$ people",
@@ -43374,7 +43374,7 @@
           "whyWrong": [
             null,
             "The ticket price was not removed.",
-            "Is it rising or falling? Check the sign.",
+            "The ticket price has to be subtracted, not added.",
             "There is a slip in the calculation."
           ],
           "check": [
@@ -43694,7 +43694,7 @@
           ],
           "whyWrong": [
             "The ticket price was not removed.",
-            "Is it rising or falling? Check the sign.",
+            "The ticket price has to be subtracted, not added.",
             "There is a slip in the calculation.",
             null
           ],
@@ -44280,7 +44280,7 @@
           ],
           "whyWrong": [
             "Check whether the boundary counts.",
-            "There is a slip in the calculation.",
+            "This value works, but a larger one works too.",
             "A sign was lost.",
             null
           ],
@@ -44503,7 +44503,7 @@
           "correctIndex": 0,
           "explanation": "The left side is exactly $1$. $1 > 1$ is false and $1 \\ge 1$ is true.",
           "hints": [
-            "Can a number be less than itself? Is it equal to itself?"
+            "Can a number be greater than itself? Is it equal to itself?"
           ],
           "whyWrong": [
             null,
@@ -44546,7 +44546,7 @@
           "whyWrong": [
             "Check whether the boundary counts.",
             null,
-            "There is a slip in the calculation.",
+            "This value works, but a larger one works too.",
             "A sign was lost."
           ],
           "check": [
@@ -44809,8 +44809,8 @@
             "Put $5$ in place of $x$ and solve for $k$."
           ],
           "whyWrong": [
-            "There is a slip in the calculation.",
-            "Check whether the boundary counts.",
+            "This value works, but a smaller one works too.",
+            "$5 - 2 \\cdot 0 = 5$, $5 \\le 3$ is false.",
             "A sign was lost.",
             null
           ],
@@ -44820,7 +44820,7 @@
           ],
           "misconceptions": [
             "arith",
-            "boundary",
+            "arith",
             "sign-lost",
             null
           ],
@@ -44975,7 +44975,7 @@
           ],
           "whyWrong": [
             "A sign was lost.",
-            "Dividing by a positive does not reverse the sign.",
+            "Moving a term across does not reverse the inequality sign.",
             "A sign was lost.",
             null
           ],
@@ -45077,7 +45077,7 @@
         },
         {
           "id": "g9-si-B-5a",
-          "statement": "To decide which side of $-3x + y \\ge 0$ to shade, Aldar wants to test $(0,\\ 0)$. Is this a suitable point? Why?",
+          "statement": "To decide which side of the boundary of $-3x + y \\ge 0$ to shade, Aldar wants to test $(0,\\ 0)$. Is this a suitable point? Why?",
           "options": [
             "yes, $(0,\\ 0)$ always works",
             "yes, the calculation is easy",
@@ -45242,7 +45242,7 @@
           ],
           "whyWrong": [
             "A sign was lost.",
-            "Dividing by a positive does not reverse the sign.",
+            "Moving a term across does not reverse the inequality sign.",
             null,
             "A sign was lost."
           ],
@@ -45344,7 +45344,7 @@
         },
         {
           "id": "g9-si-B-5b",
-          "statement": "To decide which side of $2x - 5y < 0$ to shade, Aldar wants to test $(0,\\ 0)$. Is this a suitable point? Why?",
+          "statement": "To decide which side of the boundary of $2x - 5y < 0$ to shade, Aldar wants to test $(0,\\ 0)$. Is this a suitable point? Why?",
           "options": [
             "yes, $(0,\\ 0)$ always works",
             "no, $(0,\\ 0)$ lies on the boundary line",
@@ -45611,7 +45611,7 @@
         },
         {
           "id": "g9-si-B-5c",
-          "statement": "To decide which side of $x + 4y > 0$ to shade, Aldar wants to test $(0,\\ 0)$. Is this a suitable point? Why?",
+          "statement": "To decide which side of the boundary of $x + 4y > 0$ to shade, Aldar wants to test $(0,\\ 0)$. Is this a suitable point? Why?",
           "options": [
             "no, $(0,\\ 0)$ lies on the boundary line",
             "yes, $(0,\\ 0)$ always works",
@@ -45816,7 +45816,7 @@
         },
         {
           "id": "g9-si-C-2a",
-          "statement": "The boundary passes through $(4,\\ 0)$ and $(0,\\ 2)$. Write the shaded region as an inequality with left side $ax + by$ and whole-number coefficients.",
+          "statement": "The boundary passes through $(4,\\ 0)$ and $(0,\\ 2)$. Write the shaded region as an inequality with left side $ax + by$ and whole-number coefficients that have no common factor other than $1$.",
           "options": [
             "$x + 2y < 4$",
             "$x + 2y > 4$",
@@ -46025,7 +46025,7 @@
           "whyWrong": [
             "The boundary is dashed, so this point is not in the region.",
             "The solutions are on the other side. Test one point.",
-            "There is a slip in the calculation.",
+            "This value works, but a larger one works too.",
             null
           ],
           "figure": {
@@ -46248,7 +46248,7 @@
         },
         {
           "id": "g9-si-C-2b",
-          "statement": "The boundary passes through $(2,\\ 0)$ and $(0,\\ 3)$. Write the shaded region as an inequality with left side $ax + by$ and whole-number coefficients.",
+          "statement": "The boundary passes through $(2,\\ 0)$ and $(0,\\ 3)$. Write the shaded region as an inequality with left side $ax + by$ and whole-number coefficients that have no common factor other than $1$.",
           "options": [
             "$3x + 2y \\le 6$",
             "$3x + 2y > 6$",
@@ -46330,7 +46330,7 @@
             "$y \\le 2$"
           ],
           "correctIndex": 3,
-          "explanation": "The boundary is the solid line $y = 2$. In the shaded part $y$ is less than $2$.",
+          "explanation": "The boundary is the solid line $y = 2$. In the shaded part $y$ is at most $2$.",
           "hints": [
             "Which coordinate is the same all along the boundary?"
           ],
@@ -46675,7 +46675,7 @@
         },
         {
           "id": "g9-si-C-2c",
-          "statement": "The boundary passes through $(2,\\ 0)$ and $(0,\\ -5)$. Write the shaded region as an inequality with left side $ax + by$ and whole-number coefficients.",
+          "statement": "The boundary passes through $(2,\\ 0)$ and $(0,\\ -5)$. Write the shaded region as an inequality with left side $ax + by$ and whole-number coefficients that have no common factor other than $1$.",
           "options": [
             "$5x - 2y \\le 10$",
             "$5x - 2y \\ge 10$",
@@ -46761,7 +46761,7 @@
             "$x < 4$"
           ],
           "correctIndex": 1,
-          "explanation": "The boundary is the solid line $x = 4$. In the shaded part $x$ is less than $4$.",
+          "explanation": "The boundary is the solid line $x = 4$. In the shaded part $x$ is at most $4$.",
           "hints": [
             "Which coordinate is the same all along the boundary?"
           ],
@@ -46882,7 +46882,7 @@
           "whyWrong": [
             "The boundary is dashed, so this point is not in the region.",
             "The solutions are on the other side. Test one point.",
-            "There is a slip in the calculation.",
+            "This value works, but a larger one works too.",
             null
           ],
           "figure": {
@@ -47048,7 +47048,7 @@
           "whyWrong": [
             "This one holds.",
             null,
-            "$x$ and $y$ are swapped.",
+            "There is a slip in the calculation.",
             "A sign was lost."
           ],
           "check": [
@@ -47058,7 +47058,7 @@
           "misconceptions": [
             "one-condition",
             null,
-            "swap-xy",
+            "arith",
             "sign-lost"
           ],
           "type": "direct",
@@ -47334,7 +47334,7 @@
             "Check: $3 \\le 1 \\cdot 2$ is false.",
             "A smaller value works.",
             null,
-            "All the conditions must hold together."
+            "A smaller value works."
           ],
           "check": [
             "3 <= 2*2",
@@ -47345,7 +47345,7 @@
             "boundary",
             "arith",
             null,
-            "one-condition"
+            "arith"
           ],
           "type": "reverse",
           "kind": "6",
@@ -47696,7 +47696,7 @@
             "Check: $10 \\le 3 \\cdot 3$ is false.",
             null,
             "A smaller value works.",
-            "All the conditions must hold together."
+            "A smaller value works."
           ],
           "check": [
             "10 <= 4*3",
@@ -47707,7 +47707,7 @@
             "boundary",
             null,
             "arith",
-            "one-condition"
+            "arith"
           ],
           "type": "reverse",
           "kind": "6",
@@ -48054,7 +48054,7 @@
             null,
             "Check: $9 \\le 2 \\cdot 4$ is false.",
             "A smaller value works.",
-            "All the conditions must hold together."
+            "A smaller value works."
           ],
           "check": [
             "9 <= 3*4",
@@ -48065,7 +48065,7 @@
             null,
             "boundary",
             "arith",
-            "one-condition"
+            "arith"
           ],
           "type": "reverse",
           "kind": "6",
@@ -48332,9 +48332,9 @@
             "Which variable is multiplied by $3$?"
           ],
           "whyWrong": [
-            "That is not the right reason.",
+            "The coefficient gives the amount for one item.",
             "The coefficients are swapped.",
-            "That is not the right reason.",
+            "The coefficient gives the amount for one item.",
             null
           ],
           "check": [
@@ -48372,7 +48372,7 @@
             null,
             "That is over the limit.",
             "The boxes already loaded were left out.",
-            "There is a slip in the calculation."
+            "This value works, but a larger one works too."
           ],
           "check": [
             "Rational(40,1)*(Rational(6,1)) + Rational(30,1)*(Rational(12,1)) <= Rational(600,1)",
@@ -48637,9 +48637,9 @@
             "Which variable is multiplied by $25$?"
           ],
           "whyWrong": [
-            "That is not the right reason.",
+            "The coefficient gives the amount for one item.",
             "The coefficients are swapped.",
-            "That is not the right reason.",
+            "The coefficient gives the amount for one item.",
             null
           ],
           "check": [
@@ -48677,7 +48677,7 @@
             null,
             "That is over the limit.",
             "The boxes already loaded were left out.",
-            "There is a slip in the calculation."
+            "This value works, but a larger one works too."
           ],
           "check": [
             "Rational(25,1)*(Rational(7,1)) + Rational(15,1)*(Rational(15,1)) <= Rational(400,1)",
@@ -48929,10 +48929,10 @@
         },
         {
           "id": "g9-si-E-6c",
-          "statement": "The condition for $x$ buses and $y$ cars to fit in a parking row (length in metres) is $6x + 4y \\le 60$. What does the number $4$ mean?",
+          "statement": "The condition for $x$ minibuses and $y$ cars to fit in a parking row (length in metres) is $6x + 4y \\le 60$. What does the number $4$ mean?",
           "options": [
             "there are $4$ cars in the row",
-            "one bus takes $4$ m",
+            "one minibus takes $4$ m",
             "the row is $4$ m long",
             "one car takes $4$ m"
           ],
@@ -48942,9 +48942,9 @@
             "Which variable is multiplied by $4$?"
           ],
           "whyWrong": [
-            "That is not the right reason.",
+            "The coefficient gives the amount for one item.",
             "The coefficients are swapped.",
-            "That is not the right reason.",
+            "The coefficient gives the amount for one item.",
             null
           ],
           "check": [
@@ -48982,7 +48982,7 @@
             null,
             "That is over the limit.",
             "The boxes already loaded were left out.",
-            "There is a slip in the calculation."
+            "This value works, but a larger one works too."
           ],
           "check": [
             "Rational(50,1)*(Rational(11,1)) + Rational(20,1)*(Rational(17,1)) <= Rational(900,1)",
@@ -49350,7 +49350,7 @@
         },
         {
           "id": "g9-si-F-7a",
-          "statement": "Write the shaded triangle, boundary included, as a system of three inequalities with whole-number coefficients.",
+          "statement": "Write the shaded triangle, boundary included, as a system of three inequalities with whole-number coefficients. The coefficients have no common factor other than $1$.",
           "options": [
             "$x \\ge 0,\\ y \\ge 0,\\ 3x + 2y \\le 12$",
             "$x \\ge 0,\\ y \\ge 0,\\ 2x + 3y \\le 12$",
@@ -49488,7 +49488,7 @@
             "$x$ and $y$ are swapped.",
             "This point is on one line only.",
             null,
-            "That is a halfway result. Read the question again."
+            "This point is on one line only."
           ],
           "check": [
             "Eq(Rational(3,1)*(Rational(2,1)) + Rational(1,1)*(Rational(3,1)), Rational(9,1))",
@@ -49727,7 +49727,7 @@
         },
         {
           "id": "g9-si-F-7b",
-          "statement": "Write the shaded triangle, boundary included, as a system of three inequalities with whole-number coefficients.",
+          "statement": "Write the shaded triangle, boundary included, as a system of three inequalities with whole-number coefficients. The coefficients have no common factor other than $1$.",
           "options": [
             "$x \\ge 0,\\ y \\ge 0,\\ 4x + 3y \\le 24$",
             "$x \\ge 0,\\ y \\ge 0,\\ 3x + 4y \\ge 24$",
@@ -49865,7 +49865,7 @@
             "This point is on one line only.",
             null,
             "There is a slip in the calculation.",
-            "That is a halfway result. Read the question again."
+            "This point is on neither line."
           ],
           "check": [
             "Eq(Rational(1,1)*(Rational(3,1)) + Rational(3,1)*(Rational(3,1)), Rational(12,1))",
@@ -50104,7 +50104,7 @@
         },
         {
           "id": "g9-si-F-7c",
-          "statement": "Write the shaded triangle, boundary included, as a system of three inequalities with whole-number coefficients.",
+          "statement": "Write the shaded triangle, boundary included, as a system of three inequalities with whole-number coefficients. The coefficients have no common factor other than $1$.",
           "options": [
             "$x \\ge 0,\\ y \\ge 0,\\ 3x + 5y \\le 15$",
             "$x \\ge 0,\\ y \\ge 0,\\ 5x + 3y \\ge 15$",
@@ -50381,7 +50381,7 @@
             "Another corner gives a better value.",
             "Another corner gives a better value.",
             null,
-            "This plan needs too much or earns less."
+            "There are not enough boards for this plan."
           ],
           "check": [
             "Eq(Rational(2,1)*(Rational(2,1)) + Rational(1,1)*(Rational(4,1)), Rational(8,1))",
@@ -50663,7 +50663,7 @@
             null,
             "Another corner gives a better value.",
             "Another corner gives a better value.",
-            "This plan needs too much or earns less."
+            "There are not enough boards for this plan."
           ],
           "check": [
             "Eq(Rational(1,1)*(Rational(3,1)) + Rational(1,1)*(Rational(3,1)), Rational(6,1))",
@@ -50945,7 +50945,7 @@
             "Another corner gives a better value.",
             "Another corner gives a better value.",
             null,
-            "This plan needs too much or earns less."
+            "There are not enough boards for this plan."
           ],
           "check": [
             "Eq(Rational(3,1)*(Rational(2,1)) + Rational(2,1)*(Rational(3,1)), Rational(12,1))",
@@ -52108,9 +52108,9 @@
             "Write the legs in terms of $k$."
           ],
           "whyWrong": [
-            "That is a halfway result. Read the question again.",
+            "That is the given area, not $k$.",
             "That is $k^2$.",
-            "That is not the right reason.",
+            "The area is half the product of the legs.",
             null
           ],
           "check": [
@@ -52305,7 +52305,7 @@
           ],
           "whyWrong": [
             "That is $k^2$.",
-            "That is not the right reason.",
+            "The area is half the product of the legs.",
             "There is a slip in the calculation.",
             null
           ],
@@ -52500,9 +52500,9 @@
             "Write the legs in terms of $k$."
           ],
           "whyWrong": [
-            "That is a halfway result. Read the question again.",
+            "That is the given area, not $k$.",
             "That is $k^2$.",
-            "That is not the right reason.",
+            "The area is half the product of the legs.",
             null
           ],
           "check": [
@@ -53575,7 +53575,7 @@
         },
         {
           "id": "g9-pw-B-5a",
-          "statement": "The graph of $y = a|x - h| + k$ passes through $(-1,\\ 5)$ and $(7,\\ 5)$. Find $h$.",
+          "statement": "The graph of $y = a|x - h| + k$ ($a \\ne 0$) passes through $(-1,\\ 5)$ and $(7,\\ 5)$. Find $h$.",
           "options": [
             "$h = 4$",
             "$h = 6$",
@@ -53740,10 +53740,10 @@
             "Where is the vertex and which way do the arms go?"
           ],
           "whyWrong": [
-            "The graph was misread. Look again.",
+            "Check where the vertex is relative to the axis and which way the arms go.",
             null,
-            "The graph was misread. Look again.",
-            "The graph was misread. Look again."
+            "Check where the vertex is relative to the axis and which way the arms go.",
+            "Check where the vertex is relative to the axis and which way the arms go."
           ],
           "check": [
             "-5/2 < 0"
@@ -53945,7 +53945,7 @@
         },
         {
           "id": "g9-pw-B-5b",
-          "statement": "The graph of $y = a|x - h| + k$ passes through $(2,\\ -3)$ and $(10,\\ -3)$. Find $h$.",
+          "statement": "The graph of $y = a|x - h| + k$ ($a \\ne 0$) passes through $(2,\\ -3)$ and $(10,\\ -3)$. Find $h$.",
           "options": [
             "$h = 4$",
             "$h = 12$",
@@ -54110,10 +54110,10 @@
             "Where is the vertex and which way do the arms go?"
           ],
           "whyWrong": [
-            "The graph was misread. Look again.",
+            "Check where the vertex is relative to the axis and which way the arms go.",
             null,
-            "The graph was misread. Look again.",
-            "The graph was misread. Look again."
+            "Check where the vertex is relative to the axis and which way the arms go.",
+            "Check where the vertex is relative to the axis and which way the arms go."
           ],
           "check": [
             "7/4 > 0"
@@ -54315,7 +54315,7 @@
         },
         {
           "id": "g9-pw-B-5c",
-          "statement": "The graph of $y = a|x - h| + k$ passes through $(-9,\\ 4)$ and $(1,\\ 4)$. Find $h$.",
+          "statement": "The graph of $y = a|x - h| + k$ ($a \\ne 0$) passes through $(-9,\\ 4)$ and $(1,\\ 4)$. Find $h$.",
           "options": [
             "$h = 5$",
             "$h = -8$",
@@ -54480,10 +54480,10 @@
             "Where is the vertex and which way do the arms go?"
           ],
           "whyWrong": [
-            "The graph was misread. Look again.",
+            "Check where the vertex is relative to the axis and which way the arms go.",
             null,
-            "The graph was misread. Look again.",
-            "The graph was misread. Look again."
+            "Check where the vertex is relative to the axis and which way the arms go.",
+            "Check where the vertex is relative to the axis and which way the arms go."
           ],
           "check": [
             "Eq(0, 0)"
@@ -54531,7 +54531,7 @@
             "Which row has the equals sign?"
           ],
           "whyWrong": [
-            "The equals sign shows which piece owns the boundary.",
+            "$x = 4$ does not satisfy $x < -1$.",
             "The equals sign shows which piece owns the boundary.",
             null,
             "Each input belongs to just one piece."
@@ -54631,7 +54631,7 @@
         },
         {
           "id": "g9-pw-C-4a",
-          "statement": "If $|x + 7| = |x - h|$, what is $h$?",
+          "statement": "If $|x + 7| = |x - h|$ for every $x$, what is $h$?",
           "options": [
             "$h = 7$",
             "$h = -7$",
@@ -54719,7 +54719,7 @@
           ],
           "whyWrong": [
             "The started hour counts too.",
-            "No new hour has started.",
+            "Hour number $4$ has not started.",
             "A started hour counts as a whole hour, it is not split.",
             null
           ],
@@ -54795,7 +54795,7 @@
           "whyWrong": [
             "The equals sign shows which piece owns the boundary.",
             null,
-            "The equals sign shows which piece owns the boundary.",
+            "$x = 0$ does not satisfy $x \\ge 3$.",
             "Each input belongs to just one piece."
           ],
           "check": [
@@ -54893,7 +54893,7 @@
         },
         {
           "id": "g9-pw-C-4b",
-          "statement": "If $|x - 4| = |x - h|$, what is $h$?",
+          "statement": "If $|x - 4| = |x - h|$ for every $x$, what is $h$?",
           "options": [
             "$h = 4$",
             "$h = -4$",
@@ -54903,7 +54903,7 @@
           "correctIndex": 0,
           "explanation": "Comparing $x - 4$ with $x - h$ gives $h = 4$.",
           "hints": [
-            "Adding can be written as subtracting a negative."
+            "Compare $x - 4$ with $x - h$."
           ],
           "whyWrong": [
             null,
@@ -55056,7 +55056,7 @@
           ],
           "whyWrong": [
             null,
-            "The equals sign shows which piece owns the boundary.",
+            "$x = 5$ does not satisfy $x < -2$.",
             "The equals sign shows which piece owns the boundary.",
             "Each input belongs to just one piece."
           ],
@@ -55155,7 +55155,7 @@
         },
         {
           "id": "g9-pw-C-4c",
-          "statement": "If $|x + 3| = |x - h|$, what is $h$?",
+          "statement": "If $|x + 3| = |x - h|$ for every $x$, what is $h$?",
           "options": [
             "$h = 3$",
             "$h = 0$",
@@ -55244,7 +55244,7 @@
           "whyWrong": [
             "The started hour counts too.",
             null,
-            "No new hour has started.",
+            "Hour number $2$ has not started.",
             "A started hour counts as a whole hour, it is not split."
           ],
           "check": [
@@ -55326,7 +55326,7 @@
             "$2$"
           ],
           "correctIndex": 3,
-          "explanation": "$-3 < 0$, so use $x + 5$: $1 \\cdot (-3) + 5 = 2$.",
+          "explanation": "$-3 < 0$, so use $x + 5$: $-3 + 5 = 2$.",
           "hints": [
             "Which condition does $-3$ satisfy?"
           ],
@@ -55719,7 +55719,7 @@
             "Solve in each piece, then test the solution against its condition."
           ],
           "whyWrong": [
-            "This $x$ does not satisfy the condition of its piece.",
+            "$x = 2$ does not satisfy the condition of the first piece.",
             null,
             "This $x$ does not satisfy the condition of its piece.",
             "A sign was lost."
@@ -55992,7 +55992,7 @@
           ],
           "whyWrong": [
             null,
-            "This $x$ does not satisfy the condition of its piece.",
+            "$x = 4$ does not satisfy the condition of the first piece.",
             "This $x$ does not satisfy the condition of its piece.",
             "A sign was lost."
           ],
@@ -56449,7 +56449,7 @@
             "$k = 6$"
           ],
           "correctIndex": 0,
-          "explanation": "The two formulas must agree at the boundary: $1 \\cdot 1 + 3 = 2 \\cdot 1 + k$, $4 = 2 + k$, $k = 2$.",
+          "explanation": "The two formulas must agree at the boundary: $1 + 3 = 2 \\cdot 1 + k$, $4 = 2 + k$, $k = 2$.",
           "hints": [
             "What must be true of the two formulas at $x = 1$?"
           ],
@@ -56570,7 +56570,7 @@
           "correctIndex": 2,
           "explanation": "The pieces meet at $x = 2$, where $y = 1$. The vertex is $(2,\\ 1)$ and the arms have slopes $-1$ and $1$: $f(x) = |x - 2| + 1$.",
           "hints": [
-            "The vertex is where the rule changes."
+            "The vertex is where the formula changes."
           ],
           "whyWrong": [
             "The number inside the bars moves the vertex with the opposite sign.",
@@ -56899,7 +56899,7 @@
             "$k = -4$"
           ],
           "correctIndex": 3,
-          "explanation": "The two formulas must agree at the boundary: $-2 \\cdot 3 + 5 = 1 \\cdot 3 + k$, $-1 = 3 + k$, $k = -4$.",
+          "explanation": "The two formulas must agree at the boundary: $-2 \\cdot 3 + 5 = 3 + k$, $-1 = 3 + k$, $k = -4$.",
           "hints": [
             "What must be true of the two formulas at $x = 3$?"
           ],
@@ -57020,7 +57020,7 @@
           "correctIndex": 1,
           "explanation": "The pieces meet at $x = -3$, where $y = 4$. The vertex is $(-3,\\ 4)$ and the arms have slopes $-1$ and $1$: $f(x) = |x + 3| + 4$.",
           "hints": [
-            "The vertex is where the rule changes."
+            "The vertex is where the formula changes."
           ],
           "whyWrong": [
             "The number inside the bars moves the vertex with the opposite sign.",
@@ -57349,7 +57349,7 @@
             "$k = 0$"
           ],
           "correctIndex": 2,
-          "explanation": "The two formulas must agree at the boundary: $3 \\cdot 2 - 4 = -1 \\cdot 2 + k$, $2 = -2 + k$, $k = 4$.",
+          "explanation": "The two formulas must agree at the boundary: $3 \\cdot 2 - 4 = -2 + k$, $2 = -2 + k$, $k = 4$.",
           "hints": [
             "What must be true of the two formulas at $x = 2$?"
           ],
@@ -57470,7 +57470,7 @@
           "correctIndex": 0,
           "explanation": "The pieces meet at $x = 5$, where $y = -2$. The vertex is $(5,\\ -2)$ and the arms have slopes $-1$ and $1$: $f(x) = |x - 5| - 2$.",
           "hints": [
-            "The vertex is where the rule changes."
+            "The vertex is where the formula changes."
           ],
           "whyWrong": [
             null,
@@ -57827,8 +57827,8 @@
             "How many hours of overtime were there?"
           ],
           "whyWrong": [
-            "The part above the limit has a different rate.",
-            "The higher rate applies only to the part above the limit.",
+            "Hours above $40$ are paid at the higher rate.",
+            "The higher rate applies only to the hours above $40$.",
             "The pay for the normal hours was not added.",
             null
           ],
@@ -58242,8 +58242,8 @@
           ],
           "whyWrong": [
             null,
-            "The part above the limit has a different rate.",
-            "The higher rate applies only to the part above the limit.",
+            "Hours above $40$ are paid at the higher rate.",
+            "The higher rate applies only to the hours above $40$.",
             "The pay for the normal hours was not added."
           ],
           "check": [
@@ -58655,9 +58655,9 @@
             "How many hours of overtime were there?"
           ],
           "whyWrong": [
-            "The part above the limit has a different rate.",
+            "Hours above $40$ are paid at the higher rate.",
             null,
-            "The higher rate applies only to the part above the limit.",
+            "The higher rate applies only to the hours above $40$.",
             "The pay for the normal hours was not added."
           ],
           "check": [
@@ -58782,7 +58782,7 @@
           ],
           "whyWrong": [
             null,
-            "The number outside moves the vertex up or down exactly as written.",
+            "Both coordinates have the wrong sign.",
             "The number outside moves the vertex up or down exactly as written.",
             "The horizontal and vertical shifts are swapped."
           ],
@@ -59040,7 +59040,7 @@
           ],
           "whyWrong": [
             "This $x$ does not satisfy the condition of its piece.",
-            "This $x$ does not satisfy the condition of its piece.",
+            "$x = 0$ does not satisfy the condition of the second piece.",
             null,
             "$x = -2$ satisfies the condition of its piece."
           ],
@@ -59079,7 +59079,7 @@
             "Is the absolute value zero at $x = -3$?"
           ],
           "whyWrong": [
-            "The number outside moves the vertex up or down exactly as written.",
+            "Both coordinates have the wrong sign.",
             "The number outside moves the vertex up or down exactly as written.",
             "The horizontal and vertical shifts are swapped.",
             null
@@ -59339,7 +59339,7 @@
           "whyWrong": [
             "This $x$ does not satisfy the condition of its piece.",
             null,
-            "This $x$ does not satisfy the condition of its piece.",
+            "$x = 2$ does not satisfy the condition of the first piece.",
             "$x = 3$ satisfies the condition of its piece."
           ],
           "check": [
@@ -59377,7 +59377,7 @@
             "Is the absolute value zero at $x = 5$?"
           ],
           "whyWrong": [
-            "The number outside moves the vertex up or down exactly as written.",
+            "Both coordinates have the wrong sign.",
             "The number outside moves the vertex up or down exactly as written.",
             null,
             "The horizontal and vertical shifts are swapped."
@@ -59637,7 +59637,7 @@
           "whyWrong": [
             null,
             "This $x$ does not satisfy the condition of its piece.",
-            "This $x$ does not satisfy the condition of its piece.",
+            "$x = 3$ does not satisfy the condition of the first piece.",
             "$x = 5$ satisfies the condition of its piece."
           ],
           "check": [
@@ -61884,7 +61884,7 @@
             "$[0,\\ 10)$"
           ],
           "correctIndex": 1,
-          "explanation": "The middle of $21$ values is number $11$. Up to this interval there are $3 + 5 + 8 = 16$ values, so the median is in $[20,\\ 30)$.",
+          "explanation": "The middle of $21$ values is number $11$. There are $3 + 5 = 8$ values before $[20,\\ 30)$ and $16$ with it included. So value number $11$ is in $[20,\\ 30)$.",
           "hints": [
             "Which place is the middle value in? Add the bar heights from the left."
           ],
@@ -62887,7 +62887,7 @@
             "$[20,\\ 25)$"
           ],
           "correctIndex": 0,
-          "explanation": "The middle of $21$ values is number $11$. Up to this interval there are $7 + 6 = 13$ values, so the median is in $[5,\\ 10)$.",
+          "explanation": "The middle of $21$ values is number $11$. There are $7$ values before $[5,\\ 10)$ and $13$ with it included. So value number $11$ is in $[5,\\ 10)$.",
           "hints": [
             "Which place is the middle value in? Add the bar heights from the left."
           ],
@@ -63930,7 +63930,7 @@
             "$[80,\\ 90)$"
           ],
           "correctIndex": 3,
-          "explanation": "The middle of $23$ values is number $12$. Up to this interval there are $1 + 2 + 4 + 6 = 13$ values, so the median is in $[80,\\ 90)$.",
+          "explanation": "The middle of $23$ values is number $12$. There are $1 + 2 + 4 = 7$ values before $[80,\\ 90)$ and $13$ with it included. So value number $12$ is in $[80,\\ 90)$.",
           "hints": [
             "Which place is the middle value in? Add the bar heights from the left."
           ],
@@ -64638,7 +64638,7 @@
         },
         {
           "id": "g9-dd-B-5a",
-          "statement": "Find the mean and the median of the dot plot. What is their difference (larger minus smaller)?",
+          "statement": "What is the difference between the mean and the median of the dot plot (larger minus smaller)?",
           "options": [
             "$3$",
             "$1$",
@@ -64735,7 +64735,7 @@
         },
         {
           "id": "g9-dd-B-6a",
-          "statement": "The dot plot shows the ages of the people on a picnic. Find the median age. How many people are within $5$ years of it?",
+          "statement": "The dot plot shows the ages of the people on a picnic. How many people are within $5$ years of the median age?",
           "options": [
             "$7$",
             "$3$",
@@ -65309,7 +65309,7 @@
         },
         {
           "id": "g9-dd-B-5b",
-          "statement": "Find the mean and the median of the dot plot. What is their difference (larger minus smaller)?",
+          "statement": "What is the difference between the mean and the median of the dot plot (larger minus smaller)?",
           "options": [
             "$2$",
             "$5$",
@@ -65402,7 +65402,7 @@
         },
         {
           "id": "g9-dd-B-6b",
-          "statement": "The dot plot shows the ages of the people on a picnic. Find the median age. How many people are within $5$ years of it?",
+          "statement": "The dot plot shows the ages of the people on a picnic. How many people are within $5$ years of the median age?",
           "options": [
             "$6$",
             "$1$",
@@ -65557,7 +65557,7 @@
             "bimodal"
           ],
           "correctIndex": 3,
-          "explanation": "The histogram has two separate peaks, so it is bimodal.",
+          "explanation": "The histogram has two separate peaks, at $[10,\\ 20)$ and $[50,\\ 60)$. This shape is called bimodal.",
           "hints": [
             "Where is the long tail? How many peaks are there?"
           ],
@@ -65972,7 +65972,7 @@
         },
         {
           "id": "g9-dd-B-5c",
-          "statement": "Find the mean and the median of the dot plot. What is their difference (larger minus smaller)?",
+          "statement": "What is the difference between the mean and the median of the dot plot (larger minus smaller)?",
           "options": [
             "$6.5$",
             "$8$",
@@ -66069,7 +66069,7 @@
         },
         {
           "id": "g9-dd-B-6c",
-          "statement": "The dot plot shows the ages of the people on a picnic. Find the median age. How many people are within $6$ years of it?",
+          "statement": "The dot plot shows the ages of the people on a picnic. How many people are within $6$ years of the median age?",
           "options": [
             "$0$",
             "$7$",
@@ -67008,7 +67008,7 @@
       "level": 2,
       "unit": "data-distributions",
       "part": "D",
-      "instruction": "The interquartile range (IQR) is the upper quartile minus the lower quartile. Cut an even number of values into two halves. With an odd number, leave the middle value out.",
+      "instruction": "The interquartile range (IQR) is the upper quartile minus the lower quartile. Cut an even number of values into two equal halves. With an odd number, the middle value goes in neither half.",
       "skill": "Find quartiles and the IQR from a list, a table or a diagram, and work backwards from them.",
       "method": [
         "Order the data, cut it at the median, and find the median of each half."
@@ -67192,32 +67192,32 @@
         },
         {
           "id": "g9-dd-D-4a",
-          "statement": "Find the IQR of the data in the table.\n\n| Value | $10$ | $20$ | $30$ | $40$ | $50$ |\n| --- | --- | --- | --- | --- | --- |\n| Frequency | $3$ | $6$ | $4$ | $4$ | $7$ |\n\n",
+          "statement": "Find the IQR of the data in the table.\n\n| Value | $10$ | $20$ | $30$ | $40$ | $50$ |\n| --- | --- | --- | --- | --- | --- |\n| Frequency | $2$ | $9$ | $6$ | $4$ | $3$ |\n\n",
           "options": [
             "$40$",
-            "$50$",
-            "$20$",
-            "$30$"
+            "$30$",
+            "$10$",
+            "$20$"
           ],
           "correctIndex": 3,
-          "explanation": "There are $24$ values, $12$ in each half. $Q_1$ is the average of numbers $6$ and $7$: $20$. $Q_3$ comes from numbers $18$ and $19$: $50$. The IQR is $30$.",
+          "explanation": "There are $24$ values, $12$ in each half. $Q_1$ is the average of numbers $6$ and $7$: $20$. $Q_3$ comes from numbers $18$ and $19$: $40$. The IQR is $20$.",
           "hints": [
             "How many values are there? Find the middle places of each half."
           ],
           "whyWrong": [
             "That is the difference between the greatest and least values.",
-            "That is one quartile. Find the difference of the two.",
             "The frequencies were not used.",
+            "That is the difference of $Q_3$ and the median.",
             null
           ],
           "check": [
-            "Eq(((50)+(50))/2-((20)+(20))/2, 30)",
-            "Eq((3+6+4+4+7), 24)"
+            "Eq(((40)+(40))/2-((20)+(20))/2, 20)",
+            "Eq((2+9+6+4+3), 24)"
           ],
           "misconceptions": [
             "whole-range",
-            "q-not-iqr",
             "wrong-idea",
+            "half-box",
             null
           ],
           "type": "figure",
@@ -67358,8 +67358,8 @@
             "Try a small example with seven numbers."
           ],
           "whyWrong": [
-            "This does not agree with the data.",
-            "This does not agree with the data.",
+            "The IQR depends only on the two quartiles.",
+            "Even in skewed data the quartiles lie between the least and greatest values.",
             "An outlier makes the range larger, not the IQR.",
             null
           ],
@@ -67561,32 +67561,32 @@
         },
         {
           "id": "g9-dd-D-4b",
-          "statement": "Find the IQR of the data in the table.\n\n| Value | $36$ | $37$ | $38$ | $39$ | $40$ |\n| --- | --- | --- | --- | --- | --- |\n| Frequency | $7$ | $6$ | $3$ | $5$ | $3$ |\n\n",
+          "statement": "Find the IQR of the data in the table.\n\n| Value | $36$ | $37$ | $38$ | $39$ | $40$ |\n| --- | --- | --- | --- | --- | --- |\n| Frequency | $8$ | $6$ | $5$ | $3$ | $2$ |\n\n",
           "options": [
             "$4$",
-            "$39$",
-            "$2$",
-            "$3$"
+            "$3$",
+            "$38$",
+            "$2$"
           ],
           "correctIndex": 3,
-          "explanation": "There are $24$ values, $12$ in each half. $Q_1$ is the average of numbers $6$ and $7$: $36$. $Q_3$ comes from numbers $18$ and $19$: $39$. The IQR is $3$.",
+          "explanation": "There are $24$ values, $12$ in each half. $Q_1$ is the average of numbers $6$ and $7$: $36$. $Q_3$ comes from numbers $18$ and $19$: $38$. The IQR is $2$.",
           "hints": [
             "How many values are there? Find the middle places of each half."
           ],
           "whyWrong": [
             "That is the difference between the greatest and least values.",
-            "That is one quartile. Find the difference of the two.",
             "The frequencies were not used.",
+            "That is one quartile. Find the difference of the two.",
             null
           ],
           "check": [
-            "Eq(((39)+(39))/2-((36)+(36))/2, 3)",
-            "Eq((7+6+3+5+3), 24)"
+            "Eq(((38)+(38))/2-((36)+(36))/2, 2)",
+            "Eq((8+6+5+3+2), 24)"
           ],
           "misconceptions": [
             "whole-range",
-            "q-not-iqr",
             "wrong-idea",
+            "q-not-iqr",
             null
           ],
           "type": "figure",
@@ -67727,9 +67727,9 @@
             "Try a small example with seven numbers."
           ],
           "whyWrong": [
-            "This does not agree with the data.",
-            "This does not agree with the data.",
-            "This does not agree with the data.",
+            "Check it with the data $1, 5, 5, 5, 5, 5, 9$.",
+            "Check it with the data $1, 5, 5, 5, 5, 5, 9$.",
+            "Check it with the data $1, 5, 5, 5, 5, 5, 9$.",
             null
           ],
           "check": [
@@ -67958,7 +67958,7 @@
           ],
           "whyWrong": [
             "That is the difference between the greatest and least values.",
-            "The frequencies were subtracted. The IQR uses the values.",
+            "The frequencies were not used.",
             "That is one quartile. Find the difference of the two.",
             null
           ],
@@ -68102,7 +68102,7 @@
             "No. The median is always greater than $Q_1$.",
             "No. The median is in the middle of the box.",
             "Never. The halves have different values.",
-            "Yes. The values between them can be equal."
+            "Yes. The values between $Q_1$ and the median can be equal."
           ],
           "correctIndex": 3,
           "explanation": "For example in $2, 4, 4, 4, 7, 7, 9$ we have $Q_1 = 4$ and the median is also $4$.",
@@ -68110,9 +68110,9 @@
             "Try a small example with seven numbers."
           ],
           "whyWrong": [
-            "This does not agree with the data.",
-            "This does not agree with the data.",
-            "This does not agree with the data.",
+            "Check it with the data $2, 4, 4, 4, 7, 7, 9$.",
+            "Check it with the data $2, 4, 4, 4, 7, 7, 9$.",
+            "Check it with the data $2, 4, 4, 4, 7, 7, 9$.",
             null
           ],
           "check": [
@@ -70672,12 +70672,12 @@
       "variants": [
         {
           "id": "g9-dd-G-1a",
-          "statement": "For the data $7$, $3$, $11$, $5$, $14$, $9$, $16$, $12$, Bat took $7,\\ 3,\\ 11,\\ 5$ as the lower half and wrote $Q_1 = \\frac{3 + 11}{2} = 7$. Take the lower and upper quartiles as the medians of the lower and upper halves. What is the right $Q_1$?",
+          "statement": "For the data $7$, $3$, $11$, $9$, $14$, $5$, $16$, $12$, Bat took $7,\\ 3,\\ 11,\\ 9$ as the lower half and wrote $Q_1 = \\frac{3 + 11}{2} = 7$. Take the lower and upper quartiles as the medians of the lower and upper halves. What is the right $Q_1$?",
           "options": [
+            "$8$",
             "$13$",
-            "$5$",
             "$6$",
-            "$10$"
+            "$5$"
           ],
           "correctIndex": 2,
           "explanation": "The data was not put in order. In order it is $3,\\ 5,\\ 7,\\ 9,\\ 11,\\ 12,\\ 14,\\ 16$, the lower half is $3,\\ 5,\\ 7,\\ 9$ and $Q_1 = \\frac{5 + 7}{2} = 6$.",
@@ -70685,20 +70685,20 @@
             "The lower half is the four least values."
           ],
           "whyWrong": [
+            "Only the first four numbers were ordered. Order all the data.",
             "That is $Q_3$.",
-            "Both middle values are needed: take their average.",
             null,
-            "The median and a quartile were mixed up."
+            "Both middle values are needed: take their average."
           ],
           "check": [
             "Eq(((5)+(7))/2, 6)",
             "Ne(7, 6)"
           ],
           "misconceptions": [
+            "unsorted",
             "wrong-idea",
-            "one-middle",
             null,
-            "median-taken"
+            "one-middle"
           ],
           "type": "find-the-mistake",
           "kind": "1",
@@ -73322,7 +73322,7 @@
             "Do the two classes have the same number of pupils?"
           ],
           "whyWrong": [
-            "More pupils does not mean a higher percent.",
+            "That is the lower of the two percents. The question asks for the higher one.",
             "The two groups were read the wrong way round.",
             null,
             "The two groups were read the wrong way round."

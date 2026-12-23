@@ -21,7 +21,7 @@
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { getBankTopic, getIbBankTopic, getSatBankTopic } from "@/lib/bank-data";
-import { checkNumericAnswer } from "@/lib/bank-answer";
+import { checkVariantNumber } from "@/lib/bank-answer";
 import { checkWritten } from "@/lib/written-answer";
 import type { BankForm, BankTopic, BankVariant } from "@/lib/problem-bank";
 
@@ -99,10 +99,10 @@ export function judgeBankAnswer(form: BankForm, v: BankVariant, a: BankAnswer): 
     if (typeof a.selfMarkedCorrect !== "boolean") return { error: "self-marked answer needs selfMarkedCorrect" };
     return { isCorrect: a.selfMarkedCorrect, selfMarked: true };
   }
-  // A typed answer is graded exactly as the page graded it (checkNumericAnswer
+  // A typed answer is graded exactly as the page graded it (checkVariantNumber
   // against the authored answer), whatever the form's overall mode.
   if (typeof a.typed === "string" && a.typed.trim() !== "") {
-    const verdict = checkNumericAnswer(a.typed, v.options[v.correctIndex] ?? "");
+    const verdict = checkVariantNumber(a.typed, v);
     if (verdict !== "unparsed") return { isCorrect: verdict === "correct", selfMarked: false };
     const written = checkWritten(a.typed, v);
     if (written.kind !== "compare") return { isCorrect: written.kind === "correct", selfMarked: false };

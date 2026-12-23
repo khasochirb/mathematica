@@ -88,7 +88,7 @@ def _(a, b):
     n = ilcm(a.q, b.q)
     x, y = a * n, b * n
     return P(f"$<$, $>$, $=$ тэмдгийн аль нь тохирох вэ? ${rat(a)}\\ \\square\\ {{{rat(b)}}}$", f"Which of $<$, $>$, $=$ goes in the box? ${rat(a)}\\ \\square\\ {{{rat(b)}}}$", f"${s}$",
-             [(f"${o}$", "negatives-order"), ("$=$", "arith", ("Ерөнхий хуваарьт оруулбал хүртвэрүүд нь өөр.", "Over a common denominator the tops are different.")), (("жишиж болохгүй", "they cannot be compared"), "arith", ("Аль ч хоёр рационал тоог жишиж болно.", "Any two rational numbers can be compared."))],
+             [(f"${o}$", "negatives-order"), ("$=$", "arith", ("Ерөнхий хуваарьт оруулбал хүртвэрүүд нь өөр.", "Over a common denominator the tops are different.")), (("жишиж болохгүй", "they cannot be compared"), "arith", ("Ямар ч хоёр рационал тоог жишиж болно.", "Any two rational numbers can be compared."))],
              (f"${rat(a)} = -{F(-x, n)}$, ${rat(b)} = -{F(-y, n)}$. ${x} {s} {y}$ тул ${rat(a)} {s} {rat(b)}$.", f"${rat(a)} = -{F(-x, n)}$ and ${rat(b)} = -{F(-y, n)}$. Since ${x} {s} {y}$, ${rat(a)} {s} {rat(b)}$."),
              ("Ерөнхий хуваарьт оруулаад аль нь тэгт ойр байгааг хараарай.", "Use a common denominator, then see which is nearer zero."), [f"{S(a)} {s} {S(b)}"])
 
@@ -110,7 +110,7 @@ def _(ts, vs):
     ln = lambda idx: "$" + " < ".join(ts[i] for i in idx) + "$"
     s = ", ".join(f"${t}$" for t in ts)
     return P(f"{s} тоонуудыг багаас нь их рүү $<$ тэмдгээр холбож бичээрэй.", f"Write {s} from least to greatest, joined by $<$.", ln(o),
-             [(ln(o[::-1]), "order-reversed"), (ln(sorted(range(4), key=lambda i: abs(vs[i]))), "sizes-only"), (ln([o[1], o[0], o[2], o[3]]), "negatives-order"), (ln([o[0], o[1], o[3], o[2]]), "arith")],
+             [(ln(o[::-1]), "order-reversed"), (ln(sorted(range(4), key=lambda i: abs(vs[i]))), "sizes-only"), (ln([o[1], o[0], o[2], o[3]]), "negatives-order"), (ln([o[0], o[1], o[3], o[2]]), "negatives-order", ("Сөрөг тоо эерэг тооноос үргэлж бага.", "A negative number is always less than a positive one.") if vs[o[2]] < 0 < vs[o[3]] else WHY["negatives-order"])],
              ("Бүгдийг аравтын бутархай болгоно: " + ", ".join(f"${t} = {float(v):.4g}$" for t, v in zip(ts, vs) if "frac" in t and v.q != 3) + (f", $\\frac{{2}}{{3}} \\approx 0.67$" if vs[0] == Q(2, 3) else "") + f". Дараалал: {ln(o)}.",
               "Turn everything into decimals: " + ", ".join(f"${t} = {float(v):.4g}$" for t, v in zip(ts, vs) if "frac" in t and v.q != 3) + (f", $\\frac{{2}}{{3}} \\approx 0.67$" if vs[0] == Q(2, 3) else "") + f". The order is {ln(o)}."),
              ("Бүгдийг нэг хэлбэрт оруулаарай.", "Put them all in one form."), [f"{S(vs[a])} < {S(vs[b])}" for a, b in zip(o, o[1:])])
@@ -122,7 +122,7 @@ def _(l, r, a, b):
     k = len(ns)
     s = ",\\ ".join(map(str, ns))
     return P(f"${l}$ ба ${r}$ хоёрын хооронд хэдэн бүхэл тоо байдаг вэ? Захын тоог оруулахгүй.", f"How many integers lie strictly between ${l}$ and ${r}$?", f"${k}$",
-             [(f"${k+1}$", "end-value"), (f"${k-1}$", "end-value", ("Тоолохдоо нэгийг орхижээ. Тэг ч бүхэл тоо.", "One was missed. Zero is an integer too.")), (f"${k+2}$", "end-value")],
+             [(f"${k+1}$", "end-value"), (f"${k-1}$", "end-value", ("Тоолохдоо нэгийг орхижээ. Тэг ч бүхэл тоо.", "One was missed. Zero is an integer too.") if 0 in ns else (f"Тоолохдоо нэгийг орхижээ. ${ns[0]}$ ч энэ завсарт орно.", f"One was missed. ${ns[0]}$ is in this interval too.")), (f"${k+2}$", "end-value")],
              (f"Эдгээр нь ${s}$, нийт ${k}$.", f"They are ${s}$, which makes ${k}$."), ("Хамгийн багаас нь эхэлж бичээрэй.", "List them starting from the smallest."),
              [f"{S(a)} < {ns[0]}", f"{ns[0]-1} <= {S(a)}", f"{ns[-1]} < {S(b)}", f"{ns[-1]+1} >= {S(b)}", f"Eq({ns[-1]} - ({ns[0]}) + 1, {k})"])
 
@@ -148,7 +148,7 @@ def _(*t):
     o = lambda i, j: (f"{CITY[i][0]}, {CITY[j][0]}", f"{CITY[i][1]}, {CITY[j][1]}")
     tb = lambda k: table([("Хот", "City")[k], *[c[k] for c in CITY]], [[("Температур", "Temperature")[k], *[f"${x}^\\circ$" for x in t]]])
     return P(f"Шөнийн температурыг хэмжжээ.{tb(0)}Хамгийн хүйтэн хот, дараа нь хамгийн дулаан хотыг бичээрэй.", f"These are night temperatures.{tb(1)}Write the coldest city, then the warmest.", o(lo, hi),
-             [(o(hi, lo), "negatives-order"), (o(s[1], hi), "negatives-order"), (o(lo, s[2]), "arith", ("Аравтын орноор нь дахин жишээрэй.", "Compare them again place by place."))],
+             [(o(hi, lo), "negatives-order" if v[hi] < 0 else "order-reversed"), (o(s[1], hi), "negatives-order"), (o(lo, s[2]), "arith", ("Аравтын орноор нь дахин жишээрэй.", "Compare them again place by place.") if int(v[s[2]]) == int(v[hi]) else (f"${t[hi]}$ нь ${t[s[2]]}$ тооноос тэгт ойр тул их.", f"${t[hi]}$ is nearer zero than ${t[s[2]]}$, so it is larger."))],
              (f"Хамгийн бага нь ${t[lo]}^\\circ$, хамгийн их нь ${t[hi]}^\\circ$.", f"The least is ${t[lo]}^\\circ$ and the greatest is ${t[hi]}^\\circ$."), ("Хамгийн бага тоо нь хамгийн хүйтэн.", "The smallest number is the coldest."),
              [f"Eq(Min({','.join(S(x) for x in v)}), {S(v[lo])})", f"Eq(Max({','.join(S(x) for x in v)}), {S(v[hi])})"])
 
@@ -184,7 +184,7 @@ def _(x, y):
 def _(lo, hi, a, b):
     d = b - a
     return P("$A$ цэгийн тоон дээр ямар тоо нэмбэл $B$ цэгийн тоо гарах вэ?", "What number must be added to the number at $A$ to give the number at $B$?", f"${rat(d)}$",
-             [(f"${rat(-d)}$", "wrong-direction"), (f"${rat(a + b)}$", "wrong-operation", ("Хоёр цэгийн тоог нэмсэн байна. $A$ цэгээс хэдийг алхахыг олно.", "The two numbers were added. Find how far to move from $A$.")), (f"${rat(b)}$", "missed-term", ("Энэ нь $B$ цэгийн тоо, нэмсэн тоо биш.", "That is the number at $B$, not the number added.")), (f"${rat(d + Q(1, 2))}$", "one-step-off")],
+             [(f"${rat(-d)}$", "wrong-direction"), (f"${rat(a + b)}$", "wrong-operation", ("Хоёр цэгийн тоог нэмсэн байна. $A$ цэгээс $B$ цэг хүртэл аль зүгт хэдэн нэгж явахыг олно.", "The two numbers were added. Find which way and how many units to move from $A$ to $B$.")), (f"${rat(b)}$", "missed-term", ("Энэ нь $B$ цэгийн тоо, нэмсэн тоо биш.", "That is the number at $B$, not the number added.")), (f"${rat(d + Q(1, 2))}$", "one-step-off")],
              (f"$A$ нь ${rat(a)}$, $B$ нь ${rat(b)}$. {'Зүүн' if d < 0 else 'Баруун'} тийш ${rat(abs(d))}$ нэгж явна, өөрөөр хэлбэл ${rat(d)}$ нэмнэ.", f"$A$ is ${rat(a)}$ and $B$ is ${rat(b)}$. That is ${rat(abs(d))}$ units to the {'left' if d < 0 else 'right'}, so ${rat(d)}$ is added."),
              ("Аль зүг рүү, хэдэн нэгж явах вэ?", "Which way, and how many units?"), [f"Eq({S(a)} + {S(d)}, {S(b)})"], fig=nline(lo, hi, 2, [("A", a), ("B", b)]))
 
@@ -219,7 +219,7 @@ def _(k, c):
     c_ = lambda v: f"${f(v)}$"
     t = table([c_(v) for v in m[0]], [[c_(m[1][0]), c_(m[1][1]), "$x$"], [c_(m[2][0]), "$\\square$", "$\\square$"]])
     return P(f"Мөр, багана, диагональ бүрийн нийлбэр тэнцүү.{t}$x$-ийг олоорой.", f"Every row, column and diagonal has the same sum.{t}Find $x$.", f"${f(x)}$",
-             [(f"${f(s)}$" if s != x else "$1$", "missed-term", ("Энэ нь мөрийн нийлбэр.", "That is the sum of a row.")), (f"${f(-x)}$", "sign-lost"), (f"${f(m[1][0] + m[1][1])}$", "missed-term", ("Нийлбэрээс хасах үлджээ.", "It still has to be taken from the row sum.")), (f"${f(x + k)}$", "arith")],
+             [(f"${f(s)}$", "missed-term", ("Энэ нь мөрийн нийлбэр.", "That is the sum of a row.")) if s != x else ("$1$", "arith"), (f"${f(-x)}$", "sign-lost"), (f"${f(m[1][0] + m[1][1])}$", "missed-term", ("Нийлбэрээс хасах үлджээ.", "It still has to be taken from the row sum.")), (f"${f(x + k)}$", "arith")],
              (f"Эхний мөрийн нийлбэр ${f(s)}$. Хоёр дахь мөрөөс $x = {f(s)} - {br(m[1][0] + m[1][1], f)} = {f(x)}$.", f"The first row adds to ${f(s)}$. From the second row $x = {f(s)} - {br(m[1][0] + m[1][1], f)} = {f(x)}$."),
              ("Эхлээд бүтэн мөрийн нийлбэрийг олоорой.", "Start with the row that is complete."), [f"Eq({S(m[1][0])} + {S(m[1][1])} + {S(x)}, {' + '.join(S(v) for v in m[0])})", f"Eq({S(m[0][2])} + {S(x)} + {S(m[2][2])}, {S(s)})"])
 
@@ -280,7 +280,7 @@ def _(a, b):
     return P(f"${rat(a)}$ ба ${rat(b)}$ бутархайн хамгийн бага ерөнхий хуваарийг бичээрэй.", f"Write the least common denominator of ${rat(a)}$ and ${rat(b)}$.", f"${n}$",
              [(f"${a.q*b.q}$", "arith", ("Энэ нь ерөнхий хуваарь мөн, гэхдээ хамгийн бага нь биш.", "This is a common denominator, but not the least one.")), (f"${a.q+b.q}$", "tops-and-bottoms"), (f"${max(a.q, b.q)}$", "arith", (f"${max(a.q, b.q)}$ нь ${min(a.q, b.q)}$ гэсэн хуваарьт хуваагдахгүй.", f"${max(a.q, b.q)}$ is not divisible by ${min(a.q, b.q)}$."))],
              (f"${n} = {a.q} \\cdot {n//a.q} = {b.q} \\cdot {n//b.q}$. Үүнээс бага ерөнхий хуваарь байхгүй.", f"${n} = {a.q} \\cdot {n//a.q} = {b.q} \\cdot {n//b.q}$. No smaller number works."),
-             ("Том хуваарийн үржвэрүүдийг дараалан шалгаарай.", "Try the multiples of the larger denominator in turn."), [f"Eq(ilcm({a.q}, {b.q}), {n})"])
+             ("Том хуваарьт хуваагддаг тоонуудыг багаас нь эхэлж шалгаарай.", "Try the multiples of the larger denominator in turn."), [f"Eq(ilcm({a.q}, {b.q}), {n})"])
 
 
 @C.kind("stripped-drill", 2, [(Q(-3, 4), Q(-2, 5)), (Q(5, 8), Q(-7, 3)), (Q(-9, 2), Q(6))])
@@ -300,9 +300,9 @@ def _(a, b, pick):
     show = fs[1:3] + [fs[0]] + fs[3:]
     v = -odd[1] * Q(a, b)
     return P(f"${',\\ '.join(f[0] for f in show)}$ бутархайнуудын гурав нь хоорондоо тэнцүү. Үлдсэн нэгийг нь бичээрэй.", f"Three of ${',\\ '.join(f[0] for f in show)}$ are equal. Write the one that is different.", f"${odd[0]}$",
-             [(f"${f[0]}$", "sign-lost", (f"Энэ нь ${rat(v)}$ бутархайтай тэнцүү.", f"This equals ${rat(v)}$.")) for f in show if f is not odd],
-             (f"Гурав нь ${rat(v)}$, харин ${odd[0]} = {rat(-v)}$.", f"Three of them equal ${rat(v)}$, but ${odd[0]} = {rat(-v)}$."),
-             ("Бутархай бүрт хэдэн хасах тэмдэг байна вэ?", "How many minus signs are in each fraction?"), [f"Eq({odd[1]}*{S(Q(a, b))}, {S(-v)})", f"Eq({' + '.join(str(f[1]) for f in fs)}, {-2*odd[1]})"])
+             [(f"${f[0]}$", "sign-lost", ("Үүнтэй тэнцүү өөр хоёр бутархай бий.", "Two of the other fractions equal this one.") if f[0] == rat(v) else (f"Энэ нь ${rat(v)}$ бутархайтай тэнцүү.", f"This equals ${rat(v)}$.")) for f in show if f is not odd],
+             (f"Гурав нь ${rat(v)}$ бутархайтай тэнцүү, харин " + (f"${odd[0]}$ тэнцүү биш." if odd[0] == rat(-v) else f"${odd[0]} = {rat(-v)}$."), f"Three of them equal ${rat(v)}$, but " + (f"${odd[0]}$ does not." if odd[0] == rat(-v) else f"${odd[0]} = {rat(-v)}$.")),
+             ("Бутархай бүрд хэдэн хасах тэмдэг байна вэ?", "How many minus signs are in each fraction?"), [f"Eq({odd[1]}*{S(Q(a, b))}, {S(-v)})", f"Eq({' + '.join(str(f[1]) for f in fs)}, {-2*odd[1]})"])
 
 
 # ---------------------------------------------------------------- D
@@ -387,8 +387,9 @@ def _(a, b, c):
     e = f"{rat(a)} - {br(b)} - {br(c)}"
     t = lambda v: f"{'-' if v < 0 else '+'} {F(abs(v*n), n)}"
     ans = rat(s)
+    why = lambda v: WHY["minus-negative"] if v < 0 else (f"${rat(v)}$ эерэг тоо тул түүнийг нэмэхгүй, хасна.", f"${rat(v)}$ is positive, so it is subtracted, not added.")
     return P(f"Бодоорой: ${e}$.", f"Work out ${e}$.", f"${ans}$",
-             [(f"${rat(a - b + c)}$", "minus-negative"), (f"${rat(a + b - c)}$", "minus-negative"), (f"${rat(-s) if s else 1}$", "sign-lost"), (f"${rat(a - (b - c))}$", "order-of-operations"), (f"${rat(s + 1)}$", "arith")],
+             [(f"${rat(a - b + c)}$", "minus-negative", why(c)), (f"${rat(a + b - c)}$", "minus-negative", why(b)), (f"${rat(-s) if s else 1}$", "sign-lost"), (f"${rat(a - (b - c))}$", "order-of-operations"), (f"${rat(s + 1)}$", "arith")],
              (f"${'-' if a < 0 else ''}{F(abs(a*n), n)} {t(-b)} {t(-c)} = {ans}$.",) * 2, ("Хасах бүрийг эсрэг тоог нэмэх болгоорой.", "Turn every subtraction into adding the opposite."), [f"Eq({S(a)} - {S(b)} - {S(c)}, {S(s)})"])
 
 
@@ -448,7 +449,7 @@ def _(x, a, b):
     m = lambda v: f"{x} \\cdot {br(v)}"
     pl = f"({x})" if k < 0 else x
     return P(f"Хялбар аргаар бодоорой: ${m(a)} + {pl} \\cdot {br(b)}$.", f"Find an easy way to work out ${m(a)} + {pl} \\cdot {br(b)}$.", f"${dec(s)}$",
-             [(f"${dec(-s)}$", "sign-lost"), (f"${dec(2*s)}$", "wrong-operation", (f"${x}$ хоёр удаа биш, нэг удаа хаалтын өмнө гарна.", f"${x}$ comes out of the bracket once, not twice.")), ("$1$", "missed-term", (f"Нийлбэрийг ${x}$ тоогоор үржүүлэх үлджээ.", f"It still has to be multiplied by ${x}$.")), (f"${dec(s*10)}$", "place-value")],
+             [(f"${dec(-s)}$", "sign-lost"), (f"${dec(2*s)}$", "wrong-operation", (f"${x}$ хоёр удаа биш, нэг удаа хаалтын өмнө гарна.", f"${x}$ comes out of the bracket once, not twice.")), (f"${rat(a + b)}$", "missed-term", (f"Нийлбэрийг ${x}$ тоогоор үржүүлэх үлджээ.", f"It still has to be multiplied by ${x}$.")), (f"${dec(s*10)}$", "place-value")],
              (f"${x} \\cdot \\left({rat(a)} + {br(b)}\\right) = {x} \\cdot {br(a+b)} = {dec(s)}$.",) * 2, ("Ижил үржигдэхүүнийг хаалтын өмнө гаргаарай.", "Take the shared factor outside a bracket."), [f"Eq({S(k)}*{S(a)} + {S(k)}*{S(b)}, {S(s)})"])
 
 
@@ -525,7 +526,7 @@ def _(*t):
              ("Эерэг, сөрөг тоонуудыг тус тусад нь нэмээрэй.", "Add the positives and the negatives separately."), [f"Eq(({' + '.join(S(x) for x in v)})/5, {S(m)})"])
 
 
-@G_.kind("reverse", 3, [((20000, -7500, -3200, 15000), 41300), ((-12800, 30000, -9400, -5000), 18600), ((-4500, -16000, 25000, -8900), 12700)])
+@G_.kind("reverse", 3, [((20000, -7500, -3200, 15000), 41300), ((-12800, 30000, -9400, -5000), 18600), ((-4500, 25000, -16000, -8900), 12700)])
 def _(ch, end):
     s = sum(ch)
     st = end - s
@@ -533,7 +534,7 @@ def _(ch, end):
     tb = lambda k: table([("Гүйлгээ", "Entry")[k], "$1$", "$2$", "$3$", "$4$"], [[("Өөрчлөлт", "Change")[k], *[c(n) for n in ch]]])
     m = lambda n: (f"${big(n)}$ төгрөг", f"${big(n)}$ tugriks")
     return P(f"Дансны дөрвөн гүйлгээ (төгрөг).{tb(0)}Эцэст нь ${big(end)}$ төгрөг үлдсэн. Анх хэдэн төгрөг байсан бэ?", f"Four entries on an account (in tugriks).{tb(1)}The balance afterwards was ${big(end)}$ tugriks. What was it at the start?", m(st),
-             [(m(end + s), "wrong-operation", ("Эцсийн үлдэгдлээс нийт өөрчлөлтийг хасна.", "Take the total change away from the final balance.")), (m(s if s > 0 else -s), "missed-term", ("Энэ нь зөвхөн нийт өөрчлөлт.", "That is only the total change.")), (m(end - ch[-1]), "missed-term", ("Зөвхөн сүүлийн гүйлгээг буцаажээ.", "Only the last entry was undone.")), (m(end + sum(abs(n) for n in ch)), "sizes-only")],
+             [(m(end + s), "wrong-operation", ("Эцсийн үлдэгдлээс нийт өөрчлөлтийг хасна.", "Take the total change away from the final balance.")), (m(s if s > 0 else -s), "missed-term", ("Энэ нь зөвхөн нийт өөрчлөлт.", "That is only the total change.") if s > 0 else ("Энэ нь зөвхөн нийт өөрчлөлтийн хэмжээ. Анхны үлдэгдлийг олно.", "That is only the size of the total change. Find the starting balance.")), (m(end - ch[-1]), "missed-term", ("Зөвхөн сүүлийн гүйлгээг буцаажээ.", "Only the last entry was undone.")), (m(end + sum(abs(n) for n in ch)), "sizes-only")],
              (f"Нийт өөрчлөлт ${big(s)}$. Анх ${big(end)} - {f'({big(s)})' if s < 0 else big(s)} = {big(st)}$ төгрөг байсан.", f"The total change is ${big(s)}$. The start was ${big(end)} - {f'({big(s)})' if s < 0 else big(s)} = {big(st)}$ tugriks."),
              ("Дөрвөн өөрчлөлтийн нийлбэрийг олоорой.", "Find the sum of the four changes."), [f"Eq({st} + {' + '.join(f'({n})' for n in ch)}, {end})"])
 
@@ -546,7 +547,7 @@ def _(t1, l1, t2, l2):
     slow = "Б" if fast == "А" else "А"
     f, s = min(a, b), max(a, b)
     o = lambda n, v: (f"{n} сав, ${dec(v)}$ л", f"tank {lat[n]}, ${dec(v)}$ L")
-    return P(f"А сав ${t1}$ минутад ${l1}$ л, Б сав ${t2}$ минутад ${l2}$ л ус алджээ. Аль нь хурдан алдаж байна вэ? Минут тутмын өөрчлөлтийг тэмдэгтэй тоогоор бичээрэй.", f"Tank A loses ${l1}$ L in ${t1}$ minutes and tank B loses ${l2}$ L in ${t2}$ minutes. Which leaks faster? Write its change per minute as a signed number.", o(fast, f),
+    return P(f"А сав ${t1}$ минутад ${l1}$ л, Б сав ${t2}$ минутад ${l2}$ л ус алджээ. Аль нь хурдан алдаж байна вэ? Тэр савны минут тутмын өөрчлөлтийг тэмдэгтэй тоогоор бичээрэй.", f"Tank A loses ${l1}$ L in ${t1}$ minutes and tank B loses ${l2}$ L in ${t2}$ minutes. Which leaks faster? Write its change per minute as a signed number.", o(fast, f),
              [(o(slow, s), "negatives-order", ("Абсолют утга ихтэй нь хурдан алдана.", "The larger size leaks faster.")), (o(fast, -f), "sign-lost", ("Ус багасаж байгаа тул өөрчлөлт сөрөг.", "The water goes down, so the change is negative.")), (o(slow, -s), "sign-lost")],
              (f"А: $-{l1} \\div {t1} = {dec(a)}$, Б: $-{l2} \\div {t2} = {dec(b)}$ литр. {fast} сав илүү хурдан алдаж байна.", f"A: $-{l1} \\div {t1} = {dec(a)}$, B: $-{l2} \\div {t2} = {dec(b)}$ litres. Tank {lat[fast]} leaks faster."),
              ("Сав бүрийн нэг минутын өөрчлөлтийг олоорой.", "Find the change in one minute for each tank."), [f"Eq(-{S(l1)}/{t1}, {S(a)})", f"Eq(-{S(l2)}/{t2}, {S(b)})", f"{S(f)} < {S(s)}"])
@@ -559,7 +560,7 @@ def _(path, a, b):
     r = Q(d, b - a)
     fig = tuple(plane(x=(0, 12), y=(-6, 4), paths=[path], points=path, data=True, xStep=2, yStep=1, xLabel=x, yLabel=yl) for x, yl in (("Цаг", "Температур, °C"), ("Hours", "Temperature, °C")))
     return P(f"Графикаас харахад ${a}$ цагаас ${b}$ цаг хүртэл температур цаг тутамд дунджаар хэдэн градусаар өөрчлөгдсөн бэ? Тэмдэгтэй тоогоор бичээрэй.", f"In the graph, by how many degrees an hour did the temperature change on average from hour ${a}$ to hour ${b}$? Write a signed number.",
-             f"${dec(r)}^\\circ$", [(f"${dec(-r)}^\\circ$", "sign-lost"), (f"${d}^\\circ$", "missed-term", ("Энэ нь нийт өөрчлөлт. Цагийн тоонд хуваах үлджээ.", "That is the whole change. Divide by the hours.")), (f"${dec(Q(y[a] + y[b], b - a))}^\\circ$", "minus-negative"), (f"${dec(Q(y[b], b - a))}^\\circ$", "missed-term")],
+             f"${dec(r)}^\\circ$", [(f"${dec(-r)}^\\circ$", "sign-lost"), (f"${d}^\\circ$", "missed-term", ("Энэ нь нийт өөрчлөлт. Цагийн тоонд хуваах үлджээ.", "That is the whole change. Divide by the hours.")), (f"${dec(Q(y[a] + y[b], b - a))}^\\circ$", "minus-negative", WHY["minus-negative"] if y[a] < 0 else (f"Эхний утга ${y[a]}$ эерэг тул түүнийг нэмэхгүй, хасна: ${y[b]} - {y[a]}$.", f"The first reading ${y[a]}$ is positive, so subtract it, do not add it: ${y[b]} - {y[a]}$.")), (f"${dec(Q(y[b], b - a))}^\\circ$", "missed-term")],
              (f"${y[a]}^\\circ$ байснаа ${y[b]}^\\circ$ болжээ. ${y[b]} - {br(y[a])} = {d}$, ${d} \\div {b-a} = {dec(r)}$.", f"It went from ${y[a]}^\\circ$ to ${y[b]}^\\circ$. ${y[b]} - {br(y[a])} = {d}$ and ${d} \\div {b-a} = {dec(r)}$."),
              ("Сүүлийн утгаас эхний утгыг хасаарай.", "Subtract the first reading from the last."), [f"Eq(({y[b]} - ({y[a]}))/Integer({b-a}), {S(r)})"], fig=fig)
 
@@ -650,7 +651,7 @@ H = Part("H", 3, ("Холимог үйлдэл", "Mixed operations"),
 def _(a, b, c):
     s = a - b * c
     return P(f"Бодоорой: ${rat(a)} - {br(b)} \\cdot {br(c)}$.", f"Work out ${rat(a)} - {br(b)} \\cdot {br(c)}$.", f"${rat(s)}$",
-             [(f"${rat((a - b)*c)}$", "order-of-operations"), (f"${rat(a + b*c)}$", "minus-negative"), (f"${rat(-s)}$", "sign-lost"), (f"${rat(s + Q(1, 2))}$", "arith")],
+             [(f"${rat((a - b)*c)}$", "order-of-operations"), (f"${rat(a + b*c)}$", "minus-negative", WHY["minus-negative"] if b*c < 0 else (f"Үржвэр ${rat(b*c)}$ эерэг тул түүнийг нэмэхгүй, хасна.", f"The product ${rat(b*c)}$ is positive, so it is subtracted, not added.")), (f"${rat(-s)}$", "sign-lost"), (f"${rat(s + Q(1, 2))}$", "arith")],
              (f"${br(b)} \\cdot {br(c)} = {rat(b*c)}$. ${rat(a)} - {br(b*c)} = {rat(s)}$.",) * 2, ("Эхлээд үржвэрийг олоорой.", "Find the product first."), [f"Eq({S(a)} - {S(b)}*{S(c)}, {S(s)})"])
 
 
@@ -659,7 +660,7 @@ def _(x, y, z):
     a, b, c = map(Q, (x, y, z))
     s = a * (b - c)
     return P(f"$a = {x}$, $b = {y}$, $c = {z}$ бол $a(b - c)$ илэрхийллийн утгыг олоорой.", f"Find the value of $a(b - c)$ when $a = {x}$, $b = {y}$ and $c = {z}$.", f"${dec(s)}$",
-             [(f"${dec(a*(b + c))}$", "minus-negative"), (f"${dec(a*b - c)}$", "order-of-operations", ("$a$ хаалт доторх хоёр гишүүнийг хоёуланг нь үржүүлнэ.", "$a$ multiplies both terms in the bracket.")), (f"${dec(-s)}$", "sign-lost"), (f"${dec(s*10)}$", "place-value")],
+             [(f"${dec(a*(b + c))}$", "minus-negative", WHY["minus-negative"] if c < 0 else (f"$c$ эерэг тоо тул хасна: ${y} - {z}$.", f"$c$ is positive, so subtract it: ${y} - {z}$.")), (f"${dec(a*b - c)}$", "order-of-operations", ("$a$ хаалт доторх хоёр гишүүнийг хоёуланг нь үржүүлнэ.", "$a$ multiplies both terms in the bracket.")), (f"${dec(-s)}$", "sign-lost"), (f"${dec(s*10)}$", "place-value")],
              (f"$b - c = {y} - {br(c, dec)} = {dec(b-c)}$. ${x} \\cdot {br(b-c, dec)} = {dec(s)}$.",) * 2, ("Эхлээд хаалт доторхыг бодоорой.", "Work out the bracket first."), [f"Eq({S(a)}*({S(b)} - {S(c)}), {S(s)})"])
 
 
@@ -714,7 +715,7 @@ def _(k, s, r):
 def _(v):
     ps = [(v[i] * v[j], v[i], v[j]) for i in range(4) for j in range(i)]
     mn, mx = min(ps), max(ps)
-    return P(f"${',\\ '.join(rat(x) for x in v)}$ тооноос хоёрыг сонгож үржүүлнэ. Гарч болох хамгийн бага үржвэрийг олоорой.", f"Choose two of ${',\\ '.join(rat(x) for x in v)}$ and multiply them. What is the smallest possible product?", f"${rat(mn[0])}$",
+    return P(f"${',\\ '.join(rat(x) for x in v)}$ тоонуудын дурын хоёрыг хооронд нь үржүүлнэ. Гарч болох хамгийн бага үржвэрийг олоорой.", f"Any two of ${',\\ '.join(rat(x) for x in v)}$ are multiplied together. What is the smallest possible product?", f"${rat(mn[0])}$",
              [(f"${rat(v[0]*v[1])}$", "sign-lost", ("Хоёр сөрөг тооны үржвэр эерэг.", "Two negatives give a positive product.")), (f"${rat(v[1]*v[2])}$", "negatives-order", ("Сөрөг тоонуудаас абсолют утга ихтэй нь бага.", "Among negatives the larger size is the smaller number.")), (f"${rat(v[1]*v[3])}$", "negatives-order", ("Абсолют утга хамгийн ихтэй сөрөг үржвэрийг хайна.", "Look for the negative product with the largest size."))],
              (f"Үржвэр сөрөг, абсолют утга нь хамгийн их байх ёстой: ${rat(v[0])} \\cdot {rat(v[3])} = {rat(mn[0])}$.", f"It must be negative with the largest size: ${rat(v[0])} \\cdot {rat(v[3])} = {rat(mn[0])}$."),
              ("Хамгийн бага үржвэр ямар тэмдэгтэй байх вэ?", "What sign will the smallest product have?"), [f"Eq(Min({','.join(S(p[0]) for p in ps)}), {S(mn[0])})"])
@@ -749,7 +750,7 @@ def _(r, l, g):
     pairs = n // 2
     d = r - l
     return P(f"Царцаа $0$ цэгээс эхэлж баруун тийш ${rat(r)}$, зүүн тийш ${rat(l)}$ нэгж ээлжлэн үсэрнэ. Анх удаа ${g}$ цэгт {'хүрэх' if exact else 'хүрэх эсвэл зүүн талд нь гарах'} хүртэл хэдэн удаа үсрэх вэ?", f"A grasshopper starts at $0$ and jumps ${rat(r)}$ to the right, then ${rat(l)}$ to the left, in turn. How many jumps until it first {'reaches' if exact else 'reaches or passes'} ${g}$?", f"${n}$",
-             [(f"${pairs}$", "missed-term", ("Энэ нь хос үсрэлтийн тоо.", "That is the number of pairs of jumps.")), (f"${n-1}$", "one-step-off"), (f"${n+2}$", "one-step-off"), (f"${n+1}$", "one-step-off")],
+             [(f"${pairs}$", "missed-term", ("Энэ нь хос үсрэлтийн тоо.", "That is the number of pairs of jumps.")), (f"${n-1}$", "one-step-off"), (f"${n+2}$", "one-step-off", ("Нэг хос үсрэлтийг илүү тоолжээ.", "One extra pair of jumps was counted.")), (f"${n+1}$", "one-step-off")],
              (f"Хоёр үсрэлт нийлээд ${rat(r)} - {rat(l)} = {rat(d)}$. ${pairs}$ хосын дараа ${rat(d)} \\cdot {pairs} = {rat(d*pairs)}$. Өмнөх хосын дараа ${rat(d*(pairs-1))}$ байсан тул хариу ${n}$ үсрэлт.", f"Two jumps together make ${rat(r)} - {rat(l)} = {rat(d)}$. After ${pairs}$ pairs: ${rat(d)} \\cdot {pairs} = {rat(d*pairs)}$. One pair earlier it was at ${rat(d*(pairs-1))}$, so it takes ${n}$ jumps."),
              ("Хоёр үсрэлтийн дараа хаана байх вэ?", "Where is it after two jumps?"), [f"Eq({n}, 2*{pairs})", f"{pairs}*({S(r)} - {S(l)}) <= {g}", f"{pairs-1}*({S(r)} - {S(l)}) > {g}"])
 

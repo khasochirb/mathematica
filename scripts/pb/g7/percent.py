@@ -163,8 +163,12 @@ def _(p, a, r, b):
     eq = ("тэнцүү", "they are equal")
     o1, o2 = (f"эхнийх нь их, ялгавар ${D(d or 39)}$", f"the first is larger, by ${D(d or 39)}$"), (f"хоёр дахь нь их, ялгавар ${D(d or 39)}$", f"the second is larger, by ${D(d or 39)}$")
     good = eq if u == v else o1 if u > v else o2
+    by = abs(r - p)  # the wrong comparison: the percents themselves
+    pcs = (f"хоёр дахь нь их, ялгавар ${by}$", f"the second is larger, by ${by}$") if r > p else (f"эхнийх нь их, ялгавар ${by}$", f"the first is larger, by ${by}$")
+    if u == v:
+        o2 = (f"хоёр дахь нь их, ялгавар ${D(abs(b - v))}$", f"the second is larger, by ${D(abs(b - v))}$")
     return P(f"{W(a, 'gen')} ${p}\\%$ ба {W(b, 'gen')} ${r}\\%$-ийг жишээрэй. Тэнцүү биш бол ялгаврыг нь олоорой.", f"Compare ${p}\\%$ of ${a}$ with ${r}\\%$ of ${b}$. If they are not equal, find the difference.",
-             good, [(t, "wrong-choice") for t in (eq, o1, o2) if t != good] + [((f"хоёр дахь нь их, ялгавар ${D(abs(r-p)+1)}$", f"the second is larger, by ${D(abs(r-p)+1)}$"), "difference-as-percent", ("Хувиудыг биш, гарсан утгуудыг жишнэ.", "Compare the results, not the percents."))],
+             good, [(t, "wrong-choice") for t in (eq, o1, o2) if t != good] + [(pcs, "difference-as-percent", ("Хувиудыг биш, гарсан утгуудыг жишнэ.", "Compare the results, not the percents."))],
              (f"${D(Q(p, 100))} \\cdot {a} = {D(u)}$, ${D(Q(r, 100))} \\cdot {b} = {D(v)}$. " + ("Хоёул адил." if u == v else f"Ялгавар нь ${D(d)}$."), f"${D(Q(p, 100))} \\cdot {a} = {D(u)}$ and ${D(Q(r, 100))} \\cdot {b} = {D(v)}$. " + ("They are the same." if u == v else f"The difference is ${D(d)}$.")),
              ("Их хувь үргэлж их утга өгөхгүй. Хоёуланг нь бодоорой.", "A larger percent does not always give a larger result. Work out both."), [f"Eq(Abs(Rational({p*a},100) - Rational({r*b},100)), {q(d)})"])
 
@@ -223,7 +227,7 @@ def _(p):
 def _(m):
     p = (Q(m) - 1) * 100
     return P(f"Хуучин үнэ $c$, шинэ үнэ $n$ бөгөөд $n = {m}c$. Үнэ хэдэн хувиар өссөн, эсвэл буурсан бэ?", f"The old price is $c$, the new price is $n$, and $n = {m}c$. By what percent did the price go up or down?",
-             chg(p), [(chg(-p), "direction"), (chg(Q(m) * 100 * (1 if p > 0 else -1)), "part-not-rest", ("Энэ нь шинэ үнэ хуучин үнийн хэдэн хувь болох. Өөрчлөлт нь $100\\%$-иас зөрсөн хэсэг.", "That is the new price as a percent of the old. The change is the distance from $100\\%$.")), (chg(p / 10), "decimal-shift")],
+             chg(p), [(chg(-p), "direction"), (chg(Q(m) * 100 * (1 if p > 0 else -1)), "part-not-rest", ("Энэ нь шинэ үнэ хуучин үнийн хэдэн хувь болохыг харуулна. Өөрчлөлт нь $100\\%$-иас зөрсөн хэсэг.", "That is the new price as a percent of the old. The change is the distance from $100\\%$.")), (chg(p / 10), "decimal-shift")],
              (f"${m} = {pc(Q(m)*100)}$. $100\\%$-иас ${pc(abs(p))}$-иар {'их' if p > 0 else 'бага'}.", f"${m} = {pc(Q(m)*100)}$, which is ${pc(abs(p))}$ {'above' if p > 0 else 'below'} $100\\%$."), (f"${m}$ нь $1$-ээс их үү, бага уу?", f"Is ${m}$ more or less than $1$?"), [f"Eq(({q(m)} - 1)*100, {q(p)})"])
 
 
@@ -231,7 +235,7 @@ def _(m):
 def _(a, b):
     d = abs(b - a)
     return P(f"Утга {W(a, 'abl')} ${b}$ болж {'өсөв' if b > a else 'буурав'}. Хувийн өөрчлөлтийг олоход ашиглах бутархайг бичээрэй. Хялбарчлах хэрэггүй.", f"A value goes {'up' if b > a else 'down'} from ${a}$ to ${b}$. Write the fraction used to find the percent change. Do not simplify it.",
-             f"${F(d, a)}$", [(f"${F(d, b)}$", "over-new-value"), (f"${F(b, a)}$", "part-not-rest", ("Хүртвэрт өөрчлөлтийн хэмжээ орно.", "The amount of the change goes on top.")), (f"${F(a, d)}$", "divided-instead")],
+             f"${F(d, a)}$", [(f"${F(d, b)}$", "over-new-value"), (f"${F(b, a)}$", "part-not-rest", ("Хүртвэрт өөрчлөлтийн хэмжээ орно.", "The amount of the change goes on top.")), (f"${F(a, d)}$", "divided-instead", ("Хүртвэр, хуваарийг сольжээ.", "The numerator and the denominator were swapped."))],
              (f"Өөрчлөлт нь ${max(a, b)} - {min(a, b)} = {d}$. Анхны утга ${a}$ хуваарьт орно: ${F(d, a)}$.", f"The change is ${max(a, b)} - {min(a, b)} = {d}$. The original value ${a}$ goes below: ${F(d, a)}$."), ("Аль утга анхных нь вэ?", "Which value is the original?"), [f"Eq({a}*(1 {'+' if b > a else '-'} Rational({d},{a})), {b})"])
 
 
@@ -255,7 +259,7 @@ C = Part("C", 2, ("Хувийн өөрчлөлт", "Percent change"),
 def _(s, e, a, b):
     v = Q((b - a) * 100, a)
     return P(f"{s} {W(a, 'abl')} ${b}$ болов. Хэдэн хувиар өссөн, эсвэл буурсан бэ?", f"{e} changed from ${a}$ to ${b}$. By what percent did it go up or down?",
-             chg(v), [(chg(-v), "direction"), (chg(Q((b - a) * 100, b)) if Q((b - a) * 100, b).q == 1 else chg(b - a if abs(b - a) != abs(v) else 2 * v), "over-new-value" if Q((b - a) * 100, b).q == 1 else "difference-as-percent"), (chg(Q(b * 100, a) if b > a else -Q(b * 100, a)), "part-not-rest", ("Энэ нь шинэ утга анхныхаа хэдэн хувь болох.", "That is the new value as a percent of the old."))],
+             chg(v), [(chg(-v), "direction"), (chg(Q((b - a) * 100, b)) if Q((b - a) * 100, b).q == 1 else chg(b - a if abs(b - a) != abs(v) else 2 * v), "over-new-value" if Q((b - a) * 100, b).q == 1 else "difference-as-percent"), (chg(Q(b * 100, a) if b > a else -Q(b * 100, a)), "part-not-rest", ("Энэ нь шинэ утга анхныхаа хэдэн хувь болохыг харуулна.", "That is the new value as a percent of the old."))],
              (f"${F(abs(b-a), a)} = {D(abs(v)/100)} = {pc(abs(v))}$, {'өссөн' if v > 0 else 'буурсан'}.", f"${F(abs(b-a), a)} = {D(abs(v)/100)} = {pc(abs(v))}$, {'up' if v > 0 else 'down'}."), ("Хэдээр өөрчлөгдсөнийг олоод анхны утгад хуваана.", "Find how much it changed, then divide by the original."), [f"Eq(Rational({b}-{a}, {a})*100, {q(v)})"])
 
 
@@ -268,7 +272,7 @@ def _(vs):
     o = lambda j, p: (f"${ys[j+1]}$ онд, ${pc(p)}$", f"in ${ys[j+1]}$, by ${pc(p)}$")
     rest = [j for j in range(3) if j != i]
     return P(f"Хүснэгтэд сургуулийн сурагчийн тоог өгөв. Аль онд өмнөх оныхоосоо хамгийн их хувиар өссөн бэ? Тэр хувийг бичээрэй.{t[0]}", f"The table shows the number of students in a school. In which year was the percent growth over the year before the largest? Give that percent.{t[1]}",
-             o(i, r[i]), [(o(j, r[j]), "wrong-choice") for j in rest] + [(o(i, r[i] + 5), "arith")],
+             o(i, r[i]), [(o(j, r[j]), "wrong-choice", ("Гурван өсөлтийг бүгдийг нь бодоод жишээрэй.", "Work out all three increases, then compare.")) for j in rest] + [(o(i, r[i] + 5), "arith")],
              ("; ".join(f"${b-a} \\div {a} = {pc(p)}$" for a, b, p in zip(vs, vs[1:], r)) + f". Хамгийн их нь ${pc(r[i])}$.", "; ".join(f"${b-a} \\div {a} = {pc(p)}$" for a, b, p in zip(vs, vs[1:], r)) + f". The largest is ${pc(r[i])}$."),
              ("Өсөлт бүрийг өмнөх оны тоонд хуваана.", "Divide each increase by the number of the year before."), [f"Eq(Max({', '.join(f'Rational({(b-a)*100},{a})' for a, b in zip(vs, vs[1:]))}), {q(r[i])})"])
 
@@ -310,7 +314,7 @@ def _(p, b):
 def _(s, m):
     v = (m - 1) * 100
     return P(f"Эерэг $a$ тоо ${s}$ болж өөрчлөгдөв. Энэ нь хэдэн хувийн өсөлт, эсвэл бууралт вэ?", f"A positive number $a$ changes to ${s}$. What percent increase or decrease is that?",
-             chg(v), [(chg(m * 100 * (1 if v > 0 else -1)), "part-not-rest", ("Энэ нь шинэ тоо анхныхаа хэдэн хувь болох.", "That is the new number as a percent of the old.")), (chg(-v), "direction"), (chg(v / 10), "decimal-shift")],
+             chg(v), [(chg(m * 100 * (1 if v > 0 else -1)), "part-not-rest", ("Энэ нь шинэ тоо анхныхаа хэдэн хувь болохыг харуулна.", "That is the new number as a percent of the old.")), (chg(-v), "direction"), (chg(v / 10), "decimal-shift")],
              (f"Анхны тоо $100\\%$, шинэ тоо ${pc(m*100)}$. Ялгавар нь ${pc(abs(v))}$.", f"The original is $100\\%$ and the new number is ${pc(m*100)}$. The difference is ${pc(abs(v))}$."), ("$a = 100$ гэж аваад үзээрэй.", "Try $a = 100$."), [f"Eq(({q(m)}*100 - 100)/100*100, {q(v)})"])
 
 
@@ -337,7 +341,7 @@ def _(a, b):
     m = mul(a) * mul(b)
     v = (m - 1) * 100
     return P(f"Үнэ эхлээд ${abs(a)}\\%$-иар {UP(a)}, дараа нь ${abs(b)}\\%$-иар {UPD(b)}. Нийтдээ хэдэн хувиар өссөн, эсвэл буурсан бэ?", f"A price {RISE(a)} by ${abs(a)}\\%$ and then {RISE(b)} by ${abs(b)}\\%$. By what percent did it go up or down altogether?",
-             chg(v), [(chg(a + b), "added-percents"), (chg(m * 100 * (1 if v > 0 else -1)), "part-not-rest", ("Энэ нь шинэ үнэ хуучныхаа хэдэн хувь болох.", "That is the new price as a percent of the old.")), (chg(-v), "direction"), (chg(Q(a * b, 100)), "arith")],
+             chg(v), [(chg(a + b), "added-percents"), (chg(m * 100 * (1 if v > 0 else -1)), "part-not-rest", ("Энэ нь шинэ үнэ хуучныхаа хэдэн хувь болохыг харуулна.", "That is the new price as a percent of the old.")), (chg(-v), "direction"), (chg(Q(a * b, 100)), "arith")],
              (f"${D(mul(a))} \\cdot {D(mul(b))} = {D(m)} = {pc(m*100)}$. Өөрчлөлт нь ${pc(abs(v))}$.", f"${D(mul(a))} \\cdot {D(mul(b))} = {D(m)} = {pc(m*100)}$. The change is ${pc(abs(v))}$."), ("Анхны үнийг $100$ гэж аваад үзээрэй.", "Take $100$ as the starting price."), [f"Eq(({q(mul(a))}*{q(mul(b))} - 1)*100, {q(v)})"])
 
 
@@ -354,7 +358,7 @@ def _(p):
     m = mul(p)
     v = (1 / m - 1) * 100
     return P(f"Үнэ ${abs(p)}\\%$-иар {UPD(p)}. Анхны үнэд нь эргүүлэн хүргэхийн тулд шинэ үнийг хэдэн хувиар {'бууруулах' if p > 0 else 'өсгөх'} вэ?", f"A price {RISE(p)} by ${abs(p)}\\%$. By what percent must the new price be {'lowered' if p > 0 else 'raised'} to bring it back to the original?",
-             PC(abs(v)), [(PC(abs(p)), "same-percent-back"), (PC(100 * m), "part-not-rest", ("Энэ нь шинэ үнэ анхныхаа хэдэн хувь болох.", "That is the new price as a percent of the original.")), (PC(100 - abs(p)), "rest-not-part"), (PC(abs(p) * 3), "arith"), (PC(100 / m if p < 0 else 100 / m + 10), "arith")],
+             PC(abs(v)), [(PC(abs(p)), "same-percent-back"), (PC(100 * m), "part-not-rest", ("Энэ нь шинэ үнэ анхныхаа хэдэн хувь болохыг харуулна.", "That is the new price as a percent of the original.")), (PC(100 - abs(p)), "rest-not-part"), (PC(abs(p) * 3), "arith"), (PC(100 / m if p < 0 else 100 / m + 10), "arith")],
              (f"Анхны үнийг $100$ гэвэл шинэ үнэ ${D(100*m)}$. Буцаахад ${D(abs(100-100*m))}$ хэрэгтэй: ${F(D(abs(100-100*m)), D(100*m))} = {pc(abs(v))}$.", f"If the original is $100$, the new price is ${D(100*m)}$. Going back takes ${D(abs(100-100*m))}$: ${F(D(abs(100-100*m)), D(100*m))} = {pc(abs(v))}$."), ("Анхны үнийг $100$ гэж аваарай. Хувь одоо шинэ үнээс авагдана.", "Take $100$ as the original. The percent is now of the new price."), [f"Eq({q(m)}*(1 + ({q(v/100)})), 1)"])
 
 
@@ -402,7 +406,7 @@ def _(s):
     b = Q(s) / mul(10)
     v = s - b
     return P(f"Баримтад нийт дүн ${big(s)}$ төгрөг гэжээ. Үүнд $10\\%$-ийн НӨАТ багтсан. НӨАТ нь хэдэн төгрөг вэ?", f"A receipt shows a total of ${big(s)}$ tugriks, which includes $10\\%$ VAT. How many tugriks is the VAT?",
-             T(v), [(T(Q(s, 10)), "wrong-base", ("НӨАТ-ыг нийт дүнгээс биш, татваргүй үнээс бодсон.", "VAT was worked out from the price before tax, not from the total.")), (T(b), "one-step-only", ("Энэ нь татваргүй үнэ.", "That is the price before tax.")), (T(s * mul(10)), "direction", ("Нийт дүнд татвар аль хэдийн орсон.", "The total already includes the tax.")), (T(v * 2), "arith")],
+             T(v), [(T(Q(s, 10)), "wrong-base", ("НӨАТ-ыг нийт дүнгээс биш, татваргүй үнээс бодно.", "VAT is worked out from the price before tax, not from the total.")), (T(b), "one-step-only", ("Энэ нь татваргүй үнэ.", "That is the price before tax.")), (T(s * mul(10)), "direction", ("Нийт дүнд татвар аль хэдийн орсон.", "The total already includes the tax.")), (T(v * 2), "arith")],
              (f"Нийт дүн нь татваргүй үнийн $110\\%$: ${big(s)} \\div 1.1 = {big(b)}$. НӨАТ: ${big(s)} - {big(b)} = {big(v)}$ төгрөг.", f"The total is $110\\%$ of the price before tax: ${big(s)} \\div 1.1 = {big(b)}$. VAT: ${big(s)} - {big(b)} = {big(v)}$ tugriks."), ("Эхлээд татваргүй үнийг олоорой.", "First find the price before tax."), [f"Eq(({s} - {v})*Rational(110,100), {s})"])
 
 
@@ -411,7 +415,7 @@ def _(c, s):
     v = Q((s - c) * 100, c)
     alt = Q((s - c) * 100, s)
     return P(f"Худалдаачин цүнхийг ${big(c)}$ төгрөгөөр авч, ${big(s)}$ төгрөгөөр зарав. Авсан үнэ дээрээ хэдэн хувийн нэмэгдэл тавьсан бэ?", f"A trader buys a bag for ${big(c)}$ tugriks and sells it for ${big(s)}$. What percent markup was put on the buying price?",
-             PC(v), [(PC(Q(s * 100, c)), "part-not-rest", ("Энэ нь зарсан үнэ авсан үнийн хэдэн хувь болох.", "That is the selling price as a percent of the buying price.")), (PC(alt) if alt.q == 1 or D(alt)[0] != "\\" else None, "over-new-value"), (PC(100 - v), "rest-not-part"), (PC(Q(s - c, 1000)), "difference-as-percent")],
+             PC(v), [(PC(Q(s * 100, c)), "part-not-rest", ("Энэ нь зарсан үнэ авсан үнийн хэдэн хувь болохыг харуулна.", "That is the selling price as a percent of the buying price.")), (PC(alt) if alt.q == 1 or D(alt)[0] != "\\" else None, "over-new-value"), (PC(100 - v), "rest-not-part"), (PC(Q(s - c, 1000)), "difference-as-percent")],
              (f"${big(s)} - {big(c)} = {big(s-c)}$. ${F(big(s-c), big(c))} = {pc(v)}$.",) * 2, ("Нэмэгдлийг авсан үнэд хуваана.", "Divide the markup by the buying price."), [f"Eq({c}*(1 + {q(v/100)}), {s})"])
 
 
@@ -454,7 +458,7 @@ def _(a, b):
     v = Q(b * 100, a + b)
     return P(f"Дэлгүүр «${a}$ шоколад авбал {W(b, "acc")} үнэгүй нэмж өгнө» гэж зарлав. Энэ нь нэг шоколад хэдэн хувиар хямдарсантай адил вэ?", f"A shop offers: “Buy ${a}$ chocolate bars and get ${b}$ more free.” What percent off each bar is this equal to?",
              PC(v), [(PC(Q(b * 100, a)) if Q(b * 100, a).q in (1, 2) else None, "wrong-base", (f"Гар дээр ирэх шоколад нийт ${a+b}$.", f"You take home ${a+b}$ bars in all.")), (PC(100 - v), "rest-not-part"), (PC(b * 10), "difference-as-percent", ("Тоо ширхэг хувь биш.", "A number of bars is not a percent.")), (PC(50), "arith"), (PC(v / 2), "arith")],
-             (f"Нийт ${a} + {b} = {a+b}$ шоколадын ${b}$ нь үнэгүй: ${F(b, a+b)} = {pc(v)}$.", f"Out of ${a} + {b} = {a+b}$ bars, ${b}$ are free: ${F(b, a+b)} = {pc(v)}$."), (f"Хэдийн мөнгө төлж, хэдийг авах вэ?", "How many do you pay for and how many do you get?"), [f"Eq(1 - Rational({a},{a}+{b}), {q(v/100)})"])
+             (f"Нийт ${a} + {b} = {a+b}$ шоколадын ${b}$ нь үнэгүй: ${F(b, a+b)} = {pc(v)}$.", f"Out of ${a} + {b} = {a+b}$ bars, ${b}$ {'is' if b == 1 else 'are'} free: ${F(b, a+b)} = {pc(v)}$."), (f"Хэдийн мөнгө төлж, хэдийг авах вэ?", "How many do you pay for and how many do you get?"), [f"Eq(1 - Rational({a},{a}+{b}), {q(v/100)})"])
 
 
 # ---------------------------------------------------------------- F
@@ -518,7 +522,7 @@ def _(p, r):
     vs = [p + y * k for k in (1, 2, 3)]
     t = trow(("Жилийн эцэст", "End of year"), ("Дүн (төгрөг)", "Balance (tugriks)"), ["$1$", "$2$", "$3$"], [f"${big(v)}$" for v in vs])
     return P(f"Энгийн хүүтэй хадгаламжийн дүн жил бүр ижил хэмжээгээр өсөв. Анх хэдэн төгрөг хийсэн бэ? Жилийн хүү хэдэн хувь вэ?{t[0]}", f"A simple interest account grows by the same amount every year. How much was put in at the start, and what is the yearly rate?{t[1]}",
-             (f"${big(p)}$ төгрөг, ${r}\\%$", f"${big(p)}$ tugriks, ${r}\\%$"), [((f"${big(vs[0])}$ төгрөг, ${r}\\%$", f"${big(vs[0])}$ tugriks, ${r}\\%$"), "wrong-base", ("Эхний жилийн эцэст хүү аль хэдийн нэмэгдсэн.", "One year's interest was already added by the end of the first year.")), ((f"${big(p)}$ төгрөг, ${3*r}\\%$", f"${big(p)}$ tugriks, ${3*r}\\%$"), "ignored-time"), ((f"${big(p)}$ төгрөг, ${100+r}\\%$", f"${big(p)}$ tugriks, ${100+r}\\%$"), "part-not-rest")],
+             (f"${big(p)}$ төгрөг, ${r}\\%$", f"${big(p)}$ tugriks, ${r}\\%$"), [((f"${big(vs[0])}$ төгрөг, ${r}\\%$", f"${big(vs[0])}$ tugriks, ${r}\\%$"), "wrong-base", ("Эхний жилийн эцэст хүү аль хэдийн нэмэгдсэн.", "One year's interest was already added by the end of the first year.")), ((f"${big(p)}$ төгрөг, ${3*r}\\%$", f"${big(p)}$ tugriks, ${3*r}\\%$"), "ignored-time"), ((f"${big(p)}$ төгрөг, ${100+r}\\%$", f"${big(p)}$ tugriks, ${100+r}\\%$"), "part-not-rest", ("Энэ нь эхний жилийн эцсийн дүн анхны дүнгийн хэдэн хувь болохыг харуулна.", "That is the balance after one year as a percent of the starting amount."))],
              (f"Жилд ${big(vs[1])} - {big(vs[0])} = {big(y)}$ төгрөг нэмэгдэнэ. Анхны дүн ${big(vs[0])} - {big(y)} = {big(p)}$. ${big(y)} \\div {big(p)} = {r}\\%$.", f"Each year adds ${big(vs[1])} - {big(vs[0])} = {big(y)}$ tugriks. At the start: ${big(vs[0])} - {big(y)} = {big(p)}$. ${big(y)} \\div {big(p)} = {r}\\%$."), ("Жил бүр хэдэн төгрөг нэмэгдэж байна вэ?", "How many tugriks are added each year?"), [f"Eq({p}*(1 + Rational({r},100)*{k}), {v})" for k, v in zip((1, 2, 3), vs)])
 
 
@@ -563,7 +567,7 @@ def _(a, b):
     up = b > a
     V = "өссөн" if up else "буурсан"
     return P(f"Утга {W(a, 'abl')} ${b}$ болов. Номин хувийн өөрчлөлтийг ${F(d, b)} = {pc(w)}$ гэж олжээ. Алдааг нь засаарай.", f"A value changed from ${a}$ to ${b}$. Nomin found the percent change as ${F(d, b)} = {pc(w)}$. Correct the mistake.",
-             (f"анхны утгад хуваана, ${pc(v)}$-иар {V}", f"divide by the original, {'up' if up else 'down'} ${pc(v)}$"), [noerr(chg(w if up else -w)), ((f"хүртвэрт шинэ утга орно, ${pc(Q(b*100, a))}$-иар {V}", f"the new value goes on top, {'up' if up else 'down'} ${pc(Q(b*100, a))}$"), "part-not-rest"), ((f"хувь биш, ялгаврыг бичнэ, ${pc(d)}$-иар {V}", f"the difference is the percent, {'up' if up else 'down'} ${pc(d)}$"), "difference-as-percent")],
+             (f"анхны утгад хуваана, ${pc(v)}$-иар {V}", f"divide by the original, {'up' if up else 'down'} ${pc(v)}$"), [noerr(chg(w if up else -w)), ((f"хүртвэрт шинэ утга орно, ${pc(Q(b*100, a))}$-иар {V}", f"the new value goes on top, {'up' if up else 'down'} ${pc(Q(b*100, a))}$"), "part-not-rest", ("Хүртвэрт шинэ утга биш, өөрчлөлтийн хэмжээ орно.", "The amount of the change goes on top, not the new value.")), ((f"хувь биш, ялгаврыг бичнэ, ${pc(d)}$-иар {V}", f"the difference is the percent, {'up' if up else 'down'} ${pc(d)}$"), "difference-as-percent")],
              (f"Өөрчлөлт ${d}$, анхны утга ${a}$: ${F(d, a)} = {pc(v)}$.", f"The change is ${d}$ and the original is ${a}$: ${F(d, a)} = {pc(v)}$."), ("Хуваарьт аль утга байх ёстой вэ?", "Which value belongs in the denominator?"), [f"Eq(Rational({d},{a})*100, {q(v)})", f"Ne({q(w)}, {q(v)})"])
 
 
@@ -624,7 +628,7 @@ def _(t, g):
     d = abs(t - g)
     v = Q(d * 100, t)
     return P(f"Номин саванд ${g}$ товч байна гэж таамаглав. Тоолж үзэхэд ${t}$ товч байв. Таамаглалын хувийн алдааг олоорой.", f"Nomin guessed that a jar held ${g}$ buttons. Counting showed ${t}$. Find the percent error of the guess.",
-             PC(v), [(PC(d), "difference-as-percent"), (PC(100 - v), "rest-not-part"), (PC(Q(g * 100, t)), "part-not-rest"), (PC(Q(d * 100, g)), "over-measured"), (PC(v * 2), "arith")],
+             PC(v), [(PC(d), "difference-as-percent"), (PC(100 - v), "rest-not-part"), (PC(Q(g * 100, t)), "part-not-rest", ("Энэ нь таамагласан тоо бодит тооны хэдэн хувь болохыг харуулна.", "That is the guess as a percent of the true number.")), (PC(Q(d * 100, g)), "over-measured"), (PC(v * 2), "arith")],
              (f"Зөрүү ${max(t, g)} - {min(t, g)} = {d}$. ${F(d, t)} = {pc(v)}$.", f"The error is ${max(t, g)} - {min(t, g)} = {d}$. ${F(d, t)} = {pc(v)}$."), ("Зөрүүг бодит тоонд хуваана.", "Divide the error by the true number."), [f"Eq(Abs({g}-{t})*100/Integer({t}), {q(v)})"])
 
 
@@ -634,7 +638,7 @@ def _(n, p):
     o = lambda x: (f"${D(n-x)}$ г ба ${D(n+x)}$ г", f"${D(n-x)}$ g and ${D(n+x)}$ g")
     return P(f"Савлагаан дээр «${n}$ г, хазайлт ${p}\\%$ хүртэл» гэж бичжээ. Савлагаа хамгийн багадаа, хамгийн ихдээ хэдэн грамм жинтэй байж болох вэ?", f"A pack is marked “${n}$ g, up to ${p}\\%$ more or less.” What are the smallest and the largest mass it may have?",
              o(d), [(o(Q(p)), "difference-as-percent", ("Хувийг грамм мэт хасаж, нэмж болохгүй.", "A percent cannot be added or subtracted like grams.")), (o(d / 2), "arith", ("Хазайлт хоёр тал руу тус бүр бүтнээрээ байж болно.", "The full deviation is allowed in each direction.")), (o(d * 2), "arith")],
-             (f"${n}$ г-ийн ${p}\\%$ нь ${d}$ г. ${n} - {d} = {n-d}$, ${n} + {d} = {n+d}$.", f"${p}\\%$ of ${n}$ g is ${d}$ g. ${n} - {d} = {n-d}$, ${n} + {d} = {n+d}$."), (f"${n}$ г-ийн ${p}\\%$ нь хэдэн грамм вэ?", f"How many grams is ${p}\\%$ of ${n}$ g?"), [f"Eq({n}*(1 - Rational({p},100)), {n-d})", f"Eq({n}*(1 + Rational({p},100)), {n+d})"])
+             (f"${n}$ г-ын ${p}\\%$ нь ${d}$ г. ${n} - {d} = {n-d}$, ${n} + {d} = {n+d}$.", f"${p}\\%$ of ${n}$ g is ${d}$ g. ${n} - {d} = {n-d}$, ${n} + {d} = {n+d}$."), (f"${n}$ г-ын ${p}\\%$ нь хэдэн грамм вэ?", f"How many grams is ${p}\\%$ of ${n}$ g?"), [f"Eq({n}*(1 - Rational({p},100)), {n-d})", f"Eq({n}*(1 + Rational({p},100)), {n+d})"])
 
 
 @H.kind("compare", 2, [("50", "51", "8", "8.4"), ("20", "19", "60", "57.6"), ("40", "42", "5", "4.8")])
@@ -681,7 +685,7 @@ def _(p, g):
     v = g / m
     G_ = lambda z: whole(Q(z), "г", "g")
     return P(f"Жин бодит жингээс ${abs(p)}\\%$-иар {'их' if p > 0 else 'бага'} зааж, ${g}$ г гэж харуулав. Бодит жин хэдэн грамм вэ?", f"A scale reads ${g}$ g, which is ${abs(p)}\\%$ {'more' if p > 0 else 'less'} than the true mass. What is the true mass in grams?",
-             G_(v), [(G_(g * mul(-p)), "same-percent-back", ("Хувь нь заасан жингээс биш, бодит жингээс авагдсан.", "The percent is of the true mass, not of the reading.")), (G_(g * m), "divided-instead"), (G_(g - p), "difference-as-percent", ("Хувийг грамм мэт нэмж, хасаж болохгүй.", "A percent cannot be added like grams.")), (G_(abs(v - g)), "part-not-rest"), (G_(v + 10), "arith")],
+             G_(v), [(G_(g * mul(-p)), "same-percent-back", ("Хувь нь заасан жингээс биш, бодит жингээс авагдсан.", "The percent is of the true mass, not of the reading.")), (G_(g * m), "divided-instead"), (G_(g - p), "difference-as-percent", ("Хувийг грамм мэт нэмж, хасаж болохгүй.", "A percent cannot be added like grams.")), (G_(abs(v - g)), "part-not-rest"), (G_(v + 10), "arith", *([("Энэ нь жингийн заасан тоо, бодит жин биш.", "That is the reading of the scale, not the true mass.")] if v + 10 == g else []))],
              (f"${g}$ г нь бодит жингийн ${100+p}\\%$: ${g} \\div {D(m)} = {v}$ г.", f"${g}$ g is ${100+p}\\%$ of the true mass: ${g} \\div {D(m)} = {v}$ g."), ("$100\\%$ нь аль жин вэ?", "Which mass is $100\\%$?"), [f"Eq({v}*{q(m)}, {g})"])
 
 

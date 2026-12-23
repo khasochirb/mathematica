@@ -42,7 +42,7 @@ WHY.update({
     "one-off": ("Нэг нэгжээр зөрсөн байна.", "One unit out."),
     "scale-ignored": ("Торны нэг нүд хэдэн нэгж болохыг анхаараарай.", "Notice how many units one grid square stands for."),
     "half-perimeter": ("Зөвхөн хоёр талыг нэмжээ.", "Only two of the sides were added."),
-    "area-for-perimeter": ("Энэ нь талбай. Периметр нь талуудын нийлбэр.", "That is the area. The perimeter is the sum of the sides."),
+    "area-for-perimeter": ("Энэ нь талбай. Периметр нь талуудын уртын нийлбэр.", "That is the area. The perimeter is the sum of the side lengths."),
     "perimeter-for-area": ("Энэ нь периметр. Талбай нь дотор талын нүдний тоо.", "That is the perimeter. The area is the number of squares inside."),
     "half-forgotten": ("Гурвалжны талбай тэгш өнцөгтийн талбайн хагас.", "A triangle is half of a rectangle."),
     "part-missed": ("Нэг хэсгийг орхижээ.", "One part is left out."),
@@ -168,7 +168,7 @@ def _(qs, i):
     x, y = qs[i]
     return P(f"Зургийн гурван цэгийн координатыг хүснэгтэд бичихдээ нэгийг нь андуурчээ.{t[0]}Андуурсан цэгийг зөв координаттай нь бичээрэй. Жишээ нь $D(1,\\ 1)$.", f"The coordinates of three points were copied from the picture. One of them is wrong.{t[1]}Write that point with its correct coordinates, for example $D(1,\\ 1)$.", o(i, (x, y)),
              [(o(i, (y, x)), "coordinates-swapped"), (o(i, (-x, y)), "sign-lost"), (o((i + 1) % 3, qs[(i + 1) % 3]), "wrong-point", ("Энэ цэгийн координат хүснэгтэд зөв байгаа.", "The table is right about this point."))],
-             (f"${'ABC'[i]}$ цэгийн $x$ нь ${x}$, $y$ нь ${y}$. Хүснэгтэд байрыг нь сольжээ.", f"Point ${'ABC'[i]}$ has $x$ equal to ${x}$ and $y$ equal to ${y}$. The table has them swapped."), ("Цэг бүрийн эхлээд хэвтээ байрлалыг шалгаарай.", "Check the horizontal position of each point first."), [f"Ne({x}, {y})", f"Eq({bad[i][0]}, {y})", f"Eq({bad[i][1]}, {x})"], fig=grid([(*q, l) for q, l in zip(qs, "ABC")]))
+             (f"${'ABC'[i]}$ цэгийн $x$ нь ${x}$, $y$ нь ${y}$. Хүснэгтэд байрыг нь сольжээ.", f"Point ${'ABC'[i]}$ has $x$ equal to ${x}$ and $y$ equal to ${y}$. The table has them swapped."), ("Эхлээд цэг бүрийн хэвтээ байрлалыг шалгаарай.", "Check the horizontal position of each point first."), [f"Ne({x}, {y})", f"Eq({bad[i][0]}, {y})", f"Eq({bad[i][1]}, {x})"], fig=grid([(*q, l) for q, l in zip(qs, "ABC")]))
 
 
 @A.kind("figure", 3, [(20, 5, (-15, 10)), (10, 2, (6, -8)), (50, 10, (-20, -40))])
@@ -208,7 +208,7 @@ def _(x, y):
 @B.kind("reverse", 2, [(-2, 4), (5, -3), (-6, -1)])
 def _(x, y):
     q = quad(x, y)
-    return P(f"$P$ цэг {qm(q)} мөчид, $x$ тэнхлэгээс ${abs(y)}$ нэгж, $y$ тэнхлэгээс ${abs(x)}$ нэгж зайд оршино. Координатыг нь бичээрэй.", f"Point $P$ is in quadrant {qm(q)}, ${abs(y)}$ units from the $x$-axis and ${abs(x)}$ units from the $y$-axis. Write its coordinates.", p(x, y),
+    return P(f"$P$ цэг {qm(q)} мөчид, $x$ тэнхлэгээс ${abs(y)}$ нэгж, $y$ тэнхлэгээс ${abs(x)}$ нэгж зайд оршино. Координатыг нь бичээрэй.", f"Point $P$ is in quadrant {qm(q)}, ${abs(y)}$ unit{'' if abs(y) == 1 else 's'} from the $x$-axis and ${abs(x)}$ units from the $y$-axis. Write its coordinates.", p(x, y),
              [(p(sgn(x) * abs(y), sgn(y) * abs(x)), "coordinates-swapped", ("$x$ тэнхлэг хүртэлх зай нь $y$ координатыг өгнө.", "The distance to the $x$-axis gives the $y$-coordinate.")), (p(-x, y), "sign-lost"), (p(x, -y), "sign-lost")],
              (f"$y$ тэнхлэг хүртэл ${abs(x)}$ тул $x = {x}$. $x$ тэнхлэг хүртэл ${abs(y)}$ тул $y = {y}$.", f"It is ${abs(x)}$ from the $y$-axis, so $x = {x}$, and ${abs(y)}$ from the $x$-axis, so $y = {y}$."), ("Бүдүүвч зураг зураад мөчийг нь олоорой.", "Make a rough sketch and find the quadrant."), [f"Eq({ab(y)}, {abs(y)})", f"Eq({ab(x)}, {abs(x)})", f"{x} {'>' if x > 0 else '<'} 0", f"{y} {'>' if y > 0 else '<'} 0"])
 
@@ -217,7 +217,7 @@ def _(x, y):
 def _(a, b):
     q, r = quad(a, b), quad(b, a)
     g = lambda v: ">" if v > 0 else "<"
-    return P(f"$a {g(a)} 0$, $b {g(b)} 0$ бол $(b,\\ a)$ цэг аль мөчид орших вэ?", f"If $a {g(a)} 0$ and $b {g(b)} 0$, in which quadrant is the point $(b,\\ a)$?", qm(r), sorted(others(r), key=lambda w: w[0] != qm(q)),
+    return P(f"$a {g(a)} 0$, $b {g(b)} 0$ бол $(b,\\ a)$ цэг аль мөчид орших вэ?", f"If $a {g(a)} 0$ and $b {g(b)} 0$, in which quadrant is the point $(b,\\ a)$?", qm(r), [(*w, ("Энд $x$ координат нь $b$, $y$ координат нь $a$. Тэмдгийг нь дахин хараарай.", "Here the $x$-coordinate is $b$ and the $y$-coordinate is $a$. Look at their signs again.")) for w in sorted(others(r), key=lambda w: w[0] != qm(q))],
              (f"Энд $x = b {g(b)} 0$, $y = a {g(a)} 0$ тул {qm(r)} мөч. Жишээ нь ${pt(3*b, 2*a)}$.", f"Here $x = b {g(b)} 0$ and $y = a {g(a)} 0$, so it is quadrant {qm(r)}. For example ${pt(3*b, 2*a)}$."), ("Нөхцөлд тохирох хоёр тоо аваад туршаарай.", "Try two numbers that fit the conditions."), [f"{3*b} {g(b)} 0", f"{2*a} {g(a)} 0"])
 
 
@@ -273,7 +273,7 @@ def _(a, b):
     good = f"{U} + {V}" if opp else f"{max(U, V)} - {min(U, V)}"
     bad = f"{max(U, V)} - {min(U, V)}" if opp else f"{U} + {V}"
     ax = "y" if h else "x"
-    return P(f"$A{pt(*a)}$ ба $B{pt(*b)}$ цэгийн хоорондох зайг олох нэмэх эсвэл хасах үйлдлийг бичээрэй. Бодох хэрэггүй.", f"Write the addition or subtraction that gives the distance between $A{pt(*a)}$ and $B{pt(*b)}$. Do not work it out.", m(good),
+    return P(f"$A{pt(*a)}$ ба $B{pt(*b)}$ цэгийн хоорондох зайг олохдоо ${ax}$ тэнхлэг хүртэлх хоёр зайг нэмэх үү, хасах уу? Үйлдлийг тоотой нь бичээрэй. Бодох хэрэггүй.", f"To find the distance between $A{pt(*a)}$ and $B{pt(*b)}$, do you add or subtract their distances from the ${ax}$-axis? Write the operation with its numbers. Do not work it out.", m(good),
              [(m(bad), "subtracted-across-axis" if opp else "added-same-side"), (m(f"{U} \\cdot {V}"), "arith", ("Зайг үржүүлж олохгүй.", "A distance is not found by multiplying.")), (m(f"{max(U, V)} + {abs(a[1] if h else a[0])}"), "coordinates-swapped", ("Ижил координатыг зайнд оруулахгүй.", "The coordinate that is the same is not part of the distance."))],
              (f"Цэгүүд ${ax}$ тэнхлэгийн {'хоёр' if opp else 'нэг'} талд, тэнхлэг хүртэл ${U}$ ба ${V}$ нэгж: ${good}$.", f"The points are on {'opposite sides' if opp else 'the same side'} of the ${ax}$-axis, ${U}$ and ${V}$ units from it: ${good}$."), (f"Цэгүүд ${ax}$ тэнхлэгийн нэг талд уу, хоёр талд уу?", f"Are the points on the same side of the ${ax}$-axis?"), [f"Eq({ab(f'{u} - ({v})')}, {good})"])
 
@@ -283,7 +283,7 @@ def _(q, c):
     x, y = [k for k, v in QN.items() if v == q][0]
     r = quad(x, -y) if c == "x" else quad(-x, y)
     o = quad(-x, y) if c == "x" else quad(x, -y)
-    return P(f"{qm(q)} мөчид байгаа цэгийг ${c}$ тэнхлэгийн хувьд тэгш хэмтэй хувиргавал аль мөчид очих вэ?", f"A point in quadrant {qm(q)} is reflected across the ${c}$-axis. In which quadrant is its image?", qm(r), sorted(others(r), key=lambda w: w[0] != qm(o)),
+    return P(f"{qm(q)} мөчид байгаа цэгийг ${c}$ тэнхлэгийн хувьд тэгш хэмтэй хувиргавал аль мөчид очих вэ?", f"A point in quadrant {qm(q)} is reflected across the ${c}$-axis. In which quadrant is its image?", qm(r), [(*w, ("Хувиргахад аль координатын тэмдэг солигдохыг дахин бодоорой.", "Think again about which coordinate changes its sign.")) for w in sorted(others(r), key=lambda w: w[0] != qm(o))],
              (f"${c}$ тэнхлэгийн хувьд хувиргахад ${'y' if c == 'x' else 'x'}$-ийн тэмдэг солигдоно. {qm(q)} мөчөөс {qm(r)} мөчид очно.", f"Reflecting across the ${c}$-axis changes the sign of ${'y' if c == 'x' else 'x'}$: from {qm(q)} to {qm(r)}."), ("Цаасаа тэр тэнхлэгээр нугалж байна гэж төсөөлөөрэй.", "Imagine folding the paper along that axis."), [f"Eq({(-y if c == 'x' else y)}, {[k for k, v in QN.items() if v == r][0][1]})", f"Eq({(x if c == 'x' else -x)}, {[k for k, v in QN.items() if v == r][0][0]})"])
 
 
@@ -297,7 +297,7 @@ def _(a, mn, en, d):
     e = lambda k, z: m(f"{k} = {z}")
     return P(f"${pt(*a)}$ цэгийг {mn} ${d}$ нэгж шилжүүлэв. Өөрчлөгдсөн координатын шинэ утгыг $x =$ эсвэл $y =$ гэж бичээрэй.", f"The point ${pt(*a)}$ is moved {en} by ${d}$ units. Write the new value of the coordinate that changed, starting with $x =$ or $y =$.", e(c, new),
              [(e(o, (a[0] if v else a[1]) + s * d), "coordinates-swapped", ("Энэ шилжилтэд нөгөө координат өөрчлөгдөнө.", "This move changes the other coordinate.")), (e(c, old - s * d), "wrong-direction"), (e(c, d), "arith", ("Анхны утгаас эхэлж тоолно.", "Count from the old value."))],
-             (f"{'Босоо' if v else 'Хэвтээ'} шилжилт зөвхөн ${c}$-ийг өөрчилнө: ${old} {'+' if s > 0 else '-'} {d} = {new}$.", f"A {'vertical' if v else 'horizontal'} move changes only ${c}$: ${old} {'+' if s > 0 else '-'} {d} = {new}$."), ("Дээш, доош явахад аль координат өөрчлөгдөх вэ?", "Which coordinate changes when you move up or down?"), [f"Eq({old} {'+' if s > 0 else '-'} {d}, {new})"])
+             (f"{'Босоо' if v else 'Хэвтээ'} шилжилт зөвхөн ${c}$-ийг өөрчилнө: ${old} {'+' if s > 0 else '-'} {d} = {new}$.", f"A {'vertical' if v else 'horizontal'} move changes only ${c}$: ${old} {'+' if s > 0 else '-'} {d} = {new}$."), ("Дээш, доош явахад аль координат өөрчлөгдөх вэ?", "Which coordinate changes when you move up or down?") if v else ("Зүүн, баруун тийш явахад аль координат өөрчлөгдөх вэ?", "Which coordinate changes when you move left or right?"), [f"Eq({old} {'+' if s > 0 else '-'} {d}, {new})"])
 
 
 # ---------------------------------------------------------------- D
@@ -320,7 +320,8 @@ def _(a, c):
     b = (a[0], -a[1]) if c == "x" else (-a[0], a[1])
     o = "y" if c == "x" else "x"
     return P("$A$ ба $B$ цэг нэг тэнхлэгийн хувьд тэгш хэмтэй. Аль тэнхлэг вэ?", "Points $A$ and $B$ are mirror images of each other across an axis. Which axis is it?", AX[c],
-             [(AX[o], "wrong-axis-reflected"), (("хоёр тэнхлэг хоёулаа", "both axes"), "both-reflected"), (("аль нь ч биш", "neither of them"), "arith")],
+             [(AX[o], "wrong-axis-reflected", ("Энэ тэнхлэгээр нугалбал цэгүүд давхцахгүй.", "Folding along this axis does not bring the points together.")), (("хоёр тэнхлэг хоёулаа", "both axes"), "both-reflected", ("Зөвхөн нэг тэнхлэгээр нугалахад цэгүүд давхцана.", "The points meet when you fold along one of the axes only.")),
+              (("аль нь ч биш", "neither of them"), "arith", ("Цэг бүрээс тэнхлэгүүд хүртэлх зайг жишээрэй.", "Compare the distances from each point to the axes."))],
              (f"${c}$ тэнхлэгээс хоёр цэг ижил зайд, хоёр талд нь байна.", f"The points are the same distance from the ${c}$-axis, on opposite sides."), ("Цаасыг аль тэнхлэгээр нугалбал цэгүүд давхцах вэ?", "Along which axis would you fold so that the points meet?"), [f"Eq({a[0] if c == 'x' else a[1]}, {b[0] if c == 'x' else b[1]})", f"Eq({a[1] if c == 'x' else a[0]} + ({b[1] if c == 'x' else b[0]}), 0)"], fig=grid([(*a, "A"), (*b, "B")]))
 
 
@@ -421,8 +422,8 @@ def _(path, u):
     n = sum(ds)
     v = n * u
     T = lambda z: (f"${z}$ м", f"${z}$ m")
-    return P(f"Зурагт Чимгээ гэрээсээ ($A$) сургууль ($B$) хүртэл явсан замыг тэмдэглэжээ. Нэг нэгж нь ${u}$ м. Тэр хэдэн метр явсан бэ?", f"The picture shows how Chimgee walked from home ($A$) to school ($B$). One unit is ${u}$ m. How many metres did she walk?", T(v),
-             [(T(n), "scale-ignored"), (T((n - ds[0]) * u), "part-missed"), (T((n + 1) * u), "dots-counted"), (T((n - 1) * u), "one-off")],
+    return P(f"Зурагт Чимгээгийн гэрээсээ ($A$) сургууль ($B$) хүртэл явсан замыг тэмдэглэжээ. Нэг нэгж нь ${u}$ м. Тэр хэдэн метр явсан бэ?", f"The picture shows how Chimgee walked from home ($A$) to school ($B$). One unit is ${u}$ m. How many metres did she walk?", T(v),
+             [(T(n), "scale-ignored", ("Нэг нэгж хэдэн метр болохыг анхаараарай.", "Notice how many metres one unit stands for.")), (T((n - ds[0]) * u), "part-missed"), (T((n + 1) * u), "dots-counted"), (T((n - 1) * u), "one-off")],
              (f"${' + '.join(map(str, ds))} = {n}$ нэгж, ${n} \\cdot {u} = {v}$ м.", f"${' + '.join(map(str, ds))} = {n}$ units and ${n} \\cdot {u} = {v}$ m."), ("Замын шулуун хэсэг бүрийн уртыг олоорой.", "Find the length of each straight part."), [f"Eq(({' + '.join(ab(f'{a[0]} - ({b[0]})') + ' + ' + ab(f'{a[1]} - ({b[1]})') for a, b in zip(path, path[1:]))})*{u}, {v})"], fig=grid([(*path[0], "A"), (*path[-1], "B")], [path]))
 
 
@@ -434,7 +435,7 @@ def _(a, b, c, d):
     k = abs(u - v)
     t = [table([("Цэг", "Point")[i], *[f"${l}$" for l in "ABCD"]], [[("Координат", "Coordinates")[i], *[p(*q) for q in (a, b, c, d)]]]) for i in (0, 1)]
     return P(f"$AB$, $CD$ хэрчмийн аль нь хэдэн нэгжээр урт вэ?{t[0]}", f"Which segment is longer, $AB$ or $CD$, and by how many units?{t[1]}", f(big_, k),
-             [(f(o, k), "arith", ("Хоёр уртаа дахин жишээрэй.", "Compare the two lengths again.")), (f(big_, k + 2), "arith"), (f(o, k + 1), "dots-counted"), (f(big_, u + v), "arith", ("Уртуудыг нэмэх биш, хасна.", "Subtract the lengths, do not add them."))],
+             [(f(o, k), "arith", ("Хоёр уртаа дахин жишээрэй.", "Compare the two lengths again.")), (f(big_, k + 2), "arith"), (f(o, k + 1), "arith", ("Хоёр хэрчмийн уртыг дахин олж жишээрэй.", "Find both lengths again and compare them.")), (f(big_, u + v), "arith", ("Уртуудыг нэмэх биш, хасна.", "Subtract the lengths, do not add them."))],
              (f"$AB = {u}$, $CD = {v}$, ялгавар ${max(u, v)} - {min(u, v)} = {k}$.", f"$AB = {u}$ and $CD = {v}$. The difference is ${max(u, v)} - {min(u, v)} = {k}$."), ("Хэрчим бүрийн уртыг тусад нь олоорой.", "Find each length separately."), [f"Eq({ab(f'{a[0]} - ({b[0]})')} + {ab(f'{a[1]} - ({b[1]})')}, {u})", f"Eq({ab(f'{c[0]} - ({d[0]})')} + {ab(f'{c[1]} - ({d[1]})')}, {v})", f"Eq({max(u, v)} - {min(u, v)}, {k})"])
 
 
@@ -479,7 +480,7 @@ def _(x0, x1, y0, y1):
     w, h = x1 - x0, y1 - y0
     vs = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
     return P(f"Тэгш өнцөгтийн оройнууд {', '.join(p(*q) for q in vs)}. Периметрийг олоорой.", f"A rectangle has vertices {', '.join(p(*q) for q in vs)}. Find its perimeter.", m(2 * (w + h)),
-             [(m(w + h), "half-perimeter"), (m(w * h), "area-for-perimeter"), (m(2 * (abs(abs(x1) - abs(x0)) + abs(abs(y1) - abs(y0)))) if 2 * (abs(abs(x1) - abs(x0)) + abs(abs(y1) - abs(y0))) != 2 * (w + h) else m(2 * (w + h) + 4), "subtracted-across-axis"), (m(2 * (w + h) + 4), "dots-counted")],
+             [(m(w + h), "half-perimeter"), (m(w * h), "area-for-perimeter"), (m(2 * (abs(abs(x1) - abs(x0)) + abs(abs(y1) - abs(y0)))), "subtracted-across-axis") if x0 * x1 < 0 else (m(2 * (abs(x0) + abs(x1) + abs(y0) + abs(y1))), "added-same-side"), (m(2 * (w + h) + 4), "dots-counted")],
              (f"Талууд ${w}$ ба ${h}$. $2 \\cdot ({w} + {h}) = {2*(w+h)}$.", f"The sides are ${w}$ and ${h}$. $2 \\cdot ({w} + {h}) = {2*(w+h)}$."), ("Нэг хэвтээ, нэг босоо талын уртыг олоорой.", "Find one horizontal and one vertical side."), [f"Eq(2*({ab(f'{x1} - ({x0})')} + {ab(f'{y1} - ({y0})')}), {2*(w+h)})"])
 
 
@@ -492,7 +493,7 @@ def _(vs, r1, r2):
     assert a + b == s
     sh = "+".join(f"({q[0]}*({r[1]}) - ({r[0]})*({q[1]}))" for q, r in zip(vs, vs[1:] + vs[:1]))
     return P("Зургийн дүрсийн талбайг олоорой. Нэг нүдний талбай $1$ кв нэгж.", "Find the area of the figure. One grid square has area $1$ square unit.", m(s),
-             [(m(W_ * H_), "arith", ("Тасархай хэсгийг хасаагүй байна.", "The missing corner was not taken away.")), (m(per), "perimeter-for-area"), (m(a), "part-missed"), (m(b), "part-missed")],
+             [(m(W_ * H_), "arith", ("Дутуу хэсгийн талбайг хасаагүй байна.", "The missing corner was not taken away.")), (m(per), "perimeter-for-area"), (m(a), "part-missed"), (m(b), "part-missed")],
              (f"Хоёр тэгш өнцөгтөд хуваана: ${r1[0]} \\cdot {r1[1]} + {r2[0]} \\cdot {r2[1]} = {a} + {b} = {s}$.", f"Split it into two rectangles: ${r1[0]} \\cdot {r1[1]} + {r2[0]} \\cdot {r2[1]} = {a} + {b} = {s}$."), ("Дүрсийг хоёр тэгш өнцөгтөд хуваагаарай.", "Split the figure into two rectangles."), [f"Eq(Abs({sh})/2, {s})"], fig=grid([], [[*vs, vs[0]]]))
 
 
@@ -527,14 +528,14 @@ def _(a, b, s):
              (f"Талын урт ${w}$. $y$ координат ${a[1]} {'-' if s < 0 else '+'} {w} = {a[1] + s*w}$: ${pt(*g[0])}$ ба ${pt(*g[1])}$.", f"The side is ${w}$ long. The $y$-coordinate is ${a[1]} {'-' if s < 0 else '+'} {w} = {a[1] + s*w}$: ${pt(*g[0])}$ and ${pt(*g[1])}$."), ("Квадратын бүх тал тэнцүү.", "All the sides of a square are equal."), [f"Eq({b[0]} - ({a[0]}), Abs({a[1]} - ({g[0][1]})))"])
 
 
-@Fp.kind("open", 3, [([(-3, 0), (0, 3), (3, 0), (0, -3)], 0), ([(-4, -1), (-2, 2), (3, 2), (5, -1)], 1), ([(-3, -2), (-1, 1), (4, 1), (2, -2)], 2)])
+@Fp.kind("open", 3, [([(-3, 0), (0, 3), (3, 0), (0, -3)], 0), ([(-4, -1), (-2, 2), (3, 2), (4, -1)], 1), ([(-3, -2), (-1, 1), (4, 1), (2, -2)], 2)])
 def _(vs, i):
     N = [("квадрат", "square"), ("трапец", "trapezoid"), ("параллелограмм", "parallelogram"), ("тэгш өнцөгт", "rectangle")]
     good = N[i]
     dv = [(b[0] - a[0], b[1] - a[1]) for a, b in zip(vs, vs[1:] + vs[:1])]
     cr = lambda u, v: f"({u[0]})*({v[1]}) - ({u[1]})*({v[0]})"
     ck = [[f"Eq(({dv[0][0]})*({dv[1][0]}) + ({dv[0][1]})*({dv[1][1]}), 0)", f"Eq(({dv[0][0]})**2 + ({dv[0][1]})**2, ({dv[1][0]})**2 + ({dv[1][1]})**2)"], [f"Eq({cr(dv[1], dv[3])}, 0)", f"Ne({cr(dv[0], dv[2])}, 0)"], [f"Eq({cr(dv[1], dv[3])}, 0)", f"Eq({cr(dv[0], dv[2])}, 0)", f"Ne(({dv[0][0]})*({dv[1][0]}) + ({dv[0][1]})*({dv[1][1]}), 0)"]][i]
-    why = [("Дөрвөн тал тэнцүү, булан бүр тэгш өнцөг. Энэ бол хазайлгасан квадрат.", "The four sides are equal and every corner is a right angle. It is a tilted square."), ("Зөвхөн хэвтээ хоёр тал параллель, урт нь өөр.", "Only the two horizontal sides are parallel, and they have different lengths."), ("Эсрэг талууд хос хосоороо параллель, өнцгүүд нь тэгш биш.", "Both pairs of opposite sides are parallel and there are no right angles.")][i]
+    why = [("Дөрвөн тал тэнцүү, булан бүр тэгш өнцөг. Энэ бол хазайлгасан квадрат.", "The four sides are equal and every corner is a right angle. It is a tilted square."), ("Зөвхөн хэвтээ хоёр тал параллель, урт нь өөр.", "Only the two horizontal sides are parallel, and they have different lengths."), ("Эсрэг талууд хос хосоороо параллель, тэгш өнцөг байхгүй.", "Both pairs of opposite sides are parallel and there are no right angles.")][i]
     return P(f"Дөрвөлжин тортой цаасан дээр {', '.join(p(*q) for q in vs)} цэгийг дарааллаар нь холбоод, битүү дүрс үүсгэв. Энэ ямар дөрвөн өнцөгт вэ? Хамгийн тохирох нэрийг бичээрэй.", f"On squared paper the points {', '.join(p(*q) for q in vs)} are joined in order to make a closed figure. What kind of quadrilateral is it? Give the most exact name.", good,
              [(n, "wrong-shape") for n in N if n != good], why, ("Өөрөө зураад, параллель талуудыг хайгаарай.", "Draw it and look for parallel sides."), ck)
 
@@ -546,7 +547,7 @@ def _(vs, u, c):
     v = per * u * c
     T = lambda z: (f"${big(z)}$ төгрөг", f"${big(z)}$ tugriks")
     return P(f"Зурагт хашааны хилийг үзүүлэв. Нэг нэгж нь ${u}$ м. Хашаа барих ажил $1$ метрт ${c}$ төгрөг бол бүгд хэдэн төгрөг болох вэ?", f"The picture shows the edge of a yard. One unit is ${u}$ m. Building the fence costs ${c}$ tugriks for $1$ m. How much does the whole fence cost?", T(v),
-             [(T(per * c), "scale-ignored"), (T((w + h) * u * c), "half-perimeter"), (T(w * h * u * c), "area-for-perimeter"), (T(per * u), "part-missed", ("Энэ нь хашааны урт метрээр.", "That is the length of the fence in metres."))],
+             [(T(per * c), "scale-ignored", ("Нэг нэгж хэдэн метр болохыг анхаараарай.", "Notice how many metres one unit stands for.")), (T((w + h) * u * c), "half-perimeter"), (T(w * h * u * c), "area-for-perimeter"), (T(per * u), "part-missed", ("Энэ нь хашааны урт метрээр.", "That is the length of the fence in metres."))],
              (f"Периметр $2 \\cdot ({w} + {h}) = {per}$ нэгж буюу ${per} \\cdot {u} = {per*u}$ м. ${per*u} \\cdot {c} = {big(v)}$ төгрөг.", f"The perimeter is $2 \\cdot ({w} + {h}) = {per}$ units, which is ${per} \\cdot {u} = {per*u}$ m. ${per*u} \\cdot {c} = {big(v)}$ tugriks."), ("Эхлээд хашааны бодит уртыг метрээр олоорой.", "First find the real length of the fence in metres."), [f"Eq(2*({ab(f'{vs[1][0]} - ({vs[0][0]})')} + {ab(f'{vs[2][1]} - ({vs[1][1]})')})*{u}*{c}, {v})"], fig=grid([], [[*vs, vs[0]]]))
 
 
@@ -588,8 +589,9 @@ def _(ys, i, j):
     f = tuple(plane(x=(0, 6), y=(0, 100), data=True, xStep=1, yStep=10, xLabel=("Хугацаа (минут)", "Time (minutes)")[k], yLabel=("Ус (литр)", "Water (litres)")[k], points=list(enumerate(ys)), paths=[list(enumerate(ys))]) for k in (0, 1))
     T = lambda z: (f"${z}$ литр", f"${z}$ litres")
     up = ys[j] > ys[i]
+    at = lambda t: (f"Энэ нь ${t}$ {'дахь' if t in (2, 5) else 'дэх'} минутын усны хэмжээ.", f"That is the amount at minute ${t}$.") if t else ("Энэ нь эхэнд байсан усны хэмжээ.", "That is the amount at the start.")
     return P(f"График савны усыг минут тутам харуулна. ${i}$ минутаас ${j}$ минут хүртэл ус хэдэн литрээр {'нэмэгдсэн' if up else 'багассан'} бэ?", f"The graph shows the water in a tank minute by minute. By how many litres did it {'go up' if up else 'go down'} from minute ${i}$ to minute ${j}$?", T(d),
-             [(T(ys[j]), "part-missed", (f"Энэ нь ${j}$ минут дахь усны хэмжээ.", f"That is the amount at minute ${j}$.")), (T(ys[i]), "part-missed", (f"Энэ нь ${i}$ минут дахь усны хэмжээ.", f"That is the amount at minute ${i}$.")), (T(d + 10), "one-off"), (T(j - i), "coordinates-swapped", ("Энэ нь минутын тоо.", "That is the number of minutes."))],
+             [(T(ys[j]), "part-missed", at(j)), (T(ys[i]), "part-missed", at(i)), (T(d + 10), "one-off", ("Босоо тэнхлэгийн нэг хуваариар зөрсөн байна.", "It is one mark on the vertical axis out.")), (T(j - i), "coordinates-swapped", ("Энэ нь минутын тоо.", "That is the number of minutes."))],
              (f"График ${pt(i, ys[i])}$ ба ${pt(j, ys[j])}$ цэгийг дайрна. ${max(ys[i], ys[j])} - {min(ys[i], ys[j])} = {d}$ литр.", f"The graph passes through ${pt(i, ys[i])}$ and ${pt(j, ys[j])}$. ${max(ys[i], ys[j])} - {min(ys[i], ys[j])} = {d}$ litres."), ("Хоёр цэгийн босоо тэнхлэг дэх утгыг уншаарай.", "Read the vertical value of both points."), [f"Eq(Abs({ys[j]} - {ys[i]}), {d})"], fig=f)
 
 
@@ -598,7 +600,7 @@ def _(a, dx, dy, n):
     qs = [(a[0] + dx * k, a[1] + dy * k) for k in range(4)]
     v = (a[0] + dx * (n - 1), a[1] + dy * (n - 1))
     return P(f"Дөрвөн цэгийг нэг зүй тогтлоор тавьжээ. $A$ нь эхнийх. Зүй тогтлыг үргэлжлүүлбэл ${n}$ дахь цэг ямар координаттай вэ?".replace(f"${n}$ дахь", f"${n}$ {'дэх' if n == 1 else 'дахь'}"), f"Four points follow a pattern, and $A$ is the first. If the pattern continues, what are the coordinates of point number ${n}$?", p(*v),
-             [(p(v[0] + dx, v[1] + dy), "one-off", (f"Эхний цэгээс ${n}$ биш, ${n-1}$ удаа шилжинэ.", f"There are ${n-1}$ moves from the first point, not ${n}$.")), (p(v[0] - dx, v[1] - dy), "one-off"), (p(v[1], v[0]), "coordinates-swapped"), (p(v[0], v[1] + 1), "one-off")],
+             [(p(v[0] + dx, v[1] + dy), "one-off", (f"Эхний цэгээс ${n}$ биш, ${n-1}$ удаа шилжинэ.", f"There are ${n-1}$ moves from the first point, not ${n}$.")), (p(v[0] - dx, v[1] - dy), "one-off", ("Нэг удаа дутуу шилжжээ.", "One move is missing.")), (p(v[1], v[0]), "coordinates-swapped"), (p(v[0], v[1] + 1), "one-off")],
              (f"Цэг бүр {move(dx, dy)[0]} нэгж шилжинэ. Эхний цэгээс ${n-1}$ удаа шилжвэл ${pt(*v)}$.", f"Each point is {move(dx, dy)[1]} from the one before. After ${n-1}$ moves from the first point we reach ${pt(*v)}$."), ("Нэг цэгээс дараагийнх руу хэрхэн шилжиж байна вэ?", "How do you get from one point to the next?"), [f"Eq({a[0]} + ({dx})*{n-1}, {v[0]})", f"Eq({a[1]} + ({dy})*{n-1}, {v[1]})"], fig=grid([(*qs[0], "A"), *qs[1:]]))
 
 
@@ -606,7 +608,7 @@ def _(a, dx, dy, n):
 def _(x, y):
     q = quad(x, y)
     return P(f"Эрдэнэс {qm(q)} мөчид нуугдсан. $y$ тэнхлэг хүртэл ${abs(x)}$ нэгж, $x$ тэнхлэг хүртэл үүнээс хоёр дахин хол. Эрдэнэсийн координатыг олоорой.", f"A treasure is hidden in quadrant {qm(q)}. It is ${abs(x)}$ units from the $y$-axis and twice as far from the $x$-axis. Find its coordinates.", p(x, y),
-             [(p(sgn(x) * abs(y), sgn(y) * abs(x)), "coordinates-swapped"), (p(-x, y), "sign-lost"), (p(x, -y), "sign-lost"), (p(x, sgn(y) * (abs(x) + 2)), "arith", ("Хоёроор илүү биш, хоёр дахин хол.", "Twice as far, not two more."))],
+             [(p(sgn(x) * abs(y), sgn(y) * abs(x)), "coordinates-swapped", ("$x$ тэнхлэг хүртэлх зай нь $y$ координатыг өгнө.", "The distance to the $x$-axis gives the $y$-coordinate.")), (p(-x, y), "sign-lost"), (p(x, -y), "sign-lost"), (p(x, sgn(y) * (abs(x) + 2)), "arith", ("Хоёроор илүү биш, хоёр дахин хол.", "Twice as far, not two more."))],
              (f"$y$ тэнхлэг хүртэл ${abs(x)}$ тул $x = {x}$. $2 \\cdot {abs(x)} = {abs(y)}$ тул $y = {y}$.", f"It is ${abs(x)}$ from the $y$-axis, so $x = {x}$. Since $2 \\cdot {abs(x)} = {abs(y)}$, $y = {y}$."), ("$x$ тэнхлэг хүртэлх зайг аль координат өгдөг вэ?", "Which coordinate gives the distance to the $x$-axis?"), [f"Eq(2*Abs({x}), Abs({y}))", f"{x} {'>' if x > 0 else '<'} 0", f"{y} {'>' if y > 0 else '<'} 0"])
 
 
@@ -619,7 +621,7 @@ def _(a, b, c):
     n, o = ("A", "B") if u < v else ("B", "A")
     F_ = lambda s, z: (f"${s}$, ${z}$ нэгжээр", f"${s}$, by ${z}$ unit{'' if z == 1 else 's'}")
     return P("Зам зөвхөн торны шугамаар явна. $A$, $B$ айлын аль нь $C$ дэлгүүрт хэдэн нэгжээр ойр вэ?", "Roads run only along the grid lines. Which home, $A$ or $B$, is nearer to shop $C$, and by how many units?", F_(n, k),
-             [(F_(o, k), "arith", ("Замын урт богино нь ойр.", "The shorter road is the nearer home.")), (F_(n, k + 1), "dots-counted"), (F_(n, k + 2), "arith"), (F_(o, k + 1), "dots-counted")],
+             [(F_(o, k), "arith", ("Зам нь богино айл ойр байна.", "The home with the shorter road is nearer.")), (F_(n, k + 1), "one-off"), (F_(n, k + 2), "arith"), (F_(o, k + 1), "arith")],
              (f"$A$-аас $C$ хүртэл ${abs(a[0]-c[0])} + {abs(a[1]-c[1])} = {u}$, $B$-ээс $C$ хүртэл ${abs(b[0]-c[0])} + {abs(b[1]-c[1])} = {v}$ нэгж.", f"From $A$ to $C$: ${abs(a[0]-c[0])} + {abs(a[1]-c[1])} = {u}$. From $B$ to $C$: ${abs(b[0]-c[0])} + {abs(b[1]-c[1])} = {v}$."), ("Хэвтээ ба босоо алхмыг нэмээрэй.", "Add the horizontal and vertical steps."), [f"Eq({ab(f'{a[0]} - ({c[0]})')} + {ab(f'{a[1]} - ({c[1]})')}, {u})", f"Eq({ab(f'{b[0]} - ({c[0]})')} + {ab(f'{b[1]} - ({c[1]})')}, {v})", f"Eq({max(u, v)} - {min(u, v)}, {k})"], fig=grid([(*a, "A"), (*b, "B"), (*c, "C")]))
 
 
@@ -642,7 +644,7 @@ def _(nm, ne, a, b):
     h = a[1] == b[1]
     u, v = (a[0], b[0]) if h else (a[1], b[1])
     M, n = max(abs(u), abs(v)), min(abs(u), abs(v))
-    return P(f"{nm} ${pt(*a)}$ ба ${pt(*b)}$ цэгийн зайг ${M} - {n} = {M-n}$ гэж олжээ. Зөв зайг олоорой.", f"{ne} found the distance between ${pt(*a)}$ and ${pt(*b)}$ like this: ${M} - {n} = {M-n}$. Find the correct distance.", m(M + n), [(m(M - n), "subtracted-across-axis"), (m(M + n + 1), "dots-counted"), (m(M + n - 1), "one-off"), (m(-(M + n)), "sign-lost")],
+    return P(f"{nm} ${pt(*a)}$ ба ${pt(*b)}$ цэгийн хоорондох зайг ${M} - {n} = {M-n}$ гэж олжээ. Зөв зайг олоорой.", f"{ne} found the distance between ${pt(*a)}$ and ${pt(*b)}$ like this: ${M} - {n} = {M-n}$. Find the correct distance.", m(M + n), [(m(M - n), "subtracted-across-axis"), (m(M + n + 1), "dots-counted"), (m(M + n - 1), "one-off"), (m(-(M + n)), "sign-lost")],
              (f"Цэгүүд тэнхлэгийн хоёр талд байгаа тул нэмнэ: ${M} + {n} = {M+n}$.", f"The points are on opposite sides of the axis, so add: ${M} + {n} = {M+n}$."), ("Хоёр цэгийн хооронд тэнхлэг бий юу?", "Is there an axis between the two points?"), [f"Eq({ab(f'{u} - ({v})')}, {M+n})", f"Ne({M-n}, {M+n})"])
 
 
@@ -669,7 +671,7 @@ def _(i):
     q, g, bad, why, ck = [
         (("«Хавтгайн цэг бүр дөрвөн мөчийн аль нэгэнд ордог» гэж Анхаа хэлэв. Энэ буруу болохыг $x$ координат нь $4$ байх цэгээр харуулаарай. Тэр цэгийг бичээрэй.", "Ankhaa said: “Every point of the plane is in one of the four quadrants.” Show that this is wrong with a point whose $x$-coordinate is $4$. Write that point."), (4, 0), [(0, 4), (4, 4), (-4, 0)], ("$(4,\\ 0)$ цэг тэнхлэг дээр байгаа тул аль ч мөчид орохгүй.", "$(4,\\ 0)$ is on an axis, so it is in no quadrant."), ["Eq(4*0, 0)"]),
         (("«$x$ ба $y$ координатын байрыг солиход цэг үргэлж өөр газар очно» гэж Анхаа хэлэв. Энэ буруу болохыг $x$ координат нь $-3$ байх цэгээр харуулаарай. Тэр цэгийг бичээрэй.", "Ankhaa said: “If you swap the $x$ and $y$ coordinates, the point always moves.” Show that this is wrong with a point whose $x$-coordinate is $-3$. Write that point."), (-3, -3), [(-3, 3), (-3, 0), (3, -3)], ("$(-3,\\ -3)$ цэгийн координатыг солиход өөрөө гарна.", "Swapping the coordinates of $(-3,\\ -3)$ gives the same point."), ["Eq(solve(y - (-3), y)[0], -3)"]),
-        (("«Цэгийг $y$ тэнхлэгийн хувьд хувиргахад үргэлж хөдөлдөг» гэж Анхаа хэлэв. Энэ буруу болохыг $y$ координат нь $5$ байх цэгээр харуулаарай. Тэр цэгийг бичээрэй.", "Ankhaa said: “A point always moves when it is reflected across the $y$-axis.” Show that this is wrong with a point whose $y$-coordinate is $5$. Write that point."), (0, 5), [(5, 0), (5, 5), (-5, 5)], ("$(0,\\ 5)$ нь $y$ тэнхлэг дээр байгаа тул хөдлөхгүй.", "$(0,\\ 5)$ is on the $y$-axis, so it stays where it is."), ["Eq(solve(x - (-x), x)[0], 0)"])][i]
+        (("«Цэгийг $y$ тэнхлэгийн хувьд тэгш хэмтэй хувиргахад үргэлж хөдөлдөг» гэж Анхаа хэлэв. Энэ буруу болохыг $y$ координат нь $5$ байх цэгээр харуулаарай. Тэр цэгийг бичээрэй.", "Ankhaa said: “A point always moves when it is reflected across the $y$-axis.” Show that this is wrong with a point whose $y$-coordinate is $5$. Write that point."), (0, 5), [(5, 0), (5, 5), (-5, 5)], ("$(0,\\ 5)$ нь $y$ тэнхлэг дээр байгаа тул хөдлөхгүй.", "$(0,\\ 5)$ is on the $y$-axis, so it stays where it is."), ["Eq(solve(x - (-x), x)[0], 0)"])][i]
     return P(*q, p(*g), [(p(*b), "on-axis" if i != 1 else "coordinates-swapped", ("Энэ цэг нөхцөлд тохирохгүй.", "This point does not fit.")) for b in bad], why, ("Бүдүүвч зураг зурж үзээрэй.", "Make a sketch."), ck)
 
 
@@ -691,7 +693,7 @@ Z = Part("Challenge", 3, ("Сорил", "Challenge"),
 @Z.kind("multi-step", 4, [(3, 2), (4, 1), (5, 3)])
 def _(a, b):
     s = 4 * a * b
-    return P(f"$A{pt(a, b)}$ цэгийг $x$ тэнхлэгийн хувьд, мөн $y$ тэнхлэгийн хувьд хувиргаж хоёр цэг гаргав. $A$ цэгийг хоёр тэнхлэгийн хувьд дараалан хувиргаж бас нэг цэг гаргав. Эдгээр дөрвөн цэгт оройтой тэгш өнцөгтийн талбайг олоорой.", f"Point $A{pt(a, b)}$ is reflected across the $x$-axis and also across the $y$-axis, giving two new points. Reflecting $A$ across both axes, one after the other, gives one more. Find the area of the rectangle with these four points as vertices.", m(s),
+    return P(f"$A{pt(a, b)}$ цэгийг $x$ тэнхлэгийн хувьд, мөн $y$ тэнхлэгийн хувьд тэгш хэмтэй хувиргаж хоёр цэг гаргав. $A$ цэгийг хоёр тэнхлэгийн хувьд дараалан тэгш хэмтэй хувиргаж бас нэг цэг гаргав. Эдгээр дөрвөн цэгт оройтой тэгш өнцөгтийн талбайг олоорой.", f"Point $A{pt(a, b)}$ is reflected across the $x$-axis and also across the $y$-axis, giving two new points. Reflecting $A$ across both axes, one after the other, gives one more. Find the area of the rectangle with these four points as vertices.", m(s),
              [(m(a * b), "part-missed", ("Энэ нь нэг мөч дэх хэсгийн талбай.", "That is only the part in one quadrant.")), (m(2 * a * b), "part-missed"), (m(4 * (a + b)), "perimeter-for-area")],
              (f"Оройнууд ${pt(a, b)}$, ${pt(a, -b)}$, ${pt(-a, -b)}$, ${pt(-a, b)}$. Талууд ${2*a}$ ба ${2*b}$, талбай ${2*a} \\cdot {2*b} = {s}$.", f"The vertices are ${pt(a, b)}$, ${pt(a, -b)}$, ${pt(-a, -b)}$ and ${pt(-a, b)}$. The sides are ${2*a}$ and ${2*b}$, so the area is ${2*a} \\cdot {2*b} = {s}$."), ("Дөрвөн цэгийг тэмдэглээд холбоорой.", "Mark the four points and join them."), [f"Eq(({a} - (-{a}))*({b} - (-{b})), {s})"])
 
@@ -728,7 +730,7 @@ def _(a, b):
     d = abs(a[0] - b[0]) + abs(a[1] - b[1])
     s = d * d // 2
     return P("$AC$ хэрчим нь квадратын диагональ. Квадратын талбайг олоорой. Нэг нүдний талбай $1$ кв нэгж.", "Segment $AC$ is a diagonal of a square. Find the area of the square. One grid square has area $1$ square unit.", m(s),
-             [(m(d * d), "half-forgotten", ("$AC$ нь тал биш, диагональ.", "$AC$ is a diagonal, not a side.")), (m(4 * d), "perimeter-for-area"), (m(s + d), "arith"), (m(s // 2), "part-missed", ("Энэ нь квадратын хагасын талбай.", "That is only half of the square."))],
+             [(m(d * d), "half-forgotten", ("$AC$ нь тал биш, диагональ.", "$AC$ is a diagonal, not a side.")), (m(4 * d), "perimeter-for-area", ("$AC$ нь тал биш, диагональ. Мөн периметр биш, талбайг олно.", "$AC$ is a diagonal, not a side. Also, find the area, not the perimeter.")), (m(s + d), "arith"), (m(s // 2), "part-missed", ("Энэ нь квадратын хагасын талбай.", "That is only half of the square."))],
              (f"Диагональ квадратыг хоёр тэнцүү гурвалжинд хуваана. Гурвалжны суурь ${d}$, өндөр ${d//2}$, талбай $\\frac{{{d} \\cdot {d//2}}}{{2}} = {s//2}$. Квадрат $2 \\cdot {s//2} = {s}$.", f"The diagonal cuts the square into two equal triangles with base ${d}$ and height ${d//2}$. Each has area $\\frac{{{d} \\cdot {d//2}}}{{2}} = {s//2}$, so the square has $2 \\cdot {s//2} = {s}$."),
              ("Нөгөө хоёр орой хаана байхыг олж, квадратыг зураарай.", "Find where the other two vertices are and draw the square."), [f"Eq(2*Rational({d}*{d//2}, 2), {s})", f"Eq(({d//2})**2 + ({d//2})**2, {s})"], fig=grid([(*a, "A"), (*b, "C")], [[a, b]]))
 

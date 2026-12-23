@@ -69,6 +69,11 @@ def iq(a, b, s, c):
     return f"{ex(a, b)} {s} {rat(c)}"
 
 
+def past(up):
+    """Feedback for a value that works but is not the largest (up) or the smallest one."""
+    return (f"Энэ утга тохирно, гэхдээ үүнээс {'их' if up else 'бага'} утга бас тохирно.", f"This value works, but a {'larger' if up else 'smaller'} one works too.")
+
+
 def yq(m, s, b):
     return f"y {s} {lin(m, b)}"
 
@@ -171,7 +176,7 @@ def _(p, q, s):
     return P(f"${pt(*p)}$ цэг ${ex(*q)} = {c}$ шулуун дээр оршино. Энэ цэг ${a}$ ба ${b}$ тэнцэтгэл бишийн алийг нь хангах вэ?", f"The point ${pt(*p)}$ lies on the line ${ex(*q)} = {c}$. Which of ${a}$ and ${b}$ does it satisfy?",
              (f"зөвхөн ${b}$", f"only ${b}$"), [((f"зөвхөн ${a}$", f"only ${a}$"), "boundary"), (("хоёуланг нь", "both"), "boundary", (f"${c} {s} {c}$ худал.", f"${c} {s} {c}$ is false.")), (("алийг нь ч үгүй", "neither"), "boundary", (f"${c} {SOFT[s]} {c}$ үнэн.", f"${c} {SOFT[s]} {c}$ is true."))],
              (f"Зүүн тал яг ${c}$. ${c} {s} {c}$ худал, ${c} {SOFT[s]} {c}$ үнэн.", f"The left side is exactly ${c}$. ${c} {s} {c}$ is false and ${c} {SOFT[s]} {c}$ is true."),
-             ("Тоо өөрөөсөө бага байж чадах уу? Өөртэйгөө тэнцүү юу?", "Can a number be less than itself? Is it equal to itself?"), [chk(*q, s, c, *p, want=False), chk(*q, SOFT[s], c, *p)])
+             (f"Тоо өөрөөсөө {'бага' if s == '<' else 'их'} байж чадах уу? Өөртэйгөө тэнцүү юу?", f"Can a number be {'less' if s == '<' else 'greater'} than itself? Is it equal to itself?"), [chk(*q, s, c, *p, want=False), chk(*q, SOFT[s], c, *p)])
 
 
 @A.kind("reverse", 2, [((2, 3, "<", 20), 4), ((4, -1, ">", 5), 3), ((1, -2, LE, 3), 5)])
@@ -182,8 +187,13 @@ def _(q, x):
     up = t in ("<", LE)
     k = e if t in (LE, GE) else (e - 1 if up else e + 1)
     w = ("их", "largest") if up else ("бага", "smallest")
+    out = k + 1 if up else k - 1
+    v = a * x + b * out
+    bad = f"${a*x} {'-' if b < 0 else '+'} {abs(b)} \\cdot {out} = {v}$, ${v} {s} {c}$"
+    no = ("boundary",) if t in "<>" else ("arith", (f"{bad} худал.", f"{bad} is false."))
+    yes = ("arith", past(up))
     return P(f"$({x},\\ k)$ цэг ${iq(*q)}$ тэнцэтгэл бишийг хангана. Бүхэл тоо $k$-ийн хамгийн {w[0]} утгыг олоорой.", f"The point $({x},\\ k)$ satisfies ${iq(*q)}$. Find the {w[1]} whole number $k$.",
-             f"$k = {k}$", [(f"$k = {k + 1}$", "boundary" if up else "arith"), (f"$k = {k - 1}$", "boundary" if not up else "arith"), (f"$k = {-k if k else 2}$", "sign-lost"), (f"$k = {c - a*x}$", "partial-answer", ("Энэ нь $k$-ийн коэффициентод хуваахаас өмнөх тоо.", "This still has to be divided by the coefficient of $k$."))],
+             f"$k = {k}$", [(f"$k = {k + 1}$", *(no if up else yes)), (f"$k = {k - 1}$", *(yes if up else no)), (f"$k = {-k if k else 2}$", "sign-lost"), (f"$k = {c - a*x}$", "partial-answer", ("Энэ нь $k$-ийн коэффициентод хуваахаас өмнөх тоо.", "This still has to be divided by the coefficient of $k$."))],
              (f"${a*x} {sg(b)}k {s} {c}$, ${lin(b, 0, 'k')} {s} {c - a*x}$, $k {t} {e}$.",) * 2, (f"$x$-ийн оронд ${x}$ тавиад $k$-г олоорой.", f"Put ${x}$ in place of $x$ and solve for $k$."), [chk(*q, x, k), chk(*q, x, k + (1 if up else -1), want=False)])
 
 
@@ -243,7 +253,7 @@ def _(q):
     a, b, s, c = q
     m, k = Q(-a, b), Q(c, b)
     return P(f"${iq(*q)}$ тэнцэтгэл бишийг $y$-ийг ганцааранг нь үлдээж бичээрэй.", f"Rewrite ${iq(*q)}$ with $y$ alone.",
-             f"${yq(m, s, k)}$", [(f"${yq(-m, s, k)}$", "sign-lost"), (f"${yq(m, FLIP[s], k)}$", "sign-not-flipped", ("Эерэг тоонд хуваахад тэмдэг эргэхгүй.", "Dividing by a positive does not reverse the sign.")), (f"${yq(m, s, -k)}$", "sign-lost"), (f"${yq(m, s, c)}$", "arith")],
+             f"${yq(m, s, k)}$", [(f"${yq(-m, s, k)}$", "sign-lost"), (f"${yq(m, FLIP[s], k)}$", "sign-not-flipped", ("Гишүүн шилжүүлэхэд тэнцэтгэл бишийн тэмдэг эргэхгүй.", "Moving a term across does not reverse the inequality sign.") if b == 1 else ("Эерэг тоонд хуваахад тэмдэг эргэхгүй.", "Dividing by a positive does not reverse the sign.")), (f"${yq(m, s, -k)}$", "sign-lost"), (f"${yq(m, s, c)}$", "arith")],
              ((f"$x$-тэй гишүүнийг баруун талд шилжүүлнэ: ${yq(m, s, k)}$.", f"Move the $x$ term to the right: ${yq(m, s, k)}$.") if b == 1 else (f"${b}y {s} {lin(-a, c)}$, бүх гишүүнийг {W(b, 'dat')} хуваана: ${yq(m, s, k)}$.", f"${b}y {s} {lin(-a, c)}$. Divide every term by ${b}$: ${yq(m, s, k)}$.")),
              ("Шилжүүлэхэд гишүүний тэмдэг солигдоно.", "A term changes sign when it moves across."), [on(a, b, c, 0, k), on(a, b, c, 1, m + k), chk(*q, 0, k + (-1 if s in ("<", LE) else 1))])
 
@@ -275,9 +285,9 @@ def _(q):
 def _(q):
     a, b, s = q
     e = f"{ex(a, b)} {s} 0"
-    return P(f"Алдар ${e}$ мужийн аль талыг будахаа $(0,\\ 0)$ цэгээр шалгах гэжээ. Энэ цэг тохирох уу? Яагаад?", f"To decide which side of ${e}$ to shade, Aldar wants to test $(0,\\ 0)$. Is this a suitable point? Why?",
+    return P(f"Алдар ${e}$ тэнцэтгэл бишийн хилийн шулууны аль талыг будахаа $(0,\\ 0)$ цэгээр шалгах гэжээ. Энэ цэг тохирох уу? Яагаад?", f"To decide which side of the boundary of ${e}$ to shade, Aldar wants to test $(0,\\ 0)$. Is this a suitable point? Why?",
              (f"Үгүй, $(0,\\ 0)$ хилийн шулуун дээр оршино", f"no, $(0,\\ 0)$ lies on the boundary line"), [(("Тийм, $(0,\\ 0)$ үргэлж тохирно", "yes, $(0,\\ 0)$ always works"), "boundary", ("Хил $(0,\\ 0)$ цэгийг дайрвал тал сонгож чадахгүй.", "If the boundary passes through $(0,\\ 0)$, it cannot tell the sides apart.")), (("Тийм, тооцоо нь хялбар", "yes, the calculation is easy"), "wrong-reason"), (("Үгүй, координат нь сөрөг биш", "no, its coordinates are not negative"), "wrong-reason")],
-             (f"$(0,\\ 0)$ үед зүүн тал $0$, өөрөөр хэлбэл цэг ${ex(a, b)} = 0$ шулуун дээр байна. Өөр цэг, жишээ нь $(1,\\ 0)$-г авна.", f"At $(0,\\ 0)$ the left side is $0$, so the point is on ${ex(a, b)} = 0$. Take another point, such as $(1,\\ 0)$."),
+             (f"$(0,\\ 0)$ үед зүүн тал $0$, өөрөөр хэлбэл цэг ${ex(a, b)} = 0$ шулуун дээр байна. Өөр цэг, жишээ нь $(1,\\ 0)$ цэгийг авна.", f"At $(0,\\ 0)$ the left side is $0$, so the point is on ${ex(a, b)} = 0$. Take another point, such as $(1,\\ 0)$."),
              ("Энэ цэгийг хилийн шулууны тэгшитгэлд орлуулаарай.", "Substitute the point into the equation of the boundary."), [on(a, b, 0, 0, 0), f"Ne({a}*1 + ({b})*0, 0)"])
 
 
@@ -331,7 +341,7 @@ def _(q):
     a, b, s, c = q
     x, y = Q(c, a), Q(c, b)
     t = (0, 0)
-    return P(f"Хилийн шулуун ${pt(x, 0)}$ ба ${pt(0, y)}$ цэгийг дайрна. Будсан мужийг бүхэл коэффициенттэй тэнцэтгэл бишээр бичээрэй. Зүүн тал нь $ax + by$ хэлбэртэй байна.", f"The boundary passes through ${pt(x, 0)}$ and ${pt(0, y)}$. Write the shaded region as an inequality with left side $ax + by$ and whole-number coefficients.",
+    return P(f"Хилийн шулуун ${pt(x, 0)}$ ба ${pt(0, y)}$ цэгийг дайрна. Будсан мужийг бүхэл коэффициенттэй тэнцэтгэл бишээр бичээрэй. Зүүн тал нь $ax + by$ хэлбэртэй, коэффициентууд нь $1$-ээс өөр ерөнхий хуваагчгүй байна.", f"The boundary passes through ${pt(x, 0)}$ and ${pt(0, y)}$. Write the shaded region as an inequality with left side $ax + by$ and whole-number coefficients that have no common factor other than $1$.",
              f"${iq(*q)}$", [(f"${iq(a, b, FLIP[s], c)}$", "wrong-side"), (f"${iq(a, b, SOFT[s], c)}$", "boundary"), (f"${iq(b, a, s, c)}$", "swap-coefficients"), (f"${iq(a, -b, s, c)}$", "wrong-line")],
              (f"Хоёр цэг ${ex(a, b)} = {c}$ шулууныг хангана. $(0,\\ 0)$ үед $0 {'<' if c > 0 else '>'} {c}$, муж энэ цэгийг {'агуулна' if ok(*q, *t) else 'агуулахгүй'}: ${iq(*q)}$.", f"Both points satisfy ${ex(a, b)} = {c}$. At $(0,\\ 0)$, $0 {'<' if c > 0 else '>'} {c}$, and the region {'contains' if ok(*q, *t) else 'does not contain'} this point: ${iq(*q)}$."),
              ("$(0,\\ 0)$ цэг будагдсан уу?", "Is $(0,\\ 0)$ shaded?"), [on(a, b, c, x, 0), on(a, b, c, 0, y), chk(*q, 0, 0, want=bool(ok(*q, 0, 0)))], fig=show([q]))
@@ -344,7 +354,7 @@ def _(q):
     f = lambda w, t, n: f"${w} {t} {n}$"
     return P("Зурагт ямар тэнцэтгэл бишийн шийдийг будсан бэ?", "Write the inequality that has the shaded region as its solutions.", f(v, s, c),
              [(f(v, FLIP[s], c), "wrong-side"), (f(o, s, c), "swap-xy", ("Босоо шулуун дээр $x$, хэвтээ шулуун дээр $y$ өөрчлөгдөхгүй.", "On a vertical line $x$ stays the same, on a horizontal line $y$ does.")), (f(v, SOFT[s], c), "boundary"), (f(v, s, -c), "sign-lost")],
-             (f"Хил нь ${v} = {c}$, {(DASH if s in '<>' else SOLID)[0]} шулуун. Будсан хэсэгт ${v}$ нь {W(c, 'abl')} {'их' if s in ('>', GE) else 'бага'}.", f"The boundary is the {(DASH if s in '<>' else SOLID)[1]} line ${v} = {c}$. In the shaded part ${v}$ is {'greater' if s in ('>', GE) else 'less'} than ${c}$."),
+             (f"Хил нь ${v} = {c}$, {(DASH if s in '<>' else SOLID)[0]} шулуун. Будсан хэсэгт ${v}$ нь {W(c, 'abl')} {dict(zip(('<', '>', LE, GE), ('бага', 'их', 'ихгүй', 'багагүй')))[s]}.", f"The boundary is the {(DASH if s in '<>' else SOLID)[1]} line ${v} = {c}$. In the shaded part ${v}$ is {dict(zip(('<', '>', LE, GE), ('less than', 'greater than', 'at most', 'at least')))[s]} ${c}$."),
              ("Хилийн цэгүүдийн аль координат нь ижил байна вэ?", "Which coordinate is the same all along the boundary?"), [chk(*q, *((c + (1 if s in (">", GE) else -1),) * 2)), chk(*q, *((c - (1 if s in (">", GE) else -1),) * 2), want=False)], fig=show([q]))
 
 
@@ -364,7 +374,7 @@ def _(m, s, b, x):
     up = s == "<"
     k = e - 1 if up else e + 1
     return P(f"Будсан мужид $x = {x}$ байх цэгүүдийг авч үзье. Тэдгээрийн $y$ координатын хамгийн {'их' if up else 'бага'} бүхэл утгыг олоорой.", f"Look at the points of the shaded region with $x = {x}$. What is the {'largest' if up else 'smallest'} whole number their $y$-coordinate can be?",
-             f"${k}$", [(f"${e}$", "boundary", ("Хил тасархай тул энэ цэг мужид орохгүй.", "The boundary is dashed, so this point is not in the region.")), (f"${e + 1 if up else e - 1}$", "wrong-side"), (f"${x}$", "swap-xy"), (f"${k - 1 if up else k + 1}$", "arith")],
+             f"${k}$", [(f"${e}$", "boundary", ("Хил тасархай тул энэ цэг мужид орохгүй.", "The boundary is dashed, so this point is not in the region.")), (f"${e + 1 if up else e - 1}$", "wrong-side"), (f"${x}$", "swap-xy"), (f"${k - 1 if up else k + 1}$", "arith", past(up))],
              (f"$x = {x}$ үед хил ${pt(x, e)}$ цэгийг дайрна. Хил тасархай тул $y {s} {e}$, хамгийн {'их' if up else 'бага'} бүхэл утга ${k}$.", f"At $x = {x}$ the boundary passes through ${pt(x, e)}$. It is dashed, so $y {s} {e}$ and the {'largest' if up else 'smallest'} whole number is ${k}$."),
              (f"$x = {x}$ дээр босоо шугам татаж, хилтэй огтлолцохыг хараарай.", f"Go straight up at $x = {x}$ and see where you meet the boundary."), [chk(-m, 1, s, b, x, k), chk(-m, 1, s, b, x, k + (1 if up else -1), want=False)], fig=show([(-m, 1, s, b)]))
 
@@ -393,7 +403,7 @@ def _(p, q, r):
     v = lambda e: e[0] * p[0] + e[1] * p[1]
     f = lambda e, n: (f"${iq(*e)}$, зүүн тал ${n}$", f"${iq(*e)}$, left side ${n}$")
     return P(f"${pt(*p)}$ цэг ${iq(*q)}$, ${iq(*r)}$ системийн шийд биш. Биелэхгүй байгаа тэнцэтгэл бишийг олж, зүүн талынх нь утгыг хамт бичээрэй.", f"${pt(*p)}$ is not a solution of the system ${iq(*q)}$, ${iq(*r)}$. Find the inequality that fails and write the value of its left side too.",
-             f(bad, v(bad)), [(f(good, v(good)), "one-condition", ("Энэ нь биелж байна.", "This one holds.")), (f(bad, bad[0] * p[1] + bad[1] * p[0] + (bad[0] == bad[1])), "swap-xy"), (f(good, -v(good) if v(good) else 1), "sign-lost")],
+             f(bad, v(bad)), [(f(good, v(good)), "one-condition", ("Энэ нь биелж байна.", "This one holds.")), (f(bad, bad[0] * p[1] + bad[1] * p[0] + (bad[0] == bad[1])), "arith" if bad[0] == bad[1] else "swap-xy"), (f(good, -v(good) if v(good) else 1), "sign-lost")],
              (f"${ex(*good[:2])} = {v(good)}$, ${v(good)} {good[2]} {good[3]}$ үнэн. ${ex(*bad[:2])} = {v(bad)}$, ${v(bad)} {bad[2]} {bad[3]}$ худал.", f"${ex(*good[:2])} = {v(good)}$ and ${v(good)} {good[2]} {good[3]}$ is true. ${ex(*bad[:2])} = {v(bad)}$ and ${v(bad)} {bad[2]} {bad[3]}$ is false."),
              ("Цэгийг хоёр тэнцэтгэл бишид тус тусад нь орлуулаарай.", "Substitute the point into each inequality."), [chk(*good, *p), chk(*bad, *p, want=False)])
 
@@ -461,7 +471,7 @@ def _(p, c):
     x, y = p
     k = -(-y // x)
     return P(f"${pt(x, y)}$ цэг $y \\le kx$, $x + y \\le {c}$ системийн шийд болох хамгийн бага бүхэл $k$-г олоорой.", f"Find the smallest whole number $k$ for which ${pt(x, y)}$ is a solution of the system $y \\le kx$, $x + y \\le {c}$.",
-             f"$k = {k}$", [(f"$k = {k - 1}$", "boundary", (f"Шалгаарай: ${y} \\le {k-1} \\cdot {x}$ худал.", f"Check: ${y} \\le {k-1} \\cdot {x}$ is false.")), (f"$k = {k + 1}$", "arith", ("Үүнээс бага утга тохирно.", "A smaller value works.")), (f"$k = {c - x}$", "one-condition"), (f"$k = {x + y}$", "wrong-reason")],
+             f"$k = {k}$", [(f"$k = {k - 1}$", "boundary", (f"Шалгаарай: ${y} \\le {k-1} \\cdot {x}$ худал.", f"Check: ${y} \\le {k-1} \\cdot {x}$ is false.")), (f"$k = {k + 1}$", "arith", ("Үүнээс бага утга тохирно.", "A smaller value works.")), (f"$k = {c - x}$", "arith", ("Үүнээс бага утга тохирно.", "A smaller value works.")), (f"$k = {x + y}$", "wrong-reason")],
              (f"${x} + {y} = {x+y} \\le {c}$ үнэн. ${y} \\le {x}k$ буюу $k \\ge {F(y, x)}$, хамгийн бага бүхэл утга ${k}$.", f"${x} + {y} = {x+y} \\le {c}$ is true. ${y} \\le {x}k$ means $k \\ge {F(y, x)}$, so the smallest whole number is ${k}$."),
              ("Цэгийг эхний тэнцэтгэл бишид орлуулаарай.", "Substitute the point into the first inequality."), [f"{y} <= {k}*{x}", f"Not({y} <= {k-1}*{x})", f"{x} + {y} <= {c}"])
 
@@ -472,7 +482,7 @@ def _(q, i):
     why = [("$x \\ge 5$ бол $x \\ge 2$ өөрөө биелнэ.", "If $x \\ge 5$, then $x \\ge 2$ holds by itself."), ("$y \\le x + 1$ бол $y \\le x + 4$ өөрөө биелнэ.", "If $y \\le x + 1$, then $y \\le x + 4$ holds by itself."), ("$x \\ge 0$, $y \\ge 0$ бол нийлбэр нь сөрөг биш тул $-3$-аас их.", "If $x \\ge 0$ and $y \\ge 0$, the sum is not negative, so it is above $-3$.")][{0: 0, 2: 1, 1: 2}[i]]
     ck = {0: ["5 >= 2"], 2: ["4 >= 1"], 1: ["0 + 0 >= -3"]}[i]
     return P(f"${q[0]}$, ${q[1]}$, ${q[2]}$ системээс нэг тэнцэтгэл бишийг хасахад шийдийн муж өөрчлөгдөхгүй. Аль нь вэ?", f"In the system ${q[0]}$, ${q[1]}$, ${q[2]}$ one inequality can be removed without changing the solution region. Which one?",
-             f"${q[i]}$", [(f"${q[o[0]]}$", "wrong-reason", ("Үүнийг хасвал шинэ цэгүүд нэмэгдэнэ.", "Without it, new points come in.")), (f"${q[o[1]]}$", "wrong-reason", ("Үүнийг хасвал шинэ цэгүүд нэмэгдэнэ.", "Without it, new points come in.")), (("аль нь ч биш", "none of them"), "wrong-reason", ("Нэг нөхцөл нь нөгөөдөөсөө шууд гарна.", "One of them follows from the others."))],
+             f"${q[i]}$", [(f"${q[o[0]]}$", "wrong-reason", ("Үүнийг хасвал шинэ цэгүүд нэмэгдэнэ.", "Without it, new points come in.")), (f"${q[o[1]]}$", "wrong-reason", ("Үүнийг хасвал шинэ цэгүүд нэмэгдэнэ.", "Without it, new points come in.")), (("аль нь ч биш", "none of them"), "wrong-reason", ("Нэг нөхцөл нь нөгөөгөөс шууд гарна.", "One of them follows from the others."))],
              why, ("Нэг нөхцөл биелэхэд аль нөхцөл өөрөө биелэх вэ?", "Which condition holds automatically when the others do?"), ck)
 
 
@@ -539,13 +549,13 @@ def _(a, b, c):
 def _(i, a, b, c):
     s = [("$x$ том талх, $y$ бялуунд {c} аяга гурил хүрэх нөхцөл", "The condition for {c} cups of flour to be enough for $x$ big loaves and $y$ cakes is", "Нэг бялуунд ${b}$ аяга гурил орно", "one cake takes ${b}$ cups of flour", ["Нийт ${b}$ бялуу хийнэ", "Нэг талханд ${b}$ аяга гурил орно", "Дор хаяж ${b}$ аяга гурил үлдэнэ"], ["${b}$ cakes are baked in all", "one loaf takes ${b}$ cups of flour", "at least ${b}$ cups of flour is left"]),
          ("Лифт $x$ том хайрцаг, $y$ жижиг хайрцгийг даах нөхцөл (кг)", "The condition for a lift to carry $x$ big and $y$ small boxes (in kg) is", "Нэг жижиг хайрцаг ${b}$ кг жинтэй", "one small box weighs ${b}$ kg", ["Лифтэд ${b}$ жижиг хайрцаг бий", "Нэг том хайрцаг ${b}$ кг жинтэй", "Лифт ${b}$ кг хүртэл даана"], ["there are ${b}$ small boxes in the lift", "one big box weighs ${b}$ kg", "the lift carries up to ${b}$ kg"]),
-         ("Зогсоолд $x$ автобус, $y$ машин багтах нөхцөл (эгнээний урт, метрээр)", "The condition for $x$ buses and $y$ cars to fit in a parking row (length in metres) is", "Нэг машинд ${b}$ м зай ноогдоно", "one car takes ${b}$ m", ["Зогсоолд ${b}$ машин бий", "Нэг автобусанд ${b}$ м зай ноогдоно", "Эгнээ ${b}$ м урт"], ["there are ${b}$ cars in the row", "one bus takes ${b}$ m", "the row is ${b}$ m long"])][i]
+         ("Зогсоолд $x$ микробус, $y$ машин багтах нөхцөл (эгнээний урт, метрээр)", "The condition for $x$ minibuses and $y$ cars to fit in a parking row (length in metres) is", "Нэг машинд ${b}$ м зай ноогдоно", "one car takes ${b}$ m", ["Зогсоолд ${b}$ машин бий", "Нэг микробусад ${b}$ м зай ноогдоно", "Эгнээ ${b}$ м урт"], ["there are ${b}$ cars in the row", "one minibus takes ${b}$ m", "the row is ${b}$ m long"])][i]
     r = lambda t: t.replace("{b}", str(b)).replace("{c}", f"${c}$")
     head = (r(s[0]), r(s[1]))
     if i:
         head = (head[0], head[1])
     return P(f"{head[0]}: ${a}x + {b}y \\le {c}$. Энд ${b}$ гэсэн тоо юуг илэрхийлэх вэ?", f"{head[1]} ${a}x + {b}y \\le {c}$. What does the number ${b}$ mean?",
-             (r(s[2]), r(s[3])), [((r(m), r(e)), t) for m, e, t in zip(s[4], s[5], ["wrong-reason", "swap-coefficients", "wrong-reason"])],
+             (r(s[2]), r(s[3])), [((r(m), r(e)), t, *([("Коэффициент нь нэг бүрд ноогдох хэмжээг заана.", "The coefficient gives the amount for one item.")] if t == "wrong-reason" else [])) for m, e, t in zip(s[4], s[5], ["wrong-reason", "swap-coefficients", "wrong-reason"])],
              (f"$y$ нэгээр нэмэгдэхэд зүүн тал ${b}$ нэгжээр өснө, иймд ${b}$ нь $y$-ээр тоолсон нэг зүйлд ноогдох хэмжээ.", f"When $y$ goes up by one, the left side goes up by ${b}$, so ${b}$ is the amount for one of the things counted by $y$."),
              (f"${b}$-ийг аль хувьсагч үржүүлж байна вэ?".replace(f"${b}$-ийг", W(b, "acc")), f"Which variable is multiplied by ${b}$?"), [f"Eq(({a}*2 + {b}*4) - ({a}*2 + {b}*3), {b})"])
 
@@ -555,7 +565,7 @@ def _(a, b, c, x):
     r = c - a * x
     y = r // b
     return P(f"Ачааны машин хамгийн ихдээ ${c}$ кг даана: ${a}x + {b}y \\le {c}$. ${a}$ кг-ын ${x}$ хайрцгийг аль хэдийн ачсан. ${b}$ кг-ын хайрцгаас хамгийн олондоо хэдийг нэмж ачиж болох вэ?", f"A van carries at most ${c}$ kg: ${a}x + {b}y \\le {c}$. ${x}$ boxes of ${a}$ kg are already loaded. At most how many boxes of ${b}$ kg can be added?",
-             (f"${y}$ хайрцаг", f"${y}$ boxes"), [((f"${y + 1}$ хайрцаг", f"${y + 1}$ boxes"), "boundary", ("Энэ нь даацаас хэтэрнэ.", "That is over the limit.")), ((f"${c // b}$ хайрцаг", f"${c // b}$ boxes"), "partial-answer", ("Аль хэдийн ачсан хайрцгийг тооцоогүй.", "The boxes already loaded were left out.")), ((f"${y - 1}$ хайрцаг", f"${y - 1}$ boxes"), "arith"), ((f"${r}$ хайрцаг", f"${r}$ boxes"), "partial-answer", ("Энэ нь үлдсэн даац (кг).", "That is the weight still allowed (kg)."))],
+             (f"${y}$ хайрцаг", f"${y}$ boxes"), [((f"${y + 1}$ хайрцаг", f"${y + 1}$ boxes"), "boundary", ("Энэ нь даацаас хэтэрнэ.", "That is over the limit.")), ((f"${c // b}$ хайрцаг", f"${c // b}$ boxes"), "partial-answer", ("Аль хэдийн ачсан хайрцгийг тооцоогүй.", "The boxes already loaded were left out.")), ((f"${y - 1}$ хайрцаг", f"${y - 1}$ boxes"), "arith", past(True)), ((f"${r}$ хайрцаг", f"${r}$ boxes"), "partial-answer", ("Энэ нь үлдсэн даац (кг).", "That is the weight still allowed (kg)."))],
              (f"${a} \\cdot {x} = {a*x}$ кг ачсан, ${c} - {a*x} = {r}$ кг үлдсэн. ${b}y \\le {r}$, $y$-ийн хамгийн их бүхэл утга ${y}$.", f"${a} \\cdot {x} = {a*x}$ kg is loaded and ${c} - {a*x} = {r}$ kg is left. ${b}y \\le {r}$, and the largest whole $y$ is ${y}$."),
              ("Хэдэн кг даац үлдсэн бэ?", "How many kg are still allowed?"), [chk(a, b, LE, c, x, y), chk(a, b, LE, c, x, y + 1, want=False)])
 
@@ -592,7 +602,7 @@ def _(a, b, c):
 def _(p, q):
     x, y = cross(p, q)
     return P(f"Мужийн нэг орой ${ex(*p[:2])} = {p[2]}$ ба ${ex(*q[:2])} = {q[2]}$ шулууны огтлолцол дээр байна. Энэ оройг олоорой.", f"One corner of a region is where the lines ${ex(*p[:2])} = {p[2]}$ and ${ex(*q[:2])} = {q[2]}$ meet. Find this corner.",
-             f"${pt(x, y)}$", [(f"${pt(y, x)}$", "swap-xy"), (f"${pt(Q(p[2], p[0]), 0)}$", "partial-answer", ("Энэ цэг зөвхөн нэг шулуун дээр оршино.", "This point is on one line only.")), (f"${pt(x + 1, y - 1)}$", "arith"), (f"${pt(0, p[2])}$", "partial-answer")],
+             f"${pt(x, y)}$", [(f"${pt(y, x)}$", "swap-xy"), (f"${pt(Q(p[2], p[0]), 0)}$", "partial-answer", ("Энэ цэг зөвхөн нэг шулуун дээр оршино.", "This point is on one line only.")), (f"${pt(x + 1, y - 1)}$", "arith"), (f"${pt(0, p[2])}$", "partial-answer", ("Энэ цэг зөвхөн нэг шулуун дээр оршино.", "This point is on one line only.") if p[1] == 1 else ("Энэ цэг аль ч шулуун дээр оршихгүй.", "This point is on neither line."))],
              (f"Системийг бодвол $x = {x}$, $y = {y}$. Шалгалт: ${p[0]*x} + {p[1]*y} = {p[2]}$, ${q[0]*x} + {q[1]*y} = {q[2]}$.", f"Solving the system gives $x = {x}$, $y = {y}$. Check: ${p[0]*x} + {p[1]*y} = {p[2]}$ and ${q[0]*x} + {q[1]*y} = {q[2]}$."),
              ("Нэг хувьсагчийг илэрхийлж нөгөө тэгшитгэлд орлуулаарай.", "Express one variable and substitute."), [on(*p, x, y), on(*q, x, y)])
 
@@ -644,7 +654,7 @@ def _(q, i, e):
     O = [("Хязгаартай", "bounded"), ("Хязгааргүй", "unbounded")]
     s = ", ".join(f"${t}$" for t in q)
     far = (100, 200) if len(q) == 2 else (100, 2)
-    why = [("Муж гурвалжин: $x$ нь $0$-ээс $2$, $y$ нь $0$-ээс $6$ хүртэл л байна.", "The region is a triangle: $x$ runs only from $0$ to $2$ and $y$ from $0$ to $6$."), (f"$x$ хэдэн ч их байж болно. Жишээ нь ${pt(*far)}$ цэг бүх нөхцөлийг хангана.", f"$x$ can be as large as we like. For example ${pt(*far)}$ satisfies every condition.")][i]
+    why = [("Муж гурвалжин: $x$ нь $0$-ээс $2$, $y$ нь $0$-ээс $6$ хүртэл л байна.", "The region is a triangle: $x$ runs only from $0$ to $2$ and $y$ from $0$ to $6$."), (f"$x$ хэчнээн ч их байж болно. Жишээ нь ${pt(*far)}$ цэг бүх нөхцөлийг хангана.", f"$x$ can be as large as we like. For example ${pt(*far)}$ satisfies every condition.")][i]
     ck = [chk(*t, *far) for t in e] if i else ["Eq(3*2 + 0, 6)", "3*Rational(21,10) + 0 > 6", "3*0 + 7 > 6"]
     return P(f"{s} системийн шийдийн муж хязгаартай дүрс үү, эсвэл хязгааргүй үргэлжлэх үү?", f"Is the solution region of {s} bounded, or does it go on for ever?",
              O[i], [(O[1 - i], "wrong-reason", ("Маш том $x$ аваад туршаарай.", "Try a very large $x$.")), (("Хоосон", "empty"), "one-condition", ("Бүх нөхцөлийг хангах цэг байгаа.", "There are points that satisfy everything.")), (("Ганц цэг", "a single point"), "wrong-reason", ("Нөхцөлийг хангах цэг олон бий.", "Many points satisfy the conditions."))],
@@ -656,10 +666,10 @@ def _(p):
     a, b, c = p
     x, y = Q(c, a), Q(c, b)
     f = lambda q, u, v, w: f"$x {u} 0,\\ y {v} 0,\\ {iq(q[0], q[1], w, c)}$"
-    return P("Будсан гурвалжны талууд мужид багтана. Гурвалжныг бүхэл коэффициенттэй гурван тэнцэтгэл бишийн системээр бичээрэй.", "Write the shaded triangle, boundary included, as a system of three inequalities with whole-number coefficients.",
+    return P("Будсан гурвалжны талууд мужид багтана. Гурвалжныг бүхэл коэффициенттэй гурван тэнцэтгэл бишийн системээр бичээрэй. Коэффициентууд нь $1$-ээс өөр ерөнхий хуваагчгүй байна.", "Write the shaded triangle, boundary included, as a system of three inequalities with whole-number coefficients. The coefficients have no common factor other than $1$.",
              f(p, GE, GE, LE), [(f((b, a), GE, GE, LE), "swap-coefficients"), (f(p, GE, GE, GE), "wrong-side"), (f(p, LE, LE, LE), "wrong-side", ("Гурвалжинд $x$, $y$ сөрөг биш байна.", "In the triangle $x$ and $y$ are not negative.")), (f"${iq(a, b, LE, c)}$", "one-condition")],
              (f"Налуу хил ${pt(x, 0)}$, ${pt(0, y)}$ цэгийг дайрна: ${ex(a, b)} = {c}$. $(1,\\ 1)$ цэг мужид оршино: ${a+b} \\le {c}$.", f"The sloping side passes through ${pt(x, 0)}$ and ${pt(0, y)}$: ${ex(a, b)} = {c}$. The point $(1,\\ 1)$ is inside: ${a+b} \\le {c}$."),
-             ("Гурвалжны хоёр тал тэнхлэгүүд дээр байна. Гурав дахь талын тэгшитгэлийг ол.", "Two sides are on the axes. Find the equation of the third."), [on(a, b, c, x, 0), on(a, b, c, 0, y), chk(a, b, LE, c, 1, 1)], fig=show([(1, 0, GE, 0), (0, 1, GE, 0), (a, b, LE, c)], x=(-2, 9), y=(-2, 9)))
+             ("Гурвалжны хоёр тал тэнхлэгүүд дээр байна. Гурав дахь талын тэгшитгэлийг олоорой.", "Two sides are on the axes. Find the equation of the third."), [on(a, b, c, x, 0), on(a, b, c, 0, y), chk(a, b, LE, c, 1, 1)], fig=show([(1, 0, GE, 0), (0, 1, GE, 0), (a, b, LE, c)], x=(-2, 9), y=(-2, 9)))
 
 
 # ---------------------------------------------------------------- G
@@ -726,7 +736,7 @@ def _(p, q, cf):
     e = table(["", "Shelf", "Box", "Total"], rows("Boards", "Hours", "Profit, tugriks"))
     return P(f"Цех $x$ тавиур, $y$ хайрцаг хийнэ. Хүснэгтэд нэг бүрд орох банз, цаг, олох ашиг, мөн байгаа нөөцийг өгчээ.{t}Хамгийн их ашигтай төлөвлөгөө ба ашгийг олоорой.",
              f"A workshop makes $x$ shelves and $y$ boxes. The table shows the boards, hours and profit for each one, and what is available.{e}Find the plan with the largest profit, and the profit.",
-             f(x, y, m), [(f(*v[1], s[1]), "not-best"), (f(*v[3], s[3]), "not-best"), (f(y, x, cf[0] * y + cf[1] * x) if x != y else f(x + 1, y, m + cf[0]), "swap-xy", ("Энэ төлөвлөгөө нөөцөөс хэтэрнэ, эсвэл ашиг нь бага.", "This plan needs too much or earns less.")), (f(v[1][0], v[3][1], cf[0] * v[1][0] + cf[1] * v[3][1]), "fake-corner")],
+             f(x, y, m), [(f(*v[1], s[1]), "not-best"), (f(*v[3], s[3]), "not-best"), (f(y, x, cf[0] * y + cf[1] * x) if x != y else f(x + 1, y, m + cf[0]), "swap-xy", ("Энэ төлөвлөгөөнд банз хүрэхгүй.", "There are not enough boards for this plan.")), (f(v[1][0], v[3][1], cf[0] * v[1][0] + cf[1] * v[3][1]), "fake-corner")],
              (f"${iq(*p[:2], LE, p[2])}$, ${iq(*q[:2], LE, q[2])}$. Оройнууд {pts(v)}, ашиг ${',\\ '.join(big(k) for k in s)}$.", f"${iq(*p[:2], LE, p[2])}$, ${iq(*q[:2], LE, q[2])}$. The corners are {pts(v)} with profits ${',\\ '.join(big(k) for k in s)}$."),
              ("Банз, цаг тус бүрд нэг тэнцэтгэл биш бичээд оройнуудыг олоорой.", "Write one inequality for boards and one for hours, then find the corners."), [on(*p, x, y), on(*q, x, y), f"Eq(Max({', '.join(f'{cf[0]}*{a} + {cf[1]}*{b}' for a, b in v)}), {m})"])
 
@@ -877,7 +887,7 @@ def _(a, b, s):
     k = int(Q(k2) ** Q(1, 2))
     assert k * k == k2
     return P(f"$x \\ge 0$, $y \\ge 0$, ${ex(a, b)} \\le k$ гурвалжны талбай ${s}$. $k$-г олоорой.", f"The triangle $x \\ge 0$, $y \\ge 0$, ${ex(a, b)} \\le k$ has area ${s}$. Find $k$.",
-             f"$k = {k}$", [(f"$k = {s}$", "partial-answer"), (f"$k = {k2}$", "partial-answer", ("Энэ нь $k^2$.", "That is $k^2$.")), (f"$k = {2*s}$", "wrong-reason"), (f"$k = {k + 2}$", "arith")],
+             f"$k = {k}$", [(f"$k = {s}$", "partial-answer", ("Энэ нь өгсөн талбай, $k$ биш.", "That is the given area, not $k$.")), (f"$k = {k2}$", "partial-answer", ("Энэ нь $k^2$.", "That is $k^2$.")), (f"$k = {2*s}$", "wrong-reason", ("Талбай нь катетуудын үржвэрийн хагас.", "The area is half the product of the legs.")), (f"$k = {k + 2}$", "arith")],
              (f"Катетууд ${F('k', a) if a > 1 else 'k'}$ ба ${F('k', b) if b > 1 else 'k'}$. ${F('k^2', 2*a*b)} = {s}$, $k^2 = {k2}$, $k = {k}$.", f"The legs are ${F('k', a) if a > 1 else 'k'}$ and ${F('k', b) if b > 1 else 'k'}$. ${F('k^2', 2*a*b)} = {s}$, $k^2 = {k2}$, so $k = {k}$."),
              ("Катетуудыг $k$-ээр илэрхийлээрэй.", "Write the legs in terms of $k$."), [f"Eq(Rational({k},{a})*Rational({k},{b})/2, {s})"])
 

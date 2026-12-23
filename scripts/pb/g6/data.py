@@ -12,7 +12,7 @@ sees what an outlier changes, and says which measure fits the story.
 """
 from itertools import combinations_with_replacement
 
-from bank_kit import WHY, P, Part, big, plane, rat, table
+from bank_kit import WHY, P, Part, W, big, plane, rat, table
 from sympy import Rational as Q
 
 UNIT, PREFIX = "data-and-statistics", "g6-ds"
@@ -117,6 +117,11 @@ def both(a, b):
     return (f"${n_(a)}$ ба ${n_(b)}$", f"${n_(a)}$ and ${n_(b)}$")
 
 
+def nth(k):
+    """A position read aloud: 11 дэх, 13 дахь."""
+    return f"${k}$ " + ("дэх" if k % 10 in (1, 4, 9) else "дахь")
+
+
 PU = ("Сурагчийн тоо", "Pupils")
 
 
@@ -161,17 +166,17 @@ def _(i):
     s = lambda l: " ".join(f"${j + 1})$ {q[l]}" for j, q in enumerate(qs))
     o = lambda a, b: f"${a}$, ${b}$"
     no = [j for j in (1, 2, 3, 4) if j not in k]
-    one = ("Энэ асуултад ганц хариулт бий.", "That question has only one answer.")
+    one = lambda j: (f"${j}$ дугаартай асуултад ганц хариулт бий.", f"Question ${j}$ has only one answer.")
     return P("Дөрвөн асуултын хоёр нь статистик асуулт. Тэдгээрийн дугаарыг бичээрэй. " + s(0), "Two of these four questions are statistical. Write their numbers. " + s(1), o(*k),
-             [(o(*sorted((k[0], no[0]))), "wrong-choice", one), (o(*sorted((k[1], no[1]))), "wrong-choice", one), (o(*no), "wrong-choice", ("Эдгээр асуултад тус бүр ганц хариулт бий.", "Each of those has only one answer."))],
-             (f"${k[0]}$ ба ${k[1]}$ дэх асуултад хүн бүр, зүйл бүр өөр хариулт өгч болно. Нөгөө хоёр нь ганц хариулттай.", f"The answers to questions ${k[0]}$ and ${k[1]}$ differ from one to the next. The other two have a single answer."), ("Нэг хариултаар шийдэгдэх асуултыг хасаарай.", "Leave out the questions that one answer settles."), None)
+             [(o(*sorted((k[0], no[0]))), "wrong-choice", one(no[0])), (o(*sorted((k[1], no[1]))), "wrong-choice", one(no[1])), (o(*no), "wrong-choice", ("Эдгээр асуултад тус бүр ганц хариулт бий.", "Each of those has only one answer."))],
+             (f"${k[0]}$ ба ${k[1]}$ дугаартай асуултад хүн бүр, зүйл бүр өөр хариулт өгч болно. Нөгөө хоёр нь ганц хариулттай.", f"The answers to questions ${k[0]}$ and ${k[1]}$ differ from one to the next. The other two have a single answer."), ("Нэг хариултаар шийдэгдэх асуултыг хасаарай.", "Leave out the questions that one answer settles."), None)
 
 
 @A.kind("explain", 2, [(0,), (1,), (2,)])
 def _(i):
     h, rows, k = pick(i,
         ([("Тоглогч", "Player"), ("Өмсгөлийн дугаар", "Shirt number"), ("Нас", "Age"), ("Гоол", "Goals")], [("Бат", "Bat", 7, 12, 3), ("Тулга", "Tulga", 10, 13, 5), ("Анар", "Anar", 23, 11, 1)], 0),
-        ([("Сурагч", "Pupil"), ("Явах минут", "Minutes"), ("Автобусны дугаар", "Bus number"), ("Нас", "Age")], [("Номин", "Nomin", 15, 4, 12), ("Сувд", "Suvd", 20, 27, 11), ("Хүслэн", "Khuslen", 10, 43, 12)], 1),
+        ([("Сурагч", "Pupil"), ("Замын хугацаа, мин", "Travel time, min"), ("Автобусны дугаар", "Bus number"), ("Нас", "Age")], [("Номин", "Nomin", 15, 4, 12), ("Сувд", "Suvd", 20, 27, 11), ("Хүслэн", "Khuslen", 10, 43, 12)], 1),
         ([("Хүүхэд", "Child"), ("Өндөр, см", "Height, cm"), ("Ном", "Books"), ("Өрөөний дугаар", "Room number")], [("Төгөлдөр", "Tuguldur", 148, 4, 12), ("Энэрэл", "Enerel", 152, 6, 31), ("Мөнх", "Munkh", 144, 2, 25)], 2))
     t = lambda l: table([x[l] for x in h], [[r[l], *[f"${v}$" for v in r[2:]]] for r in rows])
     low = lambda j: (h[j + 1][0].split(",")[0].lower(), h[j + 1][1].split(",")[0].lower())
@@ -183,7 +188,7 @@ def _(i):
 
 @A.kind("figure", 1, [((9, 5, 7, 4), 0, 3, 0), ((6, 10, 3, 8), 1, 2, 1), ((4, 7, 12, 5), 2, 0, 2)])
 def _(v, a, b, i):
-    L = pick(i, [("Өвөл", "Winter"), ("Хавар", "Spring"), ("Зун", "Summer"), ("Намар", "Autumn")], [("Сагс", "Basketball"), ("Бөх", "Wrestling"), ("Шатар", "Chess"), ("Бүжиг", "Dance")], [("Алим", "Apple"), ("Банан", "Banana"), ("Тарвас", "Melon"), ("Усан үзэм", "Grapes")])
+    L = pick(i, [("Өвөл", "Winter"), ("Хавар", "Spring"), ("Зун", "Summer"), ("Намар", "Autumn")], [("Сагс", "Basketball"), ("Бөх", "Wrestling"), ("Шатар", "Chess"), ("Бүжиг", "Dance")], [("Алим", "Apple"), ("Банан", "Banana"), ("Тарвас", "Watermelon"), ("Усан үзэм", "Grapes")])
     d = v[a] - v[b]
     what = pick(i, ("дуртай улирлыг", "favourite season"), ("дуртай хичээллэх зүйлийг", "favourite activity"), ("дуртай жимсийг", "favourite fruit"))
     return P(f"Диаграммд сурагчдын {what[0]} үзүүлэв. {L[a][0]} гэж хариулсан сурагч {L[b][0].lower()} гэж хариулснаас хэдээр олон бэ?", f"The chart shows the {what[1]} of some pupils. How many more pupils answered “{L[a][1].lower()}” than “{L[b][1].lower()}”?", m(d),
@@ -343,7 +348,7 @@ def _(n):
 @C.kind("stripped-drill", 1, [((4, 0, 3, 5, 0, 6), 0), ((2, 7, 0, 1, 5), 1), ((0, 8, 0, 3, 9, 0, 1), 2)])
 def _(xs, i):
     n = len(xs)
-    st = pick(i, ("Тоглогч тоглолтууддаа {} гоол оруулжээ.", "A player scored {} goals in his games."), ("Дэлгүүр өдөр бүр {} дугуй зарав.", "A shop sold {} bicycles on some days."), ("Автобус зогсоолуудаас {} хүн авав.", "A bus picked up {} people at its stops."))
+    st = pick(i, ("Тоглогч тоглолтууддаа {} гоол оруулжээ.", "A player scored {} goals in his games."), ("Дэлгүүр хэд хэдэн өдөр {} дугуй зарав.", "A shop sold {} bicycles on some days."), ("Автобус зогсоолуудаас {} хүн авав.", "A bus picked up {} people at its stops."))
     z = xs.count(0)
     return P(st[0].format(lst(xs)) + " Дунджийг олохын тулд нийлбэрийг хэдэд хуваах вэ? Дунджийг бодох шаардлагагүй.", st[1].format(lst(xs)) + " To find the mean, by what number do you divide the total? Do not work out the mean.", m(n),
              ws((n - z, "zero-skipped"), (sum(xs), "wrong-choice", ("Энэ нь нийлбэр. Хуваагч нь утгын тоо.", "That is the total. The divisor is the number of values.")), (max(xs), "biggest"), (n - 1, "divided-wrong"), (n + 1, "divided-wrong")),
@@ -355,7 +360,7 @@ def _(xs, a, b, i):
     v = sum(a <= x < b for x in xs)
     st = pick(i, ("Сурагчид сургуульдаа ирэхэд зарцуулсан минут", "Minutes that some pupils take to get to school"), ("Сурагчдын жин килограммаар", "Weights of some pupils in kilograms"), ("Нэг хичээлд гар өргөсөн тоо", "Numbers of raised hands in some lessons"))
     return P(f"{st[0]}: {lst(xs)}. Гистограммын ${a}$-${b}$ интервалд хэдэн утга орох вэ? {EDGE[0]}", f"{st[1]}: {lst(xs)}. How many values fall in the interval ${a}$-${b}$ of a histogram? {EDGE[1]}", m(v),
-             ws((sum(a <= x <= b for x in xs), "edge-value", (f"${b}$ дараагийн интервалд орно.", f"${b}$ belongs to the next interval.")), (sum(a < x < b for x in xs), "edge-value", (f"${a}$ энэ интервалд орно.", f"${a}$ belongs to this interval.")), (sum(bool(x >= b) for x in xs), "wrong-bar"), (sum(a < x <= b for x in xs), "edge-value"), (v + 1, "arith"), (len(xs), "wrong-choice", ("Энэ нь бүх утгын тоо.", "That is the number of all the values."))),
+             ws((sum(a <= x <= b for x in xs), "edge-value", (f"${b}$ дараагийн интервалд орно.", f"${b}$ belongs to the next interval.")), (sum(a < x < b for x in xs), "edge-value", (f"${a}$ энэ интервалд орно.", f"${a}$ belongs to this interval.")), (sum(bool(x >= b) for x in xs), "wrong-bar", ("Өөр интервалын утгыг тоолжээ.", "Values of a different interval were counted.")), (sum(a < x <= b for x in xs), "edge-value"), (v + 1, "arith"), (len(xs), "wrong-choice", ("Энэ нь бүх утгын тоо.", "That is the number of all the values."))),
              (f"Эдгээр нь {lst(sorted(x for x in xs if a <= x < b))}, нийт ${v}$.", f"They are {lst(sorted(x for x in xs if a <= x < b))}, ${v}$ in all."), (f"${a}$ орно, ${b}$ орохгүй.", f"${a}$ is in, ${b}$ is not."),
              [eq("+".join(f"Piecewise((1, ({x} >= {a}) & ({x} < {b})), (0, True))" for x in xs), v)])
 
@@ -399,7 +404,7 @@ def _(v, i):
 def _(xs, i):
     n, a = len(xs), mean(xs)
     st = pick(i, (f"Энхжин таван өдөр {lst(xs)} минут гүйв. Өдөрт дунджаар хэдэн минут гүйсэн бэ?", f"Enkhjin ran for {lst(xs)} minutes on five days. What is the mean number of minutes a day?"), (f"Дөрвөн ангид {lst(xs)} ном байна. Нэг ангид дунджаар хэдэн ном байна вэ?", f"Four classrooms have {lst(xs)} books. What is the mean number of books in a classroom?"), (f"Дэлгэр зургаан удаа загасчлахдаа {lst(xs)} загас барьжээ. Нэг удаад дунджаар хэдэн загас барьсан бэ?", f"Delger went fishing six times and caught {lst(xs)} fish. What is the mean number of fish a trip?"))
-    return P(*st, m(a), ws((sum(xs), "not-divided"), (xs[n // 2], "median-for-mean", ("Энэ нь жагсаалтын голд бичигдсэн тоо.", "That is the number written in the middle.")), (med(xs), "median-for-mean"), (Q(sum(xs), n - 1), "divided-wrong"), (max(xs) - min(xs), "range-instead"), (a + 1, "arith")),
+    return P(*st, m(a), ws((sum(xs), "not-divided"), (xs[n // 2], "median-for-mean", ("Энэ нь жагсаалтын голд бичигдсэн тоо.", "That is the number written in the middle.") if n % 2 else ("Энэ нь жагсаалтын зөвхөн нэг тоо. Бүгдийг нэмээд, хэдэн тоо байгаад нь хуваана.", "That is only one number from the list. Add them all and divide by how many there are.")), (med(xs), "median-for-mean"), (Q(sum(xs), n - 1), "divided-wrong"), (max(xs) - min(xs), "range-instead"), (a + 1, "arith")),
              (f"${plus(xs)} = {sum(xs)}$, ${sum(xs)} \\div {n} = {n_(a)}$.",) * 2, ("Бүгдийг нэмээд, хэдэн тоо байгаад нь хуваана.", "Add them all and divide by how many there are."), [eq(f"{add(xs)}/{n}", a)])
 
 
@@ -412,7 +417,7 @@ def _(xs, a, i):
     mid = pick(i, "", " градус", " алим байна")
     d = pick(i, "", "$^\\circ$", "")
     return P(f"{nm[0]} ${a}$. {nm[2]} {lst(xs)}{mid if i != 1 else ''}. {nm[4]} {end}", f"{nm[1]} ${a}$. {nm[3]} {lst(xs)}. {nm[5]}", m(v),
-             ws((a, "wrong-choice", ("Дундаж нь өөрөө дутуу утга биш.", "The mean itself is not the missing value.")), (a * n, "one-step-short", ("Энэ нь бүх утгын нийлбэр.", "That is the total of all the values.")), (a * (n - 1) - sum(xs) if a * (n - 1) > sum(xs) else v + 2, "divided-wrong"), (abs(sum(xs) - a), "arith"), (v + 1, "arith")),
+             ws((a, "wrong-choice", ("Дундаж нь өөрөө дутуу утга биш.", "The mean itself is not the missing value.")), (a * n, "one-step-short", ("Энэ нь бүх утгын нийлбэр.", "That is the total of all the values.")), (a * (n - 1) - sum(xs), "divided-wrong", (f"Дунджийг {W(n - 1, 'ins')} үржүүлжээ. Нийт ${n}$ утга байгаа.", f"The mean was multiplied by ${n-1}$. There are ${n}$ values in all.")) if a * (n - 1) > sum(xs) else (v + 2, "arith"), (abs(sum(xs) - a), "arith"), (v + 1, "arith")),
              (f"Нийлбэр нь ${a} \\cdot {n} = {a*n}$ байх ёстой. ${a*n} - ({plus(xs)}) = {a*n} - {sum(xs)} = {v}$.", f"The total must be ${a} \\cdot {n} = {a*n}$. ${a*n} - ({plus(xs)}) = {a*n} - {sum(xs)} = {v}$."), ("Дунджаас нийлбэрийг эхлээд олоорой.", "Turn the mean into a total first."), [eq(f"({add(xs)} + {v})/{n}", a)])
 
 
@@ -441,7 +446,7 @@ def _(xs, i):
     n, S = len(xs), sum(xs)
     k = sum(bool(x > 0) for x in xs)
     v, w = Q(S, n), Q(S, k)
-    st = pick(i, (f"Баг таван тоглолтод {lst(xs)} гоол оруулжээ. Содон дунджийг ${S} \\div {k} = {n_(w)}$ гэж олов. Алдааг засаж, зөв дунджийг бичээрэй.", f"A team scored {lst(xs)} goals in five games. Sodon found the mean as ${S} \\div {k} = {n_(w)}$. Correct the mistake and write the right mean."), (f"Зургаан хүүхэд {lst(xs)} ном уншжээ. Содон дунджийг ${S} \\div {k} = {n_(w)}$ гэж олов. Алдааг засаж, зөв дунджийг бичээрэй.", f"Six children read {lst(xs)} books. Sodon found the mean as ${S} \\div {k} = {n_(w)}$. Correct the mistake and write the right mean."), (f"Сувд дөрвөн долоо хоногт {lst(xs)} мянган төгрөг хуримтлуулжээ. Содон дунджийг ${S} \\div {k} = {n_(w)}$ гэж олов. Алдааг засаж, зөв дунджийг бичээрэй.", f"In four weeks Suvd saved {lst(xs)} thousand tugriks. Sodon found the mean as ${S} \\div {k} = {n_(w)}$. Correct the mistake and write the right mean."))
+    st = pick(i, (f"Баг таван тоглолтод {lst(xs)} гоол оруулжээ. Содон дунджийг ${S} \\div {k} = {n_(w)}$ гэж олов. Алдааг засаж, зөв дунджийг бичээрэй.", f"A team scored {lst(xs)} goals in five games. Sodon found the mean as ${S} \\div {k} = {n_(w)}$. Correct the mistake and write the right mean."), (f"Зургаан хүүхэд {lst(xs)} ном уншжээ. Содон дунджийг ${S} \\div {k} = {n_(w)}$ гэж олов. Алдааг засаж, зөв дунджийг бичээрэй.", f"Six children read {lst(xs)} books. Sodon found the mean as ${S} \\div {k} = {n_(w)}$. Correct the mistake and write the right mean."), (f"Сувд дөрвөн долоо хоногт {lst(xs)} мянган төгрөг хуримтлуулжээ. Содон дунджийг ${S} \\div {k} = {n_(w)}$ гэж олов. Алдааг засаж, зөв дунджийг бичээрэй. Хариуг мянган төгрөгөөр бичээрэй.", f"In four weeks Suvd saved {lst(xs)} thousand tugriks. Sodon found the mean as ${S} \\div {k} = {n_(w)}$. Correct the mistake and write the right mean. Give the answer in thousand tugriks."))
     return P(*st, m(v), ws((Q(S, n + 1), "divided-wrong"), (S, "not-divided"), (v + 1, "arith"), (med(xs), "median-for-mean"), (max(xs), "biggest")),
              (f"Тэг утгыг тоолоогүй байна. Нийт ${n}$ утга: ${S} \\div {n} = {n_(v)}$.", f"The zeros were not counted. There are ${n}$ values: ${S} \\div {n} = {n_(v)}$."), ("Нийт хэдэн утга байгааг дахин тоолоорой.", "Count again how many values there are."), [eq(f"{add(xs)}/{n}", v), eq(f"{add(xs)}/{k}", w)])
 
@@ -462,7 +467,7 @@ def _(n, a, k, o):
           "-": (f"${n}$ хүүхэд дунджаар ${a}$ чихэртэй. Хүүхэд бүр ${k}$ чихрээ идэв. Одоо дундаж хэд вэ?", f"${n}$ children have a mean of ${a}$ sweets. Each child eats ${k}$ of them. What is the mean now?")}[o]
     new = {"+": n * a + n * k, "x": n * a * k, "-": n * a - n * k}[o]
     w = {"+": (a, a + n * k, Q(n * a + k, n), a - k), "x": (a, a + k, n * a * k, a * k * 2), "-": (a, n * a - n * k, a + k, a - k - 1)}[o]
-    return P(*st, m(v), ws((w[0], "wrong-choice", ("Утга бүр өөрчлөгдсөн тул дундаж ч өөрчлөгдөнө.", "Every value changes, so the mean changes too.")), *[(x, "arith") for x in w[1:]]),
+    return P(*st, m(v), ws((w[0], "wrong-choice", ("Утга бүр өөрчлөгдсөн тул дундаж ч өөрчлөгдөнө.", "Every value changes, so the mean changes too.")), *[(x, "not-divided" if x == new else "arith") for x in w[1:]]),
              (f"Нийлбэр ${n*a}$ байснаа ${new}$ болов. ${new} \\div {n} = {v}$.", f"The total goes from ${n*a}$ to ${new}$. ${new} \\div {n} = {v}$."), ("Нийлбэр хэдээр өөрчлөгдөх вэ?", "How does the total change?"), [eq({"+": f"({n}*{a} + {n}*{k})/{n}", "x": f"{n}*{a}*{k}/{n}", "-": f"({n}*{a} - {n}*{k})/{n}"}[o], v)])
 
 
@@ -502,7 +507,7 @@ def _(c, i):
     o = lambda a, b: (f"медиан ${n_(a)}$, моод ${n_(b)}$", f"median ${n_(a)}$, mode ${n_(b)}$")
     return P(f"Цэгэн диаграммд {st[0]} үзүүлэв. Медиан ба моодыг олоорой.", f"The dot plot shows {st[1]}. Find the median and the mode.", o(md, mo),
              [(o(mo, md), "wrong-choice", ("Медиан, моод хоёрыг сольжээ.", "Median and mode are swapped.")), (o(md, c[mo]), "height-for-value"), (o(med(list(c)), mo), "no-counts", ("Давтагдсан утгыг ч тоолж байж голыг олно.", "Repeated values count when you look for the middle.")), (o(md, max(c)), "biggest"), (o(md + 1, mo), "arith")],
-             (f"Нийт ${n}$ цэг, голынх нь ${n//2+1}$ дэх цэг: ${n_(md)}$. Хамгийн олон цэгтэй утга ${mo}$.", f"There are ${n}$ dots and the middle one is dot number ${n//2+1}$: ${n_(md)}$. The value with the most dots is ${mo}$."), ("Цэгүүдийг зүүнээс нь тоолж, голын цэгт хүрээрэй.", "Count the dots from the left until you reach the middle one."), [f"{sum(bool(x < md) for x in s)} <= {n//2}", f"{sum(bool(x > md) for x in s)} <= {n//2}", f"Eq(Max({', '.join(map(str, c.values()))}), {c[mo]})"], fig=dots(c, (max(min(c) - 1, 0), max(c) + 1), xl, yl))
+             (f"Нийт ${n}$ цэг, голынх нь {nth(n//2+1)} цэг: ${n_(md)}$. Хамгийн олон цэгтэй утга ${mo}$.", f"There are ${n}$ dots and the middle one is dot number ${n//2+1}$: ${n_(md)}$. The value with the most dots is ${mo}$."), ("Цэгүүдийг зүүнээс нь тоолж, голын цэгт хүрээрэй.", "Count the dots from the left until you reach the middle one."), [f"{sum(bool(x < md) for x in s)} <= {n//2}", f"{sum(bool(x > md) for x in s)} <= {n//2}", f"Eq(Max({', '.join(map(str, c.values()))}), {c[mo]})"], fig=dots(c, (max(min(c) - 1, 0), max(c) + 1), xl, yl))
 
 
 @E.kind("modelling", 2, [((35, 36, 37, 38, 39), (4, 7, 12, 9, 3), 0), ((128, 134, 140, 146, 152), (3, 8, 6, 11, 5), 1), ((18, 20, 22, 24, 26), (5, 6, 14, 10, 8), 2)])
@@ -512,7 +517,7 @@ def _(xs, fs, i):
     st = pick(i, ("Дэлгүүр өчигдөр зарсан гутлын размерыг бичжээ. Дэлгүүр нэг размерын гутлыг бусдаас олноор захиална. Аль размерыг захиалах нь зөв бэ?", "A shop wrote down the sizes of the shoes it sold yesterday. It will order more of one size than of the others. Which size should that be?", ("Размер", "Size"), ("Зарсан тоо", "Sold")), ("Оёдлын газар өнгөрсөн сард оёсон хүүхдийн дээлийн размерыг бичжээ. Нэг размерын дээлийг бусдаас олноор бэлдэнэ. Аль размерыг бэлдэх нь зөв бэ?", "A tailor wrote down the sizes of the children's deels sewn last month. More of one size will be prepared than of the others. Which size should that be?", ("Размер", "Size"), ("Оёсон тоо", "Sewn")), ("Дугуйн засварын газар сольсон дугуйн хэмжээг бичжээ. Нэг хэмжээний дугуйг бусдаас олноор нөөцөлнө. Аль хэмжээг нөөцлөх нь зөв бэ?", "A bicycle repair shop wrote down the sizes of the wheels it replaced. It will stock more of one size than of the others. Which size should that be?", ("Хэмжээ", "Size"), ("Сольсон тоо", "Replaced")))
     t = freq(st[2:], xs, fs)
     s = spread(dict(zip(xs, fs)))
-    return P(st[0] + t[0], st[1] + t[1], m(v), ws((max(fs), "height-for-value"), (max(xs), "biggest"), (xs[k - 1], "wrong-choice", ("Энэ размер арай цөөн гарсан.", "That size occurs less often.")), (xs[k + 1], "wrong-choice", ("Энэ нь арай цөөн гарсан.", "That one occurs less often."))),
+    return P(st[0] + t[0], st[1] + t[1], m(v), ws((max(fs), "height-for-value"), (max(xs), "biggest"), (xs[k - 1], "wrong-choice", (pick(i, "Энэ размер", "Энэ размер", "Энэ хэмжээ") + " арай цөөн гарсан.", "That size occurs less often.")), (xs[k + 1], "wrong-choice", ("Энэ нь арай цөөн гарсан.", "That one occurs less often."))),
              (f"${v}$ хамгийн олон буюу ${max(fs)}$ удаа гарсан. Энэ нь моод.", f"${v}$ occurs most often, ${max(fs)}$ times. It is the mode."), ("Хамгийн олон удаа гарсныг хайгаарай.", "Look for the one that occurs most often."), [f"{max(fs)} > {f}" for j, f in enumerate(fs) if j != k])
 
 
@@ -534,7 +539,7 @@ def _(a, b, v):
     L = ", ".join(f"${t}$" for t in s)
     return P(f"{L} тоонуудыг өсөх дарааллаар бичжээ. Медиан нь ${v}$ бол $x$ хэд вэ?", f"The numbers {L} are in increasing order. Their median is ${v}$. What is $x$?", m(x),
              ws((v, "wrong-choice", (f"Голд хоёр тоо байна: ${a[-1]}$ ба $x$.", f"There are two numbers in the middle: ${a[-1]}$ and $x$.")), (2 * v, "one-step-short", (f"Энэ нь $x$ ба ${a[-1]}$ хоёрын нийлбэр.", f"That is the sum of $x$ and ${a[-1]}$.")), (x + 1, "arith"), (v - a[-1], "one-step-short", ("Энэ нь медиан хүртэлх зай.", "That is the distance to the median."))),
-             (f"Голын хоёр тоо ${a[-1]}$ ба $x$. Медиан нь тэдний яг дунд тул $x = {v} + ({v} - {a[-1]}) = {x}$.", f"The two middle numbers are ${a[-1]}$ and $x$. The median is exactly halfway, so $x = {v} + ({v} - {a[-1]}) = {x}$."), ("Хэдэн тоо байна вэ? Голд нь аль нь байна вэ?", "How many numbers are there? Which ones are in the middle?"), [eq(f"Rational({a[-1]}+{x},2)", v)])
+             (f"Голын хоёр тоо ${a[-1]}$ ба $x$. Медиан нь тэдний яг дунд тул $x = {v} + ({v} - {a[-1]}) = {x}$.", f"The two middle numbers are ${a[-1]}$ and $x$. The median is exactly halfway, so $x = {v} + ({v} - {a[-1]}) = {x}$."), ("Хэдэн тоо байна вэ? Голд нь аль хоёр тоо байна вэ?", "How many numbers are there? Which ones are in the middle?"), [eq(f"Rational({a[-1]}+{x},2)", v)])
 
 
 @E.kind("reverse", 2, [((4, 6, 7, 6, 4, 9), 4, 0), ((12, 10, 15, 12, 10, 11), 10, 1), ((8, 5, 5, 3, 8, 2), 8, 2)])
@@ -586,7 +591,7 @@ def _(xs, r):
     lo, hi = min(xs), max(xs)
     a, b = hi - r, lo + r
     return P(f"{lst(xs)}, $x$ өгөгдлийн далайц ${r}$. $x$-ийн байж болох хоёр утгыг бичээрэй.", f"The range of {lst(xs)}, $x$ is ${r}$. Write the two possible values of $x$.", both(a, b),
-             [(both(lo - r, hi + r) if lo - r > 0 else both(a, hi + r), "wrong-choice", ("Хамгийн их утгаас хасаж, хамгийн бага утгад нэмнэ.", "Subtract from the greatest value and add to the least.")), (both(a + 1, b + 1), "arith"), (both(r, b), "range-instead"), (both(a, b - 1), "arith")],
+             [(both(lo - r, hi + r) if lo - r > 0 else both(a, hi + r), "wrong-choice", ("Хамгийн их утгаас хасаж, хамгийн бага утгад нэмнэ.", "Subtract from the greatest value and add to the least.")), (both(a + 1, b + 1), "arith"), (both(r, b), "range-instead", (f"${r}$ нь далайц, $x$-ийн утга биш.", f"${r}$ is the range, not a value of $x$.")), (both(a, b - 1), "arith")],
              (f"$x$ хамгийн бага бол ${hi} - {r} = {a}$, хамгийн их бол ${lo} + {r} = {b}$.", f"If $x$ is the least, it is ${hi} - {r} = {a}$. If it is the greatest, it is ${lo} + {r} = {b}$."), ("$x$ хамгийн бага эсвэл хамгийн их утга байж болно.", "$x$ can be the least or the greatest value."), [f"Eq(Max({', '.join(map(str, xs))}, {t}) - Min({', '.join(map(str, xs))}, {t}), {r})" for t in (a, b)])
 
 
@@ -715,7 +720,7 @@ def _(g, c, i):
     mid = (len(c) - 1) // 2
     return P(f"{hst(i)[0]} Нийт ${n}$ {WHO[i][0]}. Медиан аль интервалд байх вэ?", f"{hst(i)[1]} There are ${n}$ {WHO[i][1]}. In which interval is the median?", o(k),
              [(o(j), "wrong-bar", ("Багануудыг биш, утгуудыг тоолж голыг олно.", "Count the values, not the bars, to find the middle.") if j == mid else ("Баганын өндрүүдийг зүүнээс нь нэмээд дахин шалгаарай.", "Add the heights from the left and check again.")) for j in near],
-             (f"Голынх нь ${h}$ дэх утга. " + (f"Өмнөх баганад ${t}$ утга, " if t else "") + f"{o(k)} хүртэл ${t + c[k]}$ утга багтана.", f"The middle one is value number ${h}$. " + (f"The bars before hold ${t}$ values, and " if t else "") + f"up to and including {o(k)} there are ${t + c[k]}$."), (f"${n}$ утгын голынх нь хэд дэх вэ?", f"Which position is the middle of ${n}$ values?"), [f"{t} < {h}", f"{add(c[:k + 1])} >= {h}", eq(f"2*{h} - 1", n)], fig=hist(*g, c, HX[i], HY[i]))
+             (f"Голынх нь {nth(h)} утга. " + (f"Өмнөх {'багануудад' if k > 1 else 'баганад'} ${t}$ утга, " if t else "") + f"{o(k)} интервалыг оролцуулаад ${t + c[k]}$ утга багтана.", f"The middle one is value number ${h}$. " + (f"The bars before hold ${t}$ values, and " if t else "") + f"up to and including {o(k)} there are ${t + c[k]}$."), (f"${n}$ утгын голынх нь хэд дэх вэ?", f"Which position is the middle of ${n}$ values?"), [f"{t} < {h}", f"{add(c[:k + 1])} >= {h}", eq(f"2*{h} - 1", n)], fig=hist(*g, c, HX[i], HY[i]))
 
 
 # ---------------------------------------------------------------- H
@@ -731,10 +736,11 @@ def _(xs, f, g, i):
     v = b - a
     st = pick(i, ("Хүснэгтэд хоёр ангийн сурагчид хэдэн ном уншсаныг үзүүлэв. $L$ ангийн дундаж $K$ ангийнхаас хэдээр их вэ?", "The table shows how many books the pupils of two classes read. By how much is the mean of class $L$ greater than the mean of class $K$?", ("Ном", "Books")), ("Хүснэгтэд хоёр багийн тоглолт бүрд оруулсан гоолыг үзүүлэв. $L$ багийн дундаж $K$ багийнхаас хэдээр их вэ?", "The table shows how many goals two teams scored in their games. By how much is the mean of team $L$ greater than the mean of team $K$?", ("Гоол", "Goals")), ("Хүснэгтэд хоёр ангийн сурагчдын унтсан цагийг үзүүлэв. $L$ ангийн дундаж $K$ ангийнхаас хэдэн цагаар их вэ?", "The table shows how many hours the pupils of two classes slept. By how many hours is the mean of class $L$ greater than the mean of class $K$?", ("Цаг", "Hours")))
     r = pick(i, ("$K$ сурагч", "$K$ pupils", "$L$ сурагч", "$L$ pupils"), ("$K$ тоглолт", "$K$ games", "$L$ тоглолт", "$L$ games"), ("$K$ сурагч", "$K$ pupils", "$L$ сурагч", "$L$ pupils"))
+    who = pick(i, "ангийн", "багийн", "ангийн")
     t = [table([st[2][j], *[f"${x}$" for x in xs]], [[r[j], *[f"${y}$" for y in f]], [r[2 + j], *[f"${y}$" for y in g]]]) for j in (0, 1)]
     e = lambda q: " + ".join(f"{x} \\cdot {y}" for x, y in zip(xs, q))
     S, T = sum(x * y for x, y in zip(xs, f)), sum(x * y for x, y in zip(xs, g))
-    return P(st[0] + t[0], st[1] + t[1], m(v), ws((0, "no-counts"), (T - S, "not-divided"), (b, "one-step-short", ("Энэ нь зөвхөн $L$-ийн дундаж.", "That is the mean of $L$ only.")), (a, "one-step-short", ("Энэ нь зөвхөн $K$-ийн дундаж.", "That is the mean of $K$ only.")), (v + 1, "arith")),
+    return P(st[0] + t[0], st[1] + t[1], m(v), ws((0, "no-counts"), (T - S, "not-divided"), (b, "one-step-short", (f"Энэ нь зөвхөн $L$ {who} дундаж.", "That is the mean of $L$ only.")), (a, "one-step-short", (f"Энэ нь зөвхөн $K$ {who} дундаж.", "That is the mean of $K$ only.")), (v + 1, "arith")),
              (f"$K$: $({e(f)}) \\div {sum(f)} = {n_(a)}$. $L$: $({e(g)}) \\div {sum(g)} = {n_(b)}$. Зөрүү ${n_(v)}$.", f"$K$: $({e(f)}) \\div {sum(f)} = {n_(a)}$. $L$: $({e(g)}) \\div {sum(g)} = {n_(b)}$. The difference is ${n_(v)}$."), ("Мөр бүрийн нийт утгыг тоолоорой.", "Count how many values each row has."), [eq("(" + "+".join(f"{x}*{y}" for x, y in zip(xs, g)) + f")/{sum(g)} - (" + "+".join(f"{x}*{y}" for x, y in zip(xs, f)) + f")/{sum(f)}", v)])
 
 
@@ -779,7 +785,7 @@ def _(xs, i):
         ans, w = (f"Тийм, хоёулаа ${s}$", f"Yes, both are ${s}$"), [((f"Үгүй, дундаж нь ${xs[0]}$", f"No, the mean is ${xs[0]}$"), "arith"), ((f"Үгүй, медиан нь ${xs[2]}$", f"No, the median is ${xs[2]}$"), "biggest"), (("Үгүй, үргэлж өөр байдаг", "No, they always differ"), "wrong-reason")]
         why = (f"Дундаж $({plus(xs)}) \\div 3 = {s}$, медиан ч ${s}$.", f"The mean is $({plus(xs)}) \\div 3 = {s}$ and the median is ${s}$ too.")
         chk = [eq(f"{add(xs)}/3", xs[1])]
-    return P(*st, ans, w, why, ("Дунджийг бодоод, өгөгдөлтэй нь харьцуулаарай.", "Work out the mean and compare it with the data."), chk)
+    return P(*st, ans, w, why, ("Дундаж, медиан хоёрыг тус тусад нь олоод харьцуулаарай.", "Find the mean and the median separately and compare them.") if i == 2 else ("Дунджийг бодоод, өгөгдөлтэй нь харьцуулаарай.", "Work out the mean and compare it with the data."), chk)
 
 
 @H.kind("reverse", 3, [(4, 3, 4, 0), (5, 80, 82, 1), (3, 15, 17, 2)])
@@ -805,7 +811,7 @@ def _(i, xs):
     st = pick(i, (f"Таван айл {lst(xs)} хоньтой. Ердийн айл хэдэн хоньтойг дундаж, медиан хоёрын аль нь илүү сайн харуулах вэ? Шалтгааныг бичээрэй.", f"Five families have {lst(xs)} sheep. Which shows better how many sheep a typical family has, the mean or the median? Give the reason."), (f"Гэрт байгаа таван хүний нас {lst(xs)}. Тэнд байгаа ердийн хүний насыг дундаж, медиан хоёрын аль нь илүү сайн харуулах вэ? Шалтгааныг бичээрэй.", f"Five people in a ger are {lst(xs)} years old. Which shows better the age of a typical person there, the mean or the median? Give the reason."), (f"Таван тоглоом {lst(xs)} мянган төгрөгийн үнэтэй. Ердийн үнийг дундаж, медиан хоёрын аль нь илүү сайн харуулах вэ? Шалтгааныг бичээрэй.", f"Five toys cost {lst(xs)} thousand tugriks. Which shows better a typical price, the mean or the median? Give the reason."))
     a, d = mean(xs), med(xs)
     return P(*st, (f"медиан, ${xs[-1]}$ дунджийг өсгөсөн", f"the median, because ${xs[-1]}$ pulls the mean up"), [(("дундаж, бүх утгыг ашигладаг", "the mean, because it uses every value"), "wrong-choice", ("Бүх утгыг ашигладаг учраас онцгой утгад татагддаг.", "It uses every value, so the outlier pulls it up.")), (("дундаж, үргэлж хамгийн зөв", "the mean, because it is always best"), "wrong-choice", ("Онцгой утгатай үед тийм биш.", "Not when there is an outlier.")), (("аль нь ч болно, хоёулаа тэнцүү", "either one, because they are equal"), "arith", (f"Дундаж ${n_(a)}$, медиан ${n_(d)}$.", f"The mean is ${n_(a)}$ and the median is ${n_(d)}$."))],
-             (f"Дундаж ${n_(a)}$, медиан ${n_(d)}$. Тавын дөрөв нь ${n_(d)}$ орчим, дунджид ойр утга нэг ч алга.", f"The mean is ${n_(a)}$ and the median is ${n_(d)}$. Four of the five are near ${n_(d)}$ and none is near the mean."), ("Хоёуланг нь бодоод өгөгдөлтэй харьцуулаарай.", "Work out both and compare them with the data."), [eq(f"{add(xs)}/5", a), f"{xs[3]} < {n_(a)}", f"{n_(a)} < {xs[4]}"])
+             (f"Дундаж ${n_(a)}$, медиан ${n_(d)}$. Таван утгын дөрөв нь ${n_(d)}$ орчим, дунджид ойр утга нэг ч алга.", f"The mean is ${n_(a)}$ and the median is ${n_(d)}$. Four of the five are near ${n_(d)}$ and none is near the mean."), ("Хоёуланг нь бодоод өгөгдөлтэй харьцуулаарай.", "Work out both and compare them with the data."), [eq(f"{add(xs)}/5", a), f"{xs[3]} < {n_(a)}", f"{n_(a)} < {xs[4]}"])
 
 
 # ---------------------------------------------------------------- Challenge

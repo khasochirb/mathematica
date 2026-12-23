@@ -26,6 +26,11 @@ describe("a right answer, however it is typed", () => {
     ["-1,-2", "$x = -2$ or $x = -1$"],
     ["-1 ба -2", "$x = -2$ эсвэл $x = -1$"],
     ["±4", "$x = \\pm 4$"],
+    ["1 2 3 6", "$1,\\ 2,\\ 3,\\ 6$"],
+    ["0.35", "$0.35$ кг"],
+    ["0.35 кг", "$0.35$ кг"],
+    ["13.9", "$13.9$ м²"],
+    ["12", "$12$ сурагч"],
     ["4 or -4", "$x = \\pm 4$"],
     ["x>3", "$x > 3$"],
     ["3 < x", "$x > 3$"],
@@ -82,6 +87,12 @@ describe("a wrong answer", () => {
     ["y = 2x + 5", "$y = 2x - 5$"],
     ["(-8, -5)", "$[-8,\\ -5)$"],
   ])("%s for %s", (typed, right) => expect(k(typed, right)).toBe("incorrect"));
+  it("is an unfinished form listed as a mistake: lowest terms were asked for", () => {
+    expect(k("45/100", "$\\frac{9}{20}$", ["$\\frac{45}{100}$"])).toBe("incorrect");
+    expect(k("9/20", "$\\frac{9}{20}$", ["$\\frac{45}{100}$"])).toBe("correct");
+    expect(k("35", "$0.35$ кг", ["$35$ кг"])).toBe("incorrect");
+    expect(k("350", "$0.35$ кг", ["$35$ кг"])).toBe("compare"); // grams, perhaps: the student looks
+  });
   it("is recognised in words when it is a known mistake", () => {
     expect(k("composite", "Prime", ["Composite", "Neither"])).toBe("incorrect");
   });

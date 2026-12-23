@@ -2312,7 +2312,7 @@ def t_next(vid, i, eq0, line, name=None, drill=False):
             alt = sum(dens)
             assert alt % Mx != 0 or alt == Mx
             alt = alt if alt != Mx else Mx * 2
-            alt_d = (f"{W(alt, 'ins')} үржүүлбэл хуваарь бүр түүнд хуваагдахгүй тул бутархай үлдэнэ. Хуваариудын хамгийн бага "
+            alt_d = (f"{W(alt, 'ins')} үржүүлбэл бутархай үлдэнэ: энэ тоо хуваарь бүрд хуваагдахгүй. Хуваариудын хамгийн бага "
                      f"ерөнхий хуваарь {M(Mx)}.",
                      f"Not every denominator divides ${alt}$, so fractions would remain. The least common denominator is ${Mx}$.")
         _, part, _, left = clear(line, partial=True)
@@ -3216,13 +3216,13 @@ def t_lcd(vid, i, eq):
         prod *= d
     big = dens[-1]
     cands = [(sum(dens), "sum-of-denominators",
-              lambda x: (f"Хуваариудыг нэмсэн байна. {M(ntex(x))}-д {M(ntex(next(d for d in dens if x % d)))} хуваагдахгүй тул бутархай үлдэнэ.",
+              lambda x: (f"Хуваариудыг нэмсэн байна. {M(ntex(x))} нь {W(next(d for d in dens if x % d), 'dat')} хуваагдахгүй тул бутархай үлдэнэ.",
                          f"That adds the denominators. ${x}$ is not a multiple of ${next(d for d in dens if x % d)}$, so a fraction is left.")),
              (prod, "not-smallest-multiplier",
               lambda x: (f"{W(x, 'ins')} үржүүлбэл бутархай алга болно, гэхдээ энэ нь хамгийн бага тоо биш: {M(ntex(Mx))} хангалттай, тоонууд жижиг үлдэнэ.",
                          f"Multiplying by ${x}$ does clear the fractions, but it is not the smallest: ${Mx}$ is enough and keeps the numbers small.")),
              (big, "largest-denominator",
-              lambda x: (f"Хамгийн их хуваарийг авсан байна. {M(ntex(x))}-д {M(ntex(next(d for d in dens if x % d)))} хуваагдахгүй тул бутархай үлдэнэ.",
+              lambda x: (f"Хамгийн их хуваарийг авсан байна. {M(ntex(x))} нь {W(next(d for d in dens if x % d), 'dat')} хуваагдахгүй тул бутархай үлдэнэ.",
                          f"That takes the largest denominator. ${x}$ is not a multiple of ${next(d for d in dens if x % d)}$, so a fraction is left.")),
              (2 * Mx, "not-smallest-multiplier",
               lambda x: (f"{W(x, 'ins')} үржүүлж болно, гэхдээ хамгийн бага нь {M(ntex(Mx))}.",
@@ -3257,7 +3257,7 @@ def t_lcd(vid, i, eq):
               "List multiples of the largest denominator and find the first one the others all divide."),
              (f"Хамгийн их хуваарь {M(ntex(big))}. Түүний үржвэрүүд: " + ", ".join(M(ntex(big * k)) for k in range(1, 4)) + "…",
               f"The largest denominator is ${big}$. Its multiples: " + ", ".join(f"${big * k}$" for k in range(1, 4)) + "…")]
-    expl = (f"Хуваариуд {ds}-ийн хамгийн бага ерөнхий хуваарь нь {M(ntex(Mx))}.", f"The least common denominator of {ds} is ${Mx}$.")
+    expl = (f"{ds} хуваариудын хамгийн бага ерөнхий хуваарь нь {M(ntex(Mx))}.", f"The least common denominator of {ds} is ${Mx}$.")
     return assemble(vid, i, f"{M(eq.tex())} тэгшитгэлийн хоёр талыг ямар хамгийн бага натурал тоогоор үржүүлбэл бүх бутархай алга болох вэ? "
                             f"Тэгшитгэлийг бодох шаардлагагүй.",
                     f"What is the smallest whole number that clears every fraction in ${eq.tex()}$ when both sides are multiplied by it? "
@@ -3567,7 +3567,7 @@ def part_B():
                                                            (("Тэмүүлэн", "Temuulen"), "partial"), (("Энхжин", "Enkhjin"), None), O_ALL)))
     I.append(("box", "direct", 3, lambda vid, i: t_box(vid, i, Eqn([FR(3, V(2)), K(5)], [K(1)]), ["partial"] + O_TS)))
     I.append(("explain", "explain", 4, lambda vid, i: t_explain(
-        vid, i, ("$\\frac{x}{2} + \\frac{x}{3} = 10$ тэгшитгэлийн хоёр талыг $6$-аар үржүүлэхэд $10$-ыг ч бас үржүүлэх ёстой юу? Аль тайлбар зөв бэ?",
+        vid, i, ("$\\frac{x}{2} + \\frac{x}{3} = 10$ тэгшитгэлийн хоёр талыг $6$-гаар үржүүлэхэд $10$-ыг ч бас үржүүлэх ёстой юу? Аль тайлбар зөв бэ?",
                  "When both sides of $\\frac{x}{2} + \\frac{x}{3} = 10$ are multiplied by $6$, must the $10$ be multiplied too? Which explanation is right?"),
         ("Тийм: хоёр тал бүхлээрээ үржигдэх тул гишүүн бүрийг үржүүлнэ, $3x + 2x = 60$",
          "Yes: each side is multiplied as a whole, so every term is, giving $3x + 2x = 60$"),
@@ -3589,7 +3589,7 @@ def part_B():
               en=dict(do="Opening the bracket: $3x + 2x = 60$. The $10$ was multiplied by $6$ too.")),
          dict(mn=dict(do="Бодвол $5x = 60$, $x = 12$. Шалгая: $\\frac{12}{2} + \\frac{12}{3} = 6 + 4 = 10$."),
               en=dict(do="Then $5x = 60$, $x = 12$. Check: $\\frac{12}{2} + \\frac{12}{3} = 6 + 4 = 10$."))],
-        [("Тал бүрийг бүхэлд нь хаалтанд хийгээд $6$-аар үржүүлж үзээрэй.", "Put each whole side in a bracket and multiply it by $6$."),
+        [("Тал бүрийг бүхэлд нь хаалтанд хийгээд $6$-гаар үржүүлж үзээрэй.", "Put each whole side in a bracket and multiply it by $6$."),
          ("$6 \\cdot (\\frac{x}{2} + \\frac{x}{3}) = 6 \\cdot 10$. Баруун тал юу болох вэ?", "$6 \\cdot (\\frac{x}{2} + \\frac{x}{3}) = 6 \\cdot 10$. What does the right side become?")],
         ("Гишүүн бүрийг үржүүлнэ: $3x + 2x = 60$, эндээс $x = 12$.", "Every term is multiplied: $3x + 2x = 60$, so $x = 12$."),
         ["Eq(Rational(12,2) + Rational(12,3), 10)", "Eq(6*10, 60)", "Eq(60/5, 12)", "Ne(Rational(2,2) + Rational(2,3), 10)"])))
@@ -3969,7 +3969,7 @@ def part_F():
                  "The first $20$ km were left out: at hour $0$ the bus was already at $20$ km.", "missed-starting-amount"),
                 (Eqn([V(80)], [K(380)], "t"), "$1$ цагийн дараах $80$ км-ийг хурд гэж авсан байна. Хурд нь цаг бүрийн өсөлт: $60$.",
                  "The $80$ km after one hour was taken as the speed. The speed is the rise per hour: $60$.", "misread-starting-value"),
-                (360, "$60t = 360$ хүртэл зөв. Гэхдээ $360$ нь км: $60$-д хуваавал цаг гарна.",
+                (360, "$60t = 360$ хүртэл зөв. Гэхдээ $360$ нь км: $60$-т хуваавал цаг гарна.",
                  "Up to $60t = 360$ is right, but $360$ is kilometres: divide by $60$ for hours.", "stopped-before-dividing")]))))
     I.append(("write", "modelling", 3, lambda vid, i: t_write(vid, i, dict(old_story(7), key=S("school-trip")["key"], st_write=(
         f"Сургуулийн {M(150)} сурагч Эрдэнэт рүү аялалд явна. {M(30)} сурагч микроавтобусаар, бусад нь том автобусаар явна. "
@@ -3978,7 +3978,7 @@ def part_F():
         f"With $x$ coaches, which equation is right?"),
         wrongs=[(Eqn([V(40)], [K(150)]), "Микроавтобусаар явах $30$ сурагчийг тооцоогүй.", "The $30$ pupils in the minibus are left out.",
                  "missed-part-of-total"),
-                (Eqn([V(40)], [K(150), K(30)]), "$30$-ыг хасахын оронд нэмсэн: тэд том автобусанд суухгүй.",
+                (Eqn([V(40)], [K(150), K(30)]), "$30$-ийг хасахын оронд нэмсэн: тэд том автобусанд суухгүй.",
                  "The $30$ are added instead of subtracted: they do not ride in a coach.", "added-subtracted-confused"),
                 (Eqn([V(40), K(-30)], [K(150)]), "Микроавтобусны сурагчдыг хассан байна. Тэд нийт $150$-д ордог тул нэмнэ: $40x + 30 = 150$.",
                  "This subtracts the minibus pupils; they are part of the $150$, so they are added: $40x + 30 = 150$.",
@@ -4141,7 +4141,7 @@ def part_H():
           "Төгсгөлгүй олон шийдтэй байхын тулд хоёр тал бүхэлдээ ижил байх ёстой. Энд тогтмолууд $5$ ба $7$ ялгаатай.",
           "For infinitely many solutions the whole sides must match. Here the constants $5$ and $7$ differ.", "cancelled-means-infinite"),
          ("Хоёр талыг $2$-т хуваавал $x + 5 = x + 7$ болж $x = 2$", "Dividing both sides by $2$ gives $x + 5 = x + 7$, so $x = 2$",
-          "Хоёр талыг $2$-т хуваахдаа $5$, $7$-г хуваагаагүй. Мөн $x + 5 = x + 7$-оос ч $5 = 7$ гарна: $x = 2$ гарахгүй.",
+          "Хоёр талыг $2$-т хуваахдаа $5$, $7$-г хуваагаагүй. Мөн $x + 5 = x + 7$-гоос ч $5 = 7$ гарна: $x = 2$ гарахгүй.",
           "Dividing by $2$ must divide the $5$ and the $7$ too, and even $x + 5 = x + 7$ leaves $5 = 7$: it never gives $x = 2$.",
           "divided-one-term-only")],
         [dict(mn=dict(do="Хоёр талаас $2x$-ийг хасъя: $5 = 7$.", why="Хоёр талд ижил үйлдэл хийхэд тэнцэтгэл алдагдахгүй."),

@@ -57,6 +57,16 @@ WHY.update({
 })
 
 
+def nth(n):
+    """The ordinal word after a one-digit numeral: $3$ дахь, $4$ дэх."""
+    return "дэх" if n % 10 in (1, 4, 9) else "дахь"
+
+
+def unfit(x, first):
+    """Feedback naming the listed value that fails its own piece."""
+    return (f"$x = {rat(x)}$ {'эхний' if first else 'хоёр дахь'} хэсгийн нөхцөлийг хангахгүй.", f"$x = {rat(x)}$ does not satisfy the condition of the {'first' if first else 'second'} piece.")
+
+
 def V(a, h, k):
     """a|x - h| + k as a textbook prints it."""
     a = Q(a)
@@ -206,7 +216,7 @@ def _(a, h, k):
 @B.kind("reverse", 2, [(-1, 7, 5), (2, 10, -3), (-9, 1, 4)])
 def _(p, q, y):
     h = Q(p + q, 2)
-    return P(f"$y = a|x - h| + k$ график ${pt(p, y)}$ ба ${pt(q, y)}$ цэгийг дайрна. $h$-г олоорой.", f"The graph of $y = a|x - h| + k$ passes through ${pt(p, y)}$ and ${pt(q, y)}$. Find $h$.", f"$h = {h}$",
+    return P(f"$y = a|x - h| + k$ ($a \\ne 0$) график ${pt(p, y)}$ ба ${pt(q, y)}$ цэгийг дайрна. $h$-г олоорой.", f"The graph of $y = a|x - h| + k$ ($a \\ne 0$) passes through ${pt(p, y)}$ and ${pt(q, y)}$. Find $h$.", f"$h = {h}$",
              [(f"$h = {Q(q - p, 2)}$", "arith", ("Энэ нь хоёр цэгийн хоорондох зайн хагас.", "That is half the distance between the points.")), (f"$h = {p + q}$", "partial-answer", ("Хоёрт хуваах үлджээ.", "It still has to be halved.")), (f"$h = {y}$", "swap-xy"), (f"$h = {-h}$", "inside-sign")],
              (f"Хоёр цэг ижил өндөрт байгаа тул орой голд нь байна: $h = {F(f'{p} + {br(q)}', 2)} = {h}$.", f"The points are at the same height, so the vertex is halfway: $h = {F(f'{p} + {br(q)}', 2)} = {h}$."), ("V график оройгоо дайрсан босоо шулууны хувьд тэгш хэмтэй.", "A V is symmetric about the vertical line through its vertex."), [f"Eq(Abs({p} - ({h})), Abs({q} - ({h})))"])
 
@@ -234,7 +244,8 @@ def _(a, h, k):
 @B.kind("explain", 3, [(2, 3, 5), (-4, -1, 7), (3, 6, 0)])
 def _(a, h, k):
     n = 1 if k == 0 else 2 if a * k < 0 else 0
-    w = [("$0$", "misread"), ("$1$", "misread"), ("$2$", "misread"), ("$3$", "misread")]
+    ax = ("Орой тэнхлэгийн хаана байгааг, гарууд аль тийш явахыг шалгаарай.", "Check where the vertex is relative to the axis and which way the arms go.")
+    w = [(f"${i}$", "misread", ax) for i in range(4)]
     ex = {0: (f"Орой ${pt(h, k)}$ тэнхлэгээс дээр, гарууд дээшээ явна. Огтлолцохгүй.", f"The vertex ${pt(h, k)}$ is above the axis and the arms go up, so they never meet it."),
           2: (f"Орой ${pt(h, k)}$ тэнхлэгээс дээр, гарууд доошоо явна. Гар бүр нэг удаа огтолно.", f"The vertex ${pt(h, k)}$ is above the axis and the arms go down. Each arm crosses once."),
           1: (f"Орой ${pt(h, k)}$ яг тэнхлэг дээр байна. Өөр огтлолцох цэг байхгүй.", f"The vertex ${pt(h, k)}$ is on the axis itself. There is no other common point.")}[n]
@@ -253,9 +264,11 @@ C = Part("C", 1, ("Дасгал: аль хэсэг вэ?", "Drill: which piece?"
 @C.kind("stripped-drill", 1, [(("x + 6", "x^2", "10 - x"), -1, 4, "<", "\\le", 4), (("3x", "5 - x", "x^2 - 1"), 0, 3, "\\le", "<", 0), (("2 - x", "4x", "x - 9"), -2, 5, "<", "<", 5)])
 def _(e, a, b, s1, s2, x):
     o = {"<": "\\le", "\\le": "<"}
-    f = cs((e[0], f"x {s1} {a}"), (e[1], f"{a} {o[s1]} x {s2} {b}"), (e[2], f"x {'>' if s2 == chr(92) + 'le' else chr(92) + 'ge'} {b}"))
+    rows = [f"x {s1} {a}", f"{a} {o[s1]} x {s2} {b}", f"x {'>' if s2 == chr(92) + 'le' else chr(92) + 'ge'} {b}"]
+    f = cs(*zip(e, rows))
+    far = lambda n: ((f"$x = {x}$ нь ${rows[n]}$ нөхцөлийг хангахгүй.", f"$x = {x}$ does not satisfy ${rows[n]}$."),) if x != (a if n == 0 or (n == 1 and i == 0) else b) else ()
     i = 0 if (x < a or (x == a and s1 == "\\le")) else 1 if (x < b or (x == b and s2 == "\\le")) else 2
-    return P(f"$f(x) = {f}$. $f({x})$ утгыг олоход хэрэглэх илэрхийллийг бичээрэй.", f"$f(x) = {f}$. Write the expression you would use to find $f({x})$.", f"${e[i]}$", [(f"${t}$", "boundary") for n, t in enumerate(e) if n != i] + [(f"${e[0]} + {e[1]}$", "both-pieces")],
+    return P(f"$f(x) = {f}$. $f({x})$ утгыг олоход хэрэглэх илэрхийллийг бичээрэй.", f"$f(x) = {f}$. Write the expression you would use to find $f({x})$.", f"${e[i]}$", [(f"${t}$", "boundary", *far(n)) for n, t in enumerate(e) if n != i] + [(f"${e[0]} + {e[1]}$", "both-pieces")],
              (f"$x = {x}$ нь зөвхөн {('эхний', 'дундах', 'сүүлийн')[i]} мөрийн нөхцөлийг хангана.", f"$x = {x}$ satisfies only the condition in the {('first', 'middle', 'last')[i]} row."), ("Тэнцүүгийн тэмдэг аль мөрөнд байна вэ?", "Which row has the equals sign?"),
              [f"Eq({x} {('<' if s1 == '<' else '<=')} {a}, {i == 0})", f"Eq({x} {('<' if s2 == '<' else '<=')} {b}, {i <= 1})"])
 
@@ -273,7 +286,7 @@ def _(m, b, c, own):
 
 
 COND = [("Илгээмжийн жин $m$ нь $5$ кг-аас их, $10$ кг-аас ихгүй.", "The weight $m$ of a parcel is more than $5$ kg and not more than $10$ kg.", "5 < m \\le 10", ["5 \\le m \\le 10", "5 \\le m < 10", "m > 5"], ["Eq(5 < 5, False)", "10 <= 10"]),
-        ("Хямдралтай тасалбар $n$ настай хүүхдэд үйлчилнэ: $n$ нь $6$-аас багагүй, $12$-оос бага.", "A reduced-price ticket is for a child aged $n$, where $n$ is at least $6$ and less than $12$.", "6 \\le n < 12", ["6 < n < 12", "6 \\le n \\le 12", "n \\ge 6"], ["6 <= 6", "Eq(12 < 12, False)"]),
+        ("Хямдралтай тасалбар $n$ настай хүүхдэд үйлчилнэ: $n$ нь $6$-гаас багагүй, $12$-оос бага.", "A reduced-price ticket is for a child aged $n$, where $n$ is at least $6$ and less than $12$.", "6 \\le n < 12", ["6 < n < 12", "6 \\le n \\le 12", "n \\ge 6"], ["6 <= 6", "Eq(12 < 12, False)"]),
         ("Шөнийн үнэ $t = 21$ цагаас эхэлж, $t = 24$ цаг болоход дуусна. $t = 21$ орно, $t = 24$ орохгүй.", "The night price starts at $t = 21$ and stops at $t = 24$ hours. $t = 21$ is included and $t = 24$ is not.", "21 \\le t < 24", ["21 < t < 24", "21 \\le t \\le 24", "21 < t \\le 24"], ["21 <= 21", "Eq(24 < 24, False)"])]
 
 
@@ -286,8 +299,8 @@ def _(i):
 
 @C.kind("stripped-drill", 1, [(-7,), (4,), (-3,)])
 def _(h):
-    return P(f"$|{lin(1, -h)}| = |x - h|$ бол $h$ хэд вэ?", f"If $|{lin(1, -h)}| = |x - h|$, what is $h$?", f"$h = {h}$", [(f"$h = {-h}$", "inside-sign"), ("$h = 0$", "partial-answer", ("Энэ нь шилжээгүй графикт таарна.", "That fits a graph that has not moved.")), (f"$h = {h - 1}$", "arith")],
-             (f"${lin(1, -h)} = x - ({h})$ тул $h = {h}$." if h < 0 else f"${lin(1, -h)}$ илэрхийллийг $x - h$-тэй шууд тулгавал $h = {h}$.", f"${lin(1, -h)} = x - ({h})$, so $h = {h}$." if h < 0 else f"Comparing ${lin(1, -h)}$ with $x - h$ gives $h = {h}$."), ("Нэмэхийг сөрөг тоо хасах болгон бичиж болно.", "Adding can be written as subtracting a negative."), [f"Eq(expand(x - ({h})) - (x + ({-h})), 0)"])
+    return P(f"Бүх $x$-ийн хувьд $|{lin(1, -h)}| = |x - h|$ бол $h$ хэд вэ?", f"If $|{lin(1, -h)}| = |x - h|$ for every $x$, what is $h$?", f"$h = {h}$", [(f"$h = {-h}$", "inside-sign"), ("$h = 0$", "partial-answer", ("Энэ нь шилжээгүй графикт таарна.", "That fits a graph that has not moved.")), (f"$h = {h - 1}$", "arith")],
+             (f"${lin(1, -h)} = x - ({h})$ тул $h = {h}$." if h < 0 else f"${lin(1, -h)}$ илэрхийллийг $x - h$-тэй шууд тулгавал $h = {h}$.", f"${lin(1, -h)} = x - ({h})$, so $h = {h}$." if h < 0 else f"Comparing ${lin(1, -h)}$ with $x - h$ gives $h = {h}$."), ("Нэмэхийг сөрөг тоо хасах болгон бичиж болно.", "Adding can be written as subtracting a negative.") if h < 0 else (f"${lin(1, -h)}$ ба $x - h$ илэрхийллийг хооронд нь жишээрэй.", f"Compare ${lin(1, -h)}$ with $x - h$."), [f"Eq(expand(x - ({h})) - (x + ({-h})), 0)"])
 
 
 @C.kind("stripped-drill", 2, [(5, "<"), (-2, "<"), (3, ">")])
@@ -306,7 +319,7 @@ def _(h, m, n):
     t = (f"${h}$ цаг ${m}$ минут", f"${h}$ hours ${m}$ minutes") if h and m else (f"яг ${h}$ цаг", f"exactly ${h}$ hours") if h else (f"${m}$ минут", f"${m}$ minutes")
     H_ = lambda v: u(v, "цаг", "hours" if v != 1 else "hour")
     return P(f"Зогсоолд эхэлсэн цаг бүрийг бүтэн цагаар тооцно. {t[0][0].upper() + t[0][1:]} зогссон машинд хэдэн цагийн төлбөр бодох вэ?", f"A car park charges every started hour as a whole hour. A car was parked for {t[1]}. How many hours does it pay for?", H_(n),
-             [(H_(n - 1) if n > 1 else H_(0), "proportional", ("Эхэлсэн цаг ч тооцогдоно.", "The started hour counts too.") if m else ("Хоёр биш, гурван бүтэн цаг өнгөрсөн.", "Three whole hours have passed, not two.")), (H_(n + 1), "one-step-off", ("Шинэ цаг эхлээгүй байна.", "No new hour has started.")), (H_(Q(h * 60 + m, 60)) if m else H_(n + 2), "proportional" if m else "one-step-off")],
+             [(H_(n - 1) if n > 1 else H_(0), "proportional", ("Эхэлсэн цаг ч тооцогдоно.", "The started hour counts too.") if m else ("Хоёр биш, гурван бүтэн цаг өнгөрсөн.", "Three whole hours have passed, not two.")), (H_(n + 1), "one-step-off", (f"${n + 1}$ {nth(n + 1)} цаг эхлээгүй байна.", f"Hour number ${n + 1}$ has not started.") if m else ("Шинэ цаг эхлээгүй байна.", "No new hour has started.")), (H_(Q(h * 60 + m, 60)) if m else H_(n + 2), "proportional" if m else "one-step-off")],
              ((f"${h}$ бүтэн цаг өнгөрч, дараагийн цаг эхэлсэн тул ${n}$ цаг." if h and m else f"Яг ${h}$ цаг болсон, дараагийн цаг эхлээгүй тул ${n}$ цаг." if h else f"Нэг ч бүтэн цаг өнгөрөөгүй ч эхний цаг эхэлсэн тул ${n}$ цаг."),
               (f"${h}$ whole hours have passed and another has started, so ${n}$ hours." if h and m else f"Exactly ${h}$ hours have passed and no new hour has started, so ${n}$ hours." if h else f"No whole hour has passed, but the first one has started, so ${n}$ hour.")),
              ("Хэд дэх цаг нь эхэлсэн байна вэ?", "Which hour has already started?"), [f"Eq(ceiling(Rational({h*60 + m}, 60)), {n})"])
@@ -314,7 +327,7 @@ def _(h, m, n):
 
 @C.kind("stripped-drill", 2, [(150, 180, 260, 230), (100, 170, 240, 160), (200, 190, 280, 310)])
 def _(L, p, q, n):
-    return P(f"Цахилгааны эхний ${L}$ кВт·ц тус бүр ${p}$ төгрөг, түүнээс хэтэрсэн кВт·ц тус бүр ${q}$ төгрөг. ${n}$ кВт·ц хэрэглэсэн төлбөрийн илэрхийллийг бичээрэй. Бодох шаардлагагүй.", f"The first ${L}$ kWh of electricity cost ${p}$ tugriks each and every kWh above that costs ${q}$ tugriks. Write the expression for the cost of ${n}$ kWh. Do not work it out.", f"${L} \\cdot {p} + {n-L} \\cdot {q}$",
+    return P(f"Цахилгааны эхний ${L}$ кВт·ц тус бүр ${p}$ төгрөг, түүнээс хэтэрсэн кВт·ц тус бүр ${q}$ төгрөг. ${n}$ кВт·ц хэрэглэсний төлбөрийг бодох илэрхийллийг бичээрэй. Бодох шаардлагагүй.", f"The first ${L}$ kWh of electricity cost ${p}$ tugriks each and every kWh above that costs ${q}$ tugriks. Write the expression for the cost of ${n}$ kWh. Do not work it out.", f"${L} \\cdot {p} + {n-L} \\cdot {q}$",
              [(f"${n} \\cdot {q}$", "whole-at-high-rate"), (f"${L} \\cdot {p} + {n} \\cdot {q}$", "both-pieces", (f"Эхний ${L}$ кВт·ц-ийг хоёр удаа тооцжээ.", f"The first ${L}$ kWh were charged twice.")), (f"${n-L} \\cdot {q}$", "excess-only"), (f"${n} \\cdot {p}$", "whole-at-low-rate")],
              (f"Хэтэрсэн хэсэг нь ${n} - {L} = {n-L}$ кВт·ц: ${L} \\cdot {p} + {n-L} \\cdot {q}$.", f"The part above the limit is ${n} - {L} = {n-L}$ kWh: ${L} \\cdot {p} + {n-L} \\cdot {q}$."), (f"${n}$ кВт·ц-ийн хэд нь хязгаараас хэтэрсэн бэ?", f"How many of the ${n}$ kWh are above the limit?"), [f"Eq({L} + {n-L}, {n})", f"Ne({L*p + (n-L)*q}, {n*q})"])
 
@@ -343,9 +356,10 @@ def _(l, r, c, x):
     o = (r if x < c else l)
     m, b = (l if x < c else r)
     w = o[0] * x + o[1]
+    mx = f"{x}" if m == 1 else f"{m} \\cdot {br(x)}"
     return P(f"$f(x) = {pw2(l, r, c)}$ бол $f({x})$ утгыг олоорой.", f"If $f(x) = {pw2(l, r, c)}$, find $f({x})$.", f"${v}$",
              [(f"${w}$", "wrong-piece"), (f"${v + w}$", "both-pieces"), (f"${m*x - b}$" if b else f"${-m*x}$", "sign-lost"), (f"${-m*x + b}$", "sign-lost"), (f"${v + 1}$", "arith")],
-             (f"${x} {'<' if x < c else '>'} {c}$ тул ${lin(m, b)}$ томьёог хэрэглэнэ: ${m} \\cdot {br(x)} {sg(b)} = {v}$.", f"${x} {'<' if x < c else '>'} {c}$, so use ${lin(m, b)}$: ${m} \\cdot {br(x)} {sg(b)} = {v}$."), (f"${x}$ аль нөхцөлийг хангах вэ?", f"Which condition does ${x}$ satisfy?"), [f"{x} {'<' if x < c else '>='} {c}", f"Eq({m}*({x}) + ({b}), {v})"])
+             (f"${x} {'<' if x < c else '>'} {c}$ тул ${lin(m, b)}$ томьёог хэрэглэнэ: ${mx} {sg(b)} = {v}$.", f"${x} {'<' if x < c else '>'} {c}$, so use ${lin(m, b)}$: ${mx} {sg(b)} = {v}$."), (f"${x}$ аль нөхцөлийг хангах вэ?", f"Which condition does ${x}$ satisfy?"), [f"{x} {'<' if x < c else '>='} {c}", f"Eq({m}*({x}) + ({b}), {v})"])
 
 
 @D.kind("multi-step", 2, [((2, 9), 3, (-1, 8), -2, 1), ((1, 9), -1, (2, -5), -4, 3), ((-3, 0), 5, (1, 6), -1, 2)])
@@ -375,7 +389,7 @@ def _(l, r, c, k):
     X_ = lambda v: "$" + ",\\ ".join(f"x = {rat(x)}" for x in v) + "$"
     bad = [x for x in (p, q) if x not in ok]
     w = [(X_([p]), "partial-answer", ("Хоёр дахь хэсгийг ч шалгах хэрэгтэй.", "The second piece has to be checked too.")), (X_([q]), "partial-answer", ("Эхний хэсгийг ч шалгах хэрэгтэй.", "The first piece has to be checked too.")), (X_([-p, q]), "sign-lost"), (X_([f2(l, r, c, k)]), "swap-xy", (f"Энэ нь $f({k})$. ${k}$ бол гаралт.", f"That is $f({k})$. Here ${k}$ is the output."))] if len(ok) == 2 else \
-        [(X_([p, q]), "outside-piece"), (X_(bad), "outside-piece"), (X_([-ok[0]]), "sign-lost"), (X_([f2(l, r, c, k)]), "swap-xy", (f"Энэ нь $f({k})$. ${k}$ бол гаралт.", f"That is $f({k})$. Here ${k}$ is the output."))]
+        [(X_([p, q]), "outside-piece", *[unfit(x, x == p) for x in bad[:1]]), (X_(bad), "outside-piece"), (X_([-ok[0]]), "sign-lost"), (X_([f2(l, r, c, k)]), "swap-xy", (f"Энэ нь $f({k})$. ${k}$ бол гаралт.", f"That is $f({k})$. Here ${k}$ is the output."))]
     t = lambda x, s, y: f"${rat(x)} {s} {c}$" if y else f"${rat(x)} \\not{s} {c}$".replace("\\not<", "\\ge").replace("\\not\\ge", "<")
     return P(f"$f(x) = {pw2(l, r, c)}$. $f(x) = {k}$ тэгшитгэлийн бүх шийдийг олоорой.", f"$f(x) = {pw2(l, r, c)}$. Find every solution of $f(x) = {k}$.", X_(ok), w,
              (f"${lin(*l)} = {k}$ бол $x = {rat(p)}$, {t(p, '<', p < c)} тул {'тохирно' if p < c else 'тохирохгүй'}. ${lin(*r)} = {k}$ бол $x = {rat(q)}$, {t(q, chr(92) + 'ge', q >= c)} тул {'тохирно' if q >= c else 'тохирохгүй'}.",
@@ -472,10 +486,11 @@ def _(l, r, c):
 def _(l, m, c):
     y = l[0]*c + l[1]
     k = y - m * c
+    tm = lambda n: f"{n * c}" if abs(n) == 1 else f"{n} \\cdot {c}"
     f = cs((lin(*l), f"x < {c}"), (f"{lin(m, 0)} + k", f"x \\ge {c}"))
     return P(f"$f(x) = {f}$. $k$-ийн ямар утганд график $x = {c}$ дээр тасрахгүй вэ?", f"$f(x) = {f}$. For which $k$ does the graph have no break at $x = {c}$?", f"$k = {k}$",
              [(f"$k = {y}$", "partial-answer", (f"Энэ нь $x = {c}$ үеийн $y$. $k$ биш.", f"That is $y$ at $x = {c}$, not $k$.")), (f"$k = {l[1]}$", "misread", ("Сул гишүүнүүд тэнцүү байх албагүй.", "The constant terms do not have to be equal.")), (f"$k = {y + m*c}$", "sign-lost"), (f"$k = {-k}$", "sign-lost")],
-             (f"Хил дээр хоёр томьёо тэнцүү байна: ${l[0]} \\cdot {c} {sg(l[1])} = {m} \\cdot {c} + k$, ${y} = {m*c} + k$, $k = {k}$.", f"The two formulas must agree at the boundary: ${l[0]} \\cdot {c} {sg(l[1])} = {m} \\cdot {c} + k$, ${y} = {m*c} + k$, $k = {k}$."), (f"$x = {c}$ үед хоёр томьёоны утга ямар байх ёстой вэ?", f"What must be true of the two formulas at $x = {c}$?"), [f"Eq({l[0]}*{c} + ({l[1]}), {m}*{c} + ({k}))"])
+             (f"Хил дээр хоёр томьёо тэнцүү байна: ${tm(l[0])} {sg(l[1])} = {tm(m)} + k$, ${y} = {m*c} + k$, $k = {k}$.", f"The two formulas must agree at the boundary: ${tm(l[0])} {sg(l[1])} = {tm(m)} + k$, ${y} = {m*c} + k$, $k = {k}$."), (f"$x = {c}$ үед хоёр томьёоны утга ямар байх ёстой вэ?", f"What must be true of the two formulas at $x = {c}$?"), [f"Eq({l[0]}*{c} + ({l[1]}), {m}*{c} + ({k}))"])
 
 
 @E.kind("figure", 2, [([(-5, 1), (2, 3)], [(2, -1), (6, 1)], 1), ([(-6, -4), (-1, 1)], [(-1, 4), (3, 0)], 0), ([(-4, 5), (3, -2)], [(3, 1), (5, 3)], 1)])
@@ -496,7 +511,7 @@ def _(h, k):
     f = cs((L, f"x < {h}"), (lin(*r), f"x \\ge {h}"))
     return P(f"$f(x) = {f}$ функцийн график V хэлбэртэй. Томьёог нь абсолют утга ашиглан нэг мөрөөр бичээрэй.", f"The graph of $f(x) = {f}$ is a V. Write it as one formula with an absolute value.", f"$f(x) = {V(1, h, k)}$",
              [(f"$f(x) = {V(1, -h, k)}$", "inside-sign"), (f"$f(x) = {V(1, h, -k)}$", "outside-sign"), (f"$f(x) = {V(-1, h, k)}$", "opens-wrong"), (f"$f(x) = {V(1, h, 0)}$", "forgot-constant")],
-             (f"Хэсгүүд $x = {h}$ дээр нийлнэ, тэнд $y = {k}$. Орой ${pt(h, k)}$, гаруудын налалт $-1$ ба $1$: $f(x) = {V(1, h, k)}$.", f"The pieces meet at $x = {h}$, where $y = {k}$. The vertex is ${pt(h, k)}$ and the arms have slopes $-1$ and $1$: $f(x) = {V(1, h, k)}$."), ("Орой нь дүрэм солигддог цэг дээр байна.", "The vertex is where the rule changes."), [f"Eq(Abs({h-3} - ({h})) + ({k}), -({h-3}) + ({k+h}))", f"Eq(Abs({h+4} - ({h})) + ({k}), ({h+4}) + ({k-h}))"])
+             (f"Хэсгүүд $x = {h}$ дээр нийлнэ, тэнд $y = {k}$. Орой ${pt(h, k)}$, гаруудын налалт $-1$ ба $1$: $f(x) = {V(1, h, k)}$.", f"The pieces meet at $x = {h}$, where $y = {k}$. The vertex is ${pt(h, k)}$ and the arms have slopes $-1$ and $1$: $f(x) = {V(1, h, k)}$."), ("Орой нь томьёо солигддог цэг дээр байна.", "The vertex is where the formula changes."), [f"Eq(Abs({h-3} - ({h})) + ({k}), -({h-3}) + ({k+h}))", f"Eq(Abs({h+4} - ({h})) + ({k}), ({h+4}) + ({k-h}))"])
 
 
 # ---------------------------------------------------------------- F
@@ -524,7 +539,7 @@ def _(c, h, m):
     n = h + 1
     return P(f"Зогсоол эхэлсэн цаг бүрд ${c}$ төгрөг авна. ${h}$ цаг ${m}$ минут зогсоход хэдэн төгрөг төлөх вэ?", f"A car park charges ${c}$ tugriks for every started hour. What does a stay of ${h}$ hours ${m}$ minutes cost?", tug(c * n),
              [(tug(c * h), "proportional", ("Эхэлсэн цаг ч бүтэн цагаар тооцогдоно.", "The started hour is charged too.")), (tug(Q(c * (h * 60 + m), 60)), "proportional"), (tug(c * (n + 1)), "one-step-off"), (tug(c), "partial-answer")],
-             (f"${n}$ дэх цаг эхэлсэн тул ${n} \\cdot {c} = {big(c*n)}$ төгрөг.", f"Hour number ${n}$ has started, so ${n} \\cdot {c} = {big(c*n)}$ tugriks."), ("Хэдэн цаг эхэлсэн байна вэ?", "How many hours have started?"), [f"Eq(ceiling(Rational({h*60+m}, 60))*{c}, {c*n})"])
+             (f"${n}$ {nth(n)} цаг эхэлсэн тул ${n} \\cdot {c} = {big(c*n)}$ төгрөг.", f"Hour number ${n}$ has started, so ${n} \\cdot {c} = {big(c*n)}$ tugriks."), ("Хэдэн цаг эхэлсэн байна вэ?", "How many hours have started?"), [f"Eq(ceiling(Rational({h*60+m}, 60))*{c}, {c*n})"])
 
 
 @G_.kind("figure", 2, [((1, 3, 5), (2, 5, 9), 3), ((2, 4, 6), (3, 4, 8), 2), ((1, 2, 5), (1, 4, 7), 2)])
@@ -574,7 +589,7 @@ def _(L, r, n):
     o = Q(3, 2) * r
     v = L*r + (n-L)*o
     return P(f"Ажилчин долоо хоногийн эхний ${L}$ цагт цаг тутам ${big(r)}$ төгрөг авна. ${L}$ цагаас хэтэрсэн цагийн хөлс $1.5$ дахин их. ${n}$ цаг ажилласан долоо хоногийн цалинг олоорой.", f"For the first ${L}$ hours of a week a worker earns ${big(r)}$ tugriks an hour. Hours above ${L}$ are paid at $1.5$ times that rate. Find the pay for a week of ${n}$ hours.", tug(v),
-             [(tug(n*r), "whole-at-low-rate"), (tug(n*o), "whole-at-high-rate"), (tug((n-L)*o), "excess-only", ("Эхний цагуудын цалинг нэмээгүй байна.", "The pay for the normal hours was not added.")), (tug(L*r + (n-L)*o/3), "arith", ("Илүү цагт зөвхөн нэмэгдлийг биш, бүтэн $1.5$ дахин хөлс бодно.", "Overtime is paid at the full $1.5$ times rate, not just the extra half."))],
+             [(tug(n*r), "whole-at-low-rate", ("Хэтэрсэн цагийг өндөр хөлсөөр бодно.", f"Hours above ${L}$ are paid at the higher rate.")), (tug(n*o), "whole-at-high-rate", ("Өндөр хөлс зөвхөн хэтэрсэн цагт үйлчилнэ.", f"The higher rate applies only to the hours above ${L}$.")), (tug((n-L)*o), "excess-only", ("Эхний цагуудын цалинг нэмээгүй байна.", "The pay for the normal hours was not added.")), (tug(L*r + (n-L)*o/3), "arith", ("Илүү цагт зөвхөн нэмэгдлийг биш, бүтэн $1.5$ дахин хөлс бодно.", "Overtime is paid at the full $1.5$ times rate, not just the extra half."))],
              (f"Илүү цагийн хөлс $1.5 \\cdot {big(r)} = {big(o)}$. ${L} \\cdot {big(r)} + {n-L} \\cdot {big(o)} = {big(v)}$ төгрөг.", f"The overtime rate is $1.5 \\cdot {big(r)} = {big(o)}$. ${L} \\cdot {big(r)} + {n-L} \\cdot {big(o)} = {big(v)}$ tugriks."), ("Хэдэн цаг илүү ажилласан бэ?", "How many hours of overtime were there?"), [f"Eq({L}*{r} + ({n}-{L})*{r}*Rational(3,2), {v})"])
 
 
@@ -605,7 +620,7 @@ G = Part("G", 2, ("Алдааг олоорой", "Find the mistake"),
 @G.kind("find-the-mistake", 1, [(1, -4, 2), (2, 3, -1), (-1, -5, -6)])
 def _(a, h, k):
     return P(f"Анужин {Y(a, h, k)} графикийн орой ${pt(-h, k)}$ гэв. Зөв оройг бичээрэй.", f"Anujin says the vertex of {Y(a, h, k)} is ${pt(-h, k)}$. Write the right vertex.", f"${pt(h, k)}$",
-             [(f"${pt(-h, -k)}$", "outside-sign"), (f"${pt(h, -k)}$", "outside-sign"), (f"${pt(k, h)}$", "swap-hk"), (f"${pt(k, -h)}$", "swap-hk")],
+             [(f"${pt(-h, -k)}$", "outside-sign", ("Хоёр координатын тэмдэг хоёулаа буруу байна.", "Both coordinates have the wrong sign.")), (f"${pt(h, -k)}$", "outside-sign"), (f"${pt(k, h)}$", "swap-hk"), (f"${pt(k, -h)}$", "swap-hk")],
              (f"Орой дээр абсолют утга тэг болно: ${lin(1, -h)} = 0$, $x = {h}$. Анужин тэмдгийг эсрэгээр уншжээ.", f"At the vertex the absolute value is zero: ${lin(1, -h)} = 0$, $x = {h}$. Anujin read the sign the wrong way."), (f"$x = {-h}$ үед абсолют утга тэг болж байна уу?", f"Is the absolute value zero at $x = {-h}$?"), [chk(a, h, k, h, k), f"Ne(Abs({-h} - ({h})), 0)"])
 
 
@@ -660,7 +675,7 @@ def _(l, r, c, k):
     if good is None:  # both fit: nothing to reject
         raise AssertionError((p, q, c))
     return P(f"$f(x) = {pw2(l, r, c)}$. Анужин $f(x) = {k}$ тэгшитгэлээс $x = {rat(p)}$ ба $x = {rat(q)}$ гэсэн хоёр шийд гаргажээ. Аль нь үнэхээр шийд болох вэ?", f"$f(x) = {pw2(l, r, c)}$. From $f(x) = {k}$ Anujin got two solutions, $x = {rat(p)}$ and $x = {rat(q)}$. Which one is really a solution?", X_(good),
-             [(X_(bad), "outside-piece"), (X_(p, q), "outside-piece"), (("шийдгүй", "no solution"), "wrong-reason", (f"$x = {rat(good)}$ өөрийн хэсгийн нөхцөлийг хангана.", f"$x = {rat(good)}$ satisfies the condition of its piece."))],
+             [(X_(bad), "outside-piece"), (X_(p, q), "outside-piece", unfit(bad, bad == p)), (("шийдгүй", "no solution"), "wrong-reason", (f"$x = {rat(good)}$ өөрийн хэсгийн нөхцөлийг хангана.", f"$x = {rat(good)}$ satisfies the condition of its piece."))],
              (f"$x = {rat(bad)}$ нь ${lin(*(l if bad == p else r))}$ томьёоноос гарсан ч $x {'<' if bad == p else chr(92) + 'ge'} {c}$ нөхцөлийг хангахгүй. $x = {rat(good)}$ нөхцөлөө хангана.", f"$x = {rat(bad)}$ comes from ${lin(*(l if bad == p else r))}$ but does not satisfy $x {'<' if bad == p else chr(92) + 'ge'} {c}$. $x = {rat(good)}$ satisfies its condition."), ("Шийд бүр аль мөрнөөс гарсан бэ? Тэр мөрийн нөхцөлийг шалгаарай.", "Which row did each solution come from? Check that row's condition."), [f"Eq({S(p)} < {c}, {gp})", f"Eq({S(q)} >= {c}, {gq})", f"Eq({l[0]}*{S(p)} + ({l[1]}), {k})", f"Eq({r[0]}*{S(q)} + ({r[1]}), {k})"])
 
 
@@ -693,7 +708,7 @@ def _(a, h, k, y):
 def _(c, f):
     n = f // c
     return P(f"А зогсоол эхэлсэн цаг бүрд ${c}$ төгрөг, Б зогсоол хугацаанаас үл хамааран ${big(f)}$ төгрөг авна. Зогсох хугацаа $t$ цаг ямар байхад Б хямд вэ? Тэнцэтгэл бишээр бичээрэй.", f"Car park A charges ${c}$ tugriks for every started hour. Car park B charges ${big(f)}$ tugriks for any length of stay. For which stays of $t$ hours is B cheaper? Write an inequality.", f"$t > {n}$",
-             [(f"$t \\ge {n}$", "boundary", (f"Яг ${n}$ цагт А нь ${big(n*c)}$ төгрөг, хямд хэвээр.", f"At exactly ${n}$ hours A costs ${big(n*c)}$ tugriks, which is still cheaper.")), (f"$t > {rat(Q(f, c))}$", "proportional"), (f"$t > {n+1}$", "one-step-off", (f"${n+1}$ дэх цаг эхэлмэгц А үнэтэй болно.", f"A becomes dearer as soon as hour ${n+1}$ starts.")), (f"$t < {n}$", "wrong-reason", ("Богино хугацаанд А хямд.", "For short stays A is cheaper."))],
+             [(f"$t \\ge {n}$", "boundary", (f"Яг ${n}$ цагт А нь ${big(n*c)}$ төгрөг, хямд хэвээр.", f"At exactly ${n}$ hours A costs ${big(n*c)}$ tugriks, which is still cheaper.")), (f"$t > {rat(Q(f, c))}$", "proportional"), (f"$t > {n+1}$", "one-step-off", (f"${n+1}$ {nth(n + 1)} цаг эхэлмэгц А үнэтэй болно.", f"A becomes dearer as soon as hour ${n+1}$ starts.")), (f"$t < {n}$", "wrong-reason", ("Богино хугацаанд А хямд.", "For short stays A is cheaper."))],
              (f"${n}$ цаг хүртэл А хамгийн ихдээ ${big(n*c)}$ төгрөг. ${n}$ цагаас хэтэрмэгц ${big((n+1)*c)}$ төгрөг болж ${big(f)}$ төгрөгөөс давна.", f"Up to ${n}$ hours A costs at most ${big(n*c)}$ tugriks. As soon as the stay passes ${n}$ hours it costs ${big((n+1)*c)}$ tugriks, more than ${big(f)}$ tugriks."), (f"А зогсоолын төлбөр хэдэн цаг дээр ${big(f)}$ төгрөгөөс давах вэ?", f"When does the cost at A go above ${big(f)}$ tugriks?"), [f"{n*c} < {f}", f"{(n+1)*c} > {f}"])
 
 

@@ -190,9 +190,9 @@
             "For each pack divide the price by the size."
           ],
           "whyWrong": [
-            "Work out both values, then compare.",
+            "Work out the price of $1$ kg for all three packs, then compare.",
             null,
-            "Work out both values, then compare.",
+            "Work out the price of $1$ kg for all three packs, then compare.",
             "That is the price of a pack. Divide by its size."
           ],
           "check": [
@@ -266,7 +266,7 @@
           "whyWrong": [
             "That is the part filled in one hour.",
             "Multiplied instead of dividing.",
-            "Added instead of multiplying.",
+            "The unfilled part was added to the time. Divide the time by the part filled.",
             null
           ],
           "check": [
@@ -452,8 +452,8 @@
           ],
           "whyWrong": [
             null,
-            "Work out both values, then compare.",
-            "Work out both values, then compare.",
+            "Work out the price of $1$ l for all three packs, then compare.",
+            "Work out the price of $1$ l for all three packs, then compare.",
             "That is the price of a pack. Divide by its size."
           ],
           "check": [
@@ -528,7 +528,7 @@
             "That is the part filled in one hour.",
             "Multiplied instead of dividing.",
             null,
-            "Added instead of multiplying."
+            "The unfilled part was added to the time. Divide the time by the part filled."
           ],
           "check": [
             "Eq(Rational(2,5)*Rational(5,6)/Rational(1,3), 1)"
@@ -712,8 +712,8 @@
             "For each pack divide the price by the size."
           ],
           "whyWrong": [
-            "Work out both values, then compare.",
-            "Work out both values, then compare.",
+            "Work out the price of $1$ kg for all three packs, then compare.",
+            "Work out the price of $1$ kg for all three packs, then compare.",
             "That is the price of a pack. Divide by its size.",
             null
           ],
@@ -789,7 +789,7 @@
             "That is the part filled in one hour.",
             null,
             "Multiplied instead of dividing.",
-            "Added instead of multiplying."
+            "The unfilled part was added to the time. Divide the time by the part filled."
           ],
           "check": [
             "Eq(Rational(5,8)*Rational(6,5)/Rational(3,4), 1)"
@@ -1026,7 +1026,7 @@
           ],
           "whyWrong": [
             "Both ages grow by the same number, so the ratio changes.",
-            "Added instead of multiplying.",
+            "The years were added to the ratio. Add them to each person's age.",
             "That is the difference of the ages.",
             null
           ],
@@ -1060,7 +1060,7 @@
           "correctIndex": 0,
           "explanation": "Perimeter: $4 \\div 1 = 4$, $8 \\div 2 = 4$, $12 \\div 3 = 4$. Area: $1 \\div 1 = 1$, $4 \\div 2 = 2$, so its ratio changes.",
           "hints": [
-            "Divide each of the two rows by the first row."
+            "Divide each number in the two lower rows by the number above it in the first row."
           ],
           "whyWrong": [
             null,
@@ -1293,7 +1293,7 @@
           ],
           "whyWrong": [
             "Both ages grow by the same number, so the ratio changes.",
-            "Added instead of multiplying.",
+            "The years were added to the ratio. Add them to each person's age.",
             null,
             "That is the difference of the ages."
           ],
@@ -1327,7 +1327,7 @@
           "correctIndex": 3,
           "explanation": "Perimeter: $6 \\div 1 = 6$, $18 \\div 3 = 6$, $24 \\div 4 = 6$. Area: $2 \\div 1 = 2$, $18 \\div 3 = 6$, so its ratio changes.",
           "hints": [
-            "Divide each of the two rows by the first row."
+            "Divide each number in the two lower rows by the number above it in the first row."
           ],
           "whyWrong": [
             "One column is not enough. Check them all.",
@@ -1560,7 +1560,7 @@
           "whyWrong": [
             "Both ages grow by the same number, so the ratio changes.",
             null,
-            "Added instead of multiplying.",
+            "The years were added to the ratio. Add them to each person's age.",
             "That is the difference of the ages."
           ],
           "check": [
@@ -1593,7 +1593,7 @@
           "correctIndex": 2,
           "explanation": "Total edge length: $12 \\div 1 = 12$, $24 \\div 2 = 12$, $60 \\div 5 = 12$. Surface area: $6 \\div 1 = 6$, $24 \\div 2 = 12$, so its ratio changes.",
           "hints": [
-            "Divide each of the two rows by the first row."
+            "Divide each number in the two lower rows by the number above it in the first row."
           ],
           "whyWrong": [
             "One column is not enough. Check them all.",
@@ -2086,7 +2086,7 @@
           "id": "g7-pr-C-4b",
           "statement": "Is the proportion $\\frac{8}{12} = \\frac{14}{20}$ true or false? Check with the cross products.",
           "options": [
-            "true, $4 \\ne 6$",
+            "true",
             "false, $96 \\ne 280$",
             "false, $112 \\ne 240$",
             "false, $160 \\ne 168$"
@@ -2097,7 +2097,7 @@
             "Multiply along each diagonal."
           ],
           "whyWrong": [
-            "Compare cross products, not differences.",
+            "The cross products are $160$ and $168$, which are not equal.",
             "Multiply along the diagonals, not inside one fraction.",
             "Multiply along the diagonals, not top by top.",
             null
@@ -2107,7 +2107,7 @@
             "Ne(Rational(8,12), Rational(14,20))"
           ],
           "misconceptions": [
-            "added-instead",
+            "arith",
             "units-crossed",
             "units-crossed",
             null
@@ -2345,7 +2345,7 @@
         },
         {
           "id": "g7-pr-C-5c",
-          "statement": "In the formula $s = kt$ the the amount of water $s$ is in litres and time $t$ in minutes. What is the unit of $k$?",
+          "statement": "In the formula $s = kt$ the amount of water $s$ is in litres and time $t$ in minutes. What is the unit of $k$?",
           "options": [
             "min/l",
             "l",
@@ -2586,7 +2586,7 @@
             "$9$",
             "$6$",
             "$4$",
-            "$\\frac{3}{2}$"
+            "$\\frac{16}{9}$"
           ],
           "correctIndex": 0,
           "explanation": "One cup makes $4 \\div \\frac{2}{3} = 6$ cookies. $x = 6 \\cdot \\frac{3}{2} = 9$.",
@@ -3772,7 +3772,7 @@
             "$17\\,000$ tugriks"
           ],
           "correctIndex": 2,
-          "explanation": "From the graph, $1$ kg cost $5000$ tugriks. $5000 \\cdot 12 = 60\\,000$ tugriks.",
+          "explanation": "From the graph, $1$ kg costs $5000$ tugriks. $5000 \\cdot 12 = 60\\,000$ tugriks.",
           "hints": [
             "From a point you can read exactly, find the price of $1$ kg."
           ],
@@ -4616,7 +4616,7 @@
             null,
             "That gives more foreign money than tugriks. Which unit is worth more?",
             "Divide, do not subtract.",
-            "$x$ and $y$ are swapped."
+            "The number divided and the divisor are swapped."
           ],
           "check": [
             "Eq(Rational(4800,480), 10)"
@@ -4652,7 +4652,7 @@
           "whyWrong": [
             "There is not enough meat for that many.",
             null,
-            "Added instead of multiplying.",
+            "The two numbers are not added. See which ingredient runs out first.",
             "There is a slip in the calculation."
           ],
           "check": [
@@ -4724,7 +4724,7 @@
             "How much does $y$ grow when $x$ grows by one?"
           ],
           "whyWrong": [
-            "Added instead of multiplying.",
+            "The difference was kept constant. It is the ratio that stays constant.",
             "The division was left out.",
             "The division is the wrong way round.",
             null
@@ -4763,7 +4763,7 @@
           ],
           "whyWrong": [
             null,
-            "The division is the wrong way round.",
+            "Multiplied instead of dividing.",
             "Added instead of multiplying.",
             "The division was left out."
           ],
@@ -4772,7 +4772,7 @@
           ],
           "misconceptions": [
             null,
-            "rate-upside-down",
+            "multiplied-not-divided",
             "added-instead",
             "forgot-to-divide"
           ],
@@ -4839,7 +4839,7 @@
             "That gives more foreign money than tugriks. Which unit is worth more?",
             "Divide, do not subtract.",
             null,
-            "$x$ and $y$ are swapped."
+            "The number divided and the divisor are swapped."
           ],
           "check": [
             "Eq(Rational(35000,3500), 10)"
@@ -4874,7 +4874,7 @@
           ],
           "whyWrong": [
             "There is not enough flour for that many.",
-            "Added instead of multiplying.",
+            "The two numbers are not added. See which ingredient runs out first.",
             "There is a slip in the calculation.",
             null
           ],
@@ -4947,7 +4947,7 @@
             "How much does $y$ grow when $x$ grows by one?"
           ],
           "whyWrong": [
-            "Added instead of multiplying.",
+            "The difference was kept constant. It is the ratio that stays constant.",
             null,
             "The division was left out.",
             "The division is the wrong way round."
@@ -4985,7 +4985,7 @@
             "By what factor do the pages grow? The minutes grow by the same factor."
           ],
           "whyWrong": [
-            "The division is the wrong way round.",
+            "Multiplied instead of dividing.",
             "Added instead of multiplying.",
             null,
             "The division was left out."
@@ -4994,7 +4994,7 @@
             "Eq(Rational(15,6)*24, 60)"
           ],
           "misconceptions": [
-            "rate-upside-down",
+            "multiplied-not-divided",
             "added-instead",
             null,
             "forgot-to-divide"
@@ -5062,7 +5062,7 @@
             null,
             "That gives more foreign money than tugriks. Which unit is worth more?",
             "Divide, do not subtract.",
-            "$x$ and $y$ are swapped."
+            "The number divided and the divisor are swapped."
           ],
           "check": [
             "Eq(Rational(400,40), 10)"
@@ -5098,7 +5098,7 @@
           "whyWrong": [
             "There is not enough meat for that many.",
             null,
-            "Added instead of multiplying.",
+            "The two numbers are not added. See which ingredient runs out first.",
             "There is a slip in the calculation."
           ],
           "check": [
@@ -5170,7 +5170,7 @@
             "How much does $y$ grow when $x$ grows by one?"
           ],
           "whyWrong": [
-            "Added instead of multiplying.",
+            "The difference was kept constant. It is the ratio that stays constant.",
             "The division was left out.",
             "The division is the wrong way round.",
             null
@@ -5209,7 +5209,7 @@
           ],
           "whyWrong": [
             null,
-            "The division is the wrong way round.",
+            "Multiplied instead of dividing.",
             "Added instead of multiplying.",
             "The division was left out."
           ],
@@ -5218,7 +5218,7 @@
           ],
           "misconceptions": [
             null,
-            "rate-upside-down",
+            "multiplied-not-divided",
             "added-instead",
             "forgot-to-divide"
           ],
@@ -5286,7 +5286,7 @@
           "id": "g7-pr-G-2a",
           "statement": "$3$ shirts cost $72\\,000$ tugriks. To find the price of $7$ shirts, Nomin wrote $\\frac{3}{72\\,000} = \\frac{x}{7}$. Correct the mistake and find the price.",
           "options": [
-            "$3$ and $7$ should be swapped, $216\\,000$ tugriks",
+            "$3$ and $7$ should be swapped, $\\frac{216\\,000}{7}$ tugriks",
             "forgot to multiply, $504\\,000$ tugriks",
             "the units do not match, $168\\,000$ tugriks",
             "should have added, $76\\,000$ tugriks"
@@ -5297,7 +5297,7 @@
             "Are the tugriks in the same place on both sides?"
           ],
           "whyWrong": [
-            "Both numerators must be in the same unit.",
+            "A number of items and its own price go in one fraction. $72\\,000$ tugriks is the price of $3$ shirts.",
             "The division was left out.",
             null,
             "In a proportional relationship you multiply."
@@ -5587,7 +5587,7 @@
             "Are the tugriks in the same place on both sides?"
           ],
           "whyWrong": [
-            "Both numerators must be in the same unit.",
+            "A number of items and its own price go in one fraction. $26\\,000$ tugriks is the price of $4$ notebooks.",
             null,
             "The division was left out.",
             "In a proportional relationship you multiply."
@@ -5878,7 +5878,7 @@
           ],
           "whyWrong": [
             null,
-            "Both numerators must be in the same unit.",
+            "A number of items and its own price go in one fraction. $45\\,000$ tugriks is the price of $5$ books.",
             "The division was left out.",
             "In a proportional relationship you multiply."
           ],
@@ -6143,7 +6143,7 @@
             "Find the price of $24$ bottles in each shop."
           ],
           "whyWrong": [
-            "That is the difference of two packs of different sizes.",
+            "That is the difference of the two pack prices. The packs hold different numbers of bottles.",
             "That is the saving on one bottle.",
             null,
             "That is what you pay in the cheaper shop."
@@ -6391,7 +6391,7 @@
           ],
           "whyWrong": [
             null,
-            "That is the difference of two packs of different sizes.",
+            "That is the difference of the two pack prices. The packs hold different numbers of bottles.",
             "That is the saving on one bottle.",
             "That is what you pay in the cheaper shop."
           ],
@@ -6637,7 +6637,7 @@
             "Find the price of $15$ bottles in each shop."
           ],
           "whyWrong": [
-            "That is the difference of two packs of different sizes.",
+            "That is the difference of the two pack prices. The packs hold different numbers of bottles.",
             "That is the saving on one bottle.",
             null,
             "That is what you pay in the cheaper shop."
@@ -6930,7 +6930,7 @@
             "$45$ min"
           ],
           "correctIndex": 1,
-          "explanation": "In one hour they fill $\\frac{1}{3} \\div \\frac{1}{4} = \\frac{4}{3}$ and $\\frac{1}{2} \\div \\frac{3}{4} = \\frac{2}{3}$, together $2$ of a pool. $60 \\div 2 = 30$ minutes.",
+          "explanation": "In one hour they fill $\\frac{1}{3} \\div \\frac{1}{4} = \\frac{4}{3}$ and $\\frac{1}{2} \\div \\frac{3}{4} = \\frac{2}{3}$, together $2$ pools. $60 \\div 2 = 30$ minutes.",
           "hints": [
             "What part of the pool does each tap fill in one hour?"
           ],
@@ -7041,7 +7041,7 @@
             "$30$ min"
           ],
           "correctIndex": 0,
-          "explanation": "In one hour they fill $\\frac{1}{4} \\div \\frac{1}{8} = 2$ and $\\frac{1}{3} \\div \\frac{1}{3} = 1$, together $3$ of a pool. $60 \\div 3 = 20$ minutes.",
+          "explanation": "In one hour they fill $\\frac{1}{4} \\div \\frac{1}{8} = 2$ and $\\frac{1}{3} \\div \\frac{1}{3} = 1$, together $3$ pools. $60 \\div 3 = 20$ minutes.",
           "hints": [
             "What part of the pool does each tap fill in one hour?"
           ],
@@ -7731,7 +7731,7 @@
           "whyWrong": [
             "The order is reversed.",
             "Among negatives the one nearer zero is larger.",
-            "There is a slip in the calculation.",
+            "A negative number is always less than a positive one.",
             null
           ],
           "check": [
@@ -7742,7 +7742,7 @@
           "misconceptions": [
             "order-reversed",
             "negatives-order",
-            "arith",
+            "negatives-order",
             null
           ],
           "type": "compare",
@@ -7850,7 +7850,7 @@
             "Among negatives the one nearer zero is larger.",
             "Among negatives the one nearer zero is larger.",
             null,
-            "Compare them again place by place."
+            "$-12.5$ is nearer zero than $-19.8$, so it is larger."
           ],
           "check": [
             "Eq(Min(Rational(-107,5),Rational(-99,5),Rational(-219,10),Rational(-25,2)), Rational(-219,10))",
@@ -8352,7 +8352,7 @@
           ],
           "whyWrong": [
             "An end value was counted wrongly.",
-            "One was missed. Zero is an integer too.",
+            "One was missed. $-4$ is in this interval too.",
             "An end value was counted wrongly.",
             null
           ],
@@ -8841,7 +8841,7 @@
             "The order is reversed.",
             null,
             "Among negatives the one nearer zero is larger.",
-            "There is a slip in the calculation."
+            "Among negatives the one nearer zero is larger."
           ],
           "check": [
             "Rational(-23,10) < Rational(-9,4)",
@@ -8852,7 +8852,7 @@
             "order-reversed",
             null,
             "negatives-order",
-            "arith"
+            "negatives-order"
           ],
           "type": "compare",
           "kind": "4",
@@ -8957,7 +8957,7 @@
           ],
           "whyWrong": [
             null,
-            "Among negatives the one nearer zero is larger.",
+            "The order is reversed.",
             "Among negatives the one nearer zero is larger.",
             "Compare them again place by place."
           ],
@@ -8967,7 +8967,7 @@
           ],
           "misconceptions": [
             null,
-            "negatives-order",
+            "order-reversed",
             "negatives-order",
             "arith"
           ],
@@ -9083,7 +9083,7 @@
           ],
           "whyWrong": [
             "Moved the wrong way on the number line.",
-            "The two numbers were added. Find how far to move from $A$.",
+            "The two numbers were added. Find which way and how many units to move from $A$ to $B$.",
             "That is the number at $B$, not the number added.",
             null
           ],
@@ -9665,7 +9665,7 @@
           ],
           "whyWrong": [
             "Moved the wrong way on the number line.",
-            "The two numbers were added. Find how far to move from $A$.",
+            "The two numbers were added. Find which way and how many units to move from $A$ to $B$.",
             null,
             "That is the number at $B$, not the number added."
           ],
@@ -10248,7 +10248,7 @@
           "whyWrong": [
             "Moved the wrong way on the number line.",
             null,
-            "The two numbers were added. Find how far to move from $A$.",
+            "The two numbers were added. Find which way and how many units to move from $A$ to $B$.",
             "That is the number at $B$, not the number added."
           ],
           "figure": {
@@ -10679,7 +10679,7 @@
           ],
           "whyWrong": [
             null,
-            "That is the sum of a row.",
+            "There is a slip in the calculation.",
             "The sign of the answer is wrong.",
             "It still has to be taken from the row sum."
           ],
@@ -10689,7 +10689,7 @@
           ],
           "misconceptions": [
             null,
-            "missed-term",
+            "arith",
             "sign-lost",
             "missed-term"
           ],
@@ -10955,7 +10955,7 @@
           "whyWrong": [
             "This equals $-\\frac{7}{9}$.",
             "This equals $-\\frac{7}{9}$.",
-            "This equals $-\\frac{7}{9}$.",
+            "Two of the other fractions equal this one.",
             null
           ],
           "check": [
@@ -11171,14 +11171,14 @@
             "$\\frac{-5}{-8}$"
           ],
           "correctIndex": 1,
-          "explanation": "Three of them equal $\\frac{5}{8}$, but $-\\frac{5}{8}$.",
+          "explanation": "Three of them equal $\\frac{5}{8}$, but $-\\frac{5}{8}$ does not.",
           "hints": [
             "How many minus signs are in each fraction?"
           ],
           "whyWrong": [
             "This equals $\\frac{5}{8}$.",
             null,
-            "This equals $\\frac{5}{8}$.",
+            "Two of the other fractions equal this one.",
             "This equals $\\frac{5}{8}$."
           ],
           "check": [
@@ -11394,14 +11394,14 @@
             "$\\frac{4}{11}$"
           ],
           "correctIndex": 3,
-          "explanation": "Three of them equal $-\\frac{4}{11}$, but $\\frac{4}{11}$.",
+          "explanation": "Three of them equal $-\\frac{4}{11}$, but $\\frac{4}{11}$ does not.",
           "hints": [
             "How many minus signs are in each fraction?"
           ],
           "whyWrong": [
             "This equals $-\\frac{4}{11}$.",
             "This equals $-\\frac{4}{11}$.",
-            "This equals $-\\frac{4}{11}$.",
+            "Two of the other fractions equal this one.",
             null
           ],
           "check": [
@@ -11677,7 +11677,7 @@
             "Turn every subtraction into adding the opposite."
           ],
           "whyWrong": [
-            "Subtracting a negative is adding its opposite.",
+            "$\\frac{5}{6}$ is positive, so it is subtracted, not added.",
             "Subtracting a negative is adding its opposite.",
             null,
             "The sign of the answer is wrong."
@@ -11942,7 +11942,7 @@
           "whyWrong": [
             "Subtracting a negative is adding its opposite.",
             null,
-            "Subtracting a negative is adding its opposite.",
+            "$\\frac{1}{3}$ is positive, so it is subtracted, not added.",
             "The sign of the answer is wrong."
           ],
           "check": [
@@ -12204,7 +12204,7 @@
           ],
           "whyWrong": [
             null,
-            "Subtracting a negative is adding its opposite.",
+            "$\\frac{7}{10}$ is positive, so it is subtracted, not added.",
             "Subtracting a negative is adding its opposite.",
             "The sign of the answer is wrong."
           ],
@@ -13031,7 +13031,7 @@
             "$6.2$",
             "$-12.4$",
             "$-6.2$",
-            "$1$"
+            "$-1$"
           ],
           "correctIndex": 2,
           "explanation": "$6.2 \\cdot \\left(-\\frac{3}{4} + \\left(-\\frac{1}{4}\\right)\\right) = 6.2 \\cdot (-1) = -6.2$.",
@@ -13394,7 +13394,7 @@
           "whyWrong": [
             "The sign of the answer is wrong.",
             "That is the whole change. Divide by the hours.",
-            "Subtracting a negative is adding its opposite.",
+            "The first reading $3$ is positive, so subtract it, do not add it: $-3 - 3$.",
             null
           ],
           "figure": {
@@ -13985,7 +13985,7 @@
         },
         {
           "id": "g7-ra-F-5c",
-          "statement": "Four entries on an account (in tugriks).\n\n| Entry | $1$ | $2$ | $3$ | $4$ |\n| --- | --- | --- | --- | --- |\n| Change | $-4500$ | $-16\\,000$ | $+25\\,000$ | $-8900$ |\n\nThe balance afterwards was $12\\,700$ tugriks. What was it at the start?",
+          "statement": "Four entries on an account (in tugriks).\n\n| Entry | $1$ | $2$ | $3$ | $4$ |\n| --- | --- | --- | --- | --- |\n| Change | $-4500$ | $+25\\,000$ | $-16\\,000$ | $-8900$ |\n\nThe balance afterwards was $12\\,700$ tugriks. What was it at the start?",
           "options": [
             "$8300$ tugriks",
             "$4400$ tugriks",
@@ -13999,12 +13999,12 @@
           ],
           "whyWrong": [
             "Take the total change away from the final balance.",
-            "That is only the total change.",
+            "That is only the size of the total change. Find the starting balance.",
             "Only the last entry was undone.",
             null
           ],
           "check": [
-            "Eq(17100 + (-4500) + (-16000) + (25000) + (-8900), 12700)"
+            "Eq(17100 + (-4500) + (25000) + (-16000) + (-8900), 12700)"
           ],
           "misconceptions": [
             "wrong-operation",
@@ -14077,7 +14077,7 @@
             "The sign of the answer is wrong.",
             null,
             "That is the whole change. Divide by the hours.",
-            "Subtracting a negative is adding its opposite."
+            "The first reading $2$ is positive, so subtract it, do not add it: $-6 - 2$."
           ],
           "figure": {
             "mode": "plane",
@@ -15586,7 +15586,7 @@
         },
         {
           "id": "g7-ra-H-7a",
-          "statement": "Choose two of $-4,\\ -\\frac{3}{2},\\ \\frac{1}{2},\\ 5$ and multiply them. What is the smallest possible product?",
+          "statement": "Any two of $-4,\\ -\\frac{3}{2},\\ \\frac{1}{2},\\ 5$ are multiplied together. What is the smallest possible product?",
           "options": [
             "$6$",
             "$-\\frac{3}{4}$",
@@ -16243,7 +16243,7 @@
         },
         {
           "id": "g7-ra-H-7b",
-          "statement": "Choose two of $-6,\\ -\\frac{1}{3},\\ \\frac{3}{4},\\ 2$ and multiply them. What is the smallest possible product?",
+          "statement": "Any two of $-6,\\ -\\frac{1}{3},\\ \\frac{3}{4},\\ 2$ are multiplied together. What is the smallest possible product?",
           "options": [
             "$2$",
             "$-12$",
@@ -16294,7 +16294,7 @@
           ],
           "whyWrong": [
             "The order of operations was broken.",
-            "Subtracting a negative is adding its opposite.",
+            "The product $\\frac{3}{8}$ is positive, so it is subtracted, not added.",
             null,
             "The sign of the answer is wrong."
           ],
@@ -16330,7 +16330,7 @@
             "Work out the bracket first."
           ],
           "whyWrong": [
-            "Subtracting a negative is adding its opposite.",
+            "$c$ is positive, so subtract it: $-1.6 - 0.4$.",
             "$a$ multiplies both terms in the bracket.",
             "The sign of the answer is wrong.",
             null
@@ -16824,7 +16824,7 @@
         },
         {
           "id": "g7-ra-H-7c",
-          "statement": "Choose two of $-\\frac{5}{2},\\ -2,\\ \\frac{3}{2},\\ 4$ and multiply them. What is the smallest possible product?",
+          "statement": "Any two of $-\\frac{5}{2},\\ -2,\\ \\frac{3}{2},\\ 4$ are multiplied together. What is the smallest possible product?",
           "options": [
             "$-10$",
             "$5$",
@@ -16928,7 +16928,7 @@
             "That is the number of pairs of jumps.",
             "One step out.",
             null,
-            "One step out."
+            "One extra pair of jumps was counted."
           ],
           "check": [
             "Eq(16, 2*8)",
@@ -17041,7 +17041,7 @@
             "That is the number of pairs of jumps.",
             null,
             "One step out.",
-            "One step out."
+            "One extra pair of jumps was counted."
           ],
           "check": [
             "Eq(12, 2*6)",
@@ -17154,7 +17154,7 @@
             null,
             "That is the number of pairs of jumps.",
             "One step out.",
-            "One step out."
+            "One extra pair of jumps was counted."
           ],
           "check": [
             "Eq(20, 2*10)",
@@ -18250,7 +18250,7 @@
             "The wrong inverse was used: undo adding by subtracting and subtracting by adding.",
             "A sign was lost.",
             null,
-            "It still has to be divided by the coefficient of $x$."
+            "It still has to be divided by the coefficient of $n$."
           ],
           "check": [
             "Eq(Rational(-3,1)*Rational(-4,1) + Rational(5,1), Rational(17,1))"
@@ -18723,7 +18723,7 @@
             null,
             "The wrong inverse was used: undo adding by subtracting and subtracting by adding.",
             "A sign was lost.",
-            "It still has to be divided by the coefficient of $x$."
+            "It still has to be divided by the coefficient of $y$."
           ],
           "check": [
             "Eq(Rational(5,1)*Rational(-5,1) + Rational(-4,1), Rational(-29,1))"
@@ -18760,7 +18760,7 @@
             "The wrong inverse was used: undo adding by subtracting and subtracting by adding.",
             null,
             "A sign was lost.",
-            "It still has to be divided by the coefficient of $x$."
+            "It still has to be divided by the coefficient of $n$."
           ],
           "check": [
             "Eq(Rational(-2,1)*Rational(7,1) + Rational(8,1), Rational(-6,1))"
@@ -19271,7 +19271,7 @@
           "whyWrong": [
             "The wrong inverse was used: undo adding by subtracting and subtracting by adding.",
             "A sign was lost.",
-            "It still has to be divided by the coefficient of $x$.",
+            "It still has to be divided by the coefficient of $m$.",
             null
           ],
           "check": [
@@ -19309,7 +19309,7 @@
             null,
             "The wrong inverse was used: undo adding by subtracting and subtracting by adding.",
             "A sign was lost.",
-            "It still has to be divided by the coefficient of $x$."
+            "It still has to be divided by the coefficient of $n$."
           ],
           "check": [
             "Eq(Rational(-6,1)*Rational(3,1) + Rational(-2,1), Rational(-20,1))"
@@ -19741,7 +19741,7 @@
       "variants": [
         {
           "id": "g7-eq-C-1a",
-          "statement": "$-4x + 7 = 19$. Write the line you get after moving the plain number to the right side.",
+          "statement": "$-4x + 7 = 19$. Move the plain number to the right side, simplify the right side, and write the equation you get.",
           "options": [
             "$-4x = 26$",
             "$-4x = -12$",
@@ -19946,7 +19946,7 @@
           ],
           "whyWrong": [
             "The amount is going down.",
-            "The fixed part and the price for one were swapped.",
+            "The starting amount and the change each time were swapped.",
             "The fixed part was left out.",
             null
           ],
@@ -19969,7 +19969,7 @@
         },
         {
           "id": "g7-eq-C-1b",
-          "statement": "$6x - 5 = -17$. Write the line you get after moving the plain number to the right side.",
+          "statement": "$6x - 5 = -17$. Move the plain number to the right side, simplify the right side, and write the equation you get.",
           "options": [
             "$6x = -12$",
             "$6x = -22$",
@@ -20197,7 +20197,7 @@
         },
         {
           "id": "g7-eq-C-1c",
-          "statement": "$-9x - 8 = 10$. Write the line you get after moving the plain number to the right side.",
+          "statement": "$-9x - 8 = 10$. Move the plain number to the right side, simplify the right side, and write the equation you get.",
           "options": [
             "$-9x = 2$",
             "$-9x = -18$",
@@ -20402,7 +20402,7 @@
           ],
           "whyWrong": [
             "The amount is going down.",
-            "The fixed part and the price for one were swapped.",
+            "The starting amount and the change each time were swapped.",
             "The fixed part was left out.",
             null
           ],
@@ -24911,7 +24911,7 @@
             "Put the number in brackets in place of $x$."
           ],
           "whyWrong": [
-            "Check whether the end value counts.",
+            "$-1 > 1$ is false, so $x = 5$ does not satisfy it.",
             "A sign was lost.",
             "A sign was lost.",
             null
@@ -25493,7 +25493,7 @@
             "How much comes off at each lunch?"
           ],
           "whyWrong": [
-            "One out.",
+            "The money that must be left was not taken into account.",
             "One out.",
             null,
             "One out."
@@ -25503,7 +25503,7 @@
             "Eq(42750 - 35500, 7250)"
           ],
           "misconceptions": [
-            "one-step-off",
+            "missed-fixed",
             "one-step-off",
             null,
             "one-step-off"
@@ -25758,7 +25758,7 @@
             "How much comes off at each lunch?"
           ],
           "whyWrong": [
-            "One out.",
+            "The money that must be left was not taken into account.",
             null,
             "One out.",
             "One out."
@@ -25768,7 +25768,7 @@
             "Eq(34400 - 28800, 5600)"
           ],
           "misconceptions": [
-            "one-step-off",
+            "missed-fixed",
             null,
             "one-step-off",
             "one-step-off"
@@ -26024,7 +26024,7 @@
           ],
           "whyWrong": [
             null,
-            "One out.",
+            "The money that must be left was not taken into account.",
             "One out.",
             "One out."
           ],
@@ -26034,7 +26034,7 @@
           ],
           "misconceptions": [
             null,
-            "one-step-off",
+            "missed-fixed",
             "one-step-off",
             "one-step-off"
           ],
@@ -29088,7 +29088,7 @@
             "What must the total be?"
           ],
           "whyWrong": [
-            "The mean so far is different, so this is too little or too much.",
+            "The mean so far is lower than this, so this score is not enough.",
             "Check whether the end value counts.",
             null,
             "Work with totals, not means."
@@ -29405,7 +29405,7 @@
             "What must the total be?"
           ],
           "whyWrong": [
-            "The mean so far is different, so this is too little or too much.",
+            "The mean so far is lower than this, so this score is not enough.",
             null,
             "Check whether the end value counts.",
             "Work with totals, not means."
@@ -29723,7 +29723,7 @@
           ],
           "whyWrong": [
             null,
-            "The mean so far is different, so this is too little or too much.",
+            "The mean so far is lower than this, so this score is not enough.",
             "Check whether the end value counts.",
             "Work with totals, not means."
           ],
@@ -30297,8 +30297,8 @@
           "options": [
             "they are equal",
             "the first is larger, by $39$",
-            "the second is larger, by $39$",
-            "the second is larger, by $40$"
+            "the second is larger, by $9$",
+            "the second is larger, by $39$"
           ],
           "correctIndex": 0,
           "explanation": "$0.36 \\cdot 75 = 27$ and $0.75 \\cdot 36 = 27$. They are the same.",
@@ -30581,7 +30581,7 @@
           "options": [
             "they are equal",
             "the first is larger, by $1.4$",
-            "the second is larger, by $26$",
+            "the first is larger, by $25$",
             "the second is larger, by $1.4$"
           ],
           "correctIndex": 3,
@@ -30866,7 +30866,7 @@
             "they are equal",
             "the second is larger, by $3$",
             "the first is larger, by $3$",
-            "the second is larger, by $8$"
+            "the second is larger, by $7$"
           ],
           "correctIndex": 2,
           "explanation": "$0.08 \\cdot 450 = 36$ and $0.15 \\cdot 220 = 33$. The difference is $3$.",
@@ -31150,7 +31150,7 @@
             "The change was divided by the new value. Divide by the original.",
             null,
             "The amount of the change goes on top.",
-            "Multiplying and dividing were swapped."
+            "The numerator and the denominator were swapped."
           ],
           "check": [
             "Eq(80*(1 - Rational(20,80)), 60)"
@@ -31372,7 +31372,7 @@
           "whyWrong": [
             "The change was divided by the new value. Divide by the original.",
             "The amount of the change goes on top.",
-            "Multiplying and dividing were swapped.",
+            "The numerator and the denominator were swapped.",
             null
           ],
           "check": [
@@ -31596,7 +31596,7 @@
             "The change was divided by the new value. Divide by the original.",
             null,
             "The amount of the change goes on top.",
-            "Multiplying and dividing were swapped."
+            "The numerator and the denominator were swapped."
           ],
           "check": [
             "Eq(120*(1 - Rational(30,120)), 90)"
@@ -31720,8 +31720,8 @@
           ],
           "whyWrong": [
             null,
-            "Work out both values, then compare.",
-            "Work out both values, then compare.",
+            "Work out all three increases, then compare.",
+            "Work out all three increases, then compare.",
             "There is a slip in the calculation."
           ],
           "check": [
@@ -31966,8 +31966,8 @@
             "Divide each increase by the number of the year before."
           ],
           "whyWrong": [
-            "Work out both values, then compare.",
-            "Work out both values, then compare.",
+            "Work out all three increases, then compare.",
+            "Work out all three increases, then compare.",
             null,
             "There is a slip in the calculation."
           ],
@@ -32214,8 +32214,8 @@
           ],
           "whyWrong": [
             null,
-            "Work out both values, then compare.",
-            "Work out both values, then compare.",
+            "Work out all three increases, then compare.",
+            "Work out all three increases, then compare.",
             "There is a slip in the calculation."
           ],
           "check": [
@@ -33161,7 +33161,7 @@
           ],
           "whyWrong": [
             null,
-            "VAT was worked out from the price before tax, not from the total.",
+            "VAT is worked out from the price before tax, not from the total.",
             "That is the price before tax.",
             "The total already includes the tax."
           ],
@@ -33341,7 +33341,7 @@
             "$50\\%$"
           ],
           "correctIndex": 1,
-          "explanation": "Out of $3 + 1 = 4$ bars, $1$ are free: $\\frac{1}{4} = 25\\%$.",
+          "explanation": "Out of $3 + 1 = 4$ bars, $1$ is free: $\\frac{1}{4} = 25\\%$.",
           "hints": [
             "How many do you pay for and how many do you get?"
           ],
@@ -33420,7 +33420,7 @@
             "First find the price before tax."
           ],
           "whyWrong": [
-            "VAT was worked out from the price before tax, not from the total.",
+            "VAT is worked out from the price before tax, not from the total.",
             "That is the price before tax.",
             "The total already includes the tax.",
             null
@@ -33601,7 +33601,7 @@
             "$10\\%$"
           ],
           "correctIndex": 0,
-          "explanation": "Out of $4 + 1 = 5$ bars, $1$ are free: $\\frac{1}{5} = 20\\%$.",
+          "explanation": "Out of $4 + 1 = 5$ bars, $1$ is free: $\\frac{1}{5} = 20\\%$.",
           "hints": [
             "How many do you pay for and how many do you get?"
           ],
@@ -33680,7 +33680,7 @@
             "First find the price before tax."
           ],
           "whyWrong": [
-            "VAT was worked out from the price before tax, not from the total.",
+            "VAT is worked out from the price before tax, not from the total.",
             "That is the price before tax.",
             null,
             "The total already includes the tax."
@@ -34106,7 +34106,7 @@
             "One year's interest was already added by the end of the first year.",
             null,
             "The time was left out.",
-            "That is only the amount of the change."
+            "That is the balance after one year as a percent of the starting amount."
           ],
           "check": [
             "Eq(500000*(1 + Rational(8,100)*1), 540000)",
@@ -34392,7 +34392,7 @@
             null,
             "One year's interest was already added by the end of the first year.",
             "The time was left out.",
-            "That is only the amount of the change."
+            "That is the balance after one year as a percent of the starting amount."
           ],
           "check": [
             "Eq(400000*(1 + Rational(10,100)*1), 440000)",
@@ -34677,7 +34677,7 @@
           "whyWrong": [
             "One year's interest was already added by the end of the first year.",
             "The time was left out.",
-            "That is only the amount of the change.",
+            "That is the balance after one year as a percent of the starting amount.",
             null
           ],
           "check": [
@@ -34828,7 +34828,7 @@
           ],
           "whyWrong": [
             "Check the answer against what was given.",
-            "That is only the amount of the change.",
+            "The amount of the change goes on top, not the new value.",
             null,
             "That is the difference of the numbers, not a percent."
           ],
@@ -35095,7 +35095,7 @@
           "whyWrong": [
             "Check the answer against what was given.",
             null,
-            "That is only the amount of the change.",
+            "The amount of the change goes on top, not the new value.",
             "That is the difference of the numbers, not a percent."
           ],
           "check": [
@@ -35361,7 +35361,7 @@
           "whyWrong": [
             null,
             "Check the answer against what was given.",
-            "That is only the amount of the change.",
+            "The amount of the change goes on top, not the new value.",
             "That is the difference of the numbers, not a percent."
           ],
           "check": [
@@ -35865,7 +35865,7 @@
             "That is the difference of the numbers, not a percent.",
             null,
             "That is the part that is left.",
-            "That is only the amount of the change."
+            "That is the guess as a percent of the true number."
           ],
           "check": [
             "Eq(Abs(46-40)*100/Integer(40), Rational(15,1))"
@@ -36088,7 +36088,7 @@
           "whyWrong": [
             "A percent cannot be added like grams.",
             "That is only the amount of the change.",
-            "There is a slip in the calculation.",
+            "That is the reading of the scale, not the true mass.",
             null
           ],
           "check": [
@@ -37167,7 +37167,7 @@
             "That is the distance. It still has to be divided by the speed.",
             "$75$ km belongs to $3$ cm, not to $1$ cm.",
             null,
-            "Check the adding and subtracting."
+            "Check your multiplication and division."
           ],
           "check": [
             "Eq(Rational(75, 3)*8/80, Rational('5/2'))"
@@ -37627,7 +37627,7 @@
             "That is the distance. It still has to be divided by the speed.",
             null,
             "$60$ km belongs to $2$ cm, not to $1$ cm.",
-            "Check the adding and subtracting."
+            "Check your multiplication and division."
           ],
           "check": [
             "Eq(Rational(60, 2)*9/90, Rational('3'))"
@@ -38087,7 +38087,7 @@
             null,
             "That is the distance. It still has to be divided by the speed.",
             "$50$ km belongs to $4$ cm, not to $1$ cm.",
-            "Check the adding and subtracting."
+            "Check your multiplication and division."
           ],
           "check": [
             "Eq(Rational(50, 4)*12/60, Rational('5/2'))"
@@ -38379,7 +38379,7 @@
             null,
             "That is the ratio of the areas. The ratio of the lengths is its square root.",
             "Take the square root, do not halve.",
-            "A scale multiplies. It does not add or subtract."
+            "That is the difference of the areas. Divide to find how many times larger the area became."
           ],
           "check": [
             "Eq(6*3**2, 54)"
@@ -38768,7 +38768,7 @@
           "whyWrong": [
             "That is the ratio of the areas. The ratio of the lengths is its square root.",
             "Take the square root, do not halve.",
-            "A scale multiplies. It does not add or subtract.",
+            "That is the difference of the areas. Divide to find how many times larger the area became.",
             null
           ],
           "check": [
@@ -38806,7 +38806,7 @@
             null,
             "The larger the number in the scale, the smaller the drawing.",
             "That is the real length in metres.",
-            "Check the adding and subtracting."
+            "Check your multiplication and division."
           ],
           "check": [
             "Eq(Rational(6*100, 40), Rational('15'))"
@@ -39159,7 +39159,7 @@
             "That is the ratio of the areas. The ratio of the lengths is its square root.",
             "Take the square root, do not halve.",
             null,
-            "A scale multiplies. It does not add or subtract."
+            "That is the difference of the areas. Divide to find how many times larger the area became."
           ],
           "check": [
             "Eq(8*5**2, 200)"
@@ -39195,7 +39195,7 @@
           "whyWrong": [
             "The larger the number in the scale, the smaller the drawing.",
             "That is the real length in metres.",
-            "Check the adding and subtracting.",
+            "Check your multiplication and division.",
             null
           ],
           "check": [
@@ -40866,8 +40866,8 @@
           ],
           "whyWrong": [
             "Vertical angles are equal. Their sum need not be $180^\\circ$.",
-            "Vertical angles are equal. Their sum need not be $180^\\circ$.",
-            "Vertical angles are equal. Their sum need not be $180^\\circ$.",
+            "Do not add vertical angles. Set them equal.",
+            "Do not add vertical angles. Set them equal.",
             null
           ],
           "figure": {
@@ -41515,7 +41515,7 @@
           ],
           "whyWrong": [
             "That is the sum of the two known angles.",
-            "One part is left out.",
+            "One angle was not subtracted.",
             null,
             "The angles of a triangle add to $180^\\circ$, not $360^\\circ$."
           ],
@@ -41657,7 +41657,7 @@
             null,
             "That is the sum of two angles. It still has to be halved.",
             "The equal angles are at $A$ and $B$.",
-            "That is the size of a different angle."
+            "That is half of $40^\\circ$. First subtract $40^\\circ$ from $180^\\circ$, then halve."
           ],
           "figure": {
             "mode": "geo",
@@ -41789,7 +41789,7 @@
           ],
           "whyWrong": [
             "That is the angle of the triangle at $B$.",
-            "One part is left out.",
+            "One angle was not subtracted.",
             null,
             "Check the adding and subtracting."
           ],
@@ -41970,8 +41970,8 @@
           "whyWrong": [
             "Not every three numbers with the right sum make a triangle.",
             null,
-            "One part is left out.",
-            "One part is left out."
+            "A possible case is left out. Test them all in order.",
+            "A possible case is left out. Test them all in order."
           ],
           "check": [
             "4 + 7 > 9",
@@ -42010,7 +42010,7 @@
           ],
           "whyWrong": [
             "That is the sum of the two known angles.",
-            "One part is left out.",
+            "One angle was not subtracted.",
             null,
             "The angles of a triangle add to $180^\\circ$, not $360^\\circ$."
           ],
@@ -42152,7 +42152,7 @@
             null,
             "The angle at $B$ was not subtracted.",
             "The equal angles are at $A$ and $B$.",
-            "That is the size of a different angle."
+            "$55^\\circ$ is a base angle. Subtract $55^\\circ$ twice from $180^\\circ$."
           ],
           "figure": {
             "mode": "geo",
@@ -42284,7 +42284,7 @@
           ],
           "whyWrong": [
             "That is the angle of the triangle at $B$.",
-            "One part is left out.",
+            "One angle was not subtracted.",
             null,
             "Check the adding and subtracting."
           ],
@@ -42423,7 +42423,7 @@
           "correctIndex": 0,
           "explanation": "$50 + 70 + 80 = 200$. The angles of a triangle must add to $180^\\circ$.",
           "hints": [
-            "Draw one, then ask whether anything can still change."
+            "First find the sum of the three angles."
           ],
           "whyWrong": [
             null,
@@ -42465,7 +42465,7 @@
           "whyWrong": [
             "Not every three numbers with the right sum make a triangle.",
             null,
-            "One part is left out.",
+            "A possible case is left out. Test them all in order.",
             "Add the two shortest sides and compare with the longest."
           ],
           "check": [
@@ -42505,7 +42505,7 @@
           ],
           "whyWrong": [
             "That is the sum of the two known angles.",
-            "One part is left out.",
+            "One angle was not subtracted.",
             null,
             "The angles of a triangle add to $180^\\circ$, not $360^\\circ$."
           ],
@@ -42647,7 +42647,7 @@
             null,
             "That is the sum of two angles. It still has to be halved.",
             "The equal angles are at $A$ and $B$.",
-            "That is the size of a different angle."
+            "That is half of $100^\\circ$. First subtract $100^\\circ$ from $180^\\circ$, then halve."
           ],
           "figure": {
             "mode": "geo",
@@ -42779,7 +42779,7 @@
           ],
           "whyWrong": [
             "That is the angle of the triangle at $B$.",
-            "One part is left out.",
+            "One angle was not subtracted.",
             null,
             "Check the adding and subtracting."
           ],
@@ -42960,8 +42960,8 @@
           "whyWrong": [
             "Not every three numbers with the right sum make a triangle.",
             null,
-            "One part is left out.",
-            "One part is left out."
+            "A possible case is left out. Test them all in order.",
+            "A possible case is left out. Test them all in order."
           ],
           "check": [
             "2 + 6 > 7",
@@ -46619,7 +46619,7 @@
             "Does it go around the edge, or fill the inside?"
           ],
           "whyWrong": [
-            "The two formulas are swapped: length $2\\pi r$, area $\\pi r^2$.",
+            "That is the area formula, but here the length around the edge is needed.",
             "The two formulas are swapped: length $2\\pi r$, area $\\pi r^2$.",
             "The two formulas are swapped: length $2\\pi r$, area $\\pi r^2$.",
             null
@@ -47994,7 +47994,7 @@
             "Does it go around the edge, or fill the inside?"
           ],
           "whyWrong": [
-            "The two formulas are swapped: length $2\\pi r$, area $\\pi r^2$.",
+            "That is the length formula, but here the area to be covered is needed.",
             "The two formulas are swapped: length $2\\pi r$, area $\\pi r^2$.",
             null,
             "The two formulas are swapped: length $2\\pi r$, area $\\pi r^2$."
@@ -49301,7 +49301,7 @@
             "Does it go around the edge, or fill the inside?"
           ],
           "whyWrong": [
-            "The two formulas are swapped: length $2\\pi r$, area $\\pi r^2$.",
+            "That is the area formula, but here the length around the edge is needed.",
             null,
             "The two formulas are swapped: length $2\\pi r$, area $\\pi r^2$.",
             "The two formulas are swapped: length $2\\pi r$, area $\\pi r^2$."
@@ -51801,7 +51801,7 @@
           "whyWrong": [
             null,
             "The $\\frac{1}{2}$ for the triangle is missing.",
-            "Check the adding and subtracting.",
+            "This is twice the answer. Use $\\frac{1}{2}$ only once.",
             "Check the division."
           ],
           "figure": {
@@ -52136,15 +52136,15 @@
         },
         {
           "id": "g7-ge-G-7a",
-          "statement": "A pyramid with a square base is cut halfway up by a plane parallel to the base. How do the shape and size of the section compare with the base?",
+          "statement": "A pyramid with a square base is cut at half its height by a plane parallel to the base. How do the shape and size of the section compare with the base?",
           "options": [
-            "A square equal to the base",
+            "An equal square",
             "A triangle",
-            "A square smaller than the base",
+            "A square with sides half as long as those of the base",
             "A rectangle"
           ],
           "correctIndex": 2,
-          "explanation": "A section parallel to the base has the shape of the base. A pyramid narrows upwards, so the section is smaller.",
+          "explanation": "A section parallel to the base has the shape of the base. The cut is at half the height, so each side of the section is half a side of the base.",
           "hints": [
             "What happens to a pyramid as you go up?"
           ],
@@ -53469,7 +53469,7 @@
           "whyWrong": [
             "The $\\frac{1}{2}$ for the triangle is missing.",
             null,
-            "Check the adding and subtracting.",
+            "This is twice the answer. Use $\\frac{1}{2}$ only once.",
             "Check the division."
           ],
           "figure": {
@@ -53817,8 +53817,8 @@
             "How many corners does the section have?"
           ],
           "whyWrong": [
-            "The cut is parallel to a different face.",
-            "The cut is parallel to a different face.",
+            "A section parallel to the base is a square. This plane is perpendicular to the base.",
+            "The plane passes through the top, so two sides of the section meet there.",
             "The plane passes through the top, so two sides of the section meet in one point.",
             null
           ],
@@ -55136,7 +55136,7 @@
           ],
           "whyWrong": [
             "The $\\frac{1}{2}$ for the triangle is missing.",
-            "Check the adding and subtracting.",
+            "This is twice the answer. Use $\\frac{1}{2}$ only once.",
             null,
             "Check the division."
           ],
@@ -55786,7 +55786,7 @@
           "whyWrong": [
             "That is not the mistake.",
             "That is not the mistake.",
-            "That is not the mistake.",
+            "The reason is right but the division is wrong: $3000 \\div 100 = 30$.",
             null
           ],
           "check": [
@@ -55862,7 +55862,7 @@
           "whyWrong": [
             "$90^\\circ$ and $180^\\circ$ are swapped.",
             null,
-            "Vertical angles are equal. Their sum need not be $180^\\circ$.",
+            "Do not add vertical angles. Set them equal.",
             "The term with $x$ changes sign when it moves to the other side."
           ],
           "figure": {
@@ -56234,7 +56234,7 @@
             "That is not the mistake.",
             "That is not the mistake.",
             null,
-            "That is not the mistake."
+            "The reason is right but the division is wrong: $1000 \\div 100 = 10$."
           ],
           "check": [
             "Eq(Rational(4*250, 100), Rational('10'))",
@@ -56309,7 +56309,7 @@
           "whyWrong": [
             null,
             "$90^\\circ$ and $180^\\circ$ are swapped.",
-            "Vertical angles are equal. Their sum need not be $180^\\circ$.",
+            "Do not add vertical angles. Set them equal.",
             "The term with $x$ changes sign when it moves to the other side."
           ],
           "figure": {
@@ -56681,7 +56681,7 @@
             "That is not the mistake.",
             null,
             "That is not the mistake.",
-            "That is not the mistake."
+            "The reason is right but the division is wrong: $3000 \\div 100 = 30$."
           ],
           "check": [
             "Eq(Rational(15*200, 100), Rational('30'))",
@@ -56743,7 +56743,7 @@
           "id": "g7-ge-H-3c",
           "statement": "From this figure Temuulen wrote $4x + x + 105 = 180$ and found $x = 15$. Correct the mistake and find $x$.",
           "options": [
-            "The sum should be $90^\\circ$. $x = 17.5$.",
+            "The sum should be $90^\\circ$. $x = -3$.",
             "The sum should be $360^\\circ$. $x = 51$.",
             "Vertical angles are equal. $x = 21$.",
             "Vertical angles are equal. $x = 35$."
@@ -56755,7 +56755,7 @@
           ],
           "whyWrong": [
             "$90^\\circ$ and $180^\\circ$ are swapped.",
-            "Vertical angles are equal. Their sum need not be $180^\\circ$.",
+            "Do not add vertical angles. Set them equal.",
             "The term with $x$ changes sign when it moves to the other side.",
             null
           ],
@@ -57603,7 +57603,7 @@
           ],
           "whyWrong": [
             "Not every three numbers with the right sum make a triangle.",
-            "One part is left out.",
+            "A possible case is left out. Test them all in order.",
             "If the sum is equal, the figure is a flat segment, not a triangle.",
             null
           ],
@@ -58103,7 +58103,7 @@
           ],
           "whyWrong": [
             "Not every three numbers with the right sum make a triangle.",
-            "One part is left out.",
+            "A possible case is left out. Test them all in order.",
             "If the sum is equal, the figure is a flat segment, not a triangle.",
             null
           ],
@@ -58603,7 +58603,7 @@
           ],
           "whyWrong": [
             "Not every three numbers with the right sum make a triangle.",
-            "One part is left out.",
+            "A possible case is left out. Test them all in order.",
             "If the sum is equal, the figure is a flat segment, not a triangle.",
             null
           ],
@@ -60282,7 +60282,7 @@
           ],
           "whyWrong": [
             null,
-            "That is the number of the other balls.",
+            "That is the number of red balls. The question asks for the balls that are not red.",
             "That is one of $8$ equal parts of the balls.",
             "The numerator is not the number of balls."
           ],
@@ -61369,7 +61369,7 @@
       "level": 1,
       "unit": "probability",
       "part": "B",
-      "instruction": "An event and its complement have probabilities that add up to $1$.",
+      "instruction": "The complement of an event is also called the opposite event. An event and its complement have probabilities that add up to $1$.",
       "skill": "Find the probability of a complement and add the probabilities of events that cannot happen together.",
       "method": [
         "To find the probability that something does not happen, subtract from $1$."
@@ -63473,7 +63473,7 @@
           "whyWrong": [
             "A digit that was already used was counted again.",
             "The stages were added. They have to be multiplied.",
-            "Swapping digits makes a different number.",
+            "The choice of the third digit was left out.",
             null
           ],
           "check": [
@@ -63546,7 +63546,7 @@
         },
         {
           "id": "g7-pb-D-2a",
-          "statement": "Two spinners with equal sectors are spun and the numbers are multiplied. Fill in the last row and find the probability that the product is even.\n\n| $\\times$ | $1$ | $2$ | $3$ | $4$ |\n| --- | --- | --- | --- | --- |\n| $1$ | $1$ | $2$ | $3$ | $4$ |\n| $2$ | $2$ | $4$ | $6$ | $8$ |\n| $3$ | ? | ? | ? | ? |\n\n",
+          "statement": "Two spinners with equal sectors are spun and the numbers are multiplied. The last row of the table is not filled in. What is the probability that the product is even?\n\n| $\\times$ | $1$ | $2$ | $3$ | $4$ |\n| --- | --- | --- | --- | --- |\n| $1$ | $1$ | $2$ | $3$ | $4$ |\n| $2$ | $2$ | $4$ | $6$ | $8$ |\n| $3$ | ? | ? | ? | ? |\n\n",
           "options": [
             "$\\frac{1}{2}$",
             "$\\frac{2}{3}$",
@@ -63829,7 +63829,7 @@
         },
         {
           "id": "g7-pb-D-5a",
-          "statement": "Two of Anu, Bat, Dorj and Nomin are chosen by lot to be on duty. List all the possible pairs and find the probability that Bat is chosen.",
+          "statement": "Two of Anu, Bat, Dorj and Nomin are chosen by lot to be on duty. What is the probability that Bat is chosen?",
           "options": [
             "$\\frac{1}{2}$",
             "$\\frac{1}{4}$",
@@ -63839,13 +63839,13 @@
           "correctIndex": 0,
           "explanation": "There are $6$ pairs. Bat is in $3$ of them. The probability is $\\frac{1}{2}$.",
           "hints": [
-            "The order of the two people in a pair does not matter."
+            "List all the possible pairs. The order of the two people in a pair does not matter."
           ],
           "whyWrong": [
             null,
             "Two people are chosen, not one.",
             "Only one favourable outcome was counted. Count all of them.",
-            "Pairs were counted more than once."
+            "Nobody makes a pair with himself or herself. List the possible pairs and count again."
           ],
           "check": [
             "Eq(3/(1+2+3), 1/2)"
@@ -63940,7 +63940,7 @@
         },
         {
           "id": "g7-pb-D-2b",
-          "statement": "Two spinners with equal sectors are spun and the numbers are multiplied. Fill in the last row and find the probability that the product is greater than $9$.\n\n| $\\times$ | $1$ | $2$ | $3$ | $5$ |\n| --- | --- | --- | --- | --- |\n| $2$ | $2$ | $4$ | $6$ | $10$ |\n| $3$ | $3$ | $6$ | $9$ | $15$ |\n| $4$ | ? | ? | ? | ? |\n\n",
+          "statement": "Two spinners with equal sectors are spun and the numbers are multiplied. The last row of the table is not filled in. What is the probability that the product is greater than $9$?\n\n| $\\times$ | $1$ | $2$ | $3$ | $5$ |\n| --- | --- | --- | --- | --- |\n| $2$ | $2$ | $4$ | $6$ | $10$ |\n| $3$ | $3$ | $6$ | $9$ | $15$ |\n| $4$ | ? | ? | ? | ? |\n\n",
           "options": [
             "$\\frac{1}{6}$",
             "$\\frac{2}{3}$",
@@ -64223,7 +64223,7 @@
         },
         {
           "id": "g7-pb-D-5b",
-          "statement": "Two of Anu, Bat, Dorj, Nomin and Saraa are chosen by lot to be on duty. List all the possible pairs and find the probability that Bat is chosen.",
+          "statement": "Two of Anu, Bat, Dorj, Nomin and Saraa are chosen by lot to be on duty. What is the probability that Bat is chosen?",
           "options": [
             "$\\frac{1}{5}$",
             "$\\frac{1}{10}$",
@@ -64233,7 +64233,7 @@
           "correctIndex": 2,
           "explanation": "There are $10$ pairs. Bat is in $4$ of them. The probability is $\\frac{2}{5}$.",
           "hints": [
-            "The order of the two people in a pair does not matter."
+            "List all the possible pairs. The order of the two people in a pair does not matter."
           ],
           "whyWrong": [
             "Two people are chosen, not one.",
@@ -64334,7 +64334,7 @@
         },
         {
           "id": "g7-pb-D-2c",
-          "statement": "Two spinners with equal sectors are spun and the numbers are multiplied. Fill in the last row and find the probability that the product is a multiple of $5$.\n\n| $\\times$ | $2$ | $3$ | $4$ | $5$ |\n| --- | --- | --- | --- | --- |\n| $1$ | $2$ | $3$ | $4$ | $5$ |\n| $2$ | $4$ | $6$ | $8$ | $10$ |\n| $5$ | ? | ? | ? | ? |\n\n",
+          "statement": "Two spinners with equal sectors are spun and the numbers are multiplied. The last row of the table is not filled in. What is the probability that the product is a multiple of $5$?\n\n| $\\times$ | $2$ | $3$ | $4$ | $5$ |\n| --- | --- | --- | --- | --- |\n| $1$ | $2$ | $3$ | $4$ | $5$ |\n| $2$ | $4$ | $6$ | $8$ | $10$ |\n| $5$ | ? | ? | ? | ? |\n\n",
           "options": [
             "$\\frac{1}{6}$",
             "$\\frac{1}{2}$",
@@ -64373,7 +64373,7 @@
           "id": "g7-pb-D-3c",
           "statement": "A spinner has two equal sectors, $A$ and $B$. The tree shows every outcome of three spins. What is the probability of getting $A$ at least once?",
           "options": [
-            "$\\frac{1}{4}$",
+            "$\\frac{3}{4}$",
             "$\\frac{7}{6}$",
             "$\\frac{7}{8}$",
             "$\\frac{1}{8}$"
@@ -64617,7 +64617,7 @@
         },
         {
           "id": "g7-pb-D-5c",
-          "statement": "Two of Anu, Bat and Dorj are chosen by lot to be on duty. List all the possible pairs and find the probability that Bat is chosen.",
+          "statement": "Two of Anu, Bat and Dorj are chosen by lot to be on duty. What is the probability that Bat is chosen?",
           "options": [
             "$\\frac{2}{3}$",
             "$\\frac{1}{3}$",
@@ -64627,12 +64627,12 @@
           "correctIndex": 0,
           "explanation": "There are $3$ pairs. Bat is in $2$ of them. The probability is $\\frac{2}{3}$.",
           "hints": [
-            "The order of the two people in a pair does not matter."
+            "List all the possible pairs. The order of the two people in a pair does not matter."
           ],
           "whyWrong": [
             null,
             "Two people are chosen, not one.",
-            "Pairs were counted more than once.",
+            "Nobody makes a pair with himself or herself. List the possible pairs and count again.",
             "The favourable outcomes were miscounted."
           ],
           "check": [
@@ -64719,7 +64719,7 @@
           ],
           "whyWrong": [
             "Only one of the stages was used.",
-            "The stages were added. They have to be multiplied.",
+            "The percent of misses was subtracted from $100\\%$ twice. Multiply the probabilities of a hit.",
             null,
             "Do not halve. Multiply it by itself."
           ],
@@ -65921,7 +65921,7 @@
             "After the first draw the numbers in the bag change.",
             null,
             "The stages were added. They have to be multiplied.",
-            "Only one favourable outcome was counted. Count all of them."
+            "The number of balls taken was divided by the total. Multiply the probabilities of the two steps."
           ],
           "check": [
             "Eq((4/10)*(3/9), 2/15)"
@@ -65979,7 +65979,7 @@
         },
         {
           "id": "g7-pb-E-6a",
-          "statement": "The tree shows the probabilities of two independent steps. Find the missing one, then find the probability of $B$ followed by $K$.",
+          "statement": "The tree shows the probabilities of two independent steps. One of them is replaced by a question mark. What is the probability of $B$ followed by $K$?",
           "options": [
             "$\\frac{1}{10}$",
             "$\\frac{3}{5}$",
@@ -66158,7 +66158,7 @@
           "whyWrong": [
             "Only one of the stages was used.",
             null,
-            "The stages were added. They have to be multiplied.",
+            "The percent of misses was subtracted from $100\\%$ twice. Multiply the probabilities of a hit.",
             "Do not halve. Multiply it by itself."
           ],
           "check": [
@@ -67279,7 +67279,7 @@
             null,
             "After the first draw the numbers in the bag change.",
             "The stages were added. They have to be multiplied.",
-            "Only one favourable outcome was counted. Count all of them."
+            "The number of balls taken was divided by the total. Multiply the probabilities of the two steps."
           ],
           "check": [
             "Eq((3/10)*(2/9), 1/15)"
@@ -67337,7 +67337,7 @@
         },
         {
           "id": "g7-pb-E-6b",
-          "statement": "The tree shows the probabilities of two independent steps. Find the missing one, then find the probability of $B$ followed by $K$.",
+          "statement": "The tree shows the probabilities of two independent steps. One of them is replaced by a question mark. What is the probability of $B$ followed by $K$?",
           "options": [
             "$\\frac{2}{7}$",
             "$\\frac{4}{7}$",
@@ -67516,7 +67516,7 @@
           "whyWrong": [
             null,
             "Only one of the stages was used.",
-            "The stages were added. They have to be multiplied.",
+            "The percent of misses was subtracted from $100\\%$ twice. Multiply the probabilities of a hit.",
             "Do not halve. Multiply it by itself."
           ],
           "check": [
@@ -68716,7 +68716,7 @@
           "whyWrong": [
             "After the first draw the numbers in the bag change.",
             "The stages were added. They have to be multiplied.",
-            "Only one favourable outcome was counted. Count all of them.",
+            "The number of balls taken was divided by the total. Multiply the probabilities of the two steps.",
             null
           ],
           "check": [
@@ -68775,7 +68775,7 @@
         },
         {
           "id": "g7-pb-E-6c",
-          "statement": "The tree shows the probabilities of two independent steps. Find the missing one, then find the probability of $B$ followed by $K$.",
+          "statement": "The tree shows the probabilities of two independent steps. One of them is replaced by a question mark. What is the probability of $B$ followed by $K$?",
           "options": [
             "$\\frac{2}{15}$",
             "$\\frac{4}{15}$",
@@ -69068,7 +69068,7 @@
             "That is the expected number. Find the difference.",
             null,
             "That is how many times it did not happen.",
-            "There is a slip in the calculation."
+            "Write the difference as a positive number. Subtract the smaller number from the greater."
           ],
           "check": [
             "Eq(Abs(46 - 80*1/2), 6)"
@@ -69267,33 +69267,33 @@
         },
         {
           "id": "g7-pb-F-6a",
-          "statement": "A school fair sells $400$ tickets for $1000$ tugriks each. A ticket wins with probability $\\frac{1}{10}$, and each prize costs $5000$ tugriks. About how many tugriks are left after paying for the prizes?",
+          "statement": "A school fair sells $400$ tickets for $1000$ tugriks each. A ticket wins with probability $\\frac{1}{10}$, and each prize costs $6000$ tugriks. About how many tugriks are left after paying for the prizes?",
           "options": [
-            "$200\\,000$ tugriks",
+            "$160\\,000$ tugriks",
             "$400\\,000$ tugriks",
-            "$395\\,000$ tugriks",
-            "$600\\,000$ tugriks"
+            "$240\\,000$ tugriks",
+            "$394\\,000$ tugriks"
           ],
           "correctIndex": 0,
-          "explanation": "$400 \\cdot 1000 = 400\\,000$. About $400 \\div 10 = 40$ tickets win: $40 \\cdot 5000 = 200\\,000$. What is left is $400\\,000 - 200\\,000 = 200\\,000$.",
+          "explanation": "$400 \\cdot 1000 = 400\\,000$. About $400 \\div 10 = 40$ tickets win: $40 \\cdot 6000 = 240\\,000$. What is left is $400\\,000 - 240\\,000 = 160\\,000$.",
           "hints": [
             "First predict how many tickets win."
           ],
           "whyWrong": [
             null,
             "The cost of the prizes was not subtracted.",
-            "Only one prize was subtracted.",
-            "There is a slip in the calculation."
+            "That is only the cost of the prizes.",
+            "Only one prize was subtracted."
           ],
           "check": [
-            "Eq(400*1000 - 400/10*5000, 200000)",
-            "200000 > 0"
+            "Eq(400*1000 - 400/10*6000, 160000)",
+            "160000 > 0"
           ],
           "misconceptions": [
             null,
             "one-stage",
-            "one-of-all",
-            "arith"
+            "one-stage",
+            "one-of-all"
           ],
           "type": "modelling",
           "kind": "6",
@@ -69318,10 +69318,10 @@
             "What should happen to the relative frequency as trials increase?"
           ],
           "whyWrong": [
-            "Probability is not a promise. With few trials results swing a lot.",
+            "With few trials results swing a lot, so the evidence is weak.",
             null,
             "The frequencies are equal, but such a gap is common in few tosses.",
-            "This reason is not right."
+            "A coin can be unfair. Compare the frequency with $\\frac{1}{2}$."
           ],
           "check": [
             "Eq(7/10, 700/1000)",
@@ -69484,7 +69484,7 @@
           "options": [
             "$250$",
             "$150$",
-            "$0$",
+            "$50$",
             "$350$"
           ],
           "correctIndex": 1,
@@ -69512,15 +69512,15 @@
               "points": [
                 [
                   10,
-                  0.0
+                  0.1
                 ],
                 [
                   20,
-                  0.5
+                  0.2
                 ],
                 [
                   30,
-                  0.4
+                  0.3
                 ],
                 [
                   40,
@@ -69555,15 +69555,15 @@
                 [
                   [
                     10,
-                    0.0
+                    0.1
                   ],
                   [
                     20,
-                    0.5
+                    0.2
                   ],
                   [
                     30,
-                    0.4
+                    0.3
                   ],
                   [
                     40,
@@ -69710,9 +69710,9 @@
           ],
           "whyWrong": [
             null,
-            "Probability is not a promise. With few trials results swing a lot.",
+            "With few trials results swing a lot, so the evidence is weak.",
             "The frequencies are equal, but such a gap is common in few tosses.",
-            "This reason is not right."
+            "A coin can be unfair. Compare the frequency with $\\frac{1}{2}$."
           ],
           "check": [
             "Eq(8/20, 200/500)",
@@ -70100,9 +70100,9 @@
             "What should happen to the relative frequency as trials increase?"
           ],
           "whyWrong": [
-            "Probability is not a promise. With few trials results swing a lot.",
+            "With few trials results swing a lot, so the evidence is weak.",
             "The frequencies are equal, but such a gap is common in few tosses.",
-            "This reason is not right.",
+            "A coin can be unfair. Compare the frequency with $\\frac{1}{2}$.",
             null
           ],
           "check": [
@@ -70145,7 +70145,7 @@
             "$\\frac{3}{8}$",
             "$\\frac{5}{8}$",
             "$\\frac{1}{2}$",
-            "$\\frac{1}{3}$"
+            "$\\frac{1}{8}$"
           ],
           "correctIndex": 0,
           "explanation": "Anu divided by the number of blue balls. Divide by all $3 + 5 = 8$ balls: $\\frac{3}{8}$.",
@@ -70252,7 +70252,7 @@
         },
         {
           "id": "g7-pb-G-4a",
-          "statement": "$3$ of the $9$ sweets in a box are chocolates. Bilguun eats two sweets, one after the other. The probability that both are chocolates is not $\\frac{3}{9} \\cdot \\frac{3}{9}$. Find the right probability.",
+          "statement": "$3$ of the $9$ sweets in a box are chocolates. Bilguun takes two sweets without looking, one after the other, and eats them. The probability that both are chocolates is not $\\frac{3}{9} \\cdot \\frac{3}{9}$. Find the right probability.",
           "options": [
             "$\\frac{1}{9}$",
             "$\\frac{1}{3}$",
@@ -70334,7 +70334,7 @@
             "$\\frac{1}{4}$"
           ],
           "correctIndex": 1,
-          "explanation": "Numbers that satisfy both conditions, $4$, $6$, were counted twice. The favourable numbers are $2$, $4$, $5$, $6$. The probability is $\\frac{2}{3}$.",
+          "explanation": "The numbers $4$ and $6$ satisfy both conditions and were counted twice. The favourable numbers are $2$, $4$, $5$, $6$. The probability is $\\frac{2}{3}$.",
           "hints": [
             "Write out the favourable numbers one by one."
           ],
@@ -70342,7 +70342,7 @@
             "Outcomes that satisfy both conditions were counted twice.",
             null,
             "That is for numbers that satisfy both conditions.",
-            "The wrong operation was used. See what the fraction is a part of."
+            "With “or” the two probabilities are not multiplied. Count the favourable numbers."
           ],
           "check": [
             "Eq((0+1+0+1+1+1)/6, 2/3)"
@@ -70368,7 +70368,7 @@
             "$\\frac{7}{11}$",
             "$\\frac{1}{2}$",
             "$\\frac{4}{11}$",
-            "$\\frac{1}{4}$"
+            "$\\frac{1}{11}$"
           ],
           "correctIndex": 2,
           "explanation": "Anu divided by the number of blue balls. Divide by all $4 + 7 = 11$ balls: $\\frac{4}{11}$.",
@@ -70475,7 +70475,7 @@
         },
         {
           "id": "g7-pb-G-4b",
-          "statement": "$5$ of the $8$ sweets in a box are chocolates. Bilguun eats two sweets, one after the other. The probability that both are chocolates is not $\\frac{5}{8} \\cdot \\frac{5}{8}$. Find the right probability.",
+          "statement": "$5$ of the $8$ sweets in a box are chocolates. Bilguun takes two sweets without looking, one after the other, and eats them. The probability that both are chocolates is not $\\frac{5}{8} \\cdot \\frac{5}{8}$. Find the right probability.",
           "options": [
             "$\\frac{25}{64}$",
             "$\\frac{5}{14}$",
@@ -70557,7 +70557,7 @@
             "$\\frac{5}{6}$"
           ],
           "correctIndex": 3,
-          "explanation": "Numbers that satisfy both conditions, $3$, $5$, were counted twice. The favourable numbers are $1$, $3$, $4$, $5$, $6$. The probability is $\\frac{5}{6}$.",
+          "explanation": "The numbers $3$ and $5$ satisfy both conditions and were counted twice. The favourable numbers are $1$, $3$, $4$, $5$, $6$. The probability is $\\frac{5}{6}$.",
           "hints": [
             "Write out the favourable numbers one by one."
           ],
@@ -70698,7 +70698,7 @@
         },
         {
           "id": "g7-pb-G-4c",
-          "statement": "$6$ of the $10$ sweets in a box are chocolates. Bilguun eats two sweets, one after the other. The probability that both are chocolates is not $\\frac{6}{10} \\cdot \\frac{6}{10}$. Find the right probability.",
+          "statement": "$6$ of the $10$ sweets in a box are chocolates. Bilguun takes two sweets without looking, one after the other, and eats them. The probability that both are chocolates is not $\\frac{6}{10} \\cdot \\frac{6}{10}$. Find the right probability.",
           "options": [
             "$\\frac{9}{25}$",
             "$\\frac{3}{5}$",
@@ -70780,7 +70780,7 @@
             "$\\frac{1}{4}$"
           ],
           "correctIndex": 1,
-          "explanation": "Numbers that satisfy both conditions, $5$, were counted twice. The favourable numbers are $2$, $3$, $4$, $5$, $6$. The probability is $\\frac{5}{6}$.",
+          "explanation": "The number $5$ satisfies both conditions and was counted twice. The favourable numbers are $2$, $3$, $4$, $5$, $6$. The probability is $\\frac{5}{6}$.",
           "hints": [
             "Write out the favourable numbers one by one."
           ],
@@ -70788,7 +70788,7 @@
             "Outcomes that satisfy both conditions were counted twice.",
             null,
             "That is for numbers that satisfy both conditions.",
-            "The wrong operation was used. See what the fraction is a part of."
+            "With “or” the two probabilities are not multiplied. Count the favourable numbers."
           ],
           "check": [
             "Eq((0+1+1+1+1+1)/6, 5/6)"
@@ -70912,7 +70912,7 @@
           "whyWrong": [
             null,
             "Counting $00$ as well, that is $36$ numbers.",
-            "That is the probability of the opposite event.",
+            "That answer fits the opposite event.",
             "The favourable outcomes were miscounted."
           ],
           "check": [
@@ -71061,7 +71061,7 @@
             null,
             "That is the probability that both are right.",
             "This covers only the case where Bat is right.",
-            "That is the probability of the opposite event."
+            "That is the probability of everything except both being right. Take away the case where both are wrong."
           ],
           "check": [
             "Eq(1 - (1/2)*(3/5) - (1-1/2)*(1-3/5), 1/2)"
@@ -71133,7 +71133,7 @@
           ],
           "whyWrong": [
             "Counting $00$ as well, that is $13$ numbers.",
-            "That is the probability of the opposite event.",
+            "That answer fits the opposite event.",
             null,
             "The favourable outcomes were miscounted."
           ],
@@ -71356,7 +71356,7 @@
           "whyWrong": [
             null,
             "Counting $00$ as well, that is $81$ numbers.",
-            "That is the probability of the opposite event.",
+            "That answer fits the opposite event.",
             "The favourable outcomes were miscounted."
           ],
           "check": [
@@ -72579,7 +72579,7 @@
           "correctIndex": 3,
           "explanation": "This way each one has the same chance of being chosen. Other correct ways exist.",
           "hints": [
-            "Each one must have the same chance."
+            "Each pupil must have the same chance."
           ],
           "whyWrong": [
             "Pupils who come late have no chance.",
@@ -72605,7 +72605,7 @@
         },
         {
           "id": "g7-sa-B-3a",
-          "statement": "$40$ of $50$ pupils asked in the gym and $21$ of $50$ pupils chosen at random said that they exercise every day. Find the percent for each sample and write the difference of the two percents.",
+          "statement": "$40$ of $50$ pupils asked in the gym and $21$ of $50$ pupils chosen at random said that they exercise every day. What is the difference between the percents who said this in the two samples?",
           "options": [
             "$38\\%$",
             "$19\\%$",
@@ -72800,7 +72800,7 @@
           "correctIndex": 1,
           "explanation": "This way each one has the same chance of being chosen. Other correct ways exist.",
           "hints": [
-            "Each one must have the same chance."
+            "Each box must have the same chance."
           ],
           "whyWrong": [
             "Boxes far from the door have no chance.",
@@ -72826,7 +72826,7 @@
         },
         {
           "id": "g7-sa-B-3b",
-          "statement": "$34$ of $40$ people asked outside a cinema and $18$ of $40$ people chosen at random said that they see a film every month. Find the percent for each sample and write the difference of the two percents.",
+          "statement": "$34$ of $40$ people asked outside a cinema and $18$ of $40$ people chosen at random said that they see a film every month. What is the difference between the percents who said this in the two samples?",
           "options": [
             "$16\\%$",
             "$85\\%$",
@@ -72985,7 +72985,7 @@
           "correctIndex": 2,
           "explanation": "Tall pupils are chosen for a basketball team more often.",
           "hints": [
-            "What kind of people are found in this place more often?"
+            "What kind of pupils are more common in this team?"
           ],
           "whyWrong": [
             "The reason is right, but it points the other way.",
@@ -73021,7 +73021,7 @@
           "correctIndex": 3,
           "explanation": "This way each one has the same chance of being chosen. Other correct ways exist.",
           "hints": [
-            "Each one must have the same chance."
+            "Each household must have the same chance."
           ],
           "whyWrong": [
             "Households far away have no chance.",
@@ -73047,7 +73047,7 @@
         },
         {
           "id": "g7-sa-B-3c",
-          "statement": "$60$ of $80$ pupils asked in the chess club and $28$ of $80$ pupils chosen at random said that they like mathematics. Find the percent for each sample and write the difference of the two percents.",
+          "statement": "$60$ of $80$ pupils asked in the chess club and $28$ of $80$ pupils chosen at random said that they like mathematics. What is the difference between the percents who said this in the two samples?",
           "options": [
             "$40\\%$",
             "$32\\%$",
@@ -73248,7 +73248,7 @@
         },
         {
           "id": "g7-sa-C-2a",
-          "statement": "In a sample of $60$ people, $24$ drink tea in the morning. The population has $900$ people. Let $x$ be the number of people who drink tea in the population. Write a proportion for $x$. Do not solve it.",
+          "statement": "In a sample of $60$ people, $24$ drink tea in the morning. The population has $900$ people. Let $x$ be the number of people who drink tea in the population. Write a proportion for $x$ with part over whole on both sides. Do not solve it.",
           "options": [
             "$\\frac{24}{60} = \\frac{900}{x}$",
             "$\\frac{24}{60} = \\frac{x}{900}$",
@@ -73539,7 +73539,7 @@
         },
         {
           "id": "g7-sa-C-2b",
-          "statement": "In a sample of $50$ families, $18$ have a dog. The population has $2000$ families. Let $x$ be the number of families with a dog in the population. Write a proportion for $x$. Do not solve it.",
+          "statement": "In a sample of $50$ families, $18$ have a dog. The population has $2000$ families. Let $x$ be the number of families with a dog in the population. Write a proportion for $x$ with part over whole on both sides. Do not solve it.",
           "options": [
             "$\\frac{18}{50} = \\frac{2000}{x}$",
             "$\\frac{18}{32} = \\frac{x}{2000}$",
@@ -73834,7 +73834,7 @@
         },
         {
           "id": "g7-sa-C-2c",
-          "statement": "In a sample of $80$ pupils, $28$ play an instrument. The population has $1200$ pupils. Let $x$ be the number of pupils who play in the population. Write a proportion for $x$. Do not solve it.",
+          "statement": "In a sample of $80$ pupils, $28$ play an instrument. The population has $1200$ pupils. Let $x$ be the number of pupils who play in the population. Write a proportion for $x$ with part over whole on both sides. Do not solve it.",
           "options": [
             "$\\frac{28}{80} = \\frac{1200}{x}$",
             "$\\frac{28}{80} = \\frac{x}{1200}$",
@@ -74278,7 +74278,7 @@
         },
         {
           "id": "g7-sa-D-5a",
-          "statement": "In a city of $50\\,000$ people, a new road is supported by $120$ of $400$ people chosen at random and by $2400$ of $3000$ people who chose to answer on a web page. Choose the more reliable sample and estimate how many people in the city support the road.",
+          "statement": "In a city of $50\\,000$ people, a new road is supported by $120$ of $400$ people chosen at random and by $2400$ of $3000$ people who chose to answer on a web page. Use the more reliable sample to estimate how many people in the city support the road.",
           "options": [
             "$40\\,000$",
             "$27\\,500$",
@@ -74488,7 +74488,7 @@
         },
         {
           "id": "g7-sa-D-4b",
-          "statement": "$12$ of $40$ families chosen at random take in guests. This gives an estimate of $270$ such families in the soum. About how many families does the soum have?",
+          "statement": "$12$ of $40$ families chosen at random take in tourists. This gives an estimate of $270$ such families in the soum. About how many families does the soum have?",
           "options": [
             "$81$",
             "$630$",
@@ -74525,7 +74525,7 @@
         },
         {
           "id": "g7-sa-D-5b",
-          "statement": "In a city of $20\\,000$ people, a new road is supported by $100$ of $250$ people chosen at random and by $1200$ of $1500$ people who chose to answer on a web page. Choose the more reliable sample and estimate how many people in the city support the road.",
+          "statement": "In a city of $20\\,000$ people, a new road is supported by $100$ of $250$ people chosen at random and by $1200$ of $1500$ people who chose to answer on a web page. Use the more reliable sample to estimate how many people in the city support the road.",
           "options": [
             "$8000$",
             "$16\\,000$",
@@ -74772,7 +74772,7 @@
         },
         {
           "id": "g7-sa-D-5c",
-          "statement": "In a city of $80\\,000$ people, a new road is supported by $175$ of $500$ people chosen at random and by $3000$ of $4000$ people who chose to answer on a web page. Choose the more reliable sample and estimate how many people in the city support the road.",
+          "statement": "In a city of $80\\,000$ people, a new road is supported by $175$ of $500$ people chosen at random and by $3000$ of $4000$ people who chose to answer on a web page. Use the more reliable sample to estimate how many people in the city support the road.",
           "options": [
             "$60\\,000$",
             "$44\\,000$",
@@ -75054,7 +75054,7 @@
           ],
           "whyWrong": [
             "That is not enough. The earlier scores have to be made up for.",
-            "It is not the mean of two means. Take the number of earlier tests into account.",
+            "The rise of the mean was added only once. Take the number of earlier tests into account.",
             "There is a slip in the calculation.",
             null
           ],
@@ -75377,7 +75377,7 @@
           ],
           "whyWrong": [
             "That is not enough. The earlier scores have to be made up for.",
-            "It is not the mean of two means. Take the number of earlier tests into account.",
+            "The rise of the mean was added only once. Take the number of earlier tests into account.",
             null,
             "There is a slip in the calculation."
           ],
@@ -75709,7 +75709,7 @@
           "whyWrong": [
             "That is not enough. The earlier scores have to be made up for.",
             null,
-            "It is not the mean of two means. Take the number of earlier tests into account.",
+            "The rise of the mean was added only once. Take the number of earlier tests into account.",
             "There is a slip in the calculation."
           ],
           "check": [
@@ -75948,8 +75948,8 @@
           ],
           "whyWrong": [
             "A larger deviation means less steady.",
-            "This value belongs to the other group.",
-            "This value belongs to the other group.",
+            "This value belongs to the other bus.",
+            "This value belongs to the other bus.",
             null
           ],
           "check": [
@@ -76238,8 +76238,8 @@
           "whyWrong": [
             "A larger deviation means less steady.",
             null,
-            "This value belongs to the other group.",
-            "This value belongs to the other group."
+            "This value belongs to the other bus.",
+            "This value belongs to the other bus."
           ],
           "check": [
             "Eq((Abs(1-(8))+Abs(5-(8))+Abs(8-(8))+Abs(12-(8))+Abs(14-(8)))/5, 4)",
@@ -76526,8 +76526,8 @@
           ],
           "whyWrong": [
             "A larger deviation means less steady.",
-            "This value belongs to the other group.",
-            "This value belongs to the other group.",
+            "This value belongs to the other bus.",
+            "This value belongs to the other bus.",
             null
           ],
           "check": [
@@ -77192,7 +77192,7 @@
           ],
           "whyWrong": [
             "The numbers have to be put in order first.",
-            "This choice is not right.",
+            "That is the least value. Find the middle one.",
             "That is the range.",
             null
           ],
@@ -77505,8 +77505,8 @@
           ],
           "whyWrong": [
             "The difference may look big, but it is smaller compared with the deviation.",
-            "This value belongs to the other group.",
-            "This value belongs to the other group.",
+            "This value belongs to the other pair.",
+            "This value belongs to the other pair.",
             null
           ],
           "check": [
@@ -77544,7 +77544,7 @@
           ],
           "whyWrong": [
             null,
-            "This choice is not right.",
+            "The difference is right. Look again at which school has the greater estimate.",
             "That is the number in the sample only. Scale it up to the population.",
             "Only the sizes of the schools were compared."
           ],
@@ -77737,8 +77737,8 @@
           "whyWrong": [
             null,
             "The difference may look big, but it is smaller compared with the deviation.",
-            "This value belongs to the other group.",
-            "This value belongs to the other group."
+            "This value belongs to the other pair.",
+            "This value belongs to the other pair."
           ],
           "check": [
             "Eq((42-30)/8, 3/2)",
@@ -77774,7 +77774,7 @@
             "Find the estimate for each school separately."
           ],
           "whyWrong": [
-            "This choice is not right.",
+            "The difference is right. Look again at which school has the greater estimate.",
             null,
             "That is the number in the sample only. Scale it up to the population.",
             "Only the sizes of the schools were compared."
@@ -77968,8 +77968,8 @@
           "whyWrong": [
             "The difference may look big, but it is smaller compared with the deviation.",
             null,
-            "This value belongs to the other group.",
-            "This value belongs to the other group."
+            "This value belongs to the other pair.",
+            "This value belongs to the other pair."
           ],
           "check": [
             "Eq((21-18)/1, 3)",
@@ -78005,7 +78005,7 @@
             "Find the estimate for each school separately."
           ],
           "whyWrong": [
-            "This choice is not right.",
+            "The difference is right. Look again at which school has the greater estimate.",
             "That is the number in the sample only. Scale it up to the population.",
             null,
             "Only the sizes of the schools were compared."

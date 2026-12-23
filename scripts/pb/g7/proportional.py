@@ -114,9 +114,10 @@ def _(g, u, xs, ys):
     r = [Q(y) / x for x, y in zip(xs, ys)]
     m = min(r)
     o = sorted(v for v in r if v != m)
+    each = (f"Гурван савлагаанд $1$ {u[0]} нь хэдэн төгрөг болохыг тус тусад нь бодоод жишээрэй.", f"Work out the price of $1$ {u[1]} for all three packs, then compare.")
     t = tab((f"Савлагаа ({u[0]})", f"Pack ({u[1]})"), ("Үнэ (төгрөг)", "Price (tugriks)"), xs, ys, D)
     return P(f"Дэлгүүрт {g[0]} гурван савлагаатай байна. Хамгийн хямд тусах савлагаанд $1$ {u[0]} нь хэдэн төгрөг вэ?{t[0]}", f"A shop sells {g[1]} in three packs. In the pack that is the best value, what does $1$ {u[1]} cost?{t[1]}",
-             T(m), [(T(o[0]), "wrong-choice"), (T(o[1]), "wrong-choice"), (T(min(ys)), "forgot-to-divide", ("Энэ нь савлагааны үнэ. Хэмжээнд нь хуваана.", "That is the price of a pack. Divide by its size.")), (T(m + 100), "arith")],
+             T(m), [(T(o[0]), "wrong-choice", each), (T(o[1]), "wrong-choice", each), (T(min(ys)), "forgot-to-divide", ("Энэ нь савлагааны үнэ. Хэмжээнд нь хуваана.", "That is the price of a pack. Divide by its size.")), (T(m + 100), "arith")],
              ("Үнийг хэмжээнд хуваана: " + ", ".join(f"${big(y)} \\div {D(x)} = {big(v)}$" for x, y, v in zip(xs, ys, r)) + ".", "Divide price by size: " + ", ".join(f"${big(y)} \\div {D(x)} = {big(v)}$" for x, y, v in zip(xs, ys, r)) + "."),
              ("Савлагаа тус бүрийн үнийг хэмжээнд нь хуваана.", "For each pack divide the price by the size."), [f"Eq(Min({', '.join(f'{y}/{q(x)}' for x, y in zip(xs, ys))}), {m})"])
 
@@ -134,7 +135,7 @@ def _(p, m):
 def _(t, s):
     v = t / s
     return P(f"Цорго ${rat(t)}$ цагт савны ${rat(s)}$ хэсгийг дүүргэнэ. Хоосон сав бүтнээрээ хэдэн цагт дүүрэх вэ?", f"A tap fills ${rat(s)}$ of a tank in ${rat(t)}$ of an hour. How many hours does it take to fill the whole empty tank?",
-             U(v, "цаг", "hours", rat), [(U(1/v, "цаг", "hours", rat), "rate-upside-down", ("Энэ нь нэг цагт дүүргэх хэсэг.", "That is the part filled in one hour.")), (U(t*s, "цаг", "hours", rat), "multiplied-not-divided"), (U(t+1-s, "цаг", "hours", rat), "added-instead")],
+             U(v, "цаг", "hours", rat), [(U(1/v, "цаг", "hours", rat), "rate-upside-down", ("Энэ нь нэг цагт дүүргэх хэсэг.", "That is the part filled in one hour.")), (U(t*s, "цаг", "hours", rat), "multiplied-not-divided"), (U(t+1-s, "цаг", "hours", rat), "added-instead", ("Дүүрээгүй хэсгийг хугацаан дээр нэмжээ. Хугацааг дүүргэсэн хэсэгт хуваана.", "The unfilled part was added to the time. Divide the time by the part filled."))],
              (f"Хугацааг дүүргэсэн хэсэгт хуваана: ${rat(t)} \\div {rat(s)} = {rat(t)} \\cdot {F(s.q, s.p)} = {rat(v)}$ цаг.", f"Divide the time by the part filled: ${rat(t)} \\div {rat(s)} = {rat(t)} \\cdot {F(s.q, s.p)} = {rat(v)}$ hours."),
              ("Энд «нэг» нь бүтэн сав.", "Here the unit is one whole tank."), [f"Eq({q(s)}*{q(v)}/{q(t)}, 1)"])
 
@@ -213,7 +214,7 @@ def _(x1, y1, x2, y3):
 def _(a, b, t):
     r, v = Q(a, b), Q(a + t, b + t)
     return P(f"Ах ${a}$ настай, дүү ${b}$ настай тул ахын нас дүүгийн наснаас ${rat(r)}$ дахин их байна. ${t}$ жилийн дараа ахын нас дүүгийн наснаас хэд дахин их байх вэ?", f"A boy is ${a}$ and his sister is ${b}$, so he is ${rat(r)}$ times as old as she is. How many times as old as his sister will he be in ${t}$ {'year' if t == 1 else 'years'}?",
-             U(v, "дахин", "times"), [(U(r, "дахин", "times"), "always-proportional", ("Хоёулангийнх нь нас ижил тоогоор нэмэгдэх тул харьцаа өөрчлөгдөнө.", "Both ages grow by the same number, so the ratio changes.")), (U(r + t, "дахин", "times"), "added-instead"), (U(a - b, "дахин", "times"), "added-instead", ("Энэ нь насны зөрүү.", "That is the difference of the ages."))],
+             U(v, "дахин", "times"), [(U(r, "дахин", "times"), "always-proportional", ("Хоёулангийнх нь нас ижил тоогоор нэмэгдэх тул харьцаа өөрчлөгдөнө.", "Both ages grow by the same number, so the ratio changes.")), (U(r + t, "дахин", "times"), "added-instead", ("Жилийг харьцаан дээр нэмжээ. Хоёр хүний насан дээр тус бүрд нь нэмнэ.", "The years were added to the ratio. Add them to each person's age.")), (U(a - b, "дахин", "times"), "added-instead", ("Энэ нь насны зөрүү.", "That is the difference of the ages."))],
              (f"${t}$ жилийн дараа ${a+t}$ ба ${b+t}$ настай болно: ${a+t} \\div {b+t} = {rat(v)}$. Харьцаа тогтмол биш тул хоёр хүний нас пропорционал биш.", f"In ${t}$ {'year' if t == 1 else 'years'} they will be ${a+t}$ and ${b+t}$: ${a+t} \\div {b+t} = {rat(v)}$. The ratio is not constant, so two people's ages are not proportional."),
              ("Эхлээд хоёр хүний шинэ насыг олоорой.", "First find both new ages."), [f"Eq(Rational({a}+{t}, {b}+{t}), {q(v)})", f"Ne({q(v)}, Rational({a},{b}))"])
 
@@ -235,7 +236,7 @@ def _(i):
     return P(f"Хоёр хэмжигдэхүүний аль нь эхний мөрийн хэмжигдэхүүнтэй пропорционал вэ? Коэффициентийг нь бичээрэй.{t[0]}", f"Which of the two quantities is proportional to the one in the first row? Write its constant.{t[1]}",
              o(good, k), [(o(bad, s), "one-column"), (o(bad, k), "wrong-choice"), (("хоёулаа", "both"), "both-grow"), (o(good, f"\\frac{{1}}{{{k}}}"), "rate-upside-down")],
              (f"{good[0]}: " + ", ".join(f"${a} \\div {b} = {k}$" for a, b in zip(lin_, xs)) + f". {bad[0]}: ${sq[0]} \\div {xs[0]} = {s*xs[0]}$, ${sq[1]} \\div {xs[1]} = {s*xs[1]}$, харьцаа нь өөрчлөгдөж байна.", f"{good[1]}: " + ", ".join(f"${a} \\div {b} = {k}$" for a, b in zip(lin_, xs)) + f". {bad[1]}: ${sq[0]} \\div {xs[0]} = {s*xs[0]}$, ${sq[1]} \\div {xs[1]} = {s*xs[1]}$, so its ratio changes."),
-             ("Хоёр мөрийг тус бүрд нь эхний мөрөнд хуваагаарай.", "Divide each of the two rows by the first row."), [f"Eq(Rational({lin_[1]},{xs[1]}), Rational({lin_[2]},{xs[2]}))", f"Ne(Rational({sq[1]},{xs[1]}), Rational({sq[2]},{xs[2]}))"])
+             ("Доорх хоёр мөрийн тоо бүрийг эхний мөрийн харгалзах тоонд хуваагаарай.", "Divide each number in the two lower rows by the number above it in the first row."), [f"Eq(Rational({lin_[1]},{xs[1]}), Rational({lin_[2]},{xs[2]}))", f"Ne(Rational({sq[1]},{xs[1]}), Rational({sq[2]},{xs[2]}))"])
 
 
 @B.kind("compare", 2, [((2, 3, 5, 8), Q(3), 2, 17), ((2, 4, 6, 10), Q(5, 2), 2, 18), ((1, 3, 6, 7), Q(4), 0, 5)])
@@ -261,8 +262,8 @@ def _(n):
     s = ", ".join(f"${e[0]}$" for e in es)
     o = lambda a, b: f"${es[a][0]}$, ${es[b][0]}$"
     a, b = [m for m in range(4) if m not in (i, j)]
-    return P(f"{s} тэгшитгэлүүдээс пропорционал хамаарлыг илэрхийлэх хоёрыг сонгож бичээрэй.", f"Two of the equations {s} describe a proportional relationship. Write those two.",
-             o(i, j), [(o(min(i, a), max(i, a)), "line-is-proportional", ("Нэмэгдэхүүнтэй буюу $y = kx$ хэлбэрт орохгүй тэгшитгэл байна.", "One of these cannot be written as $y = kx$.")), (o(min(j, b), max(j, b)), "line-is-proportional", ("Нэмэгдэхүүнтэй буюу $y = kx$ хэлбэрт орохгүй тэгшитгэл байна.", "One of these cannot be written as $y = kx$.")), (o(a, b), "line-is-proportional", ("Аль нь ч $y = kx$ хэлбэрт орохгүй.", "Neither of these can be written as $y = kx$."))],
+    return P(f"{s} тэгшитгэлүүдээс пропорционал хамаарлыг илэрхийлдэг хоёрыг нь бичээрэй.", f"Two of the equations {s} describe a proportional relationship. Write those two.",
+             o(i, j), [(o(min(i, a), max(i, a)), "line-is-proportional", ("Энд $y = kx$ хэлбэрт орохгүй тэгшитгэл байна.", "One of these cannot be written as $y = kx$.")), (o(min(j, b), max(j, b)), "line-is-proportional", ("Энд $y = kx$ хэлбэрт орохгүй тэгшитгэл байна.", "One of these cannot be written as $y = kx$.")), (o(a, b), "line-is-proportional", ("Аль нь ч $y = kx$ хэлбэрт орохгүй.", "Neither of these can be written as $y = kx$."))],
              (f"${es[i][0]}$ ба ${es[j][0]}$ нь $y = kx$ хэлбэрт орно. Бусад хоёрт $y \\div x$ тогтмол биш.", f"${es[i][0]}$ and ${es[j][0]}$ can be written as $y = kx$. In the other two $y \\div x$ is not constant."),
              ("$x = 1$ ба $x = 2$ үед $y \\div x$-ийг жишээрэй.", "Compare $y \\div x$ at $x = 1$ and $x = 2$."), [f"{'Eq' if m in (i, j) else 'Ne'}(({es[m][1]}).subs(x,1), ({es[m][1]}).subs(x,2)/2)" for m in range(4)])
 
@@ -324,14 +325,14 @@ def _(a, b, c, d):
     e = f"{p} {'=' if ok else '\\ne'} {r}"
     g, w = (("үнэн", "true"), ("худал", "false")) if ok else (("худал", "false"), ("үнэн", "true"))
     return P(f"${F(a, b)} = {F(c, d)}$ пропорц үнэн үү, худал уу? Хөндлөн үржвэрүүдээр шалгаарай.", f"Is the proportion ${F(a, b)} = {F(c, d)}$ true or false? Check with the cross products.",
-             (f"{g[0]}, ${e}$", f"{g[1]}, ${e}$"), [((f"{w[0]}, ${b-a} {'=' if b-a == d-c else '\\ne'} {d-c}$", f"{w[1]}, ${b-a} {'=' if b-a == d-c else '\\ne'} {d-c}$"), "added-instead", ("Ялгавар биш, хөндлөн үржвэрийг жишнэ.", "Compare cross products, not differences.")), ((f"худал, ${a*b} \\ne {c*d}$", f"false, ${a*b} \\ne {c*d}$"), "units-crossed", ("Нэг бутархайн хоёр тоог биш, диагоналиар байгаа тоонуудыг үржүүлнэ.", "Multiply along the diagonals, not inside one fraction.")), ((f"худал, ${a*c} \\ne {b*d}$", f"false, ${a*c} \\ne {b*d}$"), "units-crossed", ("Хүртвэрүүдийг хооронд нь биш, диагоналиар үржүүлнэ.", "Multiply along the diagonals, not top by top."))],
+             (f"{g[0]}, ${e}$", f"{g[1]}, ${e}$"), [((f"{w[0]}, ${b-a} \\ne {d-c}$", f"{w[1]}, ${b-a} \\ne {d-c}$"), "added-instead", ("Ялгавар биш, хөндлөн үржвэрийг жишнэ.", "Compare cross products, not differences.")) if ok else (w, "arith", (f"Хөндлөн үржвэрүүд нь ${p}$ ба ${r}$, тэнцүү биш.", f"The cross products are ${p}$ and ${r}$, which are not equal.")), ((f"худал, ${a*b} \\ne {c*d}$", f"false, ${a*b} \\ne {c*d}$"), "units-crossed", ("Нэг бутархайн хоёр тоог биш, диагоналиар байгаа тоонуудыг үржүүлнэ.", "Multiply along the diagonals, not inside one fraction.")), ((f"худал, ${a*c} \\ne {b*d}$", f"false, ${a*c} \\ne {b*d}$"), "units-crossed", ("Хүртвэрүүдийг хооронд нь биш, диагоналиар үржүүлнэ.", "Multiply along the diagonals, not top by top."))],
              (f"${a} \\cdot {d} = {p}$, ${b} \\cdot {c} = {r}$. " + ("Тэнцүү тул үнэн." if ok else "Тэнцүү биш тул худал."), f"${a} \\cdot {d} = {p}$ and ${b} \\cdot {c} = {r}$. " + ("They are equal, so it is true." if ok else "They are not equal, so it is false.")),
              ("Диагоналиар байгаа тоонуудыг үржүүлээрэй.", "Multiply along each diagonal."), [f"{'Eq' if ok else 'Ne'}({a}*{d}, {b}*{c})", f"{'Eq' if ok else 'Ne'}(Rational({a},{b}), Rational({c},{d}))"])
 
 
 @C.kind("recall", 1, [("$s$ зай метрээр, $t$ хугацаа секундээр", "$s = kt$", "distance $s$ is in metres and time $t$ in seconds", ("м/с", "m/s"), ("с/м", "s/m"), ("м", "m"), ("с", "s")),
                       ("$s$ үнэ төгрөгөөр, $t$ жин килограммаар", "$s = kt$", "price $s$ is in tugriks and mass $t$ in kilograms", ("төгрөг/кг", "tugriks/kg"), ("кг/төгрөг", "kg/tugrik"), ("төгрөг", "tugriks"), ("кг", "kg")),
-                      ("$s$ усны хэмжээ литрээр, $t$ хугацаа минутаар", "$s = kt$", "the amount of water $s$ is in litres and time $t$ in minutes", ("л/мин", "l/min"), ("мин/л", "min/l"), ("л", "l"), ("мин", "min"))])
+                      ("$s$ усны хэмжээ литрээр, $t$ хугацаа минутаар", "$s = kt$", "amount of water $s$ is in litres and time $t$ in minutes", ("л/мин", "l/min"), ("мин/л", "min/l"), ("л", "l"), ("мин", "min"))])
 def _(mn, f, en, good, inv, top, low):
     return P(f"{f} томьёонд {mn} өгөгджээ. $k$ ямар нэгжтэй вэ?", f"In the formula {f} the {en}. What is the unit of $k$?",
              good, [(inv, "rate-upside-down"), (top, "forgot-to-divide"), (low, "forgot-to-divide")],
@@ -400,7 +401,7 @@ def _(x, y, z):
     v = k * z
     t = tab(("Гурил (аяга)", "Flour (cups)"), ("Боов (ширхэг)", "Cookies"), (x, z), (y, "x"))
     return P(f"Боовны жорыг хүснэгтэд өгөв. Боовны тоо гурилын хэмжээтэй пропорционал. $x$-ийг олоорой.{t[0]}", f"The table shows a cookie recipe. The number of cookies is proportional to the flour. Find $x$.{t[1]}",
-             f"${v}$", [(f"${rat(k)}$", "one-step-only", ("Энэ нь нэг аяга гурилд ногдох боов.", "That is the number for one cup.")), (f"${rat(y*z)}$", "forgot-to-divide"), (f"${rat(y*x*z)}$", "multiplied-not-divided"), (f"${rat(x*z*6/y)}$", "rate-upside-down")],
+             f"${v}$", [(f"${rat(k)}$", "one-step-only", ("Энэ нь нэг аяга гурилд ногдох боов.", "That is the number for one cup.")), (f"${rat(y*z)}$", "forgot-to-divide"), (f"${rat(y*x*z)}$", "multiplied-not-divided"), (f"${rat(y*x/z)}$", "rate-upside-down")],
              (f"Нэг аяганд ${y} \\div {rat(x)} = {rat(k)}$ боов ногдоно. $x = {rat(k)} \\cdot {rat(z)} = {v}$.", f"One cup makes ${y} \\div {rat(x)} = {rat(k)}$ cookies. $x = {rat(k)} \\cdot {rat(z)} = {v}$."),
              ("Эхлээд нэг аяга гурилаар хэдэн боов хийхийг олоорой.", "First find the number of cookies from one cup."), [f"Eq({y}/{q(x)}*{q(z)}, {v})"])
 
@@ -526,7 +527,7 @@ def _(k, n):
     f = tuple(plane(x=(0, 6), y=(0, 30), data=True, xStep=1, yStep=5, xLabel=a, yLabel=b, lines=[(k, 0)]) for a, b in (("Жин (кг)", "Үнэ (мянган төгрөг)"), ("Mass (kg)", "Price (thousand tugriks)")))
     return P(f"Графикт жимсний үнэ жингээсээ хэрхэн хамаарахыг харуулав. ${n}$ кг жимс хэдэн төгрөг болох вэ?", f"The graph shows how the price of fruit depends on its mass. What do ${n}$ kg cost in tugriks?", T(v),
              [(T(k * n), "misread", ("Босоо тэнхлэг мянган төгрөгөөр байна.", "The vertical axis is in thousands.")), (T(30 * 1000), "misread", ("Энэ нь графикийн хамгийн дээд утга.", "That is the top of the graph.")), (T((y * n) * 1000 if x > 1 else (k + n) * 1000), "forgot-to-divide" if x > 1 else "added-instead"), (T(v / 2), "arith")],
-             (f"Графикаас ${x}$ кг нь ${big(y*1000)}$ төгрөг. ${big(y*1000)}{'' if x == 1 else f' \\div {x}'} \\cdot {n} = {big(v)}$ төгрөг.", f"From the graph, ${x}$ kg cost ${big(y*1000)}$ tugriks. ${big(y*1000)}{'' if x == 1 else f' \\div {x}'} \\cdot {n} = {big(v)}$ tugriks."),
+             (f"Графикаас ${x}$ кг нь ${big(y*1000)}$ төгрөг. ${big(y*1000)}{'' if x == 1 else f' \\div {x}'} \\cdot {n} = {big(v)}$ төгрөг.", f"From the graph, ${x}$ kg {'costs' if x == 1 else 'cost'} ${big(y*1000)}$ tugriks. ${big(y*1000)}{'' if x == 1 else f' \\div {x}'} \\cdot {n} = {big(v)}$ tugriks."),
              ("Яг уншигдах цэгээс $1$ кг-ийн үнийг олоорой.", "From a point you can read exactly, find the price of $1$ kg."), [f"Eq({q(y*1000)}/{x}*{n}, {v})"], fig=f)
 
 
@@ -548,7 +549,7 @@ def _(mn, en, a, b):
 @G_.kind("modelling", 2, [("юань", "yuan", "yuan", 480), ("ам.доллар", "US dollar", "US dollars", 3500), ("рубль", "rouble", "roubles", 40)])
 def _(u, u1, ue, k):
     return P(f"$1$ {u} ${k}$ төгрөгтэй тэнцүү. $x$ төгрөгийг солиход $y$ {u} авна. $y$-ийг $x$-ээр илэрхийлсэн тэгшитгэл бичээрэй.", f"$1$ {u1} is worth ${k}$ tugriks. You change $x$ tugriks and get $y$ {ue}. Write an equation for $y$ in terms of $x$.",
-             f"$y = {F('x', k)}$", [(f"$y = {k}x$", "rate-upside-down", ("Ингэвэл төгрөгөөс олон валют гарна. Аль нэгж нь үнэтэй вэ?", "That gives more foreign money than tugriks. Which unit is worth more?")), (f"$y = x - {k}$", "added-instead", ("Хасахын оронд хуваана.", "Divide, do not subtract.")), (f"$y = {F(k, 'x')}$", "swap-xy")],
+             f"$y = {F('x', k)}$", [(f"$y = {k}x$", "rate-upside-down", ("Ингэвэл төгрөгөөс олон валют гарна. Аль нэгж нь үнэтэй вэ?", "That gives more foreign money than tugriks. Which unit is worth more?")), (f"$y = x - {k}$", "added-instead", ("Хасахын оронд хуваана.", "Divide, do not subtract.")), (f"$y = {F(k, 'x')}$", "swap-xy", ("Хуваагдагч ба хуваагчийн байрыг сольжээ.", "The number divided and the divisor are swapped."))],
              (f"Төгрөгийн тоог {W(k, 'dat')} хуваана: $y = {F('x', k)}$. Жишээ нь ${big(k*10)}$ төгрөг $10$ {u} болно.", f"Divide the number of tugriks by ${k}$: $y = {F('x', k)}$. For example ${big(k*10)}$ tugriks give $10$ {ue}."),
              (f"${big(k*2)}$ төгрөгөөр хэдэн {u} авах вэ?", f"How many {ue} would ${big(k*2)}$ tugriks buy?"), [f"Eq(Rational({k*10},{k}), 10)"])
 
@@ -559,8 +560,8 @@ def _(n, f, m, F_, M):
     v, o = min(a, b), max(a, b)
     lim = ("мах", "meat") if b < a else ("гурил", "flour")
     U_ = lambda z: U(z, "хүн", "people") if Q(z).q == 1 else None
-    return P(f"${n}$ хүний буузанд ${f}$ г гурил, ${m}$ г мах орно. ${F_}$ г гурил, ${M}$ г мах байвал хамгийн ихдээ хэдэн хүний бууз хийх вэ?", f"Buuz for ${n}$ people take ${f}$ g of flour and ${m}$ g of meat. With ${F_}$ g of flour and ${M}$ g of meat, what is the largest number of people you can make buuz for?",
-             U_(v), [(U_(o), "wrong-choice", (f"Энэ тооны хүнд {lim[0]} хүрэхгүй.", f"There is not enough {lim[1]} for that many.")), (U_(a + b), "added-instead"), (U_(v + n), "arith"), (U_(v - 1), "arith")],
+    return P(f"${n}$ хүний буузанд ${f}$ г гурил, ${m}$ г мах орно. ${F_}$ г гурил, ${M}$ г мах байвал хамгийн ихдээ хэдэн хүний бууз хийж болох вэ?", f"Buuz for ${n}$ people take ${f}$ g of flour and ${m}$ g of meat. With ${F_}$ g of flour and ${M}$ g of meat, what is the largest number of people you can make buuz for?",
+             U_(v), [(U_(o), "wrong-choice", (f"Энэ тооны хүнд {lim[0]} хүрэхгүй.", f"There is not enough {lim[1]} for that many.")), (U_(a + b), "added-instead", ("Хоёр тоог нэмэхгүй. Аль орц нь түрүүлж дуусахыг харна.", "The two numbers are not added. See which ingredient runs out first.")), (U_(v + n), "arith"), (U_(v - 1), "arith")],
              (f"Гурил: ${F_} \\div {f} \\cdot {n} = {a}$ хүн. Мах: ${M} \\div {m} \\cdot {n} = {b}$ хүн. Хоёул хүрэлцэх ёстой тул ${v}$.", f"Flour: ${F_} \\div {f} \\cdot {n} = {a}$ people. Meat: ${M} \\div {m} \\cdot {n} = {b}$ people. Both must be enough, so ${v}$."),
              ("Орц тус бүр хэдэн хүнд хүрэхийг олоорой.", "Find how many people each ingredient is enough for."), [f"Eq(Min(Rational({F_*n},{f}), Rational({M*n},{m})), {v})"])
 
@@ -580,7 +581,7 @@ def _(a, b, x):
     k = Q(b, a)
     v = k * x
     return P(f"$y$ нь $x$-тэй пропорционал. $x$-ийн утга {W(a, 'ins')} нэмэгдэхэд $y$-ийн утга {W(b, 'ins')} нэмэгдэнэ. $x = {x}$ үед $y$ хэд вэ?", f"$y$ is proportional to $x$. When $x$ goes up by ${a}$, $y$ goes up by ${b}$. What is $y$ when $x = {x}$?",
-             f"${v}$", [(f"${x+b-a}$", "added-instead"), (f"${b*x}$", "forgot-to-divide"), (f"${rat(x/k)}$", "rate-upside-down"), (f"${x+b}$", "added-instead")],
+             f"${v}$", [(f"${x+b-a}$", "added-instead", ("Ялгаврыг тогтмол гэж үзжээ. Харьцаа нь тогтмол.", "The difference was kept constant. It is the ratio that stays constant.")), (f"${b*x}$", "forgot-to-divide"), (f"${rat(x/k)}$", "rate-upside-down"), (f"${x+b}$", "added-instead")],
              (f"$x$ нэгээр нэмэгдэхэд $y$ нь ${b} \\div {a} = {rat(k)}$ нэгжээр өснө: $k = {rat(k)}$. $y = {rat(k)} \\cdot {x} = {v}$.", f"When $x$ goes up by one, $y$ goes up by ${b} \\div {a} = {rat(k)}$: $k = {rat(k)}$. $y = {rat(k)} \\cdot {x} = {v}$."),
              ("$x$ нэгээр нэмэгдэхэд $y$ хэдээр нэмэгдэх вэ?", "How much does $y$ grow when $x$ grows by one?"), [f"Eq({q(k)}*{a}, {b})", f"Eq({q(k)}*{x}, {v})"])
 
@@ -591,7 +592,7 @@ def _(xs, k, y):
     v = y / k
     t = tab(("Минут", "Minutes"), ("Хуудас", "Pages"), xs, ys)
     return P(f"Хэвлэгч тогтмол хурдтай ажиллана. ${y}$ хуудсыг хэдэн минутад хэвлэх вэ?{t[0]}", f"A printer works at a steady speed. How many minutes does it take to print ${y}$ pages?{t[1]}",
-             U(v, "мин", "min"), [(U(k * y, "мин", "min"), "rate-upside-down"), (U(xs[2] + y - ys[2], "мин", "min"), "added-instead"), (U(y, "мин", "min"), "forgot-to-divide"), (U(v + xs[0], "мин", "min"), "arith")],
+             U(v, "мин", "min"), [(U(k * y, "мин", "min"), "multiplied-not-divided"), (U(xs[2] + y - ys[2], "мин", "min"), "added-instead"), (U(y, "мин", "min"), "forgot-to-divide"), (U(v + xs[0], "мин", "min"), "arith")],
              (f"$1$ минутад ${ys[0]} \\div {xs[0]} = {D(k)}$ хуудас. ${y} \\div {D(k)} = {v}$ минут.", f"In $1$ minute: ${ys[0]} \\div {xs[0]} = {D(k)}$ pages. ${y} \\div {D(k)} = {v}$ minutes."),
              ("Хуудасны тоо хэд дахин ихэссэн бэ? Минут нь мөн төдий дахин ихэснэ.", "By what factor do the pages grow? The minutes grow by the same factor."), [f"Eq(Rational({ys[1]},{xs[1]})*{v}, {y})"])
 
@@ -615,11 +616,12 @@ def _(x, y):
              (f"$y = kx$ тул $k = {F('y', 'x')} = {F(y, x)} = {rat(k)}$.", f"Since $y = kx$, $k = {F('y', 'x')} = {F(y, x)} = {rat(k)}$."), ("Олсон $k$-г $x$-ээр үржүүлж шалгаарай.", "Multiply that $k$ by $x$ and see."), [f"Eq({q(k)}*{x}, {y})", f"Ne({q(1/k)}*{x}, {y})"])
 
 
-@G.kind("find-the-mistake", 2, [(3, 72000, 7, ("цамц", "shirts")), (4, 26000, 10, ("дэвтэр", "notebooks")), (5, 45000, 8, ("ном", "books"))])
+@G.kind("find-the-mistake", 2, [(3, 72000, 7, ("цамц", "shirts", "цамцны")), (4, 26000, 10, ("дэвтэр", "notebooks", "дэвтрийн")), (5, 45000, 8, ("ном", "books", "номын"))])
 def _(a, m, b, g):
     v = Q(m * b, a)
+    sw = big(Q(m*a, b)) if Q(m*a, b).q == 1 else F(big(m*a), b)
     return P(f"${a}$ {g[0]} ${big(m)}$ төгрөг. ${b}$ {g[0]} хэдэн төгрөг болохыг олохын тулд Номин ${F(a, big(m))} = {F('x', b)}$ гэж бичжээ. Алдааг нь засаж, үнийг олоорой.", f"${a}$ {g[1]} cost ${big(m)}$ tugriks. To find the price of ${b}$ {g[1]}, Nomin wrote ${F(a, big(m))} = {F('x', b)}$. Correct the mistake and find the price.",
-             (f"нэгжүүдийн байр зөрсөн, ${big(v)}$ төгрөг", f"the units do not match, ${big(v)}$ tugriks"), [((f"${a}$ ба ${b}$ байраа солих ёстой, ${big(Q(m*a, b)) if Q(m*a, b).q == 1 else big(m*a)}$ төгрөг", f"${a}$ and ${b}$ should be swapped, ${big(Q(m*a, b)) if Q(m*a, b).q == 1 else big(m*a)}$ tugriks"), "units-crossed"), ((f"үржүүлэхээ мартсан, ${big(m*b)}$ төгрөг", f"forgot to multiply, ${big(m*b)}$ tugriks"), "forgot-to-divide"), ((f"нэмэх ёстой байсан, ${big(m + (b-a)*1000)}$ төгрөг", f"should have added, ${big(m + (b-a)*1000)}$ tugriks"), "added-instead", ("Пропорционал хамааралд үржүүлж шилжинэ.", "In a proportional relationship you multiply."))],
+             (f"нэгжүүдийн байр зөрсөн, ${big(v)}$ төгрөг", f"the units do not match, ${big(v)}$ tugriks"), [((f"${a}$ ба ${b}$ байраа солих ёстой, ${sw}$ төгрөг", f"${a}$ and ${b}$ should be swapped, ${sw}$ tugriks"), "units-crossed", (f"Тоо ширхэг ба түүний үнийг нэг бутархайд бичнэ. ${big(m)}$ төгрөг бол ${a}$ {g[2]} үнэ.", f"A number of items and its own price go in one fraction. ${big(m)}$ tugriks is the price of ${a}$ {g[1]}.")), ((f"үржүүлэхээ мартсан, ${big(m*b)}$ төгрөг", f"forgot to multiply, ${big(m*b)}$ tugriks"), "forgot-to-divide"), ((f"нэмэх ёстой байсан, ${big(m + (b-a)*1000)}$ төгрөг", f"should have added, ${big(m + (b-a)*1000)}$ tugriks"), "added-instead", ("Пропорционал хамааралд үржүүлж шилжинэ.", "In a proportional relationship you multiply."))],
              (f"Зүүн талд хуваарьт төгрөг, баруун талд хүртвэрт төгрөг байна. Зөв нь ${F(a, big(m))} = {F(b, 'x')}$, $x = {big(m)} \\cdot {b} \\div {a} = {big(v)}$.", f"On the left tugriks are below, on the right they are on top. It should be ${F(a, big(m))} = {F(b, 'x')}$, so $x = {big(m)} \\cdot {b} \\div {a} = {big(v)}$."),
              ("Төгрөг хоёр талд ижил байранд байна уу?", "Are the tugriks in the same place on both sides?"), [f"Eq(Rational({a},{m}), {b}/{q(v)})"])
 
@@ -680,7 +682,7 @@ def _(a, p, b, r, n):
     x, y = Q(p * n, a), Q(r * n, b)
     d = abs(x - y)
     return P(f"Нэг дэлгүүрт ${a}$ лонх ус ${big(p)}$ төгрөг, нөгөөд нь ижил ${b}$ лонх ус ${big(r)}$ төгрөг. ${n}$ лонх усыг хямд дэлгүүрээс нь авбал хэдэн төгрөг хэмнэх вэ?", f"In one shop ${a}$ bottles of water cost ${big(p)}$ tugriks, in another ${b}$ of the same bottles cost ${big(r)}$. How many tugriks do you save on ${n}$ bottles by using the cheaper shop?",
-             T(d), [(T(abs(p - r)), "one-step-only", ("Энэ нь хоёр багцын үнийн ялгавар. Багцын тоо өөр байна.", "That is the difference of two packs of different sizes.")), (T(d / n), "one-step-only", ("Энэ нь нэг лонх дээрх хэмнэлт.", "That is the saving on one bottle.")), (T(min(x, y)), "wrong-side", ("Энэ нь хямд дэлгүүрт төлөх мөнгө.", "That is what you pay in the cheaper shop.")), (T(max(x, y)), "wrong-side")],
+             T(d), [(T(abs(p - r)), "one-step-only", ("Энэ нь хоёр багцын үнийн ялгавар. Багц дахь лонхны тоо өөр байна.", "That is the difference of the two pack prices. The packs hold different numbers of bottles.")), (T(d / n), "one-step-only", ("Энэ нь нэг лонх дээрх хэмнэлт.", "That is the saving on one bottle.")), (T(min(x, y)), "wrong-side", ("Энэ нь хямд дэлгүүрт төлөх мөнгө.", "That is what you pay in the cheaper shop.")), (T(max(x, y)), "wrong-side")],
              (f"${big(p)} \\div {a} \\cdot {n} = {big(x)}$, ${big(r)} \\div {b} \\cdot {n} = {big(y)}$. Ялгавар нь ${big(d)}$ төгрөг.", f"${big(p)} \\div {a} \\cdot {n} = {big(x)}$ and ${big(r)} \\div {b} \\cdot {n} = {big(y)}$. The difference is ${big(d)}$ tugriks."),
              (f"${n}$ лонх усны үнийг хоёр дэлгүүрт тус тусад нь олоорой.", f"Find the price of ${n}$ bottles in each shop."), [f"Eq(Abs(Rational({p},{a})*{n} - Rational({r},{b})*{n}), {d})"])
 
@@ -757,7 +759,7 @@ def _(a, s, b, t):
     M = lambda z: U(z, "мин", "min")
     return P(f"Нэг цорго ${rat(s)}$ цагт усан сангийн ${rat(a)}$ хэсгийг, нөгөө цорго ${rat(t)}$ цагт ${rat(b)}$ хэсгийг дүүргэнэ. Хоёуланг нь зэрэг нээвэл хоосон усан сан хэдэн минутад дүүрэх вэ?", f"One tap fills ${rat(a)}$ of a pool in ${rat(s)}$ of an hour. Another fills ${rat(b)}$ of it in ${rat(t)}$ of an hour. How many minutes does it take to fill the empty pool with both taps open?",
              M(r), [(M(60 * (s + t)), "added-instead", ("Хугацаануудыг биш, хурдуудыг нэмнэ.", "Add the rates, not the times.")), (M(60 / u + 60 / v), "added-instead", ("Хугацаануудыг биш, хурдуудыг нэмнэ.", "Add the rates, not the times.")), (M(60 / max(u, v)), "one-step-only", ("Зөвхөн нэг цоргыг тооцжээ.", "Only one tap was counted.")), (M(60 * (u + v)), "rate-upside-down")],
-             (f"Нэг цагт ${rat(a)} \\div {rat(s)} = {rat(u)}$ ба ${rat(b)} \\div {rat(t)} = {rat(v)}$, хамтдаа ${rat(u+v)}$ сан дүүргэнэ. $60 \\div {rat(u+v)} = {r}$ минут.", f"In one hour they fill ${rat(a)} \\div {rat(s)} = {rat(u)}$ and ${rat(b)} \\div {rat(t)} = {rat(v)}$, together ${rat(u+v)}$ of a pool. $60 \\div {rat(u+v)} = {r}$ minutes."),
+             (f"Нэг цагт ${rat(a)} \\div {rat(s)} = {rat(u)}$ ба ${rat(b)} \\div {rat(t)} = {rat(v)}$, хамтдаа ${rat(u+v)}$ сан дүүргэнэ. $60 \\div {rat(u+v)} = {r}$ минут.", f"In one hour they fill ${rat(a)} \\div {rat(s)} = {rat(u)}$ and ${rat(b)} \\div {rat(t)} = {rat(v)}$, together ${rat(u+v)}${' pools' if (u+v).q == 1 else ' of a pool'}. $60 \\div {rat(u+v)} = {r}$ minutes."),
              ("Цорго тус бүр нэг цагт сангийн хэдий хэсгийг дүүргэх вэ?", "What part of the pool does each tap fill in one hour?"), [f"Eq(({q(a)}/{q(s)} + {q(b)}/{q(t)})*Rational({r},60), 1)"])
 
 

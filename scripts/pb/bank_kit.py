@@ -115,6 +115,35 @@ def plane(x=(-6, 6), y=(-6, 6), **kw):
     return {"mode": "plane", "plane": spec}
 
 
+def curve(f, x, y, n=80):
+    """A smooth graph for plane(paths=curve(f, x, y)): f sampled over x = (lo, hi), cut where it leaves y = (lo, hi)
+    or is undefined (f returns None). A list of paths, so two curves are curve(…) + curve(…)."""
+    lo, hi = float(x[0]), float(x[1])
+    out, run, last = [], [], None
+    for i in range(n + 1):
+        a = lo + (hi - lo) * i / n
+        b = f(a)
+        ok = b is not None and y[0] - 1e-9 <= b <= y[1] + 1e-9
+        if ok != (last is not None and last[2]) and last is not None and b is not None and last[1] is not None:
+            # the edge of the grid lies between the two samples
+            u, v = (last[0], a) if last[2] else (a, last[0])
+            for _ in range(40):
+                m = (u + v) / 2
+                g = f(m)
+                u, v = (m, v) if g is not None and y[0] <= g <= y[1] else (u, m)
+            edge = (round(u, 4), round(f(u), 4))
+            run.append(edge)
+        if ok:
+            run.append((round(a, 4), round(b, 4)))
+        elif run:
+            out.append(run)
+            run = []
+        last = (a, b, ok)
+    if run:
+        out.append(run)
+    return [p for p in out if len(p) > 1]
+
+
 def region(x, y, halves):
     """The part of the grid where a*x + b*y <= c for every (a, b, c): one polygon for plane(regions=[…]).
     The boundary lines are drawn separately: lines=[…] / verticals=[…], dashed=True when they are not included."""

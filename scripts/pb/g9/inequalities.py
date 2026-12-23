@@ -49,7 +49,7 @@ WHY.update({
     "sign-lost": ("Тэмдэг алдагдсан байна.", "A sign was lost."),
     "split-before-isolating": ("Эхлээд абсолют утгыг ганцааранг нь үлдээнэ.", "First get the absolute value alone."),
     "only-one-part": ("Давхар тэнцэтгэл бишийн гурван хэсэгт ижил үйлдэл хийнэ.", "The same step is done to all three parts."),
-    "partial-answer": ("Энэ нь завсрын хариу. Асуултыг дахин уншаарай.", "That is a halfway result. Read the question again."),
+    "partial-answer": ("Энэ бол бодолтын дунд гарсан зүйл. Асуултыг дахин уншаарай.", "That is a halfway result. Read the question again."),
     "one-step-off": ("Нэгээр зөрсөн байна. Захын тоог шалгаарай.", "One out. Check the end number."),
     "wrong-operation": ("Үйлдлээ буруу сонгожээ.", "The wrong operation was used."),
     "negative-absolute": ("Абсолют утга хэзээ ч сөрөг болохгүй.", "An absolute value is never negative."),
@@ -201,12 +201,12 @@ def _(a, s, d, e):
 @A.kind("figure", 2, [(2, -3, -1, 3, ">"), (-1, -2, 1, 2, "\\ge"), (1, 2, 3, 4, "<")])
 def _(a, b, c, d, s):
     e, r = _solve(a, b, s, c, d)
-    ab = {">": ("дээгүүр байх", "above"), "<": ("доогуур байх", "below"), "\\ge": ("дээгүүр буюу нэг цэгт байх", "above or level with")}[s]
+    ab = {">": ("дээгүүр байх", "above"), "<": ("доогуур байх", "below"), "\\ge": ("дээгүүр байх эсвэл түүнтэй огтлолцох", "above or level with")}[s]
     y = a * e + b
     return P(f"$a$ шулуун $b$ шулуунаас {ab[0]} бүх $x$-ийг зургаас олж, тэнцэтгэл бишээр бичээрэй.", f"Use the graph to find every $x$ where line $a$ is {ab[1]} line $b$. Write an inequality.", ge(r, e),
              [(ge(FLIP[r], e), "wrong-side"), (ge(r, y) if y != e else ge(r, -e), "wrong-reason", ("Огтлолцлын цэгийн $x$ координат хэрэгтэй.", "It is the $x$ coordinate of the crossing point that matters.")), (ge(SOFT[r], e), "boundary"), (ge(FLIP[r], y), "wrong-side")],
              (f"Шулуунууд $x = {e}$ үед огтлолцоно. $x {r} {e}$ үед нөхцөл биелнэ.", f"The lines cross at $x = {e}$. The condition holds for $x {r} {e}$."),
-             ("Огтлолцлын цэгийн аль талд $a$ шулуун дээр нь байна вэ?", "On which side of the crossing point is line $a$ higher?"), truth(f"{a}*{{v}} + ({b}) {PY[s]} {c}*{{v}} + ({d})", lambda v: OP[r](v, e), *near(e)), fig=plane(lines=[(a, b, "a"), (c, d, "b")]))
+             ("Огтлолцлын цэгийн аль талд $a$ шулуун доогуур байна вэ?", "On which side of the crossing point is line $a$ lower?") if s == "<" else ("Огтлолцлын цэгийн аль талд $a$ шулуун дээгүүр байна вэ?", "On which side of the crossing point is line $a$ higher?"), truth(f"{a}*{{v}} + ({b}) {PY[s]} {c}*{{v}} + ({d})", lambda v: OP[r](v, e), *near(e)), fig=plane(lines=[(a, b, "a"), (c, d, "b")]))
 
 
 @A.kind("explain", 2, [(2, 3, ">", 2, 1), (3, 1, "<", 3, -5), (5, 0, "<", 2, 0)])
@@ -214,7 +214,7 @@ def _(k, b, s, c, d):
     if b == 0:
         t = f"{k}x {s} {c}x"
         good, w = ge("<", 0), [(NONE, "wrong-reason", ("Сөрөг тоогоор шалгаж үзээрэй.", "Try a negative number.")), (ALL, "wrong-reason", ("$x = 1$ утгаар шалгаж үзээрэй.", "Try $x = 1$.")), (ge(">", 0), "wrong-side")]
-        ex = (f"${k-c}x {s} 0$, $x {s} 0$. Сөрөг тооны хувьд ${k}$ дахин нь ${c}$ дахинаасаа бага.", f"${k-c}x {s} 0$, $x {s} 0$. For a negative number, ${k}$ times it is less than ${c}$ times it.")
+        ex = (f"${k-c}x {s} 0$, $x {s} 0$. Сөрөг тоог ${k}$ дахин авсан нь ${c}$ дахин авснаас бага.", f"${k-c}x {s} 0$, $x {s} 0$. For a negative number, ${k}$ times it is less than ${c}$ times it.")
         ck = truth(f"{k}*{{v}} {PY[s]} {c}*{{v}}", lambda v: v < 0, -2, 0, 2)
     else:
         t = f"{k}(x + {b}) {s} {lin(c, d)}"
@@ -348,7 +348,7 @@ def _(a, s, n, m, t, d):
     e = f"{a} {s} {back(n, -m)} {t} {d}"
     return P(f"${e}$ тэнцэтгэл бишийг бодоорой.", f"Solve ${e}$.", mid(lo, t, s, hi),
              [(mid(-hi, s, t, -lo), "sign-lost"), (mid(lo, s, t, hi) if s != t else mid(lo, SOFT[s], SOFT[t], hi), "boundary", ("Захын тоо бүр өөрийн тэмдгээ авч явна.", "Each end number keeps its own sign.")), (mid(lo, t, s, n - a) if m > 1 else mid(lo, t, s, -a), "only-one-part"), (mid(Q(a + n, m), t, s, Q(d + n, m)), "moved-without-sign")],
-             (f"${a - n} {s} {lin(-m, 0)} {t} {d - n}$. $-{m}$-д хуваахад хоёр тэмдэг эргэнэ: {mid(lo, t, s, hi)}.", f"${a - n} {s} {lin(-m, 0)} {t} {d - n}$. Dividing by $-{m}$ turns both signs: {mid(lo, t, s, hi)}."),
+             (f"${a - n} {s} {lin(-m, 0)} {t} {d - n}$. {W(-m, 'dat')} хуваахад хоёр тэмдэг эргэнэ: {mid(lo, t, s, hi)}.", f"${a - n} {s} {lin(-m, 0)} {t} {d - n}$. Dividing by $-{m}$ turns both signs: {mid(lo, t, s, hi)}."),
              ("Сөрөг тоонд хуваасны дараа бага тоог зүүн талд нь бичээрэй.", "After dividing by a negative number, write the smaller number on the left."), truth(f"And({a} {PY[s]} {n} - {m}*{{v}}, {n} - {m}*{{v}} {PY[t]} {d})", lambda v: OP[t](lo, v) and OP[s](v, hi), *near(lo, hi)))
 
 
@@ -389,7 +389,7 @@ def _(j, s, a, t, b):
     e = (f"$x {s} {a}$ {J[0]} $x {t} {b}$", f"$x {s} {a}$ {J[1]} $x {t} {b}$")
     in_ = [v for v in range(-9, 10) if (all if j == "and" else any)((OP[s](v, a), OP[t](v, b)))]
     if not in_:
-        g, w = NONE, [(ALL, "and-or-swapped"), (mid(a, "<", "<", b), "wrong-side"), (oro(a, s, b, t), "and-or-swapped")]
+        g, w = NONE, [(ALL, "and-or-swapped"), (mid(a, "<", "<", b), "wrong-side", ("Энэ завсрын тоонууд аль ч нөхцөлийг хангахгүй.", "The numbers in this interval satisfy neither condition.")), (oro(a, s, b, t), "and-or-swapped")]
         ex = (f"${a}$-оос бага, мөн ${b}$-аас их тоо байхгүй.".replace(f"${a}$-оос", W(a, "abl")).replace(f"${b}$-аас", W(b, "abl")), f"No number is less than ${a}$ and more than ${b}$ at once.")
     elif len(in_) == 1:
         g, w = f"$x = {a}$", [(NONE, "boundary", ("Захын тоо хоёр нөхцөлийг зэрэг хангаж байна.", "The end number satisfies both conditions.")), (ALL, "and-or-swapped"), (ge(s, a), "partial-answer", ("Энэ нь зөвхөн нэг нөхцөл.", "That is only one of the conditions."))]
@@ -617,9 +617,9 @@ def _(c, r, xs, u, ue):
     st = sum(bool(v < Q(r)) for v in d)
     t = lambda h, q: table([h, *[f"${i+1}$" for i in range(5)]], [[q, *[f"${x}$" for x in xs]]])
     N = lambda v: f"${v}$"
-    q = {"г": ("Жин", "Mass"), "мм": ("Голч", "Width"), "мл": ("Хэмжээ", "Volume")}[u]
+    q = {"г": ("Жин", "Mass"), "мм": ("Голч", "Diameter"), "мл": ("Хэмжээ", "Volume")}[u]
     return P(f"Бүтээгдэхүүний хэмжилт $x$ нь $|x - {c}| \\le {r}$ нөхцөлийг хангавал тэнцэнэ.{t("Дээж", f'{q[0]} ({u})')}Хэдэн дээж тэнцэх вэ?", f"A product passes if its measurement $x$ satisfies $|x - {c}| \\le {r}$.{t("Sample", f'{q[1]} ({ue})')}How many samples pass?", N(n),
-             [(N(5 - n), "wrong-side", ("Энэ нь тэнцээгүй дээжийн тоо.", "That is the number that fail.")), (N(st), "boundary"), (N(sum(bool(Q(x) - Q(c) <= Q(r)) for x in xs)), "one-case-only", ("Хэт бага хэмжээ ч тэнцэхгүй.", "A measurement can also be too small.")), (N(5), "wrong-reason"), (N(n + 1), "one-step-off"), (N(n - 1), "one-step-off")],
+             [(N(5 - n), "wrong-side", ("Энэ нь тэнцээгүй дээжийн тоо.", "That is the number that fail.")), (N(st), "boundary"), (N(sum(bool(Q(x) - Q(c) <= Q(r)) for x in xs)), "one-case-only", ("Хэт бага хэмжээ ч тэнцэхгүй.", "A measurement can also be too small.")), (N(5), "wrong-reason", ("Дээж бүрийн хэмжээ зөвшөөрөгдөх завсарт орох эсэхийг шалгаарай.", "Check whether each sample lies in the allowed range.")), (N(n + 1), "one-step-off"), (N(n - 1), "one-step-off")],
              (f"Тэнцэх завсар ${dec(Q(c)-Q(r))} \\le x \\le {dec(Q(c)+Q(r))}$. Үүнд ${n}$ дээж орно.", f"The allowed range is ${dec(Q(c)-Q(r))} \\le x \\le {dec(Q(c)+Q(r))}$. ${n}$ samples lie in it."), ("Хамгийн бага ба хамгийн их зөвшөөрөгдөх хэмжээг олоорой.", "Find the least and the greatest allowed value."), truth(f"Abs({{v}} - {S(Q(c))}) <= {S(Q(r))}", lambda v: abs(v - Q(c)) <= Q(r), *xs))
 
 
@@ -661,7 +661,7 @@ def _(a, b):
     lo, hi = f(a), f(b)
     return P(f"Нэг өдрийн температур Фаренгейтээр ${a} \\le F \\le {b}$ байв. $F = \\frac{{9}}{{5}}C + 32$ бол $C$-г давхар тэнцэтгэл бишээр бичээрэй.", f"One day the temperature in degrees Fahrenheit was ${a} \\le F \\le {b}$. If $F = \\frac{{9}}{{5}}C + 32$, write a double inequality for $C$.", mid(lo, "\\le", "\\le", hi, "C"),
              [(mid(a - 32, "\\le", "\\le", b - 32, "C"), "partial-answer", ("$\\frac{9}{5}$-д хуваах үлджээ.", "It still has to be divided by $\\frac{9}{5}$.")), (mid(lo, "\\le", "\\le", b, "C"), "only-one-part"), (mid(Q(9 * (a - 32), 5), "\\le", "\\le", Q(9 * (b - 32), 5), "C"), "wrong-operation"), (mid(Q(5 * a, 9), "\\le", "\\le", Q(5 * b, 9), "C"), "missed-fixed")],
-             (f"${a - 32} \\le \\frac{{9}}{{5}}C \\le {b - 32}$. Гурван хэсгийг $\\frac{{5}}{{9}}$-өөр үржүүлнэ: {mid(lo, chr(92)+'le', chr(92)+'le', hi, 'C')}.", f"${a - 32} \\le \\frac{{9}}{{5}}C \\le {b - 32}$. Multiply all three parts by $\\frac{{5}}{{9}}$: {mid(lo, chr(92)+'le', chr(92)+'le', hi, 'C')}."),
+             (f"${a - 32} \\le \\frac{{9}}{{5}}C \\le {b - 32}$. Гурван хэсгийг $\\frac{{5}}{{9}}$-аар үржүүлнэ: {mid(lo, chr(92)+'le', chr(92)+'le', hi, 'C')}.", f"${a - 32} \\le \\frac{{9}}{{5}}C \\le {b - 32}$. Multiply all three parts by $\\frac{{5}}{{9}}$: {mid(lo, chr(92)+'le', chr(92)+'le', hi, 'C')}."),
              ("$F$-ийн оронд томьёог нь бичээрэй.", "Write the formula in place of $F$."), [f"Eq(Rational(9,5)*({lo}) + 32, {a})", f"Eq(Rational(9,5)*({hi}) + 32, {b})"])
 
 
@@ -708,8 +708,8 @@ def _(a, s, n, m, t, d):
     lo, hi = Q(n - d, m), Q(n - a, m)
     bad = f"{a} {s} {lin(-m, 0)} {t} {d}"
     return P(f"Марал ${a} {s} {back(n, -m)} {t} {d}$ тэнцэтгэл бишийн дунд хэсгээс ${n}$ хасаад ${bad}$ гэж бичив. Алдааг засаад шийдийг олоорой.", f"In ${a} {s} {back(n, -m)} {t} {d}$ Maral subtracted ${n}$ from the middle part and wrote ${bad}$. Correct the mistake and find the solution.", mid(lo, t, s, hi),
-             [(mid(Q(-d, m), t, s, Q(-a, m)), "only-one-part"), (mid(-hi, s, t, -lo), "sign-lost"), (mid(lo, s, t, hi), "boundary", ("Тэмдэг бүр өөрийн захтай хамт байраа солино.", "Each sign moves together with its own end.")), (mid(Q(-d, m), t, s, hi), "only-one-part")],
-             (f"${n}$-ийг гурван хэсгээс хасна: ${a-n} {s} {lin(-m, 0)} {t} {d-n}$. $-{m}$-д хуваана: {mid(lo, t, s, hi)}.".replace(f"${n}$-ийг", W(n, "acc")), f"Subtract ${n}$ from all three parts: ${a-n} {s} {lin(-m, 0)} {t} {d-n}$. Divide by $-{m}$: {mid(lo, t, s, hi)}."), ("Зөвхөн дунд хэсгийг өөрчилж болох уу?", "Is it allowed to change only the middle part?"), truth(f"And({a} {PY[s]} {n} - {m}*{{v}}, {n} - {m}*{{v}} {PY[t]} {d})", lambda v: OP[t](lo, v) and OP[s](v, hi), *near(lo, hi)))
+             [(mid(Q(-d, m), t, s, Q(-a, m)), "only-one-part"), (mid(lo, s, t, hi), "boundary", ("Тэмдэг бүр өөрийн захтай хамт байраа солино.", "Each sign moves together with its own end.")), (mid(-hi, s, t, -lo), "sign-lost"), (mid(Q(-d, m), t, s, hi), "only-one-part")],
+             (f"${n}$-ийг гурван хэсгээс хасна: ${a-n} {s} {lin(-m, 0)} {t} {d-n}$. {W(-m, 'dat')} хуваана: {mid(lo, t, s, hi)}.".replace(f"${n}$-ийг", W(n, "acc")), f"Subtract ${n}$ from all three parts: ${a-n} {s} {lin(-m, 0)} {t} {d-n}$. Divide by $-{m}$: {mid(lo, t, s, hi)}."), ("Зөвхөн дунд хэсгийг өөрчилж болох уу?", "Is it allowed to change only the middle part?"), truth(f"And({a} {PY[s]} {n} - {m}*{{v}}, {n} - {m}*{{v}} {PY[t]} {d})", lambda v: OP[t](lo, v) and OP[s](v, hi), *near(lo, hi)))
 
 
 @G.kind("find-the-mistake", 1, [(2, ">", 6), (-3, "\\ge", 4), (-5, ">", 1)])
@@ -738,7 +738,7 @@ def _(n, m, s, d):
     r = FLIP[s]
     return P(f"Анужин ${back(n, -m)} {s} {d}$ тэнцэтгэл бишийн шийдийг тоон шулуунд зурагт үзүүлснээр дүрсэлжээ. Зураг буруу. Зөв шийдийг бичээрэй.", f"Anujin drew the solution of ${back(n, -m)} {s} {d}$ on the number line as shown. The drawing is wrong. Write the right solution.", ge(r, e),
              [(ge(s, e), "not-flipped", ("Зурагт яг үүнийг дүрсэлсэн байна.", "That is exactly what was drawn.")), (ge(SOFT[r], e), "boundary"), (ge(r, -e), "sign-lost") if e else (ge(r, 1), "arith"), (ge(r, Q(n + d, m)), "moved-without-sign")],
-             (f"${lin(-m, 0)} {s} {d - n}$. $-{m}$-д хуваахад тэмдэг эргэнэ: {ge(r, e)}.", f"${lin(-m, 0)} {s} {d - n}$. Dividing by $-{m}$ turns the sign: {ge(r, e)}."), ("Зурагнаас нэг тоо аваад тэнцэтгэл бишид орлуулаарай.", "Take a number from the drawing and put it in the inequality."), truth(f"{n} - {m}*{{v}} {PY[s]} {d}", lambda v: OP[r](v, e), *near(e)), fig=ineq_line(int(e), s, int(e) - 5, int(e) + 5))
+             (f"${lin(-m, 0)} {s} {d - n}$. {W(-m, 'dat')} хуваахад тэмдэг эргэнэ: {ge(r, e)}.", f"${lin(-m, 0)} {s} {d - n}$. Dividing by $-{m}$ turns the sign: {ge(r, e)}."), ("Зурагнаас нэг тоо аваад тэнцэтгэл бишид орлуулаарай.", "Take a number from the drawing and put it in the inequality."), truth(f"{n} - {m}*{{v}} {PY[s]} {d}", lambda v: OP[r](v, e), *near(e)), fig=ineq_line(int(e), s, int(e) - 5, int(e) + 5))
 
 
 @G.kind("find-the-mistake", 1, [(2, 5), (-4, 3), (6, 1)])
@@ -863,7 +863,7 @@ def _(a, b):
     n = k + 1
     N = lambda v: f"${v}$"
     e = f"|{lin(1, -a)}| + |{lin(1, -b)}| = {k}"
-    return P(f"${e}$ тэгшитгэлийг хангах бүхэл тоо хэд байх вэ?", f"How many integers satisfy ${e}$?", N(n),
+    return P(f"${e}$ тэгшитгэлийг нийт хэдэн бүхэл тоо хангах вэ?", f"How many integers satisfy ${e}$?", N(n),
              [(N(2), "partial-answer", ("Хоёр захын хоорондох тоонуудыг ч шалгаарай.", "Check the numbers between the two ends too.")), (N(k), "one-step-off"), (N(k - 1), "one-step-off", ("Захын тоонууд ч тэгшитгэлийг хангана.", "The end numbers satisfy the equation too.")), (N(1), "partial-answer"), (N(n + 1), "one-step-off")],
              (f"$x$-ээс ${a}$ ба ${b}$ хүртэлх зайн нийлбэр ${k}$. Энэ нь тэр хоёрын хоорондох зай тул $x$ тэдний хооронд байна: ${a} \\le x \\le {b}$. Нийт ${n}$ бүхэл тоо.", f"The distances from $x$ to ${a}$ and to ${b}$ add up to ${k}$. That is the distance between those two, so $x$ lies between them: ${a} \\le x \\le {b}$. That makes ${n}$ integers."),
              ("Хоёр абсолют утгыг хоёр зай гэж уншаарай.", "Read the two absolute values as two distances."), truth(f"Eq(Abs({{v}} - ({a})) + Abs({{v}} - ({b})), {k})", lambda v: a <= v <= b, *range(a - 1, b + 2)))

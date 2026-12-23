@@ -37,7 +37,7 @@ WHY.update({
     "wrong-base": ("Өөр тоонд хуваажээ. Юуны хэсгийг асууж байгааг хараарай.", "Divided by the wrong number. See what it should be a part of."),
     "biased": ("Энэ түүвэр хазайлттай. Том байх нь хазайлтыг засахгүй.", "This sample is biased. Being big does not repair bias."),
     "unsorted": ("Эхлээд тоонуудыг өсөх дарааллаар бичих хэрэгтэй.", "The numbers have to be put in order first."),
-    "one-middle": ("Тэгш тооны утга байгаа тул голын хоёр утгыг хоёуланг нь авна.", "There is an even number of values, so both middle ones are needed."),
+    "one-middle": ("Утгын тоо тэгш тул голын хоёр утгыг хоёуланг нь авна.", "There is an even number of values, so both middle ones are needed."),
     "mean-for-median": ("Энэ нь дундаж. Медианыг асуусан.", "That is the mean. The question asks for the median."),
     "median-for-mean": ("Энэ нь медиан. Дунджийг асуусан.", "That is the median. The question asks for the mean."),
     "no-counts": ("Утга бүр хэдэн удаа гарсныг тооцоогүй байна.", "How many times each value occurs was left out."),
@@ -125,7 +125,7 @@ def spread(count):
 
 # --- A ---------------------------------------------------------------------
 A = Part("A", 1, ("Популяци ба түүвэр", "Population and sample"),
-         ("Популяци нь судлах бүх бүлэг, түүвэр нь түүний судалгаанд хамрагдсан хэсэг.", "The population is the whole group being studied. The sample is the part of it that is studied."),
+         ("Эх олонлог буюу популяци нь судлах бүх бүлэг. Түүвэр нь түүний судалгаанд хамрагдсан хэсэг.", "The population is the whole group being studied. The sample is the part of it that is studied."),
          ("Популяци, түүврийг ялгах, түүврийн хэмжээг тооцох.", "Tell a population from a sample and work out sample sizes."),
          ("Юуны тухай мэдэх гэж байгааг эхлээд тодруулна. Тэр нь популяци.", "First decide what you want to know about. That is the population."))
 
@@ -177,7 +177,7 @@ def _(c, n, k):
     return P(f"Сургуулийн ангиудаас нийт ${n}$ сурагч сонгоно. Анги бүрээс сонгох тоо тухайн ангийн сурагчийн тоотой пропорционал байна. ${g}$ дугаар ангиас хэдэн сурагч сонгох вэ?" + t(["Анги", "Сурагчийн тоо"]), f"A sample of ${n}$ pupils is taken from the grades of a school. The number from each grade is proportional to the size of the grade. How many pupils are taken from grade ${g}$?" + t(["Grade", "Pupils"]),
              m(v), ws((Q(n, 4), "wrong-base", ("Ангиуд ижил тооны сурагчтай биш тул тэнцүү хувааж болохгүй.", "The grades are not the same size, so equal shares do not fit.")), (n - v, "the-rest"), (c[k], "wrong-base", ("Энэ нь тухайн ангийн бүх сурагчийн тоо.", "That is the number of all pupils in the grade.")), (v + 1, "arith")),
              (f"Нийт ${' + '.join(map(str, c))} = {N}$ сурагч. ${c[k]} \\cdot \\frac{{{n}}}{{{N}}} = {n_(v)}$.", f"There are ${' + '.join(map(str, c))} = {N}$ pupils. ${c[k]} \\cdot \\frac{{{n}}}{{{N}}} = {n_(v)}$."),
-             ("Түүвэр сургуулийн хэддүгээр хэсэг вэ?", "What fraction of the school is the sample?"), [eq(f"{c[k]}*{n}/{add(c)}", v)])
+             ("Түүвэр нийт сурагчийн ямар хэсэг вэ?", "What fraction of the school is the sample?"), [eq(f"{c[k]}*{n}/{add(c)}", v)])
 
 
 @A.kind("multi-step", 2, [(7, 15, 6), (4, 12, 9), (11, 20, 8)])
@@ -201,7 +201,7 @@ def _(c, a, b):
     return P("Сургуулиас $K$ ба $L$ гэсэн хоёр түүвэр авчээ. Хүснэгтэд ангийн сурагчийн тоог харуулав. Аль түүвэр сургуулийг илүү сайн төлөөлөх вэ? Шалтгааныг бичээрэй." + t(["Анги", "Сургууль", "$K$ түүвэр", "$L$ түүвэр"]),
              "Two samples, $K$ and $L$, were taken from a school. The table shows the number of pupils from each grade. Which sample represents the school better? Give the reason." + t(["Grade", "School", "Sample $K$", "Sample $L$"]),
              o(good, same), [(o(bad, ("анги бүрээс ижил тооны сурагч орсон", "it has the same number of pupils from each grade")), "wrong-choice", ("Ангиуд ижил тооны сурагчтай биш.", "The grades are not the same size.")), (o(bad, same), "wrong-choice", ("Эзлэх хувийг шалгаарай.", "Check the shares.")), (o(good, ("анги бүрээс ижил тооны сурагч орсон", "it has the same number of pupils from each grade")), "wrong-reason")],
-             (f"Сургуулийн ${n_(p)}\\%$ нь ${7 + i}$ дугаар анги. ${good}$ түүвэрт энэ хувь мөн ${G0[i]} \\div {sum(G0)} = {n_(p)}\\%$.", f"Grade ${7 + i}$ is ${n_(p)}\\%$ of the school. In sample ${good}$ the share is the same, ${G0[i]} \\div {sum(G0)} = {n_(p)}\\%$."),
+             (f"Сургуулийн ${n_(p)}\\%$ нь ${7 + i}$ {'дүгээр' if i == 2 else 'дугаар'} анги. ${good}$ түүвэрт энэ хувь мөн ${G0[i]} \\div {sum(G0)} = {n_(p)}\\%$.", f"Grade ${7 + i}$ is ${n_(p)}\\%$ of the school. In sample ${good}$ the share is the same, ${G0[i]} \\div {sum(G0)} = {n_(p)}\\%$."),
              ("Хамгийн том анги түүврийн хэдэн хувийг эзэлж байна вэ?", "What percent of each sample is the biggest grade?"), [eq(f"{G0[j]}/{sum(G0)}", f"{c[j]}/{sum(c)}") for j in range(3)])
 
 
@@ -226,7 +226,7 @@ def _(i):
     why = [("Номын санд ном уншдаг сурагч илүү олон ирдэг. Ном бага уншдаг сурагчид түүвэрт бараг ороогүй.", "Pupils who read a lot come to the library more often. Pupils who read little are almost missing from the sample."),
            ("Тэр үед машин барьж явсан хүмүүс түүвэрт орох боломжгүй байв.", "People who were driving at that time had no chance of being in the sample."),
            ("Сагсан бөмбөгийн багт өндөр сурагчдыг илүү олон сонгодог.", "Tall pupils are chosen for a basketball team more often.")][i]
-    return P(*st, j(up, r[0]), [(j(dn, r[0]), "wrong-choice", ("Шалтгаан нь зөв ч чиглэл нь эсрэг.", "The reason is right, but it points the other way.")), (j(up, r[1]), "wrong-reason"), (j(dn, r[2]), "wrong-reason")], why, ("Энэ газарт ямар хүмүүс илүү олон байдаг вэ?", "What kind of people are found in this place more often?"), None)
+    return P(*st, j(up, r[0]), [(j(dn, r[0]), "wrong-choice", ("Шалтгаан нь зөв ч чиглэл нь эсрэг.", "The reason is right, but it points the other way.")), (j(up, r[1]), "wrong-reason"), (j(dn, r[2]), "wrong-reason")], why, ("Энэ багт ямар сурагчид илүү олон байдаг вэ?", "What kind of pupils are more common in this team?") if i == 2 else ("Энэ газарт ямар хүмүүс илүү олон байдаг вэ?", "What kind of people are found in this place more often?"), None)
 
 
 @B.kind("open", 1, [(0,), (1,), (2,)])
@@ -235,18 +235,18 @@ def _(i):
           ("Агуулахын $2000$ хайрцаг $1$-ээс $2000$ хүртэл дугаартай. Шалгах $50$ хайрцгийг санамсаргүй сонгох нэг арга бичээрэй.", "The $2000$ boxes in a store are numbered from $1$ to $2000$. Describe one way to choose $50$ boxes to check at random."),
           ("Сумын $900$ өрхөөс судалгаанд оролцох $45$ өрхийг санамсаргүй сонгох нэг арга бичээрэй.", "Describe one way to choose $45$ of the $900$ households of a soum for a study at random.")][i]
     ans = [("бүх нэрийг хайрцагт хийж, харалгүй сугалах", "put all the names in a box and draw without looking"), ("компьютероор $1$-ээс $2000$ хүртэлх $50$ өөр санамсаргүй тоо гаргах", "let a computer give $50$ different random numbers from $1$ to $2000$"), ("бүх өрхийг дугаарлаад дугаарыг нь сугалах", "number all the households and draw the numbers from a box")][i]
-    wr = [[(("үүдээр түрүүлж орсон $30$ сурагчийг авах", "take the first $30$ pupils through the door"), "biased", ("Оройтож ирдэг сурагч сонгогдох боломжгүй.", "Pupils who come late have no chance.")), (("хүссэн $30$ сурагчийг авах", "take $30$ volunteers"), "biased", ("Сайн дураар оролцогчид бусдаас өөр байж болно.", "Volunteers may differ from the others.")), (("нэг ангийн $30$ сурагчийг авах", "take the $30$ pupils of one class"), "biased", ("Бусад ангийн сурагч сонгогдох боломжгүй.", "Pupils of other classes have no chance."))],
+    wr = [[(("үүдээр түрүүлж орсон $30$ сурагчийг авах", "take the first $30$ pupils through the door"), "biased", ("Оройтож ирдэг сурагч сонгогдох боломжгүй.", "Pupils who come late have no chance.")), (("өөрсдөө оролцох хүсэлтэй $30$ сурагчийг авах", "take $30$ volunteers"), "biased", ("Сайн дураараа оролцогчид бусдаас өөр байж болно.", "Volunteers may differ from the others.")), (("нэг ангийн $30$ сурагчийг авах", "take the $30$ pupils of one class"), "biased", ("Бусад ангийн сурагч сонгогдох боломжгүй.", "Pupils of other classes have no chance."))],
           [(("хаалганд ойр $50$ хайрцгийг авах", "take the $50$ boxes nearest the door"), "biased", ("Хол байгаа хайрцаг сонгогдох боломжгүй.", "Boxes far from the door have no chance.")), (("$1$-ээс $50$ хүртэл дугаартайг авах", "take numbers $1$ to $50$"), "biased", ("Бусад хайрцаг сонгогдох боломжгүй.", "The other boxes have no chance.")), (("гэмтэлтэй харагдсан $50$ хайрцгийг авах", "take $50$ boxes that look damaged"), "biased", ("Ингэвэл гэмтэлтэй хайрцаг хэт олон орно.", "Then there are too many damaged boxes in the sample."))],
           [(("төвд ойр $45$ өрхийг авах", "take the $45$ households nearest the centre"), "biased", ("Хөдөөгийн өрх сонгогдох боломжгүй.", "Households far away have no chance.")), (("утсаа авсан эхний $45$ өрхийг авах", "take the first $45$ households that answer the phone"), "biased", ("Утасгүй өрх сонгогдох боломжгүй.", "Households without a phone have no chance.")), (("даргын таньдаг $45$ өрхийг авах", "take $45$ households the governor knows"), "biased", ("Бусад өрх сонгогдох боломжгүй.", "The other households have no chance."))]][i]
-    return P(*st, ans, wr, ("Энэ аргаар хүн бүр эсвэл зүйл бүр адил боломжтой сонгогдоно. Өөр зөв арга ч бий.", "This way each one has the same chance of being chosen. Other correct ways exist."), ("Хүн бүр адил боломжтой байх ёстой.", "Each one must have the same chance."), None)
+    return P(*st, ans, wr, ("Энэ аргаар хүн бүр эсвэл зүйл бүр адил боломжтой сонгогдоно. Өөр зөв арга ч бий.", "This way each one has the same chance of being chosen. Other correct ways exist."), [("Сурагч бүр адил боломжтой байх ёстой.", "Each pupil must have the same chance."), ("Хайрцаг бүр адил боломжтой байх ёстой.", "Each box must have the same chance."), ("Өрх бүр адил боломжтой байх ёстой.", "Each household must have the same chance.")][i], None)
 
 
 @B.kind("compare", 2, [(50, 40, 21, 0), (40, 34, 18, 1), (80, 60, 28, 2)])
 def _(n, a, b, i):
     p, q = Q(100 * a, n), Q(100 * b, n)
-    st = [(f"Спорт заалнаас асуусан ${n}$ сурагчийн ${a}$ нь, санамсаргүй сонгосон ${n}$ сурагчийн ${b}$ нь өдөр бүр дасгал хийдэг гэжээ. Түүвэр бүрд хэдэн хувь нь ингэж хариулсныг олж, хоёр хувийн зөрүүг бичээрэй.", f"${a}$ of ${n}$ pupils asked in the gym and ${b}$ of ${n}$ pupils chosen at random said that they exercise every day. Find the percent for each sample and write the difference of the two percents."),
-          (f"Кино театрын үүдэнд асуусан ${n}$ хүний ${a}$ нь, санамсаргүй сонгосон ${n}$ хүний ${b}$ нь сар бүр кино үздэг гэжээ. Түүвэр бүрд хэдэн хувь нь ингэж хариулсныг олж, хоёр хувийн зөрүүг бичээрэй.", f"${a}$ of ${n}$ people asked outside a cinema and ${b}$ of ${n}$ people chosen at random said that they see a film every month. Find the percent for each sample and write the difference of the two percents."),
-          (f"Шатрын дугуйлангаас асуусан ${n}$ сурагчийн ${a}$ нь, санамсаргүй сонгосон ${n}$ сурагчийн ${b}$ нь математикт дуртай гэжээ. Түүвэр бүрд хэдэн хувь нь ингэж хариулсныг олж, хоёр хувийн зөрүүг бичээрэй.", f"${a}$ of ${n}$ pupils asked in the chess club and ${b}$ of ${n}$ pupils chosen at random said that they like mathematics. Find the percent for each sample and write the difference of the two percents.")][i]
+    st = [(f"Спорт заалнаас асуусан ${n}$ сурагчийн ${a}$ нь, санамсаргүй сонгосон ${n}$ сурагчийн ${b}$ нь өдөр бүр дасгал хийдэг гэжээ. Ингэж хариулсан хувь хоёр түүвэрт хэдээр зөрж байна вэ?", f"${a}$ of ${n}$ pupils asked in the gym and ${b}$ of ${n}$ pupils chosen at random said that they exercise every day. What is the difference between the percents who said this in the two samples?"),
+          (f"Кино театрын үүдэнд асуусан ${n}$ хүний ${a}$ нь, санамсаргүй сонгосон ${n}$ хүний ${b}$ нь сар бүр кино үздэг гэжээ. Ингэж хариулсан хувь хоёр түүвэрт хэдээр зөрж байна вэ?", f"${a}$ of ${n}$ people asked outside a cinema and ${b}$ of ${n}$ people chosen at random said that they see a film every month. What is the difference between the percents who said this in the two samples?"),
+          (f"Шатрын дугуйлангаас асуусан ${n}$ сурагчийн ${a}$ нь, санамсаргүй сонгосон ${n}$ сурагчийн ${b}$ нь математикт дуртай гэжээ. Ингэж хариулсан хувь хоёр түүвэрт хэдээр зөрж байна вэ?", f"${a}$ of ${n}$ pupils asked in the chess club and ${b}$ of ${n}$ pupils chosen at random said that they like mathematics. What is the difference between the percents who said this in the two samples?")][i]
     return P(*st, pc(p - q), ws((a - b, "one-step-short", ("Энэ нь хүний тооны зөрүү, хувь биш.", "That is a difference in people, not in percents.")), (p, "one-step-short", ("Энэ нь зөвхөн эхний түүврийн хувь.", "That is the percent for the first sample only.")), (q, "one-step-short", ("Энэ нь зөвхөн санамсаргүй түүврийн хувь.", "That is the percent for the random sample only.")), (p + q, "arith"), f=pc),
              (f"${a} \\div {n} = {n_(p)}\\%$, ${b} \\div {n} = {n_(q)}\\%$. Зөрүү ${n_(p - q)}\\%$. Эхний түүвэр хазайлттай.", f"${a} \\div {n} = {n_(p)}\\%$, ${b} \\div {n} = {n_(q)}\\%$. The difference is ${n_(p - q)}\\%$. The first sample is biased."),
              ("Эхлээд хоёр хувийг тус тусад нь олоорой.", "Find the two percents separately first."), [eq(f"100*{a}/{n}-100*{b}/{n}", p - q)])
@@ -256,7 +256,7 @@ def _(n, a, b, i):
 def _(n, k):
     return P(f"Сургуулиас ${n}$ сурагчийг санамсаргүй сонгоход сурагч бүр сонгогдох магадлал $\\frac{{1}}{{{k}}}$ байв. Сургууль хэдэн сурагчтай вэ?", f"When ${n}$ pupils of a school are chosen at random, each pupil has a probability of $\\frac{{1}}{{{k}}}$ of being chosen. How many pupils does the school have?",
              m(n * k), ws((Q(n, k), "wrong-base", ("Хуваах биш, үржүүлнэ. Сургууль түүврээс том.", "Multiply, do not divide. The school is bigger than the sample.")), (n + k, "arith", ("Нэмэх биш, үржүүлнэ.", "Multiply, do not add.")), (n * (k - 1), "the-rest", ("Энэ нь сонгогдоогүй сурагчдын тоо.", "That is the number of pupils who were not chosen.")), (n * (k + 1), "arith")),
-             (f"$\\frac{{{n}}}{{N}} = \\frac{{1}}{{{k}}}$, $N = {n} \\cdot {k} = {n * k}$.",) * 2, ("Түүвэр популяцийн хэддүгээр хэсэг вэ?", "What fraction of the population is the sample?"), [eq(f"{n}/{n * k}", f"1/{k}")])
+             (f"$\\frac{{{n}}}{{N}} = \\frac{{1}}{{{k}}}$, $N = {n} \\cdot {k} = {n * k}$.",) * 2, ("Түүвэр популяцийн ямар хэсэг вэ?", "What fraction of the population is the sample?"), [eq(f"{n}/{n * k}", f"1/{k}")])
 
 
 @B.kind("multi-step", 2, [(40, "57 12 08 63 12 35 91 40 22", 4), (30, "31 05 27 44 05 18 90 11 02", 4), (50, "72 49 03 51 49 16 88 03 24 50", 4)])
@@ -308,7 +308,7 @@ def _(n, k, N, i):
           (f"Түүврийн ${n}$ сурагчийн ${k}$ нь хөгжим тоглодог. Популяци ${N}$ сурагчтай.", f"In a sample of ${n}$ pupils, ${k}$ play an instrument. The population has ${N}$ pupils.")][i]
     what = [("цай уудаг хүний", "people who drink tea"), ("нохойтой айлын", "families with a dog"), ("хөгжим тоглодог сурагчийн", "pupils who play")][i]
     f = lambda a, b, c, d: f"$\\frac{{{a}}}{{{b}}} = \\frac{{{c}}}{{{d}}}$"
-    return P(st[0] + f" Популяци дахь {what[0]} тоог $x$ гэвэл $x$-ийг олох пропорцыг бичээрэй. Бодох шаардлагагүй.", st[1] + f" Let $x$ be the number of {what[1]} in the population. Write a proportion for $x$. Do not solve it.",
+    return P(st[0] + f" Популяци дахь {what[0]} тоог $x$ гэвэл $x$-ийг олох пропорц бичээрэй. Хоёр талд нь хэсгийг бүхэлд харьцуулна. Бодох шаардлагагүй.", st[1] + f" Let $x$ be the number of {what[1]} in the population. Write a proportion for $x$ with part over whole on both sides. Do not solve it.",
              f(k, n, "x", N), [(f(k, n, N, "x"), "swapped", ("Хоёр талд хэсгийг бүхэлд нь харьцуулна.", "Compare part to whole on both sides.")), (f(k, n - k, "x", N), "part-to-part"), (f(k, N, "x", n), "swapped", ("Түүврийн хэсгийг популяцид харьцуулжээ.", "A part of the sample was compared with the population."))],
              (f"Хоёр талд хэсгийг бүхэлд нь харьцуулна: {f(k, n, 'x', N)}.", f"Compare part to whole on both sides: {f(k, n, 'x', N)}."),
              ("Аль хоёр тоо түүвэрт хамаарах вэ?", "Which two numbers belong to the sample?"), [eq(f"{k}/{n}", f"{Q(k * N, n)}/{N}")])
@@ -381,7 +381,7 @@ def _(t, c, k):
     return P(f"Нуураас ${t}$ загас барьж, тэмдэглээд буцааж тавив. Дараа нь дахин ${c}$ загас барихад ${k}$ нь тэмдэгтэй байв. Нуурт ойролцоогоор хэдэн загас байна вэ?", f"${t}$ fish are caught in a lake, marked and put back. Later ${c}$ fish are caught and ${k}$ of them have a mark. About how many fish are in the lake?",
              m(v), ws((t + c - k, "arith", ("Энэ нь ердөө барьсан загасны тоо.", "That is only the number of fish that were caught.")), (t * c, "one-step-short", ("Тэмдэгтэй загасны тоонд хуваагаагүй байна.", "It was not divided by the number of marked fish.")), (Q(t * c, k) - t, "the-rest", ("Энэ нь тэмдэггүй загасны тоо.", "That is the number of fish without a mark.")), (t * k, "swapped")),
              (f"Нуурын загасны тоог $x$ гэвэл $\\frac{{{t}}}{{x}} = \\frac{{{k}}}{{{c}}}$, $x = {t} \\cdot {c} \\div {k} = {n_(v)}$.", f"Let $x$ be the number of fish in the lake: $\\frac{{{t}}}{{x}} = \\frac{{{k}}}{{{c}}}$, $x = {t} \\cdot {c} \\div {k} = {n_(v)}$."),
-             ("Хоёр дахь баригдсан загасны хэддүгээр хэсэг нь тэмдэгтэй вэ?", "What fraction of the second catch has a mark?"), [eq(f"{t}/{v}", f"{k}/{c}")])
+             ("Хоёр дахь удаа барьсан загасны ямар хэсэг нь тэмдэгтэй вэ?", "What fraction of the second catch has a mark?"), [eq(f"{t}/{v}", f"{k}/{c}")])
 
 
 @D.kind("multi-step", 2, [(40, (14, 18, 16), 600), (50, (21, 17, 22), 800), (30, (8, 11, 11), 900)])
@@ -397,7 +397,7 @@ def _(n, ks, N):
 def _(n, k, T, i):
     v = Q(T * n, k)
     st = [(f"Санамсаргүй сонгосон ${n}$ сурагчийн ${k}$ нь гар утастай байв. Үүгээр тооцоход сургуулийн ойролцоогоор ${T}$ сурагч гар утастай. Сургууль ойролцоогоор хэдэн сурагчтай вэ?", f"${k}$ of ${n}$ pupils chosen at random have a mobile phone. This gives an estimate of ${T}$ pupils with a phone in the whole school. About how many pupils does the school have?"),
-          (f"Санамсаргүй сонгосон ${n}$ айлын ${k}$ нь зочин хүлээж авдаг ажээ. Үүгээр тооцоход суманд ойролцоогоор ${T}$ ийм айл бий. Сум ойролцоогоор хэдэн айлтай вэ?", f"${k}$ of ${n}$ families chosen at random take in guests. This gives an estimate of ${T}$ such families in the soum. About how many families does the soum have?"),
+          (f"Санамсаргүй сонгосон ${n}$ айлын ${k}$ нь жуулчин хүлээж авдаг ажээ. Үүгээр тооцоход суманд ойролцоогоор ${T}$ ийм айл бий. Сум ойролцоогоор хэдэн айлтай вэ?", f"${k}$ of ${n}$ families chosen at random take in tourists. This gives an estimate of ${T}$ such families in the soum. About how many families does the soum have?"),
           (f"Санамсаргүй сонгосон ${n}$ модны ${k}$ нь нарс байв. Үүгээр тооцоход төглийн ойролцоогоор ${T}$ мод нь нарс. Төгөлд ойролцоогоор хэдэн мод байна вэ?", f"${k}$ of ${n}$ trees chosen at random are pines. This gives an estimate of ${T}$ pines in the grove. About how many trees are in the grove?")][i]
     return P(*st, m(v), ws((Q(T * k, n), "swapped", ("Хариу мэдэгдэж буй хэсгээс бага гарч болохгүй.", "The answer cannot be less than the known part.")), (v - T, "the-rest"), (T + n - k, "arith", ("Нэмж хасах биш, пропорц ашиглана.", "Use a proportion, not adding and subtracting.")), (T * n, "one-step-short", ("Бүхэлд шилжүүлэхийн тулд хуваах алхам дутуу.", "The step of dividing is missing."))),
              (f"$\\frac{{{k}}}{{{n}}} = \\frac{{{T}}}{{x}}$, $x = {T} \\cdot {n} \\div {k} = {n_(v)}$.",) * 2, ("Мэдэгдэж буй тоо популяцийн хэсэг үү, бүхэл үү?", "Is the known number a part of the population or the whole?"), [eq(f"{k}/{n}*{v}", T)])
@@ -406,8 +406,8 @@ def _(n, k, T, i):
 @D.kind("compare", 3, [(50000, 400, 120, 3000, 2400), (20000, 250, 100, 1500, 1200), (80000, 500, 175, 4000, 3000)])
 def _(N, n, k, n2, k2):
     v, u = Q(k * N, n), Q(k2 * N, n2)
-    return P(f"${big(N)}$ хүнтэй хотод шинэ зам барихыг санамсаргүй сонгосон ${n}$ хүний ${k}$ нь, цахим хуудсанд сайн дураар хариулсан ${n2}$ хүний ${k2}$ нь дэмжив. Илүү найдвартай түүврийг сонгож, хотын хэдэн хүн дэмжихийг үнэлээрэй.",
-             f"In a city of ${big(N)}$ people, a new road is supported by ${k}$ of ${n}$ people chosen at random and by ${k2}$ of ${n2}$ people who chose to answer on a web page. Choose the more reliable sample and estimate how many people in the city support the road.",
+    return P(f"${big(N)}$ хүнтэй хотод шинэ зам барихыг санамсаргүй сонгосон ${n}$ хүний ${k}$ нь, цахим хуудсанд сайн дураараа хариулсан ${n2}$ хүний ${k2}$ нь дэмжив. Илүү найдвартай түүврээр хотын хэдэн хүн дэмжихийг үнэлээрэй.",
+             f"In a city of ${big(N)}$ people, a new road is supported by ${k}$ of ${n}$ people chosen at random and by ${k2}$ of ${n2}$ people who chose to answer on a web page. Use the more reliable sample to estimate how many people in the city support the road.",
              m(v), ws((u, "biased"), (Q((k + k2) * N, n + n2) if Q((k + k2) * N, n + n2).q == 1 else (u + v) / 2, "biased", ("Хазайлттай түүврийг хольжээ.", "The biased sample was mixed in.")), (N - v, "the-rest"), (k, "not-scaled")),
              (f"Санамсаргүй түүвэр найдвартай: $\\frac{{{k}}}{{{n}}} \\cdot {big(N)} = {n_(v)}$.", f"The random sample is reliable: $\\frac{{{k}}}{{{n}}} \\cdot {big(N)} = {n_(v)}$."),
              ("Том түүвэр үү, санамсаргүй түүвэр үү? Аль нь чухал вэ?", "A big sample or a random one: which matters more?"), [eq(f"{k}/{n}*{N}", v)])
@@ -425,7 +425,7 @@ def _(p, xs):
 
 # --- E ---------------------------------------------------------------------
 E = Part("E", 2, ("Дундаж, медиан, онцгой утга", "Mean, median and outliers"),
-         ("Тэгш тооны утгын медиан нь голын хоёр утгын дундаж.", "With an even number of values, the median is the mean of the two in the middle."),
+         ("Утгын тоо тэгш бол медиан нь голын хоёр утгын дундаж.", "With an even number of values, the median is the mean of the two in the middle."),
          ("Дундаж ба медианыг олох, аль нь тохирохыг сонгох.", "Find the mean and the median and choose which one fits."),
          ("Дундаж: нийлбэрийг тоонд нь хуваана. Медиан: эрэмбэлээд голынхыг авна.", "Mean: divide the total by how many there are. Median: put in order and take the middle."))
 
@@ -448,7 +448,7 @@ def _(c, i):
     xl = [("Хүүхдийн тоо", "Children"), ("Амьтны тоо", "Pets"), ("Цаг", "Hours")][i]
     u = sorted(c)
     return P(*st, m(v), ws((med(u), "no-counts", ("Цэг бүр нэг утга. Давтагдсан утгыг ч тоолно.", "Each dot is one value. Repeated values count too.")), (max(u, key=lambda t: c[t]), "wrong-choice", ("Энэ нь хамгийн олон удаа гарсан утга.", "That is the most frequent value.")), (s[h], "one-middle"), (s[h - 1], "one-middle"), (h, "wrong-choice", ("Энэ нь байрны дугаар, утга биш.", "That is a position, not a value.")), (max(u), "biggest"), (v + 1, "arith")),
-             (f"Нийт ${len(s)}$ утга бий. ${h}$ ба ${h + 1}$ дүгээр байрны утга нь ${s[h - 1]}$, ${s[h]}$. Медиан ${n_(v)}$.", f"There are ${len(s)}$ values. Values number ${h}$ and ${h + 1}$ are ${s[h - 1]}$, ${s[h]}$. The median is ${n_(v)}$."),
+             (f"Нийт ${len(s)}$ утга бий. ${h}$ ба ${h + 1}$ дугаар байрны утга нь ${s[h - 1]}$, ${s[h]}$. Медиан ${n_(v)}$.", f"There are ${len(s)}$ values. Values number ${h}$ and ${h + 1}$ are ${s[h - 1]}$, ${s[h]}$. The median is ${n_(v)}$."),
              ("Цэгүүдийг зүүнээс нь дараалан тоолоорой.", "Count the dots from the left."), [eq(f"({s[h - 1]}+{s[h]})/2", v), eq(len(s), "+".join(map(str, c.values())))], fig=dots(c, (0, 8), xl))
 
 
@@ -470,7 +470,7 @@ def _(xs, fs, i):
 def _(k, a, b):
     v = b * (k + 1) - a * k
     return P(f"Анугийн эхний ${k}$ шалгалтын дундаж оноо ${a}$. Дараагийн шалгалтад хэдэн оноо авбал дундаж нь ${b}$ болох вэ?", f"The mean of Anu's first ${k}$ test scores is ${a}$. What score on the next test makes her mean ${b}$?",
-             m(v), ws((b, "wrong-base", ("Ингэвэл дундаж хүрэхгүй. Өмнөх оноог нөхөх ёстой.", "That is not enough. The earlier scores have to be made up for.")), (2 * b - a, "wrong-base", ("Хоёр дунджийн дундаж биш. Өмнөх шалгалтын тоог тооцоорой.", "It is not the mean of two means. Take the number of earlier tests into account.")), (v - b if v - b > 0 else v + 1, "arith"), (b + k, "arith"), (v - 2, "arith")),
+             m(v), ws((b, "wrong-base", ("Ингэвэл дундаж хүрэхгүй. Өмнөх оноог нөхөх ёстой.", "That is not enough. The earlier scores have to be made up for.")), (2 * b - a, "wrong-base", ("Дунджийн өсөлтийг зөвхөн нэг удаа нэмжээ. Өмнөх шалгалтын тоог тооцоорой.", "The rise of the mean was added only once. Take the number of earlier tests into account.")), (v - b if v - b > 0 else v + 1, "arith"), (b + k, "arith"), (v - 2, "arith")),
              (f"Нийт оноо ${b} \\cdot {k + 1} = {b * (k + 1)}$ байх ёстой. Одоо ${a} \\cdot {k} = {a * k}$. ${b * (k + 1)} - {a * k} = {v}$.", f"The total must be ${b} \\cdot {k + 1} = {b * (k + 1)}$. It is now ${a} \\cdot {k} = {a * k}$. ${b * (k + 1)} - {a * k} = {v}$."),
              ("Дунджийн оронд нийлбэрээр бодоорой.", "Work with totals instead of means."), [eq(f"({a}*{k}+{v})/({k}+1)", b)])
 
@@ -543,7 +543,7 @@ def _(a, b):
     o = lambda s, x: f"${s}$, ${n_(x)}$"
     return P("Хоёр автобусны таван өдрийн хоцролтыг минутаар бичжээ. Дундаж абсолют хазайлт нь бага автобусыг илүү тогтмол гэж үзнэ. Аль автобус илүү тогтмол вэ? Дундаж абсолют хазайлтыг нь хамт бичээрэй." + t(["Автобус", *["Даваа", "Мягмар", "Лхагва", "Пүрэв", "Баасан"]]),
              "The table shows how many minutes late two buses were on five days. The bus with the smaller mean absolute deviation is the steadier one. Which bus is steadier? Write its mean absolute deviation too." + t(["Bus", "Mon", "Tue", "Wed", "Thu", "Fri"]),
-             o(best, v), [(o(other, u), "wrong-choice", ("Хазайлт их бол тогтмол биш.", "A larger deviation means less steady.")), (o(best, u), "other-group"), (o(other, v), "other-group"), (o(best, mean(a)), "one-step-short")],
+             o(best, v), [(o(other, u), "wrong-choice", ("Хазайлт их бол тогтмол биш.", "A larger deviation means less steady.")), (o(best, u), "other-group", ("Энэ утга нөгөө автобусных.", "This value belongs to the other bus.")), (o(other, v), "other-group", ("Энэ утга нөгөө автобусных.", "This value belongs to the other bus.")), (o(best, mean(a)), "one-step-short")],
              (f"Хоёулангийнх нь дундаж ${n_(mean(a))}$. Хазайлт: $A$ ${n_(ma)}$, $B$ ${n_(mb)}$.", f"Both have mean ${n_(mean(a))}$. The deviations are: $A$ ${n_(ma)}$, $B$ ${n_(mb)}$."),
              ("Эхлээд хоёр автобусны дунджийг олоорой.", "Find the mean for each bus first."), [eq(madx(a), ma), eq(madx(b), mb), f"{v} < {u}"])
 
@@ -595,7 +595,7 @@ G = Part("G", 2, ("Алдааг олоорой", "Find the mistake"),
 def _(xs):
     v, w, s = med(xs), xs[len(xs) // 2], sorted(xs)
     return P(f"Сараа {lst(xs)} тоонуудын медианыг ${w}$ гэж бичжээ. Алдааг засаж, зөв медианыг олоорой.", f"Saraa says that the median of {lst(xs)} is ${w}$. Correct the mistake and find the median.",
-             m(v), ws((w, "unsorted"), (mean(xs), "mean-for-median") if mean(xs).q in (1, 2, 5) else (s[0], "wrong-choice"), (s[len(s) // 2 + 1], "wrong-choice", ("Хоёр талд нь ижил тооны утга үлдэх ёстой.", "Equally many values must be left on both sides.")), (s[-1] - s[0], "range-for-mad"), (s[-1], "biggest")),
+             m(v), ws((w, "unsorted"), (mean(xs), "mean-for-median") if mean(xs).q in (1, 2, 5) else (s[0], "wrong-choice", ("Энэ нь хамгийн бага утга. Голын утгыг олоорой.", "That is the least value. Find the middle one.")), (s[len(s) // 2 + 1], "wrong-choice", ("Хоёр талд нь ижил тооны утга үлдэх ёстой.", "Equally many values must be left on both sides.")), (s[-1] - s[0], "range-for-mad"), (s[-1], "biggest")),
              (f"Сараа тоонуудыг эрэмбэлээгүй байна. Өсөх дарааллаар: {lst(s)}. Голынх нь ${n_(v)}$.", f"Saraa did not put the numbers in order. In order: {lst(s)}. The middle one is ${n_(v)}$."),
              ("Тоонууд өсөх дарааллаар байна уу?", "Are the numbers in increasing order?"), [eq("+".join(f"Heaviside({v}-{x}, 1)" for x in xs), (len(xs) + 1) // 2)])
 
@@ -635,7 +635,7 @@ def _(i):
     st = [("Радио сонсогчдоо утасдахыг уриалахад $10\\,000$ хүн утасдаж, $90\\%$ нь замын хураамжийг эсэргүүцэв. Нэвтрүүлэгч: «Түүвэр маш том тул улсын хүн амын $90\\%$ нь эсэргүүцдэг». Энэ дүгнэлтийн алдаа юу вэ?", "A radio station asked its listeners to call. $10\\,000$ people called and $90\\%$ of them were against the road toll. The presenter says: “The sample is huge, so $90\\%$ of the country is against it.” What is wrong with this conclusion?"),
           ("Захирал $8$ дугаар ангийн бүх $120$ сурагчаас асуухад $75\\%$ нь хичээлийг орой эхлүүлэхийг хүсэв. Захирал: «Сургуулийн бүх сурагчийн $75\\%$ нь ингэж хүсдэг». Энэ дүгнэлтийн алдаа юу вэ?", "A principal asked all $120$ pupils of grade $8$, and $75\\%$ wanted school to start later. The principal says: “$75\\%$ of all pupils in the school want this.” What is wrong with this conclusion?"),
           ("Бат санамсаргүй сонгосон $5$ сурагчаас асуухад $4$ нь шатар тоглодог байв. Бат: «Сургуулийн яг $80\\%$ нь шатар тоглодог». Энэ дүгнэлтийн алдаа юу вэ?", "Bat asked $5$ pupils chosen at random and $4$ of them play chess. Bat says: “Exactly $80\\%$ of the school plays chess.” What is wrong with this conclusion?")][i]
-    a = [("сайн дураар утасдсан хүмүүс улсыг төлөөлөхгүй", "people who choose to call do not represent the country"), ("нэг анги бүх сургуулийг төлөөлөхгүй", "one grade does not represent the whole school"), ("түүвэр хэт жижиг", "the sample is far too small")]
+    a = [("сайн дураараа утасдсан хүмүүс улсыг төлөөлөхгүй", "people who choose to call do not represent the country"), ("нэг анги бүх сургуулийг төлөөлөхгүй", "one grade does not represent the whole school"), ("түүвэр хэт жижиг", "the sample is far too small")]
     small, pct, none = ("түүвэр хэт жижиг", "the sample is far too small"), ("хувийг буруу бодсон", "the percent was worked out wrongly"), ("алдаа байхгүй", "there is no mistake")
     wr = [[(small, "wrong-reason", ("$10\\,000$ хүн цөөн биш.", "$10\\,000$ people are not few.")), (pct, "wrong-reason"), (none, "biased")],
           [(small, "wrong-reason", ("$120$ сурагч цөөн биш. Асуудал нь хэнийг сонгосонд байна.", "$120$ pupils are not few. The problem is who was chosen.")), (pct, "wrong-reason"), (none, "biased")],
@@ -653,7 +653,7 @@ def _(xs):
     shown = f"${sum(xs)} \\div {k} = {n_(w)}$"
     return P(f"Дэлгүүр таван өдөр {lst(xs)} дугуй зарав. Марал нэг өдрийн дунджийг {shown} гэж бодов. Алдааг засаж, зөв дунджийг олоорой.", f"A shop sold {lst(xs)} bicycles on five days. Maral finds the mean for a day as {shown}. Correct the mistake and find the mean.",
              m(v), [(m(w), "divided-wrong", ("Юу ч зараагүй өдөр ч бас нэг өдөр.", "A day with no sales is still a day.")), *ws((sum(xs), "not-divided"), (med(xs), "median-for-mean"), (v + 1, "arith"), (max(xs), "biggest"))],
-             (f"$0$ ч бас утга. Өдөр тав байна: ${sum(xs)} \\div 5 = {n_(v)}$.", f"$0$ is a value too. There are five days: ${sum(xs)} \\div 5 = {n_(v)}$."),
+             (f"$0$ ч бас утга. Нийт таван өдөр байна: ${sum(xs)} \\div 5 = {n_(v)}$.", f"$0$ is a value too. There are five days: ${sum(xs)} \\div 5 = {n_(v)}$."),
              ("Нийт хэдэн өдөр байсан бэ?", "How many days were there?"), [eq(f"{add(xs)}/5", v)])
 
 
@@ -693,7 +693,7 @@ def _(p, q):
     t = lambda h: table(h, [["I", f"${p[0]}$, ${p[1]}$", f"${p[2]}$"], ["II", f"${q[0]}$, ${q[1]}$", f"${q[2]}$"]])
     return P("Хос бүрд хоёр бүлгийн дундаж ба тэдний ижил дундаж абсолют хазайлтыг өгөв. Аль хосын хоёр бүлэг илүү тод ялгаатай вэ? Дунджийн зөрүү хазайлтаас хэд дахин их болохыг хамт бичээрэй." + t(["Хос", "Хоёр дундаж", "Хазайлт"]),
              "For each pair the table gives the means of two groups and the mean absolute deviation, which is the same in both groups. In which pair are the groups more clearly different? Write how many times as big as the deviation the difference of the means is." + t(["Pair", "Two means", "Deviation"]),
-             o(k, r[k]), [(o(1 - k, r[1 - k]), "wrong-choice", ("Зөрүү том мэт боловч хазайлттай харьцуулахад бага.", "The difference may look big, but it is smaller compared with the deviation.")), (o(1 - k, r[k]), "other-group"), (o(k, r[1 - k]), "other-group"), (o(k, (p, q)[k][1] - (p, q)[k][0]), "one-step-short")],
+             o(k, r[k]), [(o(1 - k, r[1 - k]), "wrong-choice", ("Зөрүү том мэт боловч хазайлттай харьцуулахад бага.", "The difference may look big, but it is smaller compared with the deviation.")), (o(1 - k, r[k]), "other-group", ("Энэ утга нөгөө хосынх.", "This value belongs to the other pair.")), (o(k, r[1 - k]), "other-group", ("Энэ утга нөгөө хосынх.", "This value belongs to the other pair.")), (o(k, (p, q)[k][1] - (p, q)[k][0]), "one-step-short")],
              (f"I: ${p[1] - p[0]} \\div {p[2]} = {n_(r[0])}$. II: ${q[1] - q[0]} \\div {q[2]} = {n_(r[1])}$.",) * 2, ("Хос бүрд дунджийн зөрүүг хазайлтад хуваагаарай.", "For each pair divide the difference of the means by the deviation."), [eq(f"({p[1]}-{p[0]})/{p[2]}", r[0]), eq(f"({q[1]}-{q[0]})/{q[2]}", r[1]), f"{r[k]} > {r[1 - k]}"])
 
 
@@ -704,7 +704,7 @@ def _(N1, n1, k1, N2, n2, k2):
     o = lambda s, x: (f"${s}$, {W(x, 'ins')}", f"${s}$, by ${n_(x)}$")
     return P(f"$A$ сургууль ${N1}$ сурагчтай, санамсаргүй сонгосон ${n1}$ сурагчийн ${k1}$ нь хөгжим тоглодог. $B$ сургууль ${N2}$ сурагчтай, санамсаргүй сонгосон ${n2}$ сурагчийн ${k2}$ нь хөгжим тоглодог. Аль сургуульд хөгжим тоглодог сурагч олон, ойролцоогоор хэдээр олон бэ?",
              f"School $A$ has ${N1}$ pupils, and ${k1}$ of ${n1}$ chosen at random play an instrument. School $B$ has ${N2}$ pupils, and ${k2}$ of ${n2}$ chosen at random play an instrument. Which school has more pupils who play, and by about how many?",
-             o(best, v), [(o(w, v), "wrong-choice"), (o("A" if k1 > k2 else "B", abs(k1 - k2)), "not-scaled"), (o(w, abs(N1 - N2)), "wrong-base", ("Сургуулийн хэмжээг л харьцуулжээ.", "Only the sizes of the schools were compared.")), (o(best, max(a, b)), "one-step-short", ("Энэ нь зөрүү биш, нэг сургуулийн үнэлгээ.", "That is the estimate for one school, not the difference."))],
+             o(best, v), [(o(w, v), "wrong-choice", ("Зөрүү зөв. Аль сургуулийн үнэлгээ их болохыг дахин хараарай.", "The difference is right. Look again at which school has the greater estimate.")), (o("A" if k1 > k2 else "B", abs(k1 - k2)), "not-scaled"), (o(w, abs(N1 - N2)), "wrong-base", ("Сургуулийн хэмжээг л харьцуулжээ.", "Only the sizes of the schools were compared.")), (o(best, max(a, b)), "one-step-short", ("Энэ нь зөрүү биш, нэг сургуулийн үнэлгээ.", "That is the estimate for one school, not the difference."))],
              (f"$A$: $\\frac{{{k1}}}{{{n1}}} \\cdot {N1} = {n_(a)}$. $B$: $\\frac{{{k2}}}{{{n2}}} \\cdot {N2} = {n_(b)}$. Зөрүү ${n_(v)}$.", f"$A$: $\\frac{{{k1}}}{{{n1}}} \\cdot {N1} = {n_(a)}$. $B$: $\\frac{{{k2}}}{{{n2}}} \\cdot {N2} = {n_(b)}$. The difference is ${n_(v)}$."),
              ("Сургууль бүрийн үнэлгээг тусад нь олоорой.", "Find the estimate for each school separately."), [eq(f"Abs({k1}/{n1}*{N1}-{k2}/{n2}*{N2})", v)])
 

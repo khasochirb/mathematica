@@ -32,6 +32,15 @@ MASTERY = {
               "Say what is $100\\%$ in a story, a table or a drawing and solve a percent problem in two or three steps."),
 }
 WHY.update({
+    "arith": ("Тооцоонд алдаа гарсан байна.", "There is a slip in the calculation."),
+    "forgot-to-divide": ("Нэгжид ногдох хэмжээг олоогүй байна.", "The amount for one was not found."),
+    "not-simplest": ("Цааш хялбарчилж болно.", "It can be simplified further."),
+    "one-part": ("Энэ нь нэг хэсгийн хэмжээ.", "That is the size of one part."),
+    "one-step-only": ("Бодолт дутуу байна. Дараагийн алхмыг хийгээрэй.", "The work stops too early. One more step is needed."),
+    "other-part": ("Энэ нь үлдсэн хэсэг.", "That is the other part."),
+    "repeats-mistake": ("Энэ нь яг засах ёстой алдаа.", "That is the very mistake to correct."),
+    "unit-conversion": ("Эхлээд хоёр хэмжээг ижил нэгжтэй болгоно.", "Write both amounts in the same unit first."),
+    "upside-down": ("Хүртвэр, хуваарийг сольжээ.", "Top and bottom are swapped."),
     "decimal-shift": ("Хувийг аравтын бутархай болгохдоо $100$-д хуваана.", "To write a percent as a decimal, divide by $100$."),
     "rest-not-part": ("Энэ нь үлдсэн хэсэг.", "That is the part that is left."),
     "part-not-rest": ("Энэ нь зөвхөн өөрчлөгдсөн хэмжээ.", "That is only the amount of the change."),
@@ -128,7 +137,7 @@ def _(p):
     f = lambda a, b: f"${F(a, b)}$"
     half = next(k for k in (2, 5) if p % k == 0 and 100 % k == 0)
     return P(f"${p}\\%$-ийг үл хураагдах бутархайгаар бичээрэй.", f"Write ${p}\\%$ as a fraction in simplest form.",
-             f(v.p, v.q), [(f(p, 100), "not-simplest"), (f(p // half, 100 // half), "not-simplest"), (f(*(lambda z: (z.p, z.q))(Q(p, 10))) if Q(p, 10).q > 1 else None, "decimal-shift"), (f(v.q - v.p, v.q), "rest-not-part"), (f(1, p), "upside-down")],
+             f(v.p, v.q), [(f(p, 100), "not-simplest"), (f(p // half, 100 // half), "not-simplest"), (f(*(lambda z: (z.p, z.q))(Q(p, 10))) if Q(p, 10).q > 1 else None, "decimal-shift"), (f(v.q - v.p, v.q), "rest-not-part"), (f(1, p), "upside-down", ("Хувь нь зууны хэсэг тул хуваарь нь $100$ байна.", "A percent is a part of a hundred, so the denominator is $100$."))],
              (f"${p}\\% = {F(p, 100)}$. ${100 // v.q}$-д хураавал ${F(v.p, v.q)}$.".replace(f"${100 // v.q}$-д", W(100 // v.q, "dat")), f"${p}\\% = {F(p, 100)}$. Dividing both by ${100 // v.q}$ gives ${F(v.p, v.q)}$."), ("Эхлээд хуваарь нь $100$ байх бутархай бичээрэй.", "First write a fraction with denominator $100$."), [f"Eq(Rational({p},100), Rational({v.p},{v.q}))", f"Eq(gcd({v.p},{v.q}), 1)"])
 
 
@@ -136,7 +145,7 @@ def _(p):
 def _(s):
     v = Q(s) * 100
     return PP(f"${s}$ тоог хувиар бичээрэй.", f"Write ${s}$ as a percent.",
-              v, [(v * 10, "decimal-shift", ("Аравтын бутархайг хувь болгохдоо $100$-аар үржүүлнэ.", "To write a decimal as a percent, multiply by $100$.")), (v / 10, "decimal-shift", ("Аравтын бутархайг хувь болгохдоо $100$-аар үржүүлнэ.", "To write a decimal as a percent, multiply by $100$.")), (Q(s), "decimal-shift", ("Аравтын бутархайг хувь болгохдоо $100$-аар үржүүлнэ.", "To write a decimal as a percent, multiply by $100$."))],
+              v, [(v * 10, "decimal-shift", ("Аравтын бутархайг хувь болгохдоо $100$-гаар үржүүлнэ.", "To write a decimal as a percent, multiply by $100$.")), (v / 10, "decimal-shift", ("Аравтын бутархайг хувь болгохдоо $100$-гаар үржүүлнэ.", "To write a decimal as a percent, multiply by $100$.")), (Q(s), "decimal-shift", ("Аравтын бутархайг хувь болгохдоо $100$-гаар үржүүлнэ.", "To write a decimal as a percent, multiply by $100$."))],
               f"${s} \\cdot 100 = {D(v)}$, ${s} = {pc(v)}$.", (f"${s}$ нь зууны хэдэн хэсэг вэ?", f"How many hundredths is ${s}$?"), [f"Eq({q(Q(s))}*100, {q(v)})"])
 
 
@@ -148,8 +157,9 @@ def _(ts, vs):
     fr = next(i for i in range(3) if "frac" in ts[i])
     a, b = ts[fr][6], ts[fr][9]
     dc = next(i for i in range(3) if ts[i][0] == "0")
+    again = ("Гурвууланг нь хувиар бичээд дахин жишээрэй. Үүнээс их нь бий.", "Write all three as percents and compare again. One is larger.")
     return PP(f"{s} тоонуудаас хамгийн ихийг нь олж, хувиар бичээрэй.", f"Find the largest of {s} and write it as a percent.",
-              vs[o[0]], [(vs[o[1]], "wrong-choice"), (vs[o[2]], "wrong-choice"), (vs[o[0]] / 10, "decimal-shift")],
+              vs[o[0]], [(vs[o[1]], "wrong-choice", again), (vs[o[2]], "wrong-choice", again), (vs[o[0]] / 10, "decimal-shift", ("Хувь болгохдоо $100$-гаар үржүүлнэ.", "To get a percent, multiply by $100$."))],
               (f"${ts[fr]} = {pc(vs[fr])}$, ${ts[dc]} = {pc(vs[dc])}$. Хамгийн их нь ${pc(vs[o[0]])}$.", f"${ts[fr]} = {pc(vs[fr])}$ and ${ts[dc]} = {pc(vs[dc])}$. The largest is ${pc(vs[o[0]])}$."),
               ("Гурвууланг нь хувиар бичээд жишээрэй.", "Write all three as percents, then compare."), [f"Eq(Max(Rational({a},{b})*100, {q(vs[dc])}, {q(vs[3 - fr - dc])}), {q(vs[o[0]])})", f"Eq({q(Q(ts[dc]))}*100, {q(vs[dc])})"])
 
@@ -220,7 +230,7 @@ def _(n, ps):
     r = 100 - sum(ps)
     v = Q(n * r, 100)
     t = rows([("Спорт", "Sport"), ("Хувь", "Percent")], [[SPORT[i], f"${ps[i]}\\%$" if i < 3 else "$\\square$"] for i in range(4)])
-    return P(f"${n}$ сурагч бүр дуртай нэг спортоо нэрлэв. Теннисийг хэдэн сурагч нэрлэсэн бэ?{t[0]}", f"Each of ${n}$ pupils named one favourite sport. How many named tennis?{t[1]}",
+    return P(f"${n}$ сурагч тус бүр дуртай нэг спортоо нэрлэв. Теннисийг хэдэн сурагч нэрлэсэн бэ?{t[0]}", f"Each of ${n}$ pupils named one favourite sport. How many named tennis?{t[1]}",
              v, [(r, "difference-as-percent", ("Энэ нь хувь, сурагчдын тоо биш.", "That is a percent, not a number of pupils.")), (n - v, "rest-not-part"), (Q(n * ps[2], 100), "misread", ("Энэ нь волейболыг нэрлэсэн сурагчид.", "That is the number for volleyball.")), (Q(n, 4), "arith", ("Дөрвөн бүлэг тэнцүү биш.", "The four groups are not equal."))],
              (f"$100\\% - {' - '.join(f'{p}{chr(92)}%' for p in ps)} = {r}\\%$. ${D(Q(r, 100))} \\cdot {n} = {D(v)}$ сурагч.", f"$100\\% - {' - '.join(f'{p}{chr(92)}%' for p in ps)} = {r}\\%$. ${D(Q(r, 100))} \\cdot {n} = {D(v)}$ pupils."), ("Бүх хувийн нийлбэр $100\\%$ байна.", "All the percents add up to $100\\%$."), [f"Eq(Rational(100 - {ps[0]} - {ps[1]} - {ps[2]}, 100)*{n}, {q(v)})"])
 
@@ -230,7 +240,7 @@ def _(p, n, r, m):
     v = Q(r * m, 100)
     return P(f"{W(n, 'gen')} ${p}\\%$-ийг ойролцоогоор олохын тулд {W(m, 'gen')} ${r}\\%$-ийг бодож болно. Ойролцоо утгыг нь бичээрэй.", f"To estimate ${p}\\%$ of ${n}$, you can work out ${r}\\%$ of ${m}$. Write the estimate.",
              v, [(v * 10, "decimal-shift"), (v / 10, "decimal-shift"), (m - v if m != 2 * v else m - r, "rest-not-part" if m != 2 * v else "percent-as-number"), (m - r, "percent-as-number")],
-             (f"${p}\\% \\approx {r}\\%$, ${n} \\approx {m}$. ${D(Q(r, 100))} \\cdot {m} = {D(v)}$.",) * 2, (f"${r}\\%$ нь бүхлийн хэдэд хуваасантай адил вэ?", f"Finding ${r}\\%$ is like dividing by which number?"), [f"Eq(Rational({r},100)*{m}, {q(v)})", f"Abs(Rational({p},100)*{n} - {q(v)}) < {q(v)}/10"])
+             (f"${p}\\% \\approx {r}\\%$, ${n} \\approx {m}$. ${D(Q(r, 100))} \\cdot {m} = {D(v)}$.",) * 2, (f"${r}\\%$ нь бүхлийг хэдэд хуваасантай адил вэ?", f"Finding ${r}\\%$ is like dividing by which number?"), [f"Eq(Rational({r},100)*{m}, {q(v)})", f"Abs(Rational({p},100)*{n} - {q(v)}) < {q(v)}/10"])
 
 
 @B.kind("compare", 2, [(40, 90, 60, 50), (15, 200, 75, 48), (30, 70, 12, 150)])
@@ -239,8 +249,8 @@ def _(p, a, r, b):
     g, l = ("A", "B") if u > v else ("B", "A")
     d = abs(u - v)
     o = lambda n, x: f"${n}$, ${D(x)}$"
-    return P(f"$A$ тоо нь {W(a, 'gen')} ${p}\\%$, $B$ тоо нь {W(b, 'gen')} ${r}\\%$. Аль нь хэдээр их вэ?", f"$A$ is ${p}\\%$ of ${a}$ and $B$ is ${r}\\%$ of ${b}$. Which is larger, and by how much?",
-             o(g, d), [(o(l, d), "wrong-choice"), (o("A" if p > r else "B", abs(p - r)), "percent-as-number", ("Хувиудыг биш, гарсан утгуудыг жишнэ.", "Compare the results, not the percents.")), (o(g, max(u, v)), "one-step-only", ("Энэ нь их тоо өөрөө. Ялгаврыг асуусан.", "That is the larger number itself. The difference was asked for.")), (o(g, d + 1), "arith")],
+    return P(f"$A$ тоо нь {W(a, 'gen')} ${p}\\%$, $B$ тоо нь {W(b, 'gen')} ${r}\\%$. Аль нь хэдээр их вэ? Үсэг, тоог таслалаар зааглаж бичээрэй.", f"$A$ is ${p}\\%$ of ${a}$ and $B$ is ${r}\\%$ of ${b}$. Which is larger, and by how much? Write the letter and the number with a comma between them.",
+             o(g, d), [(o(l, d), "wrong-choice", ("Гарсан хоёр утгыг дахин жишээрэй. Их нь нөгөө нь.", "Compare the two results again. The other one is larger.")), (o("A" if p > r else "B", abs(p - r)), "percent-as-number", ("Хувиудыг биш, гарсан утгуудыг жишнэ.", "Compare the results, not the percents.")), (o(g, max(u, v)), "one-step-only", ("Энэ нь их тоо өөрөө. Ялгаврыг асуусан.", "That is the larger number itself. The difference was asked for.")), (o(g, d + 1), "arith")],
              (f"$A = {D(Q(p, 100))} \\cdot {a} = {D(u)}$, $B = {D(Q(r, 100))} \\cdot {b} = {D(v)}$. Ялгавар нь ${D(d)}$.", f"$A = {D(Q(p, 100))} \\cdot {a} = {D(u)}$ and $B = {D(Q(r, 100))} \\cdot {b} = {D(v)}$. The difference is ${D(d)}$."), ("Их хувь үргэлж их утга өгдөггүй.", "A larger percent does not always give a larger result."), [f"Eq(Abs(Rational({p},100)*{a} - Rational({r},100)*{b}), {q(d)})", f"{q(u)} {'>' if u > v else '<'} {q(v)}"])
 
 
@@ -282,21 +292,26 @@ def _(w, h, a, b):
               fig=plane(x=(0, w + 2), y=(0, h + 2), bare=True, paths=[[(1, 1), (1 + w, 1), (1 + w, 1 + h), (1, 1 + h), (1, 1)], [(2, 2), (2 + a, 2), (2 + a, 2 + b), (2, 2 + b), (2, 2)]]))
 
 
-@C.kind("multi-step", 2, [(750, 300, "мл", "ml", "Саванд ${n}$ мл сүү байснаас ${a}$ мл-ийг уув. Сүүний хэдэн хувь нь үлдсэн бэ?", "A jug held ${n}$ ml of milk and ${a}$ ml was drunk. What percent of the milk is left?"), (40, 14, "", "", "Мужаан ${n}$ хадааснаас ${a}$ хадаасыг хэрэглэв. Хадаасны хэдэн хувь нь үлдсэн бэ?", "A carpenter had ${n}$ nails and used ${a}$. What percent of the nails are left?"), (250, 30, "", "", "Кино театрын ${n}$ суудлын ${a}$ нь сул байв. Суудлын хэдэн хувь нь дүүрсэн бэ?", "${a}$ of the ${n}$ seats in a cinema were empty. What percent of the seats were taken?")])
-def _(n, a, u, ue, mn, en):
+GONE = (("Энэ нь хасагдсан хэсгийн хувь.", "That is the percent of the part taken away."), ("Асуусан хэсэг нь хасагдсан хэсэг биш.", "The part asked about is not the part taken away."))
+SEATS = (("Энэ нь сул суудлын хувь.", "That is the percent of empty seats."), ("Сул суудлыг биш, дүүрсэн суудлыг асуусан.", "The question is about the taken seats, not the empty ones."))
+
+
+@C.kind("multi-step", 2, [(750, 300, GONE, "Саванд ${n}$ мл сүү байснаас ${a}$ мл-ийг уув. Сүүний хэдэн хувь нь үлдсэн бэ?", "A jug held ${n}$ ml of milk and ${a}$ ml was drunk. What percent of the milk is left?"), (40, 14, GONE, "Мужаан ${n}$ хадааснаас ${a}$ хадаасыг хэрэглэв. Хадаасны хэдэн хувь нь үлдсэн бэ?", "A carpenter had ${n}$ nails and used ${a}$. What percent of the nails are left?"), (250, 30, SEATS, "Кино театрын ${n}$ суудлын ${a}$ нь сул байв. Суудлын хэдэн хувь нь дүүрсэн бэ?", "${a}$ of the ${n}$ seats in a cinema were empty. What percent of the seats were taken?")])
+def _(n, a, w, mn, en):
     v = Q((n - a) * 100, n)
     f = lambda s: s.replace("{n}", str(n)).replace("{a}", str(a))
-    return PP(f(mn), f(en), v, [(100 - v, "one-step-only", ("Энэ нь хасагдсан хэсгийн хувь.", "That is the percent of the part taken away.")), (Q(a * 100, n - a), "over-other-part"), (n - a if n - a < 100 else v - 10, "difference-as-percent" if n - a < 100 else "arith"), (v + 10, "arith")],
-              f"${n} - {a} = {n-a}$. ${F(n-a, n)} = {pc(v)}$.", ("Асуусан хэсэг нь хасагдсан хэсэг биш.", "The part asked about is not the part taken away."), [f"Eq((1 - Rational({a},{n}))*100, {q(v)})"])
+    return PP(f(mn), f(en), v, [(100 - v, "one-step-only", w[0]), (Q(a * 100, n - a), "over-other-part"), (n - a if n - a < 100 else v - 10, "difference-as-percent" if n - a < 100 else "arith"), (v + 10, "arith")],
+              f"${n} - {a} = {n-a}$. ${F(n-a, n)} = {pc(v)}$.", w[1], [f"Eq((1 - Rational({a},{n}))*100, {q(v)})"])
 
 
 @C.kind("compare", 2, [((18, 25), (21, 30), (15, 20)), ((13, 20), (17, 25), (24, 40)), ((27, 30), (22, 25), (17, 20))])
 def _(*ps):
     v = [Q(a * 100, b) for a, b in ps]
     s = sorted(v, reverse=True)
+    again = ("Гурвууланг нь хувиар бичээд дахин жишээрэй. Үүнээс их нь бий.", "Write all three as percents and compare again. One is larger.")
     t = rows([("Хичээл", "Subject"), ("Авсан оноо", "Score"), ("Дээд оноо", "Full marks")], [[m, f"${a}$", f"${b}$"] for m, (a, b) in zip((("Математик", "Maths"), ("Монгол хэл", "Mongolian"), ("Түүх", "History")), ps)])
     return PP(f"Номины гурван шалгалтын оноог хувь болгоорой. Хамгийн өндөр нь хэдэн хувь вэ?{t[0]}", f"Turn Nomin's three test scores into percents. What is the highest percent?{t[1]}",
-              s[0], [(s[1], "wrong-choice"), (s[2], "wrong-choice"), (max(a for a, b in ps), "difference-as-percent", ("Энэ нь оноо, хувь биш.", "That is a score, not a percent."))],
+              s[0], [(s[1], "wrong-choice", again), (s[2], "wrong-choice", again), (max(a for a, b in ps), "difference-as-percent", ("Энэ нь оноо, хувь биш.", "That is a score, not a percent."))],
               (", ".join(f"${F(a, b)} = {pc(x)}$" for (a, b), x in zip(ps, v)) + ".",) * 2, ("Оноо бүрийг өөрийнх нь дээд оноонд хуваана.", "Divide each score by its own full marks."), [f"Eq(Max({', '.join(f'Rational({a},{b})' for a, b in ps)})*100, {q(s[0])})"])
 
 
@@ -312,7 +327,7 @@ def _(a, u, ue, b, w, we, k):
 def _(n, a, p):
     g = n * p // 100
     v = g - a
-    return P(f"Тестэд ${n}$ асуулт бий. Бат ${p}\\%$ авах хэрэгтэй. Тэр ${a}$ асуултад зөв хариулчихсан бол дахин хэдэн асуултад зөв хариулах ёстой вэ?", f"A test has ${n}$ questions and Bat needs ${p}\\%$. He already has ${a}$ right answers. How many more does he need?",
+    return P(f"Тестэд ${n}$ асуулт бий. Бат ${p}\\%$ авах хэрэгтэй. Тэр ${a}$ асуултад зөв хариулсан бол дахин хэдэн асуултад зөв хариулах ёстой вэ?", f"A test has ${n}$ questions and Bat needs ${p}\\%$. He already has ${a}$ right answers. How many more does he need?",
              v, [(g, "one-step-only", ("Энэ нь нийт зөв хариултын тоо.", "That is the total number of right answers.")), (p - a, "percent-as-number"), (n - a, "rest-not-part"), (n - g, "rest-not-part")],
              (f"${n}$-ийн ${p}\\%$ нь ".replace(f"${n}$-ийн", W(n, "gen")) + f"${D(Q(p, 100))} \\cdot {n} = {g}$. ${g} - {a} = {v}$.", f"${p}\\%$ of ${n}$ is ${D(Q(p, 100))} \\cdot {n} = {g}$. ${g} - {a} = {v}$."), ("Нийт хэдэн зөв хариулт хэрэгтэй вэ?", "How many right answers are needed in all?"), [f"Eq(Rational({a}+{v},{n})*100, {p})"])
 
@@ -378,7 +393,7 @@ def _(c, p, s, se):
     f = Q(c * p, 100)
     v = c + f
     return P(f"Захиалгын үнэ ${big(c)}$ төгрөг. {s} үнэ дээр ${p}\\%$ нэмнэ. Нийт хэдэн төгрөг төлөх вэ?".replace(f"{s} үнэ дээр", f"{s}ний хөлс нь үүний" if s != "Хүргэлт" else "Хүргэлтийн хөлс нь үүний").replace(f"${p}\\%$ нэмнэ", f"${p}\\%$").replace("Савлагааний", "Савлагааны"), f"An order costs ${big(c)}$ tugriks. The {se} charge is ${p}\\%$ of that. How many tugriks do you pay in all?",
-             v, [(f, "one-step-only", ("Энэ нь зөвхөн нэмэлт хөлс.", "That is only the charge.")), (c - f, "arith", ("Хөлсийг нэмнэ, хасахгүй.", "The charge is added, not taken off.")), (c + f * 10 if p < 10 else c + 10 * p, "decimal-shift" if p < 10 else "percent-as-number"), (c + p, "percent-as-number")],
+             v, [(f, "one-step-only", ("Энэ нь зөвхөн нэмэлт хөлс.", "That is only the charge.")), (c - f, "arith", ("Хөлсийг нэмнэ, хасахгүй.", "The charge is added, not taken off.")), (c + f * 10 if p < 10 else None, "decimal-shift"), (c + p, "percent-as-number")],
              (f"${D(Q(p, 100))} \\cdot {big(c)} = {big(f)}$. ${big(c)} + {big(f)} = {big(v)}$ төгрөг.", f"${D(Q(p, 100))} \\cdot {big(c)} = {big(f)}$. ${big(c)} + {big(f)} = {big(v)}$ tugriks."), ("Нэмэлт хөлсийг эхлээд төгрөгөөр олоорой.", "Find the charge in tugriks first."), [f"Eq({c}*Rational(100+{p},100), {v})"])
 
 
@@ -398,8 +413,9 @@ def _(c, p, f):
     g, l = ("A", "B") if a < b else ("B", "A")
     d = abs(a - b)
     o = lambda n, x: f"${n}$, ${big(x)}$"
-    return P(f"Гутал хоёр дэлгүүрт ижил ${big(c)}$ төгрөгийн үнэтэй. $A$ дэлгүүр ${p}\\%$, $B$ дэлгүүр ${big(f)}$ төгрөг хямдруулав. Аль дэлгүүрт хэдэн төгрөгөөр хямд вэ?", f"The same shoes cost ${big(c)}$ tugriks in two shops. Shop $A$ takes ${p}\\%$ off and shop $B$ takes ${big(f)}$ tugriks off. Where are they cheaper, and by how many tugriks?",
-             o(g, d), [(o(l, d), "wrong-choice"), (o(g, min(a, b)), "one-step-only", ("Энэ нь төлөх үнэ, ялгавар биш.", "That is the price to pay, not the difference.")), (o(g, max(c - a, f)), "part-not-rest", ("Энэ нь хямдралын хэмжээ, ялгавар биш.", "That is the discount, not the difference.")), (o(l, max(a, b)), "wrong-choice")],
+    other = ("Хоёр хямдралыг төгрөгөөр жишээрэй. Нөгөө дэлгүүрт илүү хямд.", "Compare the two discounts in tugriks. The other shop is cheaper.")
+    return P(f"Гутал хоёр дэлгүүрт ижил ${big(c)}$ төгрөгийн үнэтэй. $A$ дэлгүүр ${p}\\%$, $B$ дэлгүүр ${big(f)}$ төгрөг хямдруулав. Аль дэлгүүрт хэдэн төгрөгөөр хямд вэ? Үсэг, тоог таслалаар зааглаж бичээрэй.", f"The same shoes cost ${big(c)}$ tugriks in two shops. Shop $A$ takes ${p}\\%$ off and shop $B$ takes ${big(f)}$ tugriks off. Where are they cheaper, and by how many tugriks? Write the letter and the number with a comma between them.",
+             o(g, d), [(o(l, d), "wrong-choice", other), (o(g, min(a, b)), "one-step-only", ("Энэ нь төлөх үнэ, ялгавар биш.", "That is the price to pay, not the difference.")), (o(g, max(c - a, f)), "part-not-rest", ("Энэ нь хямдралын хэмжээ, ялгавар биш.", "That is the discount, not the difference.")), (o(l, max(a, b)), "wrong-choice", other)],
              (f"$A$: ${D(Q(p, 100))} \\cdot {big(c)} = {big(c-a)}$ төгрөг хямдарна. $B$: ${big(f)}$ төгрөг. Ялгавар ${big(max(c-a, f))} - {big(min(c-a, f))} = {big(d)}$.", f"$A$ takes off ${D(Q(p, 100))} \\cdot {big(c)} = {big(c-a)}$ tugriks and $B$ takes off ${big(f)}$. The difference is ${big(max(c-a, f))} - {big(min(c-a, f))} = {big(d)}$."), (f"${big(c)}$ төгрөгийн ${p}\\%$ хэдэн төгрөг вэ?", f"How many tugriks is ${p}\\%$ of ${big(c)}$?"), [f"Eq(Abs({c}*Rational({p},100) - {f}), {d})", f"{c-a} {'>' if a < b else '<'} {f}"])
 
 
@@ -426,7 +442,7 @@ def _(c, n, p):
     v = c * (n - 1) + last
     return P(f"Нэг тасалбар ${big(c)}$ төгрөг. ${n}$ тасалбар авбал сүүлчийнх нь ${p}\\%$ хямдарна. ${n}$ тасалбарт нийт хэдэн төгрөг төлөх вэ?", f"A ticket costs ${big(c)}$ tugriks. If you buy ${n}$, the last one is ${p}\\%$ off. How many tugriks do ${n}$ tickets cost?",
              v, [(Q(c * n * (100 - p), 100), "wrong-base", ("Хямдрал зөвхөн нэг тасалбарт хамаарна.", "The discount is on one ticket only.")), (c * n, "one-step-only", ("Хямдралыг тооцоогүй байна.", "The discount was left out.")), (last, "one-step-only", ("Энэ нь зөвхөн сүүлчийн тасалбарын үнэ.", "That is only the last ticket.")), (c * (n - 1), "one-step-only", ("Сүүлчийн тасалбар үнэгүй биш.", "The last ticket is not free."))],
-             (f"Сүүлчийнх нь ${D(Q(100-p, 100))} \\cdot {big(c)} = {big(last)}$. Бусад нь ${big(c*(n-1))}$. Нийт ${big(c*(n-1))} + {big(last)} = {big(v)}$ төгрөг.", f"The last one is ${D(Q(100-p, 100))} \\cdot {big(c)} = {big(last)}$. The others are ${big(c*(n-1))}$. In all ${big(c*(n-1))} + {big(last)} = {big(v)}$ tugriks."), ("Аль тасалбарууд бүтэн үнэтэй вэ?", "Which tickets are at full price?"), [f"Eq({n}*{c} - {c}*Rational({p},100), {v})"])
+             (f"Сүүлчийнх нь ${D(Q(100-p, 100))} \\cdot {big(c)} = {big(last)}$. {"Бусад нь" if n > 2 else "Нөгөө нь"} ${big(c*(n-1))}$. Нийт ${big(c*(n-1))} + {big(last)} = {big(v)}$ төгрөг.", f"The last one is ${D(Q(100-p, 100))} \\cdot {big(c)} = {big(last)}$. {"The others are" if n > 2 else "The other one is"} ${big(c*(n-1))}$. In all ${big(c*(n-1))} + {big(last)} = {big(v)}$ tugriks."), ("Аль тасалбарууд бүтэн үнэтэй вэ?", "Which tickets are at full price?"), [f"Eq({n}*{c} - {c}*Rational({p},100), {v})"])
 
 
 # ---------------------------------------------------------------- F
@@ -441,7 +457,7 @@ def _(mn, en, a, b):
     d = abs(b - a)
     v = Q(d * 100, a)
     f = lambda s: s.replace("{a}", str(a)).replace("{b}", str(b))
-    return PP(f(mn), f(en), v, [(Q(d * 100, b), "over-new-value"), (d, "difference-as-percent"), (Q(b * 100, a), "part-not-rest", ("Энэ нь шинэ хэмжээ анхныхаа хэдэн хувь болох.", "That is the new amount as a percent of the original.")), (v * 2, "arith")],
+    return PP(f(mn), f(en), v, [(Q(d * 100, b), "over-new-value"), (d, "difference-as-percent"), (Q(b * 100, a), "part-not-rest", ("Энэ нь шинэ хэмжээ анхныхаа хэдэн хувь болохыг харуулж байна.", "That is the new amount as a percent of the original.")), (v * 2, "arith")],
               (f"Өөрчлөлт ${max(a, b)} - {min(a, b)} = {d}$. ${F(d, a)} = {pc(v)}$.", f"The change is ${max(a, b)} - {min(a, b)} = {d}$. ${F(d, a)} = {pc(v)}$."), ("Анхны хэмжээ аль нь вэ?", "Which amount is the original?"), [f"Eq(Abs(Rational({b}-{a},{a}))*100, {q(v)})"])
 
 
@@ -457,7 +473,7 @@ def _(vs, i, j):
     f = tuple({"mode": "lineGraph", "lineGraph": {"points": [{"label": MON[m][k], "value": vs[m]} for m in range(4)], "step": 10, "unit": ("ном", "books")[k]}} for k in (0, 1))
     up = b > a
     return PP(f"График номын сангаас сар бүр авсан номын тоог харуулна. ${i+1}$-р сараас ${j+1}$-р сар хүртэл номын тоо хэдэн хувиар {'өссөн' if up else 'буурсан'} бэ?", f"The graph shows how many books were borrowed each month. By what percent did the number {'rise' if up else 'fall'} from month ${i+1}$ to month ${j+1}$?",
-              v, [(Q(d * 100, b), "over-new-value"), (d, "difference-as-percent"), (Q(b * 100, a), "part-not-rest", ("Энэ нь шинэ тоо анхныхаа хэдэн хувь болох.", "That is the new number as a percent of the original.")), (v / 2, "arith")],
+              v, [(Q(d * 100, b), "over-new-value"), (d, "difference-as-percent"), (Q(b * 100, a), "part-not-rest", ("Энэ нь шинэ тоо анхныхаа хэдэн хувь болохыг харуулж байна.", "That is the new number as a percent of the original.")), (v / 2, "arith")],
               (f"{W(a, 'abl')} ${b}$ болов. ${F(d, a)} = {pc(v)}$.", f"It went from ${a}$ to ${b}$. ${F(d, a)} = {pc(v)}$."), ("Хоёр сарын тоог уншаад, эхний сарынхад хуваана.", "Read the two months and divide by the earlier one."), [f"Eq(Abs(Rational({b}-{a},{a}))*100, {q(v)})"], fig=f)
 
 
@@ -466,9 +482,10 @@ def _(x, y):
     u, v = Q((x[1] - x[0]) * 100, x[0]), Q((y[1] - y[0]) * 100, y[0])
     g, l = ("A", "B") if u > v else ("B", "A")
     o = lambda n, z: f"${n}$, ${pc(z)}$"
+    other = ("Нөгөө суулгац илүү их хувиар ургасан.", "The other seedling grew by the larger percent.")
     t = rows([("Суулгац", "Seedling"), ("Анх (см)", "At first (cm)"), ("Сарын дараа (см)", "A month later (cm)")], [["$A$", f"${x[0]}$", f"${x[1]}$"], ["$B$", f"${y[0]}$", f"${y[1]}$"]])
-    return P(f"Аль суулгац илүү их хувиар ургасан бэ? Хэдэн хувиар ургасныг нь хамт бичээрэй.{t[0]}", f"Which seedling grew by the larger percent? Write that percent too.{t[1]}",
-             o(g, max(u, v)), [(o(l, min(u, v)), "wrong-choice"), (o(l, max(u, v)), "wrong-choice"), (o("A" if x[1] - x[0] > y[1] - y[0] else "B", max(x[1] - x[0], y[1] - y[0])), "difference-as-percent", ("Энэ нь сантиметрээр ургасан хэмжээ.", "That is the growth in centimetres.")), (o(g, max(u, v) + 10), "arith")],
+    return P(f"Аль суулгац илүү их хувиар ургасан бэ? Хэдэн хувиар ургасныг нь хамт бичээрэй. Үсэг, хувийг таслалаар зааглаарай.{t[0]}", f"Which seedling grew by the larger percent? Write that percent too, with a comma after the letter.{t[1]}",
+             o(g, max(u, v)), [(o(l, min(u, v)), "wrong-choice", other), (o(l, max(u, v)), "wrong-choice", other), (o("A" if x[1] - x[0] > y[1] - y[0] else "B", max(x[1] - x[0], y[1] - y[0])), "difference-as-percent", ("Энэ нь сантиметрээр ургасан хэмжээ.", "That is the growth in centimetres.")), (o(g, max(u, v) + 10), "arith")],
              (f"$A$: ${F(x[1]-x[0], x[0])} = {pc(u)}$. $B$: ${F(y[1]-y[0], y[0])} = {pc(v)}$.",) * 2, ("Өсөлт бүрийг өөрийнх нь анхны өндөрт хуваана.", "Divide each growth by its own first height."), [f"Eq(Max(Rational({x[1]-x[0]},{x[0]}), Rational({y[1]-y[0]},{y[0]}))*100, {q(max(u, v))})", f"{q(u)} {'>' if u > v else '<'} {q(v)}"])
 
 
@@ -477,7 +494,7 @@ def _(n, p):
     a = n * (100 + p) // 100
     v = a * (100 - p) // 100
     return P(f"${n}$ тоог ${p}\\%$-иар ихэсгэв. Гарсан тоог ${p}\\%$-иар багасгав. Эцэст нь ямар тоо гарах вэ?", f"The number ${n}$ is increased by ${p}\\%$. The result is then decreased by ${p}\\%$. What is the final number?",
-             v, [(n, "added-percents", ("Хоёр дахь хувь илүү их тооноос авагдсан тул анхны тоо гарахгүй.", "The second percent is of a larger number, so the first number does not come back.")), (a, "one-step-only"), (n * (100 - p) // 100, "one-step-only"), (a - p, "percent-as-number")],
+             v, [(n, "added-percents", ("Хоёр дахь хувь илүү их тооноос авагдсан тул анхны тоо гарахгүй.", "The second percent is of a larger number, so the first number does not come back.")), (a, "one-step-only"), (n * (100 - p) // 100, "one-step-only", ("Эхлээд ихэсгэх алхмыг орхижээ.", "The increase, which comes first, was left out.")), (a - p, "percent-as-number")],
              (f"${n} + {n*p//100} = {a}$. {W(a, 'gen')} ${p}\\%$ нь ${a-v}$. ${a} - {a-v} = {v}$.".replace(W(a, "gen"), f"${a}$ тооны"), f"${n} + {n*p//100} = {a}$. ${p}\\%$ of ${a}$ is ${a-v}$. ${a} - {a-v} = {v}$."), ("Хоёр дахь хувийг аль тооноос авах вэ?", "The second percent is of which number?"), [f"Eq({n}*Rational(100+{p},100)*Rational(100-{p},100), {v})"])
 
 
@@ -485,7 +502,7 @@ def _(n, p):
 def _(a, b):
     u, v = Q((b - a) * 100, a), Q((b - a) * 100, b)
     return PP(f"${a}$ тоог ${pc(u)}$-иар ихэсгэвэл ${b}$ болно. ${b}$ тоог хэдэн хувиар багасгавал буцаад ${a}$ болох вэ?", f"Increasing ${a}$ by ${pc(u)}$ gives ${b}$. By what percent must ${b}$ be decreased to get back to ${a}$?",
-              v, [(u, "added-percents", ("Одоо хувийг илүү их тооноос авна.", "Now the percent is of the larger number.")), (b - a, "difference-as-percent"), (100 - v, "part-not-rest", (f"Энэ нь ${a}$ тоо ${b}$ тооны хэдэн хувь болох.", f"That is ${a}$ as a percent of ${b}$.")), (100 - u, "arith")],
+              v, [(u, "added-percents", ("Одоо хувийг илүү их тооноос авна.", "Now the percent is of the larger number.")), (b - a, "difference-as-percent"), (100 - v, "part-not-rest", (f"Энэ нь ${a}$ тоо ${b}$ тооны хэдэн хувь болохыг харуулж байна.", f"That is ${a}$ as a percent of ${b}$.")), (100 - u, "arith")],
               (f"${b} - {a} = {b-a}$. Одоо анхны тоо нь ${b}$: ${F(b-a, b)} = {pc(v)}$.", f"${b} - {a} = {b-a}$. Now the starting number is ${b}$: ${F(b-a, b)} = {pc(v)}$."), (f"Одоо өөрчлөлтийг аль тоонд хуваах вэ?", "Which number is the change divided by now?"), [f"Eq({b}*(1 - {q(v/100)}), {a})", f"Eq({a}*(1 + {q(u/100)}), {b})"])
 
 
@@ -498,7 +515,7 @@ def _(x, y):
     X = x[0] + 2
     box = lambda x0, w, h: [(x0, 1), (x0 + w, 1), (x0 + w, 1 + h), (x0, 1 + h), (x0, 1)]
     return PP(f"Зүүн талын тэгш өнцөгтийг баруун талынх шиг болгож өөрчлөв. Талбай нь хэдэн хувиар {'ихэссэн' if up else 'багассан'} бэ?", f"The rectangle on the left is changed into the one on the right. By what percent did its area {'increase' if up else 'decrease'}?",
-              v, [(Q(d * 100, b), "over-new-value"), (d, "difference-as-percent", ("Энэ нь нүдний тоо, хувь биш.", "That is a number of squares, not a percent.")), (Q(b * 100, a), "part-not-rest", ("Энэ нь шинэ талбай анхныхаа хэдэн хувь болох.", "That is the new area as a percent of the original.")), (v + 10, "arith")],
+              v, [(Q(d * 100, b), "over-new-value"), (d, "difference-as-percent", ("Энэ нь нүдний тоо, хувь биш.", "That is a number of squares, not a percent.")), (Q(b * 100, a), "part-not-rest", ("Энэ нь шинэ талбай анхныхаа хэдэн хувь болохыг харуулж байна.", "That is the new area as a percent of the original.")), (v + 10, "arith")],
               (f"Талбай ${a}$ нүднээс ${b}$ нүд болов. ${F(d, a)} = {pc(v)}$.", f"The area went from ${a}$ to ${b}$ squares. ${F(d, a)} = {pc(v)}$."), ("Хоёр талбайг нүдээр тоолоорой.", "Count both areas in squares."), [f"Eq(Abs(Rational({y[0]}*{y[1]} - {x[0]}*{x[1]}, {x[0]}*{x[1]}))*100, {q(v)})"],
               fig=plane(x=(0, X + y[0] + 1), y=(0, max(x[1], y[1]) + 2), bare=True, paths=[box(1, *x), box(X, *y)]))
 
@@ -508,7 +525,7 @@ def _(mn, en, m):
     v = abs(m - 1) * 100
     up = m > 1
     return PP(f"Нэг хэмжигдэхүүн {mn}. Энэ нь хэдэн хувиар {'өссөн' if up else 'буурсан'} гэсэн үг вэ?".replace("хагас болов", "хоёр дахин багасав"), f"A quantity {en}. By what percent did it {'increase' if up else 'decrease'}?",
-              v, [(m * 100 if up else 200, "part-not-rest" if up else "arith", ("Энэ нь шинэ хэмжээ анхныхаа хэдэн хувь болох.", "That is the new amount as a percent of the original.") if up else ("Анхны хэмжээнээс нь илүү хувиар буурах боломжгүй.", "It cannot go down by more than all of it.")), (m * 10 if up else 2, "decimal-shift"), (v / 10, "decimal-shift"), (v / 2, "arith")],
+              v, [(m * 100 if up else 200, "part-not-rest" if up else "arith", ("Энэ нь шинэ хэмжээ анхныхаа хэдэн хувь болохыг харуулж байна.", "That is the new amount as a percent of the original.") if up else ("$100\\%$-иас илүү хувиар буурах боломжгүй.", "Nothing can fall by more than $100\\%$.")), (m * 10 if up else 2, "decimal-shift"), (v / 10, "decimal-shift"), (v / 2, "arith")],
               (f"Анхных нь $100\\%$, шинэ нь ${pc(m*100)}$. Ялгавар нь ${pc(v)}$.", f"The original is $100\\%$ and the new amount is ${pc(m*100)}$. The difference is ${pc(v)}$."), ("Анхны хэмжээг $100$ гэж аваад үзээрэй.", "Try $100$ as the original amount."), [f"Eq(Abs(100*{q(m)} - 100), {q(v)})"])
 
 
@@ -516,14 +533,14 @@ def _(mn, en, m):
 W_ = Part("G", 2, ("Бүхлийг олох", "Finding the whole"),
           ("Мэдэгдэж байгаа хэсгээс $1\\%$ эсвэл $10\\%$-ийг олж болно.", "From the known part you can find $1\\%$ or $10\\%$."),
           ("Хэсэг ба түүний хувиас бүхлийг олох.", "Find the whole from a part and its percent."),
-          ("Хэсгийг хувийн тоонд хувааж $1\\%$-ийг олоод, $100$-аар үржүүлнэ.", "Divide the part by its percent to get $1\\%$, then multiply by $100$."))
+          ("Хэсгийг хувийн тоонд хувааж $1\\%$-ийг олоод, $100$-гаар үржүүлнэ.", "Divide the part by its percent to get $1\\%$, then multiply by $100$."))
 
 
 @W_.kind("direct", 1, [(25, 16), (20, 13), (50, 37)])
 def _(p, a):
     v = Q(a * 100, p)
     return P(f"Ямар тооны ${p}\\%$ нь ${a}$ вэ?", f"${p}\\%$ of which number is ${a}$?",
-             v, [(Q(a * p, 100), "wrong-base", (f"${a}$ өөрөө үл мэдэгдэх тооны ${p}\\%$ нь.", f"${a}$ is itself ${p}\\%$ of the unknown number.")), (v - a, "rest-not-part"), (a + p, "percent-as-number"), (v / 10, "decimal-shift")],
+             v, [(Q(a * p, 100), "wrong-base", (f"${a}$ нь өөрөө үл мэдэгдэх тооны ${p}\\%$ юм.", f"${a}$ is itself ${p}\\%$ of the unknown number.")), (v - a, "rest-not-part"), (a + p, "percent-as-number"), (v / 10, "decimal-shift")],
              (f"$100\\%$ нь ${p}\\%$-иас ${100 // p}$ дахин их: ${a} \\cdot {100 // p} = {D(v)}$.", f"$100\\%$ is ${100 // p}$ times ${p}\\%$: ${a} \\cdot {100 // p} = {D(v)}$."), (f"$100\\%$ нь ${p}\\%$-иас хэд дахин их вэ?", f"How many times ${p}\\%$ is $100\\%$?"), [f"Eq(Rational({p},100)*{q(v)}, {a})"])
 
 
@@ -567,8 +584,8 @@ def _(p, a, r, b):
     g, l = ("A", "B") if u > v else ("B", "A")
     d = abs(u - v)
     o = lambda n, x: f"${n}$, ${D(x)}$"
-    return P(f"$A$ тооны ${p}\\%$ нь ${a}$, $B$ тооны ${r}\\%$ нь ${b}$. $A$, $B$ хоёрын аль нь хэдээр их вэ?", f"${p}\\%$ of $A$ is ${a}$ and ${r}\\%$ of $B$ is ${b}$. Which of $A$ and $B$ is larger, and by how much?",
-             o(g, d), [(o(l, d), "wrong-choice"), (o("A" if a > b else "B", abs(a - b)), "one-step-only", ("Хэсгүүдийг биш, бүхлийг нь жишнэ.", "Compare the wholes, not the parts.")), (o(g, max(u, v)), "one-step-only", ("Энэ нь их тоо өөрөө. Ялгаврыг асуусан.", "That is the larger number itself. The difference was asked for.")), (o(g, d + 10), "arith")],
+    return P(f"$A$ тооны ${p}\\%$ нь ${a}$, $B$ тооны ${r}\\%$ нь ${b}$. $A$, $B$ хоёрын аль нь хэдээр их вэ? Үсэг, тоог таслалаар зааглаж бичээрэй.", f"${p}\\%$ of $A$ is ${a}$ and ${r}\\%$ of $B$ is ${b}$. Which of $A$ and $B$ is larger, and by how much? Write the letter and the number with a comma between them.",
+             o(g, d), [(o(l, d), "wrong-choice", ("Гарсан хоёр утгыг дахин жишээрэй. Их нь нөгөө нь.", "Compare the two results again. The other one is larger.")), (o("A" if a > b else "B", abs(a - b)), "one-step-only", ("Хэсгүүдийг биш, бүхлийг нь жишнэ.", "Compare the wholes, not the parts.")), (o(g, max(u, v)), "one-step-only", ("Энэ нь их тоо өөрөө. Ялгаврыг асуусан.", "That is the larger number itself. The difference was asked for.")), (o(g, d + 10), "arith")],
              (f"$A = {a} \\div {D(Q(p, 100))} = {D(u)}$, $B = {b} \\div {D(Q(r, 100))} = {D(v)}$. Ялгавар нь ${D(d)}$.", f"$A = {a} \\div {D(Q(p, 100))} = {D(u)}$ and $B = {b} \\div {D(Q(r, 100))} = {D(v)}$. The difference is ${D(d)}$."), ("$A$ ба $B$-г тус тусад нь олоорой.", "Find $A$ and $B$ separately."), [f"Eq(Rational({p},100)*{q(u)}, {a})", f"Eq(Rational({r},100)*{q(v)}, {b})", f"Eq(Abs({q(u)} - {q(v)}), {q(d)})"])
 
 
@@ -578,8 +595,8 @@ def _(p, a, s, se):
     if v.q != 1:
         p, a = 65, 26
         v = Q(40)
-    o = ("Хөвгүүд", "boys") if s == "охид" else ("Охид", "girls")
-    return P(f"Ангийн ${p}\\%$ буюу ${a}$ сурагч нь {s}. {o[0]} хэд вэ?", f"${p}\\%$ of a class, which is ${a}$ pupils, are {se}. How many {o[1]} are there?",
+    o = ("хөвгүүн", "boys") if s == "охид" else ("охин", "girls")
+    return P(f"Ангийн ${p}\\%$ буюу ${a}$ сурагч нь {s}. Ангид хэдэн {o[0]} байна вэ?", f"${p}\\%$ of a class, which is ${a}$ pupils, are {se}. How many {o[1]} are there?",
              v - a, [(v, "one-step-only", ("Энэ нь ангийн нийт сурагч.", "That is the whole class.")), (100 - p, "difference-as-percent", ("Энэ нь хувь, сурагчийн тоо биш.", "That is a percent, not a number of pupils.")), (abs(v - 2 * a), "arith"), (100 - a, "percent-as-number")],
              (f"$1\\%$ нь ${a} \\div {p} = {D(Q(a, p))}$, нийт ${D(v)}$ сурагч. ${D(v)} - {a} = {D(v-a)}$.", f"$1\\%$ is ${a} \\div {p} = {D(Q(a, p))}$, so the class has ${D(v)}$ pupils. ${D(v)} - {a} = {D(v-a)}$."), ("Эхлээд ангид нийт хэдэн сурагч байгааг олоорой.", "First find how many pupils are in the class."), [f"Eq(Rational({a},{a}+{q(v-a)})*100, {p})"])
 
@@ -613,7 +630,7 @@ def _(a, b, w):
     d = b - a
     v = Q(d * 100, a)
     return PP(f"Анги ${a}$ ном цуглуулахаар төлөвлөөд ${b}$ ном цуглуулжээ. Номин «төлөвлөснөөс ${F(d, b)} = {w}\\%$-иар илүү» гэв. Зөв хувийг бичээрэй.", f"A class planned to collect ${a}$ books and collected ${b}$. Nomin says: “That is ${F(d, b)} = {w}\\%$ more than planned.” Write the right percent.",
-              v, [(Q(w), "repeats-mistake"), (d, "difference-as-percent"), (Q(b * 100, a), "part-not-rest", ("Энэ нь цуглуулсан ном төлөвлөснийхөө хэдэн хувь болох.", "That is the number collected as a percent of the plan.")), (v / 2, "arith")],
+              v, [(Q(w), "repeats-mistake"), (d, "difference-as-percent"), (Q(b * 100, a), "part-not-rest", ("Энэ нь цуглуулсан ном төлөвлөснийхөө хэдэн хувь болохыг харуулж байна.", "That is the number collected as a percent of the plan.")), (v / 2, "arith")],
               (f"Төлөвлөсөн тоотой жишиж байгаа тул {W(a, 'dat')} хуваана: ${F(d, a)} = {pc(v)}$.", f"It is compared with the plan, so divide by ${a}$: ${F(d, a)} = {pc(v)}$."), ("«Төлөвлөснөөс» гэдэг үг юуг $100\\%$ гэж авахыг заана.", "The words “than planned” say what is $100\\%$."), [f"Eq(Rational({b}-{a},{a})*100, {q(v)})", f"Eq(Rational({b}-{a},{b})*100, {q(Q(w))})"])
 
 
@@ -634,9 +651,9 @@ def _(ps, i):
     ex = sum(ps) - 100
     v = ps[i] - ex
     t = rows([("Зардал", "Expense"), ("Хувь", "Percent")], [[EXP[j], f"${ps[j]}\\%$"] for j in range(4)])
-    return PP(f"Айл сарын бүх зардлаа хувиар бичжээ. «{EXP[i][0]}» мөрийн хувь буруу, бусад нь зөв. Тэнд ямар хувь байх ёстой вэ?{t[0]}", f"A family wrote all its monthly expenses in percents. The percent for “{EXP[i][1]}” is wrong and the others are right. What percent should be there?{t[1]}",
+    return PP(f"Айл сарын бүх зардлаа хувиар бичжээ. «{EXP[i][0]}» мөрийн хувь буруу, нөгөө гурван мөр нь зөв. Тэнд ямар хувь байх ёстой вэ?{t[0]}", f"A family wrote all its monthly expenses in percents. The percent for “{EXP[i][1]}” is wrong and the other three rows are right. What percent should be there?{t[1]}",
               v, [(ps[i], "repeats-mistake", ("Энэ нь хүснэгтэд байгаа буруу хувь.", "That is the wrong percent in the table.")), (ps[i] + ex, "arith", ("Нийлбэр $100\\%$-иас их байгаа тул багасгана.", "The sum is over $100\\%$, so it must get smaller.")), (ex, "one-step-only", ("Энэ нь илүү гарсан хэсэг.", "That is only the extra.")), (100 - v, "rest-not-part")],
-              (f"Бусад нь ${' + '.join(str(p) for j, p in enumerate(ps) if j != i)} = {sum(ps) - ps[i]}$. $100\\% - {sum(ps) - ps[i]}\\% = {v}\\%$.", f"The others make ${' + '.join(str(p) for j, p in enumerate(ps) if j != i)} = {sum(ps) - ps[i]}$. $100\\% - {sum(ps) - ps[i]}\\% = {v}\\%$."), ("Бүх зардал нийлээд хэдэн хувь байх ёстой вэ?", "What percent must all the expenses make together?"), [f"Eq({v} + {'+'.join(str(p) for j, p in enumerate(ps) if j != i)}, 100)"])
+              (f"Үлдсэн гурван мөрийн нийлбэр ${' + '.join(str(p) for j, p in enumerate(ps) if j != i)} = {sum(ps) - ps[i]}$. $100\\% - {sum(ps) - ps[i]}\\% = {v}\\%$.", f"The other three rows make ${' + '.join(str(p) for j, p in enumerate(ps) if j != i)} = {sum(ps) - ps[i]}$. $100\\% - {sum(ps) - ps[i]}\\% = {v}\\%$."), ("Бүх зардал нийлээд хэдэн хувь байх ёстой вэ?", "What percent must all the expenses make together?"), [f"Eq({v} + {'+'.join(str(p) for j, p in enumerate(ps) if j != i)}, 100)"])
 
 
 @H.kind("multi-step", 3, [(120, 45, 50), (200, 60, 15), (80, 55, 25)])
@@ -672,10 +689,11 @@ def _(p, d):
     o = 100 - p
     g = abs(p - o)
     v = Q(d * 100, g)
+    boys = v * p / 100
     more, less = (("хөвгүүд", "охидоос", "boys", "girls") if p > o else ("охид", "хөвгүүдээс", "girls", "boys"))[:2], None
     me = ("boys", "girls") if p > o else ("girls", "boys")
     return P(f"Уралдаанд оролцогчдын ${p}\\%$ нь хөвгүүд, бусад нь охид. {more[0].capitalize()} {more[1]} ${d}$-аар олон. Нийт хэдэн хүүхэд оролцсон бэ?".replace(f"${d}$-аар", W(d, "ins")), f"${p}\\%$ of the children in a race are boys and the rest are girls. There are ${d}$ more {me[0]} than {me[1]}. How many children are in the race?",
-             v, [(Q(d * 100, p), "wrong-base", (f"${d}$ нь хөвгүүдийн тоо биш, ялгавар.", f"${d}$ is the difference, not the number of boys.")), (Q(d * 100, o), "wrong-base", (f"${d}$ нь охидын тоо биш, ялгавар.", f"${d}$ is the difference, not the number of girls.")), (Q(v * max(p, o), 100), "one-step-only"), (Q(v * min(p, o), 100), "one-step-only"), (v / 2, "arith")],
+             v, [(Q(d * 100, p), "wrong-base", (f"${d}$ нь хөвгүүдийн тоо биш, ялгавар.", f"${d}$ is the difference, not the number of boys.")), (Q(d * 100, o), "wrong-base", (f"${d}$ нь охидын тоо биш, ялгавар.", f"${d}$ is the difference, not the number of girls.")), (boys, "one-step-only", ("Энэ нь зөвхөн хөвгүүдийн тоо.", "That is only the number of boys.")), (v - boys, "one-step-only", ("Энэ нь зөвхөн охидын тоо.", "That is only the number of girls.")), (v / 2, "arith")],
              (f"Охид ${o}\\%$. Ялгавар ${max(p, o)}\\% - {min(p, o)}\\% = {g}\\%$, энэ нь ${d}$ хүүхэд. $1\\%$ нь ${d} \\div {g} = {D(Q(d, g))}$, нийт ${D(v)}$.", f"Girls are ${o}\\%$. The difference is ${max(p, o)}\\% - {min(p, o)}\\% = {g}\\%$, which is ${d}$ children. $1\\%$ is ${d} \\div {g} = {D(Q(d, g))}$, so there are ${D(v)}$ in all."), ("Хөвгүүд, охидын хувийн ялгавар хэд вэ?", "What is the difference between the percents of boys and girls?"), [f"Eq(Abs({q(v)}*Rational({p},100) - {q(v)}*Rational(100-{p},100)), {d})", f"Eq(Mod({q(v)}*{p}, 100), 0)"])
 
 

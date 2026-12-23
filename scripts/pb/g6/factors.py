@@ -79,6 +79,9 @@ def pf(m):
     return f" {X_} ".join(str(p) if e == 1 else f"{p}^{e}" for p, e in factorint(m).items())
 
 
+MISS = {1: ("Нэг тоог орхисон байна.", "One number was missed."), 2: ("Хоёр тоог орхисон байна.", "Two numbers were missed.")}
+
+
 def u(v, mn, en):
     return (f"${v}$ {mn}", f"${v}$ {en}")
 
@@ -201,7 +204,7 @@ def _(m):
     d = divisors(m)
     r = d[1:-1]
     k = len(r)
-    return P(f"${m}$ сандлыг мөр бүрд тэнцүү байхаар өрнө. Мөр ч, нэг мөрийн сандал ч нэгээс олон байна. Хэдэн янзаар өрж болох вэ?", f"${m}$ chairs are set out in equal rows. There must be more than one row and more than one chair in a row. In how many ways can this be done?", n(k),
+    return P(f"${m}$ сандлыг мөр бүрд тэнцүү байхаар өрнө. Мөр ч, нэг мөрийн сандал ч нэгээс олон байна. Мөрийн тоо өөр бол өөр янз гэж үзнэ. Хэдэн янзаар өрж болох вэ?", f"${m}$ chairs are set out in equal rows. There must be more than one row and more than one chair in a row. A different number of rows counts as a different way. In how many ways can this be done?", n(k),
              [(n(k + 2), "extra-one", ("$1$ мөр ба мөр бүрд $1$ сандал байхыг хасна.", "One row, and one chair in a row, are not allowed.")), (n((k + 1) // 2), "missed-one", (f"$2$ мөр ${m//2}$ сандалтай, ${m//2}$ мөр $2$ сандалтай хоёр өөр.", f"$2$ rows of ${m//2}$ and ${m//2}$ rows of $2$ are different.")), (n(k + 1), "extra-one")],
              (f"Мөрийн тоо нь {L(r)} байж болно. Нийт ${k}$.", f"The number of rows can be {L(r)}. That makes ${k}$."),
              (f"Мөрийн тоо нь {W(m, 'gen')} хуваагч байх ёстой.", f"The number of rows must be a factor of ${m}$."), [f"Eq(divisor_count({m}) - 2, {k})"])
@@ -234,8 +237,9 @@ def _(k, m):
 @B.kind("figure", 1, [(6, 9, 4, 7), (8, 8, 3, 6), (15, 9, 2, 5)])
 def _(k, t, lab, at):
     v = k * at
+    one = ("Нэг алхмаар зөрсөн байна.", "This is one step out.")
     return P("Хуваариуд ижил зайтай байрлана. $A$ цэгийн тоог олоорой.", "The ticks are equally spaced. Find the number at $A$.", n(v),
-             [(n(v - k), "one-step-off"), (n(v + k), "one-step-off"), (n(lab * k + at - lab), "arith", ("Нэг алхам $1$ нэгж биш.", "One step is not $1$ unit.")), (n(at), "stopped-early", ("Энэ нь алхмын тоо.", "That is the number of steps."))],
+             [(n(v - k), "one-step-off", one), (n(v + k), "one-step-off", one), (n(lab * k + at - lab), "arith", ("Нэг алхам $1$ нэгж биш.", "One step is not $1$ unit.")), (n(at), "stopped-early", ("Энэ нь алхмын тоо.", "That is the number of steps."))],
              (f"Нэг алхам ${lab*k} {D_} {lab} = {k}$. $A$ хүртэл ${at}$ алхам: ${at} {X_} {k} = {v}$.", f"One step is ${lab*k} {D_} {lab} = {k}$. It takes ${at}$ steps to $A$: ${at} {X_} {k} = {v}$."),
              (f"Тэгээс ${lab*k}$ хүртэл хэдэн алхам байна вэ?", f"How many steps are there from zero to ${lab*k}$?"), [f"Eq({lab*k}/{lab}*{at}, {v})"], fig=jumps(k, t, lab, at))
 
@@ -245,7 +249,7 @@ def _(t, k):
     g = [d for d in range(10) if (10 * t + d) % k == 0]
     near = [d + 1 for d in g if d < 9]
     return P(f"${t}\\square$ нь {W(k, 'gen')} хуваагдагч байхын тулд хоосон нүдэнд ямар цифр байж болох вэ? Бүгдийг бичээрэй.", f"Which digits can go in the box so that ${t}\\square$ is a multiple of ${k}$? Write them all.", L(g),
-             [(L(near), "one-step-off"), (n(g[0]), "missed-one"), (n(g[-1]), "missed-one"), (L([d for d in range(10) if d and d % k == 0]), "arith", ("Зөвхөн сүүлийн цифрийг биш, бүтэн тоог хуваана.", "Divide the whole number, not only its last digit."))],
+             [(L(near), "one-step-off"), (n(g[0]), "missed-one", MISS[len(g) - 1]), (n(g[-1]), "missed-one", MISS[len(g) - 1]), (L([d for d in range(10) if d and d % k == 0]), "arith", ("Зөвхөн сүүлийн цифрийг биш, бүтэн тоог хуваана.", "Divide the whole number, not only its last digit."))],
              (f"{W(k, 'gen')} хуваагдагчид: {L([10*t + d for d in g])}.", f"The multiples of ${k}$ are {L([10*t + d for d in g])}."),
              (f"{W(10*t, 'abl')} ${10*t+9}$ хүртэлх тоонуудыг шалгаарай.", f"Check the numbers from ${10*t}$ to ${10*t+9}$."), [f"Eq({10*t + d} % {k}, 0)" for d in g] + [f"Ne({10*t + d} % {k}, 0)" for d in range(10) if d not in g])
 
@@ -255,7 +259,7 @@ def _(k, m, lo):
     v = m // k - lo // k
     mn = f"{W(k, 'gen')} хуваагдагч хэд байдаг вэ?"
     return P((f"$1$-ээс ${m}$ хүртэл {mn}" if not lo else f"{W(lo, 'abl')} ${m}$ хүртэл {mn}"), f"How many multiples of ${k}$ are there from ${lo or 1}$ to ${m}$?", n(v),
-             [(n(v + 1), "one-step-off"), (n(v - 1), "one-step-off"), (n(m // k * k if not lo else m // k), "stopped-early", ("Энэ нь сүүлийн хуваагдагч нь.", "That is the last multiple itself.") if not lo else (f"{W(lo, 'abl')} бага хуваагдагчдыг хасах ёстой.", f"The multiples below ${lo}$ have to be taken away.")), (n(m - lo), "arith")],
+             [(n(v + 1), "one-step-off"), (n(v - 1), "one-step-off"), (n(m // k * k if not lo else m // k), "stopped-early", ("Энэ бол сүүлийн хуваагдагч.", "That is the last multiple itself.") if not lo else (f"{W(lo, 'abl')} бага хуваагдагчдыг хасах ёстой.", f"The multiples below ${lo}$ have to be taken away.")), (n(m - lo), "arith")],
              ((f"${m} {D_} {k}$ нь ${m//k}$, үлдэгдэл ${m%k}$. Сүүлийнх нь ${k} {X_} {m//k} = {m//k*k}$, нийт ${v}$." if not lo else f"${m}$ хүртэл ${m//k}$, {W(lo, 'abl')} бага нь ${lo//k}$. ${m//k} - {lo//k} = {v}$."), (f"${m} {D_} {k}$ is ${m//k}$, remainder ${m%k}$. The last one is ${k} {X_} {m//k} = {m//k*k}$, so there are ${v}$." if not lo else f"Up to ${m}$ there are ${m//k}$, and ${lo//k}$ of them are below ${lo}$. ${m//k} - {lo//k} = {v}$.")),
              (f"{W(m, 'dat')} ${k}$ хэдэн удаа багтах вэ?", f"How many times does ${k}$ fit into ${m}$?"), [f"Eq(floor({m}/{k}) - floor({max(lo-1, 0)}/{k}), {v})"])
 
@@ -275,7 +279,7 @@ def _(s, k):
 def _(a, b, m):
     v = next(x for x in range(m + 1, m + 60) if x % a == 0 and x % b)
     return P(f"Билгүүн «{W(a, 'gen')} хуваагдагч бүр {W(b, 'gen')} хуваагдагч» гэв. Энэ буруу болохыг харуулах, {W(m, 'abl')} их хамгийн бага тоог олоорой.", f"Bilguun said: “Every multiple of ${a}$ is a multiple of ${b}$.” Find the smallest number greater than ${m}$ that shows he is wrong.", n(v),
-             [(n(v + a), "condition-missed", (f"Энэ тоо {W(b, 'gen')} хуваагдагч тул Билгүүний зөвийг харуулна.", f"This is a multiple of ${b}$, so it agrees with Bilguun.")), (n(m + 1), "condition-missed", (f"Энэ тоо {W(a, 'dat')} хуваагдах ёстой.", f"The number has to be a multiple of ${a}$.") if (m + 1) % a else ("Дахин шалгаарай.", "Check again.")), (n(v + 2 * a), "one-step-off", ("Үүнээс бага тоо бий.", "There is a smaller one.")), (n(v + 1), "condition-missed")],
+             [(n(v + a), "condition-missed", (f"Энэ тоо {W(b, 'gen')} хуваагдагч тул Билгүүний буруу болохыг харуулахгүй.", f"This is a multiple of ${b}$, so it does not show that Bilguun is wrong.")), (n(m + 1), "condition-missed", (f"Энэ тоо {W(a, 'dat')} хуваагдах ёстой.", f"The number has to be a multiple of ${a}$.") if (m + 1) % a else ("Дахин шалгаарай.", "Check again.")), (n(v + 2 * a), "one-step-off", ("Үүнээс бага тоо бий.", "There is a smaller one.")), (n(v + 1), "condition-missed")],
              (f"${v} = {a} {X_} {v//a}$, харин {W(b, 'dat')} хуваахад ${v%b}$ үлдэнэ.", f"${v} = {a} {X_} {v//a}$, but dividing by ${b}$ leaves ${v%b}$."),
              (f"{W(a, 'dat')} хуваагдаад {W(b, 'dat')} хуваагдахгүй тоо хайгаарай.", f"Look for a number that ${a}$ divides and ${b}$ does not."), [f"Eq({v} % {a}, 0)", f"Ne({v} % {b}, 0)", f"{v} > {m}"] + [f"Or(Ne({x} % {a}, 0), Eq({x} % {b}, 0))" for x in range(m + 1, v)])
 
@@ -301,7 +305,7 @@ C = Part("C", 1, ("Анхны ба зохиомол тоо", "Prime and composit
 def _(a, b, t):
     g = [x for x in range(a, b) if isprime(x)]
     return P(f"${a}$ ба ${b}$ хоёрын хооронд орших бүх анхны тоог бичээрэй.", f"Write all the prime numbers between ${a}$ and ${b}$.", L(g),
-             [(L(sorted([*g, t])), "not-prime", (f"${t}$ анхны тоо биш: ${t} = {pf(t).split(' ')[0].split('^')[0]} {X_} {t//min(factorint(t))}$.", f"${t}$ is not prime: ${t} = {min(factorint(t))} {X_} {t//min(factorint(t))}$.")), (n(g[0]), "missed-one"), (L([x for x in range(a, b) if x % 2]), "not-prime", ("Сондгой тоо бүр анхны тоо биш.", "Not every odd number is prime.")), (n(g[-1]), "missed-one")],
+             [(L(sorted([*g, t])), "not-prime", (f"${t}$ анхны тоо биш: ${t} = {pf(t).split(' ')[0].split('^')[0]} {X_} {t//min(factorint(t))}$.", f"${t}$ is not prime: ${t} = {min(factorint(t))} {X_} {t//min(factorint(t))}$.")), (n(g[0]), "missed-one", MISS[len(g) - 1]), (L([x for x in range(a, b) if x % 2]), "not-prime", ("Сондгой тоо бүр анхны тоо биш.", "Not every odd number is prime.")), (n(g[-1]), "missed-one", MISS[len(g) - 1])],
              ("Тэгш тоонуудыг хасна. Үлдсэнээс " + ", ".join(f"${x} = {min(factorint(x))} {X_} {x//min(factorint(x))}$" for x in range(a + 1, b, 2) if not isprime(x)) + f" хасагдана. Анхны тоо нь {L(g)}.", "Leave out the even numbers. Of the rest, " + ", ".join(f"${x} = {min(factorint(x))} {X_} {x//min(factorint(x))}$" for x in range(a + 1, b, 2) if not isprime(x)) + f" drop out. The primes are {L(g)}."),
              ("Сондгой тоо бүрийг $3$, $5$, $7$ тоонд хувааж үзээрэй.", "Try dividing each odd number by $3$, $5$ and $7$."), [f"Eq(primepi({b}) - primepi({a}), {len(g)})"] + [f"Eq(divisor_count({x}), 2)" for x in g])
 
@@ -343,10 +347,11 @@ def _(m, ps, g):
 @C.kind("open", 2, [(16,), (22,), (30,)])
 def _(m):
     g = [(p, m - p) for p in range(2, m // 2 + 1) if isprime(p) and isprime(m - p)]
+    pair = ("Нэг хосыг орхисон байна.", "One pair was missed.")
     ex = lambda v: "$" + ",\\ ".join(f"{a} + {b}" for a, b in v) + "$"
     bad = next((a, m - a) for a in (9, 15, 1) if 0 < m - a and (not isprime(a) or not isprime(m - a)) and a <= m)
     return P(f"{W(m, 'acc')} хоёр анхны тооны нийлбэр болгон бичих бүх боломжийг олоорой.", f"Write ${m}$ as a sum of two primes in every possible way.", ex(g),
-             [(ex(g[:-1]), "missed-one"), (ex([(1, m - 1), *g]), "one-is-prime"), (ex([*g[:-1], (min(bad), max(bad))]), "not-prime", ("Нэг нэмэгдэхүүн нь анхны тоо биш.", "One of the numbers added is not prime.")), (ex(g[1:]) if len(g) > 2 else ex([*g, (2, m - 2)]), "missed-one" if len(g) > 2 else "not-prime")],
+             [(ex(g[:-1]), "missed-one", pair), (ex([(1, m - 1), *g]), "one-is-prime"), (ex([*g[:-1], (min(bad), max(bad))]), "not-prime", ("Нэг нэмэгдэхүүн нь анхны тоо биш.", "One of the numbers added is not prime.")), (ex(g[1:]), "missed-one", pair) if len(g) > 2 else (ex([*g, (2, m - 2)]), "not-prime")],
              (f"{W(m, 'abl')} бага анхны тоо бүрийг хасаж, үлдсэн нь анхны эсэхийг шалгана: {ex(g)}.", f"Subtract each smaller prime from ${m}$ and check whether the rest is prime: {ex(g)}."),
              ("$3$-аас эхэлж анхны тоонуудыг дараалан хасаж үзээрэй.", "Subtract the primes one after another, starting with $3$."), [f"Eq({a} + {b}, {m})" for a, b in g] + [f"Eq(divisor_count({x}), 2)" for p in g for x in p])
 
@@ -356,7 +361,7 @@ def _(m):
                          ("$3$ цифрээр төгссөн тоо бүр анхны", "Every number that ends in $3$ is prime", 33, "$3$, $13$, $23$ нь анхны, харин $33 = 3 \\cdot 11$.", "$3$, $13$ and $23$ are prime, but $33 = 3 \\cdot 11$.", (63, 23, 39), ["Eq(33, 3*11)", "Eq(divisor_count(23), 2)", "Eq(divisor_count(13), 2)"])])
 def _(mn, en, v, wm, we, wr, ck):
     return P(f"Номин «{mn}» гэв. Энэ буруу болохыг харуулах хамгийн бага тоог олоорой.", f"Nomin said: “{en}.” Find the smallest number that shows she is wrong.", n(v),
-             [(n(x), "condition-missed", ("Энэ нь хамгийн бага жишээ биш, эсвэл Номины хэлсэнд харшлахгүй.", "This is not the smallest example, or it does not contradict Nomin.")) for x in wr], (wm, we),
+             [(n(x), "condition-missed", ("Үүнээс бага тоо бий.", "There is a smaller one.") if x in (15, 63) else ("Энэ тоо Номины хэлсэнд харшлахгүй.", "This number does not contradict Nomin.")) for x in wr], (wm, we),
              ("Хэлсэн зүйлд таарахгүй тоог багаас нь эхэлж хайгаарай.", "Look for a number that breaks the claim, starting from the smallest."), ck)
 
 
@@ -372,7 +377,7 @@ def _(top, l, r, ll, lr, rl, rr, v):
     f = tree(top, l, r, ll, "?" if lr is None else lr, *([] if r == 7 else ["?" if rl is None else rl, "?" if rr is None else rr]))
     par, o = (l, ll) if lr is None else (r, rl or rr)
     return P("Мод хэлбэрийн задаргаанд доод хоёр тооны үржвэр нь дээд тоо болно. Асуултын тэмдгийн оронд ямар тоо байх вэ?", "In this factor tree each number is the product of the two below it. What number replaces the question mark?", n(v),
-             [(n(par), "stopped-early", ("Энэ нь дээд тоо нь.", "That is the number above.")), (n(par - o), "arith", ("Нийлбэр биш, үржвэр нь дээд тоо болно.", "The number above is a product, not a sum.")), (n(v + 1), "one-step-off"), (n(v + 3), "arith")],
+             [(n(par), "stopped-early", ("Энэ бол дээд тоо.", "That is the number above.")), (n(par - o), "arith", ("Нийлбэр биш, үржвэр нь дээд тоо болно.", "The number above is a product, not a sum.")), (n(v + 1), "one-step-off"), (n(v + 3), "arith")],
              (f"${par} {D_} {o} = {v}$.",) * 2, ("Дээд тоог мэдэгдэж байгаа үржигдэхүүнд нь хуваагаарай.", "Divide the number above by the factor you know."), [f"Eq({v}*{o}, {par})", f"Eq({l}*{r}, {top})"], fig=f)
 
 
@@ -398,7 +403,7 @@ def _(c, i):
     cell = lambda x, j: "$\\square$" if j == i else n(x)
     t = table([n(c[0]), n(ps[0])], [[cell(x, j), n(ps[j]) if j < len(ps) else " "] for j, x in enumerate(c) if j])
     return P(f"{W(c[0], 'acc')} анхны тоонд дараалан хувааж, хуваагчийг баруун талд нь бичив.{t}Хоосон нүдний тоог олоорой.", f"${c[0]}$ was divided by primes one after another, with each divisor on the right.{t}Find the missing number.", n(c[i]),
-             [(n(c[i - 1] - ps[i - 1]), "arith", ("Хасахгүй, хуваана.", "Divide, do not subtract.")), (n(c[i] + 2), "arith"), (n(ps[i]), "stopped-early", ("Энэ нь хуваагч нь.", "That is the divisor.")), (n(c[i + 1]), "one-step-off", ("Энэ нь дараагийн мөрийн тоо.", "That is the number in the next row."))],
+             [(n(c[i - 1] - ps[i - 1]), "arith", ("Хасахгүй, хуваана.", "Divide, do not subtract.")), (n(c[i] + 2), "arith"), (n(ps[i]), "stopped-early", ("Энэ бол хуваагч.", "That is the divisor.")), (n(c[i + 1]), "one-step-off", ("Энэ нь дараагийн мөрийн тоо.", "That is the number in the next row."))],
              (f"${c[i-1]} {D_} {ps[i-1]} = {c[i]}$. Задаргаа нь ${c[0]} = {pf(c[0])}$.", f"${c[i-1]} {D_} {ps[i-1]} = {c[i]}$. The factorisation is ${c[0]} = {pf(c[0])}$."),
              ("Дээд мөрийн тоог хажуугийнх нь хуваагчид хуваана.", "Divide the number in the row above by the divisor next to it."), [f"Eq({c[i-1]}/{ps[i-1]}, {c[i]})", f"Eq({'*'.join(map(str, ps))}, {c[0]})"])
 
@@ -416,8 +421,8 @@ def _(e, a, b, m):
 def _(m, k):
     v = m // k
     return P(f"$N = {pf(m)}$. $N$-ийг {W(k, 'dat')} хуваахад хэд гарах вэ?", f"$N = {pf(m)}$. What do you get when $N$ is divided by ${k}$?", n(v),
-             [(n(k), "stopped-early", ("Энэ нь хуваагч нь.", "That is the divisor.")), (n(v * 2), "wrong-power"), (n(v + 1), "arith"), (n(v * 3), "wrong-power")],
-             (f"${k} = {pf(k)}$. Эдгээр үржигдэхүүнийг задаргаанаас хасвал ${v}$ үлдэнэ.", f"${k} = {pf(k)}$. Taking these factors out of the product leaves ${v}$."),
+             [(n(k), "stopped-early", ("Энэ бол хуваагч.", "That is the divisor.")), (n(v * 2), "wrong-power"), (n(v + 1), "arith"), (n(v * 3), "wrong-power")],
+             (f"${k} = {pf(k)}$. Эдгээр үржигдэхүүнийг задаргаанаас авч хаявал ${v}$ үлдэнэ.", f"${k} = {pf(k)}$. Taking these factors out of the product leaves ${v}$."),
              (f"{W(k, 'acc')} мөн анхны үржигдэхүүнд задлаарай.", f"Break ${k}$ into primes too."), [f"Eq({pf(m).replace(X_, '*').replace('^', '**')}, {m})", f"Eq({m}/{k}, {v})"])
 
 
@@ -426,7 +431,8 @@ def _(m, v):
     w = f" {X_} ".join(map(str, v))
     q = [x for x in v if x > 1 and not isprime(x)]
     f = factorint(m)
-    return P(f"Сүхээ {W(m, 'acc')} анхны үржигдэхүүнд ${m} = {w}$ гэж задлав. Засаж бичээрэй.", f"Sukhee wrote ${m}$ as a product of primes: ${m} = {w}$. Correct it.", f"${pf(m)}$",
+    pw = any(e > 1 for e in f.values())
+    return P(f"Сүхээ {W(m, 'acc')} анхны үржигдэхүүнд ${m} = {w}$ гэж задлав. Засаж{', зэрэг ашиглан' if pw else ''} бичээрэй.", f"Sukhee wrote ${m}$ as a product of primes: ${m} = {w}$. Correct it{', using powers' if pw else ''}.", f"${pf(m)}$",
              [(f"${w}$", "composite-left"), (f"${f' {X_} '.join(map(str, f))}$" if any(e > 1 for e in f.values()) else f"$3 {X_} {m//3}$", "wrong-power" if any(e > 1 for e in f.values()) else "composite-left"), (f"$2 {X_} {m//2}$", "composite-left"), (f"${q[0]} {X_} {m//q[0]}$", "composite-left")],
              (f"${q[0]} = {pf(q[0])}$ анхны тоо биш" + f". Тиймээс ${m} = {pf(m)}$.", f"${q[0]} = {pf(q[0])}$ is not prime" + f", so ${m} = {pf(m)}$."),
              ("Үржигдэхүүн бүр анхны тоо мөн үү?", "Is every factor prime?"), [f"Eq({'*'.join(map(str, v))}, {m})", f"Eq({'*'.join(f'{p}**{e}' for p, e in f.items())}, {m})", f"divisor_count({q[0]}) > 2"])
@@ -435,7 +441,7 @@ def _(m, v):
 @D.kind("open", 3, [("Гурван өөр анхны хуваагчтай", "has three different prime factors", 30, (2, 3, 5), (12, 8, 42)), ("Дөрвөн анхны тооны үржвэр болдог (тоонууд давтагдаж болно)", "is a product of four primes (repeats are allowed)", 16, (2, 2, 2, 2), (210, 24, 8)), ("Хоёр өөр сондгой анхны хуваагчтай", "has two different odd prime factors", 15, (3, 5), (9, 6, 21))])
 def _(mn, en, v, ps, wr):
     return P(f"{mn} хамгийн бага тоог олоорой.", f"Find the smallest number that {en}.", n(v),
-             [(n(x), "condition-missed", ("Үүнээс бага тоо бий, эсвэл энэ тоо нөхцөлд тохирохгүй.", "There is a smaller one, or this number does not fit.")) for x in wr],
+             [(n(x), "condition-missed", ("Үүнээс бага тоо бий.", "There is a smaller one.") if x > v else ("Энэ тоо нөхцөлд тохирохгүй.", "This number does not fit the condition.")) for x in wr],
              (f"Хамгийн бага анхны тоонуудыг авна: ${f' {X_} '.join(map(str, ps))} = {v}$.", f"Take the smallest primes allowed: ${f' {X_} '.join(map(str, ps))} = {v}$."),
              ("Боломжтой хамгийн бага анхны тоонуудыг авч үржүүлээрэй.", "Multiply the smallest primes you can use."), [f"Eq({'*'.join(map(str, ps))}, {v})"] + [f"Eq(divisor_count({p}), 2)" for p in ps])
 
@@ -547,8 +553,8 @@ def _(a, b, k):
     ord_m = {3: "гурав дахь", 4: "дөрөв дэх"}[k]
     ord_e = {3: "third", 4: "fourth"}[k]
     return P(f"Эхний мөрөнд {W(a, 'gen')}, хоёр дахь мөрөнд {W(b, 'gen')} хуваагдагчдыг бичив.{t}Хоёр мөрөнд хоёуланд нь гарах {ord_m} тоог олоорой.", f"The first row lists the multiples of ${a}$ and the second row those of ${b}$.{t}Find the {ord_e} number that appears in both rows.", n(k * m),
-             [(n(m), "stopped-early", ("Энэ нь эхний ерөнхий хуваагдагч.", "That is the first common multiple.")), (n((k - 1) * m), "one-step-off"), (n(k * a), "not-common"), (n(k * a * b), "multiplied")],
-             (f"Эхний ерөнхий хуваагдагч нь ${m}$. Дараагийнх нь ${m}$ нэмэгдсээр гарна: ${k} {X_} {m} = {k*m}$.", f"The first common multiple is ${m}$. The next ones go up by ${m}$: ${k} {X_} {m} = {k*m}$."),
+             [(n(m), "stopped-early", ("Энэ нь эхний ерөнхий хуваагдагч.", "That is the first common multiple.")), (n((k - 1) * m), "one-step-off", (f"Энэ нь {'хоёр' if k == 3 else 'гурав'} дахь ерөнхий хуваагдагч.", f"That is the {'second' if k == 3 else 'third'} common multiple.")), (n(k * a), "not-common"), (n(k * a * b), "multiplied", ("Эхний ерөнхий хуваагдагч нь тоонуудын үржвэр биш, түүнээс бага.", "The first common multiple is not the product of the numbers, it is smaller."))],
+             (f"Эхний ерөнхий хуваагдагч нь ${m}$. Дараагийнх нь {W(m, 'ins')} нэмэгдсээр гарна: ${k} {X_} {m} = {k*m}$.", f"The first common multiple is ${m}$. The next ones go up by ${m}$: ${k} {X_} {m} = {k*m}$."),
              ("Эхний ерөнхий тоо нь хэд вэ? Дараагийнх нь хэдээр нэмэгдэх вэ?", "What is the first shared number? How much is added to get the next?"), lck(a, b) + [f"Eq({k}*{m}, {k*m})"])
 
 
@@ -567,7 +573,7 @@ def _(a, b, lo, hi):
 def _(a, m, v):
     assert v == min(x for x in range(1, m + 1) if lcm(a, x) == m)
     return P(f"$n$ ба ${a}$ тооны ХБЕХ нь ${m}$. $n$ хамгийн багадаа хэд байх вэ?", f"The LCM of $n$ and ${a}$ is ${m}$. What is the smallest possible $n$?", n(v),
-             [(n(m), "condition-missed", (f"ХБЕХ нь ${m}$ боловч үүнээс бага $n$ бий.", f"The LCM is ${m}$, but there is a smaller $n$.")), (n(v - 1), "condition-missed"), (n(2 * v), "condition-missed"), (n(m - a), "arith")],
+             [(n(m), "condition-missed", (f"ХБЕХ нь ${m}$ боловч үүнээс бага $n$ бий.", f"The LCM is ${m}$, but there is a smaller $n$.")), (n(v - 1), "condition-missed"), ((n(2 * v), "condition-missed", (f"ХБЕХ нь ${m}$ боловч үүнээс бага $n$ бий.", f"The LCM is ${m}$, but there is a smaller $n$.")) if lcm(a, 2 * v) == m else (n(2 * v), "condition-missed")), (n(m - a), "arith")],
              (f"${m} = {pf(m)}$, ${a} = {pf(a)}$. {W(a, 'dat')} дутуу байгаа хэсэг нь ${pf(v)}$, иймд $n = {v}$.", f"${m} = {pf(m)}$ and ${a} = {pf(a)}$. What ${a}$ is missing is ${pf(v)}$, so $n = {v}$."),
              (f"{W(m, 'gen')} хуваагчдыг багаас нь эхэлж шалгаарай.", f"Test the factors of ${m}$, starting from the smallest."), [f"Eq(ilcm({v}, {a}), {m})"] + [f"Ne(ilcm({x}, {a}), {m})" for x in range(1, v)])
 
@@ -580,7 +586,7 @@ def _(p, a, q, b):
     s = Fr(p, a) + Fr(q, b)
     assert s.denominator == m
     return P(f"Хамгийн бага ерөнхий хуваарь ашиглан бодоорой: ${F(p, a)} + {F(q, b)}$.", f"Use the least common denominator to work out ${F(p, a)} + {F(q, b)}$.", f"${F(x+y, m)}$",
-             [(f"${F(p+q, a+b)}$", "added", ("Хүртвэр, хуваарийг тус тусад нь нэмж болохгүй.", "Tops and bottoms are not added separately.")), (f"${F(p+q, m)}$", "stopped-early", ("Хүртвэрүүдийг нэмэгдүүлэгчээр үржүүлээгүй байна.", "The tops were not multiplied.")), (f"${F(x+y+1, m)}$", "arith")],
+             [(f"${F(p+q, a+b)}$", "added", ("Хүртвэр, хуваарийг тус тусад нь нэмж болохгүй.", "Tops and bottoms are not added separately.")), (f"${F(p+q, m)}$", "stopped-early", ("Хүртвэрийг хуваарьтай нь ижил тоогоор үржүүлээгүй байна.", "The tops were not multiplied by the same numbers as the bottoms.")), (f"${F(x+y+1, m)}$", "arith")],
              (f"ХБЕХ нь ${m}$: ${F(x, m)} + {F(y, m)} = {F(x+y, m)}$.", f"The LCM is ${m}$: ${F(x, m)} + {F(y, m)} = {F(x+y, m)}$."), (f"${a}$ ба ${b}$ тооны ХБЕХ хэд вэ?", f"What is the LCM of ${a}$ and ${b}$?"), lck(a, b) + [f"Eq(Rational({p},{a}) + Rational({q},{b}), Rational({x+y},{m}))"])
 
 
@@ -600,9 +606,9 @@ G = Part("G", 2, ("Өгүүлбэртэй бодлого", "Word problems"),
          ("Хариу нь өгсөн тоонуудаас бага байх уу, их байх уу гэж эхлээд бодоорой.", "Ask first whether the answer should be smaller or larger than the given numbers."))
 
 
-@G.kind("stripped-drill", 1, [("$48$ алим, $36$ жүржийг үлдээлгүй, ижил бүрэлдэхүүнтэй аль болох олон уутанд хийнэ. Уутны тоог олно.", "$48$ apples and $36$ oranges are packed into as many identical bags as possible with nothing left over. We want the number of bags.", 1, 48, 36, "Уутны тоо $48$ ба $36$ хоёулангийн хуваагч байна", "The number of bags must be a factor of both $48$ and $36$"),
-                               ("Нэг гэрэл $6$ секунд, нөгөө нь $10$ секунд тутамд анивчина. Одоо зэрэг анивчив. Дараагийн удаа хэдэн секундийн дараа зэрэг анивчихыг олно.", "One light flashes every $6$ seconds and another every $10$ seconds. They have just flashed together. We want the time until they next do so.", 0, 6, 10, "Хугацаа $6$ ба $10$ хоёулангийн хуваагдагч байна", "The time must be a multiple of both $6$ and $10$"),
-                               ("$90$ см ба $60$ см урттай хоёр туузыг үлдэгдэлгүй, ижил урттай хэсгүүдэд хайчилна. Хэсгийн хамгийн их уртыг олно.", "Two ribbons, $90$ cm and $60$ cm long, are cut into pieces of the same length with nothing left over. We want the longest possible piece.", 1, 90, 60, "Хэсгийн урт $90$ ба $60$ хоёулангийн хуваагч байна", "The length must be a factor of both $90$ and $60$")])
+@G.kind("stripped-drill", 1, [("$48$ алим, $36$ жүржийг үлдээлгүй, ижил бүрэлдэхүүнтэй аль болох олон уутанд хийнэ. Уутны тоог олно.", "$48$ apples and $36$ oranges are packed into as many identical bags as possible with nothing left over. We want the number of bags.", 1, 48, 36, "Уутны тоо $48$ ба $36$ тооны ерөнхий хуваагч байна", "The number of bags must be a factor of both $48$ and $36$"),
+                               ("Нэг гэрэл $6$ секунд, нөгөө нь $10$ секунд тутамд анивчина. Одоо зэрэг анивчив. Дараагийн удаа хэдэн секундийн дараа зэрэг анивчихыг олно.", "One light flashes every $6$ seconds and another every $10$ seconds. They have just flashed together. We want the time until they next do so.", 0, 6, 10, "Хугацаа $6$ ба $10$ тооны ерөнхий хуваагдагч байна", "The time must be a multiple of both $6$ and $10$"),
+                               ("$90$ см ба $60$ см урттай хоёр туузыг үлдэгдэлгүй, ижил урттай хэсгүүдэд хайчилна. Хэсгийн хамгийн их уртыг олно.", "Two ribbons, $90$ cm and $60$ cm long, are cut into pieces of the same length with nothing left over. We want the longest possible piece.", 1, 90, 60, "Хэсгийн урт $90$ ба $60$ тооны ерөнхий хуваагч байна", "The length must be a factor of both $90$ and $60$")])
 def _(mn, en, isg, a, b, wm, we):
     r, o = (GCF, LCM) if isg else (LCM, GCF)
     return P(f"{mn} ХИЕХ, ХБЕХ хоёрын аль нь хэрэгтэй вэ? Бодох шаардлагагүй.", f"{en} Is the GCF or the LCM needed? Do not work it out.", r,
@@ -634,7 +640,7 @@ def _(w, h):
     g = gcd(w, h)
     v = (w // g) * (h // g)
     s = max(d for d in divisors(g) if d < g)
-    return P("Дөрвөлжин шугамтай цаасан дээр тэгш өнцөгт зурав. Нэг нүд нь $1$ см. Түүнийг үлдэгдэлгүй, хамгийн том ижил квадратуудад хуваавал хэдэн квадрат гарах вэ?", "A rectangle is drawn on squared paper. One square is $1$ cm wide. It is cut into the largest possible equal squares with nothing left over. How many squares are there?", n(v),
+    return P("Дөрвөлжин шугамтай цаасан дээр тэгш өнцөгт зурав. Нэг нүдний тал $1$ см. Түүнийг үлдэгдэлгүй, хамгийн том ижил квадратуудад хуваавал хэдэн квадрат гарах вэ?", "A rectangle is drawn on squared paper. One square is $1$ cm wide. It is cut into the largest possible equal squares with nothing left over. How many squares are there?", n(v),
              [(n((w // s) * (h // s)), "not-greatest", ("Үүнээс том квадратаар хувааж болно.", "Larger squares are possible.")), (n(g), "stopped-early", ("Энэ нь квадратын тал.", "That is the side of a square.")), (n(w // g + h // g), "added", ("Мөр, баганын тоог үржүүлнэ.", "Multiply the rows by the columns.")), (n(v + 1), "one-step-off")],
              (f"Талууд ${w}$ ба ${h}$ см, ХИЕХ нь ${g}$. ${w} {D_} {g} = {w//g}$, ${h} {D_} {g} = {h//g}$, ${w//g} {X_} {h//g} = {v}$.", f"The sides are ${w}$ and ${h}$ cm and the GCF is ${g}$. ${w} {D_} {g} = {w//g}$, ${h} {D_} {g} = {h//g}$ and ${w//g} {X_} {h//g} = {v}$."),
              ("Квадратын тал хоёр талын уртыг хоёуланг нь хуваах ёстой.", "The side of a square must divide both lengths."), gck(w, h) + [f"Eq({w}*{h}/{g}**2, {v})"], fig=paper(w, h))
@@ -665,7 +671,7 @@ def _(a, b):
 COL = [("Улаан", "Red"), ("Шар", "Yellow"), ("Ногоон", "Green")]
 
 
-@G.kind("figure", 3, [(36, 48, 60), (24, 40, 56), (30, 45, 75)])
+@G.kind("figure", 3, [(36, 48, 84), (24, 40, 56), (30, 45, 75)])
 def _(*v):
     g = gcd(gcd(v[0], v[1]), v[2])
     k = [x // g for x in v]
@@ -717,9 +723,12 @@ def _(k, m, lo, hi, v):
     ex = (" Уг тоо тэгш.", " It is even.") if ev else ("", "")
     oth = [x for x in range(lo + 1, hi) if x % k == 0 and x != v]
     od = [x for x in divisors(m) if x % k and lo < x < hi]
+    fit = [x for x in sorted([*oth, v]) if m % x == 0]
+    end = (f"${m}$ нь эдгээрээс ${fit[0]}$ ба ${fit[-1]}$ тоонд хуваагдана. Тэгш нь ${v}$.", f"Of these, ${fit[0]}$ and ${fit[-1]}$ are factors of ${m}$. The even one is ${v}$.") if ev else (f"${m} {D_} {v} = {m//v}$ тул тохирох тоо нь ${v}$.", f"Since ${m} {D_} {v} = {m//v}$, the number is ${v}$.")
+    assert len(fit) == (2 if ev else 1)
     return P(f"Нэг тоо {W(k, 'dat')} хуваагдана. ${m}$ нь тэр тоонд хуваагдана. Тоо ${lo}$ ба ${hi}$ хоёрын хооронд.{ex[0]} Тэр тоог олоорой.", f"A number is a multiple of ${k}$ and a factor of ${m}$. It is between ${lo}$ and ${hi}$.{ex[1]} Find it.", n(v),
-             [(n(oth[0]), "condition-missed", (f"${m}$ энэ тоонд хуваагдахгүй." if m % oth[0] else "Энэ тоо сондгой.", f"This is not a factor of ${m}$." if m % oth[0] else "This number is odd.")), (n(oth[-1]), "condition-missed"), (n(od[0]) if od else n(k), "condition-missed", (f"Энэ тоо {W(k, 'dat')} хуваагдахгүй.", f"This is not a multiple of ${k}$.")), (n(k), "condition-missed", (f"Энэ тоо ${lo}$ ба ${hi}$ хоёрын хооронд оршихгүй.", f"This is not between ${lo}$ and ${hi}$."))],
-             (f"{W(k, 'gen')} хуваагдагчид: {L(sorted([*oth, v]))}. ${m} {D_} {v} = {m//v}$ тул тохирох тоо нь ${v}$.", f"The multiples of ${k}$: {L(sorted([*oth, v]))}. Since ${m} {D_} {v} = {m//v}$, the number is ${v}$."),
+             [(n(oth[0]), "condition-missed", (f"${m}$ энэ тоонд хуваагдахгүй." if m % oth[0] else "Энэ тоо сондгой.", f"This is not a factor of ${m}$." if m % oth[0] else "This number is odd.")), (n(oth[-1]), "condition-missed"), (n(od[0]) if od else None, "condition-missed", (f"Энэ тоо {W(k, 'dat')} хуваагдахгүй.", f"This is not a multiple of ${k}$.")), (n(k), "condition-missed", (f"Энэ тоо ${lo}$ ба ${hi}$ хоёрын хооронд оршихгүй.", f"This is not between ${lo}$ and ${hi}$."))],
+             (f"{W(k, 'gen')} хуваагдагчид: {L(sorted([*oth, v]))}. {end[0]}", f"The multiples of ${k}$: {L(sorted([*oth, v]))}. {end[1]}"),
              (f"Энэ завсар дахь {W(k, 'gen')} хуваагдагчдыг бичээрэй.", f"List the multiples of ${k}$ in this range."), [f"Eq({v} % {k}, 0)", f"Eq({m} % {v}, 0)", f"{lo} < {v}", f"{v} < {hi}"] + ([f"Eq({v} % 2, 0)"] if ev else []))
 
 
@@ -736,8 +745,11 @@ def _(a, b):
                         ("$b$ тоо $a$ тоонд үлдэгдэлгүй хуваагдана.", "$a$ is a factor of $b$.", LCM, "b", ("a", "ab", "1"), "$b$ нь $a$-д ч, өөртөө ч хуваагдана. Үүнээс бага тоо $b$-д хуваагдахгүй. Жишээ нь $6$ ба $18$ тооны ХБЕХ нь $18$.", "$b$ is a multiple of both $a$ and itself, and no smaller number is a multiple of $b$. For example, the LCM of $6$ and $18$ is $18$.", ["Eq(ilcm(6, 18), 18)", "Eq(ilcm(5, 35), 35)"]),
                         ("$a$ ба $b$ нь хоёр өөр анхны тоо.", "$a$ and $b$ are two different primes.", LCM, "ab", ("1", "a", "b"), "Ерөнхий хуваагч нь зөвхөн $1$ тул ХБЕХ нь үржвэр $ab$. Жишээ нь $3$ ба $7$ тооны ХБЕХ нь $21$.", "Their only common factor is $1$, so the LCM is the product $ab$. For example, the LCM of $3$ and $7$ is $21$.", ["Eq(ilcm(3, 7), 3*7)", "Eq(ilcm(5, 11), 5*11)"])])
 def _(mn, en, w, v, wr, wm, we, ck):
+    both = ("Энэ тоо хоёуланд нь хуваагдахгүй.", "This is not a multiple of both numbers.")
+    fb = {("a", "1"): ("$a$ нь ерөнхий хуваагч бөгөөд $1$-ээс их байж болно.", "$a$ is a common factor and it can be greater than $1$."),
+          ("b", "1"): ("ХБЕХ нь $b$-д хуваагдах ёстой.", "The LCM has to be a multiple of $b$."), ("ab", "a"): both, ("ab", "b"): both}
     return P(f"{mn} $a$ ба $b$ тооны {w[0]}-ийг үсгээр илэрхийлж бичээрэй.", f"{en} Write {w[1]} of $a$ and $b$ using letters.", n(v),
-             [(n(x), "gcf-lcm-swap" if x in ("1", "a", "b") else "multiplied") for x in wr], (wm, we), ("Нөхцөлд тохирох хоёр тоо авч үзээрэй.", "Try two numbers that fit."), ck)
+             [(n(x), "condition-missed", fb[v, x]) if (v, x) in fb else (n(x), "multiplied" if x == "ab" else "gcf-lcm-swap") for x in wr], (wm, we), ("Нөхцөлд тохирох хоёр тоо авч үзээрэй.", "Try two numbers that fit."), ck)
 
 
 @H.kind("reverse", 3, [(12, 4, 60), (18, 6, 36), (15, 5, 75)])

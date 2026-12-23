@@ -158,7 +158,7 @@ def _(v, a):
     e = 5 - max(abs(k), 0)
     path = [(h + e, k + e), (h, k), (h + e, k - e)]
     return P(f"Энэ график функцийг дүрслэхгүй. Үүнийг харуулахын тулд $x = {a}$ үеийн $y$-ийн бүх утгыг бичээрэй.", f"This is not the graph of a function. To show it, write every value of $y$ at $x = {a}$.", (f"${k-d}$ ба ${k+d}$", f"${k-d}$ and ${k+d}$"),
-             [(f"${k+d}$", "partial-answer", ("График $x$-ийн энэ утган дээр хоёр цэгтэй.", "The graph has two points at this $x$.")), ((f"${h-d}$ ба ${h+d}$", f"${h-d}$ and ${h+d}$"), "swap-io"), (f"${k}$", "misread", ("Энэ нь хурц буланд харгалзах $y$.", "That is the $y$ of the corner.")), ((f"${k-d-1}$ ба ${k+d+1}$", f"${k-d-1}$ and ${k+d+1}$"), "misread")],
+             [(f"${k+d}$", "partial-answer", ("График $x$-ийн энэ утган дээр хоёр цэгтэй.", "The graph has two points at this $x$.")), ((f"${h-d}$ ба ${h+d}$", f"${h-d}$ and ${h+d}$"), "misread"), (f"${k}$", "misread", ("Энэ нь графикийн хугарлын цэгийн $y$.", "That is the $y$ of the corner.")), ((f"${k-d-1}$ ба ${k+d+1}$", f"${k-d-1}$ and ${k+d+1}$"), "misread")],
              (f"$x = {a}$ босоо шулуун графикийг ${pt(a, k-d)}$ ба ${pt(a, k+d)}$ цэгт огтолно. Нэг оролтод хоёр гаралт харгалзаж байна.", f"The vertical line $x = {a}$ meets the graph at ${pt(a, k-d)}$ and ${pt(a, k+d)}$. One input has two outputs."),
              (f"$x = {a}$ гэсэн босоо шулууныг төсөөлөөрэй.", f"Imagine the vertical line $x = {a}$."), [on([(h, k), (h + e, k + e)], a, k + d), on([(h, k), (h + e, k - e)], a, k - d)], fig=plane(paths=[path]))
 
@@ -171,8 +171,9 @@ def _(s, r):
     x = s[L.index(a)][0]
     y1, y2 = s[L.index(a)][1], s[L.index(b)][1]
     pr = lambda p, q: (f"${p}$ эсвэл ${q}$", f"${p}$ or ${q}$")
+    dx = ("Энэ хоёр цэгийн $x$ өөр. $x$ нь ижил хоёр цэгийг хайгаарай.", "These two points have different $x$. Look for two points with the same $x$.")
     return P("Цэгүүд функц үүсгэхгүй байна. Аль нэг цэгийг хасвал функц болох вэ? Боломжит хоёр хариуг бичээрэй.", "The points do not form a function. Which one point could be removed to make it a function? Write both possible answers.", pr(a, b),
-             [(pr(o[0], o[1]), "misread"), (pr(a, o[2]), "output-repeat"), (pr(b, o[0]), "output-repeat")],
+             [(pr(o[0], o[1]), "misread"), (pr(a, o[2]), "output-repeat", dx), (pr(b, o[0]), "output-repeat", dx)],
              (f"${a}$ ба ${b}$ цэгийн $x$ ижил, $x = {x}$. Аль нэгийг нь хасахад оролт бүрд нэг гаралт үлдэнэ.", f"${a}$ and ${b}$ have the same $x$, $x = {x}$. Removing either leaves one output for each input."),
              ("Нэг босоо шулуун дээр байгаа хоёр цэгийг хайгаарай.", "Look for two points on one vertical line."), [f"Ne({y1}, {y2})", f"Eq({s[L.index(a)][0]} - ({s[L.index(b)][0]}), 0)"],
              fig=plane(points=[(*p, L[i]) for i, p in enumerate(s)]))
@@ -180,8 +181,9 @@ def _(s, r):
 
 @A.kind("explain", 2, [("y^2 = x", 9, 3, "{y}**2 - 9"), ("|y| = x", 4, 4, "Abs({y}) - 4"), ("y^2 = x + 1", 24, 5, "{y}**2 - 25")])
 def _(e, x, y, c):
+    sq = WHY["swap-io"] if x == y * y else (f"Энд квадрат зэрэг байхгүй. $|y| = {x}$ байх $y$-ийг олно.", f"Nothing is squared here. Find the $y$ with $|y| = {x}$.") if x == y else (f"Квадрат зэрэгт дэвшүүлэх биш, квадрат нь ${y*y}$ байх $y$-ийг олно.", f"Do not square. Find the $y$ whose square is ${y*y}$.")
     return P(f"${e}$ тэгшитгэлд $y$ нь $x$-ийн функц болохгүй. Үүнийг харуулахын тулд $x = {x}$ үеийн $y$-ийн бүх утгыг бичээрэй.", f"In the equation ${e}$, $y$ is not a function of $x$. To show this, write every value of $y$ when $x = {x}$.", f"$y = {y},\\ y = {-y}$",
-             [(f"$y = {y}$", "partial-answer", ("Сөрөг утга ч тохирно.", "A negative value works too.")), (f"$y = {x*x},\\ y = {-x*x}$", "swap-io"), (f"$y = {y+1},\\ y = {-y-1}$", "arith"), (f"$y = {-y}$", "partial-answer", ("Эерэг утга ч тохирно.", "A positive value works too."))],
+             [(f"$y = {y}$", "partial-answer", ("Сөрөг утга ч тохирно.", "A negative value works too.")), (f"$y = {x*x},\\ y = {-x*x}$", "swap-io", sq), (f"$y = {y+1},\\ y = {-y-1}$", "arith"), (f"$y = {-y}$", "partial-answer", ("Эерэг утга ч тохирно.", "A positive value works too."))],
              (f"$y = {y}$ ба $y = {-y}$ хоёулаа тэгшитгэлийг хангана. Нэг оролтод хоёр гаралт харгалзаж байна.", f"Both $y = {y}$ and $y = {-y}$ satisfy the equation. One input has two outputs."),
              ("Эерэг, сөрөг хоёр утгыг хоёуланг нь шалгаарай.", "Test a positive and a negative value."), [f"Eq({c.format(y=y)}, 0)", f"Eq({c.format(y=f'(-{y})')}, 0)"])
 
@@ -189,9 +191,10 @@ def _(e, x, y, c):
 @A.kind("reverse", 3, [(3, 1, 4, 2, 5), (5, -2, 3, -1, 7), (2, 9, -6, 4, 6)])
 def _(p, q, a, x, z):
     k = p * a + q - a
+    last = f"$a = {a}$" if p == 2 else f"${lin(p - 1, 0, 'a')} = {k - q}$, $a = {a}$"
     return P(f"$({x},\\ {lin(p, q, 'a')})$, $({z},\\ 1)$, $({x},\\ {lin(1, k, 'a')})$ хосууд функц үүсгэнэ. $a$-г олоорой.", f"The pairs $({x},\\ {lin(p, q, 'a')})$, $({z},\\ 1)$, $({x},\\ {lin(1, k, 'a')})$ form a function. Find $a$.", f"$a = {a}$",
              [(f"$a = {rat(Q(k + q, p - 1))}$", "sign-lost"), (f"$a = {rat(Q(k - q, p + 1))}$", "sign-lost"), (f"$a = {rat(Q(1 - q, p))}$", "misread", (f"${z}$ өөр оролт тул түүний гаралттай тэнцэх албагүй.", f"${z}$ is a different input, so its output does not have to match.")), (f"$a = {k - q}$", "partial-answer", ("Коэффициентод хуваах үлджээ.", "It still has to be divided by the coefficient."))],
-             (f"${x}$ гэсэн оролт хоёр удаа орсон тул гаралтууд нь тэнцүү байна: ${lin(p, q, 'a')} = {lin(1, k, 'a')}$, ${lin(p - 1, 0, 'a')} = {k - q}$, $a = {a}$.", f"The input ${x}$ appears twice, so its outputs must be equal: ${lin(p, q, 'a')} = {lin(1, k, 'a')}$, ${lin(p - 1, 0, 'a')} = {k - q}$, $a = {a}$."),
+             (f"${x}$ гэсэн оролт хоёр удаа орсон тул гаралтууд нь тэнцүү байна: ${lin(p, q, 'a')} = {lin(1, k, 'a')}$, {last}.", f"The input ${x}$ appears twice, so its outputs must be equal: ${lin(p, q, 'a')} = {lin(1, k, 'a')}$, {last}."),
              ("Давтагдсан оролтын хоёр гаралт ямар байх ёстой вэ?", "What must be true of the two outputs of the repeated input?"), [f"Eq({p}*({a}) + ({q}), ({a}) + ({k}))"])
 
 
@@ -211,16 +214,19 @@ def _(s, c, v, _z):
              (f"${s}$ цагаас хойш хэдэн цаг өнгөрсөн бэ?", f"How many hours have passed since ${s}$ o'clock?"), [f"Eq({c} - {s}, {t})"])
 
 
-RULE = [("Оролтоос $3$-ыг хасаад, гарсан тоог квадрат зэрэгт дэвшүүлнэ.", "Subtract $3$ from the input, then square the result.", "(x - 3)^2", ["x^2 - 3", "x^2 - 9", "(3 - x)^2 - 3"], "(9 - 3)**2 - 36", "$9$-ийг оруулбал $36$ гарна", "The input $9$ gives $36$"),
-        ("Оролтыг квадрат зэрэгт дэвшүүлээд, гарсан тоонд $5$-ыг нэмнэ.", "Square the input, then add $5$ to the result.", "x^2 + 5", ["(x + 5)^2", "2x + 5", "x^2 + 25"], "2**2 + 5 - 9", "$2$-ыг оруулбал $9$ гарна", "The input $2$ gives $9$"),
-        ("Оролтод $4$-ийг нэмээд, гарсан тоог $2$-т хуваана.", "Add $4$ to the input, then divide the result by $2$.", "\\frac{x + 4}{2}", ["\\frac{x}{2} + 4", "x + 2", "2(x + 4)"], "Rational(6 + 4, 2) - 5", "$6$-г оруулбал $5$ гарна", "The input $6$ gives $5$")]
+RULE = [("Оролтоос $3$-ыг хасаад, гарсан тоог квадрат зэрэгт дэвшүүлнэ.", "Subtract $3$ from the input, then square the result.", "(x - 3)^2", ["x^2 - 3", "x^2 - 9", "(3 - x)^2 - 3"], "(9 - 3)**2 - 36", "$9$-ийг оруулбал $36$ гарна", "The input $9$ gives $36$",
+         [None, ("Ялгаврын квадрат нь квадратуудын ялгавартай тэнцүү биш.", "The square of a difference is not the difference of the squares."), ("$3$-ыг хоёр удаа хассан байна.", "The $3$ was subtracted twice.")]),
+        ("Оролтыг квадрат зэрэгт дэвшүүлээд, гарсан тоонд $5$-ыг нэмнэ.", "Square the input, then add $5$ to the result.", "x^2 + 5", ["(x + 5)^2", "2x + 5", "x^2 + 25"], "2**2 + 5 - 9", "$2$-ыг оруулбал $9$ гарна", "The input $2$ gives $9$",
+         [None, ("Квадрат зэрэг нь хоёр дахин авахтай адил биш.", "Squaring is not doubling."), ("Зөвхөн оролтыг квадрат зэрэгт дэвшүүлнэ, $5$-ыг биш.", "Only the input is squared, not the $5$.")]),
+        ("Оролтод $4$-ийг нэмээд, гарсан тоог $2$-т хуваана.", "Add $4$ to the input, then divide the result by $2$.", "\\frac{x + 4}{2}", ["\\frac{x}{2} + 4", "x + 2", "2(x + 4)"], "Rational(6 + 4, 2) - 5", "$6$-г оруулбал $5$ гарна", "The input $6$ gives $5$",
+         [None, ("$x$-ийг ч $2$-т хуваана.", "The $x$ is divided by $2$ too."), ("Хуваахын оронд үржүүлжээ.", "Multiplied instead of dividing.")])]
 
 
 @B.kind("open", 1, [0, 1, 2])
 def _(i):
-    m, e, r, w, c, a, b = RULE[i]
+    m, e, r, w, c, a, b, fb = RULE[i]
     return P(f"$f$ функц ингэж ажиллана: {m[0].lower() + m[1:]} $f(x)$-ийн томьёог бичээрэй.", f"The function $f$ works like this: {e[0].lower() + e[1:]} Write a rule for $f(x)$.", f"$f(x) = {r}$",
-             [(f"$f(x) = {w[0]}$", "order"), (f"$f(x) = {w[1]}$", "order" if i != 1 else "sign-square", ("Квадрат зэрэг нь хоёр дахин авахтай адил биш.", "Squaring is not doubling.") if i == 1 else WHY["order"]), (f"$f(x) = {w[2]}$", "order")],
+             [(f"$f(x) = {t}$", "order", z or WHY["order"]) for t, z in zip(w, fb)],
              (f"Эхлээд хийх үйлдлийг $x$ дээр шууд бичнэ: $f(x) = {r}$. {a}.", f"Write the first step directly on $x$: $f(x) = {r}$. {b}."),
              ("Аль үйлдлийг түрүүлж хийх вэ? Хаалт хэрэгтэй юу?", "Which step comes first? Is a bracket needed?"), [f"Eq({c}, 0)"])
 
@@ -230,7 +236,7 @@ def _(a, b, c, x):
     v = a * x * x + b * x + c
     k = "" if a == 1 else "-" if a == -1 else f"{a} \\cdot "
     return P(f"$g(x) = {qd(a, b, c)}$ бол $g({x})$ утгыг олоорой.", f"If $g(x) = {qd(a, b, c)}$, find $g({x})$.", f"${v}$",
-             [(f"${-a*x*x + b*x + c}$", "sign-square"), (f"${a*x*x - b*x + c}$", "sign-lost"), (f"${a*x*x + b*x}$", "forgot-constant"), (f"${2*a*x + b*x + c}$", "arith", ("Квадрат зэрэгт дэвшүүлэхийн оронд хоёроор үржүүлжээ.", "Doubled instead of squaring."))],
+             [(f"${-a*x*x + b*x + c}$", "sign-square", WHY["sign-square"] if a > 0 else (f"$({x})^2 = {x*x}$, гэхдээ өмнөх хасах тэмдэг хэвээр үлдэнэ: $-({x})^2 = {-x*x}$.", f"$({x})^2 = {x*x}$, but the minus sign in front stays: $-({x})^2 = {-x*x}$.")), (f"${a*x*x - b*x + c}$", "sign-lost"), (f"${a*x*x + b*x}$", "forgot-constant"), (f"${2*a*x + b*x + c}$", "arith", ("Квадрат зэрэгт дэвшүүлэхийн оронд хоёроор үржүүлжээ.", "Doubled instead of squaring."))],
              (f"$g({x}) = {k}({x})^2 {sg(b)} \\cdot ({x}) {sg(c)} = {v}$.",) * 2, ("Сөрөг тоог хаалттай орлуулаарай.", "Substitute the negative number in brackets."), [f"Eq(({a})*({x})**2 + ({b})*({x}) + ({c}), {v})"])
 
 
@@ -245,14 +251,14 @@ def _(a, b, n):
              ("Нэгд нь оролт, нөгөөд нь гаралт хоёр дахин авагдсан.", "In one the input is doubled, in the other the output."), [f"Eq(({a}*{2*n}**2 + ({b})*{2*n}) - 2*({a}*{n}**2 + ({b})*{n}), {d})"])
 
 
-@B.kind("figure", 2, [((3, 5, 1, 2, 4), (4, 1, 5, 3, 2), 2), ((2, 4, 5, 1, 3), (5, 3, 4, 2, 1), 1), ((5, 1, 4, 3, 2), (2, 5, 1, 4, 3), 4)])
+@B.kind("figure", 2, [((3, 5, 1, 2, 4), (4, 1, 5, 3, 2), 2), ((2, 4, 5, 1, 3), (5, 3, 4, 2, 1), 2), ((5, 1, 4, 3, 2), (2, 5, 1, 4, 3), 5)])
 def _(f, g, x):
     a = g[x - 1]
     v = f[a - 1]
     t = table(["$x$", *[f"${i}$" for i in range(1, 6)]], [["$f(x)$", *[f"${i}$" for i in f]], ["$g(x)$", *[f"${i}$" for i in g]]])
     z = g[f[x - 1] - 1]
     return P(f"Хүснэгтийг ашиглан $f(g({x}))$ утгыг олоорой.{t}", f"Use the table to find $f(g({x}))$.{t}", f"${v}$",
-             [(f"${z}$", "order", ("Дотор талын $g$-г түрүүлж олно.", "Find the inside one, $g$, first.")), (f"${a}$", "partial-answer", (f"Энэ нь $g({x})$. Үүнийг $f$-д оруулах үлджээ.", f"That is $g({x})$. It still has to go into $f$.")), (f"${f[x-1]*a}$", "product"), (f"${f[x-1]}$", "partial-answer"), (f"${v+1}$", "misread", ("Хүснэгтийн баганыг дахин хараарай.", "Look at the column again."))],
+             [(f"${z}$", "order", ("Дотор талын $g$-г түрүүлж олно.", "Find the inside one, $g$, first.")), (f"${a}$", "partial-answer", (f"Энэ нь $g({x})$. Үүнийг $f$-д оруулах үлджээ.", f"That is $g({x})$. It still has to go into $f$.")), (f"${f[x-1]*a}$", "product"), (f"${f[x-1]}$", "partial-answer", (f"Энэ нь $f({x})$. Эхлээд $g({x})$-ийг олж, түүнийг $f$-д оруулна.", f"That is $f({x})$. Find $g({x})$ first and put it into $f$.")), (f"${v+1}$", "misread", ("Хүснэгтийн баганыг дахин хараарай.", "Look at the column again."))],
              (f"$g({x}) = {a}$, дараа нь $f({a}) = {v}$.", f"$g({x}) = {a}$, then $f({a}) = {v}$."), (f"$g({x})$-ийн гаралт нь $f$-ийн оролт болно.", f"The output $g({x})$ becomes the input of $f$."),
              [f"Eq({list(g)}[{x-1}], {a})".replace("Eq([", "Eq(Tuple(").replace("][", ")["), f"Eq({list(f)}[{a-1}], {v})".replace("Eq([", "Eq(Tuple(").replace("][", ")[")])
 
@@ -263,7 +269,7 @@ def _(m, b, k):
     c = m * k + b
     return P(f"$f(x) = {lin(m, b)}$. $f({e})$ илэрхийллийг хялбарчлаарай.", f"$f(x) = {lin(m, b)}$. Simplify $f({e})$.", f"${lin(m, c, 'a')}$",
              [(f"${lin(m, b + k, 'a')}$", "part-substituted"), (f"${lin(m, b, 'a')}$", "part-substituted"), (f"${lin(m, m*k - b, 'a')}$", "sign-lost"), (f"${lin(m, -m*k + b, 'a')}$", "sign-lost")],
-             (f"$f({e}) = {m}({e}) {sg(b)} = {lin(m, m*k, 'a')} {sg(b)} = {lin(m, c, 'a')}$.",) * 2, (f"$x$-ийн оронд ${e}$-г хаалттай бичээрэй.", f"Write ${e}$ in brackets in place of $x$."), [f"Eq(expand({m}*(a + ({k})) + ({b}) - (({m})*a + ({c}))), 0)"])
+             (f"$f({e}) = {m}({e}) {sg(b)} = {lin(m, m*k, 'a')} {sg(b)} = {lin(m, c, 'a')}$.",) * 2, (f"$x$-ийн оронд ${e}$ илэрхийллийг хаалттай бичээрэй.", f"Write ${e}$ in brackets in place of $x$."), [f"Eq(expand({m}*(a + ({k})) + ({b}) - (({m})*a + ({c}))), 0)"])
 
 
 # ---------------------------------------------------------------- C
@@ -310,7 +316,7 @@ def _(a, b, c, x):
     n = f"{k + chr(92) + 'cdot ' if k else ''}{x}^2 {'-' if b < 0 else '+'} {'' if abs(b) == 1 else abs(b)}({x})"
     v = a * x * x + b * x
     return P(f"$h(x) = {qd(a, b, 0)}$. $h({x})$ утгыг олохын тулд $x$-ийн оронд тоог орлуулсан мөрийг бичээрэй. Бодох шаардлагагүй.", f"$h(x) = {qd(a, b, 0)}$. To find $h({x})$, write the line you get when the number takes the place of $x$. Do not work it out.", f"${t}$",
-             [(f"${n}$", "sign-square"), (f"${k}({-x})^2 {'-' if b < 0 else '+'} {'' if abs(b) == 1 else abs(b)}({-x})$", "sign-lost"), (f"${x} \\cdot ({qd(a, b, 0)})$", "product")],
+             [(f"${n}$", "sign-square"), (f"${k}({-x})^2 {'-' if b < 0 else '+'} {'' if abs(b) == 1 else abs(b)}({-x})$", "sign-lost"), (f"${x} \\cdot ({qd(a, b, 0)})$", "product", ("$h$-ийн ард байгаа хаалт үржүүлэх үйлдэл биш, оролтыг заана.", "The bracket after $h$ is not multiplication. It holds the input."))],
              (f"$x$ байгаа газар бүрд $({x})$ гэж хаалттай бичнэ: ${t}$.", f"Write $({x})$ in brackets at every $x$: ${t}$."), ("$x$ хэдэн газар байна вэ?", "In how many places does $x$ appear?"), [f"Eq({a}*({x})**2 + ({b})*({x}), {v})", f"Ne(-{a}*({x})**2 + ({b})*({x}), {v})"])
 
 
@@ -348,7 +354,7 @@ def _(e, b, c, dom):
     r = sorted({f(x) for x in dom})
     w1 = [f(x) for x in dom]
     q = sorted({-x * x + b * x + c if x < 0 else f(x) for x in dom} | ({f(dom[-1]) + 1} if min(dom) >= 0 else set()))
-    return P(f"$f(x) = {e}$, оролт нь зөвхөн ${st(dom)}$ олонлогоос авна. Утгын мужийг олонлогоор бичээрэй.", f"$f(x) = {e}$ and the inputs come only from the set ${st(dom)}$. Write the range as a set.", f"${st(r)}$",
+    return P(f"$f(x) = {e}$, оролтыг зөвхөн ${st(dom)}$ олонлогоос авна. Утгын мужийг олонлогоор бичээрэй.", f"$f(x) = {e}$ and the inputs come only from the set ${st(dom)}$. Write the range as a set.", f"${st(r)}$",
              [(f"${st(dom)}$", "axis-swap", ("Энэ нь оролтын олонлог.", "That is the set of inputs.")), (f"${st(q)}$", "sign-square" if min(dom) < 0 else "arith"), (f"${st(r[:-1])}$", "partial-answer", ("Нэг гаралт дутуу байна.", "One output is missing.")), (f"${st([v + 1 for v in r])}$", "arith")],
              (f"Гаралтууд: {', '.join(f'$f({x}) = {f(x)}$' for x in dom)}. Давтагдсаныг нэг удаа бичнэ: ${st(r)}$.", f"The outputs are {', '.join(f'$f({x}) = {f(x)}$' for x in dom)}. A repeated value is written once: ${st(r)}$."),
              ("Оролт бүрийг орлуулаад давтагдсан утгыг нэг удаа бичээрэй.", "Substitute each input and write a repeated value once."), [f"Eq(({x})**2 + ({b})*({x}) + ({c}), {f(x)})" for x in dom])
@@ -361,8 +367,8 @@ def _(p, right):
     ys = [q[1] for q in p]
     L, R = ("\\le", "<") if right else ("<", "\\le")
     return P("Графикаар өгсөн функцийн тодорхойлогдох мужийг тэнцэтгэл бишээр бичээрэй.", "Write the domain of the function in the graph as an inequality.", f"${a[0]} {L} x {R} {b[0]}$",
-             [(f"${a[0]} \\le x \\le {b[0]}$", "boundary", ("Онгорхой цэг графикт орохгүй.", "An open point is not part of the graph.")), (f"${min(ys)} \\le y \\le {max(ys)}$", "axis-swap"), (f"${a[0]} {R} x {L} {b[0]}$", "boundary"), (f"${a[0]} < x < {b[0]}$", "boundary")],
-             (f"Графикийн хоёр захын $x$ нь ${a[0]}$ ба ${b[0]}$. ${pt(*o)}$ нь онгорхой цэг тул $x = {o[0]}$ орохгүй.", f"The ends of the graph have $x$-values ${a[0]}$ and ${b[0]}$. ${pt(*o)}$ is an open point, so $x = {o[0]}$ is left out."),
+             [(f"${a[0]} \\le x \\le {b[0]}$", "boundary", ("Хоосон (будаагүй) цэг графикт орохгүй.", "An open point is not part of the graph.")), (f"${min(ys)} \\le y \\le {max(ys)}$", "axis-swap"), (f"${a[0]} {R} x {L} {b[0]}$", "boundary"), (f"${a[0]} < x < {b[0]}$", "boundary")],
+             (f"Графикийн хоёр захын $x$ нь ${a[0]}$ ба ${b[0]}$. ${pt(*o)}$ нь хоосон (будаагүй) цэг тул $x = {o[0]}$ орохгүй.", f"The ends of the graph have $x$-values ${a[0]}$ and ${b[0]}$. ${pt(*o)}$ is an open point, so $x = {o[0]}$ is left out."),
              ("Графикийн хамгийн зүүн ба хамгийн баруун захыг хараарай.", "Look at the far left and far right of the graph."), [f"{a[0]} < {b[0]}", f"Eq({len(p)}, 4)"], fig=plane(paths=[p], open=[o], points=[s]))
 
 
@@ -377,7 +383,7 @@ def _(p):
              ("Хамгийн доод ба хамгийн дээд цэгийг хараарай.", "Look at the lowest and the highest point."), [f"Eq(Min({', '.join(map(str, ys))}), {lo})", f"Eq(Max({', '.join(map(str, ys))}), {hi})"], fig=plane(paths=[p], points=[p[0], p[-1]]))
 
 
-@D.kind("modelling", 2, [(14, 3000, "Микробус", "суудалтай", "зорчигч", "A minibus has", "seats", "passengers"), (40, 5000, "Кино заал", "суудалтай", "үзэгч", "A cinema room has", "seats", "viewers"), (25, 8000, "Аяллын завь", "суудалтай", "аялагч", "A tour boat has", "seats", "tourists")])
+@D.kind("modelling", 2, [(14, 3000, "Микробус зорчигчийн", "суудалтай", "зорчигч", "A minibus has", "passenger seats", "passengers"), (40, 5000, "Кино заал", "суудалтай", "үзэгч", "A cinema room has", "seats", "viewers"), (25, 8000, "Аяллын завь", "суудалтай", "аялагч", "A tour boat has", "seats", "tourists")])
 def _(n, c, a, b, d, e, f, g):
     return P(f"{a} ${n}$ {b}. {d.capitalize()} бүр ${big(c)}$ төгрөг төлнө. $n$ {d}ийн төлбөр $R(n) = {c}n$ төгрөг. Нэг ч {d}гүй байж болно. Энэ функцийн тодорхойлогдох мужид хэдэн тоо орох вэ?", f"{e} ${n}$ {f}. Each person pays ${big(c)}$ tugriks, so $n$ {g} pay $R(n) = {c}n$ tugriks. There may be no {g} at all. How many numbers are in the domain?", f"${n+1}$",
              [(f"${n}$", "one-step-off", (f"Нэг ч {d} байхгүй тохиолдол $n = 0$-ийг мартжээ.", f"The case of no {g}, $n = 0$, was forgotten.")), (f"${big(c*n)}$", "axis-swap", ("Энэ нь хамгийн их орлого.", "That is the greatest income.")), (("Төгсгөлгүй олон", "infinitely many"), "wrong-reason", ("Хүний тоо бүхэл бөгөөд суудлын тооноос хэтрэхгүй.", "The number of people is whole and cannot exceed the seats.")), (f"${n-1}$", "one-step-off")],
@@ -425,8 +431,9 @@ ba = lambda v: (" ба ".join(f"${rat(x)}$" for x in v), " and ".join(f"${rat(x)
 def _(p, k):
     s = cross(p, k)
     v = ev(p, k)
+    tw = (f"$y = {k}$ хэвтээ шулуун графикийг хоёр удаа огтолно.", f"The horizontal line $y = {k}$ meets the graph twice.")
     return P(f"$y = f(x)$ функцийн графикаас $f(x) = {k}$ байх $x$-ийн бүх утгыг олоорой.", f"The graph shows $y = f(x)$. Find every $x$ with $f(x) = {k}$.", ba(s),
-             [(f"${rat(v)}$", "swap-io", (f"Энэ нь $f({k})$.", f"That is $f({k})$.")), (f"${s[0]}$", "partial-answer", (f"$y = {k}$ хэвтээ шулуун графикийг хоёр удаа огтолно.", f"The horizontal line $y = {k}$ meets the graph twice.")), (ba([s[0] - 1, s[1] + 1]), "misread"), (f"${s[1]}$", "partial-answer")],
+             [(f"${rat(v)}$", *(("partial-answer", tw) if v in s else ("swap-io", (f"Энэ нь $f({k})$.", f"That is $f({k})$.")))), (f"${s[0]}$", "partial-answer", tw), (ba([s[0] - 1, s[1] + 1]), "misread"), (f"${s[1]}$", "partial-answer", tw)],
              (f"$y = {k}$ хэвтээ шулуун графикийг ${pt(s[0], k)}$ ба ${pt(s[1], k)}$ цэгт огтолно.", f"The horizontal line $y = {k}$ meets the graph at ${pt(s[0], k)}$ and ${pt(s[1], k)}$."),
              (f"${k}$ гэдэг нь гаралт. $y$ тэнхлэгээс эхлээрэй.", f"${k}$ is an output. Start on the $y$-axis."), [on(p, x, k) for x in s], fig=plane(paths=[p]))
 
@@ -511,7 +518,7 @@ def _(xs, ys):
     i = ys.index(None)
     v = b + m * (xs[i] - a)
     near = ys[i - 1]
-    return P(f"Хүснэгт шугаман функцийг өгчээ. Дутуу утгыг олоорой.{tab(xs, ['?' if y is None else y for y in ys])}", f"The table shows a linear function. Find the missing value.{tab(xs, ['?' if y is None else y for y in ys])}", f"${v}$",
+    return P(f"Шугаман функцийг хүснэгтээр өгчээ. Дутуу утгыг олоорой.{tab(xs, ['?' if y is None else y for y in ys])}", f"The table shows a linear function. Find the missing value.{tab(xs, ['?' if y is None else y for y in ys])}", f"${v}$",
              [(f"${near + m}$", "uneven-steps"), (f"${v + m}$", "one-step-off"), (f"${v - m}$", "one-step-off"), (f"${rat(near - m)}$", "sign-lost"), (f"${v + 2*m}$", "one-step-off")],
              (f"$x$ нэгээр өсөхөд $y$ нь ${m}$ нэгжээр өөрчлөгдөнө. $x = {xs[i]}$ үед $y = {v}$.", f"When $x$ goes up by one, $y$ changes by ${m}$. At $x = {xs[i]}$, $y = {v}$."),
              ("$x$-ийн алхам бүгд ижил үү?", "Are the steps in $x$ all the same?"), [f"Eq({b} + {S(m)}*({x} - ({a})), {y})" for x, y in known] + [f"Eq({b} + {S(m)}*({xs[i]} - ({a})), {v})"])
@@ -535,7 +542,8 @@ def _(e, r, ok, c):
     y, n = (YES, NO) if ok else (NO, YES)
     q = lambda yn, t: j(yn, f"$y = {t}$")
     nl = lambda t: NO if "x^2" in t else YES
-    return P(f"$y = {e}$ функц шугаман уу? Хялбарчилсан хэлбэрээр нь үндэслээрэй.", f"Is $y = {e}$ a linear function? Simplify it to decide.", q(y, r), [(q(nl(t), t), g) for t, g in zip(bad, ("arith", "sign-lost", "arith"))] + [(q(n, r), "wrong-reason", ("Хялбарчилсны дараа $x^2$ үлдсэн үү гэдгийг хараарай.", "See whether an $x^2$ is left after simplifying."))],
+    why = {"4x": ("arith", ("$x^2$ гишүүнийг орхижээ.", "The $x^2$ term was left out.")), "3x - x^2": ("sign-lost",), "2x": ("sign-lost",)}
+    return P(f"$y = {e}$ функц шугаман уу? Хялбарчилсан хэлбэрээр нь үндэслээрэй.", f"Is $y = {e}$ a linear function? Simplify it to decide.", q(y, r), [(q(nl(t), t), *why.get(t, ("arith",))) for t in bad] + [(q(n, r), "wrong-reason", ("Хялбарчилсны дараа $x^2$ үлдсэн үү гэдгийг хараарай.", "See whether an $x^2$ is left after simplifying."))],
              (f"Хаалтыг нээвэл $y = {r}$. {'$x$ зөвхөн нэгдүгээр зэрэгтэй тул шугаман.' if ok else '$x^2$ үлдсэн тул шугаман биш.'}", f"Opening the bracket gives $y = {r}$. {'Only $x$ to the first power is left, so it is linear.' if ok else '$x^2$ is left, so it is not linear.'}"),
              ("Хаалтыг нээж, төсөөтэй гишүүдийг нэгтгээрэй.", "Open the bracket and combine like terms."), [f"Eq(expand({c}), 0)"])
 
@@ -572,7 +580,7 @@ def _(p, top):
 @G_.kind("figure", 1, [([(0, 6), (3, 2), (8, 12), (12, 4)], 1), ([(0, 2), (4, 10), (9, 4), (12, 6)], 0), ([(0, 8), (2, 2), (7, 14), (12, 6)], 1)])
 def _(p, up):
     a, b = p[1], p[2]
-    return P(f"Графикт өдрийн температурыг үзүүлэв. Температур {'өсөж' if up else 'буурч'} байсан завсрыг $t$-ийн тэнцэтгэл бишээр бичээрэй.", "The graph shows the temperature during a day. Write the interval of $t$ in which it was rising as an inequality." if up else "The graph shows the temperature during a day. Write the interval of $t$ in which it was falling as an inequality.", f"${a[0]} < t < {b[0]}$",
+    return P(f"Графикт өдрийн температурыг үзүүлэв. Температур {'өсөж' if up else 'буурч'} байсан завсрыг $t$-ийн тэнцэтгэл бишээр бичээрэй. Захын хоёр цагийг оруулахгүй.", ("The graph shows the temperature during a day. Write the interval of $t$ in which it was rising as an inequality." if up else "The graph shows the temperature during a day. Write the interval of $t$ in which it was falling as an inequality.") + " Leave out the two end times.", f"${a[0]} < t < {b[0]}$",
              [(f"${min(a[1], b[1])} < t < {max(a[1], b[1])}$", "swap-io", ("Энэ нь температурын утгууд. Завсрыг цагаар бичнэ.", "Those are temperatures. The interval is given in hours.")), (f"$0 < t < {a[0]}$", "misread", ("Энэ хэсэгт график эсрэг чиглэлтэй.", "There the graph goes the other way.")), (f"${b[0]} < t < 12$", "misread", ("Энэ хэсэгт график эсрэг чиглэлтэй.", "There the graph goes the other way.")), (f"$0 < t < {b[0]}$", "partial-answer")],
              (f"$t = {a[0]}$ ба $t = {b[0]}$ хоёрын хооронд график {'өгссөн' if up else 'уруудсан'} байна.", f"Between $t = {a[0]}$ and $t = {b[0]}$ the graph goes {'up' if up else 'down'}."),
              ("Завсрыг хэвтээ тэнхлэгээс уншина.", "Read the interval on the horizontal axis."), [f"{b[1]} {'>' if up else '<'} {a[1]}", f"{a[0]} < {b[0]}"], fig=dfig(("Хугацаа t (цаг)", "Time t (hours)"), ("Температур (°C)", "Temperature (°C)"), (0, 12), (0, 14), 1, 2, paths=[p]))
@@ -630,7 +638,7 @@ def _(m, b, k):
     v = lin(m, m * k + b)
     w = lin(m, b + k)
     return P(f"$f(x) = {lin(m, b)}$. Сүхээ $f(x + {k}) = {w}$ гэж бичжээ. Зөв хариуг бичээрэй.", f"$f(x) = {lin(m, b)}$. Sukhee wrote $f(x + {k}) = {w}$. Write the right answer.", f"$f(x + {k}) = {v}$",
-             [(f"$f(x + {k}) = {lin(m, b*k)}$", "arith"), (f"$f(x + {k}) = {lin(m, m*k)}$", "forgot-constant"), (f"$f(x + {k}) = {lin(m, m*k - b)}$", "sign-lost"), (f"$f(x + {k}) = {lin(m + k, b)}$", "part-substituted")],
+             [(f"$f(x + {k}) = {lin(m, b*k)}$", "arith"), (f"$f(x + {k}) = {lin(m, m*k)}$", "forgot-constant"), (f"$f(x + {k}) = {lin(m, m*k - b)}$", "sign-lost", WHY["sign-lost"] if m * k - b != b + k else (f"Энэ бол Сүхээгийн буруу хариу. {W(k, 'acc')} гаралтад биш, оролтод нэмнэ.", f"That is Sukhee's wrong answer. The ${k}$ is added to the input, not to the output.")), (f"$f(x + {k}) = {lin(m + k, b)}$", "part-substituted")],
              (f"Сүхээ гаралтад ${k}$ нэмжээ. Оролтыг бүтнээр нь орлуулна: ${m}(x + {k}) {sg(b)} = {v}$.", f"Sukhee added ${k}$ to the output. The whole input is substituted: ${m}(x + {k}) {sg(b)} = {v}$."), ("$x$-ийн оронд хаалттай илэрхийлэл бичээд нээгээрэй.", "Write the bracketed input in place of $x$ and open it."), [f"Eq(expand({m}*(x + {k}) + ({b}) - ({m}*x + ({m*k + b}))), 0)", f"Ne({m*k + b}, {b + k})"])
 
 
@@ -726,9 +734,9 @@ def _(a, b):
              (f"Язгуурын доорх тоо сөрөг байж болохгүй: ${lin(a, b)} \\ge 0$, $x \\ge {r}$.", f"The number under the root may not be negative: ${lin(a, b)} \\ge 0$, so $x \\ge {r}$."), ("Ямар тооны квадрат язгуур гардаггүй вэ?", "Which numbers have no square root?"), [f"Eq({a}*({r}) + ({b}), 0)", f"{a}*({r} + 1) + ({b}) > 0", f"{a}*({r} - 1) + ({b}) < 0"])
 
 
-CLAIM = [("$f(2) = f(6)$ бол $f$ шугаман функц биш.", "If $f(2) = f(6)$, then $f$ is not linear.", 1, "$f(x) = 5$ нь шугаман бөгөөд $f(2) = f(6)$, харин $f(x) = (x - 4)^2$ нь шугаман биш.", "$f(x) = 5$ is linear and has $f(2) = f(6)$, while $f(x) = (x - 4)^2$ is not linear."),
+CLAIM = [("$f(2) = f(6)$ бол $f$ шугаман функц биш.", "If $f(2) = f(6)$, then $f$ is not linear.", 1, "Тогтмол функц $f(x) = 5$ нь $y = 0 \\cdot x + 5$ тул шугаман, $f(2) = f(6)$: өгүүлбэр худал. $f(x) = (x - 4)^2$ шугаман биш, $f(2) = f(6)$: өгүүлбэр үнэн.", "A constant function $f(x) = 5$ is linear ($y = 0 \\cdot x + 5$) with $f(2) = f(6)$, so the statement is false. $f(x) = (x - 4)^2$ is not linear and has $f(2) = f(6)$, so it is true."),
          ("Функцийн график $y$ тэнхлэгийг хоёр өөр цэгт огтолно.", "The graph of a function meets the $y$-axis at two different points.", 2, "Тэгвэл $x = 0$ гэсэн нэг оролтод хоёр гаралт харгалзана.", "Then the one input $x = 0$ would have two outputs."),
-         ("$f$ функцийн хувьд $a \\ne b$ бол $f(a) \\ne f(b)$.", "For a function $f$, if $a \\ne b$ then $f(a) \\ne f(b)$.", 1, "$f(x) = 2x$ хувьд үнэн, $f(x) = x^2$ хувьд $f(-1) = f(1)$ тул худал.", "It is true for $f(x) = 2x$ and false for $f(x) = x^2$, where $f(-1) = f(1)$.")]
+         ("$f$ функцийн хувьд $a \\ne b$ бол $f(a) \\ne f(b)$.", "For a function $f$, if $a \\ne b$ then $f(a) \\ne f(b)$.", 1, "$f(x) = 2x$ функцийн хувьд үнэн, $f(x) = x^2$ функцийн хувьд $f(-1) = f(1)$ тул худал.", "It is true for $f(x) = 2x$ and false for $f(x) = x^2$, where $f(-1) = f(1)$.")]
 
 
 @H.kind("explain", 3, [0, 1, 2])
@@ -777,12 +785,12 @@ def _(p, q, m, b, z):
              (f"Оролт ${z}$ байхын тулд ${lin(p, q)} = {z}$, $x = {x}$. Тэгвэл $f({z}) = {m} \\cdot {x} {sg(b)} = {v}$.", f"The input is ${z}$ when ${lin(p, q)} = {z}$, that is $x = {x}$. Then $f({z}) = {m} \\cdot {x} {sg(b)} = {v}$."), (f"${lin(p, q)}$ хэзээ {W(z, 'com')} тэнцэх вэ?", f"When does ${lin(p, q)}$ equal ${z}$?"), [f"Eq({p}*{x} + ({q}), {z})", f"Eq({m}*{x} + {b}, {v})"])
 
 
-@X.kind("multi-step", 4, [(3, 2), (2, 4), (4, 2)])
+@X.kind("multi-step", 4, [(3, 2), (2, 3), (4, 3)])
 def _(n, k):
     A_, B_ = st(range(1, n + 1)), "\\{" + ",\\ ".join("abcd"[:k]) + "\\}"
     v = k**n
     return P(f"Оролтын олонлог ${A_}$, гаралтыг ${B_}$ олонлогоос авна. Ийм хэдэн өөр функц байх вэ? Бүх гаралтыг ашиглах албагүй.", f"The inputs are ${A_}$ and the outputs come from ${B_}$. How many different functions are there? Not every output has to be used.", f"${v}$",
-             [(f"${n*k}$", "arith", ("Оролт бүрийн боломжийн тоог нэмэхгүй, үржүүлнэ.", "The choices for the inputs multiply, they do not add.")), (f"${n**k}$" if n**k != v else f"${v-1}$", "swap-io"), (f"${v - k}$", "output-repeat"), (f"${v // 2}$", "arith")],
+             [(f"${n*k}$", "arith", ("Оролт бүрийн боломжийн тоог нэмэхгүй, үржүүлнэ.", "The choices for the inputs multiply, they do not add.")), (f"${n**k}$" if n**k != v else f"${v-1}$", "swap-io"), (f"${v - k}$", "output-repeat", ("Нэг л гаралттай функцүүдийг хассан байна. Бүх гаралтыг ашиглах албагүй.", "The functions with only one output were left out. Not every output has to be used.")), (f"${v // 2}$", "arith")],
              (f"Оролт бүрд ${k}$ боломж бий: ${' \\cdot '.join([str(k)] * n)} = {v}$.", f"Each input has ${k}$ choices: ${' \\cdot '.join([str(k)] * n)} = {v}$."), ("$1$ гэсэн оролтод хэдэн боломж байна вэ? $2$-т хэд вэ?", "How many choices are there for the input $1$? For $2$?"), [f"Eq({k}**{n}, {v})"])
 
 

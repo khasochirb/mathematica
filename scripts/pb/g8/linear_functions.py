@@ -352,7 +352,7 @@ def _(m, b, p):
     u, w = m * p[0] - b, m * p[1] + b
     return P(f"${pt(*p)}$ цэг $y = {lin(m, b)}$ шулуун дээр орших уу? Тооцоогоор үндэслээрэй.", f"Is ${pt(*p)}$ on the line $y = {lin(m, b)}$? Show it with a calculation.", good,
              [((f"Үгүй, $x = {p[0]}$ үед $y = {u}$", f"no, when $x = {p[0]}$, $y = {u}$"), "sign-of-b"), ((f"Үгүй, $x = {p[1]}$ үед $y = {w}$", f"no, when $x = {p[1]}$, $y = {w}$"), "swap-xy"), ((f"Тийм, $x = {p[0]}$ үед $y = {v+1}$", f"yes, when $x = {p[0]}$, $y = {v+1}$"), "one-step-off", ("Тооцоогоо дахин шалгаарай.", "Check the calculation again.")), ((f"Үгүй, $x = {p[0]}$ үед $y = {m*p[0]}$", f"no, when $x = {p[0]}$, $y = {m*p[0]}$"), "forgot-b")],
-             (f"$x = {p[0]}$-г орлуулна: ${m} \\cdot {par(p[0])} {sg(b)} = {v}$. Харин энэ цэгийн хувьд $y = {p[1]}$.", f"Substitute $x = {p[0]}$: ${m} \\cdot {par(p[0])} {sg(b)} = {v}$. The point has $y = {p[1]}$.") if not on else
+             (f"$x = {W(p[0], "acc")[1:]} орлуулна: ${m} \\cdot {par(p[0])} {sg(b)} = {v}$. Харин энэ цэгийн хувьд $y = {p[1]}$.", f"Substitute $x = {p[0]}$: ${m} \\cdot {par(p[0])} {sg(b)} = {v}$. The point has $y = {p[1]}$.") if not on else
              (f"$x = {p[0]}$ утгыг орлуулна: ${m} \\cdot {par(p[0])} {sg(b)} = {v}$. Энэ нь цэгийн $y$-тэй тэнцэж байна.", f"Substitute $x = {p[0]}$: ${m} \\cdot {par(p[0])} {sg(b)} = {v}$. This matches the $y$ of the point."),
              ("$x$-ийг орлуулаад гарсан $y$-ийг цэгийнхтэй жишнэ.", "Substitute $x$ and compare the $y$ you get."), [f"Eq({m}*({p[0]}) + ({b}), {v})"])
 

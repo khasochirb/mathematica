@@ -648,7 +648,7 @@
             "Write both amounts in the same unit first.",
             null,
             "The numbers are not in the order asked for.",
-            "Compare with the other part, not with the total."
+            "Take the whole of the second amount. Do not subtract the first from it."
           ],
           "check": [
             "Eq(Rational(40, 1*100), Rational(2,5))",
@@ -1257,7 +1257,7 @@
             "Write both amounts in the same unit first.",
             null,
             "The numbers are not in the order asked for.",
-            "Compare with the other part, not with the total."
+            "Take the whole of the second amount. Do not subtract the first from it."
           ],
           "check": [
             "Eq(Rational(45, 2*60), Rational(3,8))",
@@ -1910,7 +1910,7 @@
             "Write both amounts in the same unit first.",
             null,
             "The numbers are not in the order asked for.",
-            "Compare with the other part, not with the total."
+            "Take the whole of the second amount. Do not subtract the first from it."
           ],
           "check": [
             "Eq(Rational(600, 1*1000), Rational(3,5))",
@@ -2077,7 +2077,7 @@
             null,
             "It can be simplified further.",
             "The numbers are not in the order asked for.",
-            "Only one number was changed. Change both."
+            "The two numbers were divided by different numbers. Divide both by the same one."
           ],
           "check": [
             "Eq(Rational(24,36), Rational(2,3))",
@@ -2107,7 +2107,7 @@
             "$25$"
           ],
           "correctIndex": 1,
-          "explanation": "The known pair shows that the sides differ $8$ times. $3 \\cdot 8 = 24$.",
+          "explanation": "$40$ is $8$ times $5$. $3 \\cdot 8 = 24$.",
           "hints": [
             "Compare the two numbers in the position where both are known."
           ],
@@ -2190,7 +2190,7 @@
           "whyWrong": [
             "It can be simplified further.",
             "The numbers are not in the order asked for.",
-            "Only one number was changed. Change both.",
+            "The two numbers were multiplied by different numbers. Multiply both by the same one.",
             null
           ],
           "check": [
@@ -2379,7 +2379,7 @@
           "whyWrong": [
             "It can be simplified further.",
             "The numbers are not in the order asked for.",
-            "Only one number was changed. Change both.",
+            "The two numbers were divided by different numbers. Divide both by the same one.",
             null
           ],
           "check": [
@@ -2410,7 +2410,7 @@
             "$6$"
           ],
           "correctIndex": 0,
-          "explanation": "The known pair shows that the sides differ $6$ times. $18 \\div 6 = 3$.",
+          "explanation": "$42$ is $6$ times $7$. $18 \\div 6 = 3$.",
           "hints": [
             "Compare the two numbers in the position where both are known."
           ],
@@ -2494,7 +2494,7 @@
             "It can be simplified further.",
             "The numbers are not in the order asked for.",
             null,
-            "Only one number was changed. Change both."
+            "The two numbers were multiplied by different numbers. Multiply both by the same one."
           ],
           "check": [
             "Eq(Rational(6,5)/Rational(9,10), Rational(4,3))",
@@ -2683,7 +2683,7 @@
             "It can be simplified further.",
             "The numbers are not in the order asked for.",
             null,
-            "Only one number was changed. Change both."
+            "The two numbers were divided by different numbers. Divide both by the same one."
           ],
           "check": [
             "Eq(Rational(42,28), Rational(3,2))",
@@ -2713,7 +2713,7 @@
             "$5$"
           ],
           "correctIndex": 3,
-          "explanation": "The known pair shows that the sides differ $5$ times. $25 \\div 5 = 5$.",
+          "explanation": "$40$ is $5$ times $8$. $25 \\div 5 = 5$.",
           "hints": [
             "Compare the two numbers in the position where both are known."
           ],
@@ -2797,7 +2797,7 @@
             "It can be simplified further.",
             null,
             "The numbers are not in the order asked for.",
-            "Only one number was changed. Change both."
+            "The two numbers were multiplied by different numbers. Multiply both by the same one."
           ],
           "check": [
             "Eq(Rational(2,5)/Rational(1,1), Rational(2,5))",
@@ -2861,7 +2861,7 @@
           "options": [
             "$7$",
             "$4$",
-            "$13$",
+            "$13.5$",
             "$6$"
           ],
           "correctIndex": 3,
@@ -3461,9 +3461,9 @@
           ],
           "whyWrong": [
             null,
-            "Work out both, then compare.",
-            "Work out both, then compare.",
-            "The total is needed. Add the parts."
+            "Work out all three, then compare.",
+            "Work out all three, then compare.",
+            "Compare the scored throws with all the throws, not with the missed ones."
           ],
           "check": [
             "Eq(Max(Rational(3,5), Rational(3,4), Rational(14,25)), Rational(3,4))"
@@ -4147,10 +4147,10 @@
             "The numbers of throws differ, so the scores cannot be compared directly."
           ],
           "whyWrong": [
-            "Work out both, then compare.",
+            "Work out all three, then compare.",
             null,
-            "Work out both, then compare.",
-            "The total is needed. Add the parts."
+            "Work out all three, then compare.",
+            "Compare the scored throws with all the throws, not with the missed ones."
           ],
           "check": [
             "Eq(Max(Rational(3,5), Rational(4,5), Rational(7,10)), Rational(4,5))"
@@ -4772,10 +4772,10 @@
             "The numbers of throws differ, so the scores cannot be compared directly."
           ],
           "whyWrong": [
-            "Work out both, then compare.",
-            "Work out both, then compare.",
+            "Work out all three, then compare.",
+            "Work out all three, then compare.",
             null,
-            "The total is needed. Add the parts."
+            "Compare the scored throws with all the throws, not with the missed ones."
           ],
           "check": [
             "Eq(Max(Rational(2,3), Rational(5,8), Rational(3,4)), Rational(3,4))"
@@ -6846,8 +6846,8 @@
             "Divide each price by the mass."
           ],
           "whyWrong": [
-            "Work out both, then compare.",
-            "Work out both, then compare.",
+            "Work out all three, then compare.",
+            "Work out all three, then compare.",
             null,
             "The amount for one was not found."
           ],
@@ -6885,7 +6885,7 @@
           "whyWrong": [
             "Multiplied instead of dividing.",
             "The question asks for minutes.",
-            "The work stops too early. One more step is needed.",
+            "Divide $60$ minutes by the kilometres covered in an hour, not by the length of the trip.",
             null
           ],
           "check": [
@@ -7169,8 +7169,8 @@
             "Divide each price by the mass."
           ],
           "whyWrong": [
-            "Work out both, then compare.",
-            "Work out both, then compare.",
+            "Work out all three, then compare.",
+            "Work out all three, then compare.",
             null,
             "The amount for one was not found."
           ],
@@ -7207,7 +7207,7 @@
           ],
           "whyWrong": [
             "Multiplied instead of dividing.",
-            "The work stops too early. One more step is needed.",
+            "Divide $60$ minutes by the kilometres covered in an hour, not by the length of the trip.",
             "That is the time for $1$ km.",
             null
           ],
@@ -7492,8 +7492,8 @@
             "Divide each price by the mass."
           ],
           "whyWrong": [
-            "Work out both, then compare.",
-            "Work out both, then compare.",
+            "Work out all three, then compare.",
+            "Work out all three, then compare.",
             null,
             "The amount for one was not found."
           ],
@@ -7531,7 +7531,7 @@
           "whyWrong": [
             "Multiplied instead of dividing.",
             "The question asks for minutes.",
-            "The work stops too early. One more step is needed.",
+            "Divide $60$ minutes by the kilometres covered in an hour, not by the length of the trip.",
             null
           ],
           "check": [
@@ -12297,9 +12297,9 @@
             "$48$"
           ],
           "correctIndex": 1,
-          "explanation": "$4$ is the number of minutes for $1$ km. $60 \\div 16 = 3$, so in an hour it is $4 \\cdot 3 = 15$ km/h.",
+          "explanation": "$4$ is the number of minutes for $1$ km. An hour is $60$ minutes: $60 \\div 4 = 15$ km/h.",
           "hints": [
-            "How many times does $16$ minutes fit in $1$ hour?"
+            "$1$ km took $4$ minutes. How many kilometres is that in $60$ minutes?"
           ],
           "whyWrong": [
             "That is the very mistake to correct.",
@@ -13954,15 +13954,15 @@
         },
         {
           "id": "g6-rr-Challenge-3c",
-          "statement": "$5$ tailors sew $40$ deels in $2$ days. At the same pace, how many deels do $3$ tailors sew in $6$ days?",
+          "statement": "$5$ tailors sew $20$ deels in $2$ days. At the same pace, how many deels do $3$ tailors sew in $6$ days?",
           "options": [
-            "$24$",
-            "$120$",
-            "$72$",
-            "$42$"
+            "$12$",
+            "$60$",
+            "$36$",
+            "$22$"
           ],
           "correctIndex": 2,
-          "explanation": "$1$ tailor sews $40 \\div 5 \\div 2 = 4$ deels in $1$ day. $4 \\cdot 3 \\cdot 6 = 72$ deels.",
+          "explanation": "$1$ tailor sews $20 \\div 5 \\div 2 = 2$ deels in $1$ day. $2 \\cdot 3 \\cdot 6 = 36$ deels.",
           "hints": [
             "How many deels does $1$ tailor sew in $1$ day?"
           ],
@@ -13973,7 +13973,7 @@
             "Do not add. Multiply both numbers by the same number."
           ],
           "check": [
-            "Eq(Rational(40,5*2)*3*6, Rational(72,1))"
+            "Eq(Rational(20,5*2)*3*6, Rational(36,1))"
           ],
           "misconceptions": [
             "one-step-only",
@@ -19461,7 +19461,7 @@
           ],
           "whyWrong": [
             "Think whether the answer should be more or less than the given number.",
-            "Think whether the answer should be more or less than the given number.",
+            "It is not a subtraction: find $\\frac{1}{4}$ of the potato part.",
             "Think whether the answer should be more or less than the given number.",
             null
           ],
@@ -19721,7 +19721,7 @@
           ],
           "whyWrong": [
             "Think whether the answer should be more or less than the given number.",
-            "Think whether the answer should be more or less than the given number.",
+            "$\\frac{1}{3}$ is not a part of the milk. It is the number of litres drunk.",
             null,
             "Think whether the answer should be more or less than the given number."
           ],
@@ -20359,7 +20359,7 @@
         },
         {
           "id": "g6-fr-D-7a",
-          "statement": "Each inside cell is the sum of the number at its left end and the number at its top.\n\n| $+$ | $\\frac{1}{2}$ | $\\square$ |\n| --- | --- | --- |\n| $\\frac{1}{3}$ | $\\frac{5}{6}$ | $\\frac{7}{12}$ |\n| $\\frac{1}{6}$ | $\\frac{2}{3}$ | $x$ |\n\nFind $x$.",
+          "statement": "Each inside cell is the sum of the first number in its row and the top number in its column.\n\n| $+$ | $\\frac{1}{2}$ | $\\square$ |\n| --- | --- | --- |\n| $\\frac{1}{3}$ | $\\frac{5}{6}$ | $\\frac{7}{12}$ |\n| $\\frac{1}{6}$ | $\\frac{2}{3}$ | $x$ |\n\nFind $x$.",
           "options": [
             "$\\frac{1}{4}$",
             "$\\frac{3}{4}$",
@@ -20909,7 +20909,7 @@
         },
         {
           "id": "g6-fr-D-7b",
-          "statement": "Each inside cell is the sum of the number at its left end and the number at its top.\n\n| $+$ | $\\frac{1}{4}$ | $\\square$ |\n| --- | --- | --- |\n| $\\frac{1}{2}$ | $\\frac{3}{4}$ | $\\frac{5}{6}$ |\n| $\\frac{3}{8}$ | $\\frac{5}{8}$ | $x$ |\n\nFind $x$.",
+          "statement": "Each inside cell is the sum of the first number in its row and the top number in its column.\n\n| $+$ | $\\frac{1}{4}$ | $\\square$ |\n| --- | --- | --- |\n| $\\frac{1}{2}$ | $\\frac{3}{4}$ | $\\frac{5}{6}$ |\n| $\\frac{3}{8}$ | $\\frac{5}{8}$ | $x$ |\n\nFind $x$.",
           "options": [
             "$\\frac{1}{3}$",
             "$\\frac{17}{24}$",
@@ -21425,7 +21425,7 @@
         },
         {
           "id": "g6-fr-D-7c",
-          "statement": "Each inside cell is the sum of the number at its left end and the number at its top.\n\n| $+$ | $\\frac{3}{10}$ | $\\square$ |\n| --- | --- | --- |\n| $\\frac{1}{5}$ | $\\frac{1}{2}$ | $\\frac{3}{5}$ |\n| $\\frac{1}{2}$ | $\\frac{4}{5}$ | $x$ |\n\nFind $x$.",
+          "statement": "Each inside cell is the sum of the first number in its row and the top number in its column.\n\n| $+$ | $\\frac{3}{10}$ | $\\square$ |\n| --- | --- | --- |\n| $\\frac{1}{5}$ | $\\frac{1}{2}$ | $\\frac{3}{5}$ |\n| $\\frac{1}{2}$ | $\\frac{4}{5}$ | $x$ |\n\nFind $x$.",
           "options": [
             "$\\frac{9}{10}$",
             "$\\frac{2}{5}$",
@@ -26176,7 +26176,7 @@
           "whyWrong": [
             null,
             "Work out the bracket first.",
-            "Only the divisor is flipped.",
+            "Do not flip a fraction when multiplying.",
             "The work stops too early. One more step is needed."
           ],
           "check": [
@@ -26433,7 +26433,7 @@
         },
         {
           "id": "g6-fr-H-6b",
-          "statement": "Ganaa says: “When two fractions less than one are multiplied, the result is always less than both.” Is this always true? Test it with examples and write “Yes” or “No”.",
+          "statement": "Ganaa says: “When two positive fractions less than one are multiplied, the result is always less than both.” Is this always true? Test it with examples and write “Yes” or “No”.",
           "options": [
             "Yes",
             "No",
@@ -26447,7 +26447,7 @@
           ],
           "whyWrong": [
             null,
-            "Test it with fractions too, not only with whole numbers.",
+            "Multiplying by a positive number less than $1$ makes a number smaller. Test it with several examples.",
             "That does not follow from what is given.",
             "That does not follow from what is given."
           ],
@@ -26816,7 +26816,7 @@
             "Try several different examples."
           ],
           "whyWrong": [
-            "Test it with fractions too, not only with whole numbers.",
+            "Compare fractions with different tops.",
             "That does not follow from what is given.",
             "That does not follow from what is given.",
             null
@@ -26980,7 +26980,7 @@
           "whyWrong": [
             "One step out.",
             "One step out.",
-            "Tops and bottoms are not added or subtracted separately. Find a common denominator.",
+            "This is less than the first term, $\\frac{1}{2}$, so it cannot be the sum.",
             null
           ],
           "check": [
@@ -27092,7 +27092,7 @@
             "One step out.",
             "One step out.",
             null,
-            "Tops and bottoms are not added or subtracted separately. Find a common denominator."
+            "This is less than the first term, $\\frac{1}{2}$, so it cannot be the sum."
           ],
           "check": [
             "Eq(Rational(1,2) + Rational(1,6) + Rational(1,12) + Rational(1,20) + Rational(1,30) + Rational(1,42) + Rational(1,56) + Rational(1,72), Rational(8,9))"
@@ -27203,7 +27203,7 @@
             "One step out.",
             null,
             "One step out.",
-            "Tops and bottoms are not added or subtracted separately. Find a common denominator."
+            "This is less than the first term, $\\frac{1}{2}$, so it cannot be the sum."
           ],
           "check": [
             "Eq(Rational(1,2) + Rational(1,6) + Rational(1,12) + Rational(1,20) + Rational(1,30) + Rational(1,42) + Rational(1,56) + Rational(1,72) + Rational(1,90) + Rational(1,110), Rational(10,11))"
@@ -27823,7 +27823,7 @@
             null,
             "The gap between the two written numbers is cut into ten.",
             "One step out.",
-            "An empty place needs a zero."
+            "One step is $0.01$, not $0.001$."
           ],
           "figure": {
             "mode": "geo",
@@ -28089,7 +28089,7 @@
             null,
             "place-off",
             "one-step-off",
-            "zero-lost"
+            "place-off"
           ],
           "type": "figure",
           "kind": "5",
@@ -28117,7 +28117,7 @@
             "Check the condition: less than $6$ and as large as possible.",
             null,
             "A larger digit can go in the tenths place.",
-            "Compare place by place, starting with the tenths."
+            "This number is not less than $6$."
           ],
           "check": [
             "Eq(Max(Rational(257,100),Rational(11,4),Rational(527,100),Rational(143,25)), Rational(143,25))",
@@ -28152,8 +28152,8 @@
             "Each place to the right is ten times smaller."
           ],
           "whyWrong": [
-            "Check where the point goes.",
-            "Check where the point goes.",
+            "Count how many places apart the two digits are.",
+            "Count how many places apart the two digits are.",
             null,
             "Compare the values of the places, not how many digits there are."
           ],
@@ -28725,7 +28725,7 @@
           "whyWrong": [
             "The gap between the two written numbers is cut into ten.",
             "One step out.",
-            "An empty place needs a zero.",
+            "One step is $0.01$, not $0.001$.",
             null
           ],
           "figure": {
@@ -28991,7 +28991,7 @@
           "misconceptions": [
             "place-off",
             "one-step-off",
-            "zero-lost",
+            "place-off",
             null
           ],
           "type": "figure",
@@ -29020,7 +29020,7 @@
             null,
             "Check the condition: less than $4$ and as large as possible.",
             "A larger digit can go in the tenths place.",
-            "Compare place by place, starting with the tenths."
+            "This number is not less than $4$."
           ],
           "check": [
             "Eq(Max(Rational(349,100),Rational(197,50)), Rational(197,50))",
@@ -29055,9 +29055,9 @@
             "Each place to the right is ten times smaller."
           ],
           "whyWrong": [
-            "Check where the point goes.",
+            "Count how many places apart the two digits are.",
             null,
-            "Check where the point goes.",
+            "Count how many places apart the two digits are.",
             "Compare the values of the places, not how many digits there are."
           ],
           "check": [
@@ -29629,7 +29629,7 @@
             "The gap between the two written numbers is cut into ten.",
             "One step out.",
             null,
-            "An empty place needs a zero."
+            "One step is $0.001$, not $0.0001$."
           ],
           "figure": {
             "mode": "geo",
@@ -29895,7 +29895,7 @@
             "place-off",
             "one-step-off",
             null,
-            "zero-lost"
+            "place-off"
           ],
           "type": "figure",
           "kind": "5",
@@ -29922,7 +29922,7 @@
           "whyWrong": [
             "Check the condition: less than $8$ and as large as possible.",
             "A larger digit can go in the tenths place.",
-            "Compare place by place, starting with the tenths.",
+            "This number is not less than $8$.",
             null
           ],
           "check": [
@@ -29959,8 +29959,8 @@
           ],
           "whyWrong": [
             null,
-            "Check where the point goes.",
-            "Check where the point goes.",
+            "Count how many places apart the two digits are.",
+            "Count how many places apart the two digits are.",
             "Compare the values of the places, not how many digits there are."
           ],
           "check": [
@@ -30047,7 +30047,7 @@
           ],
           "whyWrong": [
             "Compare place by place, starting with the tenths.",
-            "Compare place by place, starting with the tenths.",
+            "That is first place. Second place was asked for.",
             null,
             "Compare place by place, starting with the tenths."
           ],
@@ -30618,7 +30618,7 @@
             "Compare place by place, starting with the tenths.",
             "Compare place by place, starting with the tenths.",
             null,
-            "Compare place by place, starting with the tenths."
+            "That is first place. Second place was asked for."
           ],
           "check": [
             "Rational(37,10) > Rational(18,5)",
@@ -31187,7 +31187,7 @@
             "Compare place by place, starting with the tenths.",
             "Compare place by place, starting with the tenths.",
             null,
-            "Compare place by place, starting with the tenths."
+            "In a race a shorter time is better."
           ],
           "check": [
             "Rational(449,50) < Rational(181,20)",
@@ -31755,7 +31755,7 @@
         },
         {
           "id": "g6-de-C-2a",
-          "statement": "Rewrite $3.6 \\div 0.12$ so that the divisor is a whole number and the quotient stays the same. Do not work it out.",
+          "statement": "Multiply both numbers in $3.6 \\div 0.12$ by the same number so that the divisor becomes $12$. Write the new division. Do not work it out.",
           "options": [
             "$3.6 \\div 12$",
             "$36 \\div 12$",
@@ -31765,7 +31765,7 @@
           "correctIndex": 2,
           "explanation": "Multiply both by $100$: $360 \\div 12$.",
           "hints": [
-            "What must $0.12$ be multiplied by to become whole?"
+            "What must $0.12$ be multiplied by to give $12$?"
           ],
           "whyWrong": [
             "Multiply both numbers of the division by the same number.",
@@ -31800,7 +31800,7 @@
             "$470$"
           ],
           "correctIndex": 3,
-          "explanation": "$100$ has $2$ zero digits, so move the point $2$ to the right: $470$.",
+          "explanation": "$100$ has $2$ zeros, so move the point $2$ places to the right: $470$.",
           "hints": [
             "Should the answer be larger or smaller than the first number?"
           ],
@@ -31919,7 +31919,7 @@
             "Check where the point goes.",
             "Check where the point goes.",
             null,
-            "An empty place needs a zero."
+            "Check where the point goes."
           ],
           "check": [
             "Eq(Rational(7,20)*1000, 350)"
@@ -31928,7 +31928,7 @@
             "place-off",
             "place-off",
             null,
-            "zero-lost"
+            "place-off"
           ],
           "type": "stripped-drill",
           "kind": "6",
@@ -31978,7 +31978,7 @@
         },
         {
           "id": "g6-de-C-2b",
-          "statement": "Rewrite $7.5 \\div 0.3$ so that the divisor is a whole number and the quotient stays the same. Do not work it out.",
+          "statement": "Multiply both numbers in $7.5 \\div 0.3$ by the same number so that the divisor becomes $3$. Write the new division. Do not work it out.",
           "options": [
             "$75 \\div 3$",
             "$7.5 \\div 3$",
@@ -31988,7 +31988,7 @@
           "correctIndex": 0,
           "explanation": "Multiply both by $10$: $75 \\div 3$.",
           "hints": [
-            "What must $0.3$ be multiplied by to become whole?"
+            "What must $0.3$ be multiplied by to give $3$?"
           ],
           "whyWrong": [
             null,
@@ -32023,7 +32023,7 @@
             "$38200$"
           ],
           "correctIndex": 1,
-          "explanation": "$1000$ has $3$ zero digits, so move the point $3$ to the left: $0.0382$.",
+          "explanation": "$1000$ has $3$ zeros, so move the point $3$ places to the left: $0.0382$.",
           "hints": [
             "Should the answer be larger or smaller than the first number?"
           ],
@@ -32142,7 +32142,7 @@
             null,
             "Check where the point goes.",
             "Check where the point goes.",
-            "An empty place needs a zero."
+            "The unit was not converted. $1$ m is $100$ cm."
           ],
           "check": [
             "Eq(Rational(17,20)*100, 85)"
@@ -32151,7 +32151,7 @@
             null,
             "place-off",
             "place-off",
-            "zero-lost"
+            "place-off"
           ],
           "type": "stripped-drill",
           "kind": "6",
@@ -32201,7 +32201,7 @@
         },
         {
           "id": "g6-de-C-2c",
-          "statement": "Rewrite $0.84 \\div 0.007$ so that the divisor is a whole number and the quotient stays the same. Do not work it out.",
+          "statement": "Multiply both numbers in $0.84 \\div 0.007$ by the same number so that the divisor becomes $7$. Write the new division. Do not work it out.",
           "options": [
             "$0.84 \\div 7$",
             "$84 \\div 7$",
@@ -32211,7 +32211,7 @@
           "correctIndex": 2,
           "explanation": "Multiply both by $1000$: $840 \\div 7$.",
           "hints": [
-            "What must $0.007$ be multiplied by to become whole?"
+            "What must $0.007$ be multiplied by to give $7$?"
           ],
           "whyWrong": [
             "Multiply both numbers of the division by the same number.",
@@ -32246,7 +32246,7 @@
             "$0.56$"
           ],
           "correctIndex": 3,
-          "explanation": "$10$ has $1$ zero digits, so move the point $1$ to the right: $0.56$.",
+          "explanation": "$10$ has $1$ zero, so move the point $1$ place to the right: $0.56$.",
           "hints": [
             "Should the answer be larger or smaller than the first number?"
           ],
@@ -32736,9 +32736,9 @@
             "Look for a pair whose sum is a whole number."
           ],
           "whyWrong": [
-            "One part was left out.",
+            "One of the numbers was left out.",
             "The carrying or borrowing was forgotten.",
-            "One part was left out.",
+            "One of the numbers was left out.",
             null
           ],
           "check": [
@@ -33171,10 +33171,10 @@
             "Look for a pair whose sum is a whole number."
           ],
           "whyWrong": [
-            "One part was left out.",
+            "One of the numbers was left out.",
             "The carrying or borrowing was forgotten.",
             null,
-            "One part was left out."
+            "One of the numbers was left out."
           ],
           "check": [
             "Eq(Rational(66,25) + Rational(59,10) + Rational(184,25), Rational(159,10))"
@@ -33606,10 +33606,10 @@
             "Look for a pair whose sum is a whole number."
           ],
           "whyWrong": [
-            "One part was left out.",
+            "One of the numbers was left out.",
             null,
             "The carrying or borrowing was forgotten.",
-            "One part was left out."
+            "One of the numbers was left out."
           ],
           "check": [
             "Eq(Rational(33,4) + Rational(9,5) + Rational(3,4), Rational(54,5))"
@@ -36883,7 +36883,7 @@
         },
         {
           "id": "g6-de-F-6b",
-          "statement": "There are $9.2$ m of cloth. At most how many $1.5$ m skirts can be made?",
+          "statement": "There are $9.2$ m of cloth. One skirt takes $1.5$ m. At most how many skirts can be made?",
           "options": [
             "$7$",
             "$5$",
@@ -38911,7 +38911,7 @@
             "That is the total of the four months.",
             null,
             "The carrying or borrowing was forgotten.",
-            "One part was left out."
+            "Only July was subtracted. Subtract all four months."
           ],
           "figure": {
             "mode": "barChart",
@@ -42832,9 +42832,9 @@
           ],
           "whyWrong": [
             null,
-            "Compare place by place, starting with the tenths.",
-            "Compare place by place, starting with the tenths.",
-            "To write a percent as a decimal, divide by $100$."
+            "Write all three as percents and compare again. One is larger.",
+            "Write all three as percents and compare again. One is larger.",
+            "To get a percent, multiply by $100$."
           ],
           "check": [
             "Eq(Max(Rational(3,5)*100, Rational(113,2), Rational(58,1)), Rational(60,1))",
@@ -48441,9 +48441,9 @@
             "Write all three as percents, then compare."
           ],
           "whyWrong": [
-            "Compare place by place, starting with the tenths.",
-            "Compare place by place, starting with the tenths.",
-            "To write a percent as a decimal, divide by $100$.",
+            "Write all three as percents and compare again. One is larger.",
+            "Write all three as percents and compare again. One is larger.",
+            "To get a percent, multiply by $100$.",
             null
           ],
           "check": [
@@ -56325,10 +56325,10 @@
             "Write all three as percents, then compare."
           ],
           "whyWrong": [
-            "Compare place by place, starting with the tenths.",
-            "Compare place by place, starting with the tenths.",
+            "Write all three as percents and compare again. One is larger.",
+            "Write all three as percents and compare again. One is larger.",
             null,
-            "To write a percent as a decimal, divide by $100$."
+            "To get a percent, multiply by $100$."
           ],
           "check": [
             "Eq(Max(Rational(3,4)*100, Rational(70,1), Rational(72,1)), Rational(75,1))",
@@ -58207,7 +58207,7 @@
         },
         {
           "id": "g6-pc-B-7a",
-          "statement": "$A$ is $40\\%$ of $90$ and $B$ is $60\\%$ of $50$. Which is larger, and by how much?",
+          "statement": "$A$ is $40\\%$ of $90$ and $B$ is $60\\%$ of $50$. Which is larger, and by how much? Write the letter and the number with a comma between them.",
           "options": [
             "$B$, $6$",
             "$B$, $20$",
@@ -58220,7 +58220,7 @@
             "A larger percent does not always give a larger result."
           ],
           "whyWrong": [
-            "Compare place by place, starting with the tenths.",
+            "Compare the two results again. The other one is larger.",
             "Compare the results, not the percents.",
             "That is the larger number itself. The difference was asked for.",
             null
@@ -58752,7 +58752,7 @@
         },
         {
           "id": "g6-pc-B-7b",
-          "statement": "$A$ is $15\\%$ of $200$ and $B$ is $75\\%$ of $48$. Which is larger, and by how much?",
+          "statement": "$A$ is $15\\%$ of $200$ and $B$ is $75\\%$ of $48$. Which is larger, and by how much? Write the letter and the number with a comma between them.",
           "options": [
             "$A$, $6$",
             "$B$, $60$",
@@ -58765,7 +58765,7 @@
             "A larger percent does not always give a larger result."
           ],
           "whyWrong": [
-            "Compare place by place, starting with the tenths.",
+            "Compare the two results again. The other one is larger.",
             "Compare the results, not the percents.",
             null,
             "That is the larger number itself. The difference was asked for."
@@ -59251,7 +59251,7 @@
         },
         {
           "id": "g6-pc-B-7c",
-          "statement": "$A$ is $30\\%$ of $70$ and $B$ is $12\\%$ of $150$. Which is larger, and by how much?",
+          "statement": "$A$ is $30\\%$ of $70$ and $B$ is $12\\%$ of $150$. Which is larger, and by how much? Write the letter and the number with a comma between them.",
           "options": [
             "$B$, $3$",
             "$A$, $3$",
@@ -59264,7 +59264,7 @@
             "A larger percent does not always give a larger result."
           ],
           "whyWrong": [
-            "Compare place by place, starting with the tenths.",
+            "Compare the two results again. The other one is larger.",
             null,
             "Compare the results, not the percents.",
             "That is the larger number itself. The difference was asked for."
@@ -59549,8 +59549,8 @@
             "Divide each score by its own full marks."
           ],
           "whyWrong": [
-            "Compare place by place, starting with the tenths.",
-            "Compare place by place, starting with the tenths.",
+            "Write all three as percents and compare again. One is larger.",
+            "Write all three as percents and compare again. One is larger.",
             null,
             "That is a score, not a percent."
           ],
@@ -59893,9 +59893,9 @@
             "Divide each score by its own full marks."
           ],
           "whyWrong": [
-            "Compare place by place, starting with the tenths.",
+            "Write all three as percents and compare again. One is larger.",
             null,
-            "Compare place by place, starting with the tenths.",
+            "Write all three as percents and compare again. One is larger.",
             "That is a score, not a percent."
           ],
           "check": [
@@ -60197,10 +60197,10 @@
           "correctIndex": 3,
           "explanation": "$250 - 30 = 220$. $\\frac{220}{250} = 88\\%$.",
           "hints": [
-            "The part asked about is not the part taken away."
+            "The question is about the taken seats, not the empty ones."
           ],
           "whyWrong": [
-            "That is the percent of the part taken away.",
+            "That is the percent of empty seats.",
             "There is a slip in the calculation.",
             "There is a slip in the calculation.",
             null
@@ -60238,8 +60238,8 @@
           ],
           "whyWrong": [
             null,
-            "Compare place by place, starting with the tenths.",
-            "Compare place by place, starting with the tenths.",
+            "Write all three as percents and compare again. One is larger.",
+            "Write all three as percents and compare again. One is larger.",
             "That is a score, not a percent."
           ],
           "check": [
@@ -60995,7 +60995,7 @@
         },
         {
           "id": "g6-pc-E-3a",
-          "statement": "The same shoes cost $60\\,000$ tugriks in two shops. Shop $A$ takes $20\\%$ off and shop $B$ takes $15\\,000$ tugriks off. Where are they cheaper, and by how many tugriks?",
+          "statement": "The same shoes cost $60\\,000$ tugriks in two shops. Shop $A$ takes $20\\%$ off and shop $B$ takes $15\\,000$ tugriks off. Where are they cheaper, and by how many tugriks? Write the letter and the number with a comma between them.",
           "options": [
             "$B$, $3000$",
             "$A$, $3000$",
@@ -61009,7 +61009,7 @@
           ],
           "whyWrong": [
             null,
-            "Compare place by place, starting with the tenths.",
+            "Compare the two discounts in tugriks. The other shop is cheaper.",
             "That is the price to pay, not the difference.",
             "That is the discount, not the difference."
           ],
@@ -61149,7 +61149,7 @@
             "$39\\,600$",
             "$3600$",
             "$32\\,400$",
-            "$36\\,100$"
+            "$36\\,010$"
           ],
           "correctIndex": 0,
           "explanation": "$0.1 \\cdot 36\\,000 = 3600$. $36\\,000 + 3600 = 39\\,600$ tugriks.",
@@ -61218,7 +61218,7 @@
         },
         {
           "id": "g6-pc-E-3b",
-          "statement": "The same shoes cost $80\\,000$ tugriks in two shops. Shop $A$ takes $30\\%$ off and shop $B$ takes $20\\,000$ tugriks off. Where are they cheaper, and by how many tugriks?",
+          "statement": "The same shoes cost $80\\,000$ tugriks in two shops. Shop $A$ takes $30\\%$ off and shop $B$ takes $20\\,000$ tugriks off. Where are they cheaper, and by how many tugriks? Write the letter and the number with a comma between them.",
           "options": [
             "$B$, $4000$",
             "$A$, $56\\,000$",
@@ -61231,7 +61231,7 @@
             "How many tugriks is $30\\%$ of $80\\,000$?"
           ],
           "whyWrong": [
-            "Compare place by place, starting with the tenths.",
+            "Compare the two discounts in tugriks. The other shop is cheaper.",
             "That is the price to pay, not the difference.",
             null,
             "That is the discount, not the difference."
@@ -61441,7 +61441,7 @@
         },
         {
           "id": "g6-pc-E-3c",
-          "statement": "The same shoes cost $45\\,000$ tugriks in two shops. Shop $A$ takes $20\\%$ off and shop $B$ takes $7000$ tugriks off. Where are they cheaper, and by how many tugriks?",
+          "statement": "The same shoes cost $45\\,000$ tugriks in two shops. Shop $A$ takes $20\\%$ off and shop $B$ takes $7000$ tugriks off. Where are they cheaper, and by how many tugriks? Write the letter and the number with a comma between them.",
           "options": [
             "$A$, $2000$",
             "$B$, $2000$",
@@ -61455,7 +61455,7 @@
           ],
           "whyWrong": [
             null,
-            "Compare place by place, starting with the tenths.",
+            "Compare the two discounts in tugriks. The other shop is cheaper.",
             "That is the price to pay, not the difference.",
             "That is the discount, not the difference."
           ],
@@ -61561,7 +61561,7 @@
             "$24\\,000$"
           ],
           "correctIndex": 3,
-          "explanation": "The last one is $0.6 \\cdot 15\\,000 = 9000$. The others are $15\\,000$. In all $15\\,000 + 9000 = 24\\,000$ tugriks.",
+          "explanation": "The last one is $0.6 \\cdot 15\\,000 = 9000$. The other one is $15\\,000$. In all $15\\,000 + 9000 = 24\\,000$ tugriks.",
           "hints": [
             "Which tickets are at full price?"
           ],
@@ -61703,7 +61703,7 @@
         },
         {
           "id": "g6-pc-F-3a",
-          "statement": "Which seedling grew by the larger percent? Write that percent too.\n\n| Seedling | At first (cm) | A month later (cm) |\n| --- | --- | --- |\n| $A$ | $20$ | $28$ |\n| $B$ | $50$ | $60$ |\n\n",
+          "statement": "Which seedling grew by the larger percent? Write that percent too, with a comma after the letter.\n\n| Seedling | At first (cm) | A month later (cm) |\n| --- | --- | --- |\n| $A$ | $20$ | $28$ |\n| $B$ | $50$ | $60$ |\n\n",
           "options": [
             "$B$, $20\\%$",
             "$B$, $40\\%$",
@@ -61716,8 +61716,8 @@
             "Divide each growth by its own first height."
           ],
           "whyWrong": [
-            "Compare place by place, starting with the tenths.",
-            "Compare place by place, starting with the tenths.",
+            "The other seedling grew by the larger percent.",
+            "The other seedling grew by the larger percent.",
             null,
             "That is the growth in centimetres."
           ],
@@ -61756,7 +61756,7 @@
           "whyWrong": [
             "The second percent is of a larger number, so the first number does not come back.",
             "The work stops too early. One more step is needed.",
-            "The work stops too early. One more step is needed.",
+            "The increase, which comes first, was left out.",
             null
           ],
           "check": [
@@ -62049,7 +62049,7 @@
         },
         {
           "id": "g6-pc-F-3b",
-          "statement": "Which seedling grew by the larger percent? Write that percent too.\n\n| Seedling | At first (cm) | A month later (cm) |\n| --- | --- | --- |\n| $A$ | $40$ | $50$ |\n| $B$ | $25$ | $35$ |\n\n",
+          "statement": "Which seedling grew by the larger percent? Write that percent too, with a comma after the letter.\n\n| Seedling | At first (cm) | A month later (cm) |\n| --- | --- | --- |\n| $A$ | $40$ | $50$ |\n| $B$ | $25$ | $35$ |\n\n",
           "options": [
             "$A$, $25\\%$",
             "$B$, $40\\%$",
@@ -62062,9 +62062,9 @@
             "Divide each growth by its own first height."
           ],
           "whyWrong": [
-            "Compare place by place, starting with the tenths.",
+            "The other seedling grew by the larger percent.",
             null,
-            "Compare place by place, starting with the tenths.",
+            "The other seedling grew by the larger percent.",
             "That is the growth in centimetres."
           ],
           "check": [
@@ -62103,7 +62103,7 @@
             "The second percent is of a larger number, so the first number does not come back.",
             "The work stops too early. One more step is needed.",
             null,
-            "The work stops too early. One more step is needed."
+            "The increase, which comes first, was left out."
           ],
           "check": [
             "Eq(400*Rational(100+50,100)*Rational(100-50,100), 300)"
@@ -62272,7 +62272,7 @@
             "Try $100$ as the original amount."
           ],
           "whyWrong": [
-            "It cannot go down by more than all of it.",
+            "Nothing can fall by more than $100\\%$.",
             null,
             "To write a percent as a decimal, divide by $100$.",
             "To write a percent as a decimal, divide by $100$."
@@ -62395,7 +62395,7 @@
         },
         {
           "id": "g6-pc-F-3c",
-          "statement": "Which seedling grew by the larger percent? Write that percent too.\n\n| Seedling | At first (cm) | A month later (cm) |\n| --- | --- | --- |\n| $A$ | $30$ | $36$ |\n| $B$ | $40$ | $50$ |\n\n",
+          "statement": "Which seedling grew by the larger percent? Write that percent too, with a comma after the letter.\n\n| Seedling | At first (cm) | A month later (cm) |\n| --- | --- | --- |\n| $A$ | $30$ | $36$ |\n| $B$ | $40$ | $50$ |\n\n",
           "options": [
             "$B$, $25\\%$",
             "$A$, $20\\%$",
@@ -62409,8 +62409,8 @@
           ],
           "whyWrong": [
             null,
-            "Compare place by place, starting with the tenths.",
-            "Compare place by place, starting with the tenths.",
+            "The other seedling grew by the larger percent.",
+            "The other seedling grew by the larger percent.",
             "That is the growth in centimetres."
           ],
           "check": [
@@ -62449,7 +62449,7 @@
             "The second percent is of a larger number, so the first number does not come back.",
             null,
             "The work stops too early. One more step is needed.",
-            "The work stops too early. One more step is needed."
+            "The increase, which comes first, was left out."
           ],
           "check": [
             "Eq(300*Rational(100+10,100)*Rational(100-10,100), 297)"
@@ -63102,7 +63102,7 @@
         },
         {
           "id": "g6-pc-G-6a",
-          "statement": "$20\\%$ of $A$ is $14$ and $35\\%$ of $B$ is $21$. Which of $A$ and $B$ is larger, and by how much?",
+          "statement": "$20\\%$ of $A$ is $14$ and $35\\%$ of $B$ is $21$. Which of $A$ and $B$ is larger, and by how much? Write the letter and the number with a comma between them.",
           "options": [
             "$B$, $10$",
             "$B$, $7$",
@@ -63115,7 +63115,7 @@
             "Find $A$ and $B$ separately."
           ],
           "whyWrong": [
-            "Compare place by place, starting with the tenths.",
+            "Compare the two results again. The other one is larger.",
             "Compare the wholes, not the parts.",
             null,
             "That is the larger number itself. The difference was asked for."
@@ -63600,7 +63600,7 @@
         },
         {
           "id": "g6-pc-G-6b",
-          "statement": "$40\\%$ of $A$ is $32$ and $25\\%$ of $B$ is $24$. Which of $A$ and $B$ is larger, and by how much?",
+          "statement": "$40\\%$ of $A$ is $32$ and $25\\%$ of $B$ is $24$. Which of $A$ and $B$ is larger, and by how much? Write the letter and the number with a comma between them.",
           "options": [
             "$A$, $16$",
             "$B$, $16$",
@@ -63613,7 +63613,7 @@
             "Find $A$ and $B$ separately."
           ],
           "whyWrong": [
-            "Compare place by place, starting with the tenths.",
+            "Compare the two results again. The other one is larger.",
             null,
             "Compare the wholes, not the parts.",
             "That is the larger number itself. The difference was asked for."
@@ -64352,7 +64352,7 @@
         },
         {
           "id": "g6-pc-G-6c",
-          "statement": "$30\\%$ of $A$ is $27$ and $60\\%$ of $B$ is $48$. Which of $A$ and $B$ is larger, and by how much?",
+          "statement": "$30\\%$ of $A$ is $27$ and $60\\%$ of $B$ is $48$. Which of $A$ and $B$ is larger, and by how much? Write the letter and the number with a comma between them.",
           "options": [
             "$A$, $10$",
             "$B$, $10$",
@@ -64366,7 +64366,7 @@
           ],
           "whyWrong": [
             null,
-            "Compare place by place, starting with the tenths.",
+            "Compare the two results again. The other one is larger.",
             "Compare the wholes, not the parts.",
             "That is the larger number itself. The difference was asked for."
           ],
@@ -64594,7 +64594,7 @@
         },
         {
           "id": "g6-pc-H-5a",
-          "statement": "A family wrote all its monthly expenses in percents. The percent for “Clothes” is wrong and the others are right. What percent should be there?\n\n| Expense | Percent |\n| --- | --- |\n| Food | $45\\%$ |\n| Firewood | $20\\%$ |\n| Clothes | $25\\%$ |\n| Other | $15\\%$ |\n\n",
+          "statement": "A family wrote all its monthly expenses in percents. The percent for “Clothes” is wrong and the other three rows are right. What percent should be there?\n\n| Expense | Percent |\n| --- | --- |\n| Food | $45\\%$ |\n| Firewood | $20\\%$ |\n| Clothes | $25\\%$ |\n| Other | $15\\%$ |\n\n",
           "options": [
             "$25\\%$",
             "$30\\%$",
@@ -64602,7 +64602,7 @@
             "$5\\%$"
           ],
           "correctIndex": 2,
-          "explanation": "The others make $45 + 20 + 15 = 80$. $100\\% - 80\\% = 20\\%$.",
+          "explanation": "The other three rows make $45 + 20 + 15 = 80$. $100\\% - 80\\% = 20\\%$.",
           "hints": [
             "What percent must all the expenses make together?"
           ],
@@ -64857,7 +64857,7 @@
         },
         {
           "id": "g6-pc-H-5b",
-          "statement": "A family wrote all its monthly expenses in percents. The percent for “Food” is wrong and the others are right. What percent should be there?\n\n| Expense | Percent |\n| --- | --- |\n| Food | $40\\%$ |\n| Firewood | $15\\%$ |\n| Clothes | $30\\%$ |\n| Other | $25\\%$ |\n\n",
+          "statement": "A family wrote all its monthly expenses in percents. The percent for “Food” is wrong and the other three rows are right. What percent should be there?\n\n| Expense | Percent |\n| --- | --- |\n| Food | $40\\%$ |\n| Firewood | $15\\%$ |\n| Clothes | $30\\%$ |\n| Other | $25\\%$ |\n\n",
           "options": [
             "$40\\%$",
             "$30\\%$",
@@ -64865,7 +64865,7 @@
             "$10\\%$"
           ],
           "correctIndex": 1,
-          "explanation": "The others make $15 + 30 + 25 = 70$. $100\\% - 70\\% = 30\\%$.",
+          "explanation": "The other three rows make $15 + 30 + 25 = 70$. $100\\% - 70\\% = 30\\%$.",
           "hints": [
             "What percent must all the expenses make together?"
           ],
@@ -65120,7 +65120,7 @@
         },
         {
           "id": "g6-pc-H-5c",
-          "statement": "A family wrote all its monthly expenses in percents. The percent for “Firewood” is wrong and the others are right. What percent should be there?\n\n| Expense | Percent |\n| --- | --- |\n| Food | $50\\%$ |\n| Firewood | $20\\%$ |\n| Clothes | $15\\%$ |\n| Other | $20\\%$ |\n\n",
+          "statement": "A family wrote all its monthly expenses in percents. The percent for “Firewood” is wrong and the other three rows are right. What percent should be there?\n\n| Expense | Percent |\n| --- | --- |\n| Food | $50\\%$ |\n| Firewood | $20\\%$ |\n| Clothes | $15\\%$ |\n| Other | $20\\%$ |\n\n",
           "options": [
             "$15\\%$",
             "$20\\%$",
@@ -65128,7 +65128,7 @@
             "$5\\%$"
           ],
           "correctIndex": 0,
-          "explanation": "The others make $50 + 15 + 20 = 85$. $100\\% - 85\\% = 15\\%$.",
+          "explanation": "The other three rows make $50 + 15 + 20 = 85$. $100\\% - 85\\% = 15\\%$.",
           "hints": [
             "What percent must all the expenses make together?"
           ],
@@ -65260,7 +65260,7 @@
           "whyWrong": [
             "$6$ is the difference, not the number of boys.",
             "$6$ is the difference, not the number of girls.",
-            "The work stops too early. One more step is needed.",
+            "That is only the number of boys.",
             null
           ],
           "check": [
@@ -65359,8 +65359,8 @@
           "id": "g6-pc-Challenge-1b",
           "statement": "$45\\%$ of the children in a race are boys and the rest are girls. There are $6$ more girls than boys. How many children are in the race?",
           "options": [
-            "$33$",
             "$27$",
+            "$33$",
             "$60$",
             "$30$"
           ],
@@ -65370,8 +65370,8 @@
             "What is the difference between the percents of boys and girls?"
           ],
           "whyWrong": [
-            "The work stops too early. One more step is needed.",
-            "The work stops too early. One more step is needed.",
+            "That is only the number of boys.",
+            "That is only the number of girls.",
             null,
             "There is a slip in the calculation."
           ],
@@ -65471,9 +65471,9 @@
           "id": "g6-pc-Challenge-1c",
           "statement": "$35\\%$ of the children in a race are boys and the rest are girls. There are $12$ more girls than boys. How many children are in the race?",
           "options": [
-            "$26$",
-            "$40$",
             "$14$",
+            "$40$",
+            "$26$",
             "$20$"
           ],
           "correctIndex": 1,
@@ -65482,9 +65482,9 @@
             "What is the difference between the percents of boys and girls?"
           ],
           "whyWrong": [
-            "The work stops too early. One more step is needed.",
+            "That is only the number of boys.",
             null,
-            "The work stops too early. One more step is needed.",
+            "That is only the number of girls.",
             "There is a slip in the calculation."
           ],
           "check": [
@@ -66430,7 +66430,7 @@
             "Which one lies between two whole numbers?"
           ],
           "whyWrong": [
-            "Negative whole numbers are integers too.",
+            "This is a negative integer.",
             null,
             "Zero is an integer.",
             "This is an integer."
@@ -67252,9 +67252,9 @@
             "Which one lies between two whole numbers?"
           ],
           "whyWrong": [
-            "Negative whole numbers are integers too.",
+            "This is a negative integer.",
             "This is an integer.",
-            "Negative whole numbers are integers too.",
+            "This is a negative integer.",
             null
           ],
           "check": [
@@ -68076,7 +68076,7 @@
           "whyWrong": [
             "This is an integer.",
             null,
-            "Negative whole numbers are integers too.",
+            "This is a negative integer.",
             "Zero is an integer."
           ],
           "check": [
@@ -68238,7 +68238,7 @@
           "correctIndex": 1,
           "explanation": "$-48 < -47$ and $-49 < -47$. The larger the size of a negative, the smaller the number.",
           "hints": [
-            "On which side of $-47$ must the number be?"
+            "On which side of $-47$ must the number we want be?"
           ],
           "whyWrong": [
             "Among negatives the one nearer zero is larger.",
@@ -68792,7 +68792,7 @@
           "correctIndex": 3,
           "explanation": "$-60 > -62$ and $-61 > -62$. The smaller the size of a negative, the larger the number.",
           "hints": [
-            "On which side of $-62$ must the number be?"
+            "On which side of $-62$ must the number we want be?"
           ],
           "whyWrong": [
             "Among negatives the one nearer zero is larger.",
@@ -69199,7 +69199,7 @@
             "There are negative two-digit numbers too.",
             null,
             "That is the largest negative two-digit number.",
-            "That is the largest one."
+            "That is the largest two-digit number."
           ],
           "check": [
             "-99 < -10",
@@ -69347,7 +69347,7 @@
           "correctIndex": 1,
           "explanation": "$-90 > -93$ and $-91 > -93$ and $-92 > -93$. The smaller the size of a negative, the larger the number.",
           "hints": [
-            "On which side of $-93$ must the number be?"
+            "On which side of $-93$ must the number we want be?"
           ],
           "whyWrong": [
             "Among negatives the one nearer zero is larger.",
@@ -69789,7 +69789,7 @@
             "Picture where it is on the number line."
           ],
           "whyWrong": [
-            "That is the smallest one.",
+            "That is the smallest three-digit number.",
             "This number has two digits.",
             "This number is positive.",
             null
@@ -69873,7 +69873,7 @@
             "$-14$"
           ],
           "correctIndex": 1,
-          "explanation": "The absolute value is positive, $|7| = 7$. The minus in front stays: $-7$.",
+          "explanation": "$|-7| = 7$. The minus in front stays: $-7$.",
           "hints": [
             "Which sign is inside the bars and which is outside?"
           ],
@@ -69954,7 +69954,7 @@
           ],
           "whyWrong": [
             "Zero was not counted.",
-            "The negative numbers were not counted.",
+            "The negative numbers and zero were not counted.",
             "An end value was counted wrongly.",
             null
           ],
@@ -70182,7 +70182,7 @@
             "$-10$"
           ],
           "correctIndex": 0,
-          "explanation": "The absolute value is positive, $|5| = 5$. The minus in front stays: $-5$.",
+          "explanation": "$|5| = 5$. The minus in front stays: $-5$.",
           "hints": [
             "Which sign is inside the bars and which is outside?"
           ],
@@ -70219,7 +70219,7 @@
             "$-10,\\ 10$"
           ],
           "correctIndex": 1,
-          "explanation": "$|x| = 7$. Two numbers are $7$ units from zero: $-7$ and $7$.",
+          "explanation": "$|x| = 10 - 3 = 7$. Two numbers are $7$ units from zero: $-7$ and $7$.",
           "hints": [
             "How many numbers are at the same distance from zero?"
           ],
@@ -70263,7 +70263,7 @@
           ],
           "whyWrong": [
             "Zero was not counted.",
-            "The negative numbers were not counted.",
+            "The negative numbers and zero were not counted.",
             null,
             "An end value was counted wrongly."
           ],
@@ -70462,7 +70462,7 @@
             "Absolute value is a distance from zero, so it is never negative.",
             "The sign of the answer is wrong.",
             null,
-            "Absolute value is a distance from zero, so it is never negative."
+            "Find the two absolute values, then subtract: $6 - 15$."
           ],
           "check": [
             "Eq(Abs(6) - Abs(-15), -9)"
@@ -70528,7 +70528,7 @@
             "$-2,\\ 2$"
           ],
           "correctIndex": 0,
-          "explanation": "$|x| = 6$. Two numbers are $6$ units from zero: $-6$ and $6$.",
+          "explanation": "$|x| = 2 + 4 = 6$. Two numbers are $6$ units from zero: $-6$ and $6$.",
           "hints": [
             "How many numbers are at the same distance from zero?"
           ],
@@ -70573,7 +70573,7 @@
           "whyWrong": [
             "Zero was not counted.",
             null,
-            "The negative numbers were not counted.",
+            "The negative numbers and zero were not counted.",
             "An end value was counted wrongly."
           ],
           "check": [
@@ -71401,12 +71401,12 @@
         },
         {
           "id": "g6-in-D-8a",
-          "statement": "Bilguun wrote $-7 + 3 = -10$. Write the right answer and say what went wrong.",
+          "statement": "Bilguun wrote $-7 + 3 = -10$. Write the right answer.",
           "options": [
-            "$-4$, the sizes should be subtracted",
-            "$4$, the sizes should be subtracted",
-            "$10$, only the sign is wrong",
-            "$-10$, there is no mistake"
+            "$-4$",
+            "$4$",
+            "$10$",
+            "$-10$"
           ],
           "correctIndex": 0,
           "explanation": "The signs differ, so subtract: $7 - 3 = 4$. The larger size is negative, so $-4$.",
@@ -72071,12 +72071,12 @@
         },
         {
           "id": "g6-in-D-8b",
-          "statement": "Bilguun wrote $6 + (-10) = -16$. Write the right answer and say what went wrong.",
+          "statement": "Bilguun wrote $6 + (-10) = -16$. Write the right answer.",
           "options": [
-            "$-4$, the sizes should be subtracted",
-            "$4$, the sizes should be subtracted",
-            "$16$, only the sign is wrong",
-            "$-16$, there is no mistake"
+            "$-4$",
+            "$4$",
+            "$16$",
+            "$-16$"
           ],
           "correctIndex": 0,
           "explanation": "The signs differ, so subtract: $10 - 6 = 4$. The larger size is negative, so $-4$.",
@@ -72741,12 +72741,12 @@
         },
         {
           "id": "g6-in-D-8c",
-          "statement": "Bilguun wrote $-12 + 5 = -17$. Write the right answer and say what went wrong.",
+          "statement": "Bilguun wrote $-12 + 5 = -17$. Write the right answer.",
           "options": [
-            "$-7$, the sizes should be subtracted",
-            "$7$, the sizes should be subtracted",
-            "$17$, only the sign is wrong",
-            "$-17$, there is no mistake"
+            "$-7$",
+            "$7$",
+            "$17$",
+            "$-17$"
           ],
           "correctIndex": 0,
           "explanation": "The signs differ, so subtract: $12 - 5 = 7$. The larger size is negative, so $-7$.",
@@ -72846,7 +72846,7 @@
             "The subtraction was done the wrong way round.",
             "The wrong operation was used.",
             null,
-            "The sign of the answer is wrong."
+            "The sign of the first number stays the same."
           ],
           "check": [
             "Eq(3 - (11), -8)"
@@ -73033,7 +73033,7 @@
           ],
           "whyWrong": [
             "It fell, so the change is negative.",
-            "Subtracting a negative is adding its opposite.",
+            "Subtract yesterday's temperature, do not add it.",
             null,
             "Work out the change in all four cities."
           ],
@@ -73071,7 +73071,7 @@
           "whyWrong": [
             "Subtracting a negative is adding its opposite.",
             "The sign of the answer is wrong.",
-            "The sign of the answer is wrong.",
+            "The sign of the first number stays the same.",
             null
           ],
           "check": [
@@ -73147,7 +73147,7 @@
             "The subtraction was done the wrong way round.",
             null,
             "Subtracting a negative is adding its opposite.",
-            "The sign of the answer is wrong."
+            "The sign of the first number stays the same."
           ],
           "check": [
             "Eq(-7 - (-12), 5)"
@@ -73373,7 +73373,7 @@
             "Subtracting a negative is adding its opposite.",
             "The sign of the answer is wrong.",
             null,
-            "The sign of the answer is wrong."
+            "The sign of the first number stays the same."
           ],
           "check": [
             "Eq(-3 - (-10), 7)",
@@ -73448,7 +73448,7 @@
             null,
             "The subtraction was done the wrong way round.",
             "The wrong operation was used.",
-            "The sign of the answer is wrong."
+            "The sign of the first number stays the same."
           ],
           "check": [
             "Eq(-8 - (6), -14)"
@@ -73636,7 +73636,7 @@
           "whyWrong": [
             null,
             "It fell, so the change is negative.",
-            "Subtracting a negative is adding its opposite.",
+            "Subtract yesterday's temperature, do not add it.",
             "Work out the change in all four cities."
           ],
           "check": [
@@ -73674,7 +73674,7 @@
             "Subtracting a negative is adding its opposite.",
             null,
             "The sign of the answer is wrong.",
-            "The sign of the answer is wrong."
+            "The sign of the first number stays the same."
           ],
           "check": [
             "Eq(7 - (-5), 12)",
@@ -74526,7 +74526,7 @@
             "Add when it gets warmer, subtract when it gets colder."
           ],
           "whyWrong": [
-            "The sign of the answer is wrong.",
+            "It got colder by evening, so subtract the last change.",
             "That is the noon temperature.",
             "The sign of the answer is wrong.",
             null
@@ -74816,7 +74816,7 @@
         },
         {
           "id": "g6-in-G-7a",
-          "statement": "A kiosk's profit is given in thousands of tugriks. A negative number is a loss.\n\n| Week | $1$ | $2$ | $3$ | $4$ |\n| --- | --- | --- | --- | --- |\n| Profit | $25$ | $-18$ | $\\square$ | $32$ |\n\nThe total for the four weeks is $24$ thousand tugriks. Find the profit in week $3$.",
+          "statement": "A kiosk's profit is given in thousands of tugriks. A negative number is a loss.\n\n| Week | $1$ | $2$ | $3$ | $4$ |\n| --- | --- | --- | --- | --- |\n| Profit | $25$ | $-18$ | $\\square$ | $32$ |\n\nThe total for the four weeks is $24$ thousand tugriks. Find the profit in week $3$, in thousands of tugriks.",
           "options": [
             "$39$ thousand tugriks",
             "$-15$ thousand tugriks",
@@ -74866,7 +74866,7 @@
             "Add when it gets warmer, subtract when it gets colder."
           ],
           "whyWrong": [
-            "The sign of the answer is wrong.",
+            "It got colder by evening, so subtract the last change.",
             "That is the noon temperature.",
             null,
             "The sign of the answer is wrong."
@@ -75156,7 +75156,7 @@
         },
         {
           "id": "g6-in-G-7b",
-          "statement": "A kiosk's profit is given in thousands of tugriks. A negative number is a loss.\n\n| Week | $1$ | $2$ | $3$ | $4$ |\n| --- | --- | --- | --- | --- |\n| Profit | $-20$ | $14$ | $-9$ | $\\square$ |\n\nThe total for the four weeks is $8$ thousand tugriks. Find the profit in week $4$.",
+          "statement": "A kiosk's profit is given in thousands of tugriks. A negative number is a loss.\n\n| Week | $1$ | $2$ | $3$ | $4$ |\n| --- | --- | --- | --- | --- |\n| Profit | $-20$ | $14$ | $-9$ | $\\square$ |\n\nThe total for the four weeks is $8$ thousand tugriks. Find the profit in week $4$, in thousands of tugriks.",
           "options": [
             "$23$ thousand tugriks",
             "$-15$ thousand tugriks",
@@ -75206,7 +75206,7 @@
             "Add when it gets warmer, subtract when it gets colder."
           ],
           "whyWrong": [
-            "The sign of the answer is wrong.",
+            "It got warmer by evening, so add the last change.",
             null,
             "That is the noon temperature.",
             "The sign of the answer is wrong."
@@ -75496,7 +75496,7 @@
         },
         {
           "id": "g6-in-G-7c",
-          "statement": "A kiosk's profit is given in thousands of tugriks. A negative number is a loss.\n\n| Week | $1$ | $2$ | $3$ | $4$ |\n| --- | --- | --- | --- | --- |\n| Profit | $\\square$ | $-35$ | $28$ | $12$ |\n\nThe total for the four weeks is $22$ thousand tugriks. Find the profit in week $1$.",
+          "statement": "A kiosk's profit is given in thousands of tugriks. A negative number is a loss.\n\n| Week | $1$ | $2$ | $3$ | $4$ |\n| --- | --- | --- | --- | --- |\n| Profit | $\\square$ | $-35$ | $28$ | $12$ |\n\nThe total for the four weeks is $22$ thousand tugriks. Find the profit in week $1$, in thousands of tugriks.",
           "options": [
             "$5$ thousand tugriks",
             "$-17$ thousand tugriks",
@@ -75602,7 +75602,7 @@
           "whyWrong": [
             "The order of operations was broken.",
             null,
-            "The sign of the answer is wrong.",
+            "Check the sign of the product again.",
             "The sign of the answer is wrong."
           ],
           "check": [
@@ -75638,7 +75638,7 @@
           ],
           "whyWrong": [
             "The second step is missing.",
-            "The sign of the answer is wrong.",
+            "Check the sign of the product again.",
             null,
             "The order of operations was broken."
           ],
@@ -76184,7 +76184,7 @@
           "whyWrong": [
             null,
             "The order of operations was broken.",
-            "The sign of the answer is wrong.",
+            "Check the sign of the product again.",
             "The sign of the answer is wrong."
           ],
           "check": [
@@ -76221,7 +76221,7 @@
           "whyWrong": [
             "The second step is missing.",
             null,
-            "The sign of the answer is wrong.",
+            "Check the sign of the product again.",
             "The order of operations was broken."
           ],
           "check": [
@@ -76765,7 +76765,7 @@
           ],
           "whyWrong": [
             "The order of operations was broken.",
-            "The sign of the answer is wrong.",
+            "Check the sign of the product again.",
             "The sign of the answer is wrong.",
             null
           ],
@@ -76803,7 +76803,7 @@
           "whyWrong": [
             null,
             "The second step is missing.",
-            "The sign of the answer is wrong.",
+            "Check the sign of the product again.",
             "The order of operations was broken."
           ],
           "check": [
@@ -77471,7 +77471,7 @@
           "whyWrong": [
             "Use the fact that two negatives give a positive product.",
             null,
-            "Count the negative factors again.",
+            "Take the largest of the positive numbers.",
             "The sign of the answer is wrong."
           ],
           "check": [
@@ -77583,7 +77583,7 @@
           "whyWrong": [
             null,
             "Use the fact that two negatives give a positive product.",
-            "Count the negative factors again.",
+            "Take the largest of the positive numbers.",
             "The sign of the answer is wrong."
           ],
           "check": [
@@ -77851,7 +77851,7 @@
         },
         {
           "id": "g6-fm-A-5a",
-          "statement": "$24$ chairs are set out in equal rows. There must be more than one row and more than one chair in a row. In how many ways can this be done?",
+          "statement": "$24$ chairs are set out in equal rows. There must be more than one row and more than one chair in a row. A different number of rows counts as a different way. In how many ways can this be done?",
           "options": [
             "$6$",
             "$8$",
@@ -78121,7 +78121,7 @@
         },
         {
           "id": "g6-fm-A-5b",
-          "statement": "$36$ chairs are set out in equal rows. There must be more than one row and more than one chair in a row. In how many ways can this be done?",
+          "statement": "$36$ chairs are set out in equal rows. There must be more than one row and more than one chair in a row. A different number of rows counts as a different way. In how many ways can this be done?",
           "options": [
             "$9$",
             "$4$",
@@ -78391,7 +78391,7 @@
         },
         {
           "id": "g6-fm-A-5c",
-          "statement": "$64$ chairs are set out in equal rows. There must be more than one row and more than one chair in a row. In how many ways can this be done?",
+          "statement": "$64$ chairs are set out in equal rows. There must be more than one row and more than one chair in a row. A different number of rows counts as a different way. In how many ways can this be done?",
           "options": [
             "$5$",
             "$7$",
@@ -78533,8 +78533,8 @@
             "How many steps are there from zero to $24$?"
           ],
           "whyWrong": [
-            "One out.",
-            "One out.",
+            "This is one step out.",
+            "This is one step out.",
             "One step is not $1$ unit.",
             null
           ],
@@ -78968,7 +78968,7 @@
             "Look for a number that $3$ divides and $6$ does not."
           ],
           "whyWrong": [
-            "This is a multiple of $6$, so it agrees with Bilguun.",
+            "This is a multiple of $6$, so it does not show that Bilguun is wrong.",
             "There is a smaller one.",
             "One of the conditions is not met.",
             null
@@ -79083,8 +79083,8 @@
             "How many steps are there from zero to $24$?"
           ],
           "whyWrong": [
-            "One out.",
-            "One out.",
+            "This is one step out.",
+            "This is one step out.",
             null,
             "One step is not $1$ unit."
           ],
@@ -79498,7 +79498,7 @@
             "Look for a number that $4$ divides and $8$ does not."
           ],
           "whyWrong": [
-            "This is a multiple of $8$, so it agrees with Bilguun.",
+            "This is a multiple of $8$, so it does not show that Bilguun is wrong.",
             "The number has to be a multiple of $4$.",
             null,
             "There is a smaller one."
@@ -79618,9 +79618,9 @@
             "How many steps are there from zero to $30$?"
           ],
           "whyWrong": [
-            "One out.",
+            "This is one step out.",
             null,
-            "One out.",
+            "This is one step out.",
             "One step is not $1$ unit."
           ],
           "figure": {
@@ -79930,9 +79930,9 @@
           ],
           "whyWrong": [
             "One out.",
-            "One number was missed.",
+            "Two numbers were missed.",
             null,
-            "One number was missed."
+            "Two numbers were missed."
           ],
           "check": [
             "Eq(81 % 3, 0)",
@@ -80052,7 +80052,7 @@
             "Look for a number that $5$ divides and $10$ does not."
           ],
           "whyWrong": [
-            "This is a multiple of $10$, so it agrees with Bilguun.",
+            "This is a multiple of $10$, so it does not show that Bilguun is wrong.",
             null,
             "The number has to be a multiple of $5$.",
             "There is a smaller one."
@@ -80300,7 +80300,7 @@
             "Subtract the primes one after another, starting with $3$."
           ],
           "whyWrong": [
-            "One number was missed.",
+            "One pair was missed.",
             "$1$ has only one factor, so it is not prime.",
             "One of the numbers added is not prime.",
             null
@@ -80343,9 +80343,9 @@
           ],
           "whyWrong": [
             null,
-            "This is not the smallest example, or it does not contradict Nomin.",
-            "This is not the smallest example, or it does not contradict Nomin.",
-            "This is not the smallest example, or it does not contradict Nomin."
+            "This number does not contradict Nomin.",
+            "This number does not contradict Nomin.",
+            "This number does not contradict Nomin."
           ],
           "check": [
             "Eq(divisor_count(2), 2)",
@@ -80541,7 +80541,7 @@
             "Subtract the primes one after another, starting with $3$."
           ],
           "whyWrong": [
-            "One number was missed.",
+            "One pair was missed.",
             null,
             "$1$ has only one factor, so it is not prime.",
             "One of the numbers added is not prime."
@@ -80586,10 +80586,10 @@
             "Look for a number that breaks the claim, starting from the smallest."
           ],
           "whyWrong": [
-            "This is not the smallest example, or it does not contradict Nomin.",
-            "This is not the smallest example, or it does not contradict Nomin.",
+            "There is a smaller one.",
+            "This number does not contradict Nomin.",
             null,
-            "This is not the smallest example, or it does not contradict Nomin."
+            "This number does not contradict Nomin."
           ],
           "check": [
             "Eq(9, 3*3)",
@@ -80626,7 +80626,7 @@
           ],
           "whyWrong": [
             "$49$ is not prime: $49 = 7 \\cdot 7$.",
-            "One number was missed.",
+            "Two numbers were missed.",
             "Not every odd number is prime.",
             null
           ],
@@ -80783,7 +80783,7 @@
             "Subtract the primes one after another, starting with $3$."
           ],
           "whyWrong": [
-            "One number was missed.",
+            "One pair was missed.",
             "$1$ has only one factor, so it is not prime.",
             "One of the numbers added is not prime.",
             null
@@ -80829,9 +80829,9 @@
           ],
           "whyWrong": [
             null,
-            "This is not the smallest example, or it does not contradict Nomin.",
-            "This is not the smallest example, or it does not contradict Nomin.",
-            "This is not the smallest example, or it does not contradict Nomin."
+            "There is a smaller one.",
+            "This number does not contradict Nomin.",
+            "This number does not contradict Nomin."
           ],
           "check": [
             "Eq(33, 3*11)",
@@ -82555,7 +82555,7 @@
         },
         {
           "id": "g6-fm-D-6a",
-          "statement": "Sukhee wrote $54$ as a product of primes: $54 = 2 \\cdot 3 \\cdot 9$. Correct it.",
+          "statement": "Sukhee wrote $54$ as a product of primes: $54 = 2 \\cdot 3 \\cdot 9$. Correct it, using powers.",
           "options": [
             "$2 \\cdot 3 \\cdot 9$",
             "$2 \\cdot 3$",
@@ -82607,9 +82607,9 @@
             "Multiply the smallest primes you can use."
           ],
           "whyWrong": [
-            "There is a smaller one, or this number does not fit.",
-            "There is a smaller one, or this number does not fit.",
-            "There is a smaller one, or this number does not fit.",
+            "This number does not fit the condition.",
+            "This number does not fit the condition.",
+            "There is a smaller one.",
             null
           ],
           "check": [
@@ -84320,7 +84320,7 @@
         },
         {
           "id": "g6-fm-D-6b",
-          "statement": "Sukhee wrote $80$ as a product of primes: $80 = 4 \\cdot 4 \\cdot 5$. Correct it.",
+          "statement": "Sukhee wrote $80$ as a product of primes: $80 = 4 \\cdot 4 \\cdot 5$. Correct it, using powers.",
           "options": [
             "$4 \\cdot 4 \\cdot 5$",
             "$2^4 \\cdot 5$",
@@ -84372,10 +84372,10 @@
             "Multiply the smallest primes you can use."
           ],
           "whyWrong": [
-            "There is a smaller one, or this number does not fit.",
-            "There is a smaller one, or this number does not fit.",
+            "There is a smaller one.",
+            "There is a smaller one.",
             null,
-            "There is a smaller one, or this number does not fit."
+            "This number does not fit the condition."
           ],
           "check": [
             "Eq(2*2*2*2, 16)",
@@ -85683,10 +85683,10 @@
             "Multiply the smallest primes you can use."
           ],
           "whyWrong": [
-            "There is a smaller one, or this number does not fit.",
+            "This number does not fit the condition.",
             null,
-            "There is a smaller one, or this number does not fit.",
-            "There is a smaller one, or this number does not fit."
+            "This number does not fit the condition.",
+            "There is a smaller one."
           ],
           "check": [
             "Eq(3*5, 15)",
@@ -89183,8 +89183,8 @@
           "whyWrong": [
             null,
             "That is the first common multiple.",
-            "One out.",
-            "The numbers were simply multiplied."
+            "That is the second common multiple.",
+            "The first common multiple is not the product of the numbers, it is smaller."
           ],
           "check": [
             "Eq(ilcm(4, 6), 12)",
@@ -89262,7 +89262,7 @@
             "The LCM is $40$, but there is a smaller $n$.",
             "One of the conditions is not met.",
             null,
-            "One of the conditions is not met."
+            "The LCM is $40$, but there is a smaller $n$."
           ],
           "check": [
             "Eq(ilcm(5, 8), 40)",
@@ -89301,7 +89301,7 @@
           ],
           "whyWrong": [
             "Tops and bottoms are not added separately.",
-            "The tops were not multiplied.",
+            "The tops were not multiplied by the same numbers as the bottoms.",
             "There is a slip in the calculation.",
             null
           ],
@@ -89414,7 +89414,7 @@
           ],
           "whyWrong": [
             "That is the first common multiple.",
-            "One out.",
+            "That is the third common multiple.",
             null,
             "This number does not work for both."
           ],
@@ -89494,7 +89494,7 @@
             null,
             "The LCM is $30$, but there is a smaller $n$.",
             "One of the conditions is not met.",
-            "One of the conditions is not met."
+            "The LCM is $30$, but there is a smaller $n$."
           ],
           "check": [
             "Eq(ilcm(3, 10), 30)",
@@ -89532,7 +89532,7 @@
           "whyWrong": [
             "Tops and bottoms are not added separately.",
             null,
-            "The tops were not multiplied.",
+            "The tops were not multiplied by the same numbers as the bottoms.",
             "There is a slip in the calculation."
           ],
           "check": [
@@ -89645,8 +89645,8 @@
           "whyWrong": [
             null,
             "That is the first common multiple.",
-            "One out.",
-            "The numbers were simply multiplied."
+            "That is the second common multiple.",
+            "The first common multiple is not the product of the numbers, it is smaller."
           ],
           "check": [
             "Eq(ilcm(8, 12), 24)",
@@ -89762,7 +89762,7 @@
           ],
           "whyWrong": [
             "Tops and bottoms are not added separately.",
-            "The tops were not multiplied.",
+            "The tops were not multiplied by the same numbers as the bottoms.",
             "There is a slip in the calculation.",
             null
           ],
@@ -90105,32 +90105,32 @@
         },
         {
           "id": "g6-fm-G-7a",
-          "statement": "Three ribbons are cut into equal pieces, as long as possible, with nothing left over.\n\n| Ribbon | Red | Yellow | Green |\n| --- | --- | --- | --- |\n| Length, cm | $36$ | $48$ | $60$ |\n\nHow many pieces are there in all?",
+          "statement": "Three ribbons are cut into equal pieces, as long as possible, with nothing left over.\n\n| Ribbon | Red | Yellow | Green |\n| --- | --- | --- | --- |\n| Length, cm | $36$ | $48$ | $84$ |\n\nHow many pieces are there in all?",
           "options": [
-            "$24$",
+            "$12$",
+            "$28$",
             "$3$",
-            "$13$",
-            "$12$"
+            "$14$"
           ],
           "correctIndex": 3,
-          "explanation": "The GCF of the three lengths is $12$ cm. $3 + 4 + 5 = 12$ pieces.",
+          "explanation": "The GCF of the three lengths is $12$ cm. $3 + 4 + 7 = 14$ pieces.",
           "hints": [
             "Find the largest number that divides all three lengths."
           ],
           "whyWrong": [
+            "That is the length of one piece.",
             "The pieces can be longer.",
             "There is a slip in the calculation.",
-            "One out.",
             null
           ],
           "check": [
-            "Eq(gcd(gcd(36, 48), 60), 12)",
-            "Eq((36 + 48 + 60)/12, 12)"
+            "Eq(gcd(gcd(36, 48), 84), 12)",
+            "Eq((36 + 48 + 84)/12, 14)"
           ],
           "misconceptions": [
+            "stopped-early",
             "not-greatest",
             "arith",
-            "one-step-off",
             null
           ],
           "type": "figure",
@@ -90938,7 +90938,7 @@
           ],
           "whyWrong": [
             "The GCF and the LCM were mixed up.",
-            "The GCF and the LCM were mixed up.",
+            "$a$ is a common factor and it can be greater than $1$.",
             null,
             "The numbers were simply multiplied."
           ],
@@ -90948,7 +90948,7 @@
           ],
           "misconceptions": [
             "gcf-lcm-swap",
-            "gcf-lcm-swap",
+            "condition-missed",
             null,
             "multiplied"
           ],
@@ -91173,7 +91173,7 @@
             null,
             "The GCF and the LCM were mixed up.",
             "The numbers were simply multiplied.",
-            "The GCF and the LCM were mixed up."
+            "The LCM has to be a multiple of $b$."
           ],
           "check": [
             "Eq(ilcm(6, 18), 18)",
@@ -91183,7 +91183,7 @@
             null,
             "gcf-lcm-swap",
             "multiplied",
-            "gcf-lcm-swap"
+            "condition-missed"
           ],
           "type": "explain",
           "kind": "5",
@@ -91319,7 +91319,7 @@
             "$15$"
           ],
           "correctIndex": 0,
-          "explanation": "The multiples of $15$: $30,\\ 45,\\ 60,\\ 75$. Since $90 \\div 30 = 3$, the number is $30$.",
+          "explanation": "The multiples of $15$: $30,\\ 45,\\ 60,\\ 75$. Of these, $30$ and $45$ are factors of $90$. The even one is $30$.",
           "hints": [
             "List the multiples of $15$ in this range."
           ],
@@ -91327,7 +91327,7 @@
             null,
             "This number is odd.",
             "One of the conditions is not met.",
-            "This is not a multiple of $15$."
+            "This is not between $20$ and $80$."
           ],
           "check": [
             "Eq(30 % 15, 0)",
@@ -91405,9 +91405,9 @@
           ],
           "whyWrong": [
             "The GCF and the LCM were mixed up.",
-            "The GCF and the LCM were mixed up.",
+            "This is not a multiple of both numbers.",
             null,
-            "The GCF and the LCM were mixed up."
+            "This is not a multiple of both numbers."
           ],
           "check": [
             "Eq(ilcm(3, 7), 3*7)",
@@ -91415,9 +91415,9 @@
           ],
           "misconceptions": [
             "gcf-lcm-swap",
-            "gcf-lcm-swap",
+            "condition-missed",
             null,
-            "gcf-lcm-swap"
+            "condition-missed"
           ],
           "type": "explain",
           "kind": "5",
@@ -92079,7 +92079,7 @@
         },
         {
           "id": "g6-ex-A-3a",
-          "statement": "$\\square^3 = 64$. What number goes in the box?",
+          "statement": "$\\square^3 = 64$. What natural number goes in the box?",
           "options": [
             "$21$",
             "$5$",
@@ -92441,7 +92441,7 @@
         },
         {
           "id": "g6-ex-A-3b",
-          "statement": "$2^{\\square} = 32$. What number goes in the box?",
+          "statement": "$2^{\\square} = 32$. What natural number goes in the box?",
           "options": [
             "$16$",
             "$5$",
@@ -92652,7 +92652,7 @@
         },
         {
           "id": "g6-ex-A-6b",
-          "statement": "A ribbon is cut so that every piece becomes $3$ equal pieces. Then this is repeated.\n\n| Step | $1$ | $2$ | $3$ |\n| --- | --- | --- | --- |\n| Pieces | $3$ | $9$ | $27$ |\n\nAfter which step are there $243$ pieces?",
+          "statement": "A ribbon is cut into $3$ equal pieces. Then every piece is cut into $3$ equal pieces again, and so on.\n\n| Step | $1$ | $2$ | $3$ |\n| --- | --- | --- | --- |\n| Pieces | $3$ | $9$ | $27$ |\n\nAfter which step are there $243$ pieces?",
           "options": [
             "$5$",
             "$81$",
@@ -92742,7 +92742,7 @@
           ],
           "whyWrong": [
             "The base was multiplied by the exponent. The exponent says how many times to multiply.",
-            "The base and the exponent are swapped.",
+            "The number of factors is one off.",
             null,
             "The number of factors is one off."
           ],
@@ -92751,7 +92751,7 @@
           ],
           "misconceptions": [
             "base-times-exponent",
-            "base-exponent-swapped",
+            "one-factor-off",
             null,
             "one-factor-off"
           ],
@@ -92767,7 +92767,7 @@
           "id": "g6-ex-A-2c",
           "statement": "Write $7 \\cdot 7 \\cdot 10 \\cdot 10 \\cdot 10 \\cdot 10$ using exponents. Do not work it out.",
           "options": [
-            "$2^7 \\cdot 4^10$",
+            "$2^7 \\cdot 4^{10}$",
             "$7^3 \\cdot 10^5$",
             "$7^2 + 10^4$",
             "$7^2 \\cdot 10^4$"
@@ -92803,7 +92803,7 @@
         },
         {
           "id": "g6-ex-A-3c",
-          "statement": "$\\square^2 = 121$. What number goes in the box?",
+          "statement": "$\\square^2 = 121$. What natural number goes in the box?",
           "options": [
             "$11$",
             "$60$",
@@ -92985,7 +92985,7 @@
             "they cannot be compared"
           ],
           "correctIndex": 2,
-          "explanation": "$2^4 = 16$ and $4^2 = 16$, so $16$.",
+          "explanation": "$2^4 = 16$ and $4^2 = 16$, so the two powers are equal.",
           "hints": [
             "Write each power as a product."
           ],
@@ -93898,7 +93898,7 @@
       "variants": [
         {
           "id": "g6-ex-C-1a",
-          "statement": "Write the operation that is done first in $30 - 12 \\div 3 \\cdot 2$.",
+          "statement": "Write the operation that is done first in $30 - 12 \\div 3 \\cdot 2$, with its numbers. For example, $2 + 5$.",
           "options": [
             "$30 - 12$",
             "$3 \\cdot 2$",
@@ -94011,7 +94011,7 @@
         },
         {
           "id": "g6-ex-C-4a",
-          "statement": "What do you do to both sides of $x - 8 = 15$ to find $x$? Do not solve it.",
+          "statement": "What do you do to both sides of $x - 8 = 15$ to find $x$? Answer in the form “subtract $5$”. Do not solve it.",
           "options": [
             "subtract $8$",
             "add $8$",
@@ -94085,7 +94085,7 @@
         },
         {
           "id": "g6-ex-C-1b",
-          "statement": "Write the operation that is done first in $8 + 2 \\cdot (9 - 4)$.",
+          "statement": "Write the operation that is done first in $8 + 2 \\cdot (9 - 4)$, with its numbers. For example, $2 + 5$.",
           "options": [
             "$8 + 2$",
             "$2 \\cdot 9$",
@@ -94198,7 +94198,7 @@
         },
         {
           "id": "g6-ex-C-4b",
-          "statement": "What do you do to both sides of $7x = 63$ to find $x$? Do not solve it.",
+          "statement": "What do you do to both sides of $7x = 63$ to find $x$? Answer in the form “subtract $5$”. Do not solve it.",
           "options": [
             "subtract $7$",
             "multiply by $7$",
@@ -94272,7 +94272,7 @@
         },
         {
           "id": "g6-ex-C-1c",
-          "statement": "Write the operation that is done first in $5 + 6 \\cdot 2^3$.",
+          "statement": "Write the operation that is done first in $5 + 6 \\cdot 2^3$, with its numbers. For example, $2 + 5$.",
           "options": [
             "$2^3$",
             "$5 + 6$",
@@ -94385,7 +94385,7 @@
         },
         {
           "id": "g6-ex-C-4c",
-          "statement": "What do you do to both sides of $\\frac{x}{4} = 9$ to find $x$? Do not solve it.",
+          "statement": "What do you do to both sides of $\\frac{x}{4} = 9$ to find $x$? Answer in the form “subtract $5$”. Do not solve it.",
           "options": [
             "divide by $4$",
             "add $4$",
@@ -94953,7 +94953,7 @@
             "$800p$"
           ],
           "correctIndex": 0,
-          "explanation": "The pens cost $800p$ tugriks, and the bag is added.",
+          "explanation": "The pens cost $800p$ tugriks, and the bag is added: $800p + 45\\,000$.",
           "hints": [
             "First write the cost of the things bought several times."
           ],
@@ -96098,7 +96098,7 @@
             "$3c + 18\\,000$"
           ],
           "correctIndex": 3,
-          "explanation": "The children pay $3c$ and the adults $2 \\cdot 9000 = 18\\,000$ tugriks.",
+          "explanation": "The children pay $3c$ and the adults $2 \\cdot 9000 = 18\\,000$ tugriks. Together $3c + 18\\,000$.",
           "hints": [
             "First write the cost of the things bought several times."
           ],
@@ -97042,7 +97042,7 @@
             "$20\\,000 - 2500 - b$"
           ],
           "correctIndex": 2,
-          "explanation": "The bread costs $2500b$ tugriks.",
+          "explanation": "The bread costs $2500b$ tugriks. What is left is $20\\,000 - 2500b$.",
           "hints": [
             "First write the cost of the things bought several times."
           ],
@@ -97719,7 +97719,7 @@
             "Find $4 \\cdot 5$ first."
           ],
           "whyWrong": [
-            "$3n$ means $3$ times $n$, not digits written side by side.",
+            "$4x$ means $4$ times $x$, not digits written side by side.",
             "A different operation is needed here.",
             null,
             "The order of operations was not followed."
@@ -97794,7 +97794,7 @@
           ],
           "whyWrong": [
             null,
-            "The order of operations was not followed.",
+            "Check the calculation again.",
             "One part is left out.",
             "Check the calculation again."
           ],
@@ -97803,7 +97803,7 @@
           ],
           "misconceptions": [
             null,
-            "left-to-right",
+            "arith",
             "term-missed",
             "arith"
           ],
@@ -98005,7 +98005,7 @@
             "$5$"
           ],
           "correctIndex": 3,
-          "explanation": "For $x = 4$: $16 \\le 16$. For $x = 5$: $25 > 20$.",
+          "explanation": "For $x = 4$: both are $16$. For $x = 5$: $25 > 20$.",
           "hints": [
             "Make a small table of both sides."
           ],
@@ -98089,7 +98089,7 @@
             "Find $6 \\cdot 3$ first."
           ],
           "whyWrong": [
-            "$3n$ means $3$ times $n$, not digits written side by side.",
+            "$6m$ means $6$ times $m$, not digits written side by side.",
             null,
             "A different operation is needed here.",
             "The order of operations was not followed."
@@ -98375,7 +98375,7 @@
             "$1$"
           ],
           "correctIndex": 2,
-          "explanation": "For $x = 4$: $16 \\le 20$. For $x = 5$: $32 > 20$.",
+          "explanation": "For $x = 4$: $16 < 20$. For $x = 5$: $32 > 20$.",
           "hints": [
             "Make a small table of both sides."
           ],
@@ -98460,7 +98460,7 @@
           ],
           "whyWrong": [
             null,
-            "$3n$ means $3$ times $n$, not digits written side by side.",
+            "$3y$ means $3$ times $y$, not digits written side by side.",
             "A different operation is needed here.",
             "The order of operations was not followed."
           ],
@@ -98534,7 +98534,7 @@
           ],
           "whyWrong": [
             "The order of operations was not followed.",
-            "One part is left out.",
+            "The whole sum $a + b$ is divided by $2$, not only $a$.",
             null,
             "Check the calculation again."
           ],
@@ -98745,7 +98745,7 @@
             "$1$"
           ],
           "correctIndex": 1,
-          "explanation": "For $x = 5$: $15 \\le 15$. For $x = 6$: $18 > 16$.",
+          "explanation": "For $x = 5$: both are $15$. For $x = 6$: $18 > 16$.",
           "hints": [
             "Make a small table of both sides."
           ],
@@ -99149,7 +99149,7 @@
           "correctIndex": 1,
           "explanation": "$7 \\cdot 98 = 7 \\cdot (100 - 2) = 7 \\cdot 100 - 14 = 686$.",
           "hints": [
-            "Start from $98 = 100 - \\square$."
+            "Find the difference between $98$ and $100$ and multiply it by $7$."
           ],
           "whyWrong": [
             "$2$ has to be multiplied by $7$ too.",
@@ -99580,7 +99580,7 @@
           "correctIndex": 1,
           "explanation": "$6 \\cdot 49 = 6 \\cdot (50 - 1) = 6 \\cdot 50 - 6 = 294$.",
           "hints": [
-            "Start from $49 = 50 - \\square$."
+            "Find the difference between $49$ and $50$ and multiply it by $6$."
           ],
           "whyWrong": [
             "$1$ has to be multiplied by $6$ too.",
@@ -100021,7 +100021,7 @@
           "correctIndex": 1,
           "explanation": "$8 \\cdot 103 = 8 \\cdot (100 + 3) = 8 \\cdot 100 + 24 = 824$.",
           "hints": [
-            "Start from $103 = 100 + \\square$."
+            "Find the difference between $103$ and $100$ and multiply it by $8$."
           ],
           "whyWrong": [
             "$3$ has to be multiplied by $8$ too.",
@@ -102057,7 +102057,7 @@
           "whyWrong": [
             null,
             "The mistake was made before this.",
-            "The order of operations was not followed.",
+            "$72$ is the answer of the wrong working. Use $7^2 = 7 \\cdot 7 = 49$ and work it out again.",
             "This line is correct."
           ],
           "check": [
@@ -102066,7 +102066,7 @@
           "misconceptions": [
             null,
             "wrong-part",
-            "left-to-right",
+            "base-times-exponent",
             "wrong-part"
           ],
           "type": "find-the-mistake",
@@ -102191,7 +102191,7 @@
         },
         {
           "id": "g6-ex-H-6a",
-          "statement": "Dulguun wrote $5x + 3 = 8x$. Show that this is wrong: find the values of the left and right sides when $x = 2$. Write them in that order.",
+          "statement": "Dulguun simplified $5x + 3$ and wrote $8x$. Show that this is wrong: find the values of the two expressions when $x = 2$. Write them in that order.",
           "options": [
             "$13,\\ 16$",
             "$16,\\ 16$",
@@ -102199,14 +102199,14 @@
             "$10,\\ 10$"
           ],
           "correctIndex": 0,
-          "explanation": "Left: $5 \\cdot 2 + 3 = 13$. Right: $8 \\cdot 2 = 16$. $5x$ and $3$ are not like terms.",
+          "explanation": "$5 \\cdot 2 + 3 = 13$, but $8 \\cdot 2 = 16$. $5x$ and $3$ are not like terms.",
           "hints": [
-            "Substitute $x = 2$ on both sides."
+            "Substitute $x = 2$ into both."
           ],
           "whyWrong": [
             null,
             "Terms that are not alike cannot be combined.",
-            "$3n$ means $3$ times $n$, not digits written side by side.",
+            "$5x$ means $5$ times $x$, not digits written side by side.",
             "A different operation is needed here."
           ],
           "check": [
@@ -102284,7 +102284,7 @@
             "The mistake was made before this.",
             "The order of operations was not followed.",
             null,
-            "This is not what was asked."
+            "The mistake was made before this."
           ],
           "check": [
             "Eq(6 + 4*5 - 3, 23)"
@@ -102417,7 +102417,7 @@
         },
         {
           "id": "g6-ex-H-6b",
-          "statement": "Dulguun wrote $4a + 6 = 10a$. Show that this is wrong: find the values of the left and right sides when $a = 2$. Write them in that order.",
+          "statement": "Dulguun simplified $4a + 6$ and wrote $10a$. Show that this is wrong: find the values of the two expressions when $a = 2$. Write them in that order.",
           "options": [
             "$20,\\ 20$",
             "$48,\\ 102$",
@@ -102425,13 +102425,13 @@
             "$12,\\ 12$"
           ],
           "correctIndex": 2,
-          "explanation": "Left: $4 \\cdot 2 + 6 = 14$. Right: $10 \\cdot 2 = 20$. $4a$ and $6$ are not like terms.",
+          "explanation": "$4 \\cdot 2 + 6 = 14$, but $10 \\cdot 2 = 20$. $4a$ and $6$ are not like terms.",
           "hints": [
-            "Substitute $a = 2$ on both sides."
+            "Substitute $a = 2$ into both."
           ],
           "whyWrong": [
             "Terms that are not alike cannot be combined.",
-            "$3n$ means $3$ times $n$, not digits written side by side.",
+            "$4a$ means $4$ times $a$, not digits written side by side.",
             null,
             "A different operation is needed here."
           ],
@@ -102510,7 +102510,7 @@
             null,
             "The mistake was made before this.",
             "The order of operations was not followed.",
-            "This is not what was asked."
+            "The mistake was made before this."
           ],
           "check": [
             "Eq(36/6*2 + 1, 13)"
@@ -102643,7 +102643,7 @@
         },
         {
           "id": "g6-ex-H-6c",
-          "statement": "Dulguun wrote $7n + 2 = 9n$. Show that this is wrong: find the values of the left and right sides when $n = 2$. Write them in that order.",
+          "statement": "Dulguun simplified $7n + 2$ and wrote $9n$. Show that this is wrong: find the values of the two expressions when $n = 2$. Write them in that order.",
           "options": [
             "$16,\\ 18$",
             "$18,\\ 18$",
@@ -102651,14 +102651,14 @@
             "$11,\\ 11$"
           ],
           "correctIndex": 0,
-          "explanation": "Left: $7 \\cdot 2 + 2 = 16$. Right: $9 \\cdot 2 = 18$. $7n$ and $2$ are not like terms.",
+          "explanation": "$7 \\cdot 2 + 2 = 16$, but $9 \\cdot 2 = 18$. $7n$ and $2$ are not like terms.",
           "hints": [
-            "Substitute $n = 2$ on both sides."
+            "Substitute $n = 2$ into both."
           ],
           "whyWrong": [
             null,
             "Terms that are not alike cannot be combined.",
-            "$3n$ means $3$ times $n$, not digits written side by side.",
+            "$7n$ means $7$ times $n$, not digits written side by side.",
             "A different operation is needed here."
           ],
           "check": [
@@ -107197,9 +107197,9 @@
           ],
           "whyWrong": [
             null,
-            "Quadrants are numbered anticlockwise, starting at the top right.",
-            "Quadrants are numbered anticlockwise, starting at the top right.",
-            "Quadrants are numbered anticlockwise, starting at the top right."
+            "Here the $x$-coordinate is $b$ and the $y$-coordinate is $a$. Look at their signs again.",
+            "Here the $x$-coordinate is $b$ and the $y$-coordinate is $a$. Look at their signs again.",
+            "Here the $x$-coordinate is $b$ and the $y$-coordinate is $a$. Look at their signs again."
           ],
           "check": [
             "3 > 0",
@@ -107462,10 +107462,10 @@
             "Try two numbers that fit the conditions."
           ],
           "whyWrong": [
-            "Quadrants are numbered anticlockwise, starting at the top right.",
-            "Quadrants are numbered anticlockwise, starting at the top right.",
+            "Here the $x$-coordinate is $b$ and the $y$-coordinate is $a$. Look at their signs again.",
+            "Here the $x$-coordinate is $b$ and the $y$-coordinate is $a$. Look at their signs again.",
             null,
-            "Quadrants are numbered anticlockwise, starting at the top right."
+            "Here the $x$-coordinate is $b$ and the $y$-coordinate is $a$. Look at their signs again."
           ],
           "check": [
             "-3 < 0",
@@ -107675,7 +107675,7 @@
         },
         {
           "id": "g6-cp-B-3c",
-          "statement": "Point $P$ is in quadrant $\\mathrm{III}$, $1$ units from the $x$-axis and $6$ units from the $y$-axis. Write its coordinates.",
+          "statement": "Point $P$ is in quadrant $\\mathrm{III}$, $1$ unit from the $x$-axis and $6$ units from the $y$-axis. Write its coordinates.",
           "options": [
             "$(-1,\\ -6)$",
             "$(6,\\ -1)$",
@@ -107729,9 +107729,9 @@
           ],
           "whyWrong": [
             null,
-            "Quadrants are numbered anticlockwise, starting at the top right.",
-            "Quadrants are numbered anticlockwise, starting at the top right.",
-            "Quadrants are numbered anticlockwise, starting at the top right."
+            "Here the $x$-coordinate is $b$ and the $y$-coordinate is $a$. Look at their signs again.",
+            "Here the $x$-coordinate is $b$ and the $y$-coordinate is $a$. Look at their signs again.",
+            "Here the $x$-coordinate is $b$ and the $y$-coordinate is $a$. Look at their signs again."
           ],
           "check": [
             "-3 < 0",
@@ -107954,7 +107954,7 @@
         },
         {
           "id": "g6-cp-C-3a",
-          "statement": "Write the addition or subtraction that gives the distance between $A(-4,\\ 1)$ and $B(3,\\ 1)$. Do not work it out.",
+          "statement": "To find the distance between $A(-4,\\ 1)$ and $B(3,\\ 1)$, do you add or subtract their distances from the $y$-axis? Write the operation with its numbers. Do not work it out.",
           "options": [
             "$4 - 3$",
             "$4 + 3$",
@@ -108004,10 +108004,10 @@
             "Imagine folding the paper along that axis."
           ],
           "whyWrong": [
-            "Quadrants are numbered anticlockwise, starting at the top right.",
-            "Quadrants are numbered anticlockwise, starting at the top right.",
+            "Think again about which coordinate changes its sign.",
+            "Think again about which coordinate changes its sign.",
             null,
-            "Quadrants are numbered anticlockwise, starting at the top right."
+            "Think again about which coordinate changes its sign."
           ],
           "check": [
             "Eq(-1, -1)",
@@ -108141,7 +108141,7 @@
         },
         {
           "id": "g6-cp-C-3b",
-          "statement": "Write the addition or subtraction that gives the distance between $A(2,\\ 7)$ and $B(2,\\ 3)$. Do not work it out.",
+          "statement": "To find the distance between $A(2,\\ 7)$ and $B(2,\\ 3)$, do you add or subtract their distances from the $x$-axis? Write the operation with its numbers. Do not work it out.",
           "options": [
             "$7 + 3$",
             "$7 \\cdot 3$",
@@ -108191,9 +108191,9 @@
             "Imagine folding the paper along that axis."
           ],
           "whyWrong": [
-            "Quadrants are numbered anticlockwise, starting at the top right.",
-            "Quadrants are numbered anticlockwise, starting at the top right.",
-            "Quadrants are numbered anticlockwise, starting at the top right.",
+            "Think again about which coordinate changes its sign.",
+            "Think again about which coordinate changes its sign.",
+            "Think again about which coordinate changes its sign.",
             null
           ],
           "check": [
@@ -108226,7 +108226,7 @@
           "correctIndex": 0,
           "explanation": "A horizontal move changes only $x$: $5 - 7 = -2$.",
           "hints": [
-            "Which coordinate changes when you move up or down?"
+            "Which coordinate changes when you move left or right?"
           ],
           "whyWrong": [
             null,
@@ -108328,7 +108328,7 @@
         },
         {
           "id": "g6-cp-C-3c",
-          "statement": "Write the addition or subtraction that gives the distance between $A(-5,\\ -6)$ and $B(-5,\\ 2)$. Do not work it out.",
+          "statement": "To find the distance between $A(-5,\\ -6)$ and $B(-5,\\ 2)$, do you add or subtract their distances from the $x$-axis? Write the operation with its numbers. Do not work it out.",
           "options": [
             "$6 - 2$",
             "$6 \\cdot 2$",
@@ -108379,9 +108379,9 @@
           ],
           "whyWrong": [
             null,
-            "Quadrants are numbered anticlockwise, starting at the top right.",
-            "Quadrants are numbered anticlockwise, starting at the top right.",
-            "Quadrants are numbered anticlockwise, starting at the top right."
+            "Think again about which coordinate changes its sign.",
+            "Think again about which coordinate changes its sign.",
+            "Think again about which coordinate changes its sign."
           ],
           "check": [
             "Eq(1, 1)",
@@ -108505,9 +108505,9 @@
             "Along which axis would you fold so that the points meet?"
           ],
           "whyWrong": [
-            "This is the reflection across the other axis.",
-            "Both signs were changed.",
-            "Check the calculation again.",
+            "Folding along this axis does not bring the points together.",
+            "The points meet when you fold along one of the axes only.",
+            "Compare the distances from each point to the axes.",
             null
           ],
           "figure": {
@@ -108847,10 +108847,10 @@
             "Along which axis would you fold so that the points meet?"
           ],
           "whyWrong": [
-            "This is the reflection across the other axis.",
-            "Both signs were changed.",
+            "Folding along this axis does not bring the points together.",
+            "The points meet when you fold along one of the axes only.",
             null,
-            "Check the calculation again."
+            "Compare the distances from each point to the axes."
           ],
           "figure": {
             "mode": "plane",
@@ -109189,10 +109189,10 @@
             "Along which axis would you fold so that the points meet?"
           ],
           "whyWrong": [
-            "This is the reflection across the other axis.",
+            "Folding along this axis does not bring the points together.",
             null,
-            "Both signs were changed.",
-            "Check the calculation again."
+            "The points meet when you fold along one of the axes only.",
+            "Compare the distances from each point to the axes."
           ],
           "figure": {
             "mode": "plane",
@@ -109645,7 +109645,7 @@
             "Find the length of each straight part."
           ],
           "whyWrong": [
-            "Notice how many units one grid square stands for.",
+            "Notice how many metres one unit stands for.",
             "One part is left out.",
             null,
             "Count the steps between the dots, not the dots."
@@ -109729,7 +109729,7 @@
           "whyWrong": [
             "Compare the two lengths again.",
             "Check the calculation again.",
-            "Count the steps between the dots, not the dots.",
+            "Find both lengths again and compare them.",
             null
           ],
           "check": [
@@ -109740,7 +109740,7 @@
           "misconceptions": [
             "arith",
             "arith",
-            "dots-counted",
+            "arith",
             null
           ],
           "type": "compare",
@@ -109979,7 +109979,7 @@
             "Find the length of each straight part."
           ],
           "whyWrong": [
-            "Notice how many units one grid square stands for.",
+            "Notice how many metres one unit stands for.",
             null,
             "One part is left out.",
             "Count the steps between the dots, not the dots."
@@ -110060,7 +110060,7 @@
             "Compare the two lengths again.",
             "Check the calculation again.",
             null,
-            "Count the steps between the dots, not the dots."
+            "Find both lengths again and compare them."
           ],
           "check": [
             "Eq(Abs(-2 - (-2)) + Abs(-6 - (-1)), 5)",
@@ -110071,7 +110071,7 @@
             "arith",
             "arith",
             null,
-            "dots-counted"
+            "arith"
           ],
           "type": "compare",
           "kind": "5",
@@ -110310,7 +110310,7 @@
           ],
           "whyWrong": [
             null,
-            "Notice how many units one grid square stands for.",
+            "Notice how many metres one unit stands for.",
             "One part is left out.",
             "Count the steps between the dots, not the dots."
           ],
@@ -110394,7 +110394,7 @@
             "Compare the two lengths again.",
             null,
             "Check the calculation again.",
-            "Count the steps between the dots, not the dots."
+            "Find both lengths again and compare them."
           ],
           "check": [
             "Eq(Abs(4 - (4)) + Abs(-3 - (8)), 11)",
@@ -110405,7 +110405,7 @@
             "arith",
             null,
             "arith",
-            "dots-counted"
+            "arith"
           ],
           "type": "compare",
           "kind": "5",
@@ -110605,7 +110605,7 @@
           "whyWrong": [
             "Only two of the sides were added.",
             null,
-            "That is the area. The perimeter is the sum of the sides.",
+            "That is the area. The perimeter is the sum of the side lengths.",
             "The points are on opposite sides of the axis, so the distances are added."
           ],
           "check": [
@@ -110923,9 +110923,9 @@
             "First find the real length of the fence in metres."
           ],
           "whyWrong": [
-            "Notice how many units one grid square stands for.",
+            "Notice how many metres one unit stands for.",
             "Only two of the sides were added.",
-            "That is the area. The perimeter is the sum of the sides.",
+            "That is the area. The perimeter is the sum of the side lengths.",
             null
           ],
           "figure": {
@@ -111074,7 +111074,7 @@
             "$9$",
             "$18$",
             "$20$",
-            "$22$"
+            "$26$"
           ],
           "correctIndex": 1,
           "explanation": "The sides are $5$ and $4$. $2 \\cdot (5 + 4) = 18$.",
@@ -111084,8 +111084,8 @@
           "whyWrong": [
             "Only two of the sides were added.",
             null,
-            "That is the area. The perimeter is the sum of the sides.",
-            "The points are on opposite sides of the axis, so the distances are added."
+            "That is the area. The perimeter is the sum of the side lengths.",
+            "The points are on the same side of the axis, so the distances are subtracted."
           ],
           "check": [
             "Eq(2*(Abs(-1 - (-6)) + Abs(5 - (1))), 18)"
@@ -111094,7 +111094,7 @@
             "half-perimeter",
             null,
             "area-for-perimeter",
-            "subtracted-across-axis"
+            "added-same-side"
           ],
           "type": "multi-step",
           "kind": "2",
@@ -111351,7 +111351,7 @@
         },
         {
           "id": "g6-cp-F-7b",
-          "statement": "On squared paper the points $(-4,\\ -1)$, $(-2,\\ 2)$, $(3,\\ 2)$, $(5,\\ -1)$ are joined in order to make a closed figure. What kind of quadrilateral is it? Give the most exact name.",
+          "statement": "On squared paper the points $(-4,\\ -1)$, $(-2,\\ 2)$, $(3,\\ 2)$, $(4,\\ -1)$ are joined in order to make a closed figure. What kind of quadrilateral is it? Give the most exact name.",
           "options": [
             "square",
             "parallelogram",
@@ -111370,8 +111370,8 @@
             "Look again at the lengths and directions of the sides."
           ],
           "check": [
-            "Eq((5)*(0) - (0)*(-9), 0)",
-            "Ne((2)*(-3) - (3)*(2), 0)"
+            "Eq((5)*(0) - (0)*(-8), 0)",
+            "Ne((2)*(-3) - (3)*(1), 0)"
           ],
           "misconceptions": [
             "wrong-shape",
@@ -111402,9 +111402,9 @@
             "First find the real length of the fence in metres."
           ],
           "whyWrong": [
-            "Notice how many units one grid square stands for.",
+            "Notice how many metres one unit stands for.",
             "Only two of the sides were added.",
-            "That is the area. The perimeter is the sum of the sides.",
+            "That is the area. The perimeter is the sum of the side lengths.",
             null
           ],
           "figure": {
@@ -111553,7 +111553,7 @@
             "$11$",
             "$22$",
             "$28$",
-            "$26$"
+            "$42$"
           ],
           "correctIndex": 1,
           "explanation": "The sides are $7$ and $4$. $2 \\cdot (7 + 4) = 22$.",
@@ -111563,8 +111563,8 @@
           "whyWrong": [
             "Only two of the sides were added.",
             null,
-            "That is the area. The perimeter is the sum of the sides.",
-            "The points are on opposite sides of the axis, so the distances are added."
+            "That is the area. The perimeter is the sum of the side lengths.",
+            "The points are on the same side of the axis, so the distances are subtracted."
           ],
           "check": [
             "Eq(2*(Abs(9 - (2)) + Abs(-3 - (-7))), 22)"
@@ -111573,7 +111573,7 @@
             "half-perimeter",
             null,
             "area-for-perimeter",
-            "subtracted-across-axis"
+            "added-same-side"
           ],
           "type": "multi-step",
           "kind": "2",
@@ -111882,9 +111882,9 @@
             "First find the real length of the fence in metres."
           ],
           "whyWrong": [
-            "Notice how many units one grid square stands for.",
+            "Notice how many metres one unit stands for.",
             "Only two of the sides were added.",
-            "That is the area. The perimeter is the sum of the sides.",
+            "That is the area. The perimeter is the sum of the side lengths.",
             null
           ],
           "figure": {
@@ -112050,7 +112050,7 @@
             "That is the amount at minute $4$.",
             "That is the amount at minute $1$.",
             null,
-            "One unit out."
+            "It is one mark on the vertical axis out."
           ],
           "figure": {
             "mode": "plane",
@@ -112157,7 +112157,7 @@
           ],
           "whyWrong": [
             "There are $6$ moves from the first point, not $7$.",
-            "One unit out.",
+            "One move is missing.",
             "The coordinates are swapped. The horizontal one comes first.",
             null
           ],
@@ -112228,7 +112228,7 @@
           ],
           "whyWrong": [
             null,
-            "The coordinates are swapped. The horizontal one comes first.",
+            "The distance to the $x$-axis gives the $y$-coordinate.",
             "The sign is wrong. See on which side of the axis the point lies.",
             "The sign is wrong. See on which side of the axis the point lies."
           ],
@@ -112266,9 +112266,9 @@
             "Add the horizontal and vertical steps."
           ],
           "whyWrong": [
-            "The shorter road is the nearer home.",
+            "The home with the shorter road is nearer.",
             null,
-            "Count the steps between the dots, not the dots.",
+            "One unit out.",
             "Check the calculation again."
           ],
           "figure": {
@@ -112310,7 +112310,7 @@
           "misconceptions": [
             "arith",
             null,
-            "dots-counted",
+            "one-off",
             "arith"
           ],
           "type": "figure",
@@ -112413,8 +112413,8 @@
           ],
           "whyWrong": [
             null,
-            "That is the amount at minute $0$.",
-            "One unit out.",
+            "That is the amount at the start.",
+            "It is one mark on the vertical axis out.",
             "That is the number of minutes."
           ],
           "figure": {
@@ -112523,7 +112523,7 @@
           "whyWrong": [
             "There are $7$ moves from the first point, not $8$.",
             null,
-            "One unit out.",
+            "One move is missing.",
             "The coordinates are swapped. The horizontal one comes first."
           ],
           "figure": {
@@ -112592,7 +112592,7 @@
             "Which coordinate gives the distance to the $x$-axis?"
           ],
           "whyWrong": [
-            "The coordinates are swapped. The horizontal one comes first.",
+            "The distance to the $x$-axis gives the $y$-coordinate.",
             "The sign is wrong. See on which side of the axis the point lies.",
             null,
             "The sign is wrong. See on which side of the axis the point lies."
@@ -112631,8 +112631,8 @@
             "Add the horizontal and vertical steps."
           ],
           "whyWrong": [
-            "The shorter road is the nearer home.",
-            "Count the steps between the dots, not the dots.",
+            "The home with the shorter road is nearer.",
+            "One unit out.",
             "Check the calculation again.",
             null
           ],
@@ -112674,7 +112674,7 @@
           ],
           "misconceptions": [
             "arith",
-            "dots-counted",
+            "one-off",
             "arith",
             null
           ],
@@ -112887,7 +112887,7 @@
           ],
           "whyWrong": [
             "There are $5$ moves from the first point, not $6$.",
-            "One unit out.",
+            "One move is missing.",
             "The coordinates are swapped. The horizontal one comes first.",
             null
           ],
@@ -112958,7 +112958,7 @@
           ],
           "whyWrong": [
             null,
-            "The coordinates are swapped. The horizontal one comes first.",
+            "The distance to the $x$-axis gives the $y$-coordinate.",
             "The sign is wrong. See on which side of the axis the point lies.",
             "The sign is wrong. See on which side of the axis the point lies."
           ],
@@ -112996,9 +112996,9 @@
             "Add the horizontal and vertical steps."
           ],
           "whyWrong": [
-            "The shorter road is the nearer home.",
+            "The home with the shorter road is nearer.",
             null,
-            "Count the steps between the dots, not the dots.",
+            "One unit out.",
             "Check the calculation again."
           ],
           "figure": {
@@ -113040,7 +113040,7 @@
           "misconceptions": [
             "arith",
             null,
-            "dots-counted",
+            "one-off",
             "arith"
           ],
           "type": "figure",
@@ -114107,7 +114107,7 @@
           ],
           "whyWrong": [
             "$AC$ is a diagonal, not a side.",
-            "That is the perimeter. The area is the number of squares inside.",
+            "$AC$ is a diagonal, not a side. Also, find the area, not the perimeter.",
             "That is only half of the square.",
             null
           ],
@@ -114481,7 +114481,7 @@
           ],
           "whyWrong": [
             "$AC$ is a diagonal, not a side.",
-            "That is the perimeter. The area is the number of squares inside.",
+            "$AC$ is a diagonal, not a side. Also, find the area, not the perimeter.",
             "Check the calculation again.",
             null
           ],
@@ -118251,7 +118251,7 @@
             "The slanted side is not the height. The height is perpendicular to the base.",
             "A different length was used. Look at the drawing again.",
             null,
-            "The slanted side is not the height. The height is perpendicular to the base."
+            "There is no length $18$ in the drawing. Do not add the slanted side and the height."
           ],
           "figure": {
             "mode": "geo",
@@ -118691,7 +118691,7 @@
         },
         {
           "id": "g6-ge-C-4a",
-          "statement": "A fence is put round a flower bed. Is its size given in m, m² or m³?",
+          "statement": "Wire fence is put once round a flower bed. Is the length of fence needed given in m, m² or m³?",
           "options": [
             "m²",
             "m",
@@ -119533,7 +119533,7 @@
             null,
             "The slanted side is not the height. The height is perpendicular to the base.",
             "A different length was used. Look at the drawing again.",
-            "The slanted side is not the height. The height is perpendicular to the base."
+            "There is no length $25$ in the drawing. Do not add the slanted side and the height."
           ],
           "figure": {
             "mode": "geo",
@@ -119970,7 +119970,7 @@
             "m³"
           ],
           "correctIndex": 3,
-          "explanation": "Soil fills a space. That is a volume, so it is in m³.",
+          "explanation": "Soil fills the space inside the hole. That is a volume, so it is in m³.",
           "hints": [
             "Is it a length, a surface to cover or a space to fill?"
           ],
@@ -123401,7 +123401,7 @@
             "$24$",
             "$48$",
             "$14$",
-            "$18$"
+            "$8$"
           ],
           "correctIndex": 0,
           "explanation": "The two perpendicular sides are $8$ and $6$ units: $8 \\cdot 6 \\div 2 = 24$.",
@@ -123805,7 +123805,7 @@
           "options": [
             "$42$",
             "$13$",
-            "$14$",
+            "$7$",
             "$21$"
           ],
           "correctIndex": 3,
@@ -124211,7 +124211,7 @@
             "$28$",
             "$11$",
             "$14$",
-            "$10$"
+            "$7$"
           ],
           "correctIndex": 2,
           "explanation": "The two perpendicular sides are $7$ and $4$ units: $7 \\cdot 4 \\div 2 = 14$.",
@@ -130879,7 +130879,7 @@
         },
         {
           "id": "g6-ge-H-5a",
-          "statement": "Three plots of land are for sale. Find the plot with the lowest price per square metre. How many tugriks does $1$ m² of it cost?\n\n| Plot | Length, m | Width, m | Price, million ₮ |\n| --- | --- | --- | --- |\n| $K$ | $20$ | $30$ | $24$ |\n| $L$ | $25$ | $20$ | $25$ |\n| $M$ | $30$ | $30$ | $27$ |\n\n",
+          "statement": "Three plots of land are for sale. How many tugriks does $1$ m² cost on the plot with the lowest price per square metre?\n\n| Plot | Length, m | Width, m | Price, million ₮ |\n| --- | --- | --- | --- |\n| $K$ | $20$ | $30$ | $24$ |\n| $L$ | $25$ | $20$ | $25$ |\n| $M$ | $30$ | $30$ | $27$ |\n\n",
           "options": [
             "$40\\,000$",
             "$30\\,000$",
@@ -130967,7 +130967,7 @@
           ],
           "whyWrong": [
             "That is the area of the bottom.",
-            "The lengths were added. An area comes from multiplying.",
+            "The lengths were added. A volume comes from multiplying the three measures.",
             "There is a slip in the calculation.",
             null
           ],
@@ -131241,7 +131241,7 @@
         },
         {
           "id": "g6-ge-H-5b",
-          "statement": "Three plots of land are for sale. Find the plot with the lowest price per square metre. How many tugriks does $1$ m² of it cost?\n\n| Plot | Length, m | Width, m | Price, million ₮ |\n| --- | --- | --- | --- |\n| $K$ | $25$ | $40$ | $35$ |\n| $L$ | $20$ | $35$ | $21$ |\n| $M$ | $30$ | $20$ | $24$ |\n\n",
+          "statement": "Three plots of land are for sale. How many tugriks does $1$ m² cost on the plot with the lowest price per square metre?\n\n| Plot | Length, m | Width, m | Price, million ₮ |\n| --- | --- | --- | --- |\n| $K$ | $25$ | $40$ | $35$ |\n| $L$ | $20$ | $35$ | $21$ |\n| $M$ | $30$ | $20$ | $24$ |\n\n",
           "options": [
             "$30\\,000$",
             "$35\\,000$",
@@ -131331,7 +131331,7 @@
             "That is the area of the bottom.",
             "It does not matter that the aquarium was half full.",
             null,
-            "The lengths were added. An area comes from multiplying."
+            "The lengths were added. A volume comes from multiplying the three measures."
           ],
           "check": [
             "Eq(25*20*Rational(3,1), Rational(1500,1))"
@@ -131603,7 +131603,7 @@
         },
         {
           "id": "g6-ge-H-5c",
-          "statement": "Three plots of land are for sale. Find the plot with the lowest price per square metre. How many tugriks does $1$ m² of it cost?\n\n| Plot | Length, m | Width, m | Price, million ₮ |\n| --- | --- | --- | --- |\n| $K$ | $40$ | $20$ | $36$ |\n| $L$ | $25$ | $24$ | $30$ |\n| $M$ | $35$ | $20$ | $28$ |\n\n",
+          "statement": "Three plots of land are for sale. How many tugriks does $1$ m² cost on the plot with the lowest price per square metre?\n\n| Plot | Length, m | Width, m | Price, million ₮ |\n| --- | --- | --- | --- |\n| $K$ | $40$ | $20$ | $36$ |\n| $L$ | $25$ | $24$ | $30$ |\n| $M$ | $35$ | $20$ | $28$ |\n\n",
           "options": [
             "$45\\,000$",
             "$50\\,000$",
@@ -131693,7 +131693,7 @@
             "That is the area of the bottom.",
             null,
             "It does not matter that the aquarium was half full.",
-            "The lengths were added. An area comes from multiplying."
+            "The lengths were added. A volume comes from multiplying the three measures."
           ],
           "check": [
             "Eq(40*30*Rational(3,2), Rational(1800,1))"
@@ -134447,8 +134447,8 @@
           ],
           "whyWrong": [
             null,
-            "That question has only one answer.",
-            "That question has only one answer.",
+            "Question $2$ has only one answer.",
+            "Question $3$ has only one answer.",
             "Each of those has only one answer."
           ],
           "check": [],
@@ -134691,8 +134691,8 @@
             "Leave out the questions that one answer settles."
           ],
           "whyWrong": [
-            "That question has only one answer.",
-            "That question has only one answer.",
+            "Question $1$ has only one answer.",
+            "Question $4$ has only one answer.",
             null,
             "Each of those has only one answer."
           ],
@@ -134714,9 +134714,9 @@
         },
         {
           "id": "g6-ds-A-2b",
-          "statement": "For which column of numbers does the mean make no sense? Write the name of the column.\n\n| Pupil | Minutes | Bus number | Age |\n| --- | --- | --- | --- |\n| Nomin | $15$ | $4$ | $12$ |\n| Suvd | $20$ | $27$ | $11$ |\n| Khuslen | $10$ | $43$ | $12$ |\n\n",
+          "statement": "For which column of numbers does the mean make no sense? Write the name of the column.\n\n| Pupil | Travel time, min | Bus number | Age |\n| --- | --- | --- | --- |\n| Nomin | $15$ | $4$ | $12$ |\n| Suvd | $20$ | $27$ | $11$ |\n| Khuslen | $10$ | $43$ | $12$ |\n\n",
           "options": [
-            "minutes",
+            "travel time",
             "age",
             "all of them make sense",
             "bus number"
@@ -134937,8 +134937,8 @@
           ],
           "whyWrong": [
             null,
-            "That question has only one answer.",
-            "That question has only one answer.",
+            "Question $1$ has only one answer.",
+            "Question $3$ has only one answer.",
             "Each of those has only one answer."
           ],
           "check": [],
@@ -134995,7 +134995,7 @@
         },
         {
           "id": "g6-ds-A-3c",
-          "statement": "The chart shows the favourite fruit of some pupils. How many more pupils answered “melon” than “apple”?",
+          "statement": "The chart shows the favourite fruit of some pupils. How many more pupils answered “watermelon” than “apple”?",
           "options": [
             "$12$",
             "$16$",
@@ -135026,7 +135026,7 @@
                   "value": 7
                 },
                 {
-                  "label": "Melon",
+                  "label": "Watermelon",
                   "value": 12
                 },
                 {
@@ -137062,7 +137062,7 @@
             "$60$ belongs to the next interval.",
             null,
             "$50$ belongs to this interval.",
-            "The bar of a different interval was read."
+            "Values of a different interval were counted."
           ],
           "check": [
             "Eq(Piecewise((1, (45 >= 50) & (45 < 60)), (0, True))+Piecewise((1, (50 >= 50) & (50 < 60)), (0, True))+Piecewise((1, (62 >= 50) & (62 < 60)), (0, True))+Piecewise((1, (55 >= 50) & (55 < 60)), (0, True))+Piecewise((1, (60 >= 50) & (60 < 60)), (0, True))+Piecewise((1, (48 >= 50) & (48 < 60)), (0, True))+Piecewise((1, (59 >= 50) & (59 < 60)), (0, True))+Piecewise((1, (50 >= 50) & (50 < 60)), (0, True))+Piecewise((1, (53 >= 50) & (53 < 60)), (0, True)), Rational(5,1))"
@@ -137365,7 +137365,7 @@
           "whyWrong": [
             "$15$ belongs to the next interval.",
             "$10$ belongs to this interval.",
-            "The bar of a different interval was read.",
+            "Values of a different interval were counted.",
             null
           ],
           "check": [
@@ -138002,7 +138002,7 @@
           ],
           "whyWrong": [
             "The total was not divided by the number of values.",
-            "That is the number written in the middle.",
+            "That is only one number from the list. Add them all and divide by how many there are.",
             "That is the median.",
             null
           ],
@@ -138041,7 +138041,7 @@
             null,
             "The mean itself is not the missing value.",
             "That is the total of all the values.",
-            "Count the values again. The divisor is wrong."
+            "The mean was multiplied by $4$. There are $5$ values in all."
           ],
           "check": [
             "Eq((((12)+(15)+(10)+(14)) + 14)/5, Rational(13,1))"
@@ -138287,7 +138287,7 @@
             "Every value changes, so the mean changes too.",
             null,
             "There is a slip in the calculation.",
-            "There is a slip in the calculation."
+            "The total was not divided by the number of values."
           ],
           "check": [
             "Eq(4*9*2/4, Rational(18,1))"
@@ -138296,7 +138296,7 @@
             "wrong-choice",
             null,
             "arith",
-            "arith"
+            "not-divided"
           ],
           "type": "recall",
           "kind": "8",
@@ -138384,7 +138384,7 @@
           ],
           "whyWrong": [
             "The total was not divided by the number of values.",
-            "That is the number written in the middle.",
+            "That is only one number from the list. Add them all and divide by how many there are.",
             "That is the median.",
             null
           ],
@@ -138423,7 +138423,7 @@
             null,
             "The mean itself is not the missing value.",
             "That is the total of all the values.",
-            "Count the values again. The divisor is wrong."
+            "The mean was multiplied by $3$. There are $4$ values in all."
           ],
           "check": [
             "Eq((((20)+(26)+(17)) + 25)/4, Rational(22,1))"
@@ -138578,7 +138578,7 @@
         },
         {
           "id": "g6-ds-D-6c",
-          "statement": "In four weeks Suvd saved $7$, $0$, $9$, $8$ thousand tugriks. Sodon found the mean as $24 \\div 3 = 8$. Correct the mistake and write the right mean.",
+          "statement": "In four weeks Suvd saved $7$, $0$, $9$, $8$ thousand tugriks. Sodon found the mean as $24 \\div 3 = 8$. Correct the mistake and write the right mean. Give the answer in thousand tugriks.",
           "options": [
             "$4.8$",
             "$24$",
@@ -138668,7 +138668,7 @@
           "whyWrong": [
             "Every value changes, so the mean changes too.",
             null,
-            "There is a slip in the calculation.",
+            "The total was not divided by the number of values.",
             "There is a slip in the calculation."
           ],
           "check": [
@@ -138677,7 +138677,7 @@
           "misconceptions": [
             "wrong-choice",
             null,
-            "arith",
+            "not-divided",
             "arith"
           ],
           "type": "recall",
@@ -139926,7 +139926,7 @@
             null,
             "Subtract from the greatest value and add to the least.",
             "There is a slip in the calculation.",
-            "That is the range."
+            "$10$ is the range, not a value of $x$."
           ],
           "check": [
             "Eq(Max(5, 9, 12, 2) - Min(5, 9, 12, 2), 10)",
@@ -140254,7 +140254,7 @@
           "whyWrong": [
             "Subtract from the greatest value and add to the least.",
             "There is a slip in the calculation.",
-            "That is the range.",
+            "$8$ is the range, not a value of $x$.",
             null
           ],
           "check": [
@@ -140580,7 +140580,7 @@
             "Subtract from the greatest value and add to the least.",
             "There is a slip in the calculation.",
             null,
-            "That is the range."
+            "$12$ is the range, not a value of $x$."
           ],
           "check": [
             "Eq(Max(7, 15, 11, 13, 3) - Min(7, 15, 11, 13, 3), 12)",
@@ -145986,7 +145986,7 @@
           "correctIndex": 2,
           "explanation": "The mean is $(5 + 6 + 7) \\div 3 = 6$ and the median is $6$ too.",
           "hints": [
-            "Work out the mean and compare it with the data."
+            "Find the mean and the median separately and compare them."
           ],
           "whyWrong": [
             "There is a slip in the calculation.",

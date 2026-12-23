@@ -196,7 +196,7 @@ def _(lo, w, k):
     v = lo + w * k / 10
     lab = {0: d(lo), 10: d(lo + w)}
     return P("$A$ цэгт харгалзах тоог бичээрэй.", "Write the number at $A$.", D(v),
-             [(D(lo + w * k), "place-off", ("Хоёр бичсэн тооны хоорондох зайг арав хуваасан.", "The gap between the two written numbers is cut into ten.")), (D(lo + w * (k + 1) / 10), "one-step-off"), (D(lo + w * k / 100), "zero-lost"), (D(lo + w * (k - 1) / 10), "one-step-off")],
+             [(D(lo + w * k), "place-off", ("Хоёр бичсэн тооны хоорондох зайг арав хуваасан.", "The gap between the two written numbers is cut into ten.")), (D(lo + w * (k + 1) / 10), "one-step-off"), (D(lo + w * k / 100), "place-off", (f"Нэг алхам нь ${d(w/100)}$ биш, ${d(w/10)}$.", f"One step is ${d(w/10)}$, not ${d(w/100)}$.")), (D(lo + w * (k - 1) / 10), "one-step-off")],
              (f"Нэг алхам нь ${d(w)} \\div 10 = {d(w/10)}$. ${d(lo)} + {k} \\cdot {d(w/10)} = {d(v)}$.", f"One step is ${d(w)} \\div 10 = {d(w/10)}$. ${d(lo)} + {k} \\cdot {d(w/10)} = {d(v)}$."),
              ("Нэг жижиг алхам хэдтэй тэнцүү вэ?", "How much is one small step?"), [f"Eq({S(lo)} + {k}*{S(w)}/10, {S(v)})"], fig=zoom(10, lab, {k: "A"}))
 
@@ -209,7 +209,7 @@ def _(c, m):
     cs = ",\\ ".join(map(str, c))
     up = [x for x in al if x > m]
     return P(f"${cs}$ цифр бүрийг нэг удаа ашиглан цэгийн ард хоёр цифртэй тоо зохионо. {W(m, 'abl')} бага ийм тоонуудаас хамгийн ихийг нь бичээрэй.", f"Use each of the digits ${cs}$ once to make a number with two decimal places. Write the largest such number that is less than ${m}$.", D(v),
-             [(D(al[-1]) if al[-1] != v else D(al[0]), "wrong-choice", (f"Нөхцөлийг шалгаарай: {W(m, 'abl')} бага, боломжит хамгийн их.", f"Check the condition: less than ${m}$ and as large as possible.")), (D(good[-2]), "wrong-order", ("Аравны оронд илүү их цифр тавьж болно.", "A larger digit can go in the tenths place.")), (D(up[0]) if up else D(good[0]), "wrong-choice"), (D(good[0]), "wrong-order"), (D(v / 10), "place-off")],
+             [(D(al[-1]) if al[-1] != v else D(al[0]), "wrong-choice", (f"Нөхцөлийг шалгаарай: {W(m, 'abl')} бага, боломжит хамгийн их.", f"Check the condition: less than ${m}$ and as large as possible.")), (D(good[-2]), "wrong-order", ("Аравны оронд илүү их цифр тавьж болно.", "A larger digit can go in the tenths place.")), (D(up[0]), "wrong-choice", (f"Энэ тоо {W(m, 'abl')} бага биш.", f"This number is not less than ${m}$.")), (D(good[0]), "wrong-order"), (D(v / 10), "place-off")],
              (f"Бүхэл хэсэгт {W(m, 'abl')} бага хамгийн их цифр ${int(v)}$, дараа нь үлдсэн цифрүүдийг ихээс нь эхэлж бичнэ: ${d(v)}$.", f"The largest digit less than ${m}$ goes in the whole part: ${int(v)}$. Then the others, larger first: ${d(v)}$."),
              ("Эхлээд бүхэл хэсгийн цифрийг тогтоогоорой.", "Decide the whole-number digit first."), [f"Eq(Max({','.join(S(x) for x in good)}), {S(v)})", f"{S(v)} < {m}"])
 
@@ -218,9 +218,10 @@ def _(c, m):
 def _(s, k, i, j):
     di = s.replace(".", "")
     n = 10 ** ([p for p, c in enumerate(di) if c == k][1] - i)
+    far = ("Хоёр цифр хэдэн орноор зөрж байгааг тоолоорой.", "Count how many places apart the two digits are.")
     vs = [int(k) * Q(10) ** (s.index(".") - 1 - p) for p, c in enumerate(di) if c == k]
-    return P(f"${s}$ тоонд ${k}$ цифр хоёр удаа орсон. Зүүн талынх нь утга баруун талынхаас хэд дахин их вэ?", f"The digit ${k}$ appears twice in ${s}$. How many times larger is the value of the left one than that of the right one?", f"${n}$",
-             [(f"${n*10}$", "place-off"), (f"${n//10}$", "place-off"), (f"${2 if n > 2 else 3}$", "arith", ("Цифрийн тоог биш, орны утгыг харьцуулна.", "Compare the values of the places, not how many digits there are.")), (("тэнцүү", "they are equal"), "digit-only"), (f"${n*100}$", "place-off")],
+    return P(f"${s}$ тоонд ${k}$ цифр хоёр удаа орсон. Зүүн талын цифрийн утга баруун талын цифрийн утгаас хэд дахин их вэ?", f"The digit ${k}$ appears twice in ${s}$. How many times larger is the value of the left one than that of the right one?", f"${n}$",
+             [(f"${n*10}$", "place-off", far), (f"${n//10}$", "place-off", far), (f"${2 if n > 2 else 3}$", "arith", ("Цифрийн тоог биш, орны утгыг харьцуулна.", "Compare the values of the places, not how many digits there are.")), (("тэнцүү", "they are equal"), "digit-only"), (f"${n*100}$", "place-off", far)],
              (f"Утга нь ${d(vs[0])}$ ба ${d(vs[1])}$: ${d(vs[0])} \\div {d(vs[1])} = {n}$.", f"The values are ${d(vs[0])}$ and ${d(vs[1])}$: ${d(vs[0])} \\div {d(vs[1])} = {n}$."), ("Баруун тийш нэг орон шилжихэд утга арав дахин багасна.", "Each place to the right is ten times smaller."), [f"Eq({S(vs[0])}/{S(vs[1])}, {n})"])
 
 
@@ -257,7 +258,14 @@ def _(t, r, w):
     s = [t[j] for j in o]
     ex = ("Гүйлтэд хугацаа бага байх нь сайн", "In a race a shorter time is better") if w == "run" else ("Харайлтад урт их байх нь сайн", "In a jump a greater length is better")
     sg = " < " if w == "run" else " > "
-    return P(f"{a[0]}{tb(0)}{p[0]}", f"{a[1]}{tb(1)}{p[1]}", KID[i], [(KID[j], "wrong-choice") for j in range(4) if j != i],
+
+    def bad(j):
+        if r and j == o[0]:
+            return KID[j], "wrong-choice", ("Энэ нь нэгдүгээр байр. Хоёрдугаар байрыг асуусан.", "That is first place. Second place was asked for.")
+        if not r and j == o[-1]:
+            return KID[j], "wrong-choice", (f"{ex[0]}.", f"{ex[1]}.")
+        return KID[j], "wrong-choice"
+    return P(f"{a[0]}{tb(0)}{p[0]}", f"{a[1]}{tb(1)}{p[1]}", KID[i], [bad(j) for j in range(4) if j != i],
              (f"{ex[0]}: ${sg.join(s)}$.", f"{ex[1]}: ${sg.join(s)}$."), ("Их тоо сайн уу, бага тоо сайн уу?", "Is a larger or a smaller number better here?"), [f"{S(q(s[n]))} {sg.strip()} {S(q(s[n+1]))}" for n in range(3)])
 
 
@@ -351,9 +359,9 @@ def _(m, n, a, b):
 def _(a, b, k):
     o = lambda x, y: f"${d(x)} \\div {d(y)}$"
     x, y = q(a), q(b)
-    return P(f"${a} \\div {b}$ үйлдлийн хуваагчийг бүхэл тоо болгож, ижил ногдвортой хуваах үйлдэл бичээрэй. Бодох шаардлагагүй.", f"Rewrite ${a} \\div {b}$ so that the divisor is a whole number and the quotient stays the same. Do not work it out.", o(x * k, y * k),
+    return P(f"${a} \\div {b}$ үйлдлийн хуваагдагч, хуваагчийг ижил тоогоор үржүүлж, хуваагчийг ${d(y*k)}$ болгоорой. Гарсан хуваах үйлдлийг бичээрэй. Бодох шаардлагагүй.", f"Multiply both numbers in ${a} \\div {b}$ by the same number so that the divisor becomes ${d(y*k)}$. Write the new division. Do not work it out.", o(x * k, y * k),
              [(o(x, y * k), "divisor-only"), (o(x * k / 10, y * k), "divisor-only", ("Хоёр тоог ижил тоогоор үржүүлээгүй байна.", "The two numbers were not multiplied by the same number.")), (o(x / k, y * k), "divisor-only", ("Хуваагдагчийн цэгийг эсрэг зүгт шилжүүлжээ.", "The point of the first number was moved the wrong way.")), (o(x * k * 10, y * k), "place-off")],
-             (f"Хоёуланг нь ${k}$-аар үржүүлнэ: ${d(x*k)} \\div {d(y*k)}$.".replace(f"${k}$-аар", W(k, "ins")), f"Multiply both by ${k}$: ${d(x*k)} \\div {d(y*k)}$."), (f"${b}$ тоог хэдээр үржүүлбэл бүхэл болох вэ?", f"What must ${b}$ be multiplied by to become whole?"), [f"Eq({S(x)}/{S(y)}, {S(x*k)}/{S(y*k)})"])
+             (f"Хоёуланг нь ${k}$-аар үржүүлнэ: ${d(x*k)} \\div {d(y*k)}$.".replace(f"${k}$-аар", W(k, "ins")), f"Multiply both by ${k}$: ${d(x*k)} \\div {d(y*k)}$."), (f"${b}$ тоог хэдээр үржүүлбэл ${d(y*k)}$ гарах вэ?", f"What must ${b}$ be multiplied by to give ${d(y*k)}$?"), [f"Eq({S(x)}/{S(y)}, {S(x*k)}/{S(y*k)})"])
 
 
 @C.kind("stripped-drill", 1, [("4.7", "\\cdot", 100), ("38.2", "\\div", 1000), ("0.056", "\\cdot", 10)])
@@ -363,7 +371,7 @@ def _(a, op, k):
     w = ("баруун", "right") if op == "\\cdot" else ("зүүн", "left")
     return P(f"Цэгийг шилжүүлж бичээрэй: ${a} {op} {k}$.", f"Move the point to find ${a} {op} {k}$.", D(v),
              [(D(v / 10), "place-off"), (D(v * 10), "place-off"), (D(q(a) / k if op == "\\cdot" else q(a) * k), "place-off", ("Цэгийг эсрэг зүгт шилжүүлжээ.", "The point was moved the wrong way.")), (D(v / 100), "place-off")],
-             (f"${k}$ тоо ${n}$ тэгтэй тул цэгийг {w[0]} тийш ${n}$ орон шилжүүлнэ: ${d(v)}$.", f"${k}$ has ${n}$ zero digits, so move the point ${n}$ to the {w[1]}: ${d(v)}$."), ("Хариу анхны тооноос их байх уу, бага байх уу?", "Should the answer be larger or smaller than the first number?"), [f"Eq({S(q(a))}{'*' if op[1] == 'c' else '/'}{k}, {S(v)})"])
+             (f"${k}$ тоо ${n}$ тэгтэй тул цэгийг {w[0]} тийш ${n}$ орон шилжүүлнэ: ${d(v)}$.", f"${k}$ has ${n}$ zero{'s' if n > 1 else ''}, so move the point ${n}$ place{'s' if n > 1 else ''} to the {w[1]}: ${d(v)}$."), ("Хариу анхны тооноос их байх уу, бага байх уу?", "Should the answer be larger or smaller than the first number?"), [f"Eq({S(q(a))}{'*' if op[1] == 'c' else '/'}{k}, {S(v)})"])
 
 
 @C.kind("stripped-drill", 1, [("9", "3.46"), ("5.2", "1.875"), ("0.4", "0.27")])
@@ -395,8 +403,14 @@ def _(a, op, b):
 def _(n, k, u, w):
     v = Q(n, k)
     o = lambda x: U(x, *w)
+    if d(v)[0] != "0":
+        third = (o(q(d(v).replace("0", "", 1))), "zero-lost")
+    elif v * 100 == n:
+        third = (o(v * 100), "place-off", (f"Нэгжийг шилжүүлээгүй байна. $1$ {w[0]} нь ${k}$ {u[0]}.", f"The unit was not converted. $1$ {w[1]} is ${k}$ {u[1]}."))
+    else:
+        third = (o(v * 100), "place-off")
     return P(f"${n}$ {u[0]} хэдэн {w[0]} вэ? Аравтын бутархайгаар бичээрэй.", f"Write ${n}$ {u[1]} in {w[1]} as a decimal.", o(v),
-             [(o(v * 10), "place-off"), (o(v / 10), "place-off"), (o(q(d(v).replace("0", "", 1)) if d(v)[0] != "0" else v * 100), "zero-lost"), (o(v / 100), "place-off")],
+             [(o(v * 10), "place-off"), (o(v / 10), "place-off"), third, (o(v / 100), "place-off")],
              (f"$1$ {w[0]} нь ${k}$ {u[0]}. ${n} \\div {k} = {d(v)}$.", f"$1$ {w[1]} is ${k}$ {u[1]}. ${n} \\div {k} = {d(v)}$."), (f"$1$ {w[0]} хэдэн {u[0]} вэ?", f"How many {u[1]} are in $1$ {w[1]}?"), [f"Eq({S(v)}*{k}, {n})"])
 
 
@@ -459,8 +473,9 @@ def _(t, a, b):
 def _(a, b, c):
     x, y, z = q(a), q(b), q(c)
     s = x + y + z
+    one = ("Нэг нэмэгдэхүүнийг нь орхижээ.", "One of the numbers was left out.")
     return P(f"Хялбар дарааллаар нэмээрэй: ${a} + {b} + {c}$.", f"Add in an easy order: ${a} + {b} + {c}$.", D(s),
-             [(D(x + z), "missed-one"), (D(s - 1), "carry-lost"), (D(x + y), "missed-one"), (D(s + 1), "carry-lost")],
+             [(D(x + z), "missed-one", one), (D(s - 1), "carry-lost"), (D(x + y), "missed-one", one), (D(s + 1), "carry-lost")],
              (f"${a} + {c} = {d(x+z)}$, ${d(x+z)} + {b} = {d(s)}$.",) * 2, ("Нийлбэр нь бүхэл тоо болох хосыг хайгаарай.", "Look for a pair whose sum is a whole number."), [f"Eq({S(x)} + {S(y)} + {S(z)}, {S(s)})"])
 
 
@@ -525,7 +540,7 @@ def _(w, h, a, b):
     o = [seg("a", "b", w), seg("b", "c"), seg("c", "d", a), seg("d", "e", b), seg("e", "f"), seg("f", "a", h)] + [ang(n, l, m) for n, l, m in (("a", "b", "f"), ("b", "a", "c"), ("c", "b", "d"), ("d", "c", "e"), ("e", "d", "f"), ("f", "a", "e"))]
     sh = lambda v: U(v, "м²", "m²")
     return P("Өрөөний шалны хэмжээг метрээр өгөв. Шалны талбайг олоорой.", "The sizes of a floor are given in metres. Find the area of the floor.", sh(s),
-             [(sh(W_ * H_), "missed-step", ("Энэ нь булангийн огтлоосыг хасаагүй талбай.", "The missing corner was not taken off.")), (sh(x * y), "one-part-only", ("Энэ нь дутуу булангийн талбай.", "That is the area of the missing corner.")), (sh(W_ * H_ + x * y), "wrong-operation"), (sh(2 * (W_ + H_)), "wrong-operation", ("Энэ нь периметр.", "That is the perimeter."))],
+             [(sh(W_ * H_), "missed-step", ("Энэ нь дутуу буланг хасаагүй талбай.", "The missing corner was not taken off.")), (sh(x * y), "one-part-only", ("Энэ нь дутуу булангийн талбай.", "That is the area of the missing corner.")), (sh(W_ * H_ + x * y), "wrong-operation"), (sh(2 * (W_ + H_)), "wrong-operation", ("Энэ нь периметр.", "That is the perimeter."))],
              (f"${w} \\cdot {h} = {d(W_*H_)}$, дутуу булан ${a} \\cdot {b} = {d(x*y)}$. ${d(W_*H_)} - {d(x*y)} = {d(s)}$ м².", f"${w} \\cdot {h} = {d(W_*H_)}$, the missing corner is ${a} \\cdot {b} = {d(x*y)}$. ${d(W_*H_)} - {d(x*y)} = {d(s)}$ m²."), ("Дүрсийг бүтэн тэгш өнцөгт болгож гүйцээгээд үзээрэй.", "Complete the shape to a full rectangle."), [f"Eq({S(W_-x)}*{S(H_)} + {S(x)}*{S(H_-y)}, {S(s)})"], fig=geo_fig(p, o, height=165))
 
 
@@ -615,15 +630,13 @@ def _(t, n, k):
              (f"${n}$ алхам байна. Нэг алхам нь ${t} \\div {n} = {d(st)}$, ${k} \\cdot {d(st)} = {d(v)}$.", f"There are ${n}$ steps. One step is ${t} \\div {n} = {d(st)}$, and ${k} \\cdot {d(st)} = {d(v)}$."), ("Нийт хэдэн алхам байна вэ?", "How many steps are there in all?"), [f"Eq({S(v)}*{n}, {S(x)}*{k})"], fig=zoom(n, {0: "0", n: t}, {k: "A"}))
 
 
-@G_.kind("modelling", 2, [("5", "0.7", ("л сүү", "L of milk", "литрийн сав", "L jugs", "дүүргэж болох", "can be filled"), 0), ("9.2", "1.5", ("м даавуу", "m of cloth", "метрийн хормой", "m skirts", "оёж болох", "can be made"), 0), ("20", "3.2", ("тонн нүүрс", "tonnes of coal", "тонны даацтай машин", "tonne trucks", "хэрэгтэй", "are needed to carry it in one go"), 1)])
+@G_.kind("modelling", 2, [("5", "0.7", ("$5$ л сүү байна. Хамгийн олондоо $0.7$ литрийн хэдэн сав дүүргэж болох вэ?", "There are $5$ L of milk. At most how many $0.7$ L jugs can be filled?"), 0), ("9.2", "1.5", ("$9.2$ м даавуу байна. Нэг хормойд $1.5$ м даавуу орно. Хамгийн олондоо хэдэн хормой оёж болох вэ?", "There are $9.2$ m of cloth. One skirt takes $1.5$ m. At most how many skirts can be made?"), 0), ("20", "3.2", ("$20$ тонн нүүрсийг нэг дор зөөнө. $3.2$ тонны даацтай машин хамгийн цөөндөө хэд хэрэгтэй вэ?", "There are $20$ tonnes of coal. At least how many $3.2$ tonne trucks are needed to carry it in one go?"), 1)])
 def _(a, b, w, up):
     x, y = q(a), q(b)
     f = x // y
     n = f + up
-    mn = f"${a}$ {w[0]} байна. ${b}$ {w[2]} хамгийн олондоо хэдийг {w[4]} вэ?" if not up else f"${a}$ {w[0]}ийг нэг дор зөөнө. ${b}$ {w[2]} хамгийн цөөндөө хэд {w[4]} вэ?"
-    en = f"There are ${a}$ {w[1]}. At most how many ${b}$ {w[3]} {w[5]}?" if not up else f"There are ${a}$ {w[1]}. At least how many ${b}$ {w[3]} {w[5]}?"
     r = x - f * y
-    return P(mn, en, f"${n}$",
+    return P(*w, f"${n}$",
              [(f"${f + 1 - up}$", "wrong-way", ("Үлдсэн хэсэг нэг бүтэн хэмжээнд хүрэхгүй.", "What is left is not enough for one more.") if not up else ("Үлдсэн нүүрсэнд ч машин хэрэгтэй.", "The coal that is left needs a truck too.")), (f"${n - 2 if up else n - 1}$", "one-step-off"), (f"${n + 2}$", "arith"), (f"${n + 5}$", "arith")],
              (f"${f} \\cdot {b} = {d(f*y)}$, ${d(r)}$ үлдэнэ. " + ("Үлдсэнд нь дахин нэг машин хэрэгтэй" if up else "Энэ нь дахин нэгд хүрэлцэхгүй") + f" тул хариу ${n}$.", f"${f} \\cdot {b} = {d(f*y)}$ and ${d(r)}$ is left. " + ("One more truck is needed for it" if up else "That is not enough for one more") + f", so the answer is ${n}$."), ("Үлдсэн хэсгийг юу хийх вэ гэдгийг бодоорой.", "Think about what happens to the part that is left."), [f"{f}*{S(y)} < {S(x)}", f"{f+1}*{S(y)} > {S(x)}", f"Eq({n}, {f} + {up})"])
 
@@ -682,7 +695,7 @@ def _(a, b):
 def _(a, b):
     v, w = q(a) / q(b), q(a) * q(b)
     k = 1 / q(b)
-    return P(f"Дорж ${a} \\div {b} = {d(w)}$ гэж бодов. ${d(w)} \\cdot {b}$ үржвэр ${a}$ гарахгүй байна. Зөв ногдворыг олоорой.", f"Dorj wrote ${a} \\div {b} = {d(w)}$. But ${d(w)} \\cdot {b}$ does not give ${a}$. Find the right quotient.", D(v),
+    return P(f"Дорж ${a} \\div {b} = {d(w)}$ гэж бодов. ${d(w)} \\cdot {b}$ үржвэр нь {WD(a, 'com')} тэнцэхгүй байна. Зөв ногдворыг олоорой.", f"Dorj wrote ${a} \\div {b} = {d(w)}$. But ${d(w)} \\cdot {b}$ does not give ${a}$. Find the right quotient.", D(v),
              [(D(w), "wrong-operation", ("Хуваахын оронд үржүүлжээ.", "Multiplied instead of dividing.")), (D(v / 10), "divisor-only"), (D(v * 10), "place-off"), (D(q(a) - q(b)), "wrong-operation")],
              (f"$1$ дотор ${b}$ нь ${k}$ удаа багтана. ${a} \\cdot {k} = {d(v)}$.", f"${b}$ fits into $1$ exactly ${k}$ times. ${a} \\cdot {k} = {d(v)}$."), (f"$1$ дотор ${b}$ хэдэн удаа багтах вэ?", f"How many times does ${b}$ fit into $1$?"), [f"Eq({S(v)}*{S(q(b))}, {a})", f"Ne({S(w)}*{S(q(b))}, {a})"])
 
@@ -751,8 +764,8 @@ def _(t, w):
         ex = f"{d(max(v))} - {d(min(v))} = {d(s)}"
         ck = f"Eq(Max({','.join(S(x) for x in v)}) - Min({','.join(S(x) for x in v)}), {S(s)})"
     else:
-        s, sm, se = q("20") - sum(v), "Есдүгээр сар орвол таван сарын нийт хур тунадас $20$ см болно. Есдүгээр сард хэдэн сантиметр орох вэ?", "With September the total for five months is $20$ cm. How many centimetres fall in September?"
-        bad = [(sum(v), "missed-step", ("Энэ нь дөрвөн сарын нийлбэр.", "That is the total of the four months.")), (s + 1, "carry-lost"), (q("20") - max(v), "missed-one"), (s + q("0.1"), "arith")]
+        s, sm, se = q("20") - sum(v), "Есдүгээр сарыг оруулаад таван сарын нийт хур тунадас $20$ см болно. Есдүгээр сард хэдэн сантиметр хур тунадас орох вэ?", "With September the total for five months is $20$ cm. How many centimetres fall in September?"
+        bad = [(sum(v), "missed-step", ("Энэ нь дөрвөн сарын нийлбэр.", "That is the total of the four months.")), (s + 1, "carry-lost"), (q("20") - max(v), "missed-one", ("Зөвхөн долоон сарыг хассан байна. Дөрвөн сарыг бүгдийг нь хасна.", "Only July was subtracted. Subtract all four months.")), (s + q("0.1"), "arith")]
         ex = " + ".join(t) + f" = {d(sum(v))}$, $20 - {d(sum(v))} = {d(s)}"
         ck = f"Eq({' + '.join(S(x) for x in v)} + {S(s)}, 20)"
     return P(f"Диаграмм сар бүрийн хур тунадсыг харуулна. {sm}", f"The chart shows the rainfall of each month. {se}", U(s, "см", "cm"), [(U(b[0], "см", "cm"), *b[1:]) for b in bad],

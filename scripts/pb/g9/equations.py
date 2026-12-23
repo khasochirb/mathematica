@@ -45,7 +45,7 @@ WHY.update({
     "divided-one-term": ("Гишүүн бүрийг хуваах ёстой.", "Every term has to be divided."),
     "wrong-operation": ("Үйлдлээ буруу сонгожээ.", "The wrong operation was used."),
     "wrong-inverse": ("Урвуу үйлдлийг буруу сонгожээ.", "The wrong inverse operation was used."),
-    "partial-answer": ("Энэ нь завсрын хариу. Бодлого өөр зүйл асуусан.", "That is a halfway result. The question asks for something else."),
+    "partial-answer": ("Энэ бол бодолтын дунд гарсан зүйл. Бодлого өөр зүйл асуусан.", "That is a halfway result. The question asks for something else."),
     "zero-means-no-solution": ("$x = 0$ нь жинхэнэ шийд. Шийдгүй гэдэг нь огт өөр.", "$x = 0$ is a real solution. That is different from having none."),
     "identity-missed": ("Хоёр тал яг ижил илэрхийлэл болж байна уу?", "Do the two sides turn into the same expression?"),
     "contradiction-missed": ("$x$ алга болоод худал тэнцэтгэл үлдвэл шийд байхгүй.", "If $x$ disappears and a false statement is left, there is no solution."),
@@ -221,7 +221,7 @@ def _(p, q, r, n):
     e = f"{F('x', p)} - {n} = {F('x + 1', q)} + {F(1, r)}"
     return P(f"${e}$ тэгшитгэлийн бутархайг арилгахын тулд хоёр талыг үржүүлэх хамгийн бага натурал тоог бичээрэй.", f"Write the smallest positive integer by which both sides of ${e}$ can be multiplied to clear the fractions.", f"${L}$",
              [(f"${p*q*r}$", "wrong-reason", ("Арилгана, гэхдээ хамгийн бага нь биш.", "It clears them, but it is not the smallest.")), (f"${p+q+r}$", "wrong-operation"), (f"${max(p, q, r)}$", "partial-answer", ("Энэ тоо бүх хуваарьт хуваагдахгүй.", "Not every denominator divides this number.")), (f"${2*L}$", "wrong-reason", ("Арилгана, гэхдээ хамгийн бага нь биш.", "It clears them, but it is not the smallest."))],
-             (f"${p}$, ${q}$, ${r}$ гурвын хамгийн бага ерөнхий хуваарь нь ${L}$.", f"The least common denominator of ${p}$, ${q}$ and ${r}$ is ${L}$."),
+             (f"${p}$, ${q}$, ${r}$ гурвын хамгийн бага ерөнхий хуваагдагч нь ${L}$.", f"The least common multiple of ${p}$, ${q}$ and ${r}$ is ${L}$."),
              ("Хуваарь бүрд хуваагдах тоо хэрэгтэй.", "You need a number that every denominator divides."), [f"Eq(ilcm({p}, {q}, {r}), {L})"])
 
 
@@ -231,7 +231,7 @@ def _(p, n, q, b):
     u, v = L // p, L // q
     e = f"{F('x', p)} - {n} = {F(lin(1, b), q)}"
     return P(f"${e}$ тэгшитгэлийн хоёр талыг {W(L, 'ins')} үржүүлж, бутархай ба хаалтгүй бичээрэй. Бодох шаардлагагүй.", f"Multiply both sides of ${e}$ by ${L}$ and write the result without fractions or brackets. Do not solve it.", f"${lin(u, -n*L)} = {lin(v, v*b)}$",
-             [(f"${lin(u, -n)} = {lin(v, v*b)}$", "multiplied-one-term"), (f"${lin(u, -n*L)} = {lin(v, b)}$" if v > 1 else f"${lin(u, -n*L)} = {lin(1, b*L)}$", "distribute-first-term-only"), (f"${lin(u, n*L)} = {lin(v, v*b)}$", "sign-lost"), (f"${lin(L, -n*L)} = {lin(L, L*b)}$", "multiplied-one-term", ("Хуваарьтай нь хураах үлджээ.", "The denominators were not cancelled."))],
+             [(f"${lin(u, -n)} = {lin(v, v*b)}$", "multiplied-one-term"), ((f"${lin(u, -n*L)} = {lin(v, b)}$", "distribute-first-term-only") if v > 1 else (f"${lin(u, -n*L)} = {lin(1, b*L)}$", "wrong-operation", (f"${L}$ нь хуваарьтайгаа хураагдана, иймд хүртвэр ${lin(1, b)}$ хэвээр үлдэнэ.", f"The ${L}$ cancels the denominator, so ${lin(1, b)}$ stays as it is."))), (f"${lin(u, n*L)} = {lin(v, v*b)}$", "sign-lost"), (f"${lin(L, -n*L)} = {lin(L, L*b)}$", "multiplied-one-term", ("Хуваарьтай нь хураах үлджээ.", "The denominators were not cancelled."))],
              (f"${L} \\cdot {F('x', p)} = {lin(u, 0)}$, ${L} \\cdot {n} = {n*L}$, ${L} \\cdot {F(lin(1, b), q)} = {lin(v, v*b)}$.",) * 2,
              (f"${n}$ гэсэн бүхэл тоо ч бас үржигдэнэ.", f"The whole number ${n}$ is multiplied too."), [f"Eq(expand({L}*(x/{p} - {n}) - ({u}*x - {n*L})), 0)", f"Eq(expand({L}*(x + ({b}))/{q} - ({v}*x + ({v*b}))), 0)"])
 
@@ -266,7 +266,7 @@ def _(v, w, h):
 def _(p, n, q):
     c, d = Q(p, 100), Q(q * n, 100)
     return P(f"$x$ л ${p}\\%$ шүүстэй ундаанд ${n}$ л ${q}\\%$ шүүстэй ундаа нэмэв. Холимогт хэдэн литр цэвэр шүүс байгааг $x$-ээр илэрхийлээрэй. Аравтын бутархай ашиглана.", f"${n}$ L of a ${q}\\%$ juice drink is added to $x$ L of a ${p}\\%$ juice drink. Write the number of litres of pure juice in the mixture in terms of $x$. Use decimals.", f"${dlin(c, d)}$",
-             [(f"${dlin(c, n)}$", "partial-answer", (f"${n}$ л нь бүгд цэвэр шүүс биш.", f"The ${n}$ L is not all pure juice.")), (f"${p}x + {q*n}$", "arith", ("Хувийг аравтын бутархайд шилжүүлээгүй байна.", "The percents were not turned into decimals.")), (f"${dec(c + Q(q, 100))}(x + {n})$", "averaged-percents"), (f"${dlin(1, n)}$", "partial-answer", ("Энэ нь холимгийн нийт эзлэхүүн.", "That is the total volume of the mixture."))],
+             [(f"${dlin(c, n)}$", "partial-answer", (f"${n}$ л нь бүгд цэвэр шүүс биш.", f"The ${n}$ L is not all pure juice.")), (f"${p}x + {q*n}$", "arith", ("Хувийг аравтын бутархайд шилжүүлээгүй байна.", "The percents were not turned into decimals.")), (f"${dec(c + Q(q, 100))}(x + {n})$", "averaged-percents", ("Хувиудыг шууд нэмж болохгүй. Ундаа бүрийн цэвэр шүүсийг тусад нь олоорой.", "The percents cannot simply be added. Find the pure juice in each drink separately.")), (f"${dlin(1, n)}$", "partial-answer", ("Энэ нь холимгийн нийт эзлэхүүн.", "That is the total volume of the mixture."))],
              (f"${dec(c)}x$ ба ${dec(Q(q, 100))} \\cdot {n} = {dec(d)}$ нийлээд ${dlin(c, d)}$.", f"${dec(c)}x$ and ${dec(Q(q, 100))} \\cdot {n} = {dec(d)}$ together give ${dlin(c, d)}$."), ("Ундаа тус бүрд хэдэн литр цэвэр шүүс байна вэ?", "How much pure juice does each drink hold?"), [f"Eq({S(d)}, Rational({q}, 100)*{n})", f"Eq({S(c)}*100, {p})"])
 
 
@@ -375,9 +375,9 @@ def _(a, b, c, d):
     x = None if same else Q(d - a * b, a - c)
     good = (ALL if a * b == d else NONE) if same else ONE(x)
     w = [(ALL, "identity-missed", ("Хаалт нээгээд хоёр талыг дахин жишээрэй.", "Open the bracket and compare the two sides again.")), (NONE, "contradiction-missed" if a * b != d and same else "zero-means-no-solution" if not same else "identity-missed"), (ONE(0), "zero-means-no-solution", ("Хувьсагч алга болсныг $x = 0$ гэж ойлгож болохгүй.", "The variable disappearing does not mean $x = 0$.")), (ONE(1), "arith")]
-    tail = ("үнэн, иймд бүх тоо шийд болно", "which is true, so every number is a solution") if good is ALL else ("худал, иймд шийдгүй", "which is false, so there is no solution")
     return P(f"${e}$ тэгшитгэл хэдэн шийдтэй вэ? Ганц шийдтэй бол шийдийг нь бичээрэй.", f"How many solutions does ${e}$ have? If there is just one, write it.", good, [q for q in w if q[0] != good],
-             ((f"${lin(a, a*b)} = {lin(c, d)}$. ${lin(a, 0)}$ хасахад ${a*b} = {d}$ үлдэнэ. Энэ нь {tail[0]}.", f"${lin(a, a*b)} = {lin(c, d)}$. Taking away ${lin(a, 0)}$ leaves ${a*b} = {d}$, {tail[1]}.") if same else
+             ((f"Хаалт нээхэд зүүн тал ${lin(a, a*b)}$ болж, баруун талтай яг ижил байна. Иймд бүх тоо шийд болно.", f"With the bracket opened the left side is ${lin(a, a*b)}$, exactly the same as the right side, so every number is a solution.") if good is ALL else
+              (f"${lin(a, a*b)} = {lin(c, d)}$. ${lin(a, 0)}$ хасахад ${a*b} = {d}$ үлдэнэ. Энэ нь худал, иймд шийдгүй.", f"${lin(a, a*b)} = {lin(c, d)}$. Taking away ${lin(a, 0)}$ leaves ${a*b} = {d}$, which is false, so there is no solution.") if same else
               (f"${lin(a, a*b)} = {lin(c, d)}$, ${a-c}x = {d-a*b}$, $x = {x}$. Тэг бол жинхэнэ шийд.", f"${lin(a, a*b)} = {lin(c, d)}$, ${a-c}x = {d-a*b}$, $x = {x}$. Zero is a real solution.")),
              ("Хаалт нээгээд хувьсагчтай гишүүдийг нэг талд гаргаарай.", "Open the bracket and collect the variable."), [f"Eq(expand({a}*(x + ({b})) - ({c}*x + ({d}))), {0 if good is ALL else a*b-d if same else f'{a-c}*x'})"])
 
@@ -423,7 +423,7 @@ def _(i):
         ("Тооны $5$ дахин их утга түүний $2$ дахин их утгатай тэнцүү.", "$5$ times a number equals $2$ times the same number.", SO, "5n", "2n", ["Eq(5*0, 2*0)", "Ne(5*1, 2*1)", "Eq(expand(5*x - 2*x), 3*x)"], ("$3n = 0$, эндээс $n = 0$.", "$3n = 0$, so $n = 0$.")),
         ("Тоог $4$ дахин ихэсгээд $1$-ийг нэмсэн нь тэр тооны $4$ дахин их утгаас $3$-ыг хассантай тэнцүү.", "$4$ times a number plus $1$ equals $4$ times the number minus $3$.", NE, "4n + 1", "4n - 3", ["Eq(expand(4*x + 1 - (4*x - 3)), 4)"], ("$4n$ хасахад $1 = -3$ үлдэнэ, энэ нь худал.", "Taking away $4n$ leaves $1 = -3$, which is false."))][i]
     return P(f"«{mn}» Энэ нь үргэлж үнэн үү, зөвхөн нэг тооны хувьд үнэн үү, эсвэл хэзээ ч үнэн биш үү? Нэг тоо байвал бичээрэй.", f"“{en}” Is this always true, true for just one number, or never true? If it is one number, write it.", good,
-             [(q, t, y) for q, t, y in [(AL, "identity-missed", ("Хоёр өөр тоогоор шалгаж үзээрэй.", "Try it with two different numbers.")), (SO, "zero-means-no-solution", ("$n = 0$ ба өөр нэг тоогоор шалгаарай.", "Try $n = 0$ and another number.")), (NE, "contradiction-missed", ("Энгийн тоогоор шалгаж үзээрэй.", "Try a simple number.")), ((("зөвхөн $1$-ийн хувьд үнэн", "true only for $1$")), "arith", ("$1$-ийг орлуулж шалгаарай.", "Substitute $1$ to check."))] if q is not good],
+             [(q, t, y) for q, t, y in [(AL, "identity-missed", ("Хоёр өөр тоогоор шалгаж үзээрэй.", "Try it with two different numbers.")), (SO, "zero-means-no-solution", ("$n = 0$ ба өөр нэг тоогоор шалгаарай.", "Try $n = 0$ and another number.")), (NE, "contradiction-missed", ("$0$-ийг орлуулж шалгаарай.", "Substitute $0$ to check.")), ((("зөвхөн $1$-ийн хувьд үнэн", "true only for $1$")), "arith", ("$1$-ийг орлуулж шалгаарай.", "Substitute $1$ to check."))] if q is not good],
              (f"Тоог $n$ гэвэл ${l} = {r}$. {w[0]}", f"Call the number $n$: ${l} = {r}$. {w[1]}"), ("Тоог $n$ гээд хоёр талыг бичээрэй.", "Call the number $n$ and write both sides."), ck)
 
 
@@ -528,7 +528,7 @@ def _(k):
     q = ("Цельсийн ямар температурт хоёр хэмжүүр ижил тоо заах вэ?", "At what Celsius temperature do both scales show the same number?") if k == 0 else (f"Фаренгейтийн тоо Цельсийн тооноос ${k}$ нэгжээр их байх Цельсийн температурыг олоорой.", f"At what Celsius temperature is the Fahrenheit number ${k}$ more than the Celsius number?")
     r = "C" if k == 0 else f"C + {k}"
     return P(f"Цельс, Фаренгейтийн температурын хамаарал $F = \\frac{{9}}{{5}}C + 32$. {q[0]}", f"Celsius and Fahrenheit temperatures are related by $F = \\frac{{9}}{{5}}C + 32$. {q[1]}", t(x),
-             [(t(-x), "sign-lost"), (t(x * Q(9, 5) + 32) if k else t(32), "partial-answer", ("Энэ нь Фаренгейтийн тоо." if k else "Энэ нь $C = 0$ үеийн Фаренгейтийн тоо.", "That is the Fahrenheit number." if k else "That is the Fahrenheit number for $C = 0$.")), (t((Q(k) - 32) * Q(5, 9)), "moved-without-sign", ("Баруун талын $C$-г шилжүүлээгүй байна.", "The $C$ on the right was not moved.")), (t(k - 32), "forgot-to-divide", ("$\\frac{4}{5}$-д хуваах үлджээ.", "It still has to be divided by $\\frac{4}{5}$."))],
+             [(t(-x), "sign-lost"), (t(x * Q(9, 5) + 32) if k else t(32), "partial-answer", ("Энэ нь Фаренгейтийн тоо." if k else "Энэ нь $C = 0$ үеийн Фаренгейтийн тоо.", "That is the Fahrenheit number." if k else "That is the Fahrenheit number for $C = 0$.")), (t((Q(k) - 32) * Q(5, 9)), "moved-without-sign", ("Баруун талын $C$-г шилжүүлээгүй байна.", "The $C$ on the right was not moved.")), (t(k - 32), "forgot-to-divide", ("$\\frac{4}{5}$-т хуваах үлджээ.", "It still has to be divided by $\\frac{4}{5}$."))],
              (f"$\\frac{{9}}{{5}}C + 32 = {r}$, $\\frac{{4}}{{5}}C = {k-32}$, $C = {x}$.",) * 2, ("$F$-ийн оронд юу бичиж болох вэ?", "What can you write in place of $F$?"), [f"Eq(Rational(9,5)*({x}) + 32, {x} + {k})"])
 
 
@@ -603,7 +603,7 @@ def _(m, c, k):
     q = (f"Хэдэн жилийн өмнө эхийн нас хүүхдийнхээс ${k}$ дахин их байсан бэ?", f"How many years ago was the mother ${k}$ times as old as the child?") if past else (f"Хэдэн жилийн дараа эхийн нас хүүхдийнхээс ${k}$ дахин их болох вэ?", f"In how many years will the mother be ${k}$ times as old as the child?")
     s = "-" if past else "+"
     return P(f"Эх ${m}$ настай, хүүхэд нь ${c}$ настай. {q[0]}", f"A mother is ${m}$ and her child is ${c}$. {q[1]}", u(y),
-             [(u(abs(Q(m, k) - c)), "distribute-first-term-only", ("Хүүхдийн нас ч мөн өөрчлөгдөнө.", "The child's age changes too.")), (u(abs(m - k * c)) if k > 2 else u(m - c), "forgot-to-divide"), (u(c + s.count('+') * x - (y if past else 0)), "partial-answer", ("Энэ нь тэр үеийн хүүхдийн нас.", "That is the child's age at that time.")), (u(y + 2), "arith")],
+             [(u(abs(Q(m, k) - c)), "distribute-first-term-only", ("Эхийн нас ч мөн өөрчлөгдөнө.", "The mother's age changes too.")), (u(c + s.count('+') * x - (y if past else 0)), "partial-answer", ("Энэ нь тэр үеийн хүүхдийн нас.", "That is the child's age at that time.")), (u(abs(m - k * c)) if k > 2 else u(m - c), "forgot-to-divide"), (u(y + 2), "arith")],
              (f"${m} {s} x = {k}({c} {s} x)$, $x = {y}$. Тэр үед эх ${m+x}$, хүүхэд ${c+x}$ настай.", f"${m} {s} x = {k}({c} {s} x)$, $x = {y}$. At that time they are ${m+x}$ and ${c+x}$ years old."), ("Тэр үеийн хоёр насыг $x$-ээр илэрхийлээрэй.", "Write both ages at that time using $x$."), [f"Eq({m} + ({x}), {k}*({c} + ({x})))"])
 
 
@@ -645,7 +645,7 @@ def _(p, q, r):
     half = {2: ("тал", "half"), 3: ("гуравны нэг", "a third"), 4: ("дөрөвний нэг", "a quarter"), 5: ("тавны нэг", "a fifth")}
     hm = {2: "талыг", 3: "гуравны нэгийг", 4: "дөрөвний нэгийг", 5: "тавны нэгийг"}
     return P(f"Марал мөнгөнийхөө {hm[p]} номонд, анх байсан мөнгөний {hm[q]} хоолонд зарцуулаад ${big(r)}$ төгрөг үлдээв. Анх хэдэн төгрөгтэй байсан бэ?", f"Maral spent {half[p][1]} of her money on a book and {half[q][1]} of what she had at first on food, and ${big(r)}$ tugriks were left. How much did she have at first?", TG(x),
-             [(TG(r * (p + q)), "wrong-operation", ("Хуваариудыг шууд нэмж болохгүй.", "The denominators cannot simply be added.")), (TG(x - r), "partial-answer", ("Энэ нь зарцуулсан мөнгө.", "That is the money she spent.")), (TG(r * p * q), "forgot-to-divide"), (TG(r * q), "partial-answer", ("Зөвхөн нэг зарлагыг тооцжээ.", "Only one of the purchases was used.")), (TG(r * p), "partial-answer", ("Зөвхөн нэг зарлагыг тооцжээ.", "Only one of the purchases was used."))],
+             [(TG(x - r), "partial-answer", ("Энэ нь зарцуулсан мөнгө.", "That is the money she spent.")), (TG(r * (p + q)), "wrong-operation", ("Хуваариудыг шууд нэмж болохгүй.", "The denominators cannot simply be added.")), (TG(r * p * q), "forgot-to-divide"), (TG(r * q), "partial-answer", ("Энэ нь номонд зарцуулсан мөнгө.", "That is the money spent on the book.") if r * q == x / p else ("Зөвхөн нэг зарлагыг тооцжээ.", "Only one of the purchases was used.")), (TG(r * p), "partial-answer", ("Зөвхөн нэг зарлагыг тооцжээ.", "Only one of the purchases was used."))],
              (f"${F('x', p)} + {F('x', q)} + {big(r)} = x$. {W(p*q, 'ins')} үржүүлнэ: ${p+q}x + {big(r*p*q)} = {p*q}x$, $x = {big(x)}$.", f"${F('x', p)} + {F('x', q)} + {big(r)} = x$. Multiply by ${p*q}$: ${p+q}x + {big(r*p*q)} = {p*q}x$, $x = {big(x)}$."), ("Зарцуулсан хоёр хэсэг ба үлдсэн нь нийлээд хэд болох вэ?", "What do the two parts and the rest add up to?"), [f"Eq({S(x)}/{p} + {S(x)}/{q} + {r}, {S(x)})"])
 
 
@@ -653,9 +653,9 @@ def _(p, q, r):
 def _(i):
     mn, en, e, a, ae, ws, cks = [
         ("Бассейны карттай хүн $20\\,000$ төгрөг төлж карт аваад, орох бүрдээ $3000$ төгрөг төлнө. Картгүй хүн орох бүрдээ $8000$ төгрөг төлнө.", "With a card, which costs $20\\,000$ tugriks, each swim costs $3000$ tugriks. Without a card each swim costs $8000$ tugriks.", "20\\,000 + 3000x = 8000x",
-         "төлбөр тэнцэх хүртэл бассейнд орох тоо", "the number of swims after which the costs are equal", [("нэг удаа ороход төлөх мөнгө", "the price of one swim"), ("картын үнэ", "the price of the card"), ("картаар хэмнэх нийт мөнгө", "the total money saved with the card")], ["Eq(20000 + 3000*4, 8000*4)"]),
+         "төлбөр тэнцэх хүртэл бассейнд орох удаагийн тоо", "the number of swims after which the costs are equal", [("нэг удаа ороход төлөх мөнгө", "the price of one swim"), ("картын үнэ", "the price of the card"), ("картаар хэмнэх нийт мөнгө", "the total money saved with the card")], ["Eq(20000 + 3000*4, 8000*4)"]),
         ("Хоёр савны нэгэнд $90$ л ус байгаа, минутад $4$ л-ээр багасна. Нөгөөд нь $20$ л ус байгаа, минутад $6$ л-ээр нэмэгдэнэ.", "One tank holds $90$ L and loses $4$ L a minute. The other holds $20$ L and gains $6$ L a minute.", "90 - 4x = 20 + 6x",
-         "хоёр саванд ус тэнцэх хүртэлх минутын тоо", "the number of minutes until both tanks hold the same amount", [("тэнцэх үеийн усны литр", "the litres of water when they are equal"), ("эхний сав хоосрох минутын тоо", "the minutes until the first tank is empty"), ("нэг минутад нэмэгдэх литр", "the litres added in one minute")], ["Eq(90 - 4*7, 20 + 6*7)"]),
+         "хоёр савны ус тэнцэх хүртэлх минутын тоо", "the number of minutes until both tanks hold the same amount", [("тэнцэх үеийн усны литр", "the litres of water when they are equal"), ("эхний сав хоосрох минутын тоо", "the minutes until the first tank is empty"), ("нэг минутад нэмэгдэх литр", "the litres added in one minute")], ["Eq(90 - 4*7, 20 + 6*7)"]),
         ("Хонины тоо ямааны тооноос $2$ дахин их. $15$ хонь зарж, $10$ ямаа авбал тоо нь тэнцэнэ.", "There are $2$ times as many sheep as goats. If $15$ sheep are sold and $10$ goats are bought, the numbers become equal.", "2x - 15 = x + 10",
          "анх байсан ямааны тоо", "the number of goats at first", [("анх байсан хонины тоо", "the number of sheep at first"), ("одоо байгаа ямааны тоо", "the number of goats now"), ("зарсан хонины тоо", "the number of sheep sold")], ["Eq(2*25 - 15, 25 + 10)"])][i]
     return P(f"{mn} Энэ бодлогод ${e}$ тэгшитгэл зохиов. $x$ юуг илэрхийлж байна вэ?", f"{en} The equation ${e}$ was written for this story. What does $x$ stand for?", (a, ae),
@@ -685,7 +685,7 @@ def _(v, w, h, _u):
     nm = {15: (("Дугуйчин", "A cyclist"), ("машин", "a car")), 5: (("Явган аялагч", "A hiker"), ("дугуйчин", "a cyclist")), 60: (("Ачааны машин", "A truck"), ("суудлын машин", "a car"))}[v]
     return P(f"{nm[0][0]} цагт ${v}$ км хурдтай хөдлөв. ${h}$ цагийн дараа тэр газраас {nm[1][0]} араас нь цагт ${w}$ км хурдтай гарав. Гүйцэх хүртлээ {nm[1][0]} хэдэн километр явах вэ?", f"{nm[0][1]} leaves at ${v}$ km/h. ${h}$ hour{"s" if h > 1 else ""} later {nm[1][1]} leaves the same place and follows at ${w}$ km/h. How many kilometres does the second one travel to catch up?", KM(d),
              [(KM(t), "partial-answer", ("Энэ нь цаг, зай биш.", "That is the time in hours, not the distance.")), (KM(v * h), "partial-answer", ("Энэ нь хөдлөх үеийн хоорондын зай.", "That is the gap when the second one starts.")), (KM(w * Q(v * h, w + v)), "rates-added"), (KM(d + v), "arith")],
-             (f"${w}t = {v}(t + {h})$, ${w-v}t = {v*h}$, хугацаа нь ${rat(t)}$ ц. ${w} \\cdot {rat(t)} = {rat(d)}$ км.", f"${w}t = {v}(t + {h})$, ${w-v}t = {v*h}$, so it takes ${rat(t)}$ h. ${w} \\cdot {rat(t)} = {rat(d)}$ km."), ("Гүйцэх үед хоёулангийнх нь явсан зам ямар байх вэ?", "What is true of the two distances when one catches the other?"), [f"Eq({w}*{S(t)}, {v}*({S(t)} + {h}))", f"Eq({w}*{S(t)}, {d})"])
+             (f"${w}t = {v}(t + {h})$, ${w-v}t = {v*h}$, хугацаа нь ${rat(t)}$ ц. ${w} \\cdot {rat(t)} = {rat(d)}$ км.", f"${w}t = {v}(t + {h})$, ${w-v}t = {v*h}$, so it takes ${rat(t)}$ h. ${w} \\cdot {rat(t)} = {rat(d)}$ km."), ("Гүйцэх үед хоёрынх нь явсан зам ямар байх вэ?", "What is true of the two distances when one catches the other?"), [f"Eq({w}*{S(t)}, {v}*({S(t)} + {h}))", f"Eq({w}*{S(t)}, {d})"])
 
 
 @G.kind("figure", 3, [(40, 2, 60, 4, 20), (30, 3, 60, 5, 30), (15, 2, 20, 6, 10)])
@@ -793,11 +793,11 @@ def _(a, b):
              (f"${a}x {sg(-b)}x = 0$, ${a-b}x = 0$, $x = 0$. $x$ нь тэг байж болох тул түүнд хувааж болохгүй.", f"${a}x {sg(-b)}x = 0$, ${a-b}x = 0$, so $x = 0$. $x$ may be zero, so we must not divide by it."), ("$x$ ямар үед хоёр талыг $x$-д хувааж болохгүй вэ?", "For which $x$ is dividing by $x$ not allowed?"), [f"Eq({a}*0, {b}*0)", f"Ne({a}, {b})"])
 
 
-@H.kind("find-the-mistake", 2, [("P = 2a + 2b", "a", "P - b", F("P - 2b", "2"), ["P - 2b", F("P + 2b", "2")], "Eq(expand(2*((P - 2*b)/2) + 2*b), P)", "2b", "2"), ("v = u + at", "a", F("v", "t") + " - u", F("v - u", "t"), ["v - u - t", F("v + u", "t")], "Eq(expand(u + (v - u)/t*t), v)", "u", "t"), ("y = 3x + 6", "x", F("y", "3") + " - 6", F("y - 6", "3"), ["y - 18", F("y + 6", "3")], "Eq(expand(3*((y - 6)/3) + 6), y)", "6", "3")])
+@H.kind("find-the-mistake", 2, [("P = 2a + 2b", "a", "P - b", F("P - 2b", "2"), ["P - 2b", F("P + 2b", "2")], "Eq(expand(2*((P - 2*b)/2) + 2*b), P)", "P", "2"), ("v = u + at", "a", F("v", "t") + " - u", F("v - u", "t"), ["v - u - t", F("v + u", "t")], "Eq(expand(u + (v - u)/t*t), v)", "u", "t"), ("y = 3x + 6", "x", F("y", "3") + " - 6", F("y - 6", "3"), ["y - 18", F("y + 6", "3")], "Eq(expand(3*((y - 6)/3) + 6), y)", "6", "3")])
 def _(f, x, bad, good, ws, ck, term, by):
     return P(f"Номин ${f}$ томьёоноос ${x} = {bad}$ гэж гаргав. Зөв томьёог бичээрэй.", f"From ${f}$ Nomin got ${x} = {bad}$. Write the right formula.", f"${x} = {good}$",
-             [(f"${x} = {bad}$", "divided-one-term"), (f"${x} = {ws[0]}$", "wrong-operation"), (f"${x} = {ws[1]}$", "wrong-inverse")],
-             (f"${term}$ гишүүнийг мөн ${by}$-д хуваах ёстой: ${x} = {good}$.", f"The term ${term}$ has to be divided by ${by}$ as well: ${x} = {good}$."), ("Хуваахад гишүүн бүр хуваагдсан уу?", "Was every term divided?"), [ck])
+             [(f"${x} = {bad}$", "divided-one-term"), (f"${x} = {ws[0]}$", "forgot-to-divide", ("$2$-т хуваах үлджээ.", "It still has to be divided by $2$.")) if term == "P" else (f"${x} = {ws[0]}$", "wrong-operation"), (f"${x} = {ws[1]}$", "wrong-inverse")],
+             (f"${term}$ гишүүнийг мөн {W(int(by), 'dat') if by.isdigit() else f'${by}$-д'} хуваах ёстой: ${x} = {good}$.", f"The term ${term}$ has to be divided by ${by}$ as well: ${x} = {good}$."), ("Хуваахад гишүүн бүр хуваагдсан уу?", "Was every term divided?"), [ck])
 
 
 @H.kind("find-the-mistake", 2, [(2, 10, 6, 50), (9, 20, 3, 60), (4, 15, 6, 40)])
@@ -823,7 +823,7 @@ def _(d, v, w, g):
     j = lambda a, b: (f"${rat(a) if a.q == 3 else dec(a)}$ ба ${rat(b) if b.q == 3 else dec(b)}$ цаг", f"${rat(a) if a.q == 3 else dec(a)}$ and ${rat(b) if b.q == 3 else dec(b)}$ hours")
     m = Q(d, v + w)
     return P(f"Хоорондоо ${d}$ км зайтай хоёр хотоос хоёр машин зэрэг бие бие рүүгээ цагт ${v}$ ба ${w}$ км хурдтай хөдлөөд, уулзсаны дараа ч зогсолгүй явав. Хэдэн цагийн дараа тэдний хоорондын зай ${g}$ км байх вэ? Хоёр хариуг хоёуланг нь бичээрэй.", f"Two cars leave two cities ${d}$ km apart at the same time and drive toward each other at ${v}$ and ${w}$ km/h. They do not stop when they meet. After how many hours are they ${g}$ km apart? Give both answers.", j(s, t),
-             [(j(s, m), "partial-answer", ("Хоёр дахь нь уулзах мөч.", "The second one is the moment they meet.")), (j(m, t), "partial-answer", ("Эхнийх нь уулзах мөч.", "The first one is the moment they meet.")), (j(s, 2 * s), "wrong-reason", ("Хоёр дахь удаад тэд нийлээд бүх зам дээр нэмж явсан байна.", "The second time they have covered the whole road and more."))],
+             [(j(s, m), "partial-answer", ("Хоёр дахь нь уулзах мөч.", "The second one is the moment they meet.")), (j(m, t), "partial-answer", ("Эхнийх нь уулзах мөч.", "The first one is the moment they meet.")), (j(s, 2 * s), "wrong-reason", (f"Хоёр дахь удаад тэд нийлээд ${d} + {g}$ км явсан байна.", f"The second time they have driven ${d} + {g}$ km together."))],
              (f"Уулзахын өмнө: ${v+w}t = {d} - {g}$, $t = {dr(s)}$. Уулзсаны дараа: ${v+w}t = {d} + {g}$, $t = {dr(t)}$.", f"Before they meet: ${v+w}t = {d} - {g}$, $t = {dr(s)}$. After they meet: ${v+w}t = {d} + {g}$, $t = {dr(t)}$."), ("Энэ зай уулзахын өмнө ч, дараа нь ч үүснэ.", "It happens once before they meet and once after."), [f"Eq({d} - {v+w}*{S(s)}, {g})", f"Eq({v+w}*{S(t)} - {d}, {g})"])
 
 
@@ -838,7 +838,7 @@ def _(f, x, a, ws, ck, mid, cond):
 def _(n, m, k):
     divs = [e for e in range(1, n + 1) if n % e == 0]
     assert 2 * len(divs) == k
-    return P(f"$kx = {lin(m, n)}$ тэгшитгэлийн шийд бүхэл тоо байх бүхэл $k$ хэд байх вэ?", f"For how many integers $k$ is the solution of $kx = {lin(m, n)}$ an integer?", f"${k}$",
+    return P(f"$kx = {lin(m, n)}$ тэгшитгэлийн шийд бүхэл тоо байх бүхэл тоо $k$ нийт хэдэн ширхэг байх вэ?", f"For how many integers $k$ is the solution of $kx = {lin(m, n)}$ an integer?", f"${k}$",
              [(f"${len(divs)}$", "sign-lost", ("Сөрөг хуваагчдыг тоолоогүй байна.", "The negative divisors were not counted.")), (f"${k-1}$", "one-step-off"), (f"${n}$" if n != k else f"${k+1}$", "wrong-reason", (f"$k - {m}$ нь ${n}$ тооны хуваагч байх ёстой.", f"$k - {m}$ has to be a divisor of ${n}$.")), (f"${k+2}$", "one-step-off")],
              (f"$(k - {m})x = {n}$. $k - {m}$ нь ${n}$ тооны хуваагч: $\\pm {',\\ \\pm '.join(map(str, divs))}$. Нийт ${k}$.", f"$(k - {m})x = {n}$, so $k - {m}$ divides ${n}$: $\\pm {',\\ \\pm '.join(map(str, divs))}$. That makes ${k}$."), (f"$x$-ийг нэг талд гаргавал коэффициент нь $k - {m}$ болно.", f"Collect $x$ on one side. Its coefficient is $k - {m}$."), [f"Eq(2*divisor_count({n}), {k})"])
 

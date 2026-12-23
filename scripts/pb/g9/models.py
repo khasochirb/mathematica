@@ -39,7 +39,7 @@ WHY.update({
     "partial-answer": ("Энэ нь завсрын хариу. Асуултыг дахин уншаарай.", "That is a halfway result. Read the question again."),
     "one-step-off": ("Нэг алхмаар зөрсөн байна.", "One step out."),
     "added-instead": ("Энд нэмж, хасаж шилжихгүй, үржүүлж, хувааж шилжинэ.", "Here you multiply or divide, not add or subtract."),
-    "wrong-type": ("$\\frac{y}{x}$ ба $xy$ хоёрыг мөр бүрд шалгаарай.", "Check both $\\frac{y}{x}$ and $xy$ for every pair."),
+    "wrong-type": ("$\\frac{y}{x}$, $xy$ хоёрын аль нэг нь тогтмол эсэхийг шалгаарай.", "Check whether $\\frac{y}{x}$ or $xy$ is constant."),
     "wrong-reason": ("Энэ нь энд гарсан алдаа биш.", "That is not the mistake made here."),
     "arith": ("Тооцоонд алдаа гарсан байна.", "There is a slip in the calculation."),
     "start-sign": ("Эхний утгыг буруу тэмдэгтэй авчээ.", "The starting value has the wrong sign."),
@@ -101,15 +101,15 @@ def _(b, m, s):
         g["plane"]["paths"] = [[[0, b], [s, b - m * s]]]
     return P(f"Савнаас ус жигд гоожиж байна. Графикт эхний ${s}$ цагийг дүрсэлжээ. Сав хоосрох хүртэл нийт хэдэн цаг болох вэ?",
              f"Water leaks steadily from a tank. The graph shows the first ${s}$ hours. How many hours does it take in all for the tank to empty?",
-             u(x, "цаг", "hours"), [(u(x - s, "цаг", "hours"), "partial-answer", ("Энэ нь графикийн төгсгөлөөс хойш үлдсэн хугацаа.", "That is the time left after the graph ends.")), (u(x + 1, "цаг", "hours"), "one-step-off"), (u(m, "цаг", "hours"), "swap-start-rate"), (u(x - 1, "цаг", "hours"), "one-step-off")],
+             u(x, "цаг", "hours"), [(u(x - s, "цаг", "hours"), "partial-answer", ("Энэ нь графикийн төгсгөлөөс хойш үлдсэн хугацаа.", "That is the time left after the graph ends.")), (u(x + 1, "цаг", "hours"), "one-step-off"), (u(m, "цаг", "hours"), "swap-start-rate", ("Энэ нь цагт гоожих усны хэмжээ (литр), хугацаа биш.", "That is how many litres leak in an hour, not a time.")), (u(x - 1, "цаг", "hours"), "one-step-off")],
              (f"Эхэндээ ${b}$ литр, цаг тутамд ${m}$ литр гоожно. $V = {b} - {m}t = 0$, $t = {x}$.", f"It starts at ${b}$ litres and loses ${m}$ litres an hour. $V = {b} - {m}t = 0$, so $t = {x}$."),
              ("Нэг цагт хэдэн литр гоожиж байна вэ?", "How many litres leak in one hour?"), [f"Eq({b} - {m}*{x}, 0)"], fig=f)
 
 
 @A.kind("explain", 1, [(2000, 750, 4), (5000, 1200, 3), (3500, 400, 6)])
 def _(b, m, k):
-    return P(f"Ном хавтаслах төлбөр $C = {m}n + {b}$ төгрөг, $n$ нь хуудасны тоо. Номд ${k}$ хуудас нэмбэл төлбөр хэдээр өсөх вэ?",
-             f"Binding a book costs $C = {m}n + {b}$ tugriks, where $n$ is the number of pages. By how much does the cost rise if the book gets ${k}$ more pages?",
+    return P(f"Ном хэвлэж хавтаслах төлбөр $C = {m}n + {b}$ төгрөг, $n$ нь хуудасны тоо. Номд ${k}$ хуудас нэмбэл төлбөр хэдээр өсөх вэ?",
+             f"Printing and binding a book costs $C = {m}n + {b}$ tugriks, where $n$ is the number of pages. By how much does the cost rise if the book gets ${k}$ more pages?",
              u(m * k, "төгрөг", "tugriks"), [(u(m * k + b, "төгрөг", "tugriks"), "forgot-start", ("Эхний төлбөр аль хэдийн орсон, дахин нэмэгдэхгүй.", "The fixed fee is already paid. It is not added again.")), (u(m, "төгрөг", "tugriks"), "partial-answer", ("Энэ нь нэг хуудасны нэмэгдэл.", "That is the rise for one page.")), (u(b * k, "төгрөг", "tugriks"), "swap-start-rate")],
              (f"Хуудас тутамд ${m}$ төгрөг нэмэгдэнэ: ${m} \\cdot {k} = {big(m*k)}$. ${b}$ өөрчлөгдөхгүй.", f"Each page adds ${m}$ tugriks: ${m} \\cdot {k} = {big(m*k)}$. The ${b}$ does not change."),
              ("Аль тоо хуудасны тооноос хамаарах вэ?", "Which number depends on how many pages there are?"), [f"Eq(({m}*(20 + {k}) + {b}) - ({m}*20 + {b}), {m*k})"])
@@ -195,12 +195,13 @@ def _(a, y1, c, y2, n, real):
         d = v - real
     more, less = ("их", "too high"), ("бага", "too low")
     A1, A0 = (more, less) if d > 0 else (less, more)
+    B1 = more if y2 > real else less
     j = lambda x, w: (f"${x}$ градусаар {w[0]}", f"${x}$ degrees {w[1]}")
     return P(f"Зуухны халуун ${a}$ минутад ${y1}$, ${c}$ минутад ${y2}$ градус байв. Шугаман загвараар ${n}$ минутын халууныг таамаглаарай. Бодит халуун ${real}$ градус байсан. Таамаг үүнээс хэдэн градусаар их, эсвэл бага гарсан бэ?",
-             f"An oven was at ${y1}$ degrees after ${a}$ minutes and ${y2}$ degrees after ${c}$ minutes. Predict the temperature at ${n}$ minutes with a linear model. It was really ${real}$ degrees. How much too high or too low was the prediction?",
-             j(abs(d), A1), [(j(abs(d), A0), "sign-of-rate", ("Таамгаас бодит утгыг хасна.", "Subtract the real value from the prediction.")), (j(abs(d) + abs(m), A1), "one-step-off"), (j(abs(y2 - real), A0), "partial-answer", ("Хоёр дахь хэмжилттэй биш, таамагтай жишнэ.", "Compare with the prediction, not with the second reading.")), (j(abs(m), A1), "partial-answer")],
+             f"An oven was at ${y1}$ degrees after ${a}$ minute{'s' if a != 1 else ''} and ${y2}$ degrees after ${c}$ minutes. Predict the temperature at ${n}$ minutes with a linear model. It was really ${real}$ degrees. How much too high or too low was the prediction?",
+             j(abs(d), A1), [(j(abs(d), A0), "sign-of-rate", ("Таамгаас бодит утгыг хасна.", "Subtract the real value from the prediction.")), (j(abs(d) + abs(m), A1), "one-step-off"), (j(abs(y2 - real), B1), "partial-answer", ("Хоёр дахь хэмжилттэй биш, таамагтай жишнэ.", "Compare with the prediction, not with the second reading.")), (j(abs(m), A1), "partial-answer")],
              (f"Минутад ${m}$ градусаар өөрчлөгдөнө. Таамаг: ${y2} + ({m}) \\cdot {n-c} = {v}$. ${v} - {real} = {d}$.", f"The rate is ${m}$ degrees a minute. Prediction: ${y2} + ({m}) \\cdot {n-c} = {v}$. ${v} - {real} = {d}$."),
-             ("Эхлээд загвараар таамгаа ол.", "Work out the prediction first."), [f"Eq(Rational({y2-y1},{c-a})*({n} - {c}) + {y2}, {v})", f"Eq({v} - {real}, {d})"])
+             ("Эхлээд загвараар таамгаа олоорой.", "Work out the prediction first."), [f"Eq(Rational({y2-y1},{c-a})*({n} - {c}) + {y2}, {v})", f"Eq({v} - {real}, {d})"])
 
 
 @B.kind("modelling", 2, [(2018, 640, 2022, 760), (2015, 900, 2021, 780), (2016, 450, 2024, 650)])
@@ -251,14 +252,14 @@ def _(x, y):
     k = Q(y, x)
     return P(f"$y$ нь $x$-тэй шууд пропорционал, $x = {x}$ үед $y = {y}$. $y$-ийг $x$-ээр илэрхийлсэн томьёог бичээрэй.", f"$y$ varies directly with $x$, and $y = {y}$ when $x = {x}$. Write the formula for $y$ in terms of $x$.",
              f"$y = {lin(k, 0)}$", [(f"$y = {lin(1/k, 0)}$", "k-upside-down"), (f"$y = {lin(1, y-x)}$", "added-instead"), (f"$y = {inv(x*y)}$", "treated-as-inverse"), (f"$y = {lin(-k, 0)}$", "sign-of-rate")],
-             (f"$k = {F(y, x) if y > 0 else '-' + F(-y, x)} = {rat(k)}$.",) * 2, ("$y = kx$ гэж бичээд утгуудыг орлуул.", "Write $y = kx$ and substitute."), [f"Eq({S(k)}*{x}, {y})"])
+             (f"$k = {F(y, x) if y > 0 else '-' + F(-y, x)} = {rat(k)}$.",) * 2, ("$y = kx$ гэж бичээд утгуудыг орлуулаарай.", "Write $y = kx$ and substitute."), [f"Eq({S(k)}*{x}, {y})"])
 
 
 @C.kind("stripped-drill", 2, [("4y = 6x", Q(3, 2), "4*y - 6*x"), ("2x - 5y = 0", Q(2, 5), "2*x - 5*y"), ("\\frac{x}{3} = \\frac{y}{12}", Q(4), "4*x - y")])
 def _(e, k, c):
     return P(f"${e}$ бол $y$ нь $x$-тэй шууд пропорционал. Зөвхөн пропорционал коэффициент $k$-г бичээрэй.", f"If ${e}$, then $y$ varies directly with $x$. Write only the constant $k$.",
              f"$k = {rat(k)}$", [(f"$k = {rat(1/k)}$", "k-upside-down"), (f"$k = {rat(-k)}$", "sign-of-rate"), (f"$k = {rat(k + 1)}$", "arith"), (f"$k = {rat(k*2)}$", "arith")],
-             (f"$y$-ийг ганцааранг нь үлдээвэл $y = {lin(k, 0)}$.", f"With $y$ alone, $y = {lin(k, 0)}$."), ("$y$-ийг тэнцүүгийн нэг талд ганцааранг нь үлдээгээрэй.", "Get $y$ alone on one side."), [f"Eq(({c}).subs(y, {S(k)}*x), 0)"])
+             (f"$y$-ийг ганцааранг нь үлдээвэл $y = {lin(k, 0)}$.", f"With $y$ alone, $y = {lin(k, 0)}$."), ("$y$-ийг тэнцэтгэлийн нэг талд ганцааранг нь үлдээгээрэй.", "Get $y$ alone on one side."), [f"Eq(({c}).subs(y, {S(k)}*x), 0)"])
 
 
 @C.kind("figure", 2, [(Q(3, 2), 2, 20), (Q(-2, 3), 3, 24), (Q(5, 2), 2, 18)])
@@ -273,10 +274,11 @@ def _(k, x, n):
 @C.kind("explain", 2, [(50, 20), (120, -25), (36, 50)])
 def _(y, p):
     v = Q(y * (100 + p), 100)
+    ins = {20: "оор", -25: "аар", 50: "аар"}[p]
     w = ("ихсэхэд", "increases") if p > 0 else ("буурахад", "decreases")
     return P(f"$y$ нь $x$-тэй шууд пропорционал бөгөөд одоо $y = {y}$. $x$ нь ${abs(p)}$ хувиар {w[0]} $y$ хэд болох вэ?", f"$y$ varies directly with $x$ and right now $y = {y}$. What does $y$ become when $x$ {w[1]} by ${abs(p)}$ percent?",
              f"${v}$", [(f"${y + p}$", "added-instead", ("Хувийг тоо шиг нэмж, хасаж болохгүй.", "A percentage is not added or subtracted like a number.")), (f"${rat(Q(y*(100 - p), 100))}$", "treated-as-inverse", ("Шууд хамааралд хоёр хэмжигдэхүүн нэг зүгт өөрчлөгдөнө.", "In direct variation both quantities move the same way.")), (f"${abs(v - y)}$", "partial-answer", ("Энэ нь зөвхөн өөрчлөлт.", "That is only the change.")), (f"${y}$", "wrong-reason", ("$x$ өөрчлөгдвөл $y$ мөн өөрчлөгдөнө.", "When $x$ changes, $y$ changes too."))],
-             (f"$x$ нь ${dec(Q(100+p, 100))}$ дахин өөрчлөгдвөл $y$ мөн адил өөрчлөгдөнө: ${y} \\cdot {dec(Q(100+p, 100))} = {v}$.", f"$x$ is multiplied by ${dec(Q(100+p, 100))}$, so $y$ is too: ${y} \\cdot {dec(Q(100+p, 100))} = {v}$."),
+             (f"$x$-ийг ${dec(Q(100+p, 100))}$-{ins} үржүүлбэл $y$ мөн ${dec(Q(100+p, 100))}$-{ins} үржигдэнэ: ${y} \\cdot {dec(Q(100+p, 100))} = {v}$.", f"$x$ is multiplied by ${dec(Q(100+p, 100))}$, so $y$ is too: ${y} \\cdot {dec(Q(100+p, 100))} = {v}$."),
              ("$x$ ямар тоогоор үржигдэв?", "What number was $x$ multiplied by?"), [f"Eq({y}*Rational({100+p},100), {v})"])
 
 
@@ -291,7 +293,7 @@ def _(xs, a, b):
     T = table(["$x$", *map(f, xs)], [["$y_A$", *map(f, a)], ["$y_B$", *map(f, b)]])
     j = lambda s, v: f"${s},\\ k = {rat(v)}$"
     return P(f"$A$, $B$ хоёр хамаарлын зөвхөн нэг нь шууд пропорционал. Тэр хамаарлын үсэг ба $k$-г бичээрэй.{T}", f"Only one of the relations $A$ and $B$ is a direct variation. Write its letter and its $k$.{T}",
-             j(L, k), [(j(o, Q(oth[0], xs[0])), "wrong-type", ("Энэ хамаарлын харьцаа мөр бүрд ижил биш.", "This ratio is not the same in every column.")), (j(L, 1/k), "k-upside-down"), (j(o, oth[1] - oth[0]), "treated-as-direct", ("Жигд өсөх нь хангалтгүй, харьцаа тогтмол байх ёстой.", "Steady growth is not enough. The ratio must be constant."))],
+             j(L, k), [(j(o, Q(oth[0], xs[0])), "wrong-type", ("Энэ хамаарлын харьцаа багана бүрд ижил биш.", "This ratio is not the same in every column.")), (j(L, 1/k), "k-upside-down"), (j(o, oth[1] - oth[0]), "treated-as-direct", ("Жигд өсөх нь хангалтгүй, харьцаа тогтмол байх ёстой.", "Steady growth is not enough. The ratio must be constant."))],
              (f"$\\frac{{y}}{{x}}$ харьцаа ${L}$-д бүгд ${rat(k)}$. ${o}$-д ${F(oth[0], xs[0])} \\ne {F(oth[1], xs[1])}$.", f"The ratio $\\frac{{y}}{{x}}$ is always ${rat(k)}$ in ${L}$. In ${o}$, ${F(oth[0], xs[0])} \\ne {F(oth[1], xs[1])}$."),
              ("Багана бүрд $y$-ийг $x$-д хуваагаарай.", "Divide $y$ by $x$ in every column."), [*[f"Eq(Rational({y},{x}), {S(k)})" for x, y in zip(xs, a if isa else b)], f"Ne(Rational({oth[0]},{xs[0]}), Rational({oth[1]},{xs[1]}))"])
 
@@ -326,7 +328,7 @@ D = Part("D", 2, ("Урвуу пропорционал хамаарал", "Inver
 @D.kind("stripped-drill", 1, [(8, 9, 0), (6, 14, 1), (12, 25, 2)])
 def _(a, b, i):
     t = [("${a}$ будагчин ажлыг ${b}$ өдөрт дуусгана. Будагчдын тоо $x$, өдрийн тоо $y$ нь урвуу пропорционал.", "${a}$ painters finish a job in ${b}$ days. The number of painters $x$ and of days $y$ vary inversely."),
-         ("${a}$ морь өвсийг ${b}$ өдөр идэж дуусгана. Морины тоо $x$, өдрийн тоо $y$ нь урвуу пропорционал.", "${a}$ horses eat the hay in ${b}$ days. The number of horses $x$ and of days $y$ vary inversely."),
+         ("${a}$ морь өвсийг ${b}$ өдөрт идэж дуусгана. Морины тоо $x$, өдрийн тоо $y$ нь урвуу пропорционал.", "${a}$ horses eat the hay in ${b}$ days. The number of horses $x$ and of days $y$ vary inversely."),
          ("Зааланд ${a}$ эгнээ, эгнээ бүрд ${b}$ суудал байна. Нийт суудлын тоог хэвээр үлдээвэл эгнээний тоо $x$, нэг эгнээний суудал $y$ нь урвуу пропорционал.", "A hall has ${a}$ rows with ${b}$ seats in each. If the total number of seats stays the same, the number of rows $x$ and of seats in a row $y$ vary inversely.")][i]
     t = [s.replace("{a}", str(a)).replace("{b}", str(b)) for s in t]
     k = a * b
@@ -371,9 +373,11 @@ def _(y, f, mn, en):
     v = y / f
     n, w = mn.split(" ", 1)
     e = en.rsplit(" ", 1)[0]
+    up = f > 1
+    s = f"{y} {':' if up else chr(92) + 'cdot'} {n} = {v}"
     return P(f"$y$ нь $x$-тэй урвуу пропорционал бөгөөд одоо $y = {y}$. $x$ нь ${n}$ {w} $y$ хэд болох вэ?", f"$y$ varies inversely with $x$ and right now $y = {y}$. What does $y$ become when $x$ {e} ${n}$?",
              f"${v}$", [(f"${rat(y*f)}$", "treated-as-direct"), (f"${rat(y - f)}$", "added-instead"), (f"${rat(y + f)}$", "added-instead"), (f"${y}$", "wrong-reason", ("Үржвэр тогтмол тул $y$ өөрчлөгдөх ёстой.", "The product is constant, so $y$ has to change."))],
-             (f"Үржвэр $xy$ хэвээр үлдэхийн тулд $y$ мөн тэр тоогоор эсрэг зүгт өөрчлөгдөнө: $y = {v}$.", f"To keep the product $xy$ the same, $y$ changes by the same factor the other way: $y = {v}$."),
+             (f"Үржвэр $xy$ тогтмол. $x$ нь ${n}$ {w} $y$ нь ${n}$ дахин {'багасна' if up else 'ихэснэ'}: ${s}$.", f"The product $xy$ is constant. When $x$ {e} ${n}$, $y$ is {'divided' if up else 'multiplied'} by ${n}$: ${s}$."),
              ("Үржвэр өөрчлөгдөхгүй байхын тулд $y$ яах ёстой вэ?", "What must happen to $y$ to keep the product the same?"), [f"Eq({S(f)}*{v}, {y})"])
 
 
@@ -419,12 +423,13 @@ def _(xs, ys, t):
     l = f"y = {lin(m, ys[0] - m*xs[0])}"
     f = [f"y = {lin(a, 0)}", f"y = {inv(k)}", l]
     T = [DIR, INV, NEI]
-    w = [(ty(T[i], f[i]), "wrong-type") for i in range(3) if i != t]
+    col = ("$\\frac{y}{x}$ ба $xy$ хоёрыг багана бүрд шалгаарай.", "Check both $\\frac{y}{x}$ and $xy$ in every column.")
+    w = [(ty(T[i], f[i]), "wrong-type", col) for i in range(3) if i != t]
     if t == 0:
         w.insert(1, (ty(DIR, f"y = {lin(1/a, 0)}"), "k-upside-down"))
-    w.append((ty(T[2], f[t]) if t != 2 else ty(DIR, f[2]), "wrong-type"))
+    w.append((ty(T[2], f[t]) if t != 2 else ty(DIR, f[2]), "wrong-type", col))
     ch = [[f"Eq(Rational({y},{x}), {S(a)})" for x, y in zip(xs, ys)], [f"Eq({x}*{y}, {k})" for x, y in zip(xs, ys)], [f"Eq({S(m)}*{x} + {S(ys[0]-m*xs[0])}, {y})" for x, y in zip(xs, ys)] + [f"Ne({xs[0]}*{ys[0]}, {xs[1]}*{ys[1]})", f"Ne(Rational({ys[0]},{xs[0]}), Rational({ys[1]},{xs[1]}))"]][t]
-    why = [(f"$\\frac{{y}}{{x}} = {rat(a)}$ бүх баганад ижил.", f"$\\frac{{y}}{{x}} = {rat(a)}$ in every column."), (f"$xy = {k}$ бүх баганад ижил.", f"$xy = {k}$ in every column."), (f"Харьцаа ч, үржвэр ч тогтмол биш. $x$ нэгээр өсөхөд $y$ ${m}$ нэгжээр өснө: ${l}$.", f"Neither the ratio nor the product is constant. $y$ goes up by ${m}$ each time $x$ goes up by one: ${l}$.")][t]
+    why = [(f"$\\frac{{y}}{{x}} = {rat(a)}$ бүх баганад ижил.", f"$\\frac{{y}}{{x}} = {rat(a)}$ in every column."), (f"$xy = {k}$ бүх баганад ижил.", f"$xy = {k}$ in every column."), (f"Харьцаа ч, үржвэр ч тогтмол биш. $x$ нэгээр өсөхөд $y$ нь ${m}$ нэгжээр өснө: ${l}$.", f"Neither the ratio nor the product is constant. $y$ goes up by ${m}$ each time $x$ goes up by one: ${l}$.")][t]
     return P(f"Энэ хамаарал шууд пропорционал уу, урвуу пропорционал уу, аль нь ч биш үү? Томьёог нь бичээрэй.{tab(xs, ys)}", f"Is this relation direct variation, inverse variation or neither? Write its formula.{tab(xs, ys)}",
              ty(T[t], f[t]), w, why, ("Багана бүрд $\\frac{y}{x}$ ба $xy$-ийг бодоорой.", "Work out $\\frac{y}{x}$ and $xy$ in every column."), ch)
 
@@ -466,12 +471,12 @@ def _(i):
 
 @E.kind("explain", 3, [(0,), (1,), (2,)])
 def _(i):
-    s = [("$x$ өсөхөд $y$ буурч байвал энэ нь урвуу пропорционал хамаарал.", "If $y$ falls when $x$ grows, the relation is an inverse variation.", 1, "$xy = 12$ үед үнэн, $y = 12 - x$ үед худал.", "True for $xy = 12$, false for $y = 12 - x$.", ["Eq(2*6, 3*4)", "Ne(2*(12-2), 3*(12-3))"]),
+    s = [("$x$ өсөхөд $y$ буурч байвал энэ нь урвуу пропорционал хамаарал.", "If $y$ falls when $x$ grows, the relation is an inverse variation.", 1, "$xy = 12$ ($x > 0$) үед үнэн, $y = 12 - x$ үед худал.", "True for $xy = 12$ ($x > 0$), false for $y = 12 - x$.", ["Eq(2*6, 3*4)", "Ne(2*(12-2), 3*(12-3))"]),
          ("Шууд пропорционал хамаарлын график $(0,\\ 0)$ цэгийг дайрна.", "The graph of a direct variation passes through $(0,\\ 0)$.", 0, "$y = kx$, $x = 0$ үед $k$ ямар ч байсан $y = 0$.", "$y = kx$, so at $x = 0$ we get $y = 0$ whatever $k$ is.", ["Eq((k*x).subs(x, 0), 0)"]),
-         ("$y = \\frac{k}{x}$, $k \\ne 0$ хамаарлын график $y$ тэнхлэгийг огтолно.", "The graph of $y = \\frac{k}{x}$, $k \\ne 0$, crosses the $y$-axis.", 2, "$y$ тэнхлэг дээр $x = 0$, харин $0$-д хувааж болохгүй.", "On the $y$-axis $x = 0$, and we cannot divide by $0$.", ["Eq(0*5, 0)", "Ne(0*5, 12)"])][i]
+         ("$y = \\frac{k}{x}$, $k \\ne 0$ хамаарлын график $y$ тэнхлэгийг огтолно.", "The graph of $y = \\frac{k}{x}$, $k \\ne 0$, crosses the $y$-axis.", 2, "$y$ тэнхлэг дээр $x = 0$, харин $0$-т хувааж болохгүй.", "On the $y$-axis $x = 0$, and we cannot divide by $0$.", ["Eq(0*5, 0)", "Ne(0*5, 12)"])][i]
     O = [("Үргэлж үнэн", "always true"), ("Заримдаа үнэн", "sometimes true"), ("Хэзээ ч үнэн биш", "never true")]
     return P(f"«{s[0]}» Энэ үргэлж үнэн үү, заримдаа үнэн үү, хэзээ ч үнэн биш үү?", f"“{s[1]}” Is this always, sometimes or never true?",
-             O[s[2]], [*[(O[k], "wrong-reason", ("Нэг жишээ, нэг эсрэг жишээ хайж үзээрэй.", "Look for an example and for a counterexample.")) for k in range(3) if k != s[2]], (("$k > 0$ үед л үнэн", "true only when $k > 0$"), "wrong-reason", ("$k$-ийн тэмдгээс хамаарахгүй.", "It does not depend on the sign of $k$."))],
+             O[s[2]], [*[(O[k], "wrong-reason", ("Нэг жишээ, нэг эсрэг жишээ хайж үзээрэй.", "Look for an example and for a counterexample.")) for k in range(3) if k != s[2]], (("$k > 0$ үед л үнэн", "true only when $k > 0$"), "wrong-reason", ("$k$-ийн тэмдгээс хамаарахгүй.", "It does not depend on the sign of $k$.") if i else ("Буурдаг хамаарал бүр урвуу пропорционал биш: $y = 12 - x$ ч буурна.", "Not every falling relation is an inverse variation: $y = 12 - x$ falls too."))],
              (s[3], s[4]), ("Хэд хэдэн томьёон дээр туршиж үзээрэй.", "Try it on a few formulas."), s[5])
 
 
@@ -498,7 +503,7 @@ def _(k, ps, bad):
 
 # ---------------------------------------------------------------- F
 G_ = Part("F", 2, ("Өгүүлбэртэй бодлого", "Word problems"),
-          ("Юу тогтмол байгааг эхлээд ол. Хариуг нэгжтэй нь бичнэ.", "First find what stays constant. Answer with units."),
+          ("Юу тогтмол байгааг эхлээд олоорой. Хариуг нэгжтэй нь бичнэ.", "First find what stays constant. Answer with units."),
           ("Нөхцөлд тохирох загварыг сонгож, бодлого бодох.", "Choose the model that fits a situation and solve with it."),
           ("Харьцаа, үржвэр, эсвэл эхний утга ба хурд: аль нь тогтмол байгаагаар загвараа сонгоно.", "Pick the model by what is constant: a ratio, a product, or a start and a rate."))
 
@@ -551,7 +556,7 @@ def _(p, d, s, q):
 def _(v, t, n):
     w = Q(v * t, n)
     return P(f"Хоёр хотын хооронд ${v}$ км/ц хурдаар ${t}$ цаг явдаг. ${n}$ цагт хүрэхийн тулд хурдаа хэдээр нэмэх вэ?", f"The drive between two towns takes ${t}$ hours at ${v}$ km/h. By how much must the speed increase to arrive in ${n}$ hours?",
-             u(w - v, "км/ц", "km/h"), [(u(w, "км/ц", "km/h"), "partial-answer", ("Энэ нь шинэ хурд. Нэмэгдлийг асуусан.", "That is the new speed. The question asks for the increase.")), (u(Q(v, t), "км/ц", "km/h"), "added-instead"), (u(v - Q(v * n, t), "км/ц", "km/h"), "treated-as-direct"), (u(w - v + 5, "км/ц", "km/h"), "arith")],
+             u(w - v, "км/ц", "km/h"), [(u(w, "км/ц", "km/h"), "partial-answer", ("Энэ нь шинэ хурд. Нэмэгдлийг асуусан.", "That is the new speed. The question asks for the increase.")), (u(Q(v, t), "км/ц", "km/h"), "added-instead", ("Эхлээд замын уртыг олж, түүнийг шинэ хугацаанд хуваагаарай.", "Find the distance first, then divide it by the new time.")), (u(v - Q(v * n, t), "км/ц", "km/h"), "treated-as-direct"), (u(w - v + 5, "км/ц", "km/h"), "arith")],
              (f"Зам ${v} \\cdot {t} = {v*t}$ км. ${v*t} : {n} = {w}$ км/ц, ${w} - {v} = {w-v}$.", f"The distance is ${v} \\cdot {t} = {v*t}$ km. ${v*t} : {n} = {w}$ km/h, and ${w} - {v} = {w-v}$."),
              ("Замын урт өөрчлөгдөхгүй.", "The distance does not change."), [f"Eq(({v} + {w-v})*{n}, {v}*{t})"])
 
@@ -582,7 +587,7 @@ def _(p, q, n):
     L, o = ("a", "b") if y1 < y2 else ("b", "a")
     d, x = abs(y1 - y2), Q(q[1] - p[1], p[0] - q[0])
     j = lambda s, v: (f"${s}$ багц, ${v}$ мянган төгрөгөөр", f"plan ${s}$, by ${v}$ thousand tugriks")
-    return P(f"$a$, $b$ хоёр интернэтийн багцын төлбөрийг дүрсэлжээ. ${n}$ гигабайт хэрэглэхэд аль багц, хэдэн төгрөгөөр хямд вэ?", f"The graph shows the cost of two internet plans, $a$ and $b$. Which plan is cheaper for ${n}$ gigabytes, and by how much?",
+    return P(f"Графикт $a$, $b$ хоёр интернэтийн багцын төлбөрийг дүрсэлжээ. ${n}$ гигабайт хэрэглэхэд аль багц, хэдэн мянган төгрөгөөр хямд вэ?", f"The graph shows the cost of two internet plans, $a$ and $b$. Which plan is cheaper for ${n}$ gigabytes, and by how many thousand tugriks?",
              j(L, d), [(j(o, d), "wrong-reason", ("Доод талын шулуун нь хямд багц.", "The lower line is the cheaper plan.")), (j(L, d + 2), "arith", ("Босоо тэнхлэгийн нэг алхам хоёр мянган төгрөг.", "One step on the vertical axis is two thousand tugriks.")), (j(L, abs(p[1] - q[1])), "swap-start-rate", ("Энэ нь эхний төлбөрийн зөрүү.", "That is the difference of the fixed fees.")), (j(o, d + 2), "arith")],
              (f"${n}$ гигабайтад $a$: ${y1}$, $b$: ${y2}$ мянган төгрөг. Зөрүү ${d}$ мянга.", f"For ${n}$ gigabytes $a$ costs ${y1}$ and $b$ costs ${y2}$ thousand tugriks. The difference is ${d}$ thousand."),
              (f"$x = {n}$ дээр босоо шугам зурж, хоёр шулууны өндрийг уншаарай.", f"Go up at $x = {n}$ and read the height of both lines."), [f"Eq(Abs(({p[0]}*{n} + {p[1]}) - ({q[0]}*{n} + {q[1]})), {d})"],
@@ -619,7 +624,7 @@ def _(a, m, b, c):
     v = m * (c - a) + b
     return P(f"Сургуулийн сурагчдын тоо $y = {lin(m, b)}$, $x$ нь ${a}$ оноос хойш өнгөрсөн жил. Билгүүн ${c}$ оны тоог олохдоо $x = {c}$ гэж орлуулжээ. Зөв хариуг олоорой.", f"The number of pupils in a school is $y = {lin(m, b)}$, where $x$ is the number of years since ${a}$. To find the number in ${c}$, Bilguun put in $x = {c}$. Find the right answer.",
              u(v, "сурагч", "pupils"), [(u(m * c + b, "сурагч", "pupils"), "wrong-reason", ("Ийм олон, эсвэл сөрөг тооны сурагч байх боломжгүй.", "No school has that many, or a negative number of, pupils.")), (u(m * (c - a), "сурагч", "pupils"), "forgot-start"), (u(b - m * (c - a), "сурагч", "pupils"), "sign-of-rate"), (u(v + m, "сурагч", "pupils"), "one-step-off")],
-             (f"$x$ нь он биш, өнгөрсөн жил: $x = {c} - {a} = {c-a}$. $y = {m} \\cdot {c-a} + {b} = {v}$.", f"$x$ is the years that have passed, not the year: $x = {c} - {a} = {c-a}$. $y = {m} \\cdot {c-a} + {b} = {v}$."),
+             (f"$x$ нь он биш, өнгөрсөн жилийн тоо: $x = {c} - {a} = {c-a}$. $y = {m} \\cdot {c-a} + {b} = {v}$.", f"$x$ is the years that have passed, not the year: $x = {c} - {a} = {c-a}$. $y = {m} \\cdot {c-a} + {b} = {v}$."),
              (f"${c}$ он хүртэл хэдэн жил өнгөрсөн бэ?", f"How many years have passed by ${c}$?"), [f"Eq({m}*({c} - {a}) + {b}, {v})"])
 
 
@@ -628,8 +633,8 @@ def _(b, m, t):
     w = b - m * t
     return P(f"Лааны өндөр $h = {b} - {m}t$ см, $t$ нь асаснаас хойших цаг. Анужин ${t}$ цагийн дараах өндрийг $h = {w}$ гэж олжээ. Лаа тэр үед үнэндээ ямар өндөртэй байх вэ?", f"A candle is $h = {b} - {m}t$ cm tall, where $t$ is the hours since it was lit. For ${t}$ hours Anujin found $h = {w}$. How tall is the candle really at that time?",
              u(0, "см", "cm"), [(u(w, "см", "cm"), "wrong-reason", ("Өндөр сөрөг байж болохгүй.", "A height cannot be negative.")), (u(-w, "см", "cm"), "sign-of-rate", ("Хасах тэмдгийг зүгээр орхиж болохгүй.", "You cannot just drop the minus sign.")), (u(b, "см", "cm"), "forgot-start", ("Энэ нь шинэ лааны өндөр.", "That is the height of the new candle."))],
-             (f"$h = 0$ болох хугацаа: $t = {F(b, m)} = {rat(Q(b, m))}$. ${t}$ цагт лаа аль хэдийн шатаж дууссан.", f"$h = 0$ when $t = {F(b, m)} = {rat(Q(b, m))}$. By ${t}$ hours the candle has already burned out."),
-             ("Лаа хэдэн цагт дуусах вэ?", "When does the candle run out?"), [f"{b} - {m}*{t} < 0", f"{S(Q(b, m))} < {t}"])
+             (f"$h = 0$ болох хугацаа: $t = {F(b, m)} = {rat(Q(b, m))}$. ${t}$ цагийн дараа гэхэд лаа аль хэдийн шатаж дууссан.", f"$h = 0$ when $t = {F(b, m)} = {rat(Q(b, m))}$. After ${t}$ hours the candle has already burned out."),
+             ("Лаа хэдэн цагийн дараа дуусах вэ?", "When does the candle run out?"), [f"{b} - {m}*{t} < 0", f"{S(Q(b, m))} < {t}"])
 
 
 @G.kind("find-the-mistake", 2, [((1, 2, 4), (20, 18, 14), 6), ((2, 3, 5), (12, 10, 6), 7), ((1, 3, 5), (30, 24, 18), 8)])
@@ -639,8 +644,8 @@ def _(xs, ys, n):
     k = xs[0] * ys[0]
     v = m * n + b
     return P(f"Сүхээ «$y$ буурч байгаа тул $xy = {k}$» гэж бичжээ.{tab(xs, ys)}Энэ буруу. Хүснэгтэд тохирох зөв томьёог бичээрэй.", f"Sukhee wrote “$y$ is falling, so $xy = {k}$”.{tab(xs, ys)}This is wrong. Write the right formula for the table.",
-             f"$y = {lin(m, b)}$", [(f"$y = {inv(k)}$", "treated-as-inverse"), (f"$y = {lin(m, ys[0])}$", "forgot-start"), (f"$y = {lin(-m, b)}$", "sign-of-rate"), (f"$y = {lin(ys[0]//xs[0], 0)}$", "treated-as-direct")],
-             (f"${xs[0]} \\cdot {ys[0]} = {k}$, харин ${xs[1]} \\cdot {ys[1]} = {xs[1]*ys[1]}$ тул урвуу биш. $x$ нэгээр өсөхөд $y$ ${-m}$ нэгжээр буурна: $y = {lin(m, b)}$.", f"${xs[0]} \\cdot {ys[0]} = {k}$ but ${xs[1]} \\cdot {ys[1]} = {xs[1]*ys[1]}$, so it is not inverse. $y$ falls by ${-m}$ each time $x$ goes up by one: $y = {lin(m, b)}$."),
+             f"$y = {lin(m, b)}$", [(f"$y = {inv(k)}$", "treated-as-inverse"), (f"$y = {lin(m, ys[0])}$", "forgot-start", ("Хүснэгтийн эхний $y$ нь $x = 0$ үеийн утга биш.", "The first $y$ in the table is not the value at $x = 0$.")), (f"$y = {lin(-m, b)}$", "sign-of-rate"), (f"$y = {lin(ys[0]//xs[0], 0)}$", "treated-as-direct")],
+             (f"${xs[0]} \\cdot {ys[0]} = {k}$, харин ${xs[1]} \\cdot {ys[1]} = {xs[1]*ys[1]}$ тул урвуу биш. $x$ нэгээр өсөхөд $y$ нь ${-m}$ нэгжээр буурна: $y = {lin(m, b)}$.", f"${xs[0]} \\cdot {ys[0]} = {k}$ but ${xs[1]} \\cdot {ys[1]} = {xs[1]*ys[1]}$, so it is not inverse. $y$ falls by ${-m}$ each time $x$ goes up by one: $y = {lin(m, b)}$."),
              ("Хоёр дахь баганын үржвэрийг шалгаарай.", "Check the product in the second column."), [*[f"Eq({m}*{x} + {b}, {y})" for x, y in zip(xs, ys)], f"Ne({xs[0]*ys[0]}, {xs[1]*ys[1]})"])
 
 
@@ -657,7 +662,7 @@ def _(a, d, b):
 def _(m, b, x, k):
     y, v = m * x + b, m * x * k + b
     return P(f"Заал ${x}$ цаг түрээслэхэд ${big(y)}$ төгрөг. Үүний ${big(b)}$ төгрөг нь цагаас хамаарахгүй суурь төлбөр. Тэмүүлэн «${x*k}$ цаг бол ${k}$ дахин их, ${big(y*k)}$ төгрөг» гэв. Зөв төлбөрийг олоорой.",
-             f"Hiring a hall for ${x}$ hours costs ${big(y)}$ tugriks. Of this, ${big(b)}$ tugriks is a fixed fee that does not depend on time. Temuulen says “${x*k}$ hours cost ${k}$ times as much, ${big(y*k)}$ tugriks”. Find the right cost.",
+             f"Hiring a hall for ${x}$ hour{'s' if x != 1 else ''} costs ${big(y)}$ tugriks. Of this, ${big(b)}$ tugriks is a fixed fee that does not depend on time. Temuulen says “${x*k}$ hours cost ${k}$ times as much, ${big(y*k)}$ tugriks”. Find the right cost.",
              u(v, "төгрөг", "tugriks"), [(u(y * k, "төгрөг", "tugriks"), "treated-as-direct"), (u(m * x * k, "төгрөг", "tugriks"), "forgot-start"), (u(y + m, "төгрөг", "tugriks"), "one-step-off"), (u((y - b) + b * k, "төгрөг", "tugriks"), "swap-start-rate")],
              (f"Зөвхөн цагийн хэсэг ${k}$ дахин өснө: ${big(y)} - {big(b)} = {big(m*x)}$, ${big(m*x)} \\cdot {k} + {big(b)} = {big(v)}$.", f"Only the hourly part grows ${k}$ times: ${big(y)} - {big(b)} = {big(m*x)}$, ${big(m*x)} \\cdot {k} + {big(b)} = {big(v)}$."),
              ("Аль хэсэг нь цагаас хамаарах вэ?", "Which part depends on the time?"), [f"Eq(({y} - {b})*{k} + {b}, {v})"])
@@ -731,8 +736,8 @@ def _(p, q, n):
 def _(s, t, y):
     n = Q(s, y - t)
     assert n.q == 1
-    return P(f"Анги музейд явахдаа автобусны хөлс ${big(s)}$ төгрөгийг тэнцүү хувааж төлөөд, хүн бүр ${t}$ төгрөгийн тасалбар авчээ. Нэг хүний зардал ${big(y)}$ төгрөг болсон бол хэдэн хүн явсан бэ?", f"On a class trip the ${big(s)}$ tugrik bus was shared equally and everyone bought a ${t}$ tugrik museum ticket. Each person spent ${big(y)}$ tugriks. How many people went?",
-             u(n, "хүн", "people"), [(u(s // y, "хүн", "people"), "forgot-start", ("Тасалбарын үнийг хасаагүй байна.", "The ticket price was not removed.")), (u(s // (y + t), "хүн", "people"), "sign-of-rate"), (u(n + 5, "хүн", "people"), "arith"), (u(s // t, "хүн", "people"), "partial-answer")],
+    return P(f"Анги музейд явахдаа автобусны хөлс ${big(s)}$ төгрөгийг тэнцүү хувааж төлөөд, хүн бүр ${t}$ төгрөгийн тасалбар авчээ. Нэг хүний зардал ${big(y)}$ төгрөг болсон бол хэдэн хүн явсан бэ?", f"On a class trip the ${big(s)}$ tugrik bus was shared equally and everyone bought {'an' if t == 8000 else 'a'} ${t}$ tugrik museum ticket. Each person spent ${big(y)}$ tugriks. How many people went?",
+             u(n, "хүн", "people"), [(u(s // y, "хүн", "people"), "forgot-start", ("Тасалбарын үнийг хасаагүй байна.", "The ticket price was not removed.")), (u(s // (y + t), "хүн", "people"), "sign-of-rate", ("Тасалбарын үнийг нэмэх биш, хасах ёстой.", "The ticket price has to be subtracted, not added.")), (u(n + 5, "хүн", "people"), "arith"), (u(s // t, "хүн", "people"), "partial-answer")],
              (f"Нэг хүнд ноогдох автобусны хөлс ${big(y)} - {t} = {big(y-t)}$. ${big(s)} : {big(y-t)} = {n}$.", f"Each person's bus share is ${big(y)} - {t} = {big(y-t)}$. ${big(s)} : {big(y-t)} = {n}$."),
              ("Нэг хүн автобусанд хэдэн төгрөг төлсөн бэ?", "How much did each person pay for the bus?"), [f"Eq(Rational({s},{n}) + {t}, {y})"])
 
@@ -772,7 +777,7 @@ def _(a, b):
     return P(f"Ижил өндөртэй хоёр лааг зэрэг асаав. Эхнийх нь ${a}$ цагт, хоёр дахь нь ${b}$ цагт жигд шатаж дуусна. Хэдэн цагийн дараа хоёр дахь лаа эхнийхээс ${2}$ дахин өндөр байх вэ?", f"Two candles of the same height are lit together. The first burns down steadily in ${a}$ hours, the second in ${b}$ hours. After how many hours is the second ${2}$ times as tall as the first?",
              u(t, "цаг", "hours"), [(u(Q(a, 2), "цаг", "hours") if Q(a, 2) != t else u(Q(b, 2), "цаг", "hours"), "partial-answer", ("Зөвхөн нэг лааны хагасыг авч үзжээ.", "Only half of one candle was considered.")), (u(b - a, "цаг", "hours"), "added-instead"), (u(Q(a + b, 2), "цаг", "hours"), "added-instead"), (u(t + 1, "цаг", "hours"), "arith"), (u(Q(t, 2), "цаг", "hours"), "arith")],
              (f"Анхны өндрийг $1$ гэе. $1 - {F('t', b)} = 2(1 - {F('t', a)})$, эндээс $t = {t}$.", f"Take the first height as $1$. $1 - {F('t', b)} = 2(1 - {F('t', a)})$, which gives $t = {t}$."),
-             ("Анхны өндрийг $1$ гэж авбал лаа бүр цагт хэдийг алдах вэ?", "Take the height as $1$. How much does each candle lose in an hour?"), [f"Eq(1 - Rational({t},{b}), 2*(1 - Rational({t},{a})))"])
+             ("Анхны өндрийг $1$ гэж авбал лаа тус бүр цагт ямар хэсгээрээ богиносох вэ?", "Take the height as $1$. How much does each candle lose in an hour?"), [f"Eq(1 - Rational({t},{b}), 2*(1 - Rational({t},{a})))"])
 
 
 @X.kind("multi-step", 5, [(60, 40), (30, 60), (90, 45)])

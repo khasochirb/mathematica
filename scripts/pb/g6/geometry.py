@@ -341,7 +341,7 @@ def _(a, b, c):
     return P(f"Тэгш өнцөгт гурвалжны $x$ өндрийг олоорой. {CM[0]}", f"Find the height $x$ of the right triangle. {CM[1]}", n(v),
              ws((Q(a * b, 2 * c), "half-forgotten", ("Талбайгаас өндрийг олохдоо эхлээд хоёроор үржүүлнэ.", "To get a height from an area, double the area first.")), (Q(a * b, 2), "one-step-short", ("Энэ нь талбай.", "That is the area.")), (Q(a + b, 2), "wrong-operation"), (a, "wrong-length", ("Энэ нь тал, $x$ биш.", "That is a side, not $x$."))),
              (f"Талбай ${a} \\cdot {b} \\div 2 = {num(Q(a*b, 2))}$ см². Мөн ${c} \\cdot x \\div 2 = {num(Q(a*b, 2))}$ тул $x = {a*b} \\div {c} = {num(v)}$ см.", f"The area is ${a} \\cdot {b} \\div 2 = {num(Q(a*b, 2))}$ cm². Also ${c} \\cdot x \\div 2 = {num(Q(a*b, 2))}$, so $x = {a*b} \\div {c} = {num(v)}$ cm."),
-             ("Тэгш өнцгийн хоёр тал нэг нь суурь, нөгөө нь өндөр болно. Талбайг хоёр аргаар бичээрэй.", "The two sides at the right angle are a base and a height. Write the area in two ways."), [f"Eq({a}**2 + {b}**2, {c}**2)", eq(f"Rational({a}*{b},{c})", v)], fig=fig)
+             ("Тэгш өнцгийн хоёр талын нэг нь суурь, нөгөө нь өндөр болно. Талбайг хоёр аргаар бичээрэй.", "The two sides at the right angle are a base and a height. Write the area in two ways."), [f"Eq({a}**2 + {b}**2, {c}**2)", eq(f"Rational({a}*{b},{c})", v)], fig=fig)
 
 
 # ---------------------------------------------------------------- C
@@ -357,7 +357,7 @@ def _(m, b, h, k, s):
     fig = fig_par(b, h, k, s) if m == "par" else fig_tri(b, h, k, s, 25) if m == "tri" else fig_obt(b, h, k, s)
     third = 25 if m == "tri" else None
     return P(f"Энэ {name[0]} талбайг олоход хэрэгтэй хоёр уртыг бичээрэй. Талбайг бодох шаардлагагүй.", f"Write the two lengths needed for the area of this {name[1]}. Do not work out the area.", both(b, h),
-             [(both(b, s), "slant-for-height"), (both(h, s), "wrong-length"), (both(b, third) if third else both(b, h + s), "slant-for-height")],
+             [(both(b, s), "slant-for-height"), (both(h, s), "wrong-length"), (both(b, third), "slant-for-height") if third else (both(b, h + s), "slant-for-height", (f"Зурагт ${h+s}$ гэсэн урт байхгүй. Налуу тал ба өндрийг нэмэх шаардлагагүй.", f"There is no length ${h+s}$ in the drawing. Do not add the slanted side and the height."))],
              (f"Суурь ${b}$, түүнд перпендикуляр өндөр ${h}$.", f"The base is ${b}$ and the height perpendicular to it is ${h}$."), ("Тэгш өнцгийн тэмдгийг хайгаарай.", "Look for the right angle mark."),
              [f"Eq({k}**2 + {h}**2, {s}**2)", f"{h} < {s}"], fig=fig)
 
@@ -386,12 +386,12 @@ def _(p, q, h, s):
 
 @C.kind("recall", 1, [(0,), (1,), (2,)])
 def _(i):
-    st = pick(i, ("Цэцгийн мандлыг тойруулж хашаа татна. Хашааны хэмжээг м, м², м³ нэгжийн алинаар нь илэрхийлэх вэ?", "A fence is put round a flower bed. Is its size given in m, m² or m³?"),
+    st = pick(i, ("Цэцгийн мандлыг тойруулж төмөр тор нэг эгнээ татна. Хэр урт тор хэрэгтэйг м, м², м³ нэгжийн алинаар нь илэрхийлэх вэ?", "Wire fence is put once round a flower bed. Is the length of fence needed given in m, m² or m³?"),
               ("Өрөөний шалыг бүхэлд нь хивсээр бүрнэ. Хивсний хэмжээг м, м², м³ нэгжийн алинаар нь илэрхийлэх вэ?", "A carpet covers the whole floor of a room. Is its size given in m, m² or m³?"),
               ("Нүхийг шороогоор дүүргэнэ. Шорооны хэмжээг м, м², м³ нэгжийн алинаар нь илэрхийлэх вэ?", "A hole is filled with soil. Is the amount of soil given in m, m² or m³?"))
     u = [("м", "m"), ("м²", "m²"), ("м³", "m³")]
     y = [("Энэ нь уртын нэгж.", "That is a unit of length."), ("Энэ нь талбайн нэгж.", "That is a unit of area."), ("Энэ нь эзэлхүүний нэгж.", "That is a unit of volume.")]
-    why = pick(i, ("Хашаа бол шугамын дагуух урт. Урт м-ээр гарна.", "A fence is a length along a line, so it is in m."), ("Хивс гадаргууг бүрнэ. Энэ бол талбай, м²-ээр гарна.", "A carpet covers a surface. That is an area, so it is in m²."), ("Шороо дотор зайг дүүргэнэ. Энэ бол эзэлхүүн, м³-ээр гарна.", "Soil fills a space. That is a volume, so it is in m³."))
+    why = pick(i, ("Торны урт нь шугамын дагуух хэмжээ. Урт м-ээр гарна.", "A fence is a length along a line, so it is in m."), ("Хивс гадаргууг бүрнэ. Энэ бол талбай, м²-ээр гарна.", "A carpet covers a surface. That is an area, so it is in m²."), ("Шороо нүхний дотор талын зайг дүүргэнэ. Энэ бол эзэлхүүн, м³-ээр гарна.", "Soil fills the space inside the hole. That is a volume, so it is in m³."))
     return P(*st, u[i], [(u[j], "wrong-idea", y[j]) for j in range(3) if j != i] + [(("м⁴", "m⁴"), "wrong-idea", ("Ийм нэгж хэрэглэдэггүй.", "There is no such unit here."))], why, ("Урт уу, бүрэх гадаргуу юу, дүүргэх зай юу?", "Is it a length, a surface to cover or a space to fill?"), None)
 
 
@@ -443,7 +443,7 @@ def _(w, h, b, t):
     return P(f"Тэгш өнцөгт цаасан дотроос гурвалжин хайчилж авчээ. Будсан хэсгийн талбай хэдэн см² вэ? {CM[0]}", f"A triangle is cut out of a rectangular sheet of paper. What is the area of the shaded part in cm²? {CM[1]}", n(v),
              ws((w * h - b * t, "half-forgotten", ("Гурвалжны талбайг хоёрт хуваагаагүй байна.", "The area of the triangle was not halved.")), (w * h + Q(b * t, 2), "added-not-subtracted"), (Q(b * t, 2), "one-step-short", ("Энэ нь хайчилсан гурвалжны талбай.", "That is the area of the triangle.")), (w * h, "one-step-short", ("Хайчилсан хэсгийг хасаагүй байна.", "The hole was not taken away."))),
              (f"${w} \\cdot {h} = {w*h}$, ${b} \\cdot {t} \\div 2 = {num(Q(b*t, 2))}$. ${w*h} - {num(Q(b*t, 2))} = {num(v)}$ см².", f"${w} \\cdot {h} = {w*h}$ and ${b} \\cdot {t} \\div 2 = {num(Q(b*t, 2))}$. ${w*h} - {num(Q(b*t, 2))} = {num(v)}$ cm²."),
-             ("Бүх цаасны талбайгаас нүхнийхийг хасаарай.", "Take the area of the hole from the whole sheet."), [eq(f"{w}*{h} - Rational({b}*{t},2)", v)], fig=geo(pts, objs))
+             ("Цаасны бүтэн талбайгаас нүхний талбайг хасаарай.", "Take the area of the hole from the whole sheet."), [eq(f"{w}*{h} - Rational({b}*{t},2)", v)], fig=geo(pts, objs))
 
 
 @D.kind("reverse", 3, [(45, 6, 9), (52, 5, 8), (70, 11, 9)])
@@ -511,16 +511,16 @@ def _(a, b, c, m):
     o = lambda x, y: f"${pt(x, y)}$"
     return P(f"$A$, $B$, $C$ нь $ABCD$ {nm[0]} гурван орой. $D$ оройн координатыг бичээрэй.", f"$A$, $B$ and $C$ are three corners of the {nm[1]} $ABCD$. Write the coordinates of $D$.", o(*d),
              [(o(d[1], d[0]), "swapped-coordinates"), (o(-d[0], d[1]), "sign-dropped", ("$x$ координатын тэмдгийг шалгаарай.", "Check the sign of the $x$ coordinate.")), (o(d[0], -d[1]), "sign-dropped", ("$y$ координатын тэмдгийг шалгаарай.", "Check the sign of the $y$ coordinate.")), (o(b[0] + c[0] - a[0], b[1] + c[1] - a[1]), "wrong-idea", ("Оройнуудыг $A$, $B$, $C$, $D$ дарааллаар холбоорой.", "Join the corners in the order $A$, $B$, $C$, $D$."))],
-             (f"$B$ цэгээс $A$ хүрэх алхмыг $C$ цэгээс давтвал $D{pt(*d)}$ гарна.", f"Repeat from $C$ the step that goes from $B$ to $A$. This gives $D{pt(*d)}$."), ("$D$ нь $A$ ба $C$ хоёртой холбогдоно.", "$D$ is joined to $A$ and to $C$."),
+             (f"$B$ цэгээс $A$ цэгт хүрэх алхмыг $C$ цэгээс давтвал $D{pt(*d)}$ гарна.", f"Repeat from $C$ the step that goes from $B$ to $A$. This gives $D{pt(*d)}$."), ("$D$ нь $A$ ба $C$ хоёртой холбогдоно.", "$D$ is joined to $A$ and to $C$."),
              [f"Eq({d[0]} - ({c[0]}), {a[0]} - ({b[0]}))", f"Eq({d[1]} - ({c[1]}), {a[1]} - ({b[1]}))"], fig=plane(x=(-5, 5), y=(-4, 4), points=[(*a, "A"), (*b, "B"), (*c, "C")]))
 
 
-@E.kind("figure", 2, [((-3, -2), (5, -2), (-3, 4)), ((4, 3), (4, -4), (-2, -4)), ((-4, 3), (3, 3), (3, -1))])
-def _(a, b, c):
+@E.kind("figure", 2, [((-3, -2), (5, -2), (-3, 4), 8 * (4 - 2) // 2), ((4, 3), (4, -4), (-2, -4), (4 - 2) * 7 // 2), ((-4, 3), (3, 3), (3, -1), 7 * (3 - 1) // 2)])
+def _(a, b, c, bad):  # bad: the area when one minus sign is dropped
     dx, dy = max(p[0] for p in (a, b, c)) - min(p[0] for p in (a, b, c)), max(p[1] for p in (a, b, c)) - min(p[1] for p in (a, b, c))
     v = Q(dx * dy, 2)
     return P("Гурвалжны талбайг нэгж квадратаар олоорой.", "Find the area of the triangle in square units.", n(v),
-             ws((dx * dy, "half-forgotten"), (dx + dy, "perimeter-for-area"), (Q((dx - 2) * dy, 2), "sign-dropped"), (v + 2, "arith")),
+             ws((dx * dy, "half-forgotten"), (dx + dy, "perimeter-for-area"), (bad, "sign-dropped"), (v + 2, "arith")),
              (f"Перпендикуляр хоёр тал нь ${dx}$ ба ${dy}$ нэгж: ${dx} \\cdot {dy} \\div 2 = {num(v)}$.", f"The two perpendicular sides are ${dx}$ and ${dy}$ units: ${dx} \\cdot {dy} \\div 2 = {num(v)}$."), ("Хэвтээ ба босоо талын уртыг тоолоорой.", "Count the lengths of the horizontal and the vertical side."),
              [eq(f"Rational(Abs(({b[0]}-({a[0]}))*({c[1]}-({a[1]})) - ({c[0]}-({a[0]}))*({b[1]}-({a[1]}))), 2)", v)], fig=plane(x=(-5, 6), y=(-5, 5), paths=[close(a, b, c)]))
 
@@ -552,7 +552,7 @@ def _(a, L, i):
     way = (("хэвтээ", "horizontal"), ("босоо", "vertical"))[i]
     sw = lambda k: pt(a[0] + k * i, a[1] + k * (1 - i))
     return P(f"$AB$ хэрчим {way[0]}, урт нь ${L}$ нэгж, $A{pt(*a)}$. $B$ цэг байж болох хоёр байрлалыг координатаар нь бичээрэй.", f"The segment $AB$ is {way[1]}, its length is ${L}$ units and one end is $A{pt(*a)}$. Write both possible positions of $B$.", both(f(L), f(-L)),
-             [(both(sw(L), sw(-L)), "swapped-coordinates", (f"Хэрчим {way[0]} байх ёстой.", f"The segment has to be {way[1]}.")), (both(f(L), f(L + 1)), "wrong-direction", ("Нөгөө цэг нь $A$-ийн эсрэг талд байна.", "The other point is on the other side of $A$.")), (both(f(L - 1), f(1 - L)), "arith", ("$A$ цэгийг өөрийг нь тоолохгүй.", "Do not count the point $A$ itself.")), (both(pt(L * (1 - i) + (a[0] if i else 0), L * i + (a[1] if not i else 0)), pt(-L * (1 - i) + (a[0] if i else 0), -L * i + (a[1] if not i else 0))), "wrong-idea", ("Тэгээс биш, $A$ цэгээс тоолно.", "Count from $A$, not from zero."))],
+             [(both(sw(L), sw(-L)), "swapped-coordinates", (f"Хэрчим {way[0]} байх ёстой.", f"The segment has to be {way[1]}.")), (both(f(L), f(L + 1)), "wrong-direction", ("Нөгөө цэг нь $A$ цэгийн эсрэг талд байна.", "The other point is on the other side of $A$.")), (both(f(L - 1), f(1 - L)), "arith", ("$A$ цэгийг өөрийг нь тоолохгүй.", "Do not count the point $A$ itself.")), (both(pt(L * (1 - i) + (a[0] if i else 0), L * i + (a[1] if not i else 0)), pt(-L * (1 - i) + (a[0] if i else 0), -L * i + (a[1] if not i else 0))), "wrong-idea", ("Тэгээс биш, $A$ цэгээс тоолно.", "Count from $A$, not from zero."))],
              (f"$A$ цэгээс хоёр зүг рүү ${L}$ нэгж тоолбол ${f(L)}$ ба ${f(-L)}$ гарна.", f"Count ${L}$ units from $A$ in both directions: ${f(L)}$ and ${f(-L)}$."), ("$A$ цэгээс хоёр зүг рүү явж болно.", "From $A$ you can go in two directions."),
              [eq(f"Abs(({a[i]} + {L}) - ({a[i]}))", L), eq(f"Abs(({a[i]} - {L}) - ({a[i]}))", L)])
 
@@ -814,7 +814,7 @@ def _(*t):
     v = u[k]
     tb = lambda h: table(h, [[f"${L}$", f"${a}$", f"${b}$", f"${p}$"] for L, (a, b, p) in zip("KLM", t)])
     s = lambda j, x: f"${'KLM'[j]}$: ${big(t[j][2]*1000000)} \\div {t[j][0]*t[j][1]} = {big(u[j])}$ {x}"
-    return P("Гурван газар зарагдаж байна. Метр квадратын үнэ нь хамгийн бага газрыг олоорой. Тэр газрын $1$ м² хэдэн төгрөг вэ?" + tb(["Газар", "Урт, м", "Өргөн, м", "Үнэ, сая ₮"]), "Three plots of land are for sale. Find the plot with the lowest price per square metre. How many tugriks does $1$ m² of it cost?" + tb(["Plot", "Length, m", "Width, m", "Price, million ₮"]), n(v),
+    return P("Гурван газар зарагдаж байна. Метр квадратын үнэ нь хамгийн бага газрын $1$ м² хэдэн төгрөг вэ?" + tb(["Газар", "Урт, м", "Өргөн, м", "Үнэ, сая ₮"]), "Three plots of land are for sale. How many tugriks does $1$ m² cost on the plot with the lowest price per square metre?" + tb(["Plot", "Length, m", "Width, m", "Price, million ₮"]), n(v),
              ws(*[(u[j], "other-one", ("Өөр газрын $1$ м² үүнээс хямд.", "$1$ m² of another plot is cheaper.")) for j in range(3) if j != k], (v / 10, "arith", ("Тэгийн тоог шалгаарай.", "Check the number of zeros.")), (v * 10, "arith", ("Тэгийн тоог шалгаарай.", "Check the number of zeros."))),
              ("; ".join(s(j, "₮") for j in range(3)) + ".",) * 2, ("Газар бүрийн талбайг олж, үнийг талбайд нь хуваагаарай.", "Find the area of each plot and divide the price by it."),
              [eq(f"Min({', '.join(f'Rational({p*1000000},{a*b})' for a, b, p in t)})", v)])
@@ -839,7 +839,7 @@ def _(a, b, r):
     r = Q(r)
     v = a * b * r
     return P(f"Ёроол нь ${a}$ см ба ${b}$ см талтай, хагас дүүрэн аквариумд чулуу хийхэд чулуу бүрэн живж, усны түвшин ${num(r)}$ см-ээр дээшлэв. Чулууны эзэлхүүн хэдэн см³ вэ?", f"An aquarium with a bottom of ${a}$ cm by ${b}$ cm is half full. A stone is put in, it is completely under water and the water rises by ${num(r)}$ cm. What is the volume of the stone in cm³?", n(v),
-             ws((a * b, "two-of-three", ("Энэ нь ёроолын талбай.", "That is the area of the bottom.")), (Q(v, 2), "wrong-idea", ("Аквариум хагас дүүрэн байсан нь хариунд нөлөөлөхгүй.", "It does not matter that the aquarium was half full.")), (2 * (a + b) * r, "perimeter-for-area"), (v * 2, "arith"), (v + 100, "arith")),
+             ws((a * b, "two-of-three", ("Энэ нь ёроолын талбай.", "That is the area of the bottom.")), (Q(v, 2), "wrong-idea", ("Аквариум хагас дүүрэн байсан нь хариунд нөлөөлөхгүй.", "It does not matter that the aquarium was half full.")), (2 * (a + b) * r, "perimeter-for-area", ("Уртуудыг нэмжээ. Эзэлхүүнийг олохдоо гурван хэмжээсийг үржүүлнэ.", "The lengths were added. A volume comes from multiplying the three measures.")), (v * 2, "arith"), (v + 100, "arith")),
              (f"Дээшилсэн усны хэсэг чулуутай ижил эзэлхүүнтэй: ${a} \\cdot {b} \\cdot {num(r)} = {num(v)}$ см³.", f"The layer of raised water has the same volume as the stone: ${a} \\cdot {b} \\cdot {num(r)} = {num(v)}$ cm³."),
              ("Дээшилсэн ус ямар хэмжээтэй хайрцаг үүсгэх вэ?", "What are the measures of the box made by the raised water?"), [eq(f"{a}*{b}*Rational({r.p},{r.q})", v)])
 
@@ -858,7 +858,7 @@ def _(k):
     assert chk == v
     return P(f"Том кубыг бүх талаас нь будаад, зурагт үзүүлснээр ${k**3}$ ижил жижиг куб болгон хөрөөдөв. Яг хоёр талс нь будагтай хэдэн жижиг куб байх вэ?", f"A large cube is painted on all sides and then sawn into ${k**3}$ equal small cubes as shown. How many small cubes have exactly two painted faces?", n(v),
              ws((12 * k, "part-doubled", ("Булангийн кубууд гурван талсаараа будагтай.", "The corner cubes have three painted faces.")), (8, "other-one", ("Эдгээр нь гурван талс нь будагтай булангийн кубууд.", "Those are the corner cubes with three painted faces.")), (6 * (k - 2) ** 2, "other-one", ("Эдгээр нь нэг талс нь будагтай кубууд.", "Those are the cubes with one painted face.")), (v + 8, "part-doubled", ("Булангийн кубыг хасна.", "Leave the corner cubes out.")), (12 * (k - 1), "part-doubled")),
-             (f"Ийм куб ирмэгийн дагуу, буланд биш байрлана. Нэг ирмэг дээр ${k} - 2 = {k-2}$, нийт $12$ ирмэг: $12 \\cdot {k-2} = {v}$.", f"These cubes lie along the edges but not at the corners. There are ${k} - 2 = {k-2}$ on each of the $12$ edges: $12 \\cdot {k-2} = {v}$."),
+             (f"Ийм куб ирмэгийн дагуу байрлана, гэхдээ буланд байхгүй. Нэг ирмэг дээр ${k} - 2 = {k-2}$, нийт $12$ ирмэг: $12 \\cdot {k-2} = {v}$.", f"These cubes lie along the edges but not at the corners. There are ${k} - 2 = {k-2}$ on each of the $12$ edges: $12 \\cdot {k-2} = {v}$."),
              ("Том кубын хаана байсан жижиг куб яг хоёр талсаараа будагдах вэ?", "Where in the large cube does a small cube get exactly two painted faces?"), [eq(f"{k}**3 - ({k}-2)**3 - 6*({k}-2)**2 - 8", v)], fig=cubes(k, k, k))
 
 
@@ -893,8 +893,8 @@ def _(w, h, x, y):
     fig = geo(pts, ring("A", "B", "C", "D") + [seg("P", i) for i in "ABCD"], show="ABCDP")
     return P(f"$ABCD$ тэгш өнцөгт дотор $P$ цэг авч, оройнуудтай нь холбов. $ABP$, $BCP$, $CDP$ гурвалжны талбай ${num(lo)}$, ${num(rg)}$, ${num(up)}$ см². $DAP$ гурвалжны талбай хэдэн см² вэ?", f"A point $P$ inside the rectangle $ABCD$ is joined to the corners. The triangles $ABP$, $BCP$ and $CDP$ have areas ${num(lo)}$, ${num(rg)}$ and ${num(up)}$ cm². What is the area of the triangle $DAP$ in cm²?", n(lf),
              ws((lo, "wrong-idea", ("Зэргэлдээ гурвалжнууд тэнцүү байх албагүй.", "Triangles next to each other need not be equal.")), (rg, "wrong-idea", ("$P$ цэг яг голд байгаагүй.", "$P$ is not in the middle.")), (abs(up - lo), "wrong-idea"), (lo + rg - up if lo + rg - up != lf else lf + 2, "wrong-idea", ("Эсрэг талын хос гурвалжнуудыг нэмнэ.", "Add the triangles in opposite pairs.")), (lf + 4, "arith")),
-             (f"$ABP$ ба $CDP$-ийн өндрүүд нийлээд тэгш өнцөгтийн өндөр болно. Иймд хоёулаа нийлээд тэгш өнцөгтийн хагас: ${num(lo)} + {num(up)} = {num(lo+up)}$. Нөгөө хос ч мөн хагас: ${num(lo+up)} - {num(rg)} = {num(lf)}$ см².", f"The heights of $ABP$ and $CDP$ add up to the height of the rectangle, so together they are half of it: ${num(lo)} + {num(up)} = {num(lo+up)}$. The other pair is the other half: ${num(lo+up)} - {num(rg)} = {num(lf)}$ cm²."),
-             ("Эсрэг талын хоёр гурвалжны талбай нийлээд тэгш өнцөгтийн хэддүгээр хэсэг вэ?", "What fraction of the rectangle do two opposite triangles make?"), [eq(f"{lo} + {up} - {rg}", lf), eq(f"Rational({h}*{x},2)", lf)], fig=fig)
+             (f"$ABP$ ба $CDP$ гурвалжны өндрүүд нийлээд тэгш өнцөгтийн өндөр болно. Иймд хоёулаа нийлээд тэгш өнцөгтийн хагас: ${num(lo)} + {num(up)} = {num(lo+up)}$. Нөгөө хос ч мөн хагас: ${num(lo+up)} - {num(rg)} = {num(lf)}$ см².", f"The heights of $ABP$ and $CDP$ add up to the height of the rectangle, so together they are half of it: ${num(lo)} + {num(up)} = {num(lo+up)}$. The other pair is the other half: ${num(lo+up)} - {num(rg)} = {num(lf)}$ cm²."),
+             ("Эсрэг талын хоёр гурвалжны талбай нийлээд тэгш өнцөгтийн талбайн ямар хэсэг болох вэ?", "What fraction of the rectangle do two opposite triangles make?"), [eq(f"{lo} + {up} - {rg}", lf), eq(f"Rational({h}*{x},2)", lf)], fig=fig)
 
 
 PARTS = [A, B, C, D, E, FF, G, H, X]

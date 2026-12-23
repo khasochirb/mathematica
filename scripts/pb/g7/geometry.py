@@ -44,7 +44,7 @@ WHY.update({
     "square-not-undone": ("Энэ нь талбайн харьцаа. Уртын харьцаа нь түүний квадрат язгуур.", "That is the ratio of the areas. The ratio of the lengths is its square root."),
     "part-missed": ("Нэг хэсгийг орхижээ.", "One part is left out."),
     "part-doubled": ("Нэг хэсгийг илүү тоолжээ.", "One part is counted too often."),
-    "complement-supplement": ("$90^\\circ$ ба $180^\\circ$-ийг сольжээ.", "$90^\\circ$ and $180^\\circ$ are swapped."),
+    "complement-supplement": ("$90^\\circ$ ба $180^\\circ$-ыг сольжээ.", "$90^\\circ$ and $180^\\circ$ are swapped."),
     "equal-not-sum": ("Эдгээр өнцөг тэнцүү биш, нийлбэрийг нь ашиглана.", "These angles are not equal. Use their sum."),
     "sum-not-equal": ("Босоо өнцгүүд тэнцүү, нийлбэр нь $180^\\circ$ байх албагүй.", "Vertical angles are equal. Their sum need not be $180^\\circ$."),
     "found-x-only": ("Энэ нь $x$. Өнцгийг олохын тулд орлуулах үлджээ.", "That is $x$. It still has to be substituted to find the angle."),
@@ -60,7 +60,7 @@ WHY.update({
     "added-not-subtracted": ("Хасах хэсгийг нэмжээ.", "The part to be removed was added."),
     "half-forgotten": ("Гурвалжны талбайд $\\frac{1}{2}$-ийг орхижээ.", "The $\\frac{1}{2}$ for the triangle is missing."),
     "volume-for-surface": ("Энэ нь эзэлхүүн. Гадаргуу гэдэг нь бүх талсын талбайн нийлбэр.", "That is the volume. The surface is the sum of the areas of all faces."),
-    "faces-once": ("Талс бүр хос хосоороо байгааг тооцоогүй байна.", "The faces come in equal pairs, but each was counted once."),
+    "faces-once": ("Талсууд хос хосоороо байгааг тооцоогүй байна.", "The faces come in equal pairs, but each was counted once."),
     "wrong-face": ("Огтлолын хавтгай өөр талстай параллель.", "The cut is parallel to a different face."),
     "wrong-reason": ("Энэ нь алдааны шалтгаан биш.", "That is not the mistake."),
     "wrong-idea": ("Нөхцөлөө дахин уншаад, зураг зурж шалгаарай.", "Read the condition again and check it with a sketch."),
@@ -177,6 +177,10 @@ def solid(w, h, d, labels=("", "", ""), extra=None, front="box"):
     return geo(pts, [{k: v for k, v in o.items() if not (k == "label" and v == "")} for o in objs], height=190)
 
 
+EQUATE = ("Босоо өнцгүүдийг нэмэхгүй, хооронд нь тэнцүүлнэ.", "Do not add vertical angles. Set them equal.")
+MULDIV = ("Үржүүлэх, хуваах үйлдлээ шалгаарай.", "Check your multiplication and division.")
+CASE = ("Боломжит тохиолдол орхижээ. Бүгдийг нь дарааллаар нь шалгаарай.", "A possible case is left out. Test them all in order.")
+ONE_ANGLE = ("Нэг өнцгийг хасаагүй байна.", "One angle was not subtracted.")
 CELL = ("Торны нэг нүдний тал", "The side of one grid square")
 
 # ---------------------------------------------------------------- A
@@ -211,7 +215,7 @@ def _(path, u):
     v = Q(c * u, 1000)
     return P(f"Газрын зураг дээр $A$ гэрээс $B$ сургууль хүрэх замыг тэмдэглэжээ. {CELL[0]} ${u}$ м. Зам хэдэн километр вэ?", f"The map shows the road from home $A$ to school $B$. {CELL[1]} is ${u}$ m. How many kilometres long is the road?",
              n(v), [(n(Q((c - first) * u, 1000)), "part-missed"), (n(v * 10), "unit-conversion"), (n(Q((c + 1) * u, 1000)), "arithmetic", ("Нүдний талыг дахин тоолоорой.", "Count the sides of the squares again.")), (n(c), "scale-added", ("Энэ нь нүдний тоо. Масштабаа хэрэглээгүй байна.", "That is the number of squares. The scale was not used."))],
-             (f"Зам ${c}$ нүдний тал урт: ${c} \\cdot {u} = {num(c*u)}$ м $= {num(v)}$ км.", f"The road is ${c}$ square sides long: ${c} \\cdot {u} = {num(c*u)}$ m $= {num(v)}$ km."),
+             (f"Замын урт нүдний ${c}$ талтай тэнцүү: ${c} \\cdot {u} = {num(c*u)}$ м $= {num(v)}$ км.", f"The road is ${c}$ square sides long: ${c} \\cdot {u} = {num(c*u)}$ m $= {num(v)}$ km."),
              ("Замын шулуун хэсэг бүрийг тоолоод нэмээрэй.", "Count each straight part of the road and add."), ["Eq((%s)*%d, 1000*Rational('%s'))" % (" + ".join(f"Abs({q[0]-p[0]}) + Abs({q[1]-p[1]})" for p, q in zip(path, path[1:])), u, v)],
              fig=grid(9, 7, [path], [(*path[0], "A"), (*path[-1], "B")]))
 
@@ -251,9 +255,9 @@ def _(c, km, d, s):
     D = Q(km, c) * d
     t = D / s
     return P(f"Газрын зураг дээр ${c}$ см нь ${km}$ км зайг илэрхийлнэ. Хоёр сумын хоорондох зам зураг дээр ${d}$ см. Цагт ${s}$ км явдаг машин энэ замыг хэдэн цагт туулах вэ?", f"On a map ${c}$ cm stands for ${km}$ km. The road between two towns is ${d}$ cm long on the map. How many hours does the trip take a car travelling ${s}$ km an hour?",
-             n(t), [(n(D), "part-missed", ("Энэ нь зай. Хурданд хуваах үлджээ.", "That is the distance. It still has to be divided by the speed.")), (n(Q(km * d, s)), "scale-inverted", (f"${km}$ км нь ${c}$ см-д харгалзана, $1$ см-д биш.", f"${km}$ km belongs to ${c}$ cm, not to $1$ cm.")), (n(t + 1), "arithmetic"), (n(Q(D, 100)), "unit-conversion", ("Машины хурдыг ашиглаагүй байна.", "The speed of the car was not used."))],
+             n(t), [(n(D), "part-missed", ("Энэ нь зай. Хурданд хуваах үлджээ.", "That is the distance. It still has to be divided by the speed.")), (n(Q(km * d, s)), "scale-inverted", (f"${km}$ км нь ${c}$ см-д харгалзана, $1$ см-д биш.", f"${km}$ km belongs to ${c}$ cm, not to $1$ cm.")), (n(t + 1), "arithmetic", MULDIV), (n(Q(D, 100)), "unit-conversion", ("Машины хурдыг ашиглаагүй байна.", "The speed of the car was not used."))],
              (f"$1$ см нь ${km} \\div {c} = {num(Q(km,c))}$ км. Зам ${d} \\cdot {num(Q(km,c))} = {num(D)}$ км. Хугацаа ${num(D)} \\div {s} = {num(t)}$ цаг.", f"$1$ cm is ${km} \\div {c} = {num(Q(km,c))}$ km. The road is ${d} \\cdot {num(Q(km,c))} = {num(D)}$ km. The time is ${num(D)} \\div {s} = {num(t)}$ hours."),
-             ("Эхлээд бодит замын уртыг олоорой.", "Find the real length of the road first."), [f"Eq(Rational({km}, {c})*{d}/{s}, Rational('{t}'))"])
+             ("Эхлээд замын бодит уртыг олоорой.", "Find the real length of the road first."), [f"Eq(Rational({km}, {c})*{d}/{s}, Rational('{t}'))"])
 
 
 # ---------------------------------------------------------------- B
@@ -305,7 +309,7 @@ def _(s, t):
     r = t // s
     k = int(round(r ** 0.5))
     return P(f"Зургийг томруулахад талбай нь ${s}$ см² байснаа ${t}$ см² болжээ. Зургийн талууд хэд дахин уртассан бэ?", f"When a picture was enlarged its area went from ${s}$ cm² to ${t}$ cm². How many times longer did its sides become?",
-             n(k), [(n(r), "square-not-undone"), (n(Q(r, 2)), "square-not-undone", ("Хоёрт хуваах биш, квадрат язгуур гаргана.", "Take the square root, do not halve.")), (n(t - s), "scale-added"), (n(k * k * k), "square-not-undone")],
+             n(k), [(n(r), "square-not-undone"), (n(Q(r, 2)), "square-not-undone", ("Хоёрт хуваах биш, квадрат язгуур гаргана.", "Take the square root, do not halve.")), (n(t - s), "scale-added", ("Энэ нь талбайн ялгавар. Талбай хэд дахин өссөнийг хуваах үйлдлээр олно.", "That is the difference of the areas. Divide to find how many times larger the area became.")), (n(k * k * k), "square-not-undone")],
              (f"Талбай ${t} \\div {s} = {r}$ дахин өссөн. ${k} \\cdot {k} = {r}$ тул талууд ${k}$ дахин уртассан.", f"The area became ${t} \\div {s} = {r}$ times larger. Since ${k} \\cdot {k} = {r}$, the sides became ${k}$ times longer."),
              ("Талбай хэд дахин өссөн бэ? Ямар тоог өөрөөр нь үржүүлэхэд тэр тоо гарах вэ?", "How many times did the area grow? Which number times itself gives that?"), [f"Eq({s}*{k}**2, {t})"])
 
@@ -314,7 +318,7 @@ def _(s, t):
 def _(a, k, q):
     v = Q(a * k, q)
     return P(f"$1:{k}$ масштабтай зураг дээр хана ${a}$ см урт. Энэ ханыг $1:{q}$ масштабаар зурвал хэдэн см урт болох вэ?", f"On a drawing with scale $1:{k}$ a wall is ${a}$ cm long. How many cm long is the same wall on a drawing with scale $1:{q}$?",
-             n(v), [(n(Q(a * q, k)), "scale-inverted", ("Масштабын тоо том болох тусам зураг жижгэрнэ.", "The larger the number in the scale, the smaller the drawing.")), (n(Q(a * k, 100)), "part-missed", ("Энэ нь бодит урт метрээр.", "That is the real length in metres.")), (n(v * 2), "arithmetic"), (n(a), "scale-added", ("Бодит хана өөрчлөгдөхгүй, харин зураг дээрх урт нь өөрчлөгдөнө.", "The real wall stays the same, but its drawn length changes."))],
+             n(v), [(n(Q(a * q, k)), "scale-inverted", ("Масштабын тоо том болох тусам зураг жижгэрнэ.", "The larger the number in the scale, the smaller the drawing.")), (n(Q(a * k, 100)), "part-missed", ("Энэ нь бодит урт метрээр.", "That is the real length in metres.")), (n(v * 2), "arithmetic", MULDIV), (n(a), "scale-added", ("Бодит хана өөрчлөгдөхгүй, харин зураг дээрх урт нь өөрчлөгдөнө.", "The real wall stays the same, but its drawn length changes."))],
              (f"Бодит урт ${a} \\cdot {k} = {num(a*k)}$ см. Шинэ зураг дээр ${num(a*k)} \\div {q} = {num(v)}$ см.", f"The real length is ${a} \\cdot {k} = {num(a*k)}$ cm. On the new drawing it is ${num(a*k)} \\div {q} = {num(v)}$ cm."),
              ("Ханын бодит уртыг завсрын алхам болгон олоорой.", "Find the real length of the wall as a step on the way."), [f"Eq(Rational({a}*{k}, {q}), Rational('{v}'))"])
 
@@ -362,19 +366,20 @@ def _(a):
 def _(mode, a, b):
     if mode == "vertical":
         ans, w1, w2, w3 = f"${a}x = {b}$", f"${a}x + {b} = 180$", f"${a}x + {b} = 90$", f"${a}x + {b} = 360$"
-        t = ("sum-not-equal",) * 3
+        eq = ("sum-not-equal", EQUATE)
+        t = (("sum-not-equal",), eq, eq)
         fig = rays({"p": 0, "q": b, "r": 180, "s": 180 + b}, [("p", "q", f"{b}°"), ("r", "s", f"{a}x°")])
         why = (f"Хоёр шулуун огтлолцоход үүссэн босоо өнцгүүд тэнцүү: ${a}x = {b}$.", f"Two crossing lines make equal vertical angles: ${a}x = {b}$.")
         chk = [f"Eq({a}*{Q(b, a)}, {b})"]
     else:
         T = 90 if mode == "right" else 180
         ans, w1, w2, w3 = f"${a}x + {b} = {T}$", f"${a}x + {b} = {270 - T}$", f"${a}x = {b}$", f"${a}x - {b} = {T}$"
-        t = ("complement-supplement", "equal-not-sum", "arithmetic")
+        t = (("complement-supplement",), ("equal-not-sum",), ("arithmetic",))
         fig = rays({"p": 0, "q": T - b, "r": T}, [("p", "q", f"{a}x°"), ("q", "r", f"{b}°")] + ([("p", "r", None)] if T == 90 else []))
         what = ("тэгш өнцөг", "a right angle") if T == 90 else ("дэлгэмэл өнцөг", "a straight angle")
         why = (f"Хоёр өнцөг нийлээд {what[0]} болно: ${a}x + {b} = {T}$.", f"The two angles together make {what[1]}: ${a}x + {b} = {T}$.")
         chk = [f"Eq({a}*Rational({T - b}, {a}) + {b}, {T})"]
-    return P("$x$-ийг олох тэгшитгэлийг зургаас бичээрэй. Тэгшитгэлийг бодох хэрэггүй.", "Use the figure to write an equation for $x$. Do not solve it.", ans, [(w1, t[0]), (w2, t[1]), (w3, t[2])],
+    return P("$x$-ийг олох тэгшитгэлийг зургаас бичээрэй. Тэгшитгэлийг бодох хэрэггүй.", "Use the figure to write an equation for $x$. Do not solve it.", ans, [(w1, *t[0]), (w2, *t[1]), (w3, *t[2])],
              why, ("Энэ хоёр өнцөг тэнцүү юү, эсвэл нийлээд мэддэг өнцөг болж байна уу?", "Are the two angles equal, or do they make a known angle together?"), chk, fig=fig)
 
 
@@ -427,7 +432,7 @@ def _(mode):
         q = ("Дүүргэгч хоёр өнцөг хоёул хурц байж болох уу? Шалтгааныг бичээрэй.", "Can two supplementary angles both be acute? Give a reason.")
         a = ("Үгүй. Нийлбэр нь $180^\\circ$-аас бага болно.", "No. Their sum would be less than $180^\\circ$.")
         w = [(("Тийм. Жишээ нь $40^\\circ$ ба $50^\\circ$.", "Yes. For example, $40^\\circ$ and $50^\\circ$."), "complement-supplement"), (("Үгүй. Хоёул мохоо байх ёстой.", "No. Both must be obtuse."), "wrong-idea"), (("Тийм. Нэг нь нөгөөгөөсөө их байхад болно.", "Yes, if one is larger than the other."), "wrong-idea")]
-        why = ("Хурц өнцөг бүр $90^\\circ$-аас бага тул хоёрын нийлбэр $180^\\circ$-д хүрэхгүй.", "Each acute angle is less than $90^\\circ$, so two of them never reach $180^\\circ$.")
+        why = ("Хурц өнцөг бүр $90^\\circ$-аас бага тул хоёрын нийлбэр $180^\\circ$-т хүрэхгүй.", "Each acute angle is less than $90^\\circ$, so two of them never reach $180^\\circ$.")
         h, c = ("Хурц өнцөг хамгийн ихдээ хэдэн градуст ойртох вэ?", "How close to a right angle can an acute angle be?"), ["89 + 89 < 180"]
     else:
         q = ("Босоо хоёр өнцөг дүүргэгч байж болох уу? Хэрэв болох бол хэзээ вэ?", "Can two vertical angles be supplementary? If so, when?")
@@ -470,7 +475,7 @@ def _(a, b):
     c = 180 - a - b
     p = tri_angles(a, b)
     return P("Гурвалжны хоёр өнцөг мэдэгдэж байна. $x$-ийг олоорой.", "Two angles of the triangle are known. Find $x$.",
-             n(c), [(n(a + b), "part-missed", ("Энэ нь мэдэгдэж буй хоёр өнцгийн нийлбэр.", "That is the sum of the two known angles.")), (n(180 - a), "part-missed"), (n(360 - a - b), "complement-supplement", ("Гурвалжны өнцгүүдийн нийлбэр $180^\\circ$, $360^\\circ$ биш.", "The angles of a triangle add to $180^\\circ$, not $360^\\circ$.")), (n(c + 10), "arithmetic")],
+             n(c), [(n(a + b), "part-missed", ("Энэ нь мэдэгдэж буй хоёр өнцгийн нийлбэр.", "That is the sum of the two known angles.")), (n(180 - a), "part-missed", ONE_ANGLE), (n(360 - a - b), "complement-supplement", ("Гурвалжны өнцгүүдийн нийлбэр $180^\\circ$, $360^\\circ$ биш.", "The angles of a triangle add to $180^\\circ$, not $360^\\circ$.")), (n(c + 10), "arithmetic")],
              (f"$x = 180 - {a} - {b} = {c}$.",) * 2, ("Гурвалжны гурван өнцгийн нийлбэр хэд вэ?", "What do the three angles of a triangle add to?"), [f"Eq({a} + {b} + {c}, 180)"],
              fig=geo(p, [seg("A", "B"), seg("B", "C"), seg("C", "A"), ang("A", "B", "C", f"{a}°"), ang("B", "A", "C", f"{b}°"), ang("C", "A", "B", "x°")]))
 
@@ -483,7 +488,7 @@ def _(a, b, c):
     good = (f"{'Тийм' if ok else 'Үгүй'}. ${a} + {b} {sign} {c}$.", f"{'Yes' if ok else 'No'}. ${a} + {b} {sign} {c}$.")
     w = [((f"{'Үгүй' if ok else 'Тийм'}. ${c} + {b} > {a}$.", f"{'No' if ok else 'Yes'}. ${c} + {b} > {a}$."), "wrong-sides"), ((f"{'Үгүй' if ok else 'Тийм'}. ${c} + {a} > {b}$.", f"{'No' if ok else 'Yes'}. ${c} + {a} > {b}$."), "wrong-sides"),
          ((f"{'Үгүй' if ok else 'Тийм'}. ${a} + {b} {sign} {c}$.", f"{'No' if ok else 'Yes'}. ${a} + {b} {sign} {c}$."), "equality-allowed" if s == c else "wrong-idea")]
-    tail = {">": ("Гурвалжин үүснэ.", "A triangle is possible."), "=": ("Богино хоёр тал урт дээрээ яг давхцаж, гурвалжин үүсэхгүй.", "The two short sides lie flat along the long one, so there is no triangle."), "<": ("Богино хоёр тал уулзаж хүрэхгүй.", "The two short sides cannot meet.")}[sign]
+    tail = {">": ("Гурвалжин үүснэ.", "A triangle is possible."), "=": ("Богино хоёр тал урт тал дээр яг давхцаж, гурвалжин үүсэхгүй.", "The two short sides lie flat along the long one, so there is no triangle."), "<": ("Богино хоёр талын үзүүр хоорондоо хүрэхгүй.", "The two short sides cannot meet.")}[sign]
     return P(f"Талууд нь ${a}$ см, ${b}$ см, ${c}$ см гурвалжин байгуулж болох уу? Нэг тооцоогоор үндэслээрэй.", f"Can a triangle have sides ${a}$ cm, ${b}$ cm and ${c}$ cm? Support your answer with one calculation.",
              good, w, (f"Богино хоёр талын нийлбэр ${a} + {b} = {s}$, хамгийн урт тал ${c}$. {tail[0]}", f"The two shorter sides add to ${a} + {b} = {s}$ and the longest is ${c}$. {tail[1]}"),
              ("Аль хоёр талыг нэмж шалгах нь хангалттай вэ?", "Which two sides is it enough to add?"), [f"{a} + {b} {'>' if ok else '<='} {c}"])
@@ -494,14 +499,14 @@ def _(mode, t):
     if mode == "apex":
         v, base = Q(180 - t, 2), (180 - t) / 2
         q = ("$AC = BC$ тул $\\angle A = \\angle B$. $x$-ийг олоорой.", "Since $AC = BC$, $\\angle A = \\angle B$. Find $x$.")
-        w = [(n(180 - t), "part-missed", ("Энэ нь хоёр өнцгийн нийлбэр. Хоёр тэнцүү хуваах үлджээ.", "That is the sum of two angles. It still has to be halved.")), (n(t), "wrong-idea", ("Тэнцүү өнцгүүд нь $A$ ба $B$.", "The equal angles are at $A$ and $B$.")), (n(Q(t, 2)), "other-angle"), (n(v + 10), "arithmetic")]
+        w = [(n(180 - t), "part-missed", ("Энэ нь хоёр өнцгийн нийлбэр. Хоёрт хуваах үлджээ.", "That is the sum of two angles. It still has to be halved.")), (n(t), "wrong-idea", ("Тэнцүү өнцгүүд нь $A$ ба $B$.", "The equal angles are at $A$ and $B$.")), (n(Q(t, 2)), "other-angle", (f"Энэ нь ${t}^\\circ$-ын хагас. Эхлээд $180^\\circ$-аас ${t}^\\circ$-ыг хасаад, дараа нь хоёрт хуваана.", f"That is half of ${t}^\\circ$. First subtract ${t}^\\circ$ from $180^\\circ$, then halve.")), (n(v + 10), "arithmetic")]
         why = (f"$2x = 180 - {t} = {180-t}$, $x = {num(v)}$.",) * 2
         lab = (("A", "B", "C", "x°"), ("C", "A", "B", f"{t}°"))
         chk = f"Eq(2*Rational('{v}') + {t}, 180)"
     else:
         v, base = 180 - 2 * t, t
         q = ("$AC = BC$ тул $\\angle A = \\angle B$. $C$ оройн $x$-ийг олоорой.", "Since $AC = BC$, $\\angle A = \\angle B$. Find $x$ at the corner $C$.")
-        w = [(n(180 - t), "part-missed", ("$B$ өнцгийг хасаагүй байна.", "The angle at $B$ was not subtracted.")), (n(t), "wrong-idea", ("Тэнцүү өнцгүүд нь $A$ ба $B$.", "The equal angles are at $A$ and $B$.")), (n(Q(180 - t, 2)), "other-angle"), (n(v + 10), "arithmetic")]
+        w = [(n(180 - t), "part-missed", ("$B$ өнцгийг хасаагүй байна.", "The angle at $B$ was not subtracted.")), (n(t), "wrong-idea", ("Тэнцүү өнцгүүд нь $A$ ба $B$.", "The equal angles are at $A$ and $B$.")), (n(Q(180 - t, 2)), "other-angle", (f"${t}^\\circ$ нь суурийн өнцөг. $180^\\circ$-аас ${t}^\\circ$-ыг хоёр удаа хасна.", f"${t}^\\circ$ is a base angle. Subtract ${t}^\\circ$ twice from $180^\\circ$.")), (n(v + 10), "arithmetic")]
         why = (f"$x = 180 - 2 \\cdot {t} = {v}$.",) * 2
         lab = (("A", "B", "C", f"{t}°"), ("C", "A", "B", "x°"))
         chk = f"Eq({v} + 2*{t}, 180)"
@@ -527,7 +532,7 @@ def _(e, a):
     p = tri_angles(a, 180 - e)
     p["D"] = (12, 0)
     return P("$A$, $B$, $D$ цэгүүд нэг шулуун дээр оршино. $x$-ийг олоорой.", "The points $A$, $B$ and $D$ lie on one straight line. Find $x$.",
-             n(v), [(n(180 - e), "other-angle", ("Энэ нь гурвалжны $B$ оройн өнцөг.", "That is the angle of the triangle at $B$.")), (n(180 - a), "part-missed"), (n(v + 10), "arithmetic"), (n(abs(180 - e - a)), "wrong-idea", ("$180^\\circ$-аас гурвалжны хоёр өнцгийг хасна. Гадна талын өнцөг гурвалжных биш.", "Subtract two angles of the triangle from $180^\\circ$. The outside angle does not belong to the triangle."))],
+             n(v), [(n(180 - e), "other-angle", ("Энэ нь гурвалжны $B$ оройн өнцөг.", "That is the angle of the triangle at $B$.")), (n(180 - a), "part-missed", ONE_ANGLE), (n(v + 10), "arithmetic"), (n(abs(180 - e - a)), "wrong-idea", ("$180^\\circ$-аас гурвалжны хоёр өнцгийг хасна. Гадна талын өнцөг гурвалжных биш.", "Subtract two angles of the triangle from $180^\\circ$. The outside angle does not belong to the triangle."))],
              (f"$\\angle ABC = 180 - {e} = {180-e}$ градус. $x = 180 - {a} - {180-e} = {v}$.", f"$\\angle ABC = 180 - {e} = {180-e}$ degrees. $x = 180 - {a} - {180-e} = {v}$."),
              ("Эхлээд гурвалжны $B$ оройн өнцгийг олоорой.", "First find the angle of the triangle at $B$."), [f"Eq(180 - {a} - (180 - {e}), {v})"],
              fig=geo(p, [seg("A", "D"), seg("B", "C"), seg("C", "A"), ang("A", "B", "C", f"{a}°"), ang("B", "D", "C", f"{e}°"), ang("C", "A", "B", "x°")], show="ABCD"))
@@ -560,7 +565,7 @@ def _(mode, a, b, c):
     chk = {"aaa": f"Eq({a} + {b} + {c}, 180)", "no": f"Ne({a} + {b} + {c}, 180)", "sss": f"{a} + {b} > {c}"}[mode]
     nums = ", ".join(f"${v}{d}$" for v in (a, b, c))
     return P(f"{what[0]} нь {nums}{u[0]} байх хэдэн өөр гурвалжин байж болох вэ: нэг ч үгүй, яг нэг, эсвэл олон? Шалтгааныг бичээрэй.", f"How many different triangles have {what[1]} {nums}{u[1]}: none, exactly one, or many? Give a reason.",
-             ans, w, why, ("Нэгийг зураад, өөрчилж болох зүйл үлдсэн эсэхийг бодоорой.", "Draw one, then ask whether anything can still change."), [chk])
+             ans, w, why, ("Эхлээд гурван өнцгийн нийлбэрийг олоорой.", "First find the sum of the three angles.") if mode == "no" else ("Нэгийг зураад, өөрчилж болох зүйл үлдсэн эсэхийг бодоорой.", "Draw one, then ask whether anything can still change."), [chk])
 
 
 @D.kind("open", 4, [((4, 7, 9, 12),), ((3, 5, 6, 10),), ((2, 6, 7, 8),)])
@@ -572,7 +577,7 @@ def _(rods):
     s = ", ".join(f"${r}$" for r in rods)
     l = lambda ts: ", ".join(f"$({a},\\ {b},\\ {c})$" for a, b, c in ts)
     return P(f"{s} см урттай дөрвөн саваа байна. Гурвыг нь сонгон үзүүрээр нь холбож гурвалжин хийнэ. Хэдэн өөр гурвалжин гарах вэ?", f"There are four sticks of lengths {s} cm. Three of them are joined at their ends to make a triangle. How many different triangles are possible?",
-             n(v), [(n(4), "wrong-idea", ("Зарим гурван саваагаар гурвалжин үүсэхгүй.", "Not every three numbers with the right sum make a triangle.")), (n(v - 1), "part-missed"), (n(v + 1), "wrong-sides"), (n(1), "part-missed"), (n(0), "part-missed")],
+             n(v), [(n(4), "wrong-idea", ("Зарим гурван саваагаар гурвалжин үүсэхгүй.", "Not every three numbers with the right sum make a triangle.")), (n(v - 1), "part-missed", CASE), (n(v + 1), "wrong-sides"), (n(1), "part-missed", CASE), (n(0), "part-missed", CASE)],
              (f"Гурван савааг сонгох дөрвөн арга бий. Гурвалжин үүсгэх нь {l(good)}. Үүсгэхгүй нь {l(bad)}, учир нь богино хоёрын нийлбэр хамгийн уртаасаа их биш.", f"There are four ways to choose three sticks. These work: {l(good)}. These do not: {l(bad)}, because the two shorter ones do not beat the longest."),
              ("Савааг нэг нэгээр нь орхиж, үлдсэн гурвыг шалгаарай.", "Leave out one stick at a time and test the other three."), [f"{a} + {b} {'>' if (a, b, c) in good else '<='} {c}" for a, b, c in trios] + [f"Eq({' + '.join(str(int(t in good)) for t in trios)}, {v})"])
 
@@ -675,7 +680,7 @@ def _(mode, r):
           "lace": (f"Радиус нь ${r}$ см дугуй ширээний бүтээлгийн захыг тойруулж тууз оёно.", f"Ribbon is sewn around the edge of a round tablecloth of radius ${r}$ cm.")}[mode]
     ln = mode != "grass"
     return P(st[0] + " Тойргийн урт, дугуйн талбай хоёрын аль нь хэрэгтэй вэ? Үржвэрийг нь бичээрэй, утгыг нь бодох хэрэггүй.", st[1] + " Is the circumference or the area needed? Write the product, but do not work it out.",
-             L if ln else S, [(S if ln else L, "area-for-circumference"), (L2, "area-for-circumference"), (S2, "area-for-circumference")],
+             L if ln else S, [(S if ln else L, "area-for-circumference", ("Энэ нь талбайн томьёо, гэхдээ энд ирмэгийг тойрсон урт хэрэгтэй.", "That is the area formula, but here the length around the edge is needed.") if ln else ("Энэ нь уртын томьёо, гэхдээ энд бүрхэх талбай хэрэгтэй.", "That is the length formula, but here the area to be covered is needed.")), (L2, "area-for-circumference"), (S2, "area-for-circumference")],
              (f"Ирмэгийг тойрсон урт хэрэгтэй: $2\\pi r = 2\\pi \\cdot {r}$.", f"The length around the edge is needed: $2\\pi r = 2\\pi \\cdot {r}$.") if ln else (f"Гадаргууг бүрхэх тул талбай хэрэгтэй: $\\pi r^2 = \\pi \\cdot {r}^2$.", f"The surface is covered, so the area is needed: $\\pi r^2 = \\pi \\cdot {r}^2$."),
              ("Ирмэгийг тойрох уу, дотор талыг дүүргэх үү?", "Does it go around the edge, or fill the inside?"), [f"Eq({2*r}, 2*{r})" if ln else f"Eq({r*r}, {r}**2)", f"Ne(2*pi*{r}, pi*{r}**2)"])
 
@@ -725,7 +730,7 @@ def _(a, r):
     else:
         fig = grid(r + 2, r + 2, [[(1, 1)] + circ(1, 1, r, 0, 90) + [(1, 1)]])
     return P(f"Зурагт дугуйн {nm[0]} үзүүлэв. {CELL[0]} $1$ см. Энэ дүрсийн талбайг $\\pi$-ээр илэрхийлээрэй.", f"The figure is {nm[1]} of a circle. {CELL[1]} is $1$ cm. Give the area of the figure in terms of $\\pi$.",
-             f(v), [(f(r * r), "whole-circle"), (f(2 * r * fr), "area-for-circumference"), (f(4 * v), "diameter-for-radius"), (f(r), "square-forgotten"), (f(v + 1), "arithmetic")],
+             f(v), [(f(r * r), "whole-circle", ("Бүтэн дугуйг авчээ. Зөвхөн зурсан хэсгийг тооцно.", "The whole circle was taken. Count only the part that is drawn.")), (f(2 * r * fr), "area-for-circumference"), (f(4 * v), "diameter-for-radius"), (f(r), "square-forgotten"), (f(v + 1), "arithmetic")],
              (f"$r = {r}$ см. Бүтэн дугуй ${pi(r*r)}$ см². ${nm[2]} \\cdot {pi(r*r)} = {pi(v)}$ см².", f"$r = {r}$ cm. The whole circle is ${pi(r*r)}$ cm². ${nm[2]} \\cdot {pi(r*r)} = {pi(v)}$ cm²."),
              ("Эхлээд бүтэн дугуйн талбайг олоорой.", "Find the area of the whole circle first."), [f"Eq(Rational({a},360)*pi*{r}**2, {v}*pi)"], fig=fig)
 
@@ -736,7 +741,7 @@ def _(r, R_):
     f = lambda t: (f"${pi(t)}$ м²", f"${pi(t)}$ m²")
     c = R_ + 1
     return P(f"Дугуй усан сангийн эргэн тойронд зам тавьжээ. Дотор тойрог нь усан сангийн, гадна тойрог нь замын хил. {CELL[0]} $1$ м. Замын талбайг $\\pi$-ээр илэрхийлээрэй.", f"A path runs around a circular pool. The inner circle is the edge of the pool and the outer circle is the edge of the path. {CELL[1]} is $1$ m. Give the area of the path in terms of $\\pi$.",
-             f(v), [(f((R_ - r) ** 2), "square-forgotten", ("Радиусуудыг хасаад биш, талбайнуудыг хасна.", "Subtract the areas, not the radii.")), (f(R_ * R_), "part-missed", ("Усан сангийн талбайг хасаагүй байна.", "The area of the pool was not removed.")), (f(R_ * R_ + r * r), "added-not-subtracted"), (f(2 * (R_ - r)), "area-for-circumference")],
+             f(v), [(f((R_ - r) ** 2), "square-forgotten", ("Радиусуудыг биш, талбайнуудыг хасна.", "Subtract the areas, not the radii.")), (f(R_ * R_), "part-missed", ("Усан сангийн талбайг хасаагүй байна.", "The area of the pool was not removed.")), (f(R_ * R_ + r * r), "added-not-subtracted"), (f(2 * (R_ - r)), "area-for-circumference")],
              (f"Гадна радиус ${R_}$ м, дотор радиус ${r}$ м. $\\pi \\cdot {R_}^2 - \\pi \\cdot {r}^2 = {pi(R_*R_)} - {pi(r*r)} = {pi(v)}$ м².", f"The outer radius is ${R_}$ m and the inner radius is ${r}$ m. $\\pi \\cdot {R_}^2 - \\pi \\cdot {r}^2 = {pi(R_*R_)} - {pi(r*r)} = {pi(v)}$ m²."),
              ("Том дугуйгаас жижиг дугуйг хасаарай.", "Take the small circle away from the large one."), [f"Eq(pi*{R_}**2 - pi*{r}**2, {v}*pi)"],
              fig=grid(2 * R_ + 2, 2 * R_ + 2, [circ(c, c, R_), circ(c, c, r)], [(c, c)]))
@@ -810,7 +815,7 @@ def _(a, b, L):
     B_ = a * b // 2
     V = B_ * L
     return P(f"Гурвалжин суурьтай шулуун призмийн эзэлхүүн ${V}$ см³. Суурийн катетууд нь ${a}$ см ба ${b}$ см. Призмийн өндөр $x$ хэдэн см вэ?", f"A right prism with a triangular base has volume ${V}$ cm³. The legs of the base are ${a}$ cm and ${b}$ cm. How many cm is the height $x$ of the prism?",
-             n(L), [(n(Q(L, 2)), "half-forgotten"), (n(2 * L), "arithmetic"), (n(Q(V, a + b)) if (V % (a + b) == 0) else n(L + 1), "scale-added" if V % (a + b) == 0 else "arithmetic", ("Суурийн талбайд хуваана, катетуудын нийлбэрт биш.", "Divide by the base area, not by the sum of the legs.") if V % (a + b) == 0 else ("Хуваах үйлдлээ шалгаарай.", "Check the division.")), (n(B_), "part-missed", ("Энэ нь суурийн талбай.", "That is the area of the base."))],
+             n(L), [(n(Q(L, 2)), "half-forgotten"), (n(2 * L), "arithmetic", ("Хоёр дахин их гарчээ. $\\frac{1}{2}$-ийг нэг л удаа хэрэглэнэ.", "This is twice the answer. Use $\\frac{1}{2}$ only once.")), (n(Q(V, a + b)) if (V % (a + b) == 0) else n(L + 1), "scale-added" if V % (a + b) == 0 else "arithmetic", ("Суурийн талбайд хуваана, катетуудын нийлбэрт биш.", "Divide by the base area, not by the sum of the legs.") if V % (a + b) == 0 else ("Хуваах үйлдлээ шалгаарай.", "Check the division.")), (n(B_), "part-missed", ("Энэ нь суурийн талбай.", "That is the area of the base."))],
              (f"Суурийн талбай $\\frac{{1}}{{2}} \\cdot {a} \\cdot {b} = {B_}$ см². $x = {V} \\div {B_} = {L}$ см.", f"The base area is $\\frac{{1}}{{2}} \\cdot {a} \\cdot {b} = {B_}$ cm². $x = {V} \\div {B_} = {L}$ cm."),
              ("Призмийн суурь нь тэгш өнцөгт гурвалжин. Талбайг нь эхэлж олоорой.", "The base is a right triangle. Find its area first."), [f"Eq(Rational({a}*{b},2)*{L}, {V})"], fig=solid(b, a, L, (b, a, "x"), front="tri"))
 
@@ -828,19 +833,19 @@ def _(a, b, c, L):
 
 @G.kind("recall", 2, [("pyr",), ("apex",), ("prism",)])
 def _(mode):
-    sq, big_, tri, rect = ("Анхны сууриас жижиг квадрат", "A square smaller than the base"), ("Суурьтай тэнцүү квадрат", "A square equal to the base"), ("Гурвалжин", "A triangle"), ("Тэгш өнцөгт", "A rectangle")
+    sq, big_, tri, rect = ("Квадрат, тал нь суурийн талын хагастай тэнцүү", "A square with sides half as long as those of the base"), ("Суурьтай тэнцүү квадрат", "An equal square"), ("Гурвалжин", "A triangle"), ("Тэгш өнцөгт", "A rectangle")
     eqt, smt = ("Суурьтай тэнцүү гурвалжин", "A triangle equal to the base"), ("Сууриас жижиг гурвалжин", "A triangle smaller than the base")
     if mode == "pyr":
-        q = ("Квадрат суурьтай пирамидыг суурьтай нь параллель хавтгайгаар дундуур нь огтлов. Огтлолын хэлбэр, хэмжээ суурьтай харьцуулахад ямар байх вэ?", "A pyramid with a square base is cut halfway up by a plane parallel to the base. How do the shape and size of the section compare with the base?")
+        q = ("Квадрат суурьтай пирамидыг өндрийнх нь дундуур суурьтай параллель хавтгайгаар огтлов. Огтлолын хэлбэр, хэмжээ суурьтай харьцуулахад ямар байх вэ?", "A pyramid with a square base is cut at half its height by a plane parallel to the base. How do the shape and size of the section compare with the base?")
         return P(*q, sq, [(big_, "wrong-face", ("Пирамид дээшлэх тусам нарийсна.", "A pyramid gets narrower towards the top.")), (tri, "wrong-face"), (rect, "wrong-idea", ("Огтлол суурийнхаа хэлбэрийг хадгална.", "The section keeps the shape of the base."))],
-                 ("Суурьтай параллель огтлол суурийн хэлбэрийг хадгална. Пирамид дээшээ нарийсдаг тул огтлол жижиг.", "A section parallel to the base has the shape of the base. A pyramid narrows upwards, so the section is smaller."), ("Пирамид дээшлэх тусам яаж өөрчлөгдөх вэ?", "What happens to a pyramid as you go up?"), None)
+                 ("Суурьтай параллель огтлол суурийн хэлбэрийг хадгална. Өндрийн дундуур огтолсон тул огтлолын тал суурийн талын хагастай тэнцүү.", "A section parallel to the base has the shape of the base. The cut is at half the height, so each side of the section is half a side of the base."), ("Пирамид дээшлэх тусам яаж өөрчлөгдөх вэ?", "What happens to a pyramid as you go up?"), None)
     if mode == "apex":
         q = ("Квадрат суурьтай пирамидыг оройг нь дайрсан, суурьт перпендикуляр хавтгайгаар огтлов. Ямар дүрс гарах вэ?", "A pyramid with a square base is cut by a plane through its top point, perpendicular to the base. What shape is the section?")
-        return P(*q, tri, [(("Квадрат", "A square"), "wrong-face"), (rect, "wrong-face"), (("Трапец", "A trapezium"), "wrong-idea", ("Хавтгай оройг дайрахад дээд талын хоёр ирмэг нэг цэгт уулзана.", "The plane passes through the top, so two sides of the section meet in one point."))],
-                 ("Хавтгай оройг ба сууриар нэг хэрчмийг дайрна. Орой ба хэрчмийн хоёр төгсгөл гурвалжин үүсгэнэ.", "The plane contains the top point and meets the base in a segment. The top and the two ends of the segment make a triangle."), ("Огтлол хэдэн оройтой байх вэ?", "How many corners does the section have?"), None)
+        return P(*q, tri, [(("Квадрат", "A square"), "wrong-face", ("Суурьтай параллель огтлол квадрат болно. Энэ хавтгай суурьт перпендикуляр.", "A section parallel to the base is a square. This plane is perpendicular to the base.")), (rect, "wrong-face", ("Хавтгай оройг дайрдаг тул огтлолын хоёр тал орой дээр нийлнэ.", "The plane passes through the top, so two sides of the section meet there.")), (("Трапец", "A trapezium"), "wrong-idea", ("Хавтгай оройг дайрахад дээд талын хоёр ирмэг нэг цэгт уулзана.", "The plane passes through the top, so two sides of the section meet in one point."))],
+                 ("Хавтгай оройг дайрч, суурийг нэг хэрчмээр огтолно. Орой ба хэрчмийн хоёр төгсгөл гурвалжин үүсгэнэ.", "The plane contains the top point and meets the base in a segment. The top and the two ends of the segment make a triangle."), ("Огтлол хэдэн оройтой байх вэ?", "How many corners does the section have?"), None)
     q = ("Гурвалжин суурьтай шулуун призмийг суурьтай нь параллель хавтгайгаар огтлов. Огтлолын хэлбэр, хэмжээ суурьтай харьцуулахад ямар байх вэ?", "A right prism with a triangular base is cut by a plane parallel to the base. How do the shape and size of the section compare with the base?")
     return P(*q, eqt, [(smt, "wrong-face", ("Призм пирамид шиг нарийсдаггүй.", "A prism does not narrow like a pyramid.")), (rect, "wrong-face"), (("Квадрат", "A square"), "wrong-idea")],
-             ("Призм бүх өндөртөө ижил зузаантай тул суурьтай параллель огтлол суурьтайгаа тэнцүү.", "A prism is the same at every height, so a section parallel to the base is equal to the base."), ("Призмийг нимгэн зүсмэгүүдэд хуваавал зүсмэгүүд ялгаатай юу?", "If a prism is cut into thin slices, do the slices differ?"), None)
+             ("Призм дээшлэхдээ нарийсдаггүй тул суурьтай параллель огтлол суурьтайгаа тэнцүү.", "A prism is the same at every height, so a section parallel to the base is equal to the base."), ("Призмийг нимгэн зүсмэгүүдэд хуваавал зүсмэгүүд ялгаатай юу?", "If a prism is cut into thin slices, do the slices differ?"), None)
 
 
 @G.kind("figure", 3, [(8, 5, 6, "base"), (9, 4, 7, "side"), (7, 6, 5, "front")])
@@ -849,7 +854,7 @@ def _(w, h, d, mode):
     o = [t for t in ((w, d), (d, h), (w, h)) if t != (x, y)]
     return P("Тэгш өнцөгт хайрцгийг нэг талстай нь параллель хавтгайгаар огтолжээ. Огтлолыг өнгөөр тэмдэглэв, хэмжээс нь сантиметрээр. Огтлолын талбай хэдэн см² вэ?", "A rectangular box is cut by a plane parallel to one of its faces. The section is drawn in colour and the measures are in centimetres. What is the area of the section in cm²?",
              n(x * y), [(n(o[0][0] * o[0][1]), "wrong-face"), (n(o[1][0] * o[1][1]), "wrong-face"), (n(2 * (x + y)), "area-for-circumference", ("Энэ нь огтлолын периметр.", "That is the perimeter of the section.")), (n(w * h * d), "volume-for-surface", ("Энэ нь хайрцгийн эзэлхүүн.", "That is the volume of the box."))],
-             (f"Огтлол нь талууд нь ${x}$ см ба ${y}$ см тэгш өнцөгт: ${x} \\cdot {y} = {x*y}$ см².", f"The section is a rectangle with sides ${x}$ cm and ${y}$ cm: ${x} \\cdot {y} = {x*y}$ cm²."),
+             (f"Огтлол нь ${x}$ см ба ${y}$ см талтай тэгш өнцөгт: ${x} \\cdot {y} = {x*y}$ см².", f"The section is a rectangle with sides ${x}$ cm and ${y}$ cm: ${x} \\cdot {y} = {x*y}$ cm²."),
              ("Огтлол аль талстай тэнцүү вэ?", "Which face is the section equal to?"), [f"Eq(Rational({w}*{h}*{d}, {w*h*d//(x*y)}), {x*y})", f"Eq({x}*{y}, {x*y})"], fig=solid(w, h, d, (w, h, d), extra=mode))
 
 
@@ -872,7 +877,7 @@ H = Part("H", 3, ("Алдааг олоорой", "Find the mistake"),
 
 def fix(bad, u=("", "")):
     """Wrong options for a mistake to be named: another reason, or another value."""
-    return [((f"{b[0]} Зөв нь ${x}${u[0]}.", f"{b[1]} The answer is ${x}${u[1]}."), "wrong-reason") for b, x in bad]
+    return [((f"{b[0]} Зөв нь ${x}${u[0]}.", f"{b[1]} The answer is ${x}${u[1]}."), "wrong-reason", *say) for b, x, *say in bad]
 
 
 def right(why, x, u=("", "")):
@@ -887,7 +892,7 @@ def _(a, k):
     v, w = Q(a * k, 100), Q(a * k, 10)
     g = ("$1$ м нь $10$ см биш, $100$ см.", "$1$ m is $100$ cm, not $10$ cm.")
     return P(f"$1:{k}$ масштабтай план дээр гудамжны урт ${a}$ см. Билгүүн «${a} \\cdot {k} = {num(a*k)}$ см, өөрөөр хэлбэл ${num(w)}$ м» гэж бодов. Алдааг засаарай.", f"On a plan with scale $1:{k}$ a lane is ${a}$ cm long. Bilguun wrote “${a} \\cdot {k} = {num(a*k)}$ cm, that is, ${num(w)}$ m”. Correct the mistake.",
-             right(g, num(v), M_), fix([(("Үржүүлэх биш, хуваах ёстой байсан.", "He should have divided, not multiplied."), num(Q(k, a))), (("Масштабыг квадрат зэрэгт дэвшүүлэх ёстой.", "The scale should have been squared."), num(a * v)), (g, num(w / 100))], M_),
+             right(g, num(v), M_), fix([(("Үржүүлэх биш, хуваах ёстой байсан.", "He should have divided, not multiplied."), num(Q(k, a))), (("Масштабыг квадрат зэрэгт дэвшүүлэх ёстой.", "The scale should have been squared."), num(a * v)), (g, num(w / 100), (f"Шалтгаан нь зөв, харин хуваахдаа алджээ: ${num(a*k)} \\div 100 = {num(v)}$.", f"The reason is right but the division is wrong: ${num(a*k)} \\div 100 = {num(v)}$."))], M_),
              (f"${a} \\cdot {k} = {num(a*k)}$ см нь зөв. ${num(a*k)} \\div 100 = {num(v)}$ м.", f"${a} \\cdot {k} = {num(a*k)}$ cm is right. ${num(a*k)} \\div 100 = {num(v)}$ m."),
              ("Үржвэр зөв үү? Нэгж шилжүүлсэн нь зөв үү?", "Is the product right? Is the change of units right?"), [f"Eq(Rational({a}*{k}, 100), Rational('{v}'))", f"Ne(Rational({a}*{k}, 100), {w})"])
 
@@ -910,7 +915,7 @@ def _(a, b, c):
     g = ("Босоо өнцгүүд тэнцүү.", "Vertical angles are equal.")
     L, R_ = tx(a), tx(b, c)
     return P(f"Энэ зургаар Тэмүүлэн ${L} + {R_} = 180$ гэж бичээд $x = {num(w)}$ гэж олов. Алдааг засаж, $x$-ийг олоорой.", f"From this figure Temuulen wrote ${L} + {R_} = 180$ and found $x = {num(w)}$. Correct the mistake and find $x$.",
-             (f"{g[0]} $x = {num(x)}$.", f"{g[1]} $x = {num(x)}$."), [((f"Нийлбэр нь $90^\\circ$ байх ёстой. $x = {num(Q(90-c, a+b)) if c < 90 else num(x/2)}$.", f"The sum should be $90^\\circ$. $x = {num(Q(90-c, a+b)) if c < 90 else num(x/2)}$."), "complement-supplement"), ((f"Нийлбэр нь $360^\\circ$ байх ёстой. $x = {num(Q(360-c, a+b))}$.", f"The sum should be $360^\\circ$. $x = {num(Q(360-c, a+b))}$."), "sum-not-equal"),
+             (f"{g[0]} $x = {num(x)}$.", f"{g[1]} $x = {num(x)}$."), [((f"Нийлбэр нь $90^\\circ$ байх ёстой. $x = {num(Q(90-c, a+b))}$.", f"The sum should be $90^\\circ$. $x = {num(Q(90-c, a+b))}$."), "complement-supplement"), ((f"Нийлбэр нь $360^\\circ$ байх ёстой. $x = {num(Q(360-c, a+b))}$.", f"The sum should be $360^\\circ$. $x = {num(Q(360-c, a+b))}$."), "sum-not-equal", EQUATE),
                                                               ((f"{g[0]} $x = {num(Q(c, a+b))}$.", f"{g[1]} $x = {num(Q(c, a+b))}$."), "arithmetic", ("$x$-тэй гишүүнийг нөгөө талд гаргахдаа тэмдгийг нь өөрчилнө.", "The term with $x$ changes sign when it moves to the other side."))],
              (f"Эдгээр нь босоо өнцөг: ${L} = {R_}$, ${tx(a-b)} = {c}$, $x = {num(x)}$. Хоёр өнцөг хоёул ${num(v)}^\\circ$.", f"These are vertical angles: ${L} = {R_}$, ${tx(a-b)} = {c}$, $x = {num(x)}$. Both angles are ${num(v)}^\\circ$."),
              ("Энэ хоёр өнцөг хажуу хажуугаараа байна уу, эсрэг талд байна уу?", "Are the two angles side by side or opposite each other?"), [f"Eq({a}*{x}, {b}*{x} + {c})", f"Eq({a}*Rational('{w}') + {b}*Rational('{w}') + {c}, 180)", f"Ne({x}, Rational('{w}'))"],
@@ -1007,7 +1012,7 @@ def _(p):
     l = ", ".join(f"$({a},\\ {b},\\ {c})$" for a, b, c in good)
     chk = "Eq(%s, %d)" % (" + ".join(f"Piecewise((1, {a + b} > {c}), (0, True))" for a, b, c in allt), v)
     return P(f"Талуудын урт нь сантиметрээр бүхэл тоо, периметр нь ${p}$ см байх хэдэн өөр гурвалжин бий вэ?", f"How many different triangles have a perimeter of ${p}$ cm and sides that are whole numbers of centimetres?",
-             n(v), [(n(len(allt)), "wrong-sides", ("Нийлбэр нь тохирох гурван тоо бүр гурвалжин үүсгэхгүй.", "Not every three numbers with the right sum make a triangle.")), (n(v - 1), "part-missed"), (n(v + 1), "equality-allowed"), (n(v + 2), "equality-allowed")],
+             n(v), [(n(len(allt)), "wrong-sides", ("Нийлбэр нь тохирох гурван тоо бүр гурвалжин үүсгэхгүй.", "Not every three numbers with the right sum make a triangle.")), (n(v - 1), "part-missed", CASE), (n(v + 1), "equality-allowed"), (n(v + 2), "equality-allowed")],
              (f"Хамгийн урт тал периметрийн хагасаас бага байна. Боломжит талууд: {l}. Нийт ${v}$.", f"The longest side is less than half the perimeter. The possible sides are {l}. That makes ${v}$."),
              ("Хамгийн урт тал хамгийн ихдээ хэд байж болох вэ?", "How long can the longest side be?"), [chk])
 

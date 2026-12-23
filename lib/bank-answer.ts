@@ -180,6 +180,24 @@ export function checkNumericAnswer(input: string, correct: string): NumericVerdi
   return numbersEqual(got, expected) ? "correct" : "incorrect";
 }
 
+// The same characters whether typed "45/100" or authored "\frac{45}{100}".
+const spelling = (s: string) => stripMathWrapping(s).replace(/^([+-]?)\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}$/, "$1$2/$3").replace(/−/g, "-");
+
+/** The authored wrong option this answer copies exactly, when it has the right value: 45/100 where lowest terms were asked. */
+function sameValueSlip(input: string, v: { options: string[]; correctIndex: number }): number | null {
+  const typed = spelling(input);
+  const right = v.options[v.correctIndex] ?? "";
+  if (typed === spelling(right)) return null;
+  const i = v.options.findIndex((o, k) => k !== v.correctIndex && spelling(o) === typed && checkNumericAnswer(o, right) === "correct");
+  return i < 0 ? null : i;
+}
+
+/** checkNumericAnswer against a whole variant, so an unfinished form it lists as wrong is not accepted. */
+export function checkVariantNumber(input: string, v: { options: string[]; correctIndex: number }): NumericVerdict {
+  const verdict = checkNumericAnswer(input, v.options[v.correctIndex] ?? "");
+  return verdict === "correct" && sameValueSlip(input, v) !== null ? "incorrect" : verdict;
+}
+
 /**
  * Could THIS variant be typed? Two conditions, and the second is the subtle
  * one: the correct answer must be a bare number, AND so must every
@@ -281,6 +299,8 @@ export function seededOptionOrder(
  * answer get the same diagnosis (whyWrong) as picking that option would.
  */
 export function matchTypedOption(input: string, options: string[]): number | null {
+  const exact = options.findIndex((o) => spelling(o) === spelling(input));
+  if (exact >= 0) return exact;
   for (let i = 0; i < options.length; i++) {
     if (checkNumericAnswer(input, options[i]) === "correct") return i;
   }

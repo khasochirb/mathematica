@@ -211,7 +211,7 @@ def _(c, r, k, t):
     x = int(n * t) - k
     full = k // c
     rects = [(0, r - full, c, r, "accent")] * (full > 0) + [(0, r - full - 1, k % c, r - full, "accent")] * (k % c > 0)
-    return P(f"Дүрсийн ${rat(t)}$ хэсэг нь будсан байхын тулд дахин хэдэн нүд будах вэ?", f"How many more squares must be shaded so that ${rat(t)}$ of the figure is shaded?", f"${x}$",
+    return P(f"Дүрсийн ${rat(t)}$ хэсэг нь будсан байхын тулд нэмж хэдэн нүд будах вэ?", f"How many more squares must be shaded so that ${rat(t)}$ of the figure is shaded?", f"${x}$",
              [(f"${x + k}$", "missed-step", ("Энэ нь будсан байх ёстой нийт нүдний тоо. Аль хэдийн будсаныг хасна.", "That is how many should be shaded in all. Take away those already shaded.")), (f"${n - k}$", "other-part", ("Энэ нь одоо будаагүй бүх нүдний тоо.", "That is all the squares not shaded now.")), (f"${abs(t.p - k) if abs(t.p - k) not in (0, x) else x + 1}$", "arith"), (f"${x + 2}$", "arith")],
              (f"${n}$ нүдний ${rat(t)}$ хэсэг нь ${x+k}$ нүд. ${k}$ нь будсан тул ${x+k} - {k} = {x}$.", f"${rat(t)}$ of ${n}$ squares is ${x+k}$ squares. ${k}$ are shaded already, so ${x+k} - {k} = {x}$."),
              ("Нийт хэдэн нүд будсан байх ёстой вэ?", "How many squares should be shaded in all?"), [f"Eq(Rational({k} + {x}, {n}), {S(t)})"], fig=cells(c, r, rects))
@@ -261,7 +261,7 @@ def _(*fs):
     return P(f"{o(*fs)} бутархайнуудаас $\\frac{{1}}{{2}}$-ээс ихийг нь бүгдийг бичээрэй.", f"Write all the fractions among {o(*fs)} that are greater than $\\frac{{1}}{{2}}$.", o(*hi),
              [(o(*lo), "wrong-choice", ("Эдгээрийн хүртвэр хуваарийнхаа хагасаас бага.", "Their tops are less than half of their bottoms.")), (o(hi[0]), "missed-one"), (o(hi[0], lo[0]), "wrong-choice", (f"${F(*lo[0])}$ нь хагасаас бага.", f"${F(*lo[0])}$ is less than a half."))],
              (f"Хүртвэр нь хуваарийн хагасаас их байх ёстой: " + ", ".join(f"${2*a} > {b}$" for a, b in hi) + ".", f"The top must be more than half of the bottom: " + ", ".join(f"${2*a} > {b}$" for a, b in hi) + "."),
-             ("Хүртвэрийг хоёр дахин үржүүлээд хуваарьтай нь жишээрэй.", "Double the top and compare it with the bottom."), [f"Rational{f} > Rational(1,2)" for f in hi] + [f"Rational{f} < Rational(1,2)" for f in lo])
+             ("Хүртвэрийг $2$-оор үржүүлээд хуваарьтай нь жишээрэй.", "Double the top and compare it with the bottom."), [f"Rational{f} > Rational(1,2)" for f in hi] + [f"Rational{f} < Rational(1,2)" for f in lo])
 
 
 @B.kind("explain", 2, [(Q(5, 6), Q(8, 9), Q(7, 8)), (Q(11, 12), Q(6, 7), Q(9, 10)), (Q(7, 8), Q(12, 13), Q(14, 15))])
@@ -314,7 +314,7 @@ def _(a, b):
     return P(f"${rat(a)}$, ${rat(b)}$ хоёр бутархайн хамгийн бага ерөнхий хуваарийг бичээрэй.", f"Write the least common denominator of ${rat(a)}$ and ${rat(b)}$.", f"${n}$",
              [(f"${a.q*b.q}$", "not-least"), (f"${2*n}$", "not-least"), (f"${a.q+b.q}$", "not-common"), (f"${max(a.q, b.q)}$", "not-common")],
              (f"${n} \\div {a.q} = {n//a.q}$, ${n} \\div {b.q} = {n//b.q}$. Хоёуланд нь хуваагдах үүнээс бага тоо байхгүй.", f"${n} \\div {a.q} = {n//a.q}$ and ${n} \\div {b.q} = {n//b.q}$. No smaller number is divisible by both."),
-             ("Том хуваарийн үржвэрүүдийг дараалан шалгаарай.", "Try the multiples of the larger denominator in turn."), [f"Eq(ilcm({a.q}, {b.q}), {n})"])
+             ("Том хуваарьт хуваагддаг тоонуудыг багаас нь эхлэн шалгаарай.", "Try the multiples of the larger denominator in turn."), [f"Eq(ilcm({a.q}, {b.q}), {n})"])
 
 
 @C.kind("stripped-drill", 1, [(Q(5, 6), Q(3, 4), 12), (Q(2, 3), Q(4, 5), 15), (Q(3, 8), Q(1, 6), 24)])
@@ -360,8 +360,10 @@ OPS = {"+": ("нэмэх", "addition"), "-": ("хасах", "subtraction"), "*":
                                ("Талбайн $\\frac{3}{5}$ хэсэгт төмс тарьжээ. Төмстэй хэсгийн $\\frac{1}{4}$-ийг нь хураажээ. Нийт талбайн хэдий хэсгийг хураасан бэ?", "Potatoes grow on $\\frac{3}{5}$ of a field. $\\frac{1}{4}$ of the potato part has been dug. What fraction of the whole field is that?", "*", "Eq(Rational(3,5)*Rational(1,4), Rational(3,20))", ("Бутархайн хэсгийг олохдоо үржүүлнэ: $\\frac{3}{5} \\cdot \\frac{1}{4}$.", "A part of a part is a multiplication: $\\frac{3}{5} \\cdot \\frac{1}{4}$.")),
                                ("Лонхонд $\\frac{7}{8}$ л сүү байв. Дорж $\\frac{1}{3}$ л-ийг нь уусан. Хэдэн литр үлдсэн бэ?", "A bottle held $\\frac{7}{8}$ L of milk. Dorj drank $\\frac{1}{3}$ L. How many litres are left?", "-", "Eq(Rational(7,8) - Rational(1,3), Rational(13,24))", ("Байснаас уусныг хасна: $\\frac{7}{8} - \\frac{1}{3}$.", "Take away what was drunk: $\\frac{7}{8} - \\frac{1}{3}$."))])
 def _(mn, en, op, ck, why):
+    own = {("*", "-"): ("Хасах биш: төмстэй хэсгийн $\\frac{1}{4}$-ийг олно.", "It is not a subtraction: find $\\frac{1}{4}$ of the potato part."),
+           ("-", "*"): ("$\\frac{1}{3}$ нь сүүний хэсэг биш, уусан сүүний литр.", "$\\frac{1}{3}$ is not a part of the milk. It is the number of litres drunk.")}
     return P(f"{mn} Ямар үйлдлээр бодох вэ? Зөвхөн үйлдлийн нэрийг бичээрэй.", f"{en} Which operation solves this? Write only its name.", OPS[op],
-             [(OPS[o], "wrong-operation", ("Хариу өгөгдсөн тооноос их гарах уу, бага гарах уу гэдгийг бодоорой.", "Think whether the answer should be more or less than the given number.")) for o in "/*-+" if o != op],
+             [(OPS[o], "wrong-operation", own.get((op, o), ("Хариу өгөгдсөн тооноос их гарах уу, бага гарах уу гэдгийг бодоорой.", "Think whether the answer should be more or less than the given number."))) for o in "/*-+" if o != op],
              why, ("Бодлогод юуг олохыг өөрийн үгээр хэлээд үзээрэй.", "Say in your own words what has to be found."), [ck])
 
 
@@ -450,7 +452,7 @@ def _(a, c, b, d):
     x = c + d
     r = lambda v: f"${rat(v)}$"
     t = table(["$+$", r(b), "$\\square$"], [[r(a), r(a + b), r(a + d)], [r(c), r(c + b), "$x$"]])
-    return P(f"Нүд бүрт зүүн талынх нь тоо ба дээд талынх нь тооны нийлбэрийг бичжээ.{t}$x$-ийг олоорой.", f"Each inside cell is the sum of the number at its left end and the number at its top.{t}Find $x$.", M(x),
+    return P(f"Нүд бүрт мөрийнх нь эхний тоо ба баганынх нь хамгийн дээд тооны нийлбэрийг бичжээ.{t}$x$-ийг олоорой.", f"Each inside cell is the sum of the first number in its row and the top number in its column.{t}Find $x$.", M(x),
              [(M(d), "missed-step", ("Энэ нь $\\square$ дахь тоо. Одоо мөрийнх нь тоог нэмээрэй.", "That is the number for $\\square$. Now add the number of its row.")), (M(c + a + d), "arith", ("Нэг тоог илүү нэмжээ.", "One number was added too many times.")), (M(a + b), "wrong-choice", ("Энэ нь хүснэгтэд байгаа өөр нийлбэр.", "That is another sum in the table.")), (M(x + Q(1, 12)), "arith")],
              (f"$\\square = {rat(a+d)} - {rat(a)} = {rat(d)}$. $x = {rat(c)} + {rat(d)} = {rat(x)}$.",) * 2, ("Эхлээд дээд мөрийн хоосон нүдийг олоорой.", "Find the empty cell in the top row first."), [f"Eq({S(x)} - {S(c)}, {S(a+d)} - {S(a)})"])
 
@@ -550,7 +552,7 @@ def _(t, n, b):
     x = t - n * b
     u = lambda v: U(v, "кг", "kg")
     return P(f"Эмээ ${mix(t)}$ кг гурилтай байв. Нэг талханд ${rat(b)}$ кг гурил ордог. ${n}$ талх барьсны дараа хэдэн кг гурил үлдэх вэ?", f"Grandmother has ${mix(t)}$ kg of flour. One loaf takes ${rat(b)}$ kg. How much flour is left after she bakes ${n}$ loaves?", u(x),
-             [(u(n * b), "missed-step", ("Энэ нь хэрэглэсэн гурил.", "That is the flour used.")), (u(t - b), "missed-one", ("Зөвхөн нэг талхных нь гурилыг хасжээ.", "Only the flour for one loaf was taken away.")), (u(x + b), "one-step-off"), (u(t + n * b), "wrong-operation")],
+             [(u(n * b), "missed-step", ("Энэ нь хэрэглэсэн гурил.", "That is the flour used.")), (u(t - b), "missed-one", ("Зөвхөн нэг талханд орох гурилыг хасжээ.", "Only the flour for one loaf was taken away.")), (u(x + b), "one-step-off"), (u(t + n * b), "wrong-operation")],
              (f"${n} \\cdot {rat(b)} = {mix(n*b)}$, ${mix(t)} - {mix(n*b)} = {mix(x)}$ кг.", f"${n} \\cdot {rat(b)} = {mix(n*b)}$ and ${mix(t)} - {mix(n*b)} = {mix(x)}$ kg."), (f"${n}$ талханд нийт хэдэн кг гурил орох вэ?", f"How much flour do ${n}$ loaves take?"), [f"Eq({S(t)} - {n}*{S(b)}, {S(x)})"])
 
 
@@ -720,7 +722,7 @@ def _(a, p, b, m, c):
     s = d * c if m == "\\cdot" else d / c
     o = b * c if m == "\\cdot" else b / c
     return P(f"Бодоорой: $\\left({rat(a)} {p} {rat(b)}\\right) {m} {rat(c)}$.", f"Work out $\\left({rat(a)} {p} {rat(b)}\\right) {m} {rat(c)}$.", M(s),
-             [(M(a + o if p == "+" else a - o), "order-of-operations", ("Хаалт доторхыг түрүүлж бодно.", "Work out the bracket first.")), (M(d / c if m == "\\cdot" else d * c), "not-flipped" if m == "\\div" else "flip-wrong"), (M(d), "missed-step"), (M(s * 2), "arith")],
+             [(M(a + o if p == "+" else a - o), "order-of-operations", ("Хаалт доторхыг түрүүлж бодно.", "Work out the bracket first.")), (M(d * c), "not-flipped") if m == "\\div" else (M(d / c), "flip-wrong", ("Үржүүлэхэд бутархайг урвуулахгүй.", "Do not flip a fraction when multiplying.")), (M(d), "missed-step"), (M(s * 2), "arith")],
              (f"${rat(a)} {p} {rat(b)} = {rat(d)}$, ${rat(d)} {m} {rat(c)} = {rat(s)}$.",) * 2, ("Хаалт доторхыг эхлээд бодоорой.", "Start with the bracket."), [f"Eq(({S(a)} {p} {S(b)}){'*' if m[1] == 'c' else '/'}{S(c)}, {S(s)})"])
 
 
@@ -768,15 +770,18 @@ def _(k, c, g, x):
              (f"Буцааж бодно: ${rat(r)} {w[3]} {rat(c)} = {rat(back)}$, ${rat(back)} \\div {rat(k)} = {mix(x)}$.", f"Work backwards: ${rat(r)} {w[3]} {rat(c)} = {rat(back)}$, then ${rat(back)} \\div {rat(k)} = {mix(x)}$."), ("Хамгийн сүүлд хийсэн үйлдлээс эхэлж буцаагаарай.", "Undo the last operation first."), [f"Eq({S(k)}*{S(x)} {w[2]} {S(c)}, {S(r)})"])
 
 
-@H.kind("explain", 3, [("Тоог хуваахад хариу нь тэр тооноос үргэлж бага гардаг", "Dividing a number always gives something smaller than the number", 0, "3 \\div \\frac{1}{2} = 6", "3/Rational(1,2) > 3"),
-                       ("Нэгээс бага хоёр бутархайг үржүүлэхэд хариу хоёулангаас нь үргэлж бага гардаг", "When two fractions less than one are multiplied, the result is always less than both", 1, "\\frac{1}{2} \\cdot \\frac{2}{3} = \\frac{1}{3}", "Rational(1,2)*Rational(2,3) < Min(Rational(1,2), Rational(2,3))"),
-                       ("Хуваарь нь том бутархай үргэлж бага байдаг", "The fraction with the larger denominator is always the smaller one", 0, "\\frac{5}{6} > \\frac{1}{2}", "Rational(5,6) > Rational(1,2)")])
-def _(mn, en, yes, ex, ck):
+@H.kind("explain", 3, [("Тоог хуваахад хариу нь тэр тооноос үргэлж бага гардаг", "Dividing a number always gives something smaller than the number", 0, "3 \\div \\frac{1}{2} = 6", "3/Rational(1,2) > 3",
+                        ("Бүхэл тоогоор төдийгүй бутархайгаар шалгаарай.", "Test it with fractions too, not only with whole numbers.")),
+                       ("Нэгээс бага хоёр эерэг бутархайг үржүүлэхэд хариу хоёулангаас нь үргэлж бага гардаг", "When two positive fractions less than one are multiplied, the result is always less than both", 1, "\\frac{1}{2} \\cdot \\frac{2}{3} = \\frac{1}{3}", "Rational(1,2)*Rational(2,3) < Min(Rational(1,2), Rational(2,3))",
+                        ("$1$-ээс бага эерэг тоогоор үржүүлэхэд тоо багасдаг. Хэд хэдэн жишээгээр шалгаарай.", "Multiplying by a positive number less than $1$ makes a number smaller. Test it with several examples.")),
+                       ("Хуваарь нь том бутархай үргэлж бага байдаг", "The fraction with the larger denominator is always the smaller one", 0, "\\frac{5}{6} > \\frac{1}{2}", "Rational(5,6) > Rational(1,2)",
+                        ("Хүртвэр нь өөр бутархайнуудыг жишээрэй.", "Compare fractions with different tops."))])
+def _(mn, en, yes, ex, ck, tip):
     y, n = ("Тийм", "Yes"), ("Үгүй", "No")
     a, b = (y, n) if yes else (n, y)
     w = (f"Үргэлж үнэн. Бутархайн зөвхөн нэг хэсгийг авч байгаа тул хариу багасна. Жишээ нь ${ex}$.", f"It is always true. Only a part of the fraction is taken, so the result is smaller. For example ${ex}$.") if yes else (f"Нэг эсрэг жишээ хангалттай: ${ex}$.", f"One example against it is enough: ${ex}$.")
     return P(f"Ганаа «{mn}» гэв. Энэ үргэлж үнэн үү? Жишээгээр шалгаад «Тийм» эсвэл «Үгүй» гэж бичээрэй.", f"Ganaa says: “{en}.” Is this always true? Test it with examples and write “Yes” or “No”.", a,
-             [(b, "wrong-reason", ("Бүхэл тоогоор төдийгүй бутархайгаар шалгаарай.", "Test it with fractions too, not only with whole numbers.")), (("Зөвхөн бүхэл тоонд", "Only for whole numbers"), "wrong-reason"), (("Зөвхөн ижил хуваарьтай үед", "Only with equal denominators"), "wrong-reason")],
+             [(b, "wrong-reason", tip), (("Зөвхөн бүхэл тоонд", "Only for whole numbers"), "wrong-reason"), (("Зөвхөн ижил хуваарьтай үед", "Only with equal denominators"), "wrong-reason")],
              w, ("Хэд хэдэн өөр жишээ авч үзээрэй.", "Try several different examples."), [ck])
 
 
@@ -823,7 +828,7 @@ def _(n):
     f = lambda k: f"\\frac{{1}}{{{k} \\cdot {k+1}}}"
     e = f"{f(1)} + {f(2)} + {f(3)} + \\ldots + {f(n)}"
     return P(f"Эхлээд хоёр, гурав, дөрвөн нэмэгдэхүүний нийлбэрийг олж, зүй тогтлыг хараарай. Дараа нь бүх нийлбэрийг бичээрэй: ${e}$.", f"First find the sum of two, three and four terms and look for a pattern. Then write the whole sum: ${e}$.", M(v),
-             [(M(Q(n - 1, n)), "one-step-off"), (M(Q(n + 1, n + 2)), "one-step-off"), (M(Q(n, n * (n + 1))), "tops-and-bottoms"), (M(Q(1, n + 1)), "other-part")],
+             [(M(Q(n - 1, n)), "one-step-off"), (M(Q(n + 1, n + 2)), "one-step-off"), (M(Q(1, n + 1)), "tops-and-bottoms", ("Энэ нь эхний нэмэгдэхүүн $\\frac{1}{2}$-ээс бага тул нийлбэр байж чадахгүй.", "This is less than the first term, $\\frac{1}{2}$, so it cannot be the sum."))],
              (f"$\\frac{{1}}{{2}} + \\frac{{1}}{{6}} = \\frac{{2}}{{3}}$, $\\frac{{2}}{{3}} + \\frac{{1}}{{12}} = \\frac{{3}}{{4}}$, $\\frac{{3}}{{4}} + \\frac{{1}}{{20}} = \\frac{{4}}{{5}}$. ${n}$ нэмэгдэхүүнд ${rat(v)}$ гарна.", f"$\\frac{{1}}{{2}} + \\frac{{1}}{{6}} = \\frac{{2}}{{3}}$, $\\frac{{2}}{{3}} + \\frac{{1}}{{12}} = \\frac{{3}}{{4}}$, $\\frac{{3}}{{4}} + \\frac{{1}}{{20}} = \\frac{{4}}{{5}}$. With ${n}$ terms it is ${rat(v)}$."),
              ("Нийлбэрийн хүртвэр, хуваарь нэмэгдэхүүний тоотой хэрхэн холбогдож байна вэ?", "How do the top and bottom of each sum depend on the number of terms?"), [f"Eq({' + '.join(f'Rational(1,{k*(k+1)})' for k in range(1, n+1))}, {S(v)})"])
 

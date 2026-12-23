@@ -62,6 +62,11 @@ def same(s):
     return (s, s)
 
 
+def joined(a, x):
+    """Why ax with x = 5 is not the digits a and 5 side by side."""
+    return (f"${a}{x}$ гэдэг нь ${a}$ ба ${x}$-{'гийн' if x == 'a' else 'ийн'} үржвэр, цифр залгасан тоо биш.", f"${a}{x}$ means ${a}$ times ${x}$, not digits written side by side.")
+
+
 def lin1(a, x, b=0):
     """ax + b with a > 0."""
     t = (x if a == 1 else f"{a}{x}")
@@ -158,7 +163,7 @@ A = Part("A", 1, ("Зэрэг", "Powers"),
 def _(a, n):
     v = a ** n
     return P(f"${a}^{n}$ зэргийн утгыг олоорой.", f"Find the value of ${a}^{n}$.", m(v),
-             [(m(a * n), "base-times-exponent"), (m(n ** a if n ** a < 9999 else a ** (n + 1)), "base-exponent-swapped"), (m(a ** (n - 1)), "one-factor-off"), (m(a ** (n + 1)), "one-factor-off")],
+             [(m(a * n), "base-times-exponent"), (m(n ** a), "base-exponent-swapped") if n ** a < 9999 else (m(a ** (n + 1)), "one-factor-off"), (m(a ** (n - 1)), "one-factor-off"), (m(a ** (n + 1)), "one-factor-off")],
              same(f"${a}^{n} = {' \\cdot '.join([str(a)] * n)} = {v}$."), (f"{W(a, 'acc')} хэдэн удаа үржүүлэх вэ?", f"How many times is ${a}$ used as a factor?"), [f"Eq({a}**{n}, {v})"])
 
 
@@ -171,14 +176,14 @@ def _(p, q):
     for a, n in ps:
         v *= a ** n
     return P(f"${e}$ үржвэрийг зэрэг ашиглан бичээрэй. Утгыг нь олох хэрэггүй.", f"Write ${e}$ using exponents. Do not work it out.", w(lambda a, n: f"{a}^{n}"),
-             [(w(lambda a, n: f"{n}^{a}"), "base-exponent-swapped"), (w(lambda a, n: f"{a}^{n+1}"), "one-factor-off"), (m(" + ".join(f"{a}^{n}" for a, n in ps)) if q else m(f"{p[0]} \\cdot {p[1]}"), "wrong-operation" if q else "base-times-exponent")],
+             [(w(lambda a, n: f"{n}^{a}" if a < 10 else f"{n}^{{{a}}}"), "base-exponent-swapped"), (w(lambda a, n: f"{a}^{n+1}"), "one-factor-off"), (m(" + ".join(f"{a}^{n}" for a, n in ps)) if q else m(f"{p[0]} \\cdot {p[1]}"), "wrong-operation" if q else "base-times-exponent")],
              ("; ".join(f"${a}$ нь ${n}$ удаа" for a, n in ps) + f" үржигдсэн: {w(lambda a, n: f'{a}^{n}')}.", "; ".join(f"${a}$ is used ${n}$ times" for a, n in ps) + f": {w(lambda a, n: f'{a}^{n}')}."),
              ("Ижил үржигдэхүүн бүрийг тоолоорой.", "Count how many times each factor appears."), [f"Eq({e.replace(' \\cdot ', '*')}, {'*'.join(f'{a}**{n}' for a, n in ps)})", f"Eq({v}, {'*'.join(f'{a}**{n}' for a, n in ps)})"])
 
 
 @A.kind("reverse", 2, [("\\square^3 = 64", 4, "4**3", 64, 3), ("2^{\\square} = 32", 5, "2**5", 32, 2), ("\\square^2 = 121", 11, "11**2", 121, 2)])
 def _(t, v, ck, r, k):
-    return P(f"${t}$. Хоосон нүдэнд ямар тоо байх вэ?", f"${t}$. What number goes in the box?", m(v),
+    return P(f"${t}$. Хоосон нүдэнд ямар натурал тоо байх вэ?", f"${t}$. What natural number goes in the box?", m(v),
              [(m(r // k if r % k == 0 else (r - 1) // k), "base-times-exponent"), (m(v + 1), "one-factor-off"), (m(v - 1), "one-factor-off"), (m(r - k), "wrong-operation")],
              same(f"${t.replace('\\square', '{%d}' % v if '^{' in t else str(v))}$."), ("Жижиг тоонуудаас эхэлж туршиж үзээрэй.", "Try small numbers first."), [f"Eq({ck}, {r})"])
 
@@ -200,11 +205,11 @@ def _(a, n, b, k):
     why = {"=": ("Суурь ба илтгэгчийг солиход утга ихэвчлэн өөрчлөгдөнө. Хоёуланг нь бодоорой.", "Swapping base and exponent usually changes the value. Work out both.")}
     return P(f"$<$, $>$, $=$ тэмдгийн аль нь тохирох вэ? ${a}^{n}\\ \\square\\ {b}^{k}$", f"Which of $<$, $>$, $=$ goes in the box? ${a}^{n}\\ \\square\\ {b}^{k}$", m(s),
              [(m(t), w[t], why.get(t, ("Хоёр зэргийн утгыг олж жишээрэй.", "Find the value of both powers and compare."))) for t in "<>=" if t != s] + [(("жишиж болохгүй", "they cannot be compared"), "arith", ("Утгыг нь олбол жишиж болно.", "Once worked out, they can be compared."))],
-             (f"${a}^{n} = {u}$, ${b}^{k} = {v}$ тул ${u} {s} {v}$.", f"${a}^{n} = {u}$ and ${b}^{k} = {v}$, so ${u} {s} {v}$."), ("Зэрэг бүрийг үржвэр болгож бичээрэй.", "Write each power as a product."), [f"{'Eq(' + str(a) + '**' + str(n) + ', ' + str(b) + '**' + str(k) + ')' if s == '=' else f'{a}**{n} {s} {b}**{k}'}"])
+             (f"${a}^{n} = {u}$, ${b}^{k} = {v}$ тул " + ("хоёр зэрэг тэнцүү." if u == v else f"${u} {s} {v}$."), f"${a}^{n} = {u}$ and ${b}^{k} = {v}$, so " + ("the two powers are equal." if u == v else f"${u} {s} {v}$.")), ("Зэрэг бүрийг үржвэр болгож бичээрэй.", "Write each power as a product."), [f"{'Eq(' + str(a) + '**' + str(n) + ', ' + str(b) + '**' + str(k) + ')' if s == '=' else f'{a}**{n} {s} {b}**{k}'}"])
 
 
-STO = [("Цаасыг хагаслан нугална. Нугалах бүрд давхарга нь $2$ дахин олширно.", "A sheet of paper is folded in half again and again. Each fold makes $2$ times as many layers.", ("Нугалсан тоо", "Folds"), ("Давхарга", "Layers"), ("Хэд нугалсны дараа", "After how many folds are there"), "давхарга болох вэ?", "layers?", 2, 6),
-       ("Туузыг хэсэг бүрийг нь $3$ тэнцүү хэсэгт хувааж хайчилна. Үүнийг дахин давтана.", "A ribbon is cut so that every piece becomes $3$ equal pieces. Then this is repeated.", ("Алхам", "Step"), ("Хэсэг", "Pieces"), ("Хэд дэх алхмын дараа", "After which step are there"), "хэсэг болох вэ?", "pieces?", 3, 5),
+STO = [("Цаасыг хагаслан нугална. Нугалах бүрд давхарга нь $2$ дахин олширно.", "A sheet of paper is folded in half again and again. Each fold makes $2$ times as many layers.", ("Нугалсан удаа", "Folds"), ("Давхарга", "Layers"), ("Хэд нугалсны дараа", "After how many folds are there"), "давхарга болох вэ?", "layers?", 2, 6),
+       ("Туузыг $3$ тэнцүү хэсэгт хайчилна. Дараа нь хэсэг бүрийг дахин $3$ тэнцүү хэсэгт хайчилна. Ингэж үргэлжлүүлнэ.", "A ribbon is cut into $3$ equal pieces. Then every piece is cut into $3$ equal pieces again, and so on.", ("Алхам", "Step"), ("Хэсэг", "Pieces"), ("Хэд дэх алхмын дараа", "After which step are there"), "хэсэг болох вэ?", "pieces?", 3, 5),
        ("Нэг хүн мэдээг $4$ хүнд дамжуулна. Хүлээн авсан хүн бүр дараагийн цагт өөр $4$ хүнд дамжуулна.", "One person passes a message to $4$ people. In the next hour each of them passes it to $4$ new people, and so on.", ("Цаг", "Hour"), ("Шинээр мэдсэн хүн", "New people told"), ("Хэд дэх цагт шинээр мэдсэн хүн", "In which hour is the number of new people told"), "болох вэ?", "?", 4, 5)]
 
 
@@ -315,7 +320,7 @@ C = Part("C", 1, ("Дасгал: илэрхийллийг унших", "Drill: r
 def _(e, g, bad):
     f = lambda s: s.replace("^", "**").replace("\\cdot", "*").replace("\\div", "/")
     v = {"12 \\div 3": 22, "9 - 4": 18, "2^3": 53}[g]
-    return P(f"${e}$ илэрхийллийг бодоход хамгийн түрүүнд хийх үйлдлийг бичээрэй.", f"Write the operation that is done first in ${e}$.", m(g), [(m(b), "left-to-right") for b in bad],
+    return P(f"${e}$ илэрхийллийг бодоход хамгийн түрүүнд хийх үйлдлийг тоотой нь бичээрэй. Жишээ нь $2 + 5$.", f"Write the operation that is done first in ${e}$, with its numbers. For example, $2 + 5$.", m(g), [(m(b), "left-to-right") for b in bad],
              (f"Дараалал: хаалт, зэрэг, үржүүлэх ба хуваах, нэмэх ба хасах. Эхлээд ${g}$.", f"The order is brackets, powers, multiply and divide, add and subtract. So ${g}$ comes first."), ("Хаалт, зэрэг байна уу?", "Is there a bracket or a power?"), [f"Eq({f(e)}, {v})", f"Eq({f(e.replace(g, str(int(eval(f(g))))))}, {v})"])
 
 
@@ -336,10 +341,10 @@ def _(a, x, b, v):
 
 
 @C.kind("stripped-drill", 2, [("x - 8 = 15", ("$8$-ыг нэмнэ", "add $8$"), [(("$8$-ыг хасна", "subtract $8$"), "same-operation"), (("$15$-ыг хасна", "subtract $15$"), "wrong-part"), (("$8$-аар үржүүлнэ", "multiply by $8$"), "wrong-operation")], "Eq(15 + 8 - 8, 15)"),
-                              ("7x = 63", ("$7$-д хуваана", "divide by $7$"), [(("$7$-г хасна", "subtract $7$"), "wrong-operation"), (("$7$-гоор үржүүлнэ", "multiply by $7$"), "same-operation"), (("$63$-д хуваана", "divide by $63$"), "wrong-part")], "Eq(7*(63/7), 63)"),
+                              ("7x = 63", ("$7$-д хуваана", "divide by $7$"), [(("$7$-г хасна", "subtract $7$"), "wrong-operation"), (("$7$-гоор үржүүлнэ", "multiply by $7$"), "same-operation"), (("$63$-т хуваана", "divide by $63$"), "wrong-part")], "Eq(7*(63/7), 63)"),
                               ("\\frac{x}{4} = 9", ("$4$-өөр үржүүлнэ", "multiply by $4$"), [(("$4$-т хуваана", "divide by $4$"), "same-operation"), (("$4$-ийг нэмнэ", "add $4$"), "wrong-operation"), (("$9$-д хуваана", "divide by $9$"), "wrong-part")], "Eq(9*4/4, 9)")])
 def _(e, g, bad, ck):
-    return P(f"${e}$ тэгшитгэлээс $x$-ийг олохын тулд хоёр талд ямар үйлдэл хийх вэ? Бодох хэрэггүй.", f"What do you do to both sides of ${e}$ to find $x$? Do not solve it.", g, bad,
+    return P(f"${e}$ тэгшитгэлээс $x$-ийг олохын тулд хоёр талд ямар үйлдэл хийх вэ? «$5$-ыг хасна» гэдэг шиг хариулаарай. Бодох хэрэггүй.", f"What do you do to both sides of ${e}$ to find $x$? Answer in the form “subtract $5$”. Do not solve it.", g, bad,
              (f"$x$ дээр хийсэн үйлдлийг урвуугаар нь буцаана: {g[0]}.", f"Undo what was done to $x$: {g[1]}."), ("$x$ дээр ямар үйлдэл хийсэн байна вэ?", "What was done to $x$?"), [ck])
 
 
@@ -391,9 +396,9 @@ def _(L, x, k):
 @D.kind("modelling", 2, [(0,), (1,), (2,)])
 def _(i):
     q, g, bad, why, ck = [
-        (("Нэг үзэг $800$ төгрөг, нэг цүнх $45\\,000$ төгрөг. $p$ үзэг, нэг цүнх авахад нийт хэдэн төгрөг болох вэ?", "A pen costs $800$ tugriks and a school bag costs $45\\,000$ tugriks. What do $p$ pens and one bag cost altogether, in tugriks?"), "800p + 45\\,000", [("45\\,800p", "unlike-combined"), ("800 + p + 45\\,000", "wrong-operation"), ("800p", "term-missed")], ("Үзэгнүүд $800p$ төгрөг, дээр нь цүнх нэмнэ.", "The pens cost $800p$ tugriks, and the bag is added."), "Eq(800*2 + 45000, 46600)"),
-        (("Хүүхдийн тасалбар $c$ төгрөг, том хүнийх $9000$ төгрөг. $3$ хүүхэд, $2$ том хүний тасалбар нийт хэдэн төгрөг вэ?", "A child's ticket costs $c$ tugriks and an adult's costs $9000$ tugriks. What do tickets for $3$ children and $2$ adults cost altogether, in tugriks?"), "3c + 18\\,000", [("3c + 9000", "term-missed", ("Том хүн хоёр байгаа.", "There are two adults.")), ("5c + 9000", "unlike-combined"), ("2c + 27\\,000", "wrong-part", ("Хүүхэд, том хүний тоог сольжээ.", "The numbers of children and adults are swapped."))], ("Хүүхдүүд $3c$, том хүмүүс $2 \\cdot 9000 = 18\\,000$ төгрөг.", "The children pay $3c$ and the adults $2 \\cdot 9000 = 18\\,000$ tugriks."), "Eq(3*5000 + 2*9000, 33000)"),
-        (("Талх $2500$ төгрөг. Уянга $20\\,000$ төгрөгтэй дэлгүүр ороод $b$ талх авав. Түүнд хэдэн төгрөг үлдэх вэ?", "A loaf of bread costs $2500$ tugriks. Uyanga goes to the shop with $20\\,000$ tugriks and buys $b$ loaves. How many tugriks does she have left?"), "20\\,000 - 2500b", [("2500b - 20\\,000", "order-reversed"), ("17\\,500b", "unlike-combined"), ("20\\,000 - 2500 - b", "wrong-operation")], ("Талханд $2500b$ төгрөг зарцуулна.", "The bread costs $2500b$ tugriks."), "Eq(20000 - 2500*4, 10000)")][i]
+        (("Нэг үзэг $800$ төгрөг, нэг цүнх $45\\,000$ төгрөг. $p$ үзэг, нэг цүнх авахад нийт хэдэн төгрөг болох вэ?", "A pen costs $800$ tugriks and a school bag costs $45\\,000$ tugriks. What do $p$ pens and one bag cost altogether, in tugriks?"), "800p + 45\\,000", [("45\\,800p", "unlike-combined"), ("800 + p + 45\\,000", "wrong-operation"), ("800p", "term-missed")], ("Үзэгнүүд $800p$ төгрөг, дээр нь цүнх нэмнэ: $800p + 45\\,000$.", "The pens cost $800p$ tugriks, and the bag is added: $800p + 45\\,000$."), "Eq(800*2 + 45000, 46600)"),
+        (("Хүүхдийн тасалбар $c$ төгрөг, том хүнийх $9000$ төгрөг. $3$ хүүхэд, $2$ том хүний тасалбар нийт хэдэн төгрөг вэ?", "A child's ticket costs $c$ tugriks and an adult's costs $9000$ tugriks. What do tickets for $3$ children and $2$ adults cost altogether, in tugriks?"), "3c + 18\\,000", [("3c + 9000", "term-missed", ("Том хүн хоёр байгаа.", "There are two adults.")), ("5c + 9000", "unlike-combined"), ("2c + 27\\,000", "wrong-part", ("Хүүхэд, том хүний тоог сольжээ.", "The numbers of children and adults are swapped."))], ("Хүүхдүүд $3c$, том хүмүүс $2 \\cdot 9000 = 18\\,000$ төгрөг. Нийт $3c + 18\\,000$.", "The children pay $3c$ and the adults $2 \\cdot 9000 = 18\\,000$ tugriks. Together $3c + 18\\,000$."), "Eq(3*5000 + 2*9000, 33000)"),
+        (("Талх $2500$ төгрөг. Уянга $20\\,000$ төгрөгтэй дэлгүүр ороод $b$ талх авав. Түүнд хэдэн төгрөг үлдэх вэ?", "A loaf of bread costs $2500$ tugriks. Uyanga goes to the shop with $20\\,000$ tugriks and buys $b$ loaves. How many tugriks does she have left?"), "20\\,000 - 2500b", [("2500b - 20\\,000", "order-reversed"), ("17\\,500b", "unlike-combined"), ("20\\,000 - 2500 - b", "wrong-operation")], ("Талханд $2500b$ төгрөг зарцуулна. Үлдэх нь $20\\,000 - 2500b$.", "The bread costs $2500b$ tugriks. What is left is $20\\,000 - 2500b$."), "Eq(20000 - 2500*4, 10000)")][i]
     return P(f"{q[0]} Илэрхийллээр бичээрэй.", f"{q[1]} Write an expression.", m(g), [(m(b[0]), *b[1:]) for b in bad], why, ("Эхлээд олон ширхэг авсан зүйлийн үнийг бичээрэй.", "First write the cost of the things bought several times."), [ck])
 
 
@@ -443,7 +448,7 @@ def _(a, b, x, v):
     e, r = lin1(a, x, b), a * v + b
     s = "+" if b > 0 else "-"
     return P(f"${x} = {v}$ үед ${e}$ илэрхийллийн утгыг олоорой.", f"Find the value of ${e}$ when ${x} = {v}$.", m(r),
-             [(m(int(f"{a}{v}") + b), "digits-joined"), (m(a + v + b if a + v + b > 0 else a * v), "wrong-operation" if a + v + b > 0 else "term-missed"), (m(abs(a * (v + b))), "left-to-right"), (m(a * v), "term-missed")],
+             [(m(int(f"{a}{v}") + b), "digits-joined", joined(a, x)), (m(a + v + b if a + v + b > 0 else a * v), "wrong-operation" if a + v + b > 0 else "term-missed"), (m(abs(a * (v + b))), "left-to-right"), (m(a * v), "term-missed")],
              same(f"${a} \\cdot {v} {s} {abs(b)} = {a*v} {s} {abs(b)} = {r}$."), (f"Эхлээд ${a} \\cdot {v}$ үржвэрийг олоорой.", f"Find ${a} \\cdot {v}$ first."), [f"Eq({a}*{v} + ({b}), {r})"])
 
 
@@ -457,8 +462,9 @@ def _(e, x, v, r, w, st, ck):
 
 @E.kind("multi-step", 2, [("3m - 2n", "m", "n", 8, 5, 14, "3 \\cdot 8 - 2 \\cdot 5 = 24 - 10", [1, 24, 17]), ("4(p - q)", "p", "q", 9, 6, 12, "4 \\cdot (9 - 6) = 4 \\cdot 3", [30, 36, 60]), ("\\frac{a + b}{2}", "a", "b", 14, 6, 10, "\\frac{14 + 6}{2} = \\frac{20}{2}", [17, 13, 20])])
 def _(e, x, y, u, v, r, st, w):
+    half = ("Зөвхөн $a$-г биш, $a + b$ нийлбэрийг бүхэлд нь $2$-т хуваана.", "The whole sum $a + b$ is divided by $2$, not only $a$.")
     ck = {"m": f"3*{u} - 2*{v}", "p": f"4*({u} - {v})", "a": f"({u} + {v})/2"}[x]
-    return P(f"${x} = {u}$, ${y} = {v}$ үед ${e}$ илэрхийллийн утгыг олоорой.", f"Find the value of ${e}$ when ${x} = {u}$ and ${y} = {v}$.", m(r), [(m(w[0]), "left-to-right"), (m(w[1]), "term-missed"), (m(w[2]), "arith")],
+    return P(f"${x} = {u}$, ${y} = {v}$ үед ${e}$ илэрхийллийн утгыг олоорой.", f"Find the value of ${e}$ when ${x} = {u}$ and ${y} = {v}$.", m(r), [(m(w[0]), "arith" if x == "m" else "left-to-right"), (m(w[1]), "term-missed", half) if x == "a" else (m(w[1]), "term-missed"), (m(w[2]), "arith")],
              same(f"${st} = {r}$."), ("Үсэг бүрийг өөрийнх нь тоогоор орлуулаарай.", "Replace each letter with its own number."), [f"Eq({ck}, {r})"])
 
 
@@ -489,10 +495,10 @@ def _(a, b, c):
 @E.kind("compare", 3, [("x^2", "4x", 5, "x**2", "4*x"), ("2^x", "20", 5, "2**x", "20"), ("3x", "x + 10", 6, "3*x", "x + 10")])
 def _(e, f, v, a, b):
     ev = lambda s, x: eval(s, {"x": x})
-    vals = lambda k: f"${ev(a, k)} {'>' if ev(a, k) > ev(b, k) else '\\le'} {ev(b, k)}$"
+    vals = lambda k: (f"хоёулаа ${ev(a, k)}$", f"both are ${ev(a, k)}$") if ev(a, k) == ev(b, k) else same(f"${ev(a, k)} {'>' if ev(a, k) > ev(b, k) else '<'} {ev(b, k)}$")
     return P(f"$x$-ийн оронд $1, 2, 3, \\ldots$ тоог дарааллаар нь тавив. ${e}$ илэрхийллийн утга " + ("$20$-иос" if f == "20" else f"${f}$ илэрхийллийн утгаас") + " анх удаа их болох $x$-ийг олоорой.", f"Put $1, 2, 3, \\ldots$ in place of $x$, one after another. What is the first $x$ for which ${e}$ is greater than ${f}$?", m(v),
              [(m(v - 1), "off-by-one", ("Энэ утганд хараахан их болоогүй.", "For this value it is not greater yet.")), (m(v + 1), "off-by-one", ("Үүнээс өмнөх утга бас тохирно.", "The value before it already works.")), (m(1), "arith")],
-             (f"$x = {v-1}$ үед {vals(v-1)}, $x = {v}$ үед {vals(v)}.", f"For $x = {v-1}$: {vals(v-1)}. For $x = {v}$: {vals(v)}."), ("Хоёр баганатай хүснэгт хийж тооцоорой.", "Make a small table of both sides."),
+             (f"$x = {v-1}$ үед {vals(v-1)[0]}, $x = {v}$ үед {vals(v)[0]}.", f"For $x = {v-1}$: {vals(v-1)[1]}. For $x = {v}$: {vals(v)[1]}."), ("Хоёр баганатай хүснэгт хийж тооцоорой.", "Make a small table of both sides."),
              [f"{a.replace('x', str(v))} > {b.replace('x', str(v))}"] + [f"{a.replace('x', str(j))} <= {b.replace('x', str(j))}" for j in range(1, v)])
 
 
@@ -503,7 +509,7 @@ def _(f, a, b, h):
     lo, hi = ("A", "B") if u < v else ("B", "A")
     o = lambda s, x: (f"{s}, ${x}$ төгрөгөөр", f"{s}, by ${x}$ tugriks")
     return P(f"Тэшүүрийг $h$ цаг түрээслэхэд $A$ газарт ${a}h + {f}$, $B$ газарт ${b}h$ төгрөг төлнө. ${h}$ цаг тэшвэл аль газар нь хэдэн төгрөгөөр хямд вэ?", f"Renting skates for $h$ hours costs ${a}h + {f}$ tugriks at place $A$ and ${b}h$ tugriks at place $B$. Which is cheaper for ${h}$ hours, and by how much?", o(f"${lo}$", d),
-             [(o(f"${hi}$", d), "order-reversed", ("Үнэ нь багыг нь олно.", "Look for the smaller price.")), (o(f"${lo}$", abs(b - a)), "one-step-only", ("Нэг цагийн үнийг биш, нийт төлбөрийг жишнэ.", "Compare the total cost, not the price of one hour.")), (o(f"${lo}$", d + 500), "arith"), (o(f"${lo}$", d + 1000), "arith")],
+             [(o(f"${hi}$", d), "order-reversed", ("Төлбөр багатайг нь олно.", "Look for the smaller price.")), (o(f"${lo}$", abs(b - a)), "one-step-only", ("Нэг цагийн үнийг биш, нийт төлбөрийг жишнэ.", "Compare the total cost, not the price of one hour.")), (o(f"${lo}$", d + 500), "arith"), (o(f"${lo}$", d + 1000), "arith")],
              (f"$A$: ${a} \\cdot {h} + {f} = {big(u)}$. $B$: ${b} \\cdot {h} = {big(v)}$. Ялгавар ${d}$.", f"$A$: ${a} \\cdot {h} + {f} = {big(u)}$. $B$: ${b} \\cdot {h} = {big(v)}$. The difference is ${d}$."),
              (f"Хоёр илэрхийлэлд $h = {h}$-г орлуулаарай.".replace(f"$h = {h}$-г", f"$h = {h}$ утгыг"), f"Substitute $h = {h}$ into both expressions."), [f"Eq(Abs({a}*{h} + {f} - {b}*{h}), {d})", f"{min(u, v)} < {max(u, v)}"])
 
@@ -573,7 +579,7 @@ def _(k, n, r, d):
     v = k * abs(d)
     return P(f"${k} \\cdot {n} = {k} \\cdot {r} {s} \\square$. Хоосон нүдний тоог олоорой.", f"${k} \\cdot {n} = {k} \\cdot {r} {s} \\square$. Find the number in the box.", m(v),
              [(m(abs(d)), "first-term-only", (f"{W(abs(d), 'acc')} бас {W(k, 'ins')} үржүүлнэ.", f"${abs(d)}$ has to be multiplied by ${k}$ too.")), (m(k), "term-missed" if abs(d) != 1 else "arith"), (m(k + abs(d)), "wrong-operation"), (m(v * 2), "arith"), (m(v + 10), "arith")],
-             same(f"${k} \\cdot {n} = {k} \\cdot ({r} {s} {abs(d)}) = {k} \\cdot {r} {s} {v} = {k*n}$."), (f"${n} = {r} {s} \\square$ гэж бичээд үзээрэй.", f"Start from ${n} = {r} {s} \\square$."), [f"Eq({k}*{n}, {k}*{r} {s} {v})"])
+             same(f"${k} \\cdot {n} = {k} \\cdot ({r} {s} {abs(d)}) = {k} \\cdot {r} {s} {v} = {k*n}$."), (f"${n}$ ба ${r}$ тооны ялгаврыг олоод, {W(k, 'ins')} үржүүлээрэй.", f"Find the difference between ${n}$ and ${r}$ and multiply it by ${k}$."), [f"Eq({k}*{n}, {k}*{r} {s} {v})"])
 
 
 @Fp.kind("figure", 3, [("tri",), ("rect",), ("pent",)])
@@ -702,7 +708,7 @@ def _(ls, bad, v, ck, i):
     t = [table([LN[0][k], LN[1][k]], rs) for k in (0, 1)]
     o = lambda j, r: (f"${j}$-р мөр, ${r}$", f"line ${j}$, ${r}$")
     return P(f"Анхны алдаа хэд дэх мөрөнд гарсан бэ? Мөрийн дугаар ба илэрхийллийн зөв утгыг бичээрэй.{t[0]}", f"Find the first mistake. Give the number of its line and the correct value of the expression.{t[1]}", o(bad + 1, v),
-             [(o(bad + 2, v), "wrong-part", ("Алдаа үүнээс өмнө гарсан.", "The mistake was made before this.")), (o(bad + 1, w), "left-to-right"), (o(bad, v), "wrong-part", ("Энэ мөр зөв.", "This line is correct.")) if bad > 1 else (o(len(ls), v), "wrong-part"), (o(bad + 1, v + 1), "arith")],
+             [(o(bad + 2, v), "wrong-part", ("Алдаа үүнээс өмнө гарсан.", "The mistake was made before this.")), (o(bad + 1, w), "base-times-exponent", ("$72$ бол алдаатай бодолтын хариу. $7^2 = 7 \\cdot 7 = 49$ гэж тооцоод дахин бодоорой.", "$72$ is the answer of the wrong working. Use $7^2 = 7 \\cdot 7 = 49$ and work it out again.")) if i == 0 else (o(bad + 1, w), "left-to-right"), (o(bad, v), "wrong-part", ("Энэ мөр зөв.", "This line is correct.")) if bad > 1 else (o(len(ls), v), "wrong-part", ("Алдаа үүнээс өмнө гарсан.", "The mistake was made before this.")), (o(bad + 1, v + 1), "arith")],
              same(f"${fix}$."), ("Мөр бүрд аль үйлдлийг хийснийг хараарай.", "See which operation was done in each line."), [ck])
 
 
@@ -732,9 +738,9 @@ def _(i):
 def _(a, b, x):
     s = a + b
     o = lambda p, q: m(f"{p},\\ {q}")
-    return P(f"Дөлгөөн ${a}{x} + {b} = {s}{x}$ гэж бичив. ${x} = 2$ үед хоёр талын утгыг олж, энэ нь буруу болохыг харуулаарай. Эхлээд зүүн, дараа нь баруун талын утгыг бичээрэй.", f"Dulguun wrote ${a}{x} + {b} = {s}{x}$. Show that this is wrong: find the values of the left and right sides when ${x} = 2$. Write them in that order.", o(2 * a + b, 2 * s),
-             [(o(2 * s, 2 * s), "unlike-combined"), (o(a * 10 + 2 + b, s * 10 + 2), "digits-joined"), (o(2 + a + b, 2 + s), "wrong-operation"), (o(2 * a + b, 2 * s + 1), "arith")],
-             (f"Зүүн тал ${a} \\cdot 2 + {b} = {2*a+b}$, баруун тал ${s} \\cdot 2 = {2*s}$. ${a}{x}$ ба ${b}$ төсөөтэй биш.", f"Left: ${a} \\cdot 2 + {b} = {2*a+b}$. Right: ${s} \\cdot 2 = {2*s}$. ${a}{x}$ and ${b}$ are not like terms."), (f"Хоёр талд ${x} = 2$ утгыг орлуулаарай.", f"Substitute ${x} = 2$ on both sides."), [f"Eq({a}*2 + {b}, {2*a+b})", f"Eq({s}*2, {2*s})", f"Ne({2*a+b}, {2*s})"])
+    return P(f"Дөлгөөн ${a}{x} + {b}$ илэрхийллийг хялбарчлаад ${s}{x}$ гэж бичив. ${x} = 2$ үед хоёр илэрхийллийн утгыг олж, энэ нь буруу болохыг харуулаарай. Утгуудыг энэ дарааллаар нь бичээрэй.", f"Dulguun simplified ${a}{x} + {b}$ and wrote ${s}{x}$. Show that this is wrong: find the values of the two expressions when ${x} = 2$. Write them in that order.", o(2 * a + b, 2 * s),
+             [(o(2 * s, 2 * s), "unlike-combined"), (o(a * 10 + 2 + b, s * 10 + 2), "digits-joined", joined(a, x)), (o(2 + a + b, 2 + s), "wrong-operation"), (o(2 * a + b, 2 * s + 1), "arith")],
+             (f"${a} \\cdot 2 + {b} = {2*a+b}$, харин ${s} \\cdot 2 = {2*s}$. ${a}{x}$ ба ${b}$ төсөөтэй биш.", f"${a} \\cdot 2 + {b} = {2*a+b}$, but ${s} \\cdot 2 = {2*s}$. ${a}{x}$ and ${b}$ are not like terms."), (f"Хоёуланд нь ${x} = 2$ утгыг орлуулаарай.", f"Substitute ${x} = 2$ into both."), [f"Eq({a}*2 + {b}, {2*a+b})", f"Eq({s}*2, {2*s})", f"Ne({2*a+b}, {2*s})"])
 
 
 # ---------------------------------------------------------------- Challenge

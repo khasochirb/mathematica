@@ -224,22 +224,22 @@ B = Part("B", 1, ("Хоёр алхамт тэгшитгэл", "Two-step equation
          ("Хоёр талд ижил үйлдэл хийнэ. Олсон шийдээ орлуулж шалгана.", "Do the same thing to both sides. Substitute the solution to check."))
 
 
-def eqw(p, q, r):
-    """Wrong solutions of px + q = r."""
-    return [(num(Q(r + q, p)), "wrong-inverse"), (num(-Q(r - q, p)), "sign-lost"), (num(r - q), "forgot-to-divide"), (num(Q(r, p) - q), "divided-one-term"), (num((r - q) * p), "wrong-operation", ("Коэффициентод хуваахын оронд үржүүлжээ.", "Multiplied by the coefficient instead of dividing."))]
+def eqw(p, q, r, v="x"):
+    """Wrong solutions of px + q = r, where the unknown is v."""
+    return [(num(Q(r + q, p)), "wrong-inverse"), (num(-Q(r - q, p)), "sign-lost"), (num(r - q), "forgot-to-divide", (f"${v}$-ийн коэффициентод хуваах үлджээ.", f"It still has to be divided by the coefficient of ${v}$.")), (num(Q(r, p) - q), "divided-one-term"), (num((r - q) * p), "wrong-operation", ("Коэффициентод хуваахын оронд үржүүлжээ.", "Multiplied by the coefficient instead of dividing."))]
 
 
 @B.kind("direct", 1, [(2, 3, 13, "x"), (5, -4, -29, "y"), (3, 10, -8, "m")])
 def _(p, q, r, v):
     x = Q(r - q, p)
-    return P(f"${lin(p, q, v)} = {r}$ тэгшитгэлийг бодоорой.", f"Solve ${lin(p, q, v)} = {r}$.", f"${v} = {x}$", [(f"${v} = {w[0][1:-1]}$", *w[1:]) for w in eqw(p, q, r)],
+    return P(f"${lin(p, q, v)} = {r}$ тэгшитгэлийг бодоорой.", f"Solve ${lin(p, q, v)} = {r}$.", f"${v} = {x}$", [(f"${v} = {w[0][1:-1]}$", *w[1:]) for w in eqw(p, q, r, v)],
              (f"${p}{v} = {r} {sg(-q)} = {r-q}$, ${v} = {x}$.",) * 2, (f"Эхлээд {'нэмсэн' if q > 0 else 'хассан'} тоог буцаагаарай.", f"First undo the {'addition' if q > 0 else 'subtraction'}."), [solved(p, q, r, x)])
 
 
 @B.kind("direct", 2, [(17, 5, -3), (-6, 8, -2), (-20, -2, -6)])
 def _(r, q, p):
     x = Q(r - q, p)
-    return P(f"${r} = {back(p, q, 'n')}$ тэгшитгэлээс $n$-ийг олоорой.", f"Find $n$ if ${r} = {back(p, q, 'n')}$.", f"$n = {x}$", [(f"$n = {w[0][1:-1]}$", *w[1:]) for w in eqw(p, q, r)],
+    return P(f"${r} = {back(p, q, 'n')}$ тэгшитгэлээс $n$-ийг олоорой.", f"Find $n$ if ${r} = {back(p, q, 'n')}$.", f"$n = {x}$", [(f"$n = {w[0][1:-1]}$", *w[1:]) for w in eqw(p, q, r, "n")],
              (f"${r} {sg(-q)} = {lin(p, 0, 'n')}$, ${r-q} = {lin(p, 0, 'n')}$, $n = {x}$.",) * 2, ("Хувьсагч баруун талд байсан ч адил бодно. Коэффициент сөрөг байна.", "It works the same with the variable on the right. The coefficient is negative."), [solved(p, q, r, x)])
 
 
@@ -300,7 +300,7 @@ C = Part("C", 1, ("Дасгал: ганц алхам", "Drill: one step only"),
 
 @C.kind("stripped-drill", 1, [(-4, 7, 19), (6, -5, -17), (-9, -8, 10)])
 def _(p, q, r):
-    return P(f"${lin(p, q)} = {r}$. Сул гишүүнийг баруун талд шилжүүлсний дараах мөрийг бичээрэй.", f"${lin(p, q)} = {r}$. Write the line you get after moving the plain number to the right side.", f"${lin(p, 0)} = {r-q}$",
+    return P(f"${lin(p, q)} = {r}$. Сул гишүүнийг баруун талд шилжүүлж, баруун талыг хялбарчлаад гарах тэгшитгэлийг бичээрэй.", f"${lin(p, q)} = {r}$. Move the plain number to the right side, simplify the right side, and write the equation you get.", f"${lin(p, 0)} = {r-q}$",
              [(f"${lin(p, 0)} = {r+q}$", "wrong-inverse"), (f"${lin(p, 0)} = {q-r}$", "sign-lost"), (f"${lin(-p, 0)} = {r-q}$", "sign-lost", ("$x$-тэй гишүүн байрандаа үлдсэн, тэмдэг нь өөрчлөгдөхгүй.", "The $x$ term stays where it is, so its sign does not change.")), (f"${lin(p+q, 0)} = {r}$", "unlike-terms")],
              (f"{'Хоёр талаас' if q > 0 else 'Хоёр талд'} ${abs(q)}$ тоог {'хасна' if q > 0 else 'нэмнэ'}: ${lin(p, 0)} = {r-q}$.", f"{'Subtract' if q > 0 else 'Add'} ${abs(q)}$ on both sides: ${lin(p, 0)} = {r-q}$."),
              ("Хоёр талд ямар үйлдэл хийвэл сул гишүүн алга болох вэ?", "What must be done to both sides to clear the plain number?"), [f"Eq({r} - ({q}), {r-q})"])
@@ -331,7 +331,7 @@ def _(p, s, r):
              ("Хуваагч эерэг үү, сөрөг үү?", "Is the divisor positive or negative?"), isolve(p, 0, s, r, x, t))
 
 
-PH = {"\\le": [("$n$ нь ${a}$ тооноос ихгүй", "$n$ is at most ${a}$"), ("$n$ нь дээд тал нь ${a}$", "$n$ is no more than ${a}$")], "\\ge": [("$n$ нь ${a}$ тооноос багагүй", "$n$ is at least ${a}$")], "<": [("$n$ нь ${a}$ тооноос бага", "$n$ is less than ${a}$")]}
+PH = {"\\le": [("$n$ нь ${a}$ тооноос ихгүй", "$n$ is at most ${a}$"), ("$n$ нь хамгийн ихдээ ${a}$", "$n$ is no more than ${a}$")], "\\ge": [("$n$ нь ${a}$ тооноос багагүй", "$n$ is at least ${a}$")], "<": [("$n$ нь ${a}$ тооноос бага", "$n$ is less than ${a}$")]}
 
 
 @C.kind("stripped-drill", 1, [("\\le", 12, 0), ("\\ge", -5, 0), ("\\le", 30, 1)])
@@ -368,7 +368,7 @@ def _(i):
     good = f"{a} {'-' if m < 0 else '+'} {b}x = {c}"
     x = Q(c - a, m)
     return P(f"{f(mn)} Тэгшитгэлийг бичээрэй. Бодох шаардлагагүй.", f"{f(en)} Write the equation. Do not solve it.", f"${good}$",
-             [(f"${a} {'+' if m < 0 else '-'} {b}x = {c}$", "sign-lost", (f"Хэмжээ {'буурч' if m < 0 else 'нэмэгдэж'} байна.", f"The amount is {'going down' if m < 0 else 'going up'}.")), (f"${b} {'-' if m < 0 else '+'} {a}x = {c}$", "swap-rate-fixed"), (f"${b}x = {c}$", "missed-fixed")],
+             [(f"${a} {'+' if m < 0 else '-'} {b}x = {c}$", "sign-lost", (f"Хэмжээ {'буурч' if m < 0 else 'нэмэгдэж'} байна.", f"The amount is {'going down' if m < 0 else 'going up'}.")), (f"${b} {'-' if m < 0 else '+'} {a}x = {c}$", "swap-rate-fixed", *([("Эхний хэмжээ ба нэгж тутмын өөрчлөлтийг сольжээ.", "The starting amount and the change each time were swapped.")] if m < 0 else [])), (f"${b}x = {c}$", "missed-fixed")],
              (f"Эхний хэмжээ ${a}$, нэгж тутмын өөрчлөлт ${b}$: ${good}$.", f"The starting amount is ${a}$ and the change each time is ${b}$: ${good}$."), ("Аль тоо $x$-ээр үржигдэх вэ?", "Which number is multiplied by $x$?"), [f"Eq({a} + ({m})*{x}, {c})"])
 
 
@@ -522,7 +522,7 @@ def _(p, q, s, r, x):
     j = lambda t, u, z: (f"{t[0]}, ${u} {z} {r}$", f"{t[1]}, ${u} {z} {r}$")
     good = s if ok else ("=" if v == r else SOFT[FLIP[s]] if s in ("\\le", "\\ge") else ("<" if v < r else ">"))
     return P(f"$x = {x}$ нь ${lin(p, q)} {s} {r}$ тэнцэтгэл бишийг хангах уу? Орлуулж үзүүлээрэй.", f"Does $x = {x}$ satisfy ${lin(p, q)} {s} {r}$? Substitute to show it.", j(g, v, good),
-             [(j(b, v, good), "boundary"), (j(n, p*x - q, "<" if p*x - q < r else ">"), "sign-lost"), (j(n, -p*x + q, "<" if -p*x + q < r else ">"), "sign-lost"), (j(y, v + 1, s), "arith")],
+             [(j(b, v, good), "boundary", *([] if v == r else [(f"${v} {s} {r}$ {'үнэн' if ok else 'худал'} тул $x = {x}$ энэ тэнцэтгэл бишийг {'хангана' if ok else 'хангахгүй'}.", f"${v} {s} {r}$ is {'true' if ok else 'false'}, so $x = {x}$ {'satisfies' if ok else 'does not satisfy'} it.")])), (j(n, p*x - q, "<" if p*x - q < r else ">"), "sign-lost"), (j(n, -p*x + q, "<" if -p*x + q < r else ">"), "sign-lost"), (j(y, v + 1, s), "arith")],
              (f"${p} \\cdot {br(x)} {sg(q)} = {v}$. {'Хоёр тал тэнцүү, ' if v == r else ''}${v} {s} {r}$ {'үнэн' if ok else 'худал'}.", f"${p} \\cdot {br(x)} {sg(q)} = {v}$. {'The two sides are equal, and ' if v == r else ''}${v} {s} {r}$ is {'true' if ok else 'false'}."),
              ("$x$-ийн оронд тоог хаалттай бичээрэй.", "Put the number in brackets in place of $x$."), [f"Eq({p}*({x}) + ({q}), {v})", f"Eq({v} {PY[s]} {r}, {ok})"])
 
@@ -565,7 +565,7 @@ def _(q, p, r):
     u = unit("удаа", "lunches")
     t = lambda a, b: table([a, "$0$", "$1$", "$2$"], [[b, *[f"${big(n)}$" for n in v]]])
     return P(f"Хоолны картын үлдэгдэл (төгрөг) хооллох бүрд ижил хэмжээгээр буурна.{t('Хооллосон тоо', 'Үлдэгдэл')}Хэдэн удаа хооллосны дараа ${big(r)}$ төгрөг үлдэх вэ?", f"A lunch card loses the same amount (in tugriks) at each lunch.{t('Lunches', 'Balance')}After how many lunches is ${big(r)}$ tugriks left?", u(x),
-             [(u(Q(q, p)) if Q(q, p).q == 1 else u(x + 2), "one-step-off"), (u(x - 1), "one-step-off"), (u(x + 1), "one-step-off"), (u(x - 2), "one-step-off", ("Хүснэгтийн эхнээс нь тоолоорой.", "Count from the start of the table."))],
+             [(u(math.ceil(Q(q, p))), "missed-fixed", ("Үлдэх ёстой мөнгийг хасаж тооцоогүй байна.", "The money that must be left was not taken into account.")), (u(x - 1), "one-step-off"), (u(x + 1), "one-step-off"), (u(x - 2), "one-step-off", ("Хүснэгтийн эхнээс нь тоолоорой.", "Count from the start of the table."))],
              (f"Нэг удаад ${big(q)} - {big(v[1])} = {big(p)}$ төгрөг хасагдана. ${big(q)} - {big(p)}x = {big(r)}$, ${big(p)}x = {big(q-r)}$, $x = {x}$.", f"Each lunch costs ${big(q)} - {big(v[1])} = {big(p)}$ tugriks. ${big(q)} - {big(p)}x = {big(r)}$, ${big(p)}x = {big(q-r)}$, $x = {x}$."),
              ("Нэг удаад хэдэн төгрөг хасагдаж байна вэ?", "How much comes off at each lunch?"), [f"Eq({q} - {p}*{x}, {r})", f"Eq({v[1]} - {v[2]}, {p})"])
 
@@ -744,7 +744,7 @@ def _(p, q, r, d, s):
     k = Q(s - d, x)
     return P(f"${lin(p, q)} = {r}$ ба $kx {sg(d)} = {s}$ тэгшитгэлийн шийд ижил. $k$-г олоорой.", f"The equations ${lin(p, q)} = {r}$ and $kx {sg(d)} = {s}$ have the same solution. Find $k$.", f"$k = {rat(k)}$",
              [(f"$k = {x}$", "partial-answer", ("Энэ нь ижил шийд, $k$ биш.", "That is the shared solution, not $k$.")), (f"$k = {rat(-k)}$", "sign-lost"), (f"$k = {rat(Q(s + d, x))}$", "wrong-inverse"), (f"$k = {s - d - x}$", "wrong-operation")],
-             (f"$x = {x}$. ${lin(x, 0, 'k')} {sg(d)} = {s}$, ${lin(x, 0, 'k')} = {s-d}$, $k = {rat(k)}$.",) * 2, ("Эхний тэгшитгэлийн шийдийг хоёр дахьд орлуулаарай.", "Put the solution of the first into the second."), [solved(p, q, r, x), f"Eq({S(k)}*({x}) + ({d}), {s})"])
+             (f"$x = {x}$. ${lin(x, 0, 'k')} {sg(d)} = {s}$, ${lin(x, 0, 'k')} = {s-d}$, $k = {rat(k)}$.",) * 2, ("Эхний тэгшитгэлийн шийдийг хоёр дахь тэгшитгэлд орлуулаарай.", "Put the solution of the first into the second."), [solved(p, q, r, x), f"Eq({S(k)}*({x}) + ({d}), {s})"])
 
 
 @H.kind("multi-step", 3, [(11, 2, -3, 5), (20, 3, 1, -7), (4, 5, -6, 14)])
@@ -771,11 +771,11 @@ def _(s, r, t, x):
 def _(g, m, mx):
     n = len(g) + 1
     x = m * n - sum(g)
-    assert 0 < x <= mx
+    assert 0 < x <= mx and Q(sum(g), n - 1) < m
     s = " + ".join(map(str, g))
     t = lambda h, k: table([h, *[f"${i + 1}$" for i in range(n)]], [[k, *[f"${i}$" for i in g], "?"]])
     return P(f"Хүснэгтэд Маралын шалгалтын оноог өгөв.{t('Шалгалт', 'Оноо')}Бүх шалгалтын дундаж оноо дор хаяж ${m}$ байхын тулд Марал сүүлийн шалгалтад хамгийн багадаа хэдэн оноо авах ёстой вэ?", f"The table shows Maral's test scores.{t('Test', 'Score')}What is the lowest score she can get on the last test to have a mean of at least ${m}$ over all the tests?", num(x),
-             [(num(m), "wrong-reason", ("Өмнөх дундаж нь үүнээс өөр тул энэ нь хүрэлцэхгүй эсвэл илүү байна.", "The mean so far is different, so this is too little or too much.")), (num(Q(m * n) - sum(g) - 1), "boundary"), (num(2 * m - Q(sum(g), n - 1)), "wrong-operation", ("Дунджийг биш, нийлбэрийг тооцно.", "Work with totals, not means.")), (num(x + 5), "arith")],
+             [(num(m), "wrong-reason", ("Өмнөх шалгалтуудын дундаж үүнээс бага тул энэ оноо хүрэлцэхгүй.", "The mean so far is lower than this, so this score is not enough.")), (num(Q(m * n) - sum(g) - 1), "boundary"), (num(2 * m - Q(sum(g), n - 1)), "wrong-operation", ("Дунджийг биш, нийлбэрийг тооцно.", "Work with totals, not means.")), (num(x + 5), "arith")],
              (f"$\\frac{{{s} + x}}{{{n}}} \\ge {m}$, ${sum(g)} + x \\ge {m*n}$, $x \\ge {x}$.",) * 2, ("Нийлбэр хэд байх ёстой вэ?", "What must the total be?"), [f"({s} + {x})/Integer({n}) >= {m}", f"({s} + {x-1})/Integer({n}) < {m}"])
 
 

@@ -8,7 +8,7 @@ import { Check, CornerDownLeft, Eye, X } from "lucide-react";
 import MathText from "@/components/esh/MathText";
 import {
   type AnswerMode,
-  checkNumericAnswer,
+  checkVariantNumber,
   matchTypedOption,
 } from "@/lib/bank-answer";
 import { checkWritten, matchWritten, wordy } from "@/lib/written-answer";
@@ -94,7 +94,7 @@ function NumericPrompt({
 
   function submit() {
     if (answered || text.trim() === "") return;
-    const verdict = checkNumericAnswer(text, correctAnswer);
+    const verdict = checkVariantNumber(text, variant);
     if (verdict === "unparsed") {
       // Not a miss — the student was unclear, not wrong. Let them restate it.
       setUnreadable(true);

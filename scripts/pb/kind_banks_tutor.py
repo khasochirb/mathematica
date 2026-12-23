@@ -14,7 +14,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from bank_kit import build_unit  # noqa: E402
+from bank_kit import WHY, build_unit  # noqa: E402
 
 MODULES = {
     "8": ["real_numbers", "exponents", "roots", "linear_functions", "systems", "scatter"],
@@ -30,4 +30,5 @@ if __name__ == "__main__":
     args = [a for a in args if a != "--check"]
     for course in args[:1] or MODULES:
         for m in args[1:] or MODULES[course]:
+            WHY.clear()  # each module names its own feedback; none may lean on the one built before it
             build_unit(course, importlib.import_module(f"g{course}.{m}"), dry=dry)
