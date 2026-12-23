@@ -14,6 +14,24 @@ touching any of those; it is not summarised here.
 
 ---
 
+## 2026-12-23 01:40 — mode: content, then ship fixes (owner asked for one polish pass over both)
+**Did:**
+- Bank: signs, coefficients and degrees typeset properly (3,920 variants) by a post-pass, `scripts/pb/tidy.py`. EN and MN regenerated.
+- PDFs: diagrams print complete, no stranded headings, tidier answer keys.
+- Course exams: answer letters balanced; all 15 rebuilt EN and MN.
+- ЭШ practice: 18 missing figures drawn (`scripts/test-figures/esh-practice-missing.py`). 1B Q33 had a wrong key (D, now E). 5B Q27, 7A Q34 and 3B Q20 were ambiguous and are fixed. Past-paper subtopics are in Mongolian.
+- Site walk (148 routes, EN and MN) found, now fixed: the three Progress tabs and `/eysh-analytics` crashed (redirects moved to `next.config.mjs`); grade 10-12 lesson, practice and test pages ignored Mongolian; unit descriptions showed raw `$...$`; the problem card overflowed on phones.
+
+**Landed where:** branch `claude/grade-6-math-verify-xe1tak` @ `1bbe670`, pushed. NOT deployed. The crashes above are still live in production until it is.
+- Gates: tsc, vitest 1246/1246, verify:bank, verify:genmath, verify:ptest --all-esh (0 errors), verify:exams, build. 90 fixed pages re-walked with a mocked sign-in: 0 flagged.
+- The link crawl (0 broken) ran before the site-walk fixes. `verify:mn-terms` fails on older lesson wording, not on this work.
+
+**Blocked on:** the owner: the deploy word; approval of the footer's Mongolian in `lib/i18n/chrome.ts` (written, gated as unapproved).
+
+**Others should know:**
+- `LEARNING_DATA_WRITES` is set in Vercel, but no logged row has been seen in production yet.
+- Known, not done: SAT key has D correct 14% of the time; about 37 one-line ЭШ solutions; SAT/IB hubs and grades 2-4 are English in Mongolian mode; no page behind `/math/problem-bank/{sat,ib-sl,ib-hl}` (nothing links there).
+
 ## 2026-12-22 01:00 — mode: ship (deploy)
 **Did:** Deployed on the owner's "deploy".
 - Range: `d37fbef..b817592` → READY (`dpl_EiffU7JzrJiy1s8yvodKqDfxw9FF`).
