@@ -6185,215 +6185,320 @@
     "blurb": "Unit-by-unit practice for the whole Grade 11 year — functions and transformations, polynomial functions, logarithms, sequences and series, trigonometry and the unit circle, complex numbers, and statistics.",
     "courseLadder": true,
     "unitCount": 7,
-    "problemCount": 1355,
+    "problemCount": 1275,
     "forms": [
       {
-        "id": "g11-notation",
+        "id": "g11-fn-A",
         "unit": "functions-and-transformations",
         "level": 1
       },
       {
-        "id": "g11-domain",
+        "id": "g11-fn-B",
         "unit": "functions-and-transformations",
         "level": 1
       },
       {
-        "id": "g11-shifts",
+        "id": "g11-fn-C",
+        "unit": "functions-and-transformations",
+        "level": 1
+      },
+      {
+        "id": "g11-fn-D",
         "unit": "functions-and-transformations",
         "level": 2
       },
       {
-        "id": "g11-stretch",
+        "id": "g11-fn-E",
         "unit": "functions-and-transformations",
         "level": 2
       },
       {
-        "id": "g11-combined",
+        "id": "g11-fn-F",
         "unit": "functions-and-transformations",
         "level": 2
       },
       {
-        "id": "g11-inverse",
+        "id": "g11-fn-G",
+        "unit": "functions-and-transformations",
+        "level": 2
+      },
+      {
+        "id": "g11-fn-H",
         "unit": "functions-and-transformations",
         "level": 3
       },
       {
-        "id": "g11-end-behaviour",
+        "id": "g11-fn-Challenge",
+        "unit": "functions-and-transformations",
+        "level": 3
+      },
+      {
+        "id": "g11-po-A",
         "unit": "polynomial-functions",
         "level": 1
       },
       {
-        "id": "g11-poly-value",
+        "id": "g11-po-B",
         "unit": "polynomial-functions",
         "level": 1
       },
       {
-        "id": "g11-zeros",
+        "id": "g11-po-C",
         "unit": "polynomial-functions",
         "level": 2
       },
       {
-        "id": "g11-multiplicity",
+        "id": "g11-po-D",
         "unit": "polynomial-functions",
         "level": 2
       },
       {
-        "id": "g11-remainder",
+        "id": "g11-po-E",
         "unit": "polynomial-functions",
         "level": 2
       },
       {
-        "id": "g11-factor-theorem",
+        "id": "g11-po-F",
+        "unit": "polynomial-functions",
+        "level": 2
+      },
+      {
+        "id": "g11-po-G",
         "unit": "polynomial-functions",
         "level": 3
       },
       {
-        "id": "g11-evaluate-log",
+        "id": "g11-po-H",
+        "unit": "polynomial-functions",
+        "level": 3
+      },
+      {
+        "id": "g11-po-Challenge",
+        "unit": "polynomial-functions",
+        "level": 3
+      },
+      {
+        "id": "g11-lg-A",
         "unit": "logarithms",
         "level": 1
       },
       {
-        "id": "g11-solve-exponential",
+        "id": "g11-lg-B",
         "unit": "logarithms",
         "level": 1
       },
       {
-        "id": "g11-log-laws",
+        "id": "g11-lg-C",
         "unit": "logarithms",
         "level": 2
       },
       {
-        "id": "g11-log-power",
+        "id": "g11-lg-D",
         "unit": "logarithms",
         "level": 2
       },
       {
-        "id": "g11-solve-log",
+        "id": "g11-lg-E",
         "unit": "logarithms",
         "level": 2
       },
       {
-        "id": "g11-log-scale",
+        "id": "g11-lg-F",
+        "unit": "logarithms",
+        "level": 2
+      },
+      {
+        "id": "g11-lg-G",
+        "unit": "logarithms",
+        "level": 2
+      },
+      {
+        "id": "g11-lg-H",
         "unit": "logarithms",
         "level": 3
       },
       {
-        "id": "g11-identify-sequence",
+        "id": "g11-lg-Challenge",
+        "unit": "logarithms",
+        "level": 3
+      },
+      {
+        "id": "g11-sq-A",
         "unit": "sequences-and-series",
         "level": 1
       },
       {
-        "id": "g11-arithmetic-term",
+        "id": "g11-sq-B",
         "unit": "sequences-and-series",
         "level": 1
       },
       {
-        "id": "g11-geometric-term",
+        "id": "g11-sq-C",
         "unit": "sequences-and-series",
         "level": 2
       },
       {
-        "id": "g11-arithmetic-series",
+        "id": "g11-sq-D",
         "unit": "sequences-and-series",
         "level": 2
       },
       {
-        "id": "g11-geometric-series",
+        "id": "g11-sq-E",
         "unit": "sequences-and-series",
         "level": 2
       },
       {
-        "id": "g11-infinite",
+        "id": "g11-sq-F",
         "unit": "sequences-and-series",
         "level": 3
       },
       {
-        "id": "g11-radians",
+        "id": "g11-sq-G",
+        "unit": "sequences-and-series",
+        "level": 3
+      },
+      {
+        "id": "g11-sq-H",
+        "unit": "sequences-and-series",
+        "level": 3
+      },
+      {
+        "id": "g11-sq-Challenge",
+        "unit": "sequences-and-series",
+        "level": 3
+      },
+      {
+        "id": "g11-tr-A",
         "unit": "trigonometry-and-the-unit-circle",
         "level": 1
       },
       {
-        "id": "g11-special-angles",
+        "id": "g11-tr-B",
         "unit": "trigonometry-and-the-unit-circle",
         "level": 1
       },
       {
-        "id": "g11-quadrant-signs",
+        "id": "g11-tr-C",
+        "unit": "trigonometry-and-the-unit-circle",
+        "level": 1
+      },
+      {
+        "id": "g11-tr-D",
         "unit": "trigonometry-and-the-unit-circle",
         "level": 2
       },
       {
-        "id": "g11-amplitude-period",
+        "id": "g11-tr-E",
         "unit": "trigonometry-and-the-unit-circle",
         "level": 2
       },
       {
-        "id": "g11-transform-wave",
+        "id": "g11-tr-F",
         "unit": "trigonometry-and-the-unit-circle",
         "level": 2
       },
       {
-        "id": "g11-periodic-model",
+        "id": "g11-tr-G",
         "unit": "trigonometry-and-the-unit-circle",
         "level": 3
       },
       {
-        "id": "g11-powers-i",
+        "id": "g11-tr-H",
+        "unit": "trigonometry-and-the-unit-circle",
+        "level": 3
+      },
+      {
+        "id": "g11-tr-Challenge",
+        "unit": "trigonometry-and-the-unit-circle",
+        "level": 3
+      },
+      {
+        "id": "g11-cx-A",
         "unit": "complex-numbers",
         "level": 1
       },
       {
-        "id": "g11-conjugate",
+        "id": "g11-cx-B",
         "unit": "complex-numbers",
         "level": 1
       },
       {
-        "id": "g11-add-complex",
+        "id": "g11-cx-C",
         "unit": "complex-numbers",
         "level": 2
       },
       {
-        "id": "g11-multiply-complex",
+        "id": "g11-cx-D",
         "unit": "complex-numbers",
         "level": 2
       },
       {
-        "id": "g11-modulus",
+        "id": "g11-cx-E",
         "unit": "complex-numbers",
         "level": 2
       },
       {
-        "id": "g11-complex-roots",
+        "id": "g11-cx-F",
+        "unit": "complex-numbers",
+        "level": 2
+      },
+      {
+        "id": "g11-cx-G",
+        "unit": "complex-numbers",
+        "level": 2
+      },
+      {
+        "id": "g11-cx-H",
         "unit": "complex-numbers",
         "level": 3
       },
       {
-        "id": "g11-mean-median",
+        "id": "g11-cx-Challenge",
+        "unit": "complex-numbers",
+        "level": 3
+      },
+      {
+        "id": "g11-st-A",
         "unit": "statistics-and-data",
         "level": 1
       },
       {
-        "id": "g11-z-score",
+        "id": "g11-st-B",
         "unit": "statistics-and-data",
         "level": 1
       },
       {
-        "id": "g11-variance",
+        "id": "g11-st-C",
+        "unit": "statistics-and-data",
+        "level": 1
+      },
+      {
+        "id": "g11-st-D",
         "unit": "statistics-and-data",
         "level": 2
       },
       {
-        "id": "g11-normal",
+        "id": "g11-st-E",
         "unit": "statistics-and-data",
         "level": 2
       },
       {
-        "id": "g11-normal-tail",
+        "id": "g11-st-F",
         "unit": "statistics-and-data",
         "level": 2
       },
       {
-        "id": "g11-data-lies",
+        "id": "g11-st-G",
+        "unit": "statistics-and-data",
+        "level": 2
+      },
+      {
+        "id": "g11-st-H",
+        "unit": "statistics-and-data",
+        "level": 3
+      },
+      {
+        "id": "g11-st-Challenge",
         "unit": "statistics-and-data",
         "level": 3
       }

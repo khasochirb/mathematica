@@ -188,7 +188,7 @@ def _(a, q, n):
     neg = lambda z: (-z[0], -z[1])
     qs = f"({co(*q)})" if q != (0, 1) else "i"
     pre = "" if a == (1, 0) else f"{a[0]} \\cdot "
-    return P(f"Хүснэгтэд геометр прогрессын эхний дөрвөн гишүүнийг өгчээ. $b_{{{n}}}$ гишүүнийг олоорой.{t}", f"The table gives the first four terms of a geometric sequence. Find the term $b_{{{n}}}$.{t}", C(v),
+    return P(f"Хүснэгтэд геометр прогрессийн эхний дөрвөн гишүүнийг өгчээ. $b_{{{n}}}$ гишүүнийг олоорой.{t}", f"The table gives the first four terms of a geometric sequence. Find the term $b_{{{n}}}$.{t}", C(v),
              [(C(neg(v)), "sign"), (C(seq[n]), "arith", ("$b_n = b_1 \\cdot q^{n-1}$. Илтгэгч нэгээр их байна.", "$b_n = b_1 \\cdot q^{n-1}$. The exponent used is one too big.")), (C(seq[n - 2]), "arith", ("$b_n = b_1 \\cdot q^{n-1}$. Илтгэгч нэгээр бага байна.", "$b_n = b_1 \\cdot q^{n-1}$. The exponent used is one too small."))],
              (f"Прогрессын хуваарь $q = {co(*q)}$. $b_{{{n}}} = {pre}{qs}^{{{n-1}}} = {co(*v)}$.", f"The common ratio is $q = {co(*q)}$. $b_{{{n}}} = {pre}{qs}^{{{n-1}}} = {co(*v)}$."),
              ("Хоёр дахь гишүүнийг эхнийхэд нь хувааж $q$-г олоорой.", "Divide the second term by the first to find $q$."), [eq(f"{ex(a)}*{ex(q)}**{n-1}", ex(v))])
