@@ -1,5 +1,6 @@
 "use client";
 
+import MathText from "@/components/esh/MathText";
 import { useLang } from "@/lib/lang-context";
 
 import { useParams } from "next/navigation";
@@ -318,7 +319,7 @@ export function CourseSpineList({ course }: { course: CourseDef }) {
                 {u.title}
               </span>
               <span className="block mt-1 text-[13px]" style={{ color: "var(--fg-2)" }}>
-                {u.blurb}
+                <MathText text={u.blurb} />
               </span>
             </span>
           );
@@ -478,7 +479,7 @@ export function CourseUnitPage({ course }: { course: CourseDef }) {
         {unit.title}
       </h1>
       <p className="mt-3 mb-6" style={{ color: "var(--fg-1)", fontSize: 16 }}>
-        {unit.blurb}
+        <MathText text={unit.blurb} />
       </p>
 
       {buildsOn && (

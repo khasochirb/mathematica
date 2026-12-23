@@ -361,7 +361,7 @@ function Setup({ unit, forms, onStart, onStartParts, mn }: { unit: BankUnit; for
       </h1>
       {unit.blurb && (
         <p className="mt-3" style={{ color: "var(--fg-1)", fontSize: 16, lineHeight: 1.6 }}>
-          {unit.blurb}
+          <MathText text={unit.blurb} />
         </p>
       )}
       <ul className="mt-5 space-y-2" style={{ color: "var(--fg-2)", fontSize: 14 }}>

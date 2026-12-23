@@ -1,5 +1,6 @@
 "use client";
 
+import MathText from "@/components/esh/MathText";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import TopicLink from "@/components/genmath/TopicLink";
@@ -120,7 +121,7 @@ export default function Grade7TopicsPage() {
                       )}
                     </span>
                     <span className="block mt-1 text-[13px]" style={{ color: "var(--fg-2)" }}>
-                      {cardBlurb}
+                      <MathText text={cardBlurb} />
                     </span>
                   </span>
                   <span className="mono text-[11px] flex-shrink-0 mt-1" style={{ color: "var(--fg-3)" }}>
@@ -139,7 +140,7 @@ export default function Grade7TopicsPage() {
                       {t.title}
                     </span>
                     <span className="block mt-1 text-[13px]" style={{ color: "var(--fg-2)" }}>
-                      {t.blurb}
+                      <MathText text={t.blurb} />
                     </span>
                   </span>
                   <span className="mono text-[10px] uppercase mt-1 flex-shrink-0" style={{ color: "var(--fg-3)", letterSpacing: "0.08em" }}>

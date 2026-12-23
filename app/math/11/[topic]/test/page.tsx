@@ -1,25 +1,32 @@
 "use client";
 
 import { useParams } from "next/navigation";
-import { useLang } from "@/lib/lang-context";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import GradedProblemList from "@/components/lesson/GradedProblemList";
 import { getGrade11TopicLocalized } from "@/lib/genmath-data/grade-11";
+import { useLang } from "@/lib/lang-context";
 import ContentGate from "@/components/genmath/ContentGate";
 
-const REVEAL_LABELS = {
+const REVEAL_LABELS_EN = {
   reveal: "Show solution",
   hide: "Hide",
   revealAria: "Show solution",
   hideAria: "Hide solution",
 };
+const REVEAL_LABELS_MN = {
+  reveal: "Бодолтыг харах",
+  hide: "Нуух",
+  revealAria: "Бодолтыг харах",
+  hideAria: "Бодолтыг нуух",
+};
 
 function GenMathTestPageInner() {
   const params = useParams();
+  const topicSlug = params.topic as string;
   const { lang } = useLang();
   const mn = lang === "mn";
-  const topicSlug = params.topic as string;
+  const REVEAL_LABELS = mn ? REVEAL_LABELS_MN : REVEAL_LABELS_EN;
   const topic = getGrade11TopicLocalized(topicSlug, lang);
 
   if (!topic) {
@@ -49,7 +56,7 @@ function GenMathTestPageInner() {
           >
             <ArrowLeft className="w-4 h-4" />
           </Link>
-          <div className="eyebrow">Courses · Grade 11 · {topic.title}</div>
+          <div className="eyebrow">{mn ? "Хичээлүүд · 11-р анги" : "Courses · Grade 11"} · {topic.title}</div>
         </div>
 
         <h1
@@ -62,7 +69,7 @@ function GenMathTestPageInner() {
             color: "var(--fg)",
           }}
         >
-          Test Yourself — {topic.title}
+          {mn ? "Өөрийгөө шалга" : "Test Yourself"} — {topic.title}
         </h1>
 
         {/* Note about grading mode */}
@@ -74,7 +81,7 @@ function GenMathTestPageInner() {
             {mn ? "Өөрийгөө дүгнэ" : "Self-graded"}
           </p>
           <p className="text-[13px]" style={{ color: "var(--fg-2)" }}>
-            Attempt each problem on paper, reveal the solution, and grade yourself honestly — your self-checks feed your progress stats.
+            {mn ? "Дүгнэдэг горим дараагийн шатанд нэмэгдэнэ. Одоохондоо бодлого бүрийг бодоод, бодолтыг нээж өөрийгөө шалгаарай." : "Attempt each problem on paper, reveal the solution, and grade yourself honestly — your self-checks feed your progress stats."}
           </p>
         </div>
 

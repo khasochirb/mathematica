@@ -1,8 +1,6 @@
 "use client";
 
 import { useParams } from "next/navigation";
-import { useLang } from "@/lib/lang-context";
-import { chrome } from "@/lib/i18n/chrome";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import MathText from "@/components/esh/MathText";
@@ -11,26 +9,24 @@ import FactCard from "@/components/lesson/FactCard";
 import WorkedExampleCard from "@/components/lesson/WorkedExampleCard";
 import RevealProblemCard from "@/components/lesson/RevealProblemCard";
 import CommonMistakesList from "@/components/lesson/CommonMistakesList";
-import { getGrade10TopicLocalized, getGrade10Lesson } from "@/lib/genmath-data/grade-10";
+import { getGrade10TopicLocalized } from "@/lib/genmath-data/grade-10";
 import LessonPlayer from "@/components/genmath/interactive/LessonPlayer";
 import ContentGate from "@/components/genmath/ContentGate";
-
-const REVEAL_LABELS = {
-  reveal: "Show solution",
-  hide: "Hide",
-  revealAria: "Show solution",
-  hideAria: "Hide solution",
-};
+import { useLang } from "@/lib/lang-context";
+import { chrome } from "@/lib/i18n/chrome";
 
 function GenMathLessonPageInner() {
   const params = useParams();
-  const { lang } = useLang();
-  const mn = lang === "mn";
   const topicSlug = params.topic as string;
   const lessonSlug = params.lesson as string;
+  const { lang } = useLang();
 
   const topic = getGrade10TopicLocalized(topicSlug, lang);
-  const lesson = getGrade10Lesson(topicSlug, lessonSlug);
+  const lesson = topic?.lessons.find((l) => l.slug === lessonSlug) ?? null;
+  const mn = lang === "mn";
+  const REVEAL_LABELS = mn
+    ? { reveal: "Бодолтыг харах", hide: "Нуух", revealAria: "Бодолтыг харах", hideAria: "Бодолтыг нуух" }
+    : { reveal: "Show solution", hide: "Hide", revealAria: "Show solution", hideAria: "Hide solution" };
 
   if (!lesson || !topic) {
     return (
@@ -53,7 +49,7 @@ function GenMathLessonPageInner() {
   // Interactive lessons (e.g. Ratios) render the paced player; all other
   // lessons keep the static scroll renderer below. No regression.
   if (lesson.interactive) {
-    return <LessonPlayer lesson={lesson} topicSlug={topicSlug} topicTitle={topic.title} baseHref={`/math/10/${topicSlug}`} crumb={`Courses · Grade 10 · ${topic.title}`} />;
+    return <LessonPlayer lesson={lesson} topicSlug={topicSlug} topicTitle={topic.title} baseHref={`/math/10/${topicSlug}`} crumb={`${mn ? "Хичээлүүд · 10-р анги" : "Courses · Grade 10"} · ${topic.title}`} />;
   }
 
   const hasAuthoredMistakes = lesson.commonMistakes.some((m) => m.authored);
@@ -70,7 +66,7 @@ function GenMathLessonPageInner() {
           >
             <ArrowLeft className="w-4 h-4" />
           </Link>
-          <div className="eyebrow">Courses · Grade 10 · {topic.title}</div>
+          <div className="eyebrow">{mn ? "Хичээлүүд · 10-р анги" : "Courses · Grade 10"} · {topic.title}</div>
         </div>
 
         {/* Lesson title */}

@@ -1,5 +1,6 @@
 "use client";
 
+import MathText from "@/components/esh/MathText";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import TopicLink from "@/components/genmath/TopicLink";
@@ -119,7 +120,7 @@ export default function Grade6TopicsPage() {
                     )}
                   </div>
                   <p className="text-[13px] mt-0.5 truncate" style={{ color: "var(--fg-2)" }}>
-                    {topic.blurb}
+                    <MathText text={topic.blurb} />
                   </p>
                 </div>
                 <span className="mono text-[11px] flex-shrink-0" style={{ color: "var(--fg-3)" }}>

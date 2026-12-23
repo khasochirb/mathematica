@@ -1,5 +1,6 @@
 "use client";
 
+import MathText from "@/components/esh/MathText";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Layers, PencilLine, Repeat2 } from "lucide-react";
@@ -109,7 +110,7 @@ function TopicCard({ topic, mastery, mn, blurbMn }: { topic: BankTopicMeta; mast
               the Mongolian page it would be the one English run left. */}
           {!mn && <span className="mono text-[11px]" style={{ color: "var(--fg-3)" }}>{topic.titleMn}</span>}
         </div>
-        <p className="mt-1 text-[13px]" style={{ color: "var(--fg-2)" }}>{mn ? blurbMn || topic.blurb : topic.blurb}</p>
+        <p className="mt-1 text-[13px]" style={{ color: "var(--fg-2)" }}><MathText text={mn ? blurbMn || topic.blurb : topic.blurb} /></p>
         <div className="mt-2 flex items-center gap-2 flex-wrap text-[11px] mono" style={{ color: "var(--fg-3)" }}>
           <span className="rounded-full px-2 py-0.5" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>{mn ? `${topic.unitCount} бүлэг` : `${topic.unitCount} units`}</span>
           <span className="rounded-full px-2 py-0.5" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>{mn ? `${topic.problemCount} бодлого` : `${topic.problemCount} problems`}</span>

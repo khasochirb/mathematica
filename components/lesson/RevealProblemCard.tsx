@@ -50,8 +50,8 @@ export default function RevealProblemCard({
 
   return (
     <div className="card-edit p-5">
-      <div className="flex items-start justify-between gap-3">
-        <div className="q-math text-[15px]" style={{ color: "var(--fg)" }}>
+      <div className="flex flex-col items-start gap-3 sm:flex-row sm:justify-between">
+        <div className="q-math min-w-0 max-w-full text-[15px]" style={{ color: "var(--fg)" }}>
           <span className="mono text-[11px] mr-2" style={{ color: "var(--fg-3)" }}>
             {String(index + 1).padStart(2, "0")}
           </span>

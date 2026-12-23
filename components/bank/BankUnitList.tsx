@@ -1,5 +1,6 @@
 "use client";
 
+import MathText from "@/components/esh/MathText";
 import { useLang } from "@/lib/lang-context";
 
 import { useEffect, useMemo, useState } from "react";
@@ -117,7 +118,7 @@ export default function BankUnitList({ topic: topicEn, topicMn, chrome }: { topi
                     {u.title}
                   </span>
                   {u.blurb && (
-                    <p className="mt-1 text-[13px]" style={{ color: "var(--fg-2)" }}>{u.blurb}</p>
+                    <p className="mt-1 text-[13px]" style={{ color: "var(--fg-2)" }}><MathText text={u.blurb} /></p>
                   )}
                   <div className="mt-2 flex items-center gap-2 flex-wrap text-[11px] mono" style={{ color: "var(--fg-3)" }}>
                     <span className="rounded-full px-2 py-0.5" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>

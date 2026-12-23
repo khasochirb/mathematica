@@ -1,5 +1,6 @@
 "use client";
 
+import MathText from "@/components/esh/MathText";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
@@ -57,7 +58,7 @@ export default function GenMathTopicPage() {
           {topic.title}
         </h1>
         <p className="mt-3 mb-10" style={{ color: "var(--fg-1)", fontSize: 16 }}>
-          {topic.blurb}
+          <MathText text={topic.blurb} />
         </p>
 
         {/* Lesson list */}

@@ -291,7 +291,7 @@ export default function HomePage() {
                   742
                   <sup
                     className="mono"
-                    style={{ fontSize: 20, color: "var(--fg-3)", marginLeft: 4, verticalAlign: "top" }}
+                    style={{ fontSize: 20, color: "var(--fg-3)", marginLeft: 4, verticalAlign: "top", top: 6, lineHeight: 1 }}
                   >
                     /800
                   </sup>

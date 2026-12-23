@@ -92,6 +92,13 @@ const nextConfig = {
       { source: "/ai/:path*", destination: "/practice/esh", permanent: false },
       { source: "/progress", destination: "/dashboard", permanent: false },
       { source: "/progress/:path*", destination: "/dashboard", permanent: false },
+      // One report per hub, several doors. The pages at these paths only call
+      // redirect(), and a production build prerendered them as a 307 with no
+      // Location, so the Progress tab opened a crash screen (Dec 2026).
+      { source: "/practice/esh/progress", destination: "/analytics", permanent: false },
+      { source: "/practice/sat/progress", destination: "/sat-analytics", permanent: false },
+      { source: "/practice/ib/progress", destination: "/ib-analytics", permanent: false },
+      { source: "/eysh-analytics", destination: "/analytics", permanent: false },
       { source: "/upgrade", destination: "/", permanent: false },
       { source: "/upgrade/:path*", destination: "/", permanent: false },
       // /practice/esh/previous-years folded into /practice/esh/test?type=previous
