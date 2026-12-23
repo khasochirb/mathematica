@@ -14,6 +14,15 @@ touching any of those; it is not summarised here.
 
 ---
 
+## 2026-12-23 07:34 UTC — mode: content
+**Did:**
+- Grade 8 problem bank: the six remaining units rewritten by kind (real numbers, exponents, roots, linear functions, systems, scatter plots). 322 kinds, three number sets each, 966 problems, MN and EN. A sheet shows every kind once before repeating one.
+- Small code changes the content needed: coordinate-plane figure, kind-aware picking (`lib/worksheet.ts`), lone `<` `>` `=` accepted as a typed answer, level columns per page in bank PDFs, short formulas no longer break across lines (site-wide, `MathText`), and figure-shape and "worded question" checks in `verify:bank`.
+- Gates: vitest 1416/1416, tsc, build, verify:bank, verify:exams, verify:genmath, `mn_bank.py check` on all six. After the last text fix (one full stop) only the bank gates and four bank test files were re-run. Unit pages walked locally with a stand-in sign-in, not a real account. verify:mn-terms still fails on old «хэв маяг» hits in `data/genmath/`.
+**Landed where:** branch `claude/grade-6-math-verify-xe1tak` (c3d12d5). NOT deployed. No migration.
+**Blocked on:** Khas: the deploy word, and approval of the new Mongolian problems and UI wording.
+**Others should know:** only Grade 8 and Algebra 2 radicals have rich problems; every other course still repeats one sentence with new numbers. How to write a unit by kind is in the `problem-bank-authoring` skill.
+
 ## 2026-12-23 06:35 UTC — mode: ship
 **Did:**
 - Problem bank relaid out after Khas's two finals-review PDFs: lettered parts, A1/A2 numbering, side by side. New PDF style `bank` (40/60/80/100 problems, default); the 10-30 sheet with answer boxes is now "Worksheet".
