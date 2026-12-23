@@ -61,6 +61,10 @@ OWNER_CORRECTIONS = [
     (r"хэв маягийг(?![а-яөүё])", "зүй тогтлыг", "2026-09-13", "pattern, accusative"),
     (r"Хэв маяг(?![а-яөүё])", "Зүй тогтол", "2026-09-13", "pattern, nominative"),
     (r"хэв маяг(?![а-яөүё])", "зүй тогтол", "2026-09-13", "pattern, nominative"),
+    # "Үгэн бодлого is not good. өгүүлбэртэй бодлого is the proper name." -- 23
+    # Dec 2026. The stem swaps cleanly in every case form (бодлогыг, бодлогод).
+    (r"Үгэн бодлог", "Өгүүлбэртэй бодлог", "2026-12-23", "word problem"),
+    (r"үгэн бодлог", "өгүүлбэртэй бодлог", "2026-12-23", "word problem"),
 ]
 
 # Inflected forms of a ruled term that have NO mapping yet.
@@ -196,6 +200,7 @@ GLOSSARY = {
 
 MN_GLOBS = [
     "data/genmath/*-mn/*.json",
+    "data/problembank-mn/*.json",
     "data/questions/**/*.json",
     "data/esh/*.json",
 ]

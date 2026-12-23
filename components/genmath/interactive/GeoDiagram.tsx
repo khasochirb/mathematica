@@ -151,23 +151,33 @@ export default function GeoDiagram({ spec }: { spec: GeoDiagramSpec }) {
   const cxAll = points.reduce((s, p) => s + px(p.x), 0) / Math.max(points.length, 1);
   const cyAll = points.reduce((s, p) => s + py(p.y), 0) / Math.max(points.length, 1);
 
-  const sideLabel = (x1: number, y1: number, x2: number, y2: number, label: string, color: string, i: number) => {
+  const sidePos = (x1: number, y1: number, x2: number, y2: number, label: string) => {
     const len = Math.hypot(x2 - x1, y2 - y1);
     if (len < 1) return null;
-    const mx = (x1 + x2) / 2;
-    const my = (y1 + y2) / 2;
+    // Halfway along, unless a lettered point is there (a midpoint M).
+    const spot = (t: number) => ({ x: x1 + (x2 - x1) * t, y: y1 + (y2 - y1) * t });
+    const taken = (q: { x: number; y: number }) =>
+      points.some((p) => p.label !== "" && !hidePoints.includes(p.id) && Math.hypot(px(p.x) - q.x, py(p.y) - q.y) < 16);
+    const { x: mx, y: my } = [0.5, 0.27, 0.73].map(spot).find((q) => !taken(q)) ?? spot(0.5);
     let nx = -(y2 - y1) / len;
     let ny = (x2 - x1) / len;
     if (nx * (mx - cxAll) + ny * (my - cyAll) < 0) {
       nx = -nx;
       ny = -ny;
     }
+    // Clear of the line by the label's own size in that direction.
+    const off = 6 + Math.abs(nx) * (label.length * 3.2 + 1) + Math.abs(ny) * 7;
+    return { x: mx + nx * off, y: my + ny * off + 4 };
+  };
+  const sideLabel = (x1: number, y1: number, x2: number, y2: number, label: string, color: string, i: number) => {
+    const at = sidePos(x1, y1, x2, y2, label);
+    if (!at) return null;
     return (
       <text
         className="gm-fade"
         style={delay(i, 0.3)}
-        x={mx + nx * 13}
-        y={my + ny * 13 + 4}
+        x={at.x}
+        y={at.y}
         fontSize="12.5"
         textAnchor="middle"
         fontFamily="serif"
@@ -178,6 +188,170 @@ export default function GeoDiagram({ spec }: { spec: GeoDiagramSpec }) {
     );
   };
 
+  // The drawn ends of every straight object: rays and lines run 26px past
+  // their points to the arrowhead.
+  const strokes = objects.flatMap((o) => {
+    if (o.kind === "angle") return [];
+    const a = get(o.from);
+    const b = get(o.to);
+    const [x1, y1, x2, y2] = [px(a.x), py(a.y), px(b.x), py(b.y)];
+    const len = Math.hypot(x2 - x1, y2 - y1) || 1;
+    const ux = ((x2 - x1) / len) * 26;
+    const uy = ((y2 - y1) / len) * 26;
+    const back = o.kind === "line" ? 1 : 0;
+    const fwd = o.kind === "segment" ? 0 : 1;
+    return [{ x1: x1 - ux * back, y1: y1 - uy * back, x2: x2 + ux * fwd, y2: y2 + uy * fwd }];
+  });
+
+  // A point's letter goes in the widest gap between the lines meeting there,
+  // so it never sits on one. (Authored labelDx/labelDy are ignored: they threw
+  // letters far from their points, and this places every one of them better.)
+  const labelHalf = (text: string) => text.length * 3.4 + 1;
+  const pointLabel = (p: GeoPointSpec): { x: number; y: number } => {
+    const x = px(p.x);
+    const y = py(p.y);
+    const dirs: number[] = [];
+    for (const s of strokes) {
+      const L = Math.hypot(s.x2 - s.x1, s.y2 - s.y1);
+      if (L < 1) continue;
+      const t = ((x - s.x1) * (s.x2 - s.x1) + (y - s.y1) * (s.y2 - s.y1)) / L;
+      const off = Math.abs((x - s.x1) * (s.y2 - s.y1) - (y - s.y1) * (s.x2 - s.x1)) / L;
+      if (off > 2 || t < -2 || t > L + 2) continue;
+      const deg = (Math.atan2(s.y2 - s.y1, s.x2 - s.x1) * 180) / Math.PI;
+      if (t < L - 3) dirs.push((deg + 360) % 360);
+      if (t > 3) dirs.push((deg + 180 + 360) % 360);
+    }
+    let best = 315; // nothing meets here: up and to the right
+    if (dirs.length) {
+      dirs.sort((a, b) => a - b);
+      let gap = -1;
+      dirs.forEach((d, i) => {
+        const g = (i + 1 < dirs.length ? dirs[i + 1] : dirs[0] + 360) - d;
+        const mid = (d + g / 2) % 360;
+        // On a tie (a point on a straight line) prefer the side above it.
+        const score = g + (Math.sin((mid * Math.PI) / 180) < 0 ? 1 : 0);
+        if (score > gap) {
+          gap = score;
+          best = mid;
+        }
+      });
+    }
+    const extra = Math.max(0, labelHalf(p.label ?? p.id) - 5);
+    const place = (deg: number) => ({
+      x: x + Math.cos((deg * Math.PI) / 180) * (13 + extra),
+      y: y + Math.sin((deg * Math.PI) / 180) * 14,
+    });
+    // Lines that merely pass nearby (an axis, a second edge) count too.
+    const room = (deg: number) => {
+      const q = place(deg);
+      return Math.min(
+        ...strokes.map((s) => {
+          const [dx, dy] = [s.x2 - s.x1, s.y2 - s.y1];
+          const t = Math.max(0, Math.min(1, ((q.x - s.x1) * dx + (q.y - s.y1) * dy) / (dx * dx + dy * dy || 1)));
+          return Math.hypot(q.x - s.x1 - dx * t, q.y - s.y1 - dy * t);
+        }),
+        99,
+      );
+    };
+    if (room(best) < 8) {
+      for (let g = 0; g < 360; g += 15) if (room(g) > room(best) + 1) best = g;
+    }
+    const at = place(best);
+    return { x: at.x, y: at.y + 4 };
+  };
+
+  // Angle marks sharing a vertex: one that contains another gets a bigger arc,
+  // so both arcs and both labels can be read.
+  const span = (o: GeoObjectSpec & { kind: "angle" }) => {
+    const at = get(o.at);
+    const a1 = dirDeg(at, get(o.from));
+    let d = dirDeg(at, get(o.to)) - a1;
+    while (d < -180) d += 360;
+    while (d > 180) d -= 360;
+    return { a1, d };
+  };
+  // An unlabelled 90° mark is a right angle, whether or not the spec says so.
+  const isRight = (o: GeoObjectSpec & { kind: "angle" }) => !!o.right || (!o.label && Math.abs(Math.abs(span(o).d) - 90) < 0.5);
+  const arcs = objects.filter((o): o is GeoObjectSpec & { kind: "angle" } => o.kind === "angle" && !isRight(o));
+  const inside = (o: GeoObjectSpec & { kind: "angle" }) => {
+    const me = span(o);
+    return arcs.filter((q) => {
+      if (q === o || q.at !== o.at) return false;
+      const it = span(q);
+      if (Math.abs(it.d) >= Math.abs(me.d)) return false;
+      let rel = it.a1 + it.d / 2 - (me.a1 + me.d / 2);
+      while (rel < -180) rel += 360;
+      while (rel > 180) rel -= 360;
+      return Math.abs(rel) < Math.abs(me.d) / 2;
+    });
+  };
+  // A narrow angle's label moves out to where the opening is wide enough.
+  const arcGeom = (o: GeoObjectSpec & { kind: "angle" }) => {
+    const { a1, d } = span(o);
+    const r = Math.min((o.radius ?? 0.8) * scale, 22) + inside(o).length * 18;
+    // With a smaller angle inside, its middle is often a drawn ray: label the
+    // part of the arc the smaller angle leaves free.
+    const inner = inside(o)[0];
+    let at = 0.5;
+    if (inner) {
+      const it = span(inner);
+      let rel = (it.a1 + it.d / 2 - a1) / d;
+      while (rel < 0) rel += 360 / Math.abs(d);
+      while (rel > 360 / Math.abs(d)) rel -= 360 / Math.abs(d);
+      at = rel < 0.5 ? 0.75 : 0.25;
+    }
+    const mid = ((a1 + d * at) * Math.PI) / 180;
+    const half = Math.abs(d / 2) * (Math.PI / 180);
+    const vx = px(get(o.at).x);
+    const vy = py(get(o.at).y);
+    if (half < 0.16) {
+      // Too narrow to hold a label at all: set it just outside the arc, on the
+      // side facing away from the rest of the figure.
+      const sides = [a1 - Math.sign(d) * 24, a1 + d + Math.sign(d) * 24].map((g) => {
+        const q = (g * Math.PI) / 180;
+        return { x: vx + Math.cos(q) * (r + 12), y: vy + Math.sin(q) * (r + 12) };
+      });
+      const far = (q: { x: number; y: number }) => Math.hypot(q.x - cxAll, q.y - cyAll);
+      const best = far(sides[0]) > far(sides[1]) ? sides[0] : sides[1];
+      return { r, x: best.x, y: best.y + 4 };
+    }
+    const dist = Math.max(r + 11, half < 0.8 ? Math.min(17 / Math.sin(inner ? half / 2 : half), 72) : 0);
+    return { r, x: vx + Math.cos(mid) * dist, y: vy + Math.sin(mid) * dist + 4 };
+  };
+
+  // Crop to what is drawn: nothing cut off, no empty band around the figure.
+  const box = { x1: Infinity, y1: Infinity, x2: -Infinity, y2: -Infinity };
+  const cover = (x: number, y: number, hw: number, hh: number) => {
+    box.x1 = Math.min(box.x1, x - hw);
+    box.x2 = Math.max(box.x2, x + hw);
+    box.y1 = Math.min(box.y1, y - hh);
+    box.y2 = Math.max(box.y2, y + hh);
+  };
+  for (const p of points) {
+    cover(px(p.x), py(p.y), 5, 5);
+    if (hidePoints.includes(p.id) || p.label === "") continue;
+    const l = pointLabel(p);
+    cover(l.x, l.y - 4, labelHalf(p.label ?? p.id) + 1, 9);
+  }
+  for (const s of strokes) {
+    cover(s.x1, s.y1, 9, 9);
+    cover(s.x2, s.y2, 9, 9);
+  }
+  for (const o of objects) {
+    if (!o.label) continue;
+    if (o.kind === "angle") {
+      const g = arcGeom(o);
+      cover(g.x, g.y - 4, o.label.length * 3.6 + 2, 8);
+      continue;
+    }
+    const a = get(o.from);
+    const b = get(o.to);
+    const at = sidePos(px(a.x), py(a.y), px(b.x), py(b.y), o.label);
+    if (at) cover(at.x, at.y - 4, o.label.length * 3.8 + 2, 9);
+  }
+  const vw = box.x2 - box.x1;
+  const vh = box.y2 - box.y1;
+
   const renderObject = (o: GeoObjectSpec, i: number) => {
     if (o.kind === "angle") {
       const at = get(o.at);
@@ -185,7 +359,7 @@ export default function GeoDiagram({ spec }: { spec: GeoDiagramSpec }) {
       const a2 = dirDeg(at, get(o.to));
       const color = resolveColor(o.color, GEO_ACCENT);
       const r = (o.radius ?? 0.8) * scale;
-      if (o.right) {
+      if (isRight(o)) {
         // small square corner
         const rad = (v: number) => (v * Math.PI) / 180;
         const s = Math.min(r, 14);
@@ -197,21 +371,17 @@ export default function GeoDiagram({ spec }: { spec: GeoDiagramSpec }) {
         const p3 = { x: c.x + u2.x * s, y: c.y + u2.y * s };
         return <path key={i} className="gm-arc-sweep" pathLength={1} style={delay(i)} d={`M ${p1.x} ${p1.y} L ${p2.x} ${p2.y} L ${p3.x} ${p3.y}`} fill="none" stroke={color} strokeWidth={1.6} />;
       }
-      // label position: middle of the arc, a bit outside
-      let d = a2 - a1;
-      while (d < -180) d += 360;
-      while (d > 180) d -= 360;
-      const mid = ((a1 + a1 + d) / 2 * Math.PI) / 180;
+      const g = arcGeom(o);
       return (
         <g key={i}>
-          <path className="gm-arc-sweep" pathLength={1} style={delay(i)} d={arcPath(px(at.x), py(at.y), Math.min(r, 22), a1, a2)} fill="none" stroke={color} strokeWidth={1.8} />
+          <path className="gm-arc-sweep" pathLength={1} style={delay(i)} d={arcPath(px(at.x), py(at.y), g.r, a1, a2)} fill="none" stroke={color} strokeWidth={1.8} />
           {o.label && (
             <text
               className="gm-fade"
               style={delay(i, 0.3)}
-              x={px(at.x) + Math.cos(mid) * (Math.min(r, 22) + 11)}
-              y={py(at.y) + Math.sin(mid) * (Math.min(r, 22) + 11) + 4}
-              fontSize="11"
+              x={g.x}
+              y={g.y}
+              fontSize="12"
               textAnchor="middle"
               fill={color}
             >
@@ -274,15 +444,21 @@ export default function GeoDiagram({ spec }: { spec: GeoDiagramSpec }) {
   };
 
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} width="100%" style={{ maxWidth: 340 }} role="img" aria-label={chrome("Geometry diagram", lang)}>
+    <svg viewBox={`${box.x1} ${box.y1} ${vw} ${vh}`} width="100%" style={{ maxWidth: Math.round(vw * 1.06) }} role="img" aria-label={chrome("Geometry diagram", lang)}>
       {objects.map(renderObject)}
       {points
         .filter((p) => !hidePoints.includes(p.id) && p.label !== "")
-        .map((p) => (
-          <g key={p.id} className="gm-fade" style={{ animationDelay: `${dotDelay.toFixed(2)}s` }}>
-            <PointDot x={px(p.x)} y={py(p.y)} label={p.label ?? p.id} dx={(p.labelDx ?? 0) * scale * 0.1} dy={-(p.labelDy ?? 0) * scale * 0.1} />
-          </g>
-        ))}
+        .map((p) => {
+          const l = pointLabel(p);
+          return (
+            <g key={p.id} className="gm-fade" style={{ animationDelay: `${dotDelay.toFixed(2)}s` }}>
+              <PointDot x={px(p.x)} y={py(p.y)} />
+              <text x={l.x} y={l.y} textAnchor="middle" fontSize="13" fontStyle="italic" fontFamily="serif" fill="var(--fg)">
+                {p.label ?? p.id}
+              </text>
+            </g>
+          );
+        })}
     </svg>
   );
 }

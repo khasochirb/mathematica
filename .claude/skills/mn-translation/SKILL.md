@@ -124,6 +124,9 @@ never. `тэнцэтгэл биш` is canonical; the six occurrences that had sh
 the Grade 7 mirror are fixed and gated.
 
 
+**Word problem is `өгүүлбэртэй бодлого`**, never «үгэн бодлого» (Khas,
+2026-12-23; enforced by `mn_terms.py`).
+
 Core: тэгшитгэл (equation) · тэнцэтгэл биш (inequality) · пропорц,
 пропорциональ хамаарал · пропорциональ тогтмол (constant of
 proportionality) · үржүүлэгч (multiplier) · хувь (percent) · хувийн

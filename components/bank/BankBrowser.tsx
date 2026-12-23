@@ -21,7 +21,10 @@ import AnswerPrompt, { type AnswerOutcome } from "./AnswerPrompt";
 import { logBankAttempt } from "@/lib/learning-log";
 import { type BankChrome, defaultBankChrome, levelLabel } from "./bank-chrome";
 import { buildSlots, spreadIndex } from "@/lib/bank-slots";
-import DownloadPdfButton from "@/components/pdf/DownloadPdfButton";
+import { catalogSubject, similarVariant } from "@/lib/worksheet";
+import WorksheetBuilder from "@/components/pdf/WorksheetBuilder";
+import RatioFigure from "@/components/genmath/interactive/RatioFigure";
+import { SelfAnswer } from "./Tutor";
 
 // The unit's exercise set, textbook style: a numbered list that INTERLEAVES
 // the unit's problem types (round-robin), so consecutive problems are
@@ -65,12 +68,12 @@ export default function BankBrowser({ topic: topicEn, topicMn, unit: unitEn, chr
           </div>
         </div>
 
-        <div className="flex items-start justify-between gap-4">
+        <div className="flex flex-wrap items-start justify-between gap-4">
           <h1 className="serif" style={{ fontWeight: 400, fontSize: "clamp(30px, 5vw, 48px)", letterSpacing: "-0.04em", lineHeight: 1.02, color: "var(--fg)" }}>
             {unit.title}
           </h1>
           <div className="flex-shrink-0 mt-2">
-            <DownloadPdfButton source={{ kind: "bank", bank: topicEn.slug, unit: unit.id }} langs={topicMn ? ["mn", "en"] : ["en"]} />
+            <WorksheetBuilder subjects={[catalogSubject(topicEn, topicMn ?? null)]} unitId={unit.id} />
           </div>
         </div>
         <p className="mt-3" style={{ color: "var(--fg-1)", fontSize: 15.5, maxWidth: "58ch" }}>
@@ -238,24 +241,19 @@ function ExerciseSet({ topic, forms, userId, mn }: { topic: BankTopic; forms: Ba
 // There is no bare "Solution" button any more. The old row put reveal one
 // click away from an unsolved problem, which a student told us was too
 // tempting to resist; the way to the solution now runs through an answer.
-function ExerciseRow({
-  topic, form, mode, initialIndex, number, userId, mn,
+export function ExerciseRow({
+  topic, form, mode, initialIndex, number, userId, mn, label,
 }: {
   topic: BankTopic; form: BankForm; mode: AnswerMode; initialIndex: number; number: number; userId?: string | null; mn: boolean;
+  /** The topic a mixed set's problem comes from. */
+  label?: string;
 }) {
   const [idx, setIdx] = useState(initialIndex);
   const [outcome, setOutcome] = useState<AnswerOutcome | null>(null);
   const v = form.variants[idx] ?? form.variants[0];
 
   function reroll() {
-    const n = form.variants.length;
-    if (n < 2) {
-      setOutcome(null);
-      return;
-    }
-    let j = Math.floor(Math.random() * (n - 1));
-    if (j >= idx) j += 1;
-    setIdx(j);
+    setIdx((i) => similarVariant(form, i));
     setOutcome(null);
   }
 
@@ -269,7 +267,9 @@ function ExerciseRow({
       unit: form.unit,
       formId: form.id,
       variantId: v.id,
-      answer: { picked: o.picked ?? null, typed: o.typed ?? null, revealed: o.revealed },
+      answer: v.answerFormat === "self"
+        ? { selfMarkedCorrect: o.correct, revealed: o.revealed }
+        : { picked: o.picked ?? null, typed: o.typed ?? null, revealed: o.revealed },
       source: "practice",
       timeSpentMs: null,
       hintsUsed: 0,
@@ -284,6 +284,7 @@ function ExerciseRow({
           {number}.
         </span>
         <div className="flex-1 min-w-0">
+          {label && <p className="mb-1 text-[12px]" style={{ color: "var(--fg-2)" }}>{label}</p>}
           <p className="font-sans" style={{ fontSize: 15.5, lineHeight: 1.5, color: "var(--fg)" }}>
             <MathText text={v.statement} />
           </p>
@@ -292,15 +293,26 @@ function ExerciseRow({
               <GeoDiagram spec={v.geoFigure} />
             </div>
           )}
+          {v.figure && (
+            <div className="mt-2" style={{ maxWidth: 440 }}>
+              <RatioFigure figure={v.figure} />
+            </div>
+          )}
 
-          <AnswerPrompt
-            key={v.id}
-            variant={v}
-            mode={mode}
-            outcome={outcome}
-            onCommit={commit}
-            salt={v.id}
-          />
+          {v.answerFormat === "self" ? (
+            <div className="mt-3">
+              <SelfAnswer key={v.id} model={v.modelAnswer ?? v.options[v.correctIndex]} outcome={outcome} onCommit={commit} mn={mn} />
+            </div>
+          ) : (
+            <AnswerPrompt
+              key={v.id}
+              variant={v}
+              mode={mode}
+              outcome={outcome}
+              onCommit={commit}
+              salt={v.id}
+            />
+          )}
 
           {outcome && (
             <div className="mt-2.5 rounded-lg px-3.5 py-3" style={{ background: "var(--bg-1)", border: "1px solid var(--line)" }}>

@@ -9,8 +9,24 @@
 // points at the site for the step-by-step solution (Khas, 23 Nov 2026; the
 // reasoning is in docs/pdf-export.md).
 
+import { COUNT_CHOICES, MAX_SHEETS } from "@/lib/worksheet";
+
+/** A generated worksheet: sheet `sheet` of a set of `of`, all from one seed. */
+export type SetSource = {
+  kind: "set";
+  bank: string;
+  /** Unit ids; empty means the whole subject, mixed. */
+  units: string[];
+  /** "exam": one paper across the topics, with a time and a score line. */
+  style: "practice" | "exam";
+  count: number;
+  seed: number;
+  sheet: number;
+  of: number;
+};
+
 export type PdfSource =
-  | { kind: "bank"; bank: string; unit: string; level: 0 | 1 | 2 | 3; count: number }
+  | SetSource
   | { kind: "exam"; examId: string }
   | { kind: "esh"; testKey: string }
   | { kind: "sat"; testId: string }
@@ -27,13 +43,6 @@ export type PdfOptions = {
   nameLine: boolean;
 };
 
-// A worksheet, not the whole pool: a unit holds up to 432 problems, and a
-// 400-problem PDF is both useless on paper and too slow to render inside
-// the server's time limit (the "all" option is why some downloads failed,
-// Dec 2026).
-export const COUNT_CHOICES = [10, 20, 40] as const;
-export const DEFAULT_COUNT = 20;
-
 const SLUG = /^[a-z0-9][a-z0-9-]{0,63}$/;
 const TEST_KEY = /^[0-9A-Z]{2,6}$/;
 
@@ -47,15 +56,23 @@ function str(v: unknown): string | null {
 export function parsePdfOptions(raw: Raw): PdfOptions | null {
   const kind = str(raw.kind);
   let source: PdfSource;
-  if (kind === "bank") {
+  if (kind === "set") {
     const bank = str(raw.bank);
-    const unit = str(raw.unit);
-    if (!bank || !unit || !SLUG.test(bank) || !SLUG.test(unit)) return null;
-    const levelN = Number(raw.level ?? 0);
-    if (![0, 1, 2, 3].includes(levelN)) return null;
-    const count = Number(raw.count ?? DEFAULT_COUNT);
-    if (!(COUNT_CHOICES as readonly number[]).includes(count)) return null;
-    source = { kind, bank, unit, level: levelN as 0 | 1 | 2 | 3, count };
+    if (!bank || !SLUG.test(bank)) return null;
+    const list = Array.isArray(raw.units) ? raw.units : str(raw.units)?.split(",").filter(Boolean) ?? [];
+    if (list.length > 40 || !list.every((u): u is string => typeof u === "string" && SLUG.test(u))) return null;
+    const style = str(raw.style) ?? "practice";
+    if (style !== "practice" && style !== "exam") return null;
+    const int = (v: unknown, lo: number, hi: number) => {
+      const n = typeof v === "number" ? v : typeof v === "string" && /^\d{1,10}$/.test(v) ? Number(v) : NaN;
+      return Number.isInteger(n) && n >= lo && n <= hi ? n : null;
+    };
+    const count = int(raw.count, 1, 100);
+    const seed = int(raw.seed, 0, 0xffffffff);
+    const of = int(raw.of, 1, MAX_SHEETS);
+    const sheet = of === null ? null : int(raw.sheet, 1, of);
+    if (count === null || !(COUNT_CHOICES as readonly number[]).includes(count) || seed === null || of === null || sheet === null) return null;
+    source = { kind, bank, units: Array.from(new Set(list)).sort(), style, count, seed, sheet, of };
   } else if (kind === "exam") {
     const examId = str(raw.examId);
     if (!examId || !SLUG.test(examId)) return null;
@@ -94,11 +111,14 @@ export function canonicalQuery(o: PdfOptions): string {
   const p = new URLSearchParams();
   const s = o.source;
   p.set("kind", s.kind);
-  if (s.kind === "bank") {
+  if (s.kind === "set") {
     p.set("bank", s.bank);
-    p.set("unit", s.unit);
-    p.set("level", String(s.level));
+    p.set("units", s.units.join(","));
+    p.set("style", s.style);
     p.set("count", String(s.count));
+    p.set("seed", String(s.seed));
+    p.set("sheet", String(s.sheet));
+    p.set("of", String(s.of));
   } else if (s.kind === "exam") p.set("examId", s.examId);
   else if (s.kind === "esh") p.set("testKey", s.testKey);
   else if (s.kind === "sat") p.set("testId", s.testId);
@@ -117,8 +137,11 @@ export function canonicalQuery(o: PdfOptions): string {
 export function pdfFileName(o: PdfOptions, date = new Date()): string {
   const s = o.source;
   const slug =
-    s.kind === "bank"
-      ? `${s.bank}-${s.unit}`
+    s.kind === "set"
+      ? // "grade-8-linear-equations-2of3"; a mix of topics or a paper says so instead.
+        [/^\d+$/.test(s.bank) ? `grade-${s.bank}` : s.bank, s.style === "exam" ? "exam" : s.units.length === 1 ? s.units[0] : "mixed", s.of > 1 ? `${s.sheet}of${s.of}` : ""]
+          .filter(Boolean)
+          .join("-")
       : s.kind === "exam"
         ? s.examId
         : s.kind === "esh"

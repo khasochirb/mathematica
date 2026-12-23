@@ -5,8 +5,10 @@ import { useLang } from "@/lib/lang-context";
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, BookOpen } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Shuffle } from "lucide-react";
 import TopicLink from "@/components/genmath/TopicLink";
+import WorksheetBuilder from "@/components/pdf/WorksheetBuilder";
+import { catalogSubject } from "@/lib/worksheet";
 import { useAuth } from "@/lib/auth-context";
 import {
   type BankTopic,
@@ -48,7 +50,7 @@ export default function BankUnitList({ topic: topicEn, topicMn, chrome }: { topi
         <h1 className="serif" style={{ fontWeight: 400, fontSize: "clamp(30px, 5vw, 48px)", letterSpacing: "-0.04em", lineHeight: 1.02, color: "var(--fg)" }}>
           {topic.title}
         </h1>
-        <p className="mt-3 mb-8" style={{ color: "var(--fg-1)", fontSize: 16, maxWidth: "58ch" }}>
+        <p className="mt-3 mb-5" style={{ color: "var(--fg-1)", fontSize: 16, maxWidth: "58ch" }}>
           {mn ? (
             c.courseHref ? (
               <>
@@ -86,6 +88,16 @@ export default function BankUnitList({ topic: topicEn, topicMn, chrome }: { topi
           )}
           </>)}
         </p>
+
+        <div className="mb-8 flex flex-wrap gap-2">
+          {/* Mixed practice on screen exists for the course banks only. */}
+          {c.topicBase.startsWith("/math/problem-bank/") && (
+            <Link href={`${c.topicBase}/mixed`} className="btn btn-primary">
+              <Shuffle className="h-4 w-4" /> {mn ? "Холимог дасгал бодох" : "Practice mixed problems"}
+            </Link>
+          )}
+          <WorksheetBuilder subjects={[catalogSubject(topicEn, topicMn ?? null)]} className="btn btn-line" />
+        </div>
 
         <div className="space-y-3">
           {topic.units.map((u, i) => {

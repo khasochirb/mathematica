@@ -35,8 +35,6 @@ function rich(s) {
     .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
     .replace(/\n/g, "<br>");
 }
-const star = (on) => `<svg class="star" viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.5 6 .8-4.4 4.2 1.1 6L10 15.2 4.7 18.1l1.1-6L1.4 7.9l6-.8z" fill="${on ? "#000" : "#fff"}" stroke="#000" stroke-width="1.2"/></svg>`;
-const stars = (n) => `<span class="stars" title="${n}">${[1, 2, 3].map((k) => star(k <= n)).join("")}</span>`;
 const skillNo = (s) => s.split(".").pop();
 
 // ---------- shared blocks ----------
@@ -60,7 +58,7 @@ async function before(b) {
 <p class="upside">Хариу: ${b.ans.map((a, i) => `<b>${i + 1})</b> ${rich(a)}`).join(" &nbsp; ")}</p></section>`;
 }
 const partHead = (p, letter = p.part) =>
-  `<div class="part"><h2>${p.challenge ? "Сорил" : `${letter} хэсэг. ${rich(p.title)}`}</h2>${p.stars ? stars(p.stars) : ""}</div>${p.intro ? `<p class="intro">${rich(p.intro)}</p>` : ""}`;
+  `<div class="part"><h2>${p.challenge ? "Сорил" : `${letter} хэсэг. ${rich(p.title)}`}</h2></div>${p.intro ? `<p class="intro">${rich(p.intro)}</p>` : ""}`;
 // the heading, its instruction and the first problem never come apart
 const glue = (head, blocks) => `<div class="keep">${head}${blocks[0] || ""}</div>${blocks.slice(1).join("")}`;
 
@@ -73,8 +71,8 @@ const subparts = (ps) => (ps ? `<div class="subs">${ps.map((p, i) => `<div><b>${
 const figure = (f) => (f ? `<div class="figwrap">${draw(f)}</div>` : "");
 const body = (it) => `<div class="stmt">${rich(it.text)}</div>${it.given ? `<div class="given">${rich(it.given)}</div>` : ""}`;
 
-function problem(it, { space = true, points = false, level = false } = {}) {
-  const pts = points ? `<span class="pts">${it.points} оноо</span>` : level ? `<span class="pts">${stars(it.level)}</span>` : "";
+function problem(it, { space = true, points = false } = {}) {
+  const pts = points ? `<span class="pts">${it.points} оноо</span>` : "";
   return `<section class="prob keep"><span class="n">${it.n}</span><div class="pb">${pts}${body(it)}${figure(it.fig)}${subparts(it.parts)}${it.options ? options(it.options) : ""}
 ${space ? `<div class="space" style="height:${it.options ? 14 : it.space}mm"></div>${it.options ? "" : `<div class="ans">Хариу: <i></i></div>`}` : ""}</div></section>`;
 }
@@ -107,7 +105,7 @@ const DOCS = {
 ${(d.body || []).map((p) => `<p>${rich(p)}</p>`).join("")}${d.list ? `<ol class="steps">${d.list.map((x) => `<li>${rich(x)}</li>`).join("")}</ol>` : ""}
 ${d.table ? table(d.table.head, d.table.rows) : ""}</div>${d.fig ? `<div class="figwrap">${draw(d.fig)}<p class="cap">${rich(d.fig.alt)}</p></div>` : ""}</div>
 <p class="why"><b>Яагаад?</b> ${rich(d.why)}</p></section>`;
-    const ex = (e, i) => `<section class="ex keep"><h4>Жишээ ${i + 1}. ${rich(e.title)} ${stars(e.level)}</h4><div class="stmt">${rich(e.text)}</div>
+    const ex = (e, i) => `<section class="ex keep"><h4>Жишээ ${i + 1}. ${rich(e.title)}</h4><div class="stmt">${rich(e.text)}</div>
 <ol class="steps">${e.steps.map((s) => `<li>${rich(s)}</li>`).join("")}</ol><p class="final"><b>Хариу:</b> ${rich(e.answer)}</p></section>`;
     return { kind: "Сэдвийн хуудас", url: S.urls.topic, html:
       banner("Сэдвийн хуудас", "Энэ хуудсаар сэдвийн гол санааг уншиж, жишээнүүдийг дагаж бодоорой. Дараа нь дасгалын багц руу орно.") +
@@ -121,7 +119,6 @@ ${d.table ? table(d.table.head, d.table.rows) : ""}</div>${d.fig ? `<div class="
     return { kind: "Дасгалын багц", url: S.urls.bank, html:
       banner("Дасгалын багц", "Бодлогууд хялбараас хүнд рүү явна. Бодолтоо зай дээр нь бичиж, хариугаа шалгаад дараагийнх руу орно.",
         [`${S.practice.reduce((a, p) => a + p.items.length, 0)} бодлого`, "Тооны машин ашиглахгүй", "Бүрэн бодолт: PracticeSet_Solutions"]) +
-      `<p class="legend">${stars(1)} нэг санаа &nbsp;&nbsp; ${stars(2)} хоёр, гурван алхам &nbsp;&nbsp; ${stars(3)} олон алхам</p>` +
       (await before(S.beforePractice)) + S.practice.map((p) => glue(partHead(p), problems(p.items))).join("") };
   },
   async PracticeSet_Solutions() {
@@ -158,7 +155,7 @@ ${d.table ? table(d.table.head, d.table.rows) : ""}</div>${d.fig ? `<div class="
       banner("Бодлогын сан", "Нэг чадвар бүрийг тусад нь, хялбараас хүнд рүү давтана. Бодолтоо дэвтэр дээрээ бичээрэй. Эдгээр бодлого сайт дээр мөн бий.",
         [`${b.reduce((a, p) => a + p.items.length, 0)} бодлого`, "Тооны машин ашиглахгүй", "Бүрэн бодолт: ProblemBank_Solutions"]) +
       table(["Хэсэг", "Агуулга", "Бодлого"], b.map((p) => [p.part, p.title, String(p.items.length)])) +
-      b.map((p) => glue(partHead(p), p.items.map((i) => problem(i, { space: false, level: true })))).join("") };
+      b.map((p) => glue(partHead(p), p.items.map((i) => problem(i, { space: false })))).join("") };
   },
   async ProblemBank_Solutions() {
     const b = bank();
@@ -196,7 +193,7 @@ const CSS = `
 @page{size:A4;margin:18mm 18mm 20mm}
 *:not(.katex *){box-sizing:border-box}
 body{margin:0;font:11.5pt/1.42 "Liberation Serif",Tinos,serif;color:#000;-webkit-print-color-adjust:exact}
-p{margin:0 0 1.6mm}h1,h2,h3,h4,.kind,.code,.part,.n,.tag,.stars,.meta,.pts,th{font-family:"Liberation Sans",Arimo,sans-serif}
+p{margin:0 0 1.6mm}h1,h2,h3,h4,.kind,.code,.part,.n,.tag,.meta,.pts,th{font-family:"Liberation Sans",Arimo,sans-serif}
 .katex{font-size:1.06em}.katex .text,.katex .cyrillic_fallback{font-family:"Liberation Serif",serif}.katex-display{margin:1.6mm 0;text-align:left}.katex-display>.katex{text-align:left}
 .nb,.katex{white-space:nowrap}.katex .base{margin:.16em 0 .1em}.keep{break-inside:avoid}.newpage{break-before:page}
 .banner{display:flex;gap:5mm;align-items:center;border-top:1.2mm solid #0a5cae;border-bottom:.3mm solid #000;padding:3mm 0;margin-bottom:3mm}
@@ -206,8 +203,7 @@ h1{font-size:20pt;line-height:1.1;margin:0}.kind{margin:1mm 0 0;font-size:12pt}
 h2{font-size:14pt;margin:0;line-height:1.25}h2.sec{margin:5mm 0 2mm;border-bottom:.3mm solid #000;padding-bottom:.8mm;break-after:avoid}
 h3{font-size:12.5pt;margin:3mm 0 1mm;break-after:avoid}h4{font-size:11.5pt;margin:0 0 1mm;break-after:avoid}
 .part{display:flex;justify-content:space-between;align-items:center;gap:4mm;margin:6mm 0 1.5mm;padding:1.6mm 3mm;border:.4mm solid #000;border-left:2.4mm solid #0a5cae;break-after:avoid}
-.intro{font-style:italic;break-after:avoid;margin-bottom:2.5mm}.stars{white-space:nowrap}.star{width:3.9mm;height:3.9mm;vertical-align:-.6mm;margin-left:.4mm}
-.legend{font-size:11pt}
+.intro{font-style:italic;break-after:avoid;margin-bottom:2.5mm}
 .learn ul{margin:1mm 0 2mm;padding-left:6mm}
 .before{border:.5mm solid #000;padding:3mm 4mm;margin:3mm 0 2mm}.before h2{margin-bottom:1mm}
 .q5{margin:0 0 2mm;padding-left:6mm;columns:2;column-gap:8mm}.q5 li{break-inside:avoid;padding:.5mm 0}

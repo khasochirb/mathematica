@@ -20,3 +20,5 @@ node scripts/topic-pack/render.js G8-ALG-04   # draws all seven PDFs (or name so
 
 - **G8-ALG-04 v1** (23 Dec 2026): first sample. Topic Sheet, Practice Set,
   Quiz, Problem Bank, and worked solutions for the last three.
+- **G8-ALG-04 v2** (23 Dec 2026): Khas's corrections. «Үгэн бодлого» is now
+  «Өгүүлбэртэй бодлого» and the difficulty stars are gone.

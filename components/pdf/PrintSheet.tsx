@@ -42,8 +42,11 @@ const T = {
     questions: "Бодлого",
     questionsRange: (a: string, b: string) => `${a}–${b}-р бодлого`,
     sitePos: (n: number) => `сайтад №${n}`,
-    howTo:
-      "Хэсэг бүрийн бодлого хялбараас хэцүү рүү эрэмбэлэгдсэн. Сонгох бодлого бүр нэг л зөв хариутай: үсгийг нь дугуйлна. Хариуны нүдтэй бодлогод хариугаа нүдэнд бичнэ.",
+    howTo: "Сонгох бодлогод зөв хариултын үсгийг дугуйлж, бусад бодлогын хариуг зураас дээр бичнэ.",
+    howToWrite: "Бодлого бүрийн хариуг зураас дээр бичнэ.",
+    howToChoose: "Бодлого бүр нэг зөв хариулттай. Үсгийг нь дугуйлна.",
+    score: "Оноо",
+    topics: "Бодлогуудын сэдэв",
     solutions:
       "Бодлого бүрийн дараах «сайтад №» гэсэн дугаараар сайтын нэгжийн хуудаснаас алхам алхмаар бодолт, сануулга, алдааны тайлбарыг олно:",
     solutionsSit: "Энэ тестийг сайт дээр бөглөөд, бодлого бүрийн бодолтыг алхам алхмаар үзээрэй:",
@@ -61,8 +64,11 @@ const T = {
     questions: "Questions",
     questionsRange: (a: string, b: string) => `Questions ${a}–${b}`,
     sitePos: (n: number) => `site #${n}`,
-    howTo:
-      "Within each part the questions run from easier to harder. Multiple-choice questions have exactly one correct answer: circle it. Questions with an answer box are student-produced response: write your answer in the box.",
+    howTo: "Where there are choices, circle the letter of the correct one. Write every other answer on the answer line.",
+    howToWrite: "Write each answer on the answer line.",
+    howToChoose: "Each question has one correct answer. Circle its letter.",
+    score: "Score",
+    topics: "Questions by topic",
     solutions:
       "Step-by-step solutions, hints and mistake explanations are on the site: find each problem on the unit page by its “site #”.",
     solutionsSit: "Sit this paper on the site to see a step-by-step solution for every question:",
@@ -130,11 +136,108 @@ function rangeOf(sec: SheetSection): [string, string] {
 // Covers
 // ---------------------------------------------------------------------------
 
+// The standard sheet's masthead: subject, title and logo on one line of sight,
+// then a single quiet row for the student to fill in.
+function Masthead({ sheet, t, nameLine }: { sheet: Sheet; t: Tx; nameLine: boolean }) {
+  const items = sheet.sections.flatMap((s) => s.items);
+  const choose = items.some((i) => i.options);
+  const write = items.some((i) => i.spr);
+  return (
+    <header className="pp-cover mh">
+      <div className="mh-top">
+        <div className="mh-text">
+          <div className="mh-kicker">{sheet.kicker}</div>
+          <h1 className="mh-title">{sheet.title}</h1>
+          {sheet.subtitle && <p className="mh-sub">{sheet.subtitle}</p>}
+        </div>
+        <LogoLockup className="mh-logo" markColor="#0a74da" textColor="#0f2747" />
+      </div>
+      <div className="mh-facts">
+        {(sheet.facts ?? [sheet.tagline]).map((f) => (
+          <span key={f}>{f}</span>
+        ))}
+      </div>
+      {(nameLine || sheet.scoreOf) && (
+        <div className="mh-fill">
+          {nameLine && (
+            <>
+              <span>{t.name}</span>
+              <i className="long" />
+              <span>{t.date}</span>
+              <i />
+            </>
+          )}
+          {sheet.scoreOf ? (
+            <>
+              <span>{t.score}</span>
+              <i className="short" />
+              <span className="mh-of">/ {sheet.scoreOf}</span>
+            </>
+          ) : null}
+        </div>
+      )}
+      <p className="mh-howto">{choose && write ? t.howTo : choose ? t.howToChoose : t.howToWrite}</p>
+    </header>
+  );
+}
+
+function StandardItem({ item, t }: { item: SheetItem; t: Tx }) {
+  // A drawing stands beside its question; a chart needs the full width.
+  const beside = !!item.geoFigure || item.figure?.mode === "geo";
+  const body = (
+    <>
+      <p className="pp-statement">
+        <MathText text={item.statement} />
+      </p>
+      {!beside && <Figures item={item} />}
+      {item.options && (
+        <ol className="pp-options st-options" style={{ gridTemplateColumns: `repeat(${beside ? Math.min(2, optionColumns(item, 4, false)) : optionColumns(item, 4, false)}, minmax(0, 1fr))` }}>
+          {item.options.map((o) => (
+            <li key={o.label}>
+              <b>{o.label}</b>
+              <span>
+                <MathText text={o.text} />
+              </span>
+            </li>
+          ))}
+        </ol>
+      )}
+    </>
+  );
+  return (
+    <section className="pp-item st-item">
+      <span className="st-num">{item.n}</span>
+      <div className="pp-body">
+        {beside ? (
+          <div className="st-beside">
+            <div>{body}</div>
+            <Figures item={item} />
+          </div>
+        ) : (
+          body
+        )}
+        <div className="pp-space" />
+        {item.written ? (
+          <div className="st-lines">
+            <span>{t.answer}</span>
+            <i />
+            <i />
+          </div>
+        ) : item.spr ? (
+          <div className="st-answer">
+            <span>{t.answer}</span>
+            <i />
+          </div>
+        ) : null}
+      </div>
+    </section>
+  );
+}
+
 function BookletCover({ sheet, t, nameLine }: { sheet: Sheet; t: Tx; nameLine: boolean }) {
-  const sat = sheet.style === "sat";
-  const test = sat && sheet.reference;
-  const big = sat ? sheet.kicker : sheet.title;
-  const blue = sat ? sheet.title : [sheet.subtitle, sheet.kicker].filter(Boolean).join(" · ");
+  const test = sheet.reference;
+  const big = sheet.kicker;
+  const blue = sheet.title;
   const multi = sheet.sections.length > 1 || sheet.sections[0]?.label;
   const total = sheet.sections.reduce((s, x) => s + x.items.length, 0);
   return (
@@ -556,6 +659,21 @@ function SectionBanner({ sheet, sec, t }: { sheet: Sheet; sec: SheetSection; t: 
       </div>
     );
   }
+  if (sheet.style === "standard") {
+    return (
+      <div className="st-part">
+        <h2>
+          <span>{sec.label}</span>
+          {sec.title}
+        </h2>
+        {sec.note && (
+          <p>
+            <MathText text={sec.note} />
+          </p>
+        )}
+      </div>
+    );
+  }
   const banner = (
     <h2 className="pp-banner">
       <span>
@@ -637,10 +755,15 @@ function EshAnswerSheet({ sheet }: { sheet: Sheet }) {
 }
 
 function AnswerKey({ sheet, t, solutionsUrl, qrSvg }: { sheet: Sheet; t: Tx; solutionsUrl: string; qrSvg: string }) {
+  // The standard sheet numbers straight through its parts, so its key is one list.
+  const sections = sheet.style === "standard" ? [{ label: "", title: "", items: sheet.sections.flatMap((x) => x.items) }] : sheet.sections;
   return (
     <section className="pp-key">
       <h2 className="pp-key-h">{t.key}</h2>
-      {sheet.sections.map((sec, si) => (
+      {sheet.style === "standard" && (
+        <p className="st-key-of">{[sheet.kicker, sheet.title, ...(sheet.facts ?? []).slice(1)].join(" · ")}</p>
+      )}
+      {sections.map((sec, si) => (
         <div key={si} className="pp-key-sec">
           {sec.label && (
             <div className="pp-key-sh">
@@ -672,6 +795,19 @@ function AnswerKey({ sheet, t, solutionsUrl, qrSvg }: { sheet: Sheet; t: Tx; sol
           )}
         </div>
       ))}
+      {sheet.topics && (
+        <div className="st-topics">
+          <h3>{t.topics}</h3>
+          <ul>
+            {sheet.topics.map((x) => (
+              <li key={x.path}>
+                <span>{x.title}</span>
+                <b>{x.items.join(", ")}</b>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       <div className="pp-solutions">
         <div className="pp-qr" dangerouslySetInnerHTML={{ __html: qrSvg }} />
         <div>
@@ -759,6 +895,8 @@ export default function PrintSheet({
       <IbCover sheet={sheet} nameLine={nameLine} t={t} />
     ) : sheet.style === "esh" ? (
       <EshCover sheet={sheet} nameLine={nameLine} />
+    ) : sheet.style === "standard" ? (
+      <Masthead sheet={sheet} t={t} nameLine={nameLine} />
     ) : (
       <BookletCover sheet={sheet} t={t} nameLine={nameLine} />
     );
@@ -773,7 +911,9 @@ export default function PrintSheet({
             {(() => {
               const cols = sheet.style === "esh" && sec.items.every((i) => i.options);
               const render = (item: SheetItem, i: number) =>
-                sheet.style === "ib" ? (
+                sheet.style === "standard" ? (
+                  <StandardItem key={`${item.n}-${i}`} item={item} t={t} />
+                ) : sheet.style === "ib" ? (
                   <IbItem key={`${item.n}-${i}`} item={item} lines={(!!sheet.ib && sec.label === "Section A") || space} />
                 ) : sheet.style === "esh" ? (
                   <EshItem key={`${item.n}-${i}`} item={item} />

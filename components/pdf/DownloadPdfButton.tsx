@@ -5,16 +5,15 @@ import { Download, Loader2, Printer, X } from "lucide-react";
 import { useLang } from "@/lib/lang-context";
 import { useAuth } from "@/lib/auth-context";
 import { fetchWithAuth } from "@/lib/api";
-import { COUNT_CHOICES, DEFAULT_COUNT, type PdfSource } from "@/lib/pdf/options";
 
-// "Download PDF" next to a problem-bank unit, a course exam, an ЭШ paper, a
-// SAT practice test or an IB paper.
+// "Download PDF" next to a fixed paper: a course exam, an ЭШ paper, a SAT
+// practice test or an IB paper. Problem-bank sheets are generated, several at
+// a time, by WorksheetBuilder.
 // Opens a small dialog, asks the server for a PDF (POST /api/pdf), and saves
 // it. If the server render fails, it offers the browser's own print dialog
 // on the same printable page instead.
 
 type Source =
-  | { kind: "bank"; bank: string; unit: string }
   | { kind: "exam"; examId: string }
   | { kind: "esh"; testKey: string }
   | { kind: "sat"; testId: string }
@@ -24,11 +23,6 @@ const L = {
   mn: {
     button: "PDF татах",
     title: "PDF татах",
-    problems: "Бодлого",
-    first: (n: number) => `${n} бодлого`,
-    level: "Түвшин",
-    anyLevel: "Бүх түвшин",
-    levelN: (n: number) => `${n}-р түвшин`,
     answers: "Хариу",
     noAnswers: "Хариугүй",
     key: "Төгсгөлд нь хариутай",
@@ -41,16 +35,11 @@ const L = {
     failed: "PDF үүсгэж чадсангүй. Хэвлэх цонхоор нь хадгалаарай.",
     openPrint: "Хэвлэх хувилбарыг нээх",
     signIn: "PDF татахын тулд нэвтэрнэ үү.",
-    limited: "Нэг цагт 20-оос олон удаа татах боломжгүй. Дараа дахин оролдоорой.",
+    limited: "Нэг цагт 40-өөс олон удаа татах боломжгүй. Дараа дахин оролдоорой.",
   },
   en: {
     button: "Download PDF",
     title: "Download PDF",
-    problems: "Problems",
-    first: (n: number) => `${n} problems`,
-    level: "Level",
-    anyLevel: "All levels",
-    levelN: (n: number) => `Level ${n}`,
     answers: "Answers",
     noAnswers: "No answers",
     key: "Answer key at the end",
@@ -63,7 +52,7 @@ const L = {
     failed: "Couldn't create the PDF. Save it from the print dialog instead.",
     openPrint: "Open printable version",
     signIn: "Sign in to download a PDF.",
-    limited: "That's more than 20 downloads in an hour. Try again later.",
+    limited: "That's more than 40 downloads in an hour. Try again later.",
   },
 };
 
@@ -81,8 +70,6 @@ export default function DownloadPdfButton({
   const { user } = useAuth();
   const t = L[siteLang === "mn" ? "mn" : "en"];
   const [open, setOpen] = useState(false);
-  const [count, setCount] = useState<number>(DEFAULT_COUNT);
-  const [level, setLevel] = useState<0 | 1 | 2 | 3>(0);
   const [answers, setAnswers] = useState<"none" | "key">("key");
   const [space, setSpace] = useState(false);
   const [nameLine, setNameLine] = useState(true);
@@ -93,18 +80,14 @@ export default function DownloadPdfButton({
   const [error, setError] = useState<string | null>(null);
   const [fallback, setFallback] = useState<string | null>(null);
 
-  const isBank = source.kind === "bank";
-
   async function download() {
     setBusy(true);
     setError(null);
     setFallback(null);
-    const full: PdfSource =
-      source.kind === "bank" ? { ...source, level, count } : source;
     try {
       const res = await fetchWithAuth("/api/pdf", {
         method: "POST",
-        body: JSON.stringify({ ...full, lang: pdfLang, answers, space, nameLine, mode: "pdf" }),
+        body: JSON.stringify({ ...source, lang: pdfLang, answers, space, nameLine, mode: "pdf" }),
       });
       if (res.ok && res.headers.get("content-type")?.includes("application/pdf")) {
         const blob = await res.blob();
@@ -172,31 +155,6 @@ export default function DownloadPdfButton({
                 <X className="h-5 w-5" />
               </button>
             </div>
-
-            {isBank && (
-              <>
-                <fieldset>
-                  <legend className="eyebrow mb-2">{t.problems}</legend>
-                  <div className="flex flex-wrap gap-2">
-                    {COUNT_CHOICES.map((c) => (
-                      <button key={c} type="button" style={chip(count === c)} onClick={() => setCount(c)}>
-                        {t.first(c)}
-                      </button>
-                    ))}
-                  </div>
-                </fieldset>
-                <fieldset>
-                  <legend className="eyebrow mb-2">{t.level}</legend>
-                  <div className="flex flex-wrap gap-2">
-                    {([0, 1, 2, 3] as const).map((l) => (
-                      <button key={l} type="button" style={chip(level === l)} onClick={() => setLevel(l)}>
-                        {l === 0 ? t.anyLevel : t.levelN(l)}
-                      </button>
-                    ))}
-                  </div>
-                </fieldset>
-              </>
-            )}
 
             <fieldset>
               <legend className="eyebrow mb-2">{t.answers}</legend>

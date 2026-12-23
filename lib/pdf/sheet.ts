@@ -18,7 +18,6 @@ import type { FigureSpec, GeoDiagramSpec } from "@/lib/genmath-interactive";
 import {
   type BankForm,
   type BankTopic,
-  LEVEL_LABELS,
   localizeTopic,
   unitForms,
 } from "@/lib/problem-bank";
@@ -31,7 +30,8 @@ import { getTestInfo } from "@/lib/esh-questions";
 import { getTestSection2, parseSlotLabel } from "@/lib/esh-section2";
 import { getSatTest, type SatQuestion } from "@/lib/sat-test";
 import { getIbPaper } from "@/lib/ib-test";
-import type { PdfOptions } from "./options";
+import { pickSheets } from "@/lib/worksheet";
+import type { PdfOptions, SetSource } from "./options";
 
 export type SheetStyle = "standard" | "sat" | "ib" | "esh";
 
@@ -63,6 +63,10 @@ export type SheetItem = {
   /** Bank units: this problem's number on the site's unit page, so the
    *  step-by-step solution can be found. */
   sitePos?: number;
+  /** Generated sheets: the unit the problem comes from. */
+  unit?: string;
+  /** An answer in words: writing lines instead of a short answer line. */
+  written?: boolean;
 };
 
 export type SheetSection = {
@@ -89,6 +93,12 @@ export type Sheet = {
   /** One-line description under the title. */
   tagline: string;
   sections: SheetSection[];
+  /** Generated sheets: the short facts under the title (count, time, version). */
+  facts?: string[];
+  /** Print a "Score ___ / N" field. */
+  scoreOf?: number;
+  /** Mixed sheets: which problems came from which topic, printed with the key. */
+  topics?: { title: string; path: string; items: string[] }[];
   /** IB: paper facts for the cover. */
   ib?: { course: string; level: string; paper: number; minutes: number; totalMarks: number; calculator: boolean };
   /** SAT tests: print the formula reference sheet at the back. */
@@ -115,148 +125,119 @@ export function usesNamedPages(sheet: Sheet): boolean {
 const LETTERS = ["A", "B", "C", "D", "E", "F"];
 const PART_LETTERS = ["A", "B", "C", "D", "E", "F", "G", "H"];
 
-const LEVEL_MN: Record<number, string> = {
-  1: "Түвшин 1 · Суурь",
-  2: "Түвшин 2 · Стандарт",
-  3: "Түвшин 3 · Шалгалт",
-};
-
 // ---------------------------------------------------------------------------
-// Problem bank unit
+// Generated worksheet (problem bank)
 // ---------------------------------------------------------------------------
 
-export function resolveBank(slug: string): { topic: BankTopic; unitPath: (unit: string) => string } | null {
+export function resolveBank(slug: string): { topic: BankTopic; topicPath: string; unitPath: (unit: string) => string } | null {
   const course = getBankTopic(slug);
-  if (course) return { topic: course, unitPath: (u) => `/math/problem-bank/${slug}/${u}` };
-  if (slug === "sat") return { topic: getSatBankTopic(), unitPath: (u) => `/practice/sat/bank/${u}` };
+  if (course) return { topic: course, topicPath: `/math/problem-bank/${slug}`, unitPath: (u) => `/math/problem-bank/${slug}/${u}` };
+  if (slug === "sat") return { topic: getSatBankTopic(), topicPath: "/practice/sat", unitPath: (u) => `/practice/sat/bank/${u}` };
   if (slug === "ib-sl" || slug === "ib-hl") {
     const tier = slug === "ib-sl" ? "sl" : "hl";
-    return { topic: getIbBankTopic(tier), unitPath: (u) => `/practice/ib/bank/${tier}/${u}` };
+    return { topic: getIbBankTopic(tier), topicPath: `/practice/ib/bank/${tier}`, unitPath: (u) => `/practice/ib/bank/${tier}/${u}` };
   }
   return null;
 }
 
-/** The unit's forms in the browse page's order for a level filter. */
-export function orderedForms(topic: BankTopic, unitId: string, level: 0 | 1 | 2 | 3): BankForm[] {
-  return unitForms(topic, unitId)
-    .filter((f) => level === 0 || f.level === level)
-    .sort((a, b) => a.level - b.level);
+const byLevel = (a: BankForm, b: BankForm) => a.level - b.level;
+
+/** variant id -> its number on the unit's page, where the solution opens. */
+function sitePositions(topic: BankTopic, unitId: string): Map<BankForm, Map<number, number>> {
+  const forms = unitForms(topic, unitId).sort(byLevel);
+  const rounds = forms.reduce((m, f) => Math.max(m, f.variants.length), 0);
+  const out = new Map<BankForm, Map<number, number>>(forms.map((f) => [f, new Map()]));
+  buildSlots(forms, rounds).forEach((s, i) => out.get(s.form)!.set(spreadIndex(s.round, s.form.variants.length), i + 1));
+  return out;
 }
 
-function bankSheet(o: PdfOptions & { source: { kind: "bank" } }): Sheet | null {
+/** Minutes for a generated paper: two a question, to the nearest five. */
+export const examMinutes = (count: number) => Math.ceil((count * 2) / 5) * 5;
+
+function setSheet(o: PdfOptions & { source: SetSource }): Sheet | null {
   const s = o.source;
   const found = resolveBank(s.bank);
   if (!found) return null;
-  // Mongolian only where a Mongolian mirror exists (the SAT and IB banks are
+  // Mongolian only where a Mongolian mirror exists (SAT, IB and grades 2-4 are
   // English-only): never Mongolian headings around English problems.
   const mirror = o.lang === "mn" ? getBankMirrorMn(found.topic.slug) : null;
   const topic = mirror ? localizeTopic(found.topic, mirror) : found.topic;
-  const unit = topic.units.find((u) => u.id === s.unit);
-  if (!unit) return null;
-  const forms = orderedForms(topic, unit.id, s.level);
-  if (forms.length === 0) return null;
-  const maxRounds = forms.reduce((m, f) => Math.max(m, f.variants.length), 0);
-  const siteSlots = buildSlots(forms, maxRounds);
-  const style: SheetStyle = s.bank === "sat" ? "sat" : s.bank.startsWith("ib-") ? "ib" : "standard";
   const mn = !!mirror;
+  const units = s.units.length ? topic.units.filter((u) => s.units.includes(u.id)) : topic.units;
+  if (units.length !== (s.units.length || topic.units.length)) return null;
+  const picks = pickSheets(topic, units.map((u) => u.id), s.count, s.of, s.seed)?.[s.sheet - 1];
+  if (!picks) return null;
 
-  const toItem = (form: BankForm, vi: number, sitePos: number | undefined): SheetItem => {
-    const v = form.variants[vi] ?? form.variants[0];
-    const base = { n: "", statement: v.statement, geoFigure: v.geoFigure, figure: v.figure, sitePos };
-    if (v.answerFormat === "self") return { ...base, spr: true, answer: v.modelAnswer ?? "" };
+  const style: SheetStyle = s.bank === "sat" ? "sat" : s.bank.startsWith("ib-") ? "ib" : "standard";
+  const exam = s.style === "exam";
+  const pos = new Map(units.map((u) => [u.id, sitePositions(topic, u.id)]));
+
+  const items = picks.map(({ form, vi }, i): SheetItem => {
+    const v = form.variants[vi];
+    const base = {
+      n: String(i + 1),
+      statement: v.statement,
+      geoFigure: v.geoFigure,
+      figure: v.figure,
+      unit: form.unit,
+      sitePos: pos.get(form.unit)?.get(form)?.get(vi),
+    };
+    if (v.answerFormat === "self") return { ...base, spr: true, written: true, answer: v.modelAnswer ?? "" };
     const correct = v.options[v.correctIndex] ?? "";
     if (v.printOpen || formAnswerMode(form) === "numeric") return { ...base, spr: true, answer: correct };
-    // Same salt as the browse page's AnswerPrompt, so the letters match.
-    const disp = seededOptionOrder(v, v.id);
+    const disp = seededOptionOrder(v, `${v.id}:${s.seed}`);
     return {
       ...base,
       options: disp.options.map((text, k) => ({ label: LETTERS[k], text })),
       answer: `${LETTERS[disp.correctIndex]}) ${disp.options[disp.correctIndex]}`,
     };
-  };
+  });
 
-  let n = 0;
-  let sections: SheetSection[];
-  const byPart = forms.every((f) => !!f.part);
-  if (byPart) {
-    // A unit written to the problem-bank manual: lettered parts, each one
-    // sub-skill, its variants already in ramp order. Print it the way it is
-    // written, part by part, with the part's instruction, and take an even
-    // share of each part spread along its ramp (first and last included), so
-    // a short sheet still climbs from the easiest item to the hardest.
-    const rank = (p: string) => (p === "Challenge" ? "~" : p);
-    const order = Array.from(new Set(forms.map((f) => f.part as string))).sort((a, b) => (rank(a) < rank(b) ? -1 : rank(a) > rank(b) ? 1 : 0));
-    const partForms = order.map((p) => forms.filter((f) => f.part === p));
-    const sizes = partForms.map((fs) => fs.reduce((t, f) => t + f.variants.length, 0));
-    const total = sizes.reduce((a, b) => a + b, 0);
-    const want = Math.min(s.count, total);
-    // Largest-remainder shares, at least one per part, summing to `want`.
-    const raw = sizes.map((sz) => (want * sz) / total);
-    const share = raw.map((r, i) => Math.min(sizes[i], Math.max(1, Math.floor(r))));
-    const byRem = raw.map((r, i) => ({ i, rem: r - Math.floor(r) })).sort((x, y) => y.rem - x.rem);
-    for (let k = 0, sum = share.reduce((a, b) => a + b, 0); sum < want && k < 4 * sizes.length; k++) {
-      const i = byRem[k % byRem.length].i;
-      if (share[i] < sizes[i]) { share[i]++; sum++; }
-    }
-    const pos = (form: BankForm, vi: number) => {
-      const k = siteSlots.findIndex((sl) => sl.form === form && spreadIndex(sl.round, form.variants.length) === vi);
-      return k < 0 ? undefined : k + 1;
-    };
-    sections = partForms.map((fs, i) => {
-      const flat = fs.flatMap((f) => f.variants.map((_, vi) => ({ f, vi })));
-      const k = share[i];
-      const idx = k >= flat.length ? flat.map((_, j) => j) : Array.from({ length: k }, (_, j) => (k === 1 ? 0 : Math.round((j * (flat.length - 1)) / (k - 1))));
-      const label = order[i] === "Challenge" ? (mn ? "Сорил" : "Challenge") : mn ? `${order[i]} хэсэг` : `Part ${order[i]}`;
-      return {
-        label,
-        // "Challenge | Challenge": a part whose title is its label says it once.
-        title: fs[0].title === label || fs[0].title === order[i] ? "" : fs[0].title,
-        note: fs[0].instruction,
-        items: idx.map((j) => ({ ...toItem(flat[j].f, flat[j].vi, pos(flat[j].f, flat[j].vi)), n: String(++n) })),
-      };
+  // A unit written in lettered parts keeps them; every other sheet is one
+  // continuous list. No difficulty labels: the order does that (Khas, 23 Dec 2026).
+  const parts = !exam && units.length === 1 && picks.every((p) => !!p.form.part);
+  const sections: SheetSection[] = [];
+  if (parts) {
+    picks.forEach(({ form }, i) => {
+      const last = sections[sections.length - 1];
+      if (last && i > 0 && picks[i - 1].form === form) return void last.items.push(items[i]);
+      const letter = PART_LETTERS[sections.length];
+      const challenge = form.part === "Challenge";
+      const label = challenge ? (mn ? "Сорил" : "Challenge") : mn ? `${letter} хэсэг` : `Part ${letter}`;
+      sections.push({ label, title: challenge ? "" : form.title, note: form.instruction, items: [items[i]] });
     });
-  } else {
-    // The site's order is round-robin across every form, so the first N slots
-    // are one of each kind before any kind repeats. Take those, then group them
-    // by level for print: each part runs easier to harder, like a printed bank.
-    const picked = siteSlots.slice(0, s.count).map((slot, i) => ({ slot, sitePos: i + 1 }));
-    const levels = Array.from(new Set(picked.map((p) => p.slot.form.level))).sort();
-    sections = levels.map((lvl, i) => ({
-      label: mn ? `${PART_LETTERS[i]} хэсэг` : `Part ${PART_LETTERS[i]}`,
-      title: mn ? LEVEL_MN[lvl] : LEVEL_LABELS[lvl],
-      items: picked
-        .filter((p) => p.slot.form.level === lvl)
-        .map((p) => {
-          const f = p.slot.form;
-          return { ...toItem(f, spreadIndex(p.slot.round, f.variants.length), p.sitePos), n: String(++n) };
-        }),
-    }));
-  }
+  } else sections.push({ label: "", title: "", items, minutes: exam ? examMinutes(s.count) : undefined });
 
-  const levelNote = s.level === 0 ? "" : ` · ${mn ? LEVEL_MN[s.level] : LEVEL_LABELS[s.level]}`;
-  const kicker =
-    style === "sat"
-      ? "SAT Math Problem Bank"
-      : style === "ib"
-        ? `IB Mathematics ${s.bank === "ib-hl" ? "HL" : "SL"} · Problem Bank`
-        : mn
-          ? "Бодлогын сан"
-          : "Problem Bank";
-  const key = o.answers === "key";
-  const tagline = mn
-    ? `${n} бодлого · хэсэг бүр хялбараас хэцүү рүү${key ? " · хариу ард нь" : ""}`
-    : style === "sat"
-      ? `Digital SAT style • ${n} questions • easier to harder in each part${key ? " • answers at the back" : ""}`
-      : `${n} questions • easier to harder in each part${key ? " • answers at the back" : ""}`;
+  const subject = mn ? topic.titleMn || topic.title : topic.title;
+  const whole = units.length === topic.units.length;
+  const title = exam
+    ? mn ? "Шалгалт" : "Exam"
+    : units.length === 1
+      ? units[0].title
+      : mn ? "Холимог дасгал" : "Mixed practice";
+  const names = units.map((u) => u.title).join(" · ");
+  const facts = [
+    mn ? `${items.length} бодлого` : `${items.length} questions`,
+    ...(exam ? [mn ? `${examMinutes(s.count)} минут` : `${examMinutes(s.count)} minutes`] : []),
+    ...(s.of > 1 ? [mn ? `${s.sheet}-р хувилбар` : `Version ${s.sheet}`] : []),
+  ];
   return {
     style,
     lang: mn ? "mn" : "en",
-    kicker,
-    title: unit.title,
-    subtitle: style === "standard" ? `${mn ? topic.titleMn || topic.title : topic.title}${levelNote}` : levelNote.slice(3),
-    tagline,
+    kicker: subject,
+    title,
+    subtitle: units.length > 1 && !whole ? names : "",
+    tagline: facts.join(" · "),
+    facts,
+    scoreOf: exam ? items.length : undefined,
     sections,
-    solutionsPath: found.unitPath(unit.id),
+    topics:
+      units.length > 1
+        ? units
+            .map((u) => ({ title: u.title, path: found.unitPath(u.id), items: items.filter((i) => i.unit === u.id).map((i) => i.n) }))
+            .filter((t) => t.items.length)
+        : undefined,
+    solutionsPath: units.length === 1 ? found.unitPath(units[0].id) : found.topicPath,
     solutionsMode: "browse",
   };
 }
@@ -283,6 +264,8 @@ function examSheet(o: PdfOptions & { source: { kind: "exam" } }): Sheet | null {
     lang: mn ? "mn" : "en",
     kicker: mn ? "Хичээлийн шалгалт" : "Course exam",
     title: exam.meta.label,
+    facts: [mn ? `${items.length} бодлого` : `${items.length} questions`, mn ? `${minutes} минут` : `${minutes} minutes`],
+    scoreOf: items.length,
     subtitle: exam.meta.label.includes(exam.meta.courseTitle) ? "" : exam.meta.courseTitle,
     tagline: mn
       ? `${items.length} бодлого · ${minutes} минут${o.answers === "key" ? " · хариу ард нь" : ""}`
@@ -481,7 +464,7 @@ function ibSheet(o: PdfOptions & { source: { kind: "ib" } }): Sheet | null {
 
 export function buildSheet(o: PdfOptions): Sheet | null {
   const s = o.source;
-  if (s.kind === "bank") return bankSheet({ ...o, source: s });
+  if (s.kind === "set") return setSheet({ ...o, source: s });
   if (s.kind === "exam") return examSheet({ ...o, source: s });
   if (s.kind === "esh") return eshSheet({ ...o, source: s });
   if (s.kind === "sat") return satSheet({ ...o, source: s });

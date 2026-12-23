@@ -17,11 +17,13 @@ export default function BarChartView({ spec }: { spec: NonNullable<FigureSpec["b
   const dataMax = Math.max(...categories.map((c) => c.value), 1);
   const max = spec.max && spec.max >= dataMax ? spec.max : Math.ceil(dataMax / step) * step;
 
-  const W = Math.max(260, 64 * categories.length + 48);
-  const H = 190;
-  const left = 34;
+  // Room for the longest category name under its bar, and for wide numbers.
+  const longest = Math.max(...categories.map((c) => c.label.length));
+  const left = Math.max(34, String(max).length * 6 + 12);
+  const W = Math.max(260, Math.max(64, longest * 5.8 + 10) * categories.length + left + 14);
+  const H = unit ? 200 : 190;
   const bottom = H - 28;
-  const top = 14;
+  const top = unit ? 24 : 14;
   const plotH = bottom - top;
   const slot = (W - left - 8) / categories.length;
   const barW = Math.min(40, slot * 0.6);
@@ -49,7 +51,7 @@ export default function BarChartView({ spec }: { spec: NonNullable<FigureSpec["b
           </g>
         ))}
         {unit && (
-          <text x={left - 24} y={top - 4} fontSize="9" fill="var(--fg-3)">
+          <text x={2} y={9} fontSize="10" fill="var(--fg-3)">
             {unit}
           </text>
         )}

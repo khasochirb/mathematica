@@ -22,6 +22,7 @@ export default function FractionBar({
       {Array.from({ length: den }).map((_, i) => (
         <div
           key={i}
+          data-cell={i < num ? "on" : "off"}
           style={{
             flex: 1,
             background: i < num ? color : "transparent",

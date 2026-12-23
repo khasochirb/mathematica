@@ -23,13 +23,14 @@ export default function LineGraphView({ spec }: { spec: NonNullable<FigureSpec["
   const dataMax = Math.max(...points.map((p) => p.value), ...extra.flatMap((s) => s.values), 1);
   const max = spec.max && spec.max >= dataMax ? spec.max : Math.ceil(dataMax / step) * step;
 
-  const W = Math.max(280, 62 * points.length + 46);
-  const H = multi ? 230 : 190;
-  const left = 34;
+  const longest = Math.max(...points.map((p) => p.label.length));
+  const left = Math.max(34, String(max).length * 6 + 12, longest * 2.9 + 4);
+  const W = Math.max(280, Math.max(62, longest * 5.8 + 10) * points.length + left + 12);
+  const H = (multi ? 230 : 190) + (unit ? 10 : 0);
   const bottom = H - (multi ? 44 : 28);
-  const top = 14;
+  const top = unit ? 24 : 14;
   const plotH = bottom - top;
-  const slot = (W - left - 12) / Math.max(points.length - 1, 1);
+  const slot = (W - left - Math.max(12, longest * 2.9)) / Math.max(points.length - 1, 1);
 
   const x = (i: number) => left + slot * i;
   const y = (v: number) => bottom - (v / max) * plotH;
@@ -57,7 +58,7 @@ export default function LineGraphView({ spec }: { spec: NonNullable<FigureSpec["
           </g>
         ))}
         {unit && (
-          <text x={left - 24} y={top - 4} fontSize="9" fill="var(--fg-3)">
+          <text x={2} y={9} fontSize="10" fill="var(--fg-3)">
             {unit}
           </text>
         )}

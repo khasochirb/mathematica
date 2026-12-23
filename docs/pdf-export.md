@@ -1,9 +1,28 @@
 # PDF export (worksheets)
 
-A signed-in student can download any problem-bank unit, course exam, ЭШ
-paper, SAT practice test or IB paper as an A4 PDF. The button sits next to
-the unit title on bank pages, under each paper in the course-exam and ЭШ test
-lists, on each row of the SAT test list and next to each IB paper.
+A signed-in student can make practice PDFs from the problem bank, or download
+a course exam, ЭШ paper, SAT practice test or IB paper, as A4 PDFs.
+
+- **The generator** (`components/pdf/WorksheetBuilder.tsx`) is on the bank hub
+  (every subject) and on each subject, unit and mixed-practice page. It asks
+  for the topics (one or several), or a mix, or an exam; 1 to 6 different PDFs;
+  10/15/20/30 problems each; and Mongolian or English.
+- **Fixed papers** use `DownloadPdfButton`, under each paper in the course-exam
+  and ЭШ test lists, on each SAT test row and next to each IB paper.
+
+## A set of different PDFs (23 Dec 2026)
+
+`lib/worksheet.ts` picks the problems, and the whole set is a pure function of
+one random seed (`SetSource` in `lib/pdf/options.ts`: bank, units, style,
+count, seed, sheet i of n). Each PDF is its own request; the server works out
+the same set each time and prints sheet i. Problem k uses the same form on
+every sheet with a different variant, so the sheets match in kind and
+difficulty, and no problem repeats anywhere in the set. When a topic is too
+small for the number asked for, the dialog offers only what it can fill.
+
+An exam covers every unit, with 2 minutes a problem and a score line. The same
+selection drives the on-screen mixed set at `/math/problem-bank/<subject>/mixed`,
+where each problem also has its own "another like this" button.
 
 ## Four designs (Dec 2026)
 
@@ -15,19 +34,18 @@ follow their own exam papers. `Sheet.style` picks one:
 | `sat` | SAT bank units, SAT practice tests | a printed Digital SAT booklet: bold title, navy subtitle, parts table, navy part banners, black number tabs, `Answer:` boxes for SPR, Module banners with directions, STOP boxes, the formula reference sheet |
 | `ib` | IB bank units, IB papers | an IB paper: course/level/paper cover, candidate-number boxes, instructions, `[Maximum mark: N]`, part marks `[2]` in the right margin, dotted answer lines in Section A. The cover says it is a Mongol Potential paper in the IB format, not produced or endorsed by the IB; no IB logo or wording copied |
 | `esh` | ЭШ papers | the ЭШ booklet: cover with name and registration boxes and instructions, I хэсэг in two columns with points under each number, II хэсэг with boxed slots, a bubble answer sheet (Хариултын хуудас) |
-| `standard` | every other bank unit and course exam | the SAT booklet structure in the site's blue, sans throughout |
+| `standard` | every other bank unit and course exam | a quiet worksheet: serif title, thin rules, blue numbers, circled option letters, drawings beside their question, charts in ink so they photocopy, one answer key |
 
 Brand: the logo sits in the top-right corner of page 1; every page footer
 carries `mongolpotential.com`, the header says `Mongol Potential` (or the
 section, on full tests). No watermark, on purpose: a tint behind maths
 fights the figures and photocopies badly.
 
-Bank worksheets take the site's first N problems (10/20/40, default 20) and
-group them into parts by level, easier to harder. Each answer in the key
-carries the problem's number on the site (`site #12`) so its step-by-step
-solution can be found. **There is no "all" option any more:** a unit holds up
-to 432 problems, and those PDFs were what failed in production (too large and
-slow for the server's limits). A SAT test prints Module 1 and the harder
+A worksheet on one unit written to the problem-bank manual prints under that
+unit's part headings; every other one runs straight through, easier first.
+Each answer in the key carries the problem's number on the site (`site #12`)
+so its step-by-step solution can be found. There is no "all" option: a unit
+holds up to 432 problems, too large and slow for the server's limits. A SAT test prints Module 1 and the harder
 Module 2 (nothing adapts on paper).
 
 ## The decision: answers, not solutions
@@ -52,11 +70,11 @@ render `steps`/`explanation` in `components/pdf/PrintSheet.tsx`.
 ## How it works
 
 ```
-DownloadPdfButton (client) ── POST /api/pdf {source, lang, answers, space, nameLine}
+the dialog (client) ── POST /api/pdf {source, lang, answers, space, nameLine}
                                    │  1. login required (lib/server-auth), else 401
                                    │  2. options parsed strictly (lib/pdf/options.ts), else 400
                                    │  3. source must exist (lib/pdf/sheet.ts), else 404
-                                   │  4. 20 exports / account / hour, else 429
+                                   │  4. 40 exports / account / hour, else 429
                                    │  5. signs /math/print?<options>&t=<HMAC, 10 min>
                                    ▼
              headless Chromium (lib/pdf/render.ts) opens /math/print, waits for
@@ -72,13 +90,9 @@ DownloadPdfButton (client) ── POST /api/pdf {source, lang, answers, space, n
 - **The token key** is `PDF_PRINT_SECRET` if set, otherwise a SHA-256
   derivation of the service-role key with a fixed label. The service-role key
   itself never leaves the server and is not the HMAC key.
-- **Numbering.** Bank units pick from the browse page's order
-  (`lib/bank-slots.ts`, shared with `BankBrowser`) with its option shuffle
-  (`seededOptionOrder(v, v.id)`), are numbered 1..N through the parts, and
-  print `site #` in the key. A unit written to the problem-bank manual
-  (every form has a lettered `part`) prints part by part instead: A, B, …,
-  Challenge last, each part's one-line instruction under its banner, and an
-  even share of each part spread along its ramp, easiest and hardest included. Exams use authored order; ЭШ, SAT and IB papers
+- **Numbering.** Sets are numbered 1..N and print `site #` in the key, the
+  problem's place on the browse page (`lib/bank-slots.ts`), with that page's
+  option order (`seededOptionOrder(v, v.id)`). Exams use authored order; ЭШ, SAT and IB papers
   their own numbers (ЭШ Section 2 as `2.1.1`).
 - **Fonts:** Tinos (a Times face) for text and Arimo (a Helvetica face) for
   headings, tabs and boxes, both Latin + Cyrillic (Ө ө Ү ү), embedded via

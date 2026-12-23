@@ -12,10 +12,9 @@ process.env.PDF_PRINT_SECRET = "test-secret";
 
 import { canonicalQuery, parsePdfOptions, pdfFileName } from "./options";
 import { signPrint, verifyPrint } from "./token";
-import { buildSheet, orderedForms, resolveBank, sheetItems } from "./sheet";
+import { buildSheet, resolveBank, sheetItems } from "./sheet";
 import { resetPdfLimits } from "./rate-limit";
 import { buildSlots, spreadIndex } from "@/lib/bank-slots";
-import { seededOptionOrder } from "@/lib/bank-answer";
 import { POST } from "@/app/api/pdf/route";
 
 function req(body: unknown, auth = true) {
@@ -31,11 +30,14 @@ function withUrl(r: ReturnType<typeof req>) {
   return r;
 }
 
-const BANK = { kind: "bank", bank: "8", unit: "linear-equations", level: 0, count: 10, lang: "mn", answers: "key" };
+const BANK = { kind: "set", bank: "8", units: ["linear-equations"], style: "practice", count: 10, seed: 7, sheet: 1, of: 3, lang: "mn", answers: "key" };
 
 describe("parsePdfOptions", () => {
   it("accepts the three sources and fills defaults", () => {
-    expect(parsePdfOptions(BANK)?.source).toEqual({ kind: "bank", bank: "8", unit: "linear-equations", level: 0, count: 10 });
+    expect(parsePdfOptions(BANK)?.source).toEqual({ kind: "set", bank: "8", units: ["linear-equations"], style: "practice", count: 10, seed: 7, sheet: 1, of: 3 });
+    // The print page reads the same options back from the signed query string.
+    const o = parsePdfOptions(BANK)!;
+    expect(parsePdfOptions(Object.fromEntries(new URLSearchParams(canonicalQuery(o))))).toEqual(o);
     expect(parsePdfOptions({ kind: "exam", examId: "9-exam-1" })).toMatchObject({ lang: "mn", answers: "key", space: false, nameLine: true });
     expect(parsePdfOptions({ kind: "esh", testKey: "2024A", lang: "en" })?.lang).toBe("mn");
   });
@@ -43,13 +45,18 @@ describe("parsePdfOptions", () => {
     expect(parsePdfOptions({ kind: "solutions" })).toBeNull();
     expect(parsePdfOptions({ ...BANK, bank: "../etc" })).toBeNull();
     expect(parsePdfOptions({ ...BANK, count: 7 })).toBeNull();
-    expect(parsePdfOptions({ ...BANK, level: 4 })).toBeNull();
+    expect(parsePdfOptions({ ...BANK, count: "all" })).toBeNull();
+    expect(parsePdfOptions({ ...BANK, of: 7 })).toBeNull();
+    expect(parsePdfOptions({ ...BANK, sheet: 4 })).toBeNull();
+    expect(parsePdfOptions({ ...BANK, seed: -1 })).toBeNull();
+    expect(parsePdfOptions({ ...BANK, style: "nope" })).toBeNull();
+    expect(parsePdfOptions({ ...BANK, units: ["../x"] })).toBeNull();
     expect(parsePdfOptions({ ...BANK, answers: "solutions" })).toBeNull();
     expect(parsePdfOptions({ kind: "esh", testKey: "2024a;drop" })).toBeNull();
   });
   it("names the file MongolPotential_<slug>_<date>.pdf", () => {
     expect(pdfFileName(parsePdfOptions(BANK)!, new Date("2026-11-23T10:00:00Z"))).toBe(
-      "MongolPotential_8-linear-equations_2026-11-23.pdf",
+      "MongolPotential_grade-8-linear-equations-1of3_2026-11-23.pdf",
     );
   });
 });
@@ -61,7 +68,7 @@ describe("print token", () => {
   });
   it("rejects an edited query, a forged or missing token, and an expired one", () => {
     const t = signPrint(q);
-    expect(verifyPrint(q.replace("count=10", "count=40"), t)).toBe(false);
+    expect(verifyPrint(q.replace("count=10", "count=30"), t)).toBe(false);
     expect(verifyPrint(q, t.replace(/.$/, (c) => (c === "A" ? "B" : "A")))).toBe(false);
     expect(verifyPrint(q, undefined)).toBe(false);
     expect(verifyPrint(q, "123.abc")).toBe(false);
@@ -70,87 +77,67 @@ describe("print token", () => {
 });
 
 describe("worksheet model", () => {
-  it("prints a unit without parts as the site's first N problems, grouped by level, with the browse page's option letters", () => {
-    const { topic } = resolveBank("8")!;
-    const unit = topic.units.find((u) => orderedForms(topic, u.id, 0).every((f) => !f.part))!;
-    const o = parsePdfOptions({ ...BANK, unit: unit.id, lang: "en", count: 40 })!;
-    const sheet = buildSheet(o)!;
-    const items = sheetItems(sheet);
-    const forms = orderedForms(topic, unit.id, 0);
-    const slots = buildSlots(forms, Math.max(...forms.map((f) => f.variants.length))).slice(0, 40);
-    expect(items).toHaveLength(slots.length);
-    // Numbered 1..N straight through the parts.
-    expect(items.map((i) => i.n)).toEqual(items.map((_, i) => String(i + 1)));
-    // Parts run level 1 → 3; every item points back at its place on the site.
-    const levels = sheet.sections.map((s) => s.title);
-    expect(levels).toEqual([...levels].sort());
-    for (const it of items) {
-      const s = slots[it.sitePos! - 1];
-      const v = s.form.variants[spreadIndex(s.round, s.form.variants.length)];
-      expect(it.statement).toBe(v.statement);
-      if (it.options) expect(it.options.map((x) => x.text)).toEqual(seededOptionOrder(v, v.id).options);
+  const at = (o: object) => buildSheet(parsePdfOptions({ ...BANK, ...o })!)!;
+
+  it("makes a set of sheets on the same topic with no problem used twice", () => {
+    const sheets = [1, 2, 3].map((sheet) => sheetItems(at({ sheet, count: 20 })));
+    for (const items of sheets) {
+      expect(items).toHaveLength(20);
+      expect(items.map((i) => i.n)).toEqual(items.map((_, i) => String(i + 1)));
+    }
+    expect(new Set(sheets.flat().map((i) => i.statement + JSON.stringify(i.figure ?? ""))).size).toBe(60);
+    // Same seed, same sheet; another seed, another sheet.
+    expect(at({ count: 20 })).toEqual(at({ count: 20 }));
+    expect(at({ seed: 8 })).not.toEqual(at({}));
+  });
+  it("keeps a lettered unit's parts, Challenge last, and shows no difficulty labels anywhere", () => {
+    const labels = at({ lang: "en", count: 30 }).sections.map((s) => s.label);
+    expect(labels[0]).toBe("Part A");
+    expect(labels[labels.length - 1]).toBe("Challenge");
+    for (const units of [["linear-equations"], []]) {
+      expect(JSON.stringify(at({ units, count: 30 }))).not.toMatch(/Түвшин|Level \d|★/);
     }
   });
-  it("prints a unit written in lettered parts part by part, Challenge last, each part climbing its ramp", () => {
+  it("a mixed sheet and an exam cover every topic; the exam has a time and a score", () => {
     const { topic } = resolveBank("8")!;
-    const forms = orderedForms(topic, "linear-equations", 0);
-    expect(forms.every((f) => !!f.part)).toBe(true);
-    const sheet = buildSheet(parsePdfOptions({ ...BANK, lang: "en", count: 40 })!)!;
-    const items = sheetItems(sheet);
-    expect(items).toHaveLength(40);
-    expect(items.map((i) => i.n)).toEqual(items.map((_, i) => String(i + 1)));
-    const parts = Array.from(new Set(forms.map((f) => f.part!)));
-    const letters = parts.filter((p) => p !== "Challenge").sort();
-    expect(sheet.sections.map((s) => s.label)).toEqual([...letters.map((p) => `Part ${p}`), "Challenge"]);
-    for (const sec of sheet.sections) {
-      const p = sec.label === "Challenge" ? "Challenge" : sec.label.slice(5);
-      const ramp = forms.filter((f) => f.part === p).flatMap((f) => f.variants);
-      expect(sec.note).toBe(forms.find((f) => f.part === p)!.instruction);
-      // In ramp order, starting at the easiest; the hardest is there whenever the part gets two or more.
-      const at = sec.items.map((it) => ramp.findIndex((v) => v.statement === it.statement));
-      expect(at.every((k) => k >= 0)).toBe(true);
-      expect(at).toEqual([...at].sort((x, y) => x - y));
-      expect(at[0]).toBe(0);
-      if (at.length > 1) expect(at[at.length - 1]).toBe(ramp.length - 1);
+    for (const style of ["practice", "exam"]) {
+      const s = at({ units: [], style, count: 20 });
+      expect(s.topics!.map((t) => t.path)).toEqual(topic.units.map((u) => `/math/problem-bank/8/${u.id}`));
+      expect(s.topics!.flatMap((t) => t.items)).toHaveLength(20);
+      expect(s.sections).toHaveLength(1);
+      expect(s.scoreOf).toBe(style === "exam" ? 20 : undefined);
     }
+    expect(at({ units: [], style: "exam", count: 20 }).facts).toEqual(["20 бодлого", "40 минут", "1-р хувилбар"]);
   });
-  it("prints a printOpen problem as a write-in with the correct option as its answer, and keeps A–D for the rest", () => {
+  it("answers in the language asked for, and in English where there is no Mongolian", () => {
+    expect(at({}).lang).toBe("mn");
+    expect(at({ lang: "en" }).title).toBe("Linear Equations");
+    expect(at({ bank: "3", units: [] }).lang).toBe("en");
+  });
+  it("prints a printOpen problem as a write-in, points each problem at its place on the site, and carries no solutions", () => {
     const { topic } = resolveBank("algebra-2")!;
-    const forms = orderedForms(topic, "radicals-and-rational-exponents", 0);
-    const sheet = buildSheet(
-      parsePdfOptions({ ...BANK, bank: "algebra-2", unit: "radicals-and-rational-exponents", lang: "en", count: 40 })!,
-    )!;
-    const items = sheetItems(sheet);
-    expect(items).toHaveLength(40);
-    const all = forms.flatMap((f) => f.variants);
+    const unit = "radicals-and-rational-exponents";
+    const sheet = at({ bank: "algebra-2", units: [unit], lang: "en", count: 30, of: 1, sheet: 1 });
+    const forms = topic.forms.filter((f) => f.unit === unit).sort((a, b) => a.level - b.level);
+    const slots = buildSlots(forms, Math.max(...forms.map((f) => f.variants.length)));
     let open = 0;
-    let choice = 0;
-    for (const it of items) {
-      const v = all.find((x) => x.statement === it.statement)!;
-      if (v.printOpen) {
-        open++;
-        expect(it.spr).toBe(true);
-        expect(it.options).toBeUndefined();
-        expect(it.answer).toBe(v.options[v.correctIndex]);
-      } else {
-        choice++;
-        expect(it.options).toHaveLength(4);
-      }
+    for (const it of sheetItems(sheet)) {
+      const slot = slots[it.sitePos! - 1];
+      const v = slot.form.variants[spreadIndex(slot.round, slot.form.variants.length)];
+      expect(it.statement).toBe(v.statement);
+      if (!v.printOpen) continue;
+      open++;
+      expect(it.spr).toBe(true);
+      expect(it.options).toBeUndefined();
+      expect(it.answer).toBe(v.options[v.correctIndex]);
     }
     expect(open).toBeGreaterThan(0);
-    expect(choice).toBeGreaterThan(0);
-  });
-  it("caps the count, rejects 'all', and puts solutions on the site, not in the PDF", () => {
-    const sheet = buildSheet(parsePdfOptions(BANK)!)!;
-    expect(sheetItems(sheet)).toHaveLength(10);
-    expect(parsePdfOptions({ ...BANK, count: "all" })).toBeNull();
-    expect(parsePdfOptions({ ...BANK, count: undefined })?.source).toMatchObject({ count: 20 });
-    expect(sheet.solutionsPath).toBe("/math/problem-bank/8/linear-equations");
+    expect(sheet.solutionsPath).toBe("/math/problem-bank/algebra-2/radicals-and-rational-exponents");
     expect(JSON.stringify(sheet)).not.toMatch(/"steps"|"explanation"|"solution"|"markscheme"/);
   });
   it("picks the design from the source", () => {
     expect(buildSheet(parsePdfOptions(BANK)!)!.style).toBe("standard");
-    const sat = buildSheet(parsePdfOptions({ kind: "bank", bank: "sat", unit: resolveBank("sat")!.topic.units[0].id, count: 20 })!)!;
+    const sat = buildSheet(parsePdfOptions({ ...BANK, bank: "sat", units: [resolveBank("sat")!.topic.units[0].id], count: 20 })!)!;
     expect(sat.style).toBe("sat");
     expect(sat.lang).toBe("en");
   });
@@ -185,7 +172,7 @@ describe("worksheet model", () => {
   });
   it("returns null for unknown sources", () => {
     expect(buildSheet(parsePdfOptions({ kind: "exam", examId: "nope" })!)).toBeNull();
-    expect(buildSheet(parsePdfOptions({ ...BANK, unit: "nope" })!)).toBeNull();
+    expect(buildSheet(parsePdfOptions({ ...BANK, units: ["nope"] })!)).toBeNull();
     expect(buildSheet(parsePdfOptions({ kind: "sat", testId: "nope" })!)).toBeNull();
     expect(buildSheet(parsePdfOptions({ kind: "ib", testId: "ib-practice-1", paper: 3 })!)).toBeNull();
     expect(parsePdfOptions({ kind: "ib", testId: "ib-practice-1", paper: 4 })).toBeNull();
@@ -220,9 +207,9 @@ describe("POST /api/pdf access", () => {
     const res = await POST(withUrl(req(BANK)));
     expect(res.status).toBe(200);
     expect(res.headers.get("content-type")).toBe("application/pdf");
-    expect(res.headers.get("content-disposition")).toMatch(/^attachment; filename="MongolPotential_8-linear-equations_\d{4}-\d{2}-\d{2}\.pdf"$/);
+    expect(res.headers.get("content-disposition")).toMatch(/^attachment; filename="MongolPotential_grade-8-linear-equations-1of3_\d{4}-\d{2}-\d{2}\.pdf"$/);
     const url = renderPdf.mock.calls[0][0] as string;
-    expect(url).toMatch(/^http:\/\/localhost:3000\/math\/print\?kind=bank&/);
+    expect(url).toMatch(/^http:\/\/localhost:3000\/math\/print\?kind=set&/);
     const u = new URL(url);
     const t = u.searchParams.get("t");
     u.searchParams.delete("t");
@@ -233,7 +220,7 @@ describe("POST /api/pdf access", () => {
     getAuthUser.mockResolvedValue({ id: "u1" });
     const res = await POST(withUrl(req({ ...BANK, mode: "link" })));
     const json = (await res.json()) as { url: string };
-    expect(json.url).toMatch(/^\/math\/print\?kind=bank&.*&t=.*&print=1$/);
+    expect(json.url).toMatch(/^\/math\/print\?kind=set&.*&t=.*&print=1$/);
     expect(renderPdf).not.toHaveBeenCalled();
   });
 
@@ -245,10 +232,10 @@ describe("POST /api/pdf access", () => {
     expect(((await res.json()) as { fallback: string }).fallback).toMatch(/^\/math\/print\?/);
   });
 
-  it("rate-limits each account to 20 an hour", async () => {
+  it("rate-limits each account to 40 an hour", async () => {
     getAuthUser.mockResolvedValue({ id: "u-busy" });
     renderPdf.mockResolvedValue(Buffer.from("%PDF"));
-    for (let i = 0; i < 20; i++) expect((await POST(withUrl(req(BANK)))).status).toBe(200);
+    for (let i = 0; i < 40; i++) expect((await POST(withUrl(req(BANK)))).status).toBe(200);
     const res = await POST(withUrl(req(BANK)));
     expect(res.status).toBe(429);
     expect(Number(res.headers.get("retry-after"))).toBeGreaterThan(0);

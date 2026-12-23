@@ -1,10 +1,11 @@
-// Per-account cap on PDF exports: 20 an hour.
+// Per-account cap on PDF exports: 40 an hour
+// (one request in the generator can make six sheets).
 //
 // In memory, per server instance: Vercel may run several, so the real ceiling
 // is a small multiple of this. That is enough for its purpose (stopping a
 // script from looping the Chromium renderer) without a table or a migration.
 
-const LIMIT = 20;
+const LIMIT = 40;
 const WINDOW_MS = 60 * 60 * 1000;
 const hits = new Map<string, number[]>();
 

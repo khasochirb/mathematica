@@ -1,5 +1,6 @@
 import ProblemBankHub from "@/components/bank/ProblemBankHub";
 import { getBankTopics, getBankTopicMn } from "@/lib/bank-data";
+import { catalogSubject } from "@/lib/worksheet";
 
 // Grades 2–4 have no Mongolian bank mirror (data/problembank-mn/), so their
 // blurbs live here, written on the pattern of the mirrored grades' blurbs
@@ -13,7 +14,8 @@ const BLURB_MN_FALLBACK: Record<string, string> = {
 
 // The Problem Bank index. A SERVER page so it can read the Mongolian subject
 // blurbs (data/problembank-mn/<slug>.json) without the client touching the
-// corpus: only a slug → blurb map crosses to ProblemBankHub, which renders
+// corpus: only a slug → blurb map and the
+// worksheet generator's catalogue (topic names, pool sizes) cross to ProblemBankHub, which renders
 // from the ~55 KB manifest as before (lib/bank-split.test.ts guards this).
 export default function ProblemBankPage() {
   const blurbMn: Record<string, string> = { ...BLURB_MN_FALLBACK };
@@ -21,5 +23,6 @@ export default function ProblemBankPage() {
     const mn = getBankTopicMn(t.slug);
     if (mn?.blurb) blurbMn[t.slug] = mn.blurb;
   }
-  return <ProblemBankHub blurbMn={blurbMn} />;
+  const catalog = getBankTopics().map((t) => catalogSubject(t, getBankTopicMn(t.slug)));
+  return <ProblemBankHub blurbMn={blurbMn} catalog={catalog} />;
 }

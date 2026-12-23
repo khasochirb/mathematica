@@ -4,6 +4,8 @@ import MathText from "@/components/esh/MathText";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Layers, PencilLine, Repeat2 } from "lucide-react";
+import WorksheetBuilder from "@/components/pdf/WorksheetBuilder";
+import type { CatalogSubject } from "@/lib/worksheet";
 import { useAuth } from "@/lib/auth-context";
 import { useLang } from "@/lib/lang-context";
 import { loadBankProgress } from "@/lib/problem-bank";
@@ -19,7 +21,7 @@ import {
 // problem, so it must not ship 9 MB of them (see lib/bank-data.ts).
 // `blurbMn` (slug → Mongolian blurb) comes from the server page, which reads
 // the Mongolian mirrors; a missing entry falls back to the English blurb.
-export default function ProblemBankHub({ blurbMn = {} }: { blurbMn?: Record<string, string> }) {
+export default function ProblemBankHub({ blurbMn = {}, catalog }: { blurbMn?: Record<string, string>; catalog: CatalogSubject[] }) {
   const { user } = useAuth();
   const { lang } = useLang();
   const mn = lang === "mn";
@@ -73,6 +75,23 @@ export default function ProblemBankHub({ blurbMn = {} }: { blurbMn?: Record<stri
           <span className="inline-flex items-center gap-1.5"><Repeat2 className="h-3.5 w-3.5" style={{ color: "var(--accent)" }} /> {mn ? "Алдвал → ижил төстэйг дасгалжуул" : "Miss → practice a similar one"}</span>
         </div>
 
+        <section className="mb-10 flex flex-col gap-4 py-6 sm:flex-row sm:items-center" style={{ borderTop: "1px solid var(--line)", borderBottom: "1px solid var(--line)" }}>
+          <div className="flex-1">
+            <h2 className="serif" style={{ fontWeight: 400, fontSize: 24, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+              {mn ? "Дасгалын PDF бэлдэх" : "Make practice PDFs"}
+            </h2>
+            <p className="mt-1 text-[14px]" style={{ color: "var(--fg-1)", maxWidth: "46ch" }}>
+              {mn
+                ? "Сэдвээ сонгоод ижил төрлийн, өөр бодлоготой 1-6 PDF аваарай. Монгол, англи хэлээр."
+                : "Choose a topic and get up to six PDFs with the same kinds of problems and different numbers, in Mongolian or English."}
+            </p>
+          </div>
+          <WorksheetBuilder subjects={catalog} className="btn btn-primary flex-shrink-0" />
+        </section>
+
+        <h2 className="serif mb-4" style={{ fontWeight: 400, fontSize: 24, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+          {mn ? "Сайт дээр бодох" : "Practice on the site"}
+        </h2>
         <div className="space-y-3">
           {topics.map((t) => (
             <TopicCard key={t.slug} topic={t} mastery={mastery[t.slug]} mn={mn} blurbMn={blurbMn[t.slug]} />
