@@ -342,7 +342,7 @@ def _(q):
     a, b, s, c = q
     v, o = ("x", "y") if a else ("y", "x")
     f = lambda w, t, n: f"${w} {t} {n}$"
-    return P("Зурагт ямар тэнцэтгэл бишийн шийдийг будсан бэ?", "Which inequality has the shaded region as its solutions? Write it.", f(v, s, c),
+    return P("Зурагт ямар тэнцэтгэл бишийн шийдийг будсан бэ?", "Write the inequality that has the shaded region as its solutions.", f(v, s, c),
              [(f(v, FLIP[s], c), "wrong-side"), (f(o, s, c), "swap-xy", ("Босоо шулуун дээр $x$, хэвтээ шулуун дээр $y$ өөрчлөгдөхгүй.", "On a vertical line $x$ stays the same, on a horizontal line $y$ does.")), (f(v, SOFT[s], c), "boundary"), (f(v, s, -c), "sign-lost")],
              (f"Хил нь ${v} = {c}$, {(DASH if s in '<>' else SOLID)[0]} шулуун. Будсан хэсэгт ${v}$ нь {W(c, 'abl')} {'их' if s in ('>', GE) else 'бага'}.", f"The boundary is the {(DASH if s in '<>' else SOLID)[1]} line ${v} = {c}$. In the shaded part ${v}$ is {'greater' if s in ('>', GE) else 'less'} than ${c}$."),
              ("Хилийн цэгүүдийн аль координат нь ижил байна вэ?", "Which coordinate is the same all along the boundary?"), [chk(*q, *((c + (1 if s in (">", GE) else -1),) * 2)), chk(*q, *((c - (1 if s in (">", GE) else -1),) * 2), want=False)], fig=show([q]))
@@ -392,7 +392,7 @@ def _(p, q, r):
     bad, good = (r, q) if k[0] else (q, r)
     v = lambda e: e[0] * p[0] + e[1] * p[1]
     f = lambda e, n: (f"${iq(*e)}$, зүүн тал ${n}$", f"${iq(*e)}$, left side ${n}$")
-    return P(f"${pt(*p)}$ цэг ${iq(*q)}$, ${iq(*r)}$ системийн шийд биш. Аль тэнцэтгэл биш биелэхгүй байна вэ? Зүүн талын утгыг нь бичээрэй.", f"${pt(*p)}$ is not a solution of the system ${iq(*q)}$, ${iq(*r)}$. Which inequality fails? Write the value of its left side.",
+    return P(f"${pt(*p)}$ цэг ${iq(*q)}$, ${iq(*r)}$ системийн шийд биш. Биелэхгүй байгаа тэнцэтгэл бишийг олж, зүүн талынх нь утгыг хамт бичээрэй.", f"${pt(*p)}$ is not a solution of the system ${iq(*q)}$, ${iq(*r)}$. Find the inequality that fails and write the value of its left side too.",
              f(bad, v(bad)), [(f(good, v(good)), "one-condition", ("Энэ нь биелж байна.", "This one holds.")), (f(bad, bad[0] * p[1] + bad[1] * p[0] + (bad[0] == bad[1])), "swap-xy"), (f(good, -v(good) if v(good) else 1), "sign-lost")],
              (f"${ex(*good[:2])} = {v(good)}$, ${v(good)} {good[2]} {good[3]}$ үнэн. ${ex(*bad[:2])} = {v(bad)}$, ${v(bad)} {bad[2]} {bad[3]}$ худал.", f"${ex(*good[:2])} = {v(good)}$ and ${v(good)} {good[2]} {good[3]}$ is true. ${ex(*bad[:2])} = {v(bad)}$ and ${v(bad)} {bad[2]} {bad[3]}$ is false."),
              ("Цэгийг хоёр тэнцэтгэл бишид тус тусад нь орлуулаарай.", "Substitute the point into each inequality."), [chk(*good, *p), chk(*bad, *p, want=False)])
@@ -797,7 +797,7 @@ def _(u, v):
     x, y = cross((*e[0][:2], e[0][3]), (*e[1][:2], e[1][3]))
     st, so = (u, v) if u[1] in "<>" else (v, u)
     f = lambda w, t: j2(w, f"${yq(*t)}$")
-    return P(f"Сүхээ «${pt(x, y)}$ нь хоёр хилийн огтлолцол тул ${yq(*u)}$, ${yq(*v)}$ системийн шийд мөн» гэв. Энэ цэгт аль тэнцэтгэл биш биелэхгүй вэ?", f"Sukhee says “${pt(x, y)}$ is where the two boundaries meet, so it is a solution of the system ${yq(*u)}$, ${yq(*v)}$”. Which inequality fails at this point?",
+    return P(f"Сүхээ «${pt(x, y)}$ нь хоёр хилийн огтлолцол тул ${yq(*u)}$, ${yq(*v)}$ системийн шийд мөн» гэв. Энэ цэгт биелэхгүй тэнцэтгэл бишийг бичээрэй.", f"Sukhee says “${pt(x, y)}$ is where the two boundaries meet, so it is a solution of the system ${yq(*u)}$, ${yq(*v)}$”. Write the inequality that fails at this point.",
              f"${yq(*st)}$", [(f"${yq(*so)}$", "boundary", ("Энэ нь тэнцүүг зөвшөөрнө.", "This one allows equality.")), (("хоёулаа", "both"), "boundary", ("Нэг нь тэнцүүг зөвшөөрнө.", "One of them allows equality.")), (("аль нь ч биш", "neither"), "boundary", ("Тэмдгүүдийг анхааралтай хараарай.", "Look closely at the signs."))],
              (f"$x = {x}$ үед ${y} {st[1]} {y}$ гарч худал болно. Хил нь тасархай тул орой шийд биш.", f"At $x = {x}$ it says ${y} {st[1]} {y}$, which is false. That boundary is dashed, so the corner is not a solution."),
              ("Цэгийг хоёр тэнцэтгэл бишид орлуулаарай.", "Substitute the point into both."), [chk(-st[0], 1, st[1], st[2], x, y, want=False), chk(-so[0], 1, so[1], so[2], x, y)])

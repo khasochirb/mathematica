@@ -203,7 +203,7 @@ def _(a, b, c, d, s):
     e, r = _solve(a, b, s, c, d)
     ab = {">": ("дээгүүр байх", "above"), "<": ("доогуур байх", "below"), "\\ge": ("дээгүүр буюу нэг цэгт байх", "above or level with")}[s]
     y = a * e + b
-    return P(f"$a$ шулуун $b$ шулуунаас {ab[0]} бүх $x$-ийг зургаас олж, тэнцэтгэл бишээр бичээрэй.", f"Use the graph to find every $x$ for which line $a$ is {ab[1]} line $b$. Write an inequality.", ge(r, e),
+    return P(f"$a$ шулуун $b$ шулуунаас {ab[0]} бүх $x$-ийг зургаас олж, тэнцэтгэл бишээр бичээрэй.", f"Use the graph to find every $x$ where line $a$ is {ab[1]} line $b$. Write an inequality.", ge(r, e),
              [(ge(FLIP[r], e), "wrong-side"), (ge(r, y) if y != e else ge(r, -e), "wrong-reason", ("Огтлолцлын цэгийн $x$ координат хэрэгтэй.", "It is the $x$ coordinate of the crossing point that matters.")), (ge(SOFT[r], e), "boundary"), (ge(FLIP[r], y), "wrong-side")],
              (f"Шулуунууд $x = {e}$ үед огтлолцоно. $x {r} {e}$ үед нөхцөл биелнэ.", f"The lines cross at $x = {e}$. The condition holds for $x {r} {e}$."),
              ("Огтлолцлын цэгийн аль талд $a$ шулуун дээр нь байна вэ?", "On which side of the crossing point is line $a$ higher?"), truth(f"{a}*{{v}} + ({b}) {PY[s]} {c}*{{v}} + ({d})", lambda v: OP[r](v, e), *near(e)), fig=plane(lines=[(a, b, "a"), (c, d, "b")]))

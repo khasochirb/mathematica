@@ -547,7 +547,7 @@ def _(f, p, k, q, n, r, v):
 
 # ---------------------------------------------------------------- F
 G_ = Part("F", 2, ("Бодлогоос тэгшитгэл зохиох", "Writing the equation"),
-          ("Нэг үл мэдэгдэгчийг сонгож, бусдыг нь түүгээр илэрхийлнэ.", "Choose one unknown and write everything else with it."),
+          ("Нэг үл мэдэгдэгчийг $x$ гэж үзээд, бусдыг нь түүгээр илэрхийлнэ.", "Call one unknown $x$ and write everything else with it."),
           ("Тоо, дүрс, нас, мөнгөний бодлогод тэгшитгэл зохиож бодох.", "Write and solve equations about numbers, shapes, ages and money."),
           ("Бодсоны дараа асуултыг дахин уншина: $x$ асуусан уу, өөр зүйл асуусан уу?", "After solving, read the question again: does it ask for $x$ or for something else?"))
 

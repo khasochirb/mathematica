@@ -4746,305 +4746,455 @@
     "blurb": "Unit-by-unit practice for the whole Grade 6 year — ratios and rates, fractions, decimals, percents, integers, factors, expressions and equations, the coordinate plane, area and volume, and statistics.",
     "courseLadder": true,
     "unitCount": 10,
-    "problemCount": 1987,
+    "problemCount": 1725,
     "forms": [
       {
-        "id": "g6-simplify-ratio",
+        "id": "g6-rr-A",
         "unit": "ratios-and-rates",
         "level": 1
       },
       {
-        "id": "g6-equivalent-ratio",
+        "id": "g6-rr-B",
         "unit": "ratios-and-rates",
         "level": 1
       },
       {
-        "id": "g6-compare-ratios",
+        "id": "g6-rr-C",
         "unit": "ratios-and-rates",
         "level": 2
       },
       {
-        "id": "g6-rate",
+        "id": "g6-rr-D",
+        "unit": "ratios-and-rates",
+        "level": 1
+      },
+      {
+        "id": "g6-rr-E",
         "unit": "ratios-and-rates",
         "level": 2
       },
       {
-        "id": "g6-unit-rate",
+        "id": "g6-rr-F",
         "unit": "ratios-and-rates",
         "level": 2
       },
       {
-        "id": "g6-ratio-word",
+        "id": "g6-rr-G",
+        "unit": "ratios-and-rates",
+        "level": 2
+      },
+      {
+        "id": "g6-rr-H",
         "unit": "ratios-and-rates",
         "level": 3
       },
       {
-        "id": "g6-equiv-fraction",
+        "id": "g6-rr-Challenge",
+        "unit": "ratios-and-rates",
+        "level": 3
+      },
+      {
+        "id": "g6-fr-A",
         "unit": "fractions",
         "level": 1
       },
       {
-        "id": "g6-compare-fractions",
+        "id": "g6-fr-B",
         "unit": "fractions",
         "level": 1
       },
       {
-        "id": "g6-add-fractions",
+        "id": "g6-fr-C",
+        "unit": "fractions",
+        "level": 1
+      },
+      {
+        "id": "g6-fr-D",
         "unit": "fractions",
         "level": 2
       },
       {
-        "id": "g6-multiply-fractions",
+        "id": "g6-fr-E",
         "unit": "fractions",
         "level": 2
       },
       {
-        "id": "g6-divide-fractions",
+        "id": "g6-fr-F",
         "unit": "fractions",
         "level": 2
       },
       {
-        "id": "g6-fraction-word",
+        "id": "g6-fr-G",
+        "unit": "fractions",
+        "level": 2
+      },
+      {
+        "id": "g6-fr-H",
         "unit": "fractions",
         "level": 3
       },
       {
-        "id": "g6-decimal-place",
+        "id": "g6-fr-Challenge",
+        "unit": "fractions",
+        "level": 3
+      },
+      {
+        "id": "g6-de-A",
         "unit": "decimals",
         "level": 1
       },
       {
-        "id": "g6-compare-decimals",
+        "id": "g6-de-B",
         "unit": "decimals",
         "level": 1
       },
       {
-        "id": "g6-round-decimal",
+        "id": "g6-de-C",
+        "unit": "decimals",
+        "level": 1
+      },
+      {
+        "id": "g6-de-D",
+        "unit": "decimals",
+        "level": 1
+      },
+      {
+        "id": "g6-de-E",
         "unit": "decimals",
         "level": 2
       },
       {
-        "id": "g6-add-decimals",
+        "id": "g6-de-F",
         "unit": "decimals",
         "level": 2
       },
       {
-        "id": "g6-multiply-decimals",
+        "id": "g6-de-G",
         "unit": "decimals",
         "level": 2
       },
       {
-        "id": "g6-divide-decimals",
+        "id": "g6-de-H",
         "unit": "decimals",
         "level": 3
       },
       {
-        "id": "g6-percent-of",
+        "id": "g6-de-Challenge",
+        "unit": "decimals",
+        "level": 3
+      },
+      {
+        "id": "g6-pc-A",
         "unit": "percentages",
         "level": 1
       },
       {
-        "id": "g6-fraction-percent",
+        "id": "g6-pc-B",
         "unit": "percentages",
         "level": 1
       },
       {
-        "id": "g6-what-percent",
+        "id": "g6-pc-C",
+        "unit": "percentages",
+        "level": 1
+      },
+      {
+        "id": "g6-pc-D",
+        "unit": "percentages",
+        "level": 1
+      },
+      {
+        "id": "g6-pc-E",
         "unit": "percentages",
         "level": 2
       },
       {
-        "id": "g6-percent-change",
+        "id": "g6-pc-F",
         "unit": "percentages",
         "level": 2
       },
       {
-        "id": "g6-percent-word",
+        "id": "g6-pc-G",
         "unit": "percentages",
         "level": 2
       },
       {
-        "id": "g6-find-whole",
+        "id": "g6-pc-H",
         "unit": "percentages",
         "level": 3
       },
       {
-        "id": "g6-compare-integers",
+        "id": "g6-pc-Challenge",
+        "unit": "percentages",
+        "level": 3
+      },
+      {
+        "id": "g6-in-A",
         "unit": "integers",
         "level": 1
       },
       {
-        "id": "g6-absolute-value",
+        "id": "g6-in-B",
         "unit": "integers",
         "level": 1
       },
       {
-        "id": "g6-add-integers",
+        "id": "g6-in-C",
+        "unit": "integers",
+        "level": 1
+      },
+      {
+        "id": "g6-in-D",
+        "unit": "integers",
+        "level": 1
+      },
+      {
+        "id": "g6-in-E",
         "unit": "integers",
         "level": 2
       },
       {
-        "id": "g6-subtract-integers",
+        "id": "g6-in-F",
         "unit": "integers",
         "level": 2
       },
       {
-        "id": "g6-multiply-integers",
+        "id": "g6-in-G",
         "unit": "integers",
         "level": 2
       },
       {
-        "id": "g6-integer-word",
+        "id": "g6-in-H",
         "unit": "integers",
         "level": 3
       },
       {
-        "id": "g6-factors",
+        "id": "g6-in-Challenge",
+        "unit": "integers",
+        "level": 3
+      },
+      {
+        "id": "g6-fm-A",
         "unit": "factors-and-multiples",
         "level": 1
       },
       {
-        "id": "g6-multiples",
+        "id": "g6-fm-B",
         "unit": "factors-and-multiples",
         "level": 1
       },
       {
-        "id": "g6-prime-composite",
+        "id": "g6-fm-C",
+        "unit": "factors-and-multiples",
+        "level": 1
+      },
+      {
+        "id": "g6-fm-D",
         "unit": "factors-and-multiples",
         "level": 2
       },
       {
-        "id": "g6-gcf",
+        "id": "g6-fm-E",
         "unit": "factors-and-multiples",
         "level": 2
       },
       {
-        "id": "g6-lcm",
+        "id": "g6-fm-F",
         "unit": "factors-and-multiples",
         "level": 2
       },
       {
-        "id": "g6-prime-factorisation",
+        "id": "g6-fm-G",
+        "unit": "factors-and-multiples",
+        "level": 2
+      },
+      {
+        "id": "g6-fm-H",
         "unit": "factors-and-multiples",
         "level": 3
       },
       {
-        "id": "g6-exponents",
+        "id": "g6-fm-Challenge",
+        "unit": "factors-and-multiples",
+        "level": 3
+      },
+      {
+        "id": "g6-ex-A",
         "unit": "expressions-and-equations",
         "level": 1
       },
       {
-        "id": "g6-order-of-operations",
+        "id": "g6-ex-B",
         "unit": "expressions-and-equations",
         "level": 1
       },
       {
-        "id": "g6-evaluate",
+        "id": "g6-ex-C",
+        "unit": "expressions-and-equations",
+        "level": 1
+      },
+      {
+        "id": "g6-ex-D",
         "unit": "expressions-and-equations",
         "level": 2
       },
       {
-        "id": "g6-write-expression",
+        "id": "g6-ex-E",
         "unit": "expressions-and-equations",
         "level": 2
       },
       {
-        "id": "g6-equivalent-expression",
+        "id": "g6-ex-F",
         "unit": "expressions-and-equations",
         "level": 2
       },
       {
-        "id": "g6-one-step",
+        "id": "g6-ex-G",
+        "unit": "expressions-and-equations",
+        "level": 2
+      },
+      {
+        "id": "g6-ex-H",
+        "unit": "expressions-and-equations",
+        "level": 2
+      },
+      {
+        "id": "g6-ex-Challenge",
         "unit": "expressions-and-equations",
         "level": 3
       },
       {
-        "id": "g6-quadrant",
+        "id": "g6-cp-A",
         "unit": "coordinate-plane",
         "level": 1
       },
       {
-        "id": "g6-read-point",
+        "id": "g6-cp-B",
         "unit": "coordinate-plane",
         "level": 1
       },
       {
-        "id": "g6-reflect",
+        "id": "g6-cp-C",
+        "unit": "coordinate-plane",
+        "level": 1
+      },
+      {
+        "id": "g6-cp-D",
         "unit": "coordinate-plane",
         "level": 2
       },
       {
-        "id": "g6-distance",
+        "id": "g6-cp-E",
         "unit": "coordinate-plane",
         "level": 2
       },
       {
-        "id": "g6-grid-perimeter",
+        "id": "g6-cp-F",
         "unit": "coordinate-plane",
         "level": 2
       },
       {
-        "id": "g6-grid-area",
+        "id": "g6-cp-G",
+        "unit": "coordinate-plane",
+        "level": 2
+      },
+      {
+        "id": "g6-cp-H",
+        "unit": "coordinate-plane",
+        "level": 2
+      },
+      {
+        "id": "g6-cp-Challenge",
         "unit": "coordinate-plane",
         "level": 3
       },
       {
-        "id": "g6-area-parallelogram",
+        "id": "g6-ge-A",
         "unit": "geometry-area-volume",
         "level": 1
       },
       {
-        "id": "g6-area-triangle",
+        "id": "g6-ge-B",
         "unit": "geometry-area-volume",
         "level": 1
       },
       {
-        "id": "g6-area-trapezoid",
+        "id": "g6-ge-C",
+        "unit": "geometry-area-volume",
+        "level": 1
+      },
+      {
+        "id": "g6-ge-D",
         "unit": "geometry-area-volume",
         "level": 2
       },
       {
-        "id": "g6-volume",
+        "id": "g6-ge-E",
         "unit": "geometry-area-volume",
         "level": 2
       },
       {
-        "id": "g6-surface-area",
+        "id": "g6-ge-F",
         "unit": "geometry-area-volume",
         "level": 2
       },
       {
-        "id": "g6-composite-area",
+        "id": "g6-ge-G",
+        "unit": "geometry-area-volume",
+        "level": 2
+      },
+      {
+        "id": "g6-ge-H",
         "unit": "geometry-area-volume",
         "level": 3
       },
       {
-        "id": "g6-range",
+        "id": "g6-ge-Challenge",
+        "unit": "geometry-area-volume",
+        "level": 3
+      },
+      {
+        "id": "g6-ds-A",
         "unit": "data-and-statistics",
         "level": 1
       },
       {
-        "id": "g6-frequency-table",
+        "id": "g6-ds-B",
         "unit": "data-and-statistics",
         "level": 1
       },
       {
-        "id": "g6-mean",
+        "id": "g6-ds-C",
+        "unit": "data-and-statistics",
+        "level": 1
+      },
+      {
+        "id": "g6-ds-D",
         "unit": "data-and-statistics",
         "level": 2
       },
       {
-        "id": "g6-median",
+        "id": "g6-ds-E",
         "unit": "data-and-statistics",
         "level": 2
       },
       {
-        "id": "g6-mode",
+        "id": "g6-ds-F",
         "unit": "data-and-statistics",
         "level": 2
       },
       {
-        "id": "g6-histogram",
+        "id": "g6-ds-G",
+        "unit": "data-and-statistics",
+        "level": 2
+      },
+      {
+        "id": "g6-ds-H",
+        "unit": "data-and-statistics",
+        "level": 3
+      },
+      {
+        "id": "g6-ds-Challenge",
         "unit": "data-and-statistics",
         "level": 3
       }
@@ -6151,215 +6301,320 @@
     "blurb": "The Mid school band's exit level, drilled by topic — equations and inequalities through functions, models, and data. Level 3 sits at high-school-entrance difficulty.",
     "courseLadder": true,
     "unitCount": 7,
-    "problemCount": 1424,
+    "problemCount": 1230,
     "forms": [
       {
-        "id": "G9-EQ1",
+        "id": "g9-eq-A",
         "unit": "equations-and-formulas",
         "level": 1
       },
       {
-        "id": "G9-EQ2",
+        "id": "g9-eq-B",
+        "unit": "equations-and-formulas",
+        "level": 1
+      },
+      {
+        "id": "g9-eq-C",
         "unit": "equations-and-formulas",
         "level": 2
       },
       {
-        "id": "G9-EQ3",
+        "id": "g9-eq-D",
+        "unit": "equations-and-formulas",
+        "level": 2
+      },
+      {
+        "id": "g9-eq-E",
+        "unit": "equations-and-formulas",
+        "level": 2
+      },
+      {
+        "id": "g9-eq-F",
+        "unit": "equations-and-formulas",
+        "level": 2
+      },
+      {
+        "id": "g9-eq-G",
         "unit": "equations-and-formulas",
         "level": 3
       },
       {
-        "id": "G9-IN1",
+        "id": "g9-eq-H",
+        "unit": "equations-and-formulas",
+        "level": 3
+      },
+      {
+        "id": "g9-eq-Challenge",
+        "unit": "equations-and-formulas",
+        "level": 3
+      },
+      {
+        "id": "g9-ia-A",
         "unit": "inequalities-and-absolute-value",
         "level": 1
       },
       {
-        "id": "G9-IN2",
+        "id": "g9-ia-B",
+        "unit": "inequalities-and-absolute-value",
+        "level": 1
+      },
+      {
+        "id": "g9-ia-C",
         "unit": "inequalities-and-absolute-value",
         "level": 2
       },
       {
-        "id": "G9-IN3",
+        "id": "g9-ia-D",
+        "unit": "inequalities-and-absolute-value",
+        "level": 2
+      },
+      {
+        "id": "g9-ia-E",
+        "unit": "inequalities-and-absolute-value",
+        "level": 2
+      },
+      {
+        "id": "g9-ia-F",
+        "unit": "inequalities-and-absolute-value",
+        "level": 2
+      },
+      {
+        "id": "g9-ia-G",
         "unit": "inequalities-and-absolute-value",
         "level": 3
       },
       {
-        "id": "G9-FN1",
+        "id": "g9-ia-H",
+        "unit": "inequalities-and-absolute-value",
+        "level": 3
+      },
+      {
+        "id": "g9-ia-Challenge",
+        "unit": "inequalities-and-absolute-value",
+        "level": 3
+      },
+      {
+        "id": "g9-fn-A",
         "unit": "introduction-to-functions",
         "level": 1
       },
       {
-        "id": "G9-FN2",
+        "id": "g9-fn-B",
+        "unit": "introduction-to-functions",
+        "level": 1
+      },
+      {
+        "id": "g9-fn-C",
+        "unit": "introduction-to-functions",
+        "level": 1
+      },
+      {
+        "id": "g9-fn-D",
         "unit": "introduction-to-functions",
         "level": 2
       },
       {
-        "id": "G9-FN3",
+        "id": "g9-fn-E",
+        "unit": "introduction-to-functions",
+        "level": 2
+      },
+      {
+        "id": "g9-fn-F",
+        "unit": "introduction-to-functions",
+        "level": 2
+      },
+      {
+        "id": "g9-fn-G",
+        "unit": "introduction-to-functions",
+        "level": 2
+      },
+      {
+        "id": "g9-fn-H",
         "unit": "introduction-to-functions",
         "level": 3
       },
       {
-        "id": "G9-LM1",
+        "id": "g9-fn-Challenge",
+        "unit": "introduction-to-functions",
+        "level": 3
+      },
+      {
+        "id": "g9-lm-A",
         "unit": "linear-models-and-variation",
         "level": 1
       },
       {
-        "id": "G9-LM2",
+        "id": "g9-lm-B",
+        "unit": "linear-models-and-variation",
+        "level": 1
+      },
+      {
+        "id": "g9-lm-C",
+        "unit": "linear-models-and-variation",
+        "level": 1
+      },
+      {
+        "id": "g9-lm-D",
         "unit": "linear-models-and-variation",
         "level": 2
       },
       {
-        "id": "G9-LM3",
+        "id": "g9-lm-E",
+        "unit": "linear-models-and-variation",
+        "level": 2
+      },
+      {
+        "id": "g9-lm-F",
+        "unit": "linear-models-and-variation",
+        "level": 2
+      },
+      {
+        "id": "g9-lm-G",
+        "unit": "linear-models-and-variation",
+        "level": 2
+      },
+      {
+        "id": "g9-lm-H",
         "unit": "linear-models-and-variation",
         "level": 3
       },
       {
-        "id": "G9-SI1",
+        "id": "g9-lm-Challenge",
+        "unit": "linear-models-and-variation",
+        "level": 3
+      },
+      {
+        "id": "g9-si-A",
         "unit": "inequalities-in-two-variables",
         "level": 1
       },
       {
-        "id": "G9-SI2",
+        "id": "g9-si-B",
+        "unit": "inequalities-in-two-variables",
+        "level": 1
+      },
+      {
+        "id": "g9-si-C",
         "unit": "inequalities-in-two-variables",
         "level": 2
       },
       {
-        "id": "G9-SI3",
+        "id": "g9-si-D",
+        "unit": "inequalities-in-two-variables",
+        "level": 2
+      },
+      {
+        "id": "g9-si-E",
+        "unit": "inequalities-in-two-variables",
+        "level": 2
+      },
+      {
+        "id": "g9-si-F",
+        "unit": "inequalities-in-two-variables",
+        "level": 2
+      },
+      {
+        "id": "g9-si-G",
         "unit": "inequalities-in-two-variables",
         "level": 3
       },
       {
-        "id": "G9-PW1",
+        "id": "g9-si-H",
+        "unit": "inequalities-in-two-variables",
+        "level": 2
+      },
+      {
+        "id": "g9-si-Challenge",
+        "unit": "inequalities-in-two-variables",
+        "level": 3
+      },
+      {
+        "id": "g9-pw-A",
         "unit": "piecewise-and-absolute-value-graphs",
         "level": 1
       },
       {
-        "id": "G9-PW2",
+        "id": "g9-pw-B",
+        "unit": "piecewise-and-absolute-value-graphs",
+        "level": 1
+      },
+      {
+        "id": "g9-pw-C",
+        "unit": "piecewise-and-absolute-value-graphs",
+        "level": 1
+      },
+      {
+        "id": "g9-pw-D",
         "unit": "piecewise-and-absolute-value-graphs",
         "level": 2
       },
       {
-        "id": "G9-PW3",
+        "id": "g9-pw-E",
+        "unit": "piecewise-and-absolute-value-graphs",
+        "level": 2
+      },
+      {
+        "id": "g9-pw-F",
+        "unit": "piecewise-and-absolute-value-graphs",
+        "level": 2
+      },
+      {
+        "id": "g9-pw-G",
+        "unit": "piecewise-and-absolute-value-graphs",
+        "level": 2
+      },
+      {
+        "id": "g9-pw-H",
         "unit": "piecewise-and-absolute-value-graphs",
         "level": 3
       },
       {
-        "id": "G9-DD1",
+        "id": "g9-pw-Challenge",
+        "unit": "piecewise-and-absolute-value-graphs",
+        "level": 3
+      },
+      {
+        "id": "g9-dd-A",
         "unit": "data-distributions",
         "level": 1
       },
       {
-        "id": "G9-DD2",
-        "unit": "data-distributions",
-        "level": 2
-      },
-      {
-        "id": "G9-DD3",
-        "unit": "data-distributions",
-        "level": 3
-      },
-      {
-        "id": "G9-EQ4",
-        "unit": "equations-and-formulas",
-        "level": 1
-      },
-      {
-        "id": "G9-EQ5",
-        "unit": "equations-and-formulas",
-        "level": 2
-      },
-      {
-        "id": "G9-EQ6",
-        "unit": "equations-and-formulas",
-        "level": 3
-      },
-      {
-        "id": "G9-IN4",
-        "unit": "inequalities-and-absolute-value",
-        "level": 1
-      },
-      {
-        "id": "G9-IN5",
-        "unit": "inequalities-and-absolute-value",
-        "level": 2
-      },
-      {
-        "id": "G9-IN6",
-        "unit": "inequalities-and-absolute-value",
-        "level": 3
-      },
-      {
-        "id": "G9-FN4",
-        "unit": "introduction-to-functions",
-        "level": 1
-      },
-      {
-        "id": "G9-FN5",
-        "unit": "introduction-to-functions",
-        "level": 2
-      },
-      {
-        "id": "G9-FN6",
-        "unit": "introduction-to-functions",
-        "level": 3
-      },
-      {
-        "id": "G9-LM4",
-        "unit": "linear-models-and-variation",
-        "level": 1
-      },
-      {
-        "id": "G9-LM5",
-        "unit": "linear-models-and-variation",
-        "level": 2
-      },
-      {
-        "id": "G9-LM6",
-        "unit": "linear-models-and-variation",
-        "level": 3
-      },
-      {
-        "id": "G9-SI4",
-        "unit": "inequalities-in-two-variables",
-        "level": 1
-      },
-      {
-        "id": "G9-SI5",
-        "unit": "inequalities-in-two-variables",
-        "level": 2
-      },
-      {
-        "id": "G9-SI6",
-        "unit": "inequalities-in-two-variables",
-        "level": 3
-      },
-      {
-        "id": "G9-PW4",
-        "unit": "piecewise-and-absolute-value-graphs",
-        "level": 1
-      },
-      {
-        "id": "G9-PW5",
-        "unit": "piecewise-and-absolute-value-graphs",
-        "level": 2
-      },
-      {
-        "id": "G9-PW6",
-        "unit": "piecewise-and-absolute-value-graphs",
-        "level": 3
-      },
-      {
-        "id": "G9-DD4",
+        "id": "g9-dd-B",
         "unit": "data-distributions",
         "level": 1
       },
       {
-        "id": "G9-DD5",
+        "id": "g9-dd-C",
+        "unit": "data-distributions",
+        "level": 1
+      },
+      {
+        "id": "g9-dd-D",
         "unit": "data-distributions",
         "level": 2
       },
       {
-        "id": "G9-DD6",
+        "id": "g9-dd-E",
+        "unit": "data-distributions",
+        "level": 2
+      },
+      {
+        "id": "g9-dd-F",
+        "unit": "data-distributions",
+        "level": 2
+      },
+      {
+        "id": "g9-dd-G",
+        "unit": "data-distributions",
+        "level": 2
+      },
+      {
+        "id": "g9-dd-H",
+        "unit": "data-distributions",
+        "level": 3
+      },
+      {
+        "id": "g9-dd-Challenge",
         "unit": "data-distributions",
         "level": 3
       }

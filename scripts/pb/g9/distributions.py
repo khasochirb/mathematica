@@ -213,17 +213,16 @@ def _(cs, k, w):
              fig=hist(0, w, cs, ("Минут", "Minutes"), ("Зорчигчийн тоо", "Passengers")))
 
 
-@A.kind("direct", 2, [((12, 20, 31, 8, 25, 27, 38, 15, 24, 30), 10, 0, 4), ((41, 55, 62, 50, 68, 74, 60, 59, 77, 63, 70, 52), 10, 40, 4), ((5, 11, 3, 10, 14, 17, 9, 15, 12, 6, 13, 18), 5, 0, 4)])
+@A.kind("direct", 2, [((12, 20, 31, 8, 25, 27, 38, 15, 24, 30, 36), 10, 0, 4), ((41, 55, 62, 50, 68, 74, 60, 59, 77, 63, 70, 52), 10, 40, 4), ((5, 11, 3, 10, 14, 17, 9, 15, 12, 6, 13, 18), 5, 0, 4)])
 def _(xs, w, a, k):
     cs = [sum(1 for x in xs if a + i * w <= x < a + (i + 1) * w) for i in range(k)]
     wr = [sum(1 for x in xs if a + i * w < x <= a + (i + 1) * w) for i in range(k)]
     edges = [f"{a + i * w}" for i in range(k + 1)]
     names = ", ".join(f"${iv(a + i * w, a + (i + 1) * w)}$" for i in range(k))
-    s2 = [cs[1], cs[0], *cs[2:]]
     return P(f"Өгөгдлийг {names} интервалуудад бүлэглэнэ. Интервал бүрд хэдэн утга орохыг дарааллаар нь бичээрэй. {lst(xs)}",
              f"Sort the data into the intervals {names}. Write how many values fall in each, in order. {lst(xs)}",
              seq(cs), [(seq(wr), "edge-value", ("Захын утгыг буруу интервалд оруулжээ. Жишээ нь " + f"${edges[2]}$ нь ${iv(edges[2], edges[3])}$ интервалд орно.", "A value at an edge was put in the wrong interval. " + f"For example ${edges[2]}$ belongs to ${iv(edges[2], edges[3])}$.")),
-                       (seq([cs[0], cs[1] - 1, cs[2] + 1, cs[3]]), "arith"), (seq([cs[0] + 1, cs[1], cs[2] - 1, cs[3]]), "arith"), (seq(s2), "wrong-idea"), (seq([sum(cs[:i + 1]) for i in range(k)]), "one-step-short", ("Өмнөх интервалуудын утгыг нэмж тоолжээ.", "The values of the earlier intervals were added in."))],
+                       (seq([cs[0], cs[1] - 1, cs[2] + 1, cs[3]]), "arith"), (seq([cs[0] + 1, cs[1], cs[2] - 1, cs[3]]), "arith"), (seq([sum(cs[:i + 1]) for i in range(k)]), "one-step-short", ("Өмнөх интервалуудын утгыг нэмж тоолжээ.", "The values of the earlier intervals were added in."))],
              (f"${edges[2]}$ нь ${iv(edges[1], edges[2])}$-д биш, ${iv(edges[2], edges[3])}$-д орно. Тоонууд нь {seq(cs)}, нийлбэр нь ${len(xs)}$.", f"${edges[2]}$ belongs to ${iv(edges[2], edges[3])}$, not to ${iv(edges[1], edges[2])}$. The counts are {seq(cs)} and they add up to ${len(xs)}$."),
              ("Утга бүрийг нэг удаа тоолоод, нийлбэрийг шалгаарай.", "Count each value once, then check the total."),
              [eq("+".join(f"Piecewise((1, ({x}>={a + i * w}) & ({x}<{a + (i + 1) * w})), (0, True))" for x in xs), c) for i, c in enumerate(cs)])
@@ -364,7 +363,7 @@ def _(n, x, y):
     d = Q(y - x, n)
     return P(f"${n}$ сурагчийн онооны дундаж, медианыг бодоход хамгийн их оноо болох {W(x, 'acc')} андуурч ${y}$ гэж бичсэн байв. Алдааг засахад дундаж ба медиан тус бүр хэдээр буурах вэ? Зассаны дараа ч энэ нь хамгийн их оноо хэвээр байна.",
              f"When the mean and median of ${n}$ scores were found, the highest score ${x}$ was written as ${y}$ by mistake. By how much do the mean and the median go down when this is corrected? It is still the highest score afterwards.",
-             seq([d, 0]), [(seq([y - x, 0]), "one-step-short", (f"Нийлбэрийн өөрчлөлтийг {W(n, 'dat')} хуваана.", f"Divide the change of the sum by ${n}$.")), (seq([d, d]), "wrong-idea", ("Хамгийн их утга өөрчлөгдөхөд голын утга хөдлөхгүй.", "Changing the greatest value does not move the middle.")), (seq([0, d]), "wrong-idea", ("Дундаж ба медианыг сольжээ.", "The mean and the median have changed places."))],
+             seq([d, 0]), [(seq([y - x, 0]), "one-step-short", (f"Нийлбэрийн өөрчлөлтийг {W(n, 'dat')} хуваана.", f"Divide the change of the sum by ${n}$.")), (seq([d, d]), "wrong-idea", ("Хамгийн их утга өөрчлөгдөхөд голын утга хөдлөхгүй.", "Changing the greatest value does not move the middle.")), (seq([d, y - x]), "wrong-idea", ("Медиан нь зөвхөн голын утгаас хамаарна.", "The median depends only on the middle values."))],
              (f"Нийлбэр {W(y - x, 'ins')} багасна. Дундаж ${y - x} \\div {n} = {n_(d)}$ нэгжээр буурна. Голын утгууд хэвээр тул медиан өөрчлөгдөхгүй.", f"The sum goes down by ${y - x}$. The mean goes down by ${y - x} \\div {n} = {n_(d)}$. The middle values stay the same, so the median does not change."),
              ("Нийлбэр хэдээр өөрчлөгдөх вэ? Голын утга хөдлөх үү?", "By how much does the sum change? Does the middle move?"), [eq(f"Rational({y}-{x},{n})", d), f"{x} < {y}"])
 
@@ -450,7 +449,7 @@ def _(xs):
     f = five(xs)
     lo, hi = halves(xs)
     return P(f"Эрэмбэлсэн өгөгдлийн $Q_1$, $Q_3$ квартилыг олоорой. {lst(xs)}", f"Find the quartiles $Q_1$ and $Q_3$ of the ordered data. {lst(xs)}",
-             Qs(f[1], f[3]), [(Qs(f[1], f[2]), "median-taken"), (Qs(f[0], f[4]), "whole-range", ("Эдгээр нь хамгийн бага ба хамгийн их утга.", "Those are the least and greatest values.")), (Qs(f[3], f[1]), "wrong-idea", ("$Q_1$ ба $Q_3$-ын байрыг сольжээ.", "$Q_1$ and $Q_3$ have changed places.")), (Qs(f[1] + 1, f[3]), "arith")],
+             Qs(f[1], f[3]), [(Qs(f[1], f[2]), "median-taken"), (Qs(f[0], f[4]), "whole-range", ("Эдгээр нь хамгийн бага ба хамгийн их утга.", "Those are the least and greatest values.")), (Qs(f[2], f[3]), "median-taken"), (Qs(f[1] + 1, f[3]), "arith")],
              (f"Доод хагас {seq(lo)}, медиан нь {m(f[1])}. Дээд хагас {seq(hi)}, медиан нь {m(f[3])}.", f"The lower half is {seq(lo)} with median {m(f[1])}. The upper half is {seq(hi)} with median {m(f[3])}."),
              ("Өгөгдлийг хоёр хагаст хувааж, хагас бүрийн медианыг олоорой.", "Cut the data into halves and find the median of each."), [eq(q1x(xs), f[1]), eq(q3x(xs), f[3])])
 

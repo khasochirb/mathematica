@@ -692,7 +692,7 @@ def _(a, b):
                                  (("2\\frac{1}{4} \\cdot \\frac{2}{3} = \\frac{9}{4} \\cdot \\frac{2}{3}", "= \\frac{18}{12}", "= \\frac{2}{3}"), 3, ("Хураахдаа хүртвэр, хуваарийг сольжээ. $\\frac{18}{12} = \\frac{3}{2} = 1\\frac{1}{2}$.", "Top and bottom were swapped when simplifying. $\\frac{18}{12} = \\frac{3}{2} = 1\\frac{1}{2}$."), ("Eq(2 + Rational(1,4), Rational(9,4))", "Eq(Rational(9,4)*Rational(2,3), Rational(18,12))", "Ne(Rational(18,12), Rational(2,3))"))])
 def _(ls, i, why, ck):
     tb = lambda k: table([("Мөр", "Line")[k], ("Бодолт", "Working")[k]], [[f"${n+1}$", f"${l}$"] for n, l in enumerate(ls)])
-    return P(f"Бодолтын аль мөрөнд анхны алдаа гарсан бэ? Мөрийн дугаарыг бичээрэй.{tb(0)}", f"In which line is the first mistake? Write the number of the line.{tb(1)}", f"${i}$",
+    return P(f"Бодолтын аль мөрөнд анхны алдаа гарсан бэ? Мөрийн дугаарыг бичээрэй.{tb(0)}", f"Find the first mistake and write the number of its line.{tb(1)}", f"${i}$",
              [(f"${n}$", "wrong-line") for n in (1, 2, 3) if n != i] + [(("алдаа байхгүй", "there is no mistake"), "wrong-line")], why, ("Мөр бүрийг тусад нь дахин бодож шалгаарай.", "Work out each line again on its own."), list(ck))
 
 

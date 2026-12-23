@@ -701,7 +701,7 @@ def _(ls, bad, v, ck, i):
     rs = [["$%d$" % (j + 1), m(("= " if j else "") + l)] for j, l in enumerate(ls)]
     t = [table([LN[0][k], LN[1][k]], rs) for k in (0, 1)]
     o = lambda j, r: (f"${j}$-р мөр, ${r}$", f"line ${j}$, ${r}$")
-    return P(f"Анхны алдаа хэд дэх мөрөнд гарсан бэ? Мөрийн дугаар ба илэрхийллийн зөв утгыг бичээрэй.{t[0]}", f"In which line does the first mistake appear? Give the line number and the correct value of the expression.{t[1]}", o(bad + 1, v),
+    return P(f"Анхны алдаа хэд дэх мөрөнд гарсан бэ? Мөрийн дугаар ба илэрхийллийн зөв утгыг бичээрэй.{t[0]}", f"Find the first mistake. Give the number of its line and the correct value of the expression.{t[1]}", o(bad + 1, v),
              [(o(bad + 2, v), "wrong-part", ("Алдаа үүнээс өмнө гарсан.", "The mistake was made before this.")), (o(bad + 1, w), "left-to-right"), (o(bad, v), "wrong-part", ("Энэ мөр зөв.", "This line is correct.")) if bad > 1 else (o(len(ls), v), "wrong-part"), (o(bad + 1, v + 1), "arith")],
              same(f"${fix}$."), ("Мөр бүрд аль үйлдлийг хийснийг хараарай.", "See which operation was done in each line."), [ck])
 

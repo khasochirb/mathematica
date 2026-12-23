@@ -19,6 +19,8 @@ from bank_kit import build_unit  # noqa: E402
 MODULES = {
     "8": ["real_numbers", "exponents", "roots", "linear_functions", "systems", "scatter"],
     "7": ["proportional", "rational", "equations", "percent", "geometry", "probability", "sampling"],
+    "6": ["ratios", "fractions_unit", "decimals", "percentages", "integers", "factors", "expressions", "coordinate", "geometry", "data"],
+    "9": ["equations", "inequalities", "functions", "models", "systems", "piecewise", "distributions"],
 }
 
 if __name__ == "__main__":
