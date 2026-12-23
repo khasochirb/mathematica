@@ -14,6 +14,18 @@ touching any of those; it is not summarised here.
 
 ---
 
+## 2026-12-23 02:26 — mode: content
+**Did:** Built the sample topic pack the owner asked for ("Build Grade 8 sample"): `topic-packs/G8-ALG-04/`, Grade 8 linear equations in Mongolian. Seven PDFs: topic sheet, practice set (26), quiz (12), problem bank (97), and worked solutions for the last three. Rebuild steps are in `topic-packs/README.md`.
+- An independent solver without the key matched every answer (97 bank, 26 practice, 12 quiz, 10 pre-check).
+- It also found wording faults in the live bank unit. 22 problems reworded in the generator (the commit message says 23; 22 is right). No answers changed.
+- `verify:bank`, tsc and vitest 1246/1246 pass.
+
+**Landed where:** the branch @ `5049691`. NOT deployed; production still has the old bank wording.
+
+**Blocked on:** the owner: corrections to the sample before any other topic is built, and review of the Mongolian.
+
+**Others should know:** Grade placement was not checked against the official Grade 8 curriculum (no copy found; the repo has grades 10-12 only). The PDFs are files only: no route serves them.
+
 ## 2026-12-23 02:00 — mode: ship (migration)
 **Did:** Applied `018_contact_messages.sql` to production on the owner's "Add contact table", via `apply_migration` (ledger `20261223015109 contact_messages`). The contact form now has somewhere to store messages.
 - Verified: `anon` and `authenticated` are refused SELECT and INSERT (42501); `service_role` can insert. Test rolled back, 0 rows.
