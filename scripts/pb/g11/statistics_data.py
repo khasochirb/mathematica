@@ -875,7 +875,7 @@ def _(a, b):
              ("Хот бүрд хэдэн мянган хүн амьдардаг вэ?", "How many thousands of people live in each town?"), [eq(f"1000*Rational({a[1]},{a[0]})", r["A"]), eq(f"1000*Rational({b[1]},{b[0]})", r["B"]), f"{S(r[g])} > {S(r[o])}"])
 
 
-@G.kind("figure", 2, [((40, 36, 24, 28, 32, 36), 8, 3, 6, 50, 1), ((80, 70, 50, 60), 20, 3, 4, 20, 1), ((20, 30, 40, 35, 30), 10, 3, 5, 25, -1)])
+@G.kind("figure", 2, [((40, 36, 24, 28, 32, 36), 4, 3, 6, 50, 1), ((80, 70, 50, 60), 10, 3, 4, 20, 1), ((20, 30, 40, 35, 30), 5, 3, 5, 25, -1)])
 def _(v, st, i, j, p, sgn):
     a, b = v[0], v[-1]
     c = Q(100 * (b - a), a)
@@ -883,7 +883,8 @@ def _(v, st, i, j, p, sgn):
 
     def t(q, g):
         return f"${n_(abs(q))}\\%$-иар {'өссөн' if g else 'буурсан'}", f"${n_(abs(q))}\\%$ {'rise' if g else 'fall'}"
-    fig = tuple({"mode": "lineGraph", "lineGraph": {"points": [{"label": str(n + 1), "value": y} for n, y in enumerate(v)], "max": max(v) + st, "step": st, "unit": ("мянган төгрөг", "thousand tugriks")[k], "xLabel": ("сар", "month")[k]}} for k in (0, 1))
+    pts = [(n + 1, y) for n, y in enumerate(v)]
+    fig = tuple(plane(x=(0, len(v) + 1), y=(0, max(v) + st), points=pts, paths=[pts], data=True, xStep=1, yStep=st, xLabel=("Сар", "Month")[k], yLabel=("Үнэ (мянган төгрөг)", "Price (thousand tugriks)")[k]) for k in (0, 1))
     return P(f"График барааны үнийг сар бүрээр үзүүлэв. Сонинд «${i}$ дугаар сараас ${j}$ дугаар сар хүртэл үнэ ${p}\\%$-иар {'өссөн' if sgn > 0 else 'буурсан'}» гэжээ. Харин графикийн эхнээс төгсгөл хүртэл үнэ хэдэн хувиар өссөн эсвэл буурсан бэ? Хувь ба «өссөн» эсвэл «буурсан» гэсэн үгийг бичээрэй.", f"The graph shows the price of an item month by month. A newspaper says: “From month ${i}$ to month ${j}$ the price {'rose' if sgn > 0 else 'fell'} by ${p}\\%$.” By what percent did the price rise or fall from the start of the graph to its end? Write the percent and the word “rise” or “fall”.",
              t(c, up), [(t(c, not up), "other-side", ("Эхний ба сүүлийн утгыг жишээрэй. Аль нь их вэ?", "Compare the first and the last value. Which is greater?")), (t(p, sgn > 0), "cherry-picked", ("Энэ нь зөвхөн сонины сонгосон хугацаанд хамаарна.", "That is only for the months the newspaper picked.")), (t(Q(100 * (b - a), b), up), "wrong-base", ("Өөрчлөлтийг эцсийн үнэд биш, анхны үнэд харьцуулна.", "Compare the change with the first price, not the last."))],
              (f"Үнэ эхэнд ${a}$, төгсгөлд ${b}$ мянган төгрөг, өөрчлөлт нь ${abs(b - a)}$. $100 \\cdot \\frac{{{abs(b - a)}}}{{{a}}} = {n_(abs(c))}$. Сонин графикийн зөвхөн нэг хэсгийг авчээ.", f"The price starts at ${a}$ and ends at ${b}$ thousand tugriks, a change of ${abs(b - a)}$. $100 \\cdot \\frac{{{abs(b - a)}}}{{{a}}} = {n_(abs(c))}$. The newspaper used only one part of the graph."),
