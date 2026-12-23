@@ -14,6 +14,12 @@ touching any of those; it is not summarised here.
 
 ---
 
+## 2026-12-23 19:20 UTC — mode: ship
+**Did:** the slow problem bank pages. Every bank page sent the whole course; now the unit list sends names and counts, a unit page its own unit, and mixed practice fetches one set from `GET /api/bank/mixed` (signed-in only). Grade 10 list 197 KB to 14 KB compressed; largest page 6.1 MB to 0.9 MB. Side effect: "similar problem" on the mixed page now stays inside the problem's kind.
+**Landed where:** branch `claude/grade-6-math-verify-xe1tak` (b14c430). NOT deployed.
+**Blocked on:** Khas saying deploy
+**Others should know:** no page routes or migrations. New bank pages must pass topics through `lib/bank-payload.ts` (a test fails otherwise). Security: one new read-only API route, checks the session with `getAuthUser` and fails closed. Grade 11 authoring (content mode) started after this and gets its own entry.
+
 ## 2026-12-23 17:35 UTC — mode: ship
 **Did:** deployed on Khas's word ("Deploy both"): the tidied ЭШ, SAT, IB, courses and problem bank pages, and the Grade 10 bank by kind (1284 problems).
 **Landed where:** production. `59219bb..afacd4e`, deployment `dpl_3nNFdwyG2P2WVibt2PQYegDt6HHi` READY. Live pages fetched: the three hubs, /math, /math/problem-bank, bank 10 and one of its units. No runtime errors in 3 hours. Gates: vitest 1492/1492, tsc 0, build, verify:bank, verify:genmath, 54 ЭШ files with 0 errors.
