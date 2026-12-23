@@ -9,7 +9,7 @@ power of a product, leaves 25 x 10^6 as "scientific".
 Can do it: compares two real quantities in scientific notation and says how
 many times one is the other.
 """
-from bank_kit import WHY, F, P, Part, big, rat, table
+from bank_kit import WHY, F, P, Part, big, rat, table, cube_fig
 from sympy import Rational as Q
 
 UNIT, PREFIX = "exponents-and-scientific-notation", "g8-ex"
@@ -187,7 +187,7 @@ def _(b):
     return P(f"Ирмэг нь ${b}^2$ см кубын эзэлхүүнийг ${b}$ суурьтай зэргээр бичээрэй.", f"A cube has edge ${b}^2$ cm. Write its volume as a power of ${b}$.", (f"${b}^6$ см³", f"${b}^6$ cm³"),
              [((f"${b}^5$ см³", f"${b}^5$ cm³"), "add-exp"), ((f"${b}^4$ см³", f"${b}^4$ cm³"), "arith", ("Энэ нь нэг талын талбай.", "That is the area of one face.")), ((f"${b}^8$ см³", f"${b}^8$ cm³"), "arith")],
              (f"$V = ({b}^2)^3 = {b}^6$ см³.", f"$V = ({b}^2)^3 = {b}^6$ cm³."), ("Кубын эзэлхүүн ирмэгийн куб зэрэгтэй тэнцүү.", "The volume of a cube is the edge cubed."), [f"Eq(({b}**2)**3, {b}**6)"],
-             fig={"mode": "geo", "geo": {"width": 200, "height": 150, "points": [{"id": "a", "x": 40, "y": 130, "hidden": True}, {"id": "b", "x": 115, "y": 130, "hidden": True}, {"id": "c", "x": 115, "y": 55, "hidden": True}, {"id": "d", "x": 40, "y": 55, "hidden": True}, {"id": "e", "x": 150, "y": 100, "hidden": True}, {"id": "f", "x": 150, "y": 25, "hidden": True}, {"id": "g", "x": 75, "y": 25, "hidden": True}], "segments": [{"from": "a", "to": "b"}, {"from": "b", "to": "c"}, {"from": "c", "to": "d"}, {"from": "d", "to": "a"}, {"from": "b", "to": "e"}, {"from": "e", "to": "f"}, {"from": "f", "to": "c"}, {"from": "f", "to": "g"}, {"from": "g", "to": "d"}]}})
+             fig=cube_fig())
 
 
 # ---------------------------------------------------------------- C

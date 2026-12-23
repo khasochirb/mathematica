@@ -8,7 +8,7 @@ x^2 = p, gives a cube root two signs, roots the units but not the number.
 Can do it: finds the length of an edge or a side in a real problem and keeps
 only the solution that makes sense.
 """
-from bank_kit import WHY, F, P, Part, R, W, big, rat, table
+from bank_kit import WHY, F, P, Part, R, W, big, cube_fig, rat, square_fig
 from sympy import Rational as Q
 
 UNIT, PREFIX = "roots", "g8-rt"
@@ -44,18 +44,6 @@ WHY.update({
     "no-real": ("Аль ч бодит тооны квадрат сөрөг биш.", "No real number has a negative square."),
 })
 C3 = lambda x: R(x, 3)
-
-
-def square_fig(label):
-    return {"mode": "geo", "geo": {"width": 150, "height": 140, "points": [{"id": "a", "x": 30, "y": 120, "hidden": True}, {"id": "b", "x": 125, "y": 120, "hidden": True}, {"id": "c", "x": 125, "y": 25, "hidden": True}, {"id": "d", "x": 30, "y": 25, "hidden": True}],
-            "segments": [{"from": "a", "to": "b", "label": "x"}, {"from": "b", "to": "c"}, {"from": "c", "to": "d"}, {"from": "d", "to": "a"}]}}
-
-
-def cube_fig():
-    p = lambda i, x, y: {"id": i, "x": x, "y": y, "hidden": True}
-    s = lambda a, b, **k: {"from": a, "to": b, **k}
-    return {"mode": "geo", "geo": {"width": 180, "height": 150, "points": [p("a", 30, 130), p("b", 110, 130), p("c", 110, 50), p("d", 30, 50), p("e", 145, 100), p("f", 145, 20), p("g", 65, 20)],
-            "segments": [s("a", "b", label="x"), s("b", "c"), s("c", "d"), s("d", "a"), s("b", "e"), s("e", "f"), s("f", "c"), s("f", "g"), s("g", "d")]}}
 
 
 def pm(a):
@@ -354,13 +342,13 @@ G_ = Part("F", 2, ("Талбай ба эзэлхүүн", "Areas and volumes"),
 @G_.kind("figure", 1, [(121, 11), (196, 14), (225, 15)])
 def _(n, a):
     return P(f"Квадратын талбай ${n}$ см². Талын урт $x$-ийг олоорой.", f"The area of the square is ${n}$ cm². Find the side $x$.", (f"${a}$ см", f"${a}$ cm"), [((f"${rat(Q(n,4))}$ см", f"${rat(Q(n,4))}$ cm"), "arith", ("Дөрөвт хуваах нь периметрт тохирно.", "Dividing by four suits a perimeter.")), ((f"${rat(Q(n,2))}$ см", f"${rat(Q(n,2))}$ cm"), "halved"), ((f"${a}$ см эсвэл $-{a}$ см", f"${a}$ cm or $-{a}$ cm"), "sign", ("Урт сөрөг байж болохгүй.", "A length cannot be negative."))],
-             (f"$x^2 = {n}$, $x = {a}$ см. Сөрөг шийд урт болохгүй.", f"$x^2 = {n}$, $x = {a}$ cm. The negative solution is not a length."), ("Квадратын талбай $x^2$.", "The area of a square is $x^2$."), [f"Eq({a}**2, {n})"], fig=square_fig(n))
+             (f"$x^2 = {n}$, $x = {a}$ см. Сөрөг шийд урт болохгүй.", f"$x^2 = {n}$, $x = {a}$ cm. The negative solution is not a length."), ("Квадратын талбай $x^2$.", "The area of a square is $x^2$."), [f"Eq({a}**2, {n})"], fig=square_fig("x"))
 
 
 @G_.kind("figure", 1, [(343, 7), (216, 6), (512, 8)])
 def _(n, a):
     return P(f"Кубын эзэлхүүн ${n}$ см³. Ирмэгийн урт $x$-ийг олоорой.", f"The volume of the cube is ${n}$ cm³. Find the edge $x$.", (f"${a}$ см", f"${a}$ cm"), [((f"${rat(Q(n,3))}$ см", f"${rat(Q(n,3))}$ cm"), "thirded"), ((f"${rat(Q(n,6))}$ см", f"${rat(Q(n,6))}$ cm"), "arith", ("Зургаад хуваах нь гадаргуутай холбоотой.", "Dividing by six is about the surface.")), ((f"${a*a}$ см", f"${a*a}$ cm"), "square-for-cube"), ((f"${a+1}$ см", f"${a+1}$ cm"), "arith")],
-             (f"$x^3 = {n}$, $x = {C3(n)} = {a}$ см.", f"$x^3 = {n}$, $x = {C3(n)} = {a}$ cm."), ("Кубын эзэлхүүн $x^3$.", "The volume of a cube is $x^3$."), [f"Eq({a}**3, {n})"], fig=cube_fig())
+             (f"$x^3 = {n}$, $x = {C3(n)} = {a}$ см.", f"$x^3 = {n}$, $x = {C3(n)} = {a}$ cm."), ("Кубын эзэлхүүн $x^3$.", "The volume of a cube is $x^3$."), [f"Eq({a}**3, {n})"], fig=cube_fig("x"))
 
 
 @G_.kind("multi-step", 2, [(64, 8), (144, 12), (400, 20)])

@@ -124,17 +124,17 @@ def _(y):
              (f"Босоо тэнхлэгийн ${y}$-ын түвшний цэг ${x}$ градусын дээр байна.".replace(f"${y}$-ын түвшний", f"${y}$ гэсэн түвшний"), f"The point at height ${y}$ is above ${x}$ degrees."), ("Босоо тэнхлэгээс эхлээрэй.", "Start from the vertical axis."), [among((x, y), D2)], fig=s2())
 
 
-@A.kind("figure", 2, [(60,), (50,), (80,)])
+@A.kind("figure", 2, [(15,), (25,), (35,)])
 def _(k):
-    n = sum(1 for a, b in D1 if b > k)
-    return P(f"Хэдэн сурагч ${k}$-аас олон оноо авсан бэ?".replace(f"${k}$-аас", W(k, "abl")), f"How many students scored more than ${k}$?", f"${n}$", [(f"${8-n}$", "direction", ("Энэ нь бусад сурагчийн тоо.", "That is how many did not.")), (f"${n+1}$", "misread"), (f"${n-1}$", "misread"), ("$8$", "whole")],
-             (f"${k}$ гэсэн түвшнээс дээш ${n}$ цэг байна.", f"There are ${n}$ points above ${k}$."), ("Энэ түвшинд хэвтээ шулуун татаж үзээрэй.", "Imagine a horizontal line at that height."), [f"Eq({n}, {'+'.join(str(int(b > k)) for _, b in D1)})"], fig=s1())
+    n = sum(1 for a, b in D4 if b > k)
+    return P(f"Графикт автобусны найман аялал байна. Хэд нь ${k}$-аас олон минут үргэлжилсэн бэ?".replace(f"${k}$-аас", W(k, "abl")), f"The graph shows eight bus trips. How many of them took more than ${k}$ minutes?", f"${n}$", [(f"${8-n}$", "direction", ("Энэ нь бусад аяллын тоо.", "That is how many did not.")), (f"${n+1}$", "misread"), (f"${n-1}$", "misread"), ("$8$", "whole")],
+             (f"${k}$ гэсэн түвшнээс дээш ${n}$ цэг байна.", f"There are ${n}$ points above ${k}$."), ("Энэ түвшинд хэвтээ шулуун татаж үзээрэй.", "Imagine a horizontal line at that height."), [f"Eq({n}, {'+'.join(str(int(b > k)) for _, b in D4)})"], fig=s4())
 
 
 @A.kind("figure", 2, [(0, 4), (1, 5), (2, 6)])
 def _(a, b):
     d = dict(D3)
-    return P(f"${a}$ жил хэрэглэсэн утас ${b}$ жил хэрэглэснээс хэдэн төгрөгөөр үнэтэй вэ?" if a else f"Шинэ утас ${b}$ жил хэрэглэснээс хэдэн төгрөгөөр үнэтэй вэ?", f"By how much is a phone used for ${a}$ years dearer than one used for ${b}$ years?" if a else f"By how much is a new phone dearer than one used for ${b}$ years?", (f"${big((d[a]-d[b])*1000)}$ төгрөг", f"${big((d[a]-d[b])*1000)}$ tugriks"),
+    return P(f"${a}$ жил хэрэглэсэн утас ${b}$ жил хэрэглэснээс хэдэн төгрөгөөр үнэтэй вэ?" if a else f"Шинэ утас ${b}$ жил хэрэглэснээс хэдэн төгрөгөөр үнэтэй вэ?", f"By how much is a phone used for ${a}$ year{'s' if a != 1 else ''} dearer than one used for ${b}$ year{'s' if b != 1 else ''}?" if a else f"By how much is a new phone dearer than one used for ${b}$ year{'s' if b != 1 else ''}?", (f"${big((d[a]-d[b])*1000)}$ төгрөг", f"${big((d[a]-d[b])*1000)}$ tugriks"),
              [((f"${big(d[a]-d[b])}$ төгрөг", f"${big(d[a]-d[b])}$ tugriks"), "misread", ("Босоо тэнхлэг мянган төгрөгөөр байна.", "The vertical axis is in thousands.")), ((f"${big((d[a]+d[b])*1000)}$ төгрөг", f"${big((d[a]+d[b])*1000)}$ tugriks"), "sign"), ((f"${big(d[a]*1000)}$ төгрөг", f"${big(d[a]*1000)}$ tugriks"), "misread")],
              (f"${d[a]} - {d[b]} = {d[a]-d[b]}$ мянган төгрөг.", f"${d[a]} - {d[b]} = {d[a]-d[b]}$ thousand tugriks."), ("Хоёр цэгийн өндрийг уншаарай.", "Read the heights of both points."), [among((a, d[a]), D3), among((b, d[b]), D3)], fig=s3())
 
@@ -173,7 +173,7 @@ def assoc(i):
 CLOUD = [(1, 60), (2, 20), (3, 85), (4, 45), (5, 75), (6, 15), (7, 55), (8, 80), (9, 35)]
 
 
-@B.kind("figure", 1, [(s1, D1, 0), (s2, D2, 1), (s1, CLOUD, 2)])
+@B.kind("figure", 1, [(s4, D4, 0), (s2, D2, 1), (s1, CLOUD, 2)])
 def _(sf, ps, i):
     return P("Графикт ямар хамаарал харагдаж байна вэ? Чиглэлийг нь үгээр тайлбарлаарай.", "What kind of association does the graph show? Describe the direction in words.", (POS, NEG, NON)[i], assoc(i),
              [("$x$ өсөхөд $y$ ерөнхийдөө өснө.", "As $x$ grows, $y$ tends to grow."), ("$x$ өсөхөд $y$ ерөнхийдөө буурна.", "As $x$ grows, $y$ tends to fall."), ("$x$ өсөхөд $y$ тодорхой чиглэлээр өөрчлөгдөхгүй.", "As $x$ grows, $y$ does not move in one direction.")][i], ("Зүүнээс баруун тийш цэгүүд өгсөж байна уу?", "Do the points climb from left to right?"), [cov(ps, ">"), f"{r2(ps)} > Rational(9,10)"] if i == 0 else [cov(ps, "<"), f"{r2(ps)} > Rational(9,10)"] if i == 1 else [f"{r2(ps)} < Rational(1,20)"], fig=sf(ps))
@@ -228,13 +228,13 @@ C = Part("C", 2, ("Онцгой утга ба бөөгнөрөл", "Outliers and
          ("Онцгой утгыг шууд хаяхгүй, эхлээд шалтгааныг нь асууна.", "Do not just delete an outlier. Ask first why it is there."))
 
 
-@C.kind("figure", 1, [((7, 20), 6), ((2, 90), 1), ((8, 30), 7)])
-def _(o, k):
-    ps = [p for p in D1 if p[0] != o[0]] + [o]
+@C.kind("figure", 1, [((-15, 20), 0), ((5, 95), 0), ((10, 90), 0)])
+def _(o, _k):
+    ps = [p for p in D2 if p[0] != o[0]] + [o]
     ps.sort()
     n = [p for p in ps if p != o]
     return P("Графикаас онцгой утгыг олж, координатыг нь бичээрэй.", "Find the outlier in the graph and write its coordinates.", f"${pt(*o)}$", [(f"${pt(o[1], o[0])}$", "swap-axes"), (f"${pt(*n[-1])}$", "misread", ("Энэ цэг бусадтай нэг чиглэлд байна.", "This point follows the others.")), (f"${pt(*n[0])}$", "misread", ("Энэ цэг бусадтай нэг чиглэлд байна.", "This point follows the others."))],
-             (f"${pt(*o)}$ цэг бусад цэгийн чиглэлээс хол байна.", f"The point ${pt(*o)}$ is far from the direction of the others."), ("Аль цэг бусадтайгаа нэг эгнээнд биш вэ?", "Which point is out of line?"), far(o, ps), fig=s1(ps))
+             (f"${pt(*o)}$ цэг бусад цэгийн чиглэлээс хол байна.", f"The point ${pt(*o)}$ is far from the direction of the others."), ("Аль цэг бусадтайгаа нэг эгнээнд биш вэ?", "Which point is out of line?"), far(o, ps), fig=s2(ps))
 
 
 @C.kind("explain", 2, [((7, 20), 0), ((2, 90), 1), ((8, 30), 0)])

@@ -118,6 +118,21 @@ def scatter(points, x, y, xl, yl, xStep, yStep, lines=()):
     return tuple(plane(x=x, y=y, points=points, data=True, xStep=xStep, yStep=yStep, xLabel=xl[k], yLabel=yl[k], lines=list(lines)) for k in (0, 1))
 
 
+def _outline(pts, segs, label, height):
+    ids = [p[0] for p in pts]
+    return {"mode": "geo", "geo": {"points": [{"id": i, "x": x, "y": y} for i, x, y in pts], "hidePoints": ids, "height": height,
+            "objects": [{"kind": "segment", "from": a, "to": b, **({"label": label} if n == 0 and label else {})} for n, (a, b) in enumerate(segs)]}}
+
+
+def square_fig(label=None):
+    return _outline([("a", 0, 0), ("b", 3, 0), ("c", 3, 3), ("d", 0, 3)], ["ab", "bc", "cd", "da"], label, 130)
+
+
+def cube_fig(label=None):
+    return _outline([("a", 0, 0), ("b", 3, 0), ("c", 3, 3), ("d", 0, 3), ("e", 4.3, 1), ("f", 4.3, 4), ("g", 1.3, 4)],
+                    ["ab", "bc", "cd", "da", "be", "ef", "fc", "fg", "gd"], label, 150)
+
+
 # --- realise ---------------------------------------------------------------
 def _pair(t):
     return t if isinstance(t, tuple) else (t, t)

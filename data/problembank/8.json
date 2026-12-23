@@ -3749,7 +3749,7 @@
       "variants": [
         {
           "id": "g8-rn-F-1a",
-          "statement": "Which of $<$, $>$, $=$ goes in the box? $\\sqrt{50}\\ \\square\\ 7$",
+          "statement": "Which of $<$, $>$, $=$ goes in the box? $\\sqrt{50}\\ \\square\\ {7}$",
           "options": [
             "$<$",
             "$>$",
@@ -3786,7 +3786,7 @@
         },
         {
           "id": "g8-rn-F-2a",
-          "statement": "Which of $<$, $>$, $=$ goes in the box? $\\sqrt{13}\\ \\square\\ \\frac{7}{2}$",
+          "statement": "Which of $<$, $>$, $=$ goes in the box? $\\sqrt{13}\\ \\square\\ {\\frac{7}{2}}$",
           "options": [
             "$<$",
             "$=$",
@@ -3823,7 +3823,7 @@
         },
         {
           "id": "g8-rn-F-3a",
-          "statement": "Which of $<$, $>$, $=$ goes in the box? $-\\sqrt{10}\\ \\square\\ -3$",
+          "statement": "Which of $<$, $>$, $=$ goes in the box? $-\\sqrt{10}\\ \\square\\ {-3}$",
           "options": [
             "$>$",
             "$=$",
@@ -3860,7 +3860,7 @@
         },
         {
           "id": "g8-rn-F-4a",
-          "statement": "Which of $<$, $>$, $=$ goes in the box? $0.\\overline{6}\\ \\square\\ 0.67$",
+          "statement": "Which of $<$, $>$, $=$ goes in the box? $0.\\overline{6}\\ \\square\\ {0.67}$",
           "options": [
             "$<$",
             "$>$",
@@ -3972,7 +3972,7 @@
         },
         {
           "id": "g8-rn-F-1b",
-          "statement": "Which of $<$, $>$, $=$ goes in the box? $\\sqrt{35}\\ \\square\\ 6$",
+          "statement": "Which of $<$, $>$, $=$ goes in the box? $\\sqrt{35}\\ \\square\\ {6}$",
           "options": [
             "$>$",
             "$=$",
@@ -4009,7 +4009,7 @@
         },
         {
           "id": "g8-rn-F-2b",
-          "statement": "Which of $<$, $>$, $=$ goes in the box? $\\sqrt{20}\\ \\square\\ \\frac{9}{2}$",
+          "statement": "Which of $<$, $>$, $=$ goes in the box? $\\sqrt{20}\\ \\square\\ {\\frac{9}{2}}$",
           "options": [
             "$<$",
             "$>$",
@@ -4046,7 +4046,7 @@
         },
         {
           "id": "g8-rn-F-3b",
-          "statement": "Which of $<$, $>$, $=$ goes in the box? $-\\sqrt{17}\\ \\square\\ -4$",
+          "statement": "Which of $<$, $>$, $=$ goes in the box? $-\\sqrt{17}\\ \\square\\ {-4}$",
           "options": [
             "$>$",
             "$<$",
@@ -4083,7 +4083,7 @@
         },
         {
           "id": "g8-rn-F-4b",
-          "statement": "Which of $<$, $>$, $=$ goes in the box? $0.35\\ \\square\\ 0.\\overline{35}$",
+          "statement": "Which of $<$, $>$, $=$ goes in the box? $0.35\\ \\square\\ {0.\\overline{35}}$",
           "options": [
             "$>$",
             "$=$",
@@ -4195,7 +4195,7 @@
         },
         {
           "id": "g8-rn-F-1c",
-          "statement": "Which of $<$, $>$, $=$ goes in the box? $\\sqrt{83}\\ \\square\\ 9$",
+          "statement": "Which of $<$, $>$, $=$ goes in the box? $\\sqrt{83}\\ \\square\\ {9}$",
           "options": [
             "$<$",
             "$>$",
@@ -4232,7 +4232,7 @@
         },
         {
           "id": "g8-rn-F-2c",
-          "statement": "Which of $<$, $>$, $=$ goes in the box? $\\sqrt{30}\\ \\square\\ \\frac{11}{2}$",
+          "statement": "Which of $<$, $>$, $=$ goes in the box? $\\sqrt{30}\\ \\square\\ {\\frac{11}{2}}$",
           "options": [
             "$>$",
             "$=$",
@@ -4269,7 +4269,7 @@
         },
         {
           "id": "g8-rn-F-3c",
-          "statement": "Which of $<$, $>$, $=$ goes in the box? $-\\sqrt{24}\\ \\square\\ -5$",
+          "statement": "Which of $<$, $>$, $=$ goes in the box? $-\\sqrt{24}\\ \\square\\ {-5}$",
           "options": [
             "$<$",
             "$=$",
@@ -4306,7 +4306,7 @@
         },
         {
           "id": "g8-rn-F-4c",
-          "statement": "Which of $<$, $>$, $=$ goes in the box? $0.\\overline{4}\\ \\square\\ 0.44$",
+          "statement": "Which of $<$, $>$, $=$ goes in the box? $0.\\overline{4}\\ \\square\\ {0.44}$",
           "options": [
             "$>$",
             "$<$",
@@ -7136,86 +7136,96 @@
           "figure": {
             "mode": "geo",
             "geo": {
-              "width": 200,
-              "height": 150,
               "points": [
                 {
                   "id": "a",
-                  "x": 40,
-                  "y": 130,
-                  "hidden": true
+                  "x": 0,
+                  "y": 0
                 },
                 {
                   "id": "b",
-                  "x": 115,
-                  "y": 130,
-                  "hidden": true
+                  "x": 3,
+                  "y": 0
                 },
                 {
                   "id": "c",
-                  "x": 115,
-                  "y": 55,
-                  "hidden": true
+                  "x": 3,
+                  "y": 3
                 },
                 {
                   "id": "d",
-                  "x": 40,
-                  "y": 55,
-                  "hidden": true
+                  "x": 0,
+                  "y": 3
                 },
                 {
                   "id": "e",
-                  "x": 150,
-                  "y": 100,
-                  "hidden": true
+                  "x": 4.3,
+                  "y": 1
                 },
                 {
                   "id": "f",
-                  "x": 150,
-                  "y": 25,
-                  "hidden": true
+                  "x": 4.3,
+                  "y": 4
                 },
                 {
                   "id": "g",
-                  "x": 75,
-                  "y": 25,
-                  "hidden": true
+                  "x": 1.3,
+                  "y": 4
                 }
               ],
-              "segments": [
+              "hidePoints": [
+                "a",
+                "b",
+                "c",
+                "d",
+                "e",
+                "f",
+                "g"
+              ],
+              "height": 150,
+              "objects": [
                 {
+                  "kind": "segment",
                   "from": "a",
                   "to": "b"
                 },
                 {
+                  "kind": "segment",
                   "from": "b",
                   "to": "c"
                 },
                 {
+                  "kind": "segment",
                   "from": "c",
                   "to": "d"
                 },
                 {
+                  "kind": "segment",
                   "from": "d",
                   "to": "a"
                 },
                 {
+                  "kind": "segment",
                   "from": "b",
                   "to": "e"
                 },
                 {
+                  "kind": "segment",
                   "from": "e",
                   "to": "f"
                 },
                 {
+                  "kind": "segment",
                   "from": "f",
                   "to": "c"
                 },
                 {
+                  "kind": "segment",
                   "from": "f",
                   "to": "g"
                 },
                 {
+                  "kind": "segment",
                   "from": "g",
                   "to": "d"
                 }
@@ -7522,86 +7532,96 @@
           "figure": {
             "mode": "geo",
             "geo": {
-              "width": 200,
-              "height": 150,
               "points": [
                 {
                   "id": "a",
-                  "x": 40,
-                  "y": 130,
-                  "hidden": true
+                  "x": 0,
+                  "y": 0
                 },
                 {
                   "id": "b",
-                  "x": 115,
-                  "y": 130,
-                  "hidden": true
+                  "x": 3,
+                  "y": 0
                 },
                 {
                   "id": "c",
-                  "x": 115,
-                  "y": 55,
-                  "hidden": true
+                  "x": 3,
+                  "y": 3
                 },
                 {
                   "id": "d",
-                  "x": 40,
-                  "y": 55,
-                  "hidden": true
+                  "x": 0,
+                  "y": 3
                 },
                 {
                   "id": "e",
-                  "x": 150,
-                  "y": 100,
-                  "hidden": true
+                  "x": 4.3,
+                  "y": 1
                 },
                 {
                   "id": "f",
-                  "x": 150,
-                  "y": 25,
-                  "hidden": true
+                  "x": 4.3,
+                  "y": 4
                 },
                 {
                   "id": "g",
-                  "x": 75,
-                  "y": 25,
-                  "hidden": true
+                  "x": 1.3,
+                  "y": 4
                 }
               ],
-              "segments": [
+              "hidePoints": [
+                "a",
+                "b",
+                "c",
+                "d",
+                "e",
+                "f",
+                "g"
+              ],
+              "height": 150,
+              "objects": [
                 {
+                  "kind": "segment",
                   "from": "a",
                   "to": "b"
                 },
                 {
+                  "kind": "segment",
                   "from": "b",
                   "to": "c"
                 },
                 {
+                  "kind": "segment",
                   "from": "c",
                   "to": "d"
                 },
                 {
+                  "kind": "segment",
                   "from": "d",
                   "to": "a"
                 },
                 {
+                  "kind": "segment",
                   "from": "b",
                   "to": "e"
                 },
                 {
+                  "kind": "segment",
                   "from": "e",
                   "to": "f"
                 },
                 {
+                  "kind": "segment",
                   "from": "f",
                   "to": "c"
                 },
                 {
+                  "kind": "segment",
                   "from": "f",
                   "to": "g"
                 },
                 {
+                  "kind": "segment",
                   "from": "g",
                   "to": "d"
                 }
@@ -7908,86 +7928,96 @@
           "figure": {
             "mode": "geo",
             "geo": {
-              "width": 200,
-              "height": 150,
               "points": [
                 {
                   "id": "a",
-                  "x": 40,
-                  "y": 130,
-                  "hidden": true
+                  "x": 0,
+                  "y": 0
                 },
                 {
                   "id": "b",
-                  "x": 115,
-                  "y": 130,
-                  "hidden": true
+                  "x": 3,
+                  "y": 0
                 },
                 {
                   "id": "c",
-                  "x": 115,
-                  "y": 55,
-                  "hidden": true
+                  "x": 3,
+                  "y": 3
                 },
                 {
                   "id": "d",
-                  "x": 40,
-                  "y": 55,
-                  "hidden": true
+                  "x": 0,
+                  "y": 3
                 },
                 {
                   "id": "e",
-                  "x": 150,
-                  "y": 100,
-                  "hidden": true
+                  "x": 4.3,
+                  "y": 1
                 },
                 {
                   "id": "f",
-                  "x": 150,
-                  "y": 25,
-                  "hidden": true
+                  "x": 4.3,
+                  "y": 4
                 },
                 {
                   "id": "g",
-                  "x": 75,
-                  "y": 25,
-                  "hidden": true
+                  "x": 1.3,
+                  "y": 4
                 }
               ],
-              "segments": [
+              "hidePoints": [
+                "a",
+                "b",
+                "c",
+                "d",
+                "e",
+                "f",
+                "g"
+              ],
+              "height": 150,
+              "objects": [
                 {
+                  "kind": "segment",
                   "from": "a",
                   "to": "b"
                 },
                 {
+                  "kind": "segment",
                   "from": "b",
                   "to": "c"
                 },
                 {
+                  "kind": "segment",
                   "from": "c",
                   "to": "d"
                 },
                 {
+                  "kind": "segment",
                   "from": "d",
                   "to": "a"
                 },
                 {
+                  "kind": "segment",
                   "from": "b",
                   "to": "e"
                 },
                 {
+                  "kind": "segment",
                   "from": "e",
                   "to": "f"
                 },
                 {
+                  "kind": "segment",
                   "from": "f",
                   "to": "c"
                 },
                 {
+                  "kind": "segment",
                   "from": "f",
                   "to": "g"
                 },
                 {
+                  "kind": "segment",
                   "from": "g",
                   "to": "d"
                 }
@@ -16502,49 +16532,54 @@
           "figure": {
             "mode": "geo",
             "geo": {
-              "width": 150,
-              "height": 140,
               "points": [
                 {
                   "id": "a",
-                  "x": 30,
-                  "y": 120,
-                  "hidden": true
+                  "x": 0,
+                  "y": 0
                 },
                 {
                   "id": "b",
-                  "x": 125,
-                  "y": 120,
-                  "hidden": true
+                  "x": 3,
+                  "y": 0
                 },
                 {
                   "id": "c",
-                  "x": 125,
-                  "y": 25,
-                  "hidden": true
+                  "x": 3,
+                  "y": 3
                 },
                 {
                   "id": "d",
-                  "x": 30,
-                  "y": 25,
-                  "hidden": true
+                  "x": 0,
+                  "y": 3
                 }
               ],
-              "segments": [
+              "hidePoints": [
+                "a",
+                "b",
+                "c",
+                "d"
+              ],
+              "height": 130,
+              "objects": [
                 {
+                  "kind": "segment",
                   "from": "a",
                   "to": "b",
                   "label": "x"
                 },
                 {
+                  "kind": "segment",
                   "from": "b",
                   "to": "c"
                 },
                 {
+                  "kind": "segment",
                   "from": "c",
                   "to": "d"
                 },
                 {
+                  "kind": "segment",
                   "from": "d",
                   "to": "a"
                 }
@@ -16591,87 +16626,97 @@
           "figure": {
             "mode": "geo",
             "geo": {
-              "width": 180,
-              "height": 150,
               "points": [
                 {
                   "id": "a",
-                  "x": 30,
-                  "y": 130,
-                  "hidden": true
+                  "x": 0,
+                  "y": 0
                 },
                 {
                   "id": "b",
-                  "x": 110,
-                  "y": 130,
-                  "hidden": true
+                  "x": 3,
+                  "y": 0
                 },
                 {
                   "id": "c",
-                  "x": 110,
-                  "y": 50,
-                  "hidden": true
+                  "x": 3,
+                  "y": 3
                 },
                 {
                   "id": "d",
-                  "x": 30,
-                  "y": 50,
-                  "hidden": true
+                  "x": 0,
+                  "y": 3
                 },
                 {
                   "id": "e",
-                  "x": 145,
-                  "y": 100,
-                  "hidden": true
+                  "x": 4.3,
+                  "y": 1
                 },
                 {
                   "id": "f",
-                  "x": 145,
-                  "y": 20,
-                  "hidden": true
+                  "x": 4.3,
+                  "y": 4
                 },
                 {
                   "id": "g",
-                  "x": 65,
-                  "y": 20,
-                  "hidden": true
+                  "x": 1.3,
+                  "y": 4
                 }
               ],
-              "segments": [
+              "hidePoints": [
+                "a",
+                "b",
+                "c",
+                "d",
+                "e",
+                "f",
+                "g"
+              ],
+              "height": 150,
+              "objects": [
                 {
+                  "kind": "segment",
                   "from": "a",
                   "to": "b",
                   "label": "x"
                 },
                 {
+                  "kind": "segment",
                   "from": "b",
                   "to": "c"
                 },
                 {
+                  "kind": "segment",
                   "from": "c",
                   "to": "d"
                 },
                 {
+                  "kind": "segment",
                   "from": "d",
                   "to": "a"
                 },
                 {
+                  "kind": "segment",
                   "from": "b",
                   "to": "e"
                 },
                 {
+                  "kind": "segment",
                   "from": "e",
                   "to": "f"
                 },
                 {
+                  "kind": "segment",
                   "from": "f",
                   "to": "c"
                 },
                 {
+                  "kind": "segment",
                   "from": "f",
                   "to": "g"
                 },
                 {
+                  "kind": "segment",
                   "from": "g",
                   "to": "d"
                 }
@@ -16905,49 +16950,54 @@
           "figure": {
             "mode": "geo",
             "geo": {
-              "width": 150,
-              "height": 140,
               "points": [
                 {
                   "id": "a",
-                  "x": 30,
-                  "y": 120,
-                  "hidden": true
+                  "x": 0,
+                  "y": 0
                 },
                 {
                   "id": "b",
-                  "x": 125,
-                  "y": 120,
-                  "hidden": true
+                  "x": 3,
+                  "y": 0
                 },
                 {
                   "id": "c",
-                  "x": 125,
-                  "y": 25,
-                  "hidden": true
+                  "x": 3,
+                  "y": 3
                 },
                 {
                   "id": "d",
-                  "x": 30,
-                  "y": 25,
-                  "hidden": true
+                  "x": 0,
+                  "y": 3
                 }
               ],
-              "segments": [
+              "hidePoints": [
+                "a",
+                "b",
+                "c",
+                "d"
+              ],
+              "height": 130,
+              "objects": [
                 {
+                  "kind": "segment",
                   "from": "a",
                   "to": "b",
                   "label": "x"
                 },
                 {
+                  "kind": "segment",
                   "from": "b",
                   "to": "c"
                 },
                 {
+                  "kind": "segment",
                   "from": "c",
                   "to": "d"
                 },
                 {
+                  "kind": "segment",
                   "from": "d",
                   "to": "a"
                 }
@@ -16994,87 +17044,97 @@
           "figure": {
             "mode": "geo",
             "geo": {
-              "width": 180,
-              "height": 150,
               "points": [
                 {
                   "id": "a",
-                  "x": 30,
-                  "y": 130,
-                  "hidden": true
+                  "x": 0,
+                  "y": 0
                 },
                 {
                   "id": "b",
-                  "x": 110,
-                  "y": 130,
-                  "hidden": true
+                  "x": 3,
+                  "y": 0
                 },
                 {
                   "id": "c",
-                  "x": 110,
-                  "y": 50,
-                  "hidden": true
+                  "x": 3,
+                  "y": 3
                 },
                 {
                   "id": "d",
-                  "x": 30,
-                  "y": 50,
-                  "hidden": true
+                  "x": 0,
+                  "y": 3
                 },
                 {
                   "id": "e",
-                  "x": 145,
-                  "y": 100,
-                  "hidden": true
+                  "x": 4.3,
+                  "y": 1
                 },
                 {
                   "id": "f",
-                  "x": 145,
-                  "y": 20,
-                  "hidden": true
+                  "x": 4.3,
+                  "y": 4
                 },
                 {
                   "id": "g",
-                  "x": 65,
-                  "y": 20,
-                  "hidden": true
+                  "x": 1.3,
+                  "y": 4
                 }
               ],
-              "segments": [
+              "hidePoints": [
+                "a",
+                "b",
+                "c",
+                "d",
+                "e",
+                "f",
+                "g"
+              ],
+              "height": 150,
+              "objects": [
                 {
+                  "kind": "segment",
                   "from": "a",
                   "to": "b",
                   "label": "x"
                 },
                 {
+                  "kind": "segment",
                   "from": "b",
                   "to": "c"
                 },
                 {
+                  "kind": "segment",
                   "from": "c",
                   "to": "d"
                 },
                 {
+                  "kind": "segment",
                   "from": "d",
                   "to": "a"
                 },
                 {
+                  "kind": "segment",
                   "from": "b",
                   "to": "e"
                 },
                 {
+                  "kind": "segment",
                   "from": "e",
                   "to": "f"
                 },
                 {
+                  "kind": "segment",
                   "from": "f",
                   "to": "c"
                 },
                 {
+                  "kind": "segment",
                   "from": "f",
                   "to": "g"
                 },
                 {
+                  "kind": "segment",
                   "from": "g",
                   "to": "d"
                 }
@@ -17308,49 +17368,54 @@
           "figure": {
             "mode": "geo",
             "geo": {
-              "width": 150,
-              "height": 140,
               "points": [
                 {
                   "id": "a",
-                  "x": 30,
-                  "y": 120,
-                  "hidden": true
+                  "x": 0,
+                  "y": 0
                 },
                 {
                   "id": "b",
-                  "x": 125,
-                  "y": 120,
-                  "hidden": true
+                  "x": 3,
+                  "y": 0
                 },
                 {
                   "id": "c",
-                  "x": 125,
-                  "y": 25,
-                  "hidden": true
+                  "x": 3,
+                  "y": 3
                 },
                 {
                   "id": "d",
-                  "x": 30,
-                  "y": 25,
-                  "hidden": true
+                  "x": 0,
+                  "y": 3
                 }
               ],
-              "segments": [
+              "hidePoints": [
+                "a",
+                "b",
+                "c",
+                "d"
+              ],
+              "height": 130,
+              "objects": [
                 {
+                  "kind": "segment",
                   "from": "a",
                   "to": "b",
                   "label": "x"
                 },
                 {
+                  "kind": "segment",
                   "from": "b",
                   "to": "c"
                 },
                 {
+                  "kind": "segment",
                   "from": "c",
                   "to": "d"
                 },
                 {
+                  "kind": "segment",
                   "from": "d",
                   "to": "a"
                 }
@@ -17397,87 +17462,97 @@
           "figure": {
             "mode": "geo",
             "geo": {
-              "width": 180,
-              "height": 150,
               "points": [
                 {
                   "id": "a",
-                  "x": 30,
-                  "y": 130,
-                  "hidden": true
+                  "x": 0,
+                  "y": 0
                 },
                 {
                   "id": "b",
-                  "x": 110,
-                  "y": 130,
-                  "hidden": true
+                  "x": 3,
+                  "y": 0
                 },
                 {
                   "id": "c",
-                  "x": 110,
-                  "y": 50,
-                  "hidden": true
+                  "x": 3,
+                  "y": 3
                 },
                 {
                   "id": "d",
-                  "x": 30,
-                  "y": 50,
-                  "hidden": true
+                  "x": 0,
+                  "y": 3
                 },
                 {
                   "id": "e",
-                  "x": 145,
-                  "y": 100,
-                  "hidden": true
+                  "x": 4.3,
+                  "y": 1
                 },
                 {
                   "id": "f",
-                  "x": 145,
-                  "y": 20,
-                  "hidden": true
+                  "x": 4.3,
+                  "y": 4
                 },
                 {
                   "id": "g",
-                  "x": 65,
-                  "y": 20,
-                  "hidden": true
+                  "x": 1.3,
+                  "y": 4
                 }
               ],
-              "segments": [
+              "hidePoints": [
+                "a",
+                "b",
+                "c",
+                "d",
+                "e",
+                "f",
+                "g"
+              ],
+              "height": 150,
+              "objects": [
                 {
+                  "kind": "segment",
                   "from": "a",
                   "to": "b",
                   "label": "x"
                 },
                 {
+                  "kind": "segment",
                   "from": "b",
                   "to": "c"
                 },
                 {
+                  "kind": "segment",
                   "from": "c",
                   "to": "d"
                 },
                 {
+                  "kind": "segment",
                   "from": "d",
                   "to": "a"
                 },
                 {
+                  "kind": "segment",
                   "from": "b",
                   "to": "e"
                 },
                 {
+                  "kind": "segment",
                   "from": "e",
                   "to": "f"
                 },
                 {
+                  "kind": "segment",
                   "from": "f",
                   "to": "c"
                 },
                 {
+                  "kind": "segment",
                   "from": "f",
                   "to": "g"
                 },
                 {
+                  "kind": "segment",
                   "from": "g",
                   "to": "d"
                 }
@@ -41181,15 +41256,15 @@
         },
         {
           "id": "g8-sc-A-3a",
-          "statement": "How many students scored more than $60$?",
+          "statement": "The graph shows eight bus trips. How many of them took more than $15$ minutes?",
           "options": [
-            "$3$",
+            "$2$",
+            "$7$",
             "$6$",
-            "$5$",
-            "$4$"
+            "$5$"
           ],
           "correctIndex": 2,
-          "explanation": "There are $5$ points above $60$.",
+          "explanation": "There are $6$ points above $15$.",
           "hints": [
             "Imagine a horizontal line at that height."
           ],
@@ -41208,51 +41283,51 @@
               ],
               "y": [
                 0,
-                100
+                50
               ],
               "points": [
                 [
                   1,
-                  40
+                  8
                 ],
                 [
                   2,
-                  50
+                  10
                 ],
                 [
                   3,
-                  55
+                  16
                 ],
                 [
                   4,
-                  65
+                  18
                 ],
                 [
                   5,
-                  70
+                  26
                 ],
                 [
                   6,
-                  80
+                  28
                 ],
                 [
                   7,
-                  85
+                  36
                 ],
                 [
                   8,
-                  95
+                  38
                 ]
               ],
               "data": true,
               "xStep": 1,
-              "yStep": 10,
-              "xLabel": "Hours studied",
-              "yLabel": "Score"
+              "yStep": 5,
+              "xLabel": "Distance (km)",
+              "yLabel": "Time (min)"
             }
           },
           "check": [
-            "Eq(5, 0+0+0+1+1+1+1+1)"
+            "Eq(6, 0+0+1+1+1+1+1+1)"
           ],
           "misconceptions": [
             "direction",
@@ -41607,23 +41682,23 @@
         },
         {
           "id": "g8-sc-A-3b",
-          "statement": "How many students scored more than $50$?",
+          "statement": "The graph shows eight bus trips. How many of them took more than $25$ minutes?",
           "options": [
-            "$6$",
-            "$2$",
-            "$7$",
-            "$5$"
+            "$4$",
+            "$5$",
+            "$3$",
+            "$8$"
           ],
           "correctIndex": 0,
-          "explanation": "There are $6$ points above $50$.",
+          "explanation": "There are $4$ points above $25$.",
           "hints": [
             "Imagine a horizontal line at that height."
           ],
           "whyWrong": [
             null,
-            "That is how many did not.",
             "The graph was misread. Check the scale.",
-            "The graph was misread. Check the scale."
+            "The graph was misread. Check the scale.",
+            "That is the whole total, not the part asked for."
           ],
           "figure": {
             "mode": "plane",
@@ -41634,57 +41709,57 @@
               ],
               "y": [
                 0,
-                100
+                50
               ],
               "points": [
                 [
                   1,
-                  40
+                  8
                 ],
                 [
                   2,
-                  50
+                  10
                 ],
                 [
                   3,
-                  55
+                  16
                 ],
                 [
                   4,
-                  65
+                  18
                 ],
                 [
                   5,
-                  70
+                  26
                 ],
                 [
                   6,
-                  80
+                  28
                 ],
                 [
                   7,
-                  85
+                  36
                 ],
                 [
                   8,
-                  95
+                  38
                 ]
               ],
               "data": true,
               "xStep": 1,
-              "yStep": 10,
-              "xLabel": "Hours studied",
-              "yLabel": "Score"
+              "yStep": 5,
+              "xLabel": "Distance (km)",
+              "yLabel": "Time (min)"
             }
           },
           "check": [
-            "Eq(6, 0+0+1+1+1+1+1+1)"
+            "Eq(4, 0+0+0+0+1+1+1+1)"
           ],
           "misconceptions": [
             null,
-            "direction",
             "misread",
-            "misread"
+            "misread",
+            "whole"
           ],
           "type": "figure",
           "kind": "3",
@@ -41696,7 +41771,7 @@
         },
         {
           "id": "g8-sc-A-4b",
-          "statement": "By how much is a phone used for $1$ years dearer than one used for $5$ years?",
+          "statement": "By how much is a phone used for $1$ year dearer than one used for $5$ years?",
           "options": [
             "$450$ tugriks",
             "$450\\,000$ tugriks",
@@ -42033,7 +42108,7 @@
         },
         {
           "id": "g8-sc-A-3c",
-          "statement": "How many students scored more than $80$?",
+          "statement": "The graph shows eight bus trips. How many of them took more than $35$ minutes?",
           "options": [
             "$6$",
             "$3$",
@@ -42041,7 +42116,7 @@
             "$1$"
           ],
           "correctIndex": 2,
-          "explanation": "There are $2$ points above $80$.",
+          "explanation": "There are $2$ points above $35$.",
           "hints": [
             "Imagine a horizontal line at that height."
           ],
@@ -42060,47 +42135,47 @@
               ],
               "y": [
                 0,
-                100
+                50
               ],
               "points": [
                 [
                   1,
-                  40
+                  8
                 ],
                 [
                   2,
-                  50
+                  10
                 ],
                 [
                   3,
-                  55
+                  16
                 ],
                 [
                   4,
-                  65
+                  18
                 ],
                 [
                   5,
-                  70
+                  26
                 ],
                 [
                   6,
-                  80
+                  28
                 ],
                 [
                   7,
-                  85
+                  36
                 ],
                 [
                   8,
-                  95
+                  38
                 ]
               ],
               "data": true,
               "xStep": 1,
-              "yStep": 10,
-              "xLabel": "Hours studied",
-              "yLabel": "Score"
+              "yStep": 5,
+              "xLabel": "Distance (km)",
+              "yLabel": "Time (min)"
             }
           },
           "check": [
@@ -42322,52 +42397,52 @@
               ],
               "y": [
                 0,
-                100
+                50
               ],
               "points": [
                 [
                   1,
-                  40
+                  8
                 ],
                 [
                   2,
-                  50
+                  10
                 ],
                 [
                   3,
-                  55
+                  16
                 ],
                 [
                   4,
-                  65
+                  18
                 ],
                 [
                   5,
-                  70
+                  26
                 ],
                 [
                   6,
-                  80
+                  28
                 ],
                 [
                   7,
-                  85
+                  36
                 ],
                 [
                   8,
-                  95
+                  38
                 ]
               ],
               "data": true,
               "xStep": 1,
-              "yStep": 10,
-              "xLabel": "Hours studied",
-              "yLabel": "Score"
+              "yStep": 5,
+              "xLabel": "Distance (km)",
+              "yLabel": "Time (min)"
             }
           },
           "check": [
-            "8*((1)*(40)+(2)*(50)+(3)*(55)+(4)*(65)+(5)*(70)+(6)*(80)+(7)*(85)+(8)*(95)) - ((1)+(2)+(3)+(4)+(5)+(6)+(7)+(8))*((40)+(50)+(55)+(65)+(70)+(80)+(85)+(95)) > 0",
-            "1024/1029 > Rational(9,10)"
+            "8*((1)*(8)+(2)*(10)+(3)*(16)+(4)*(18)+(5)*(26)+(6)*(28)+(7)*(36)+(8)*(38)) - ((1)+(2)+(3)+(4)+(5)+(6)+(7)+(8))*((8)+(10)+(16)+(18)+(26)+(28)+(36)+(38)) > 0",
+            "1024/1043 > Rational(9,10)"
           ],
           "misconceptions": [
             "direction",
@@ -43555,13 +43630,13 @@
           "id": "g8-sc-C-1a",
           "statement": "Find the outlier in the graph and write its coordinates.",
           "options": [
-            "$(7,\\ 20)$",
-            "$(20,\\ 7)$",
-            "$(8,\\ 95)$",
-            "$(1,\\ 40)$"
+            "$(-15,\\ 20)$",
+            "$(20,\\ -15)$",
+            "$(15,\\ 20)$",
+            "$(-20,\\ 90)$"
           ],
           "correctIndex": 0,
-          "explanation": "The point $(7,\\ 20)$ is far from the direction of the others.",
+          "explanation": "The point $(-15,\\ 20)$ is far from the direction of the others.",
           "hints": [
             "Which point is out of line?"
           ],
@@ -43575,8 +43650,8 @@
             "mode": "plane",
             "plane": {
               "x": [
-                0,
-                10
+                -25,
+                20
               ],
               "y": [
                 0,
@@ -43584,54 +43659,54 @@
               ],
               "points": [
                 [
-                  1,
-                  40
+                  -20,
+                  90
                 ],
                 [
-                  2,
-                  50
-                ],
-                [
-                  3,
-                  55
-                ],
-                [
-                  4,
-                  65
-                ],
-                [
-                  5,
-                  70
-                ],
-                [
-                  6,
-                  80
-                ],
-                [
-                  7,
+                  -15,
                   20
                 ],
                 [
-                  8,
-                  95
+                  -10,
+                  70
+                ],
+                [
+                  -5,
+                  65
+                ],
+                [
+                  0,
+                  50
+                ],
+                [
+                  5,
+                  40
+                ],
+                [
+                  10,
+                  35
+                ],
+                [
+                  15,
+                  20
                 ]
               ],
               "data": true,
-              "xStep": 1,
+              "xStep": 5,
               "yStep": 10,
-              "xLabel": "Hours studied",
-              "yLabel": "Score"
+              "xLabel": "Temperature (°C)",
+              "yLabel": "Tea sold (cups)"
             }
           },
           "check": [
-            "4095/61 > 25",
-            "40/61 < 25",
-            "195/122 < 25",
-            "70/61 < 25",
-            "135/122 < 25",
+            "3715/61 > 25",
+            "175/244 < 25",
+            "265/244 < 25",
+            "455/122 < 25",
+            "355/244 < 25",
             "100/61 < 25",
-            "75/122 < 25",
-            "15/122 < 25"
+            "775/244 < 25",
+            "245/122 < 25"
           ],
           "misconceptions": [
             null,
@@ -43912,13 +43987,13 @@
           "id": "g8-sc-C-1b",
           "statement": "Find the outlier in the graph and write its coordinates.",
           "options": [
-            "$(90,\\ 2)$",
-            "$(2,\\ 90)$",
-            "$(8,\\ 95)$",
-            "$(1,\\ 40)$"
+            "$(95,\\ 5)$",
+            "$(5,\\ 95)$",
+            "$(15,\\ 20)$",
+            "$(-20,\\ 90)$"
           ],
           "correctIndex": 1,
-          "explanation": "The point $(2,\\ 90)$ is far from the direction of the others.",
+          "explanation": "The point $(5,\\ 95)$ is far from the direction of the others.",
           "hints": [
             "Which point is out of line?"
           ],
@@ -43932,8 +44007,8 @@
             "mode": "plane",
             "plane": {
               "x": [
-                0,
-                10
+                -25,
+                20
               ],
               "y": [
                 0,
@@ -43941,54 +44016,54 @@
               ],
               "points": [
                 [
-                  1,
-                  40
-                ],
-                [
-                  2,
+                  -20,
                   90
                 ],
                 [
-                  3,
-                  55
-                ],
-                [
-                  4,
-                  65
-                ],
-                [
-                  5,
-                  70
-                ],
-                [
-                  6,
+                  -15,
                   80
                 ],
                 [
-                  7,
-                  85
+                  -10,
+                  70
                 ],
                 [
-                  8,
+                  -5,
+                  65
+                ],
+                [
+                  0,
+                  50
+                ],
+                [
+                  5,
                   95
+                ],
+                [
+                  10,
+                  35
+                ],
+                [
+                  15,
+                  20
                 ]
               ],
               "data": true,
-              "xStep": 1,
+              "xStep": 5,
               "yStep": 10,
-              "xLabel": "Hours studied",
-              "yLabel": "Score"
+              "xLabel": "Temperature (°C)",
+              "yLabel": "Tea sold (cups)"
             }
           },
           "check": [
-            "2570/61 > 25",
-            "15/122 < 25",
-            "75/122 < 25",
-            "100/61 < 25",
-            "135/122 < 25",
-            "70/61 < 25",
-            "195/122 < 25",
-            "40/61 < 25"
+            "1220/23 > 25",
+            "5/12 < 25",
+            "50/69 < 25",
+            "95/92 < 25",
+            "505/138 < 25",
+            "455/276 < 25",
+            "755/276 < 25",
+            "355/138 < 25"
           ],
           "misconceptions": [
             "swap-axes",
@@ -44269,13 +44344,13 @@
           "id": "g8-sc-C-1c",
           "statement": "Find the outlier in the graph and write its coordinates.",
           "options": [
-            "$(30,\\ 8)$",
-            "$(7,\\ 85)$",
-            "$(8,\\ 30)$",
-            "$(1,\\ 40)$"
+            "$(90,\\ 10)$",
+            "$(15,\\ 20)$",
+            "$(10,\\ 90)$",
+            "$(-20,\\ 90)$"
           ],
           "correctIndex": 2,
-          "explanation": "The point $(8,\\ 30)$ is far from the direction of the others.",
+          "explanation": "The point $(10,\\ 90)$ is far from the direction of the others.",
           "hints": [
             "Which point is out of line?"
           ],
@@ -44289,8 +44364,8 @@
             "mode": "plane",
             "plane": {
               "x": [
-                0,
-                10
+                -25,
+                20
               ],
               "y": [
                 0,
@@ -44298,54 +44373,54 @@
               ],
               "points": [
                 [
-                  1,
-                  40
+                  -20,
+                  90
                 ],
                 [
-                  2,
-                  50
-                ],
-                [
-                  3,
-                  55
-                ],
-                [
-                  4,
-                  65
-                ],
-                [
-                  5,
-                  70
-                ],
-                [
-                  6,
+                  -15,
                   80
                 ],
                 [
-                  7,
-                  85
+                  -10,
+                  70
                 ],
                 [
-                  8,
-                  30
+                  -5,
+                  65
+                ],
+                [
+                  0,
+                  50
+                ],
+                [
+                  5,
+                  40
+                ],
+                [
+                  10,
+                  90
+                ],
+                [
+                  15,
+                  20
                 ]
               ],
               "data": true,
-              "xStep": 1,
+              "xStep": 5,
               "yStep": 10,
-              "xLabel": "Hours studied",
-              "yLabel": "Score"
+              "xLabel": "Temperature (°C)",
+              "yLabel": "Tea sold (cups)"
             }
           },
           "check": [
-            "445/7 > 25",
-            "15/14 < 25",
-            "10/7 < 25",
-            "15/14 < 25",
-            "10/7 < 25",
-            "15/14 < 25",
-            "10/7 < 25",
-            "15/14 < 25"
+            "3620/61 > 25",
+            "95/122 < 25",
+            "185/244 < 25",
+            "45/61 < 25",
+            "1045/244 < 25",
+            "85/122 < 25",
+            "165/244 < 25",
+            "155/244 < 25"
           ],
           "misconceptions": [
             "swap-axes",

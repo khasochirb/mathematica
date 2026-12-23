@@ -376,7 +376,7 @@ G_ = Part("F", 2, ("Жиших ба эрэмбэлэх", "Comparing and ordering
 
 def cmp3(l, r, less, why, hint, check, mn0="Тэмдэг тавиарай", d=1):
     s, o = ("<", ">") if less else (">", "<")
-    return P(f"$<$, $>$, $=$ тэмдгийн аль нь тохирох вэ? ${l}\\ \\square\\ {r}$", f"Which of $<$, $>$, $=$ goes in the box? ${l}\\ \\square\\ {r}$", f"${s}$",
+    return P(f"$<$, $>$, $=$ тэмдгийн аль нь тохирох вэ? ${l}\\ \\square\\ {{{r}}}$", f"Which of $<$, $>$, $=$ goes in the box? ${l}\\ \\square\\ {{{r}}}$", f"${s}$",
              [(f"${o}$", "order-reversed", ("Жишилт урвуу байна.", "The comparison is the wrong way round.")), ("$=$", "arith", ("Хоёр тоо яг тэнцүү биш.", "The two are not exactly equal.")), (("жишиж болохгүй", "they cannot be compared"), "root-is-irrational", ("Аль ч хоёр бодит тоог жишиж болно.", "Any two real numbers can be compared."))], why, hint, check)
 
 

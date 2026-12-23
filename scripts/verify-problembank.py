@@ -157,6 +157,13 @@ for path in FILES:
                     for i, w in enumerate(ww):
                         if (i == ci) != (w is None):
                             failures.append(f"{vid}: whyWrong[{i}] must be null only at correctIndex")
+            fig = v.get("figure") or {}
+            if fig.get("mode") == "geo":  # a wrong shape here crashes the page that shows it
+                g = fig.get("geo") or {}
+                ids = {p.get("id") for p in g.get("points", [])}
+                objs = g.get("objects")
+                if not objs or any(o.get("kind") not in ("segment", "ray", "line", "angle", "circle", "polygon", "arc", "point") or not {o.get(e) for e in ("from", "to") if e in o} <= ids for o in objs):
+                    failures.append(f"{vid}: geo figure needs objects with a kind, between named points")
             chks = v.get("check")
             # A question about an idea ("does this prove a cause?") has nothing
             # to compute. It must say so, only a kind that asks for words may,

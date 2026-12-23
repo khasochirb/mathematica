@@ -726,6 +726,72 @@ function fitIbBoxes(root: ParentNode) {
   });
 }
 
+/** Printable height of an A4 page inside the bank's margins, less a hair. */
+const BANK_PAGE = ((297 - 20 - 18 - 2) * 96) / 25.4;
+
+/**
+ * Two columns of about the same height on every page. Left alone, the browser
+ * balances a part only where it fits on one page: after a page break it fills
+ * the left column and leaves the right one empty, and a forced column break
+ * makes it leave the rest of the page empty. So each page's share of a part
+ * gets its own pair of plain columns here. Reading order stays down the left
+ * column, then down the right. The CSS columns remain as the fallback.
+ */
+function fitBankColumns(root: ParentNode) {
+  const h = (e: Element) => e.getBoundingClientRect().height;
+  const all = Array.from(root.querySelectorAll<HTMLElement>(".pp-bank .bk-cols"));
+  if (!all.length) return;
+  let y = 0;
+  let above = root.querySelector(".mp-print")!.getBoundingClientRect().top;
+  // Measure everything before the first break changes the page.
+  const parts = all.map((cols) => {
+    const box = cols.getBoundingClientRect();
+    const head = box.top - above;
+    above = box.bottom;
+    const items = Array.from(cols.children) as HTMLElement[];
+    return { cols, sec: cols.closest<HTMLElement>(".pp-sec") ?? cols, head, items, hs: items.map(h) };
+  });
+  const sum = (a: number[]) => a.reduce((s, x) => s + x, 0);
+  /** The split of `hs` with the lowest taller column. */
+  const balance = (hs: number[]) => {
+    let best = { at: hs.length, height: sum(hs) };
+    for (let k = 1; k < hs.length; k++) {
+      const height = Math.max(sum(hs.slice(0, k)), sum(hs.slice(k)));
+      if (height < best.height) best = { at: k, height };
+    }
+    return best;
+  };
+  parts.forEach(({ sec, cols, head, items, hs }) => {
+    // A part whose first problems do not fit starts on a new page.
+    if (y > 0 && y + head + Math.max(...hs.slice(0, 2)) > BANK_PAGE) {
+      sec.style.breakBefore = "page";
+      y = 0;
+    }
+    y += head;
+    cols.classList.add("bk-fitted");
+    let from = 0;
+    while (from < items.length) {
+      const rest = hs.slice(from);
+      // As many problems as this page can take in two level columns.
+      let n = rest.length;
+      let b = balance(rest);
+      while (n > 1 && b.height > BANK_PAGE - y) b = balance(rest.slice(0, --n));
+      const row = document.createElement("div");
+      row.className = "bk-row";
+      if (from > 0) row.style.breakBefore = "page";
+      const share = items.slice(from, from + n);
+      [share.slice(0, b.at), share.slice(b.at)].forEach((list) => {
+        const col = document.createElement("div");
+        col.append(...list);
+        row.append(col);
+      });
+      cols.append(row);
+      from += n;
+      y = from < items.length ? 0 : y + b.height;
+    }
+  });
+}
+
 function IbItem({ item, paper, section }: { item: SheetItem; paper: boolean; section: string }) {
   const boxed = !paper || section === "Section A";
   return (
@@ -1046,6 +1112,7 @@ export default function PrintSheet({
         // A missing image must not block the sheet; it prints without it.
       }
       fitIbBoxes(document);
+      fitBankColumns(document);
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
       if (cancelled) return;
       window.__READY__ = true;

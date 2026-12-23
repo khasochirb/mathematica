@@ -70,11 +70,11 @@ export default function MathText({ text, className = "" }: MathTextProps) {
 
   // What follows a formula with no space (a full stop, a case ending) stays on
   // its line. A long formula keeps its own line breaks, so it is left alone.
+  const glyphs = (part: string) => part.replace(/\\[a-zA-Z]+/g, "x").replace(/[{}^_\s$]/g, "").length;
   const tails = parts.map((part, i) => {
     const next = parts[i + 1] ?? "";
     if (!/^\$[^$]/.test(part) || /^(\$|\*\*)/.test(next)) return "";
-    const glyphs = part.replace(/\\[a-zA-Z]+/g, "x").replace(/[{}^_\s$]/g, "").length;
-    return glyphs <= 20 ? next.match(/^\S{1,8}(?=\s|$)/)?.[0] ?? "" : "";
+    return glyphs(part) <= 20 ? next.match(/^\S{1,8}(?=\s|$)/)?.[0] ?? "" : "";
   });
 
   return (
@@ -102,7 +102,9 @@ export default function MathText({ text, className = "" }: MathTextProps) {
               displayMode: false,
             });
             const math = <span key={i} dangerouslySetInnerHTML={{ __html: html }} />;
-            return tails[i] ? <span key={i} style={{ whiteSpace: "nowrap" }}>{math}{restoreText(tails[i])}</span> : math;
+            // A short formula never breaks inside: "y =" at the end of a line and
+            // "6x + 40" on the next is hard to read.
+            return tails[i] || glyphs(part) <= 20 ? <span key={i} style={{ whiteSpace: "nowrap" }}>{math}{restoreText(tails[i])}</span> : math;
           } catch {
             return <code key={i} className="text-red-400">{latex}{tails[i]}</code>;
           }

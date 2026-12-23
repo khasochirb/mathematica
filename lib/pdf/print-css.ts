@@ -233,6 +233,9 @@ export function printCss(sheet: Sheet, fonts: { sans: string; serif: string; mat
     .bk-note { font-style: italic; font-size: 9.5pt; color: #333; margin: 0 0 1.2mm !important; }
     .bk-head { break-inside: avoid; break-after: avoid; page-break-after: avoid; }
     .bk-cols { column-count: 2; column-gap: 9mm; }
+    .bk-cols.bk-fitted { column-count: auto; }
+    .bk-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9mm; break-inside: avoid; }
+    .bk-row > div { min-width: 0; }
     .bk-item { break-inside: avoid; page-break-inside: avoid; padding: 1.35mm 0; }
     .bk-n { font-weight: 700; margin-right: 0.6mm; }
     .bk-item .pp-fig { margin: 1.2mm 0 0; max-width: 80mm; }
