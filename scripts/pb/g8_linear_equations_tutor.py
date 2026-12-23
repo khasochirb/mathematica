@@ -1616,12 +1616,12 @@ def stories_v1():
     e = Eqn([V(3), K(10)], [BR(2, V(1), K(10))], "x")
     S.append(dict(
         var="x", eq=e,
-        st=(f"Доржийн аав одоо Доржоос {M(3)} дахин ахмад. {M(10)} жилийн дараа аав нь Доржоос яг {M(2)} дахин ахмад болно. "
+        st=(f"Доржийн аавын нас одоо Доржийн наснаас {M(3)} дахин их. {M(10)} жилийн дараа яг {M(2)} дахин их болно. "
             f"Дорж одоо хэдэн настай вэ?",
             f"Dorj's father is now ${3}$ times as old as Dorj. In ${10}$ years the father will be exactly ${2}$ times as old as Dorj. "
             f"How old is Dorj now?"),
         write=(f"Доржийн одоогийн насыг {M('x')} гэе. Аав нь {M('3x')} настай. {M(10)} жилийн дараа Дорж {M('x + 10')}, аав нь {M('3x + 10')} настай болно. "
-               f"Аав нь {M(2)} дахин ахмад тул {M(e.tex())}.",
+               f"Аавын нас {M(2)} дахин их тул {M(e.tex())}.",
                f"Арван жил өнгөрөхөд хоёулангийнх нь нас арваар нэмэгдэнэ. «{M(2)} дахин» гэдэг нь Доржийн тэр үеийн насыг бүхлээр нь {W(2, 'ins')} үржүүлэх.",
                f"Let Dorj be $x$ now. His father is $3x$. In ${10}$ years Dorj is $x + 10$ and his father $3x + 10$. The father is "
                f"then ${2}$ times as old: ${e.tex()}$.",
@@ -1685,7 +1685,7 @@ def stories_v1():
     e = Eqn([V(2), K(15)], [K(23)], "x")
     S.append(dict(
         var="x", eq=e,
-        st=(f"Сагсан бөмбөгийн тоглолтод Бат нийт {M(23)} оноо авсан. Үүнээс {M(5)} нь гурван онооны шидэлт, бусад нь хоёр онооны шидэлт байв. "
+        st=(f"Сагсан бөмбөгийн тоглолтод Бат нийт {M(23)} оноо авсан. Тэр гурван онооны шидэлтийг {M(5)} удаа, бусад оноогоо хоёр онооны шидэлтээр авчээ. "
             f"Бат хоёр онооны хэдэн шидэлт хийсэн бэ?",
             f"In a basketball game Bat scored ${23}$ points. ${5}$ of his baskets were three-pointers and the rest two-pointers. "
             f"How many two-pointers did he score?"),
@@ -2405,7 +2405,7 @@ def t_next(vid, i, eq0, line, name=None, drill=False):
             wrongs = [opp + (f"Ингэвэл нөгөө талд {M(twice)} гарч {M(v)} арилахгүй, харин нэмэгдэнэ. {M(etex([V(mv)], v))}-ийг арилгахын тулд эсрэг үйлдэл хийнэ.",
                              f"That leaves ${twice}$ on the other side: the ${v}$-term grows instead of going away. Do the opposite operation to remove ${etex([V(mv)], v)}$.",
                              "opposite-operation"),
-                      (f"Зөвхөн {'баруун' if side == 'L' else 'зүүн'} талаас {VW(t, v, 'acc')} {'хасах' if mv > 0 else 'нэмэх'}",
+                      (f"Зөвхөн {'баруун' if side == 'L' else 'зүүн'} {'талаас' if mv > 0 else 'талд'} {VW(t, v, 'acc')} {'хасах' if mv > 0 else 'нэмэх'}",
                        f"{'Subtract' if mv > 0 else 'Add'} ${t}$ on the {'right' if side == 'L' else 'left'} side only",
                        "Нэг талд л үйлдэл хийвэл тэнцэтгэл алдагдана. Ижил үйлдлийг хоёр талд хийнэ.",
                        "Doing it on one side only breaks the balance. The same move goes on both sides.", "one-side-only")]
@@ -2441,8 +2441,8 @@ def t_next(vid, i, eq0, line, name=None, drill=False):
                        f"Эхлээд тоог арилгавал бутархай гарахгүй.",
                        f"Dividing a side means dividing every term: ${ntex(B)}$ must be divided by ${ntex(A)}$ too. "
                        f"Removing the number first avoids fractions.", "divided-one-term-only"),
-                      (f"Зөвхөн {'зүүн' if a1 != 0 else 'баруун'} талд {'хасах' if B > 0 else 'нэмэх'}",
-                       f"{'Subtract' if B > 0 else 'Add'} on the {'left' if a1 != 0 else 'right'} side only",
+                      (f"Зөвхөн {'зүүн' if a1 != 0 else 'баруун'} {'талаас' if B > 0 else 'талд'} {W(abs(B), 'acc')} {'хасах' if B > 0 else 'нэмэх'}",
+                       f"{'Subtract' if B > 0 else 'Add'} ${ntex(abs(B))}$ on the {'left' if a1 != 0 else 'right'} side only",
                        "Нэг талд л үйлдэл хийвэл тэнцэтгэл алдагдана. Ижил үйлдлийг хоёр талд хийнэ.",
                        "Doing it on one side only breaks the balance. The same move goes on both sides.", "one-side-only")]
             reason = (f"{VW(etex([V(A)], v), v, 'com')} хамт {M(ntex(B))} байна. Урвуу дарааллаар эхлээд тоог арилгана.",
@@ -2451,8 +2451,8 @@ def t_next(vid, i, eq0, line, name=None, drill=False):
     wrongs = wrongs[:3]
     assert len(wrongs) == 3
     if line.tex() == eq0.tex():
-        st_mn = f"{M(eq0.tex())} тэгшитгэлийг бодох эхний зөв алхам аль вэ?"
-        st_en = f"What is the right first step for solving ${eq0.tex()}$?"
+        st_mn = f"{M(eq0.tex())} тэгшитгэлийг бодох хамгийн тохиромжтой эхний алхам аль вэ?"
+        st_en = f"What is the best first step for solving ${eq0.tex()}$?"
         pre_mn = pre_en = ""
     else:
         nm = name or ("Номин", "Nomin")
@@ -2851,7 +2851,7 @@ def t_make(vid, i, var, build_eq, shown, kv, target, wrongs_spec):
     a2, b2 = coeffs(combine(expand(eq)[0])[0].rhs)
     simp = combine(expand(eq)[0])[0].tex()
     if target == "none":
-        st_mn = f"{shown[0]} тэгшитгэл шийдгүй байх {VW('k', 'k', 'gen')} утгыг ол." if "k" in shown[0] else \
+        st_mn = f"{shown[0]} тэгшитгэл шийдгүй байх {VW('k', 'k', 'gen')} утгыг олоорой." if "k" in shown[0] else \
             f"Нүдэнд ямар тоо бичвэл {shown[0]} тэгшитгэл шийдгүй болох вэ?"
         st_en = f"Find the value of $k$ for which {shown[1]} has no solution." if "k" in shown[1] else \
             f"Which number in the box makes {shown[1]} have no solution?"
@@ -3192,8 +3192,8 @@ def t_claim(vid, i, var, case, who):
     e, m = subst_variant_a(vid, i, var, case)
     xt = re.search(r"\$[a-z] = -?\d+\$", e["statement"]).group(0)
     eqt = re.findall(r"\$[^$]+\$", e["statement"])[1]
-    m["statement"] = f"{who[0]} {eqt} тэгшитгэлийг бодоод {xt} гэж хариулсан. Энэ хариу зөв үү?"
-    e["statement"] = f"{who[1]} solved {eqt} and answered {xt}. Is that answer right?"
+    m["statement"] = f"{who[0]} {eqt} тэгшитгэлийг бодоод {xt} гэж хариулсан. {xt} нь энэ тэгшитгэлийн шийд мөн үү?"
+    e["statement"] = f"{who[1]} solved {eqt} and answered {xt}. Is {xt} a solution of the equation?"
     return e, m
 
 
@@ -3259,7 +3259,7 @@ def t_lcd(vid, i, eq):
               f"The largest denominator is ${big}$. Its multiples: " + ", ".join(f"${big * k}$" for k in range(1, 4)) + "…")]
     expl = (f"Хуваариуд {ds}-ийн хамгийн бага ерөнхий хуваарь нь {M(ntex(Mx))}.", f"The least common denominator of {ds} is ${Mx}$.")
     return assemble(vid, i, f"{M(eq.tex())} тэгшитгэлийн хоёр талыг ямар хамгийн бага натурал тоогоор үржүүлбэл бүх бутархай алга болох вэ? "
-                            f"Тэгшитгэлийг бодохгүй.",
+                            f"Тэгшитгэлийг бодох шаардлагагүй.",
                     f"What is the smallest whole number that clears every fraction in ${eq.tex()}$ when both sides are multiplied by it? "
                     f"Do not solve.", (M(ntex(Mx)),) * 2, wrongs, steps, hints, expl, checks)
 
@@ -3406,9 +3406,9 @@ def part_A():
     I.append(("param", "reverse", 4, lambda vid, i: t_param(vid, i, ("kx - 4 = 10", "{k}*{x} - 4 = 10"), 2,
                                                            Eqn([V(2), K(-4)], [K(10)], "k"), O_TS)))
     I.append(("open", "open", 4, lambda vid, i: t_self(
-        vid, i, ("Шийд нь $x = 3$ байх $ax + b = c$ хэлбэрийн нэг тэгшитгэл зохиогоорой ($a \\ne 1$, $b \\ne 0$). "
+        vid, i, ("Шийд нь $x = 3$ байх $ax + b = c$ хэлбэрийн нэг тэгшитгэл зохиогоорой ($a \\ne 0$, $a \\ne 1$, $b \\ne 0$). "
                  "Зохиосон тэгшитгэлдээ $x = 3$ утгыг орлуулж шалгаарай.",
-                 "Write an equation of the form $ax + b = c$ whose solution is $x = 3$ ($a \\ne 1$, $b \\ne 0$). "
+                 "Write an equation of the form $ax + b = c$ whose solution is $x = 3$ ($a \\ne 0$, $a \\ne 1$, $b \\ne 0$). "
                  "Check it by substituting $x = 3$."),
         ("Жишээ нь $2x + 1 = 7$, учир нь $2 \\cdot 3 + 1 = 7$", "For example $2x + 1 = 7$, because $2 \\cdot 3 + 1 = 7$"),
         [("$2x + 1 = 6$", "$2x + 1 = 6$",
@@ -3624,7 +3624,7 @@ def part_C():
     I.append(("write", "stripped-drill", 2, lambda vid, i: t_write(vid, i, dict(
         old_story(0), key=S("notebooks")["key"], tags=STORY0_TAGS, st_write=(
             f"Бат {M(4)} дэвтэр, нэг үзэг худалдаж аваад нийт {tg(11500)} төлсөн. Үзэг {tg(1500)}. Нэг дэвтрийн үнийг {M('x')} гэвэл "
-            f"аль тэгшитгэл зөв бэ? Бодохгүй.",
+            f"аль тэгшитгэл зөв бэ? Бодох шаардлагагүй.",
             f"Bat bought ${4}$ notebooks and one pen for {tg(11500)} in total. The pen cost {tg(1500)}. With one notebook costing $x$, "
             f"which equation is right? Do not solve.")))))
     I.append(("next", "stripped-drill", 2, lambda vid, i: t_next(vid, i, Eqn([V(3), K(7)], [V(5), K(-9)], "y"), Eqn([V(3), K(7)], [V(5), K(-9)], "y"), drill=True)))
@@ -3634,9 +3634,9 @@ def part_C():
     bb = Eqn([V(2), K(15)], [K(23)])
     I.append(("write", "stripped-drill", 3, lambda vid, i: t_write(vid, i, S(
         "basketball", var="x", eq=bb,
-        st_write=(f"Сагсан бөмбөгийн тоглолтод Бат нийт {M(23)} оноо авсан. Үүнээс {M(5)} нь гурван онооны шидэлт, бусад нь хоёр онооны "
-                  f"шидэлт байв. Хоёр онооны шидэлтийн тоог {M('x')} гэвэл аль тэгшитгэл зөв бэ? Бодохгүй.",
-                  f"In a basketball game Bat scored ${23}$ points: ${5}$ three-pointers and the rest two-pointers. With $x$ two-pointers, "
+        st_write=(f"Сагсан бөмбөгийн тоглолтод Бат нийт {M(23)} оноо авсан. Тэр гурван онооны шидэлтийг {M(5)} удаа, бусад оноогоо хоёр онооны "
+                  f"шидэлтээр авчээ. Хоёр онооны шидэлтийн тоог {M('x')} гэвэл аль тэгшитгэл зөв бэ? Бодох шаардлагагүй.",
+                  f"In a basketball game Bat scored ${23}$ points. He made ${5}$ three-pointers and the rest of his baskets were two-pointers. With $x$ two-pointers, "
                   f"which equation is right? Do not solve."),
         write=(f"Хоёр онооны {M('x')} шидэлт {M('2x')} оноо, гурван онооны {M(5)} шидэлт {M('3 ' + chr(92) + 'cdot 5 = 15')} оноо. "
                f"Нийлбэр нь {M(23)} тул {M(bb.tex())}.",
@@ -3662,7 +3662,7 @@ def part_C():
                                                 ("мянган ₮", "thousand ₮")),
         st_write=(f"Тэмүүлэн долоо хоног бүр ижил хэмжээний мөнгө хадгалдаг. Графикт эхний дөрвөн долоо хоногийн эцсийн хадгаламжийг "
                   f"мянган төгрөгөөр үзүүлэв. Хэд дэх долоо хоногийн эцэст {M(47)} мянган төгрөгтэй болохыг олох тэгшитгэл аль нь вэ? "
-                  f"Долоо хоногийн тоог {M('n')} гэе. Бодохгүй.",
+                  f"Долоо хоногийн тоог {M('n')} гэе. Бодох шаардлагагүй.",
                   f"Temuulen saves the same amount every week. The chart shows his savings, in thousands of tögrög, at the end of the "
                   f"first four weeks. Which equation finds the week when he reaches ${47}$ thousand? Let $n$ be the number of weeks. "
                   f"Do not solve."),
@@ -3760,9 +3760,9 @@ def part_D():
     f2 = geo_poly([(0, 0), (6, 0), (6, 2.5), (0, 2.5)], ["2x + 1", "x", "", ""])
     I.append(("geo", "figure", 4, lambda vid, i: t_story(vid, i, S(
         "volleyball", var="x", eq=r2, fig=f2,
-        st=(f"Тэрэлжийн амралтын газарт тэгш өнцөгт волейболын талбай бий. Зурагт талбайн урт {M('2x + 1')} м, өргөн {M('x')} м. "
+        st=(f"Тэрэлжийн амралтын газарт тэгш өнцөгт тоглоомын талбай бий. Зурагт талбайн урт {M('2x + 1')} м, өргөн {M('x')} м. "
             f"Талбайн периметр {M(50)} м бол {M('x')} хэд вэ?",
-            f"A holiday camp at Terelj has a rectangular volleyball court. In the picture its length is $2x + 1$ m and its width $x$ m. "
+            f"A holiday camp at Terelj has a rectangular playground. In the picture its length is $2x + 1$ m and its width $x$ m. "
             f"The perimeter is ${50}$ m. Find $x$."),
         write=(f"Периметр нь урт, өргөний нийлбэрийн хоёр дахин: {M('2(2x + 1 + x)')}. Энэ нь {M(50)} тул {M(r2.tex())}.",
                "Тэгш өнцөгтийн урт хоёр, өргөн хоёр удаа орно.",
@@ -3953,10 +3953,10 @@ def part_F():
     bs = Eqn([K(20), V(60)], [K(380)], "t")
     I.append(("graph", "figure", 3, lambda vid, i: t_story(vid, i, S(
         "bus-erdenet", var="t", eq=bs, fig=line1(20, 60, range(5), ("км", "km"), ("цаг", "hours")),
-        st=(f"Автобус Улаанбаатараас Эрдэнэт рүү явж байна. Графикт автобус Улаанбаатараас хэдэн км явсныг цаг тутам үзүүлэв. "
-            f"Эрдэнэт хүртэл {M(380)} км бол хэдэн цагийн дараа хүрэх вэ?",
-            f"A bus is going from Ulaanbaatar to Erdenet. The graph shows how far from Ulaanbaatar it is, hour by hour. "
-            f"Erdenet is ${380}$ km away. After how many hours does the bus arrive?"),
+        st=(f"Автобус Улаанбаатараас Эрдэнэт рүү явж байна. Хурд нь тогтмол. Графикт автобус Улаанбаатараас хэдэн км явсныг цаг тутам үзүүлэв. "
+            f"Эрдэнэт хүртэл {M(380)} км бол графикийн эхнээс хойш хэдэн цагийн дараа хүрэх вэ?",
+            f"A bus is going from Ulaanbaatar to Erdenet at a steady speed. The graph shows how far from Ulaanbaatar it is, hour by hour. "
+            f"Erdenet is ${380}$ km away. How many hours after the start of the graph does the bus arrive?"),
         write=(f"Графикаас: {M(0)} цагт автобус {M(20)} км-т байсан, цаг тутам {M('80 - 20 = 60')} км явдаг. Цагийг {M('t')} гэвэл "
                f"{M(bs.tex())}.",
                "Графикийн эхлэх утга нь анхны зай, цаг бүрийн өсөлт нь хурд.",
@@ -4016,9 +4016,9 @@ def part_F():
     I.append(("graph", "figure", 4, lambda vid, i: t_story(vid, i, S(
         "battery", var="h", eq=bt, fig=line1(100, -12, range(5), ("%", "%"), ("цаг", "hours")),
         st=(f"Сарнайн утасны цэнэг цаг тутам ижил хэмжээгээр багасч байна. Графикт цэнэгийг хувиар үзүүлэв. "
-            f"Хэдэн цагийн дараа цэнэг {M('16' + chr(92) + '%')} болох вэ?",
+            f"Графикийн эхнээс хойш хэдэн цагийн дараа цэнэг {M('16' + chr(92) + '%')} болох вэ?",
             f"Sarnai's phone battery drops by the same amount every hour. The graph shows the charge in percent. "
-            f"After how many hours will it be at ${'16' + chr(92) + '%'}$?"),
+            f"How many hours after the start of the graph will it be at ${'16' + chr(92) + '%'}$?"),
         write=(f"Графикаас: цэнэг {M('100' + chr(92) + '%')}-иас эхэлж цаг тутам {M('100 - 88 = 12')} хувиар багасдаг. Цагийг {M('h')} "
                f"гэвэл {M(bt.tex())}.",
                "Багасаж байгаа тул цагийн өөрчлөлт хасах тэмдэгтэй.",
@@ -4034,7 +4034,7 @@ def part_F():
                 (84, "$-12h = -84$ хүртэл зөв. Гэхдээ $84$ нь хувь: $-12$-т хуваавал цаг гарна.",
                  "Up to $-12h = -84$ is right, but $84$ is percent: divide by $-12$ for hours.", "stopped-before-dividing")]))))
     I.append(("write", "modelling", 4, lambda vid, i: t_write(vid, i, dict(old_story(8), key=S("father-son")["key"], st_write=(
-        f"Доржийн аав одоо Доржоос {M(3)} дахин ахмад. {M(10)} жилийн дараа аав нь Доржоос яг {M(2)} дахин ахмад болно. "
+        f"Доржийн аавын нас одоо Доржийн наснаас {M(3)} дахин их. {M(10)} жилийн дараа яг {M(2)} дахин их болно. "
         f"Доржийн одоогийн насыг {M('x')} гэвэл аль тэгшитгэл зөв бэ?",
         f"Dorj's father is now ${3}$ times as old as Dorj. In ${10}$ years he will be exactly ${2}$ times as old. "
         f"With Dorj's age now as $x$, which equation is right?"),
@@ -4091,9 +4091,9 @@ def part_H():
     I.append(("graph", "figure", 3, lambda vid, i: t_story_count(
         vid, i, cd,
         (f"Хоёр лааг зэрэг асаав. Эхнийх нь {M(20)} см, хоёр дахь нь {M(16)} см урттай бөгөөд хоёулаа цагт {M(2)} см-ээр богиносно. "
-         f"Графикт тэдгээрийн уртыг цаг тутам үзүүлэв. Хоёр лааны урт хэзээ тэнцэх вэ?",
+         f"Графикт тэдгээрийн уртыг цаг тутам үзүүлэв. Хоёулаа асаж байх хугацаанд урт нь хэзээ тэнцэх вэ?",
          f"Two candles are lit together: one ${20}$ cm long, the other ${16}$ cm, and both burn ${2}$ cm an hour. The graph shows "
-         f"their lengths hour by hour. When are they the same length?"),
+         f"their lengths hour by hour. While both are burning, when are they the same length?"),
         (f"Цагийг {M('t')} гэвэл эхний лаа {M('20 - 2t')}, хоёр дахь нь {M('16 - 2t')} см. Урт тэнцүү гэдгээс {M(cd.tex())}.",
          f"After $t$ hours the candles are $20 - 2t$ and $16 - 2t$ cm long. Equal lengths: ${cd.tex()}$."),
         CATS_TIME,
@@ -4158,9 +4158,9 @@ def part_H():
     b2 = Eqn([K(30), V(60)], [V(60)], "t")
     I.append(("graph", "figure", 4, lambda vid, i: t_story_count(
         vid, i, b2,
-        (f"Дархан руу хоёр автобус нэгэн зэрэг хөдөлжээ. Эхнийх нь Улаанбаатараас {M(30)} км-ийн зайнаас, хоёр дахь нь Улаанбаатараас гарсан. "
-         f"Хоёулаа цагт {M(60)} км явна. Графикт хоёр автобусны Улаанбаатараас явсан зайг үзүүлэв. Хоёр дахь автобус эхнийхийг хэзээ гүйцэх вэ?",
-         f"Two buses set off for Darkhan at the same moment: the first from ${30}$ km outside Ulaanbaatar, the second from the city. "
+        (f"Эрдэнэт рүү хоёр автобус нэгэн зэрэг хөдөлжээ. Эхнийх нь Улаанбаатараас {M(30)} км-ийн зайнаас, хоёр дахь нь Улаанбаатараас гарсан. "
+         f"Хоёулаа цагт {M(60)} км явна. Графикт хоёр автобус Улаанбаатараас ямар зайд байгааг үзүүлэв. Хоёр дахь автобус эхнийхийг хэзээ гүйцэх вэ?",
+         f"Two buses set off for Erdenet at the same moment: the first from ${30}$ km outside Ulaanbaatar, the second from the city. "
          f"Both travel ${60}$ km an hour. The graph shows their distances from Ulaanbaatar. When does the second bus catch the first?"),
         (f"Цагийг {M('t')} гэвэл эхний автобус {M('30 + 60t')}, хоёр дахь нь {M('60t')} км-т байна. Гүйцэх үед зай тэнцүү: {M(b2.tex())}.",
          f"After $t$ hours the buses are at $30 + 60t$ and $60t$ km. Catching up means equal distances: ${b2.tex()}$."),
@@ -4181,9 +4181,9 @@ def part_H():
     cf = geo_poly([(0, 0), (6, 0), (6, 2.6), (0, 2.6)], ["x + 1", "x/2", "", ""])
     I.append(("geo", "figure", 5, lambda vid, i: t_story(vid, i, S(
         "carpet", var="x", eq=cp, fig=cf,
-        st=(f"Гэрийн шалан дээр тэгш өнцөгт хивс дэвсэв. Зурагт хивсний урт {M('x + 1')} м, өргөн {M(chr(92) + 'frac{x}{2}')} м. "
+        st=(f"Хурлын өрөөний шалан дээр тэгш өнцөгт хивс дэвсэв. Зурагт хивсний урт {M('x + 1')} м, өргөн {M(chr(92) + 'frac{x}{2}')} м. "
             f"Хивсний периметр {M(20)} м бол {M('x')} хэд вэ?",
-            f"A rectangular carpet lies on a ger floor. In the picture its length is $x + 1$ m and its width $\\frac{{x}}{{2}}$ m. "
+            f"A rectangular carpet lies on a meeting-room floor. In the picture its length is $x + 1$ m and its width $\\frac{{x}}{{2}}$ m. "
             f"The perimeter is ${20}$ m. Find $x$."),
         write=(f"Периметр нь урт, өргөний нийлбэрийн хоёр дахин тул {M(cp.tex())}.", "Тэгш өнцөгтийн урт, өргөн тус бүр хоёр удаа орно.",
                f"The perimeter is twice length plus width: ${cp.tex()}$.", "Length and width each appear twice.",
@@ -4247,9 +4247,9 @@ def part_Ch():
     mo = Eqn([K(40), V(-1)], [BR(5, K(10), V(-1))], "t")
     I.append(("story", "modelling", 5, lambda vid, i: t_story(vid, i, S(
         "mother-daughter", var="t", eq=mo,
-        st=(f"Ээж нь {M(40)}, охин нь {M(10)} настай. Хэдэн жилийн өмнө ээж нь охиноосоо яг {M(5)} дахин ахмад байсан бэ?",
+        st=(f"Ээж нь {M(40)}, охин нь {M(10)} настай. Хэдэн жилийн өмнө ээжийн нас охиныхоос яг {M(5)} дахин их байсан бэ?",
             f"A mother is ${40}$ and her daughter ${10}$. How many years ago was the mother exactly ${5}$ times as old as her daughter?"),
-        write=(f"{M('t')} жилийн өмнөх үеийг авъя. Тэр үед ээж {M('40 - t')}, охин {M('10 - t')} настай байсан. Ээж нь {M(5)} дахин ахмад тул "
+        write=(f"{M('t')} жилийн өмнөх үеийг авъя. Тэр үед ээж {M('40 - t')}, охин {M('10 - t')} настай байсан. Ээжийн нас {M(5)} дахин их тул "
                f"{M(mo.tex())}.",
                "«Өмнө» гэдэг тул хоёулангийнх нь наснаас {t} жилийг хасна; «дахин» гэдэг нь охины тэр үеийн насыг бүхлээр нь үржүүлнэ.".replace("{t}", "$t$"),
                f"Go back $t$ years. Then the mother was $40 - t$ and the daughter $10 - t$. The mother was ${5}$ times as old: ${mo.tex()}$.",
@@ -4299,7 +4299,7 @@ PARTS = [
     dict(part="C", id="g8-first-move", prefix="g8-fm", level=1, build=part_C,
          title=("Drill: the first move", "Дасгал: эхний алхам"),
          instruction=("Choose only the first move, the common denominator or the equation. Do not solve.",
-                      "Зөвхөн эхний алхам, ерөнхий хуваарь эсвэл тэгшитгэлийг сонго. Бодохгүй."),
+                      "Зөвхөн эхний алхам, ерөнхий хуваарь эсвэл тэгшитгэлийг сонго. Бодох шаардлагагүй."),
          skill=("Decide the first move before doing any arithmetic.", "Тооцоо хийхээсээ өмнө эхний алхмаа шийднэ."),
          method=(["Look at what stands between you and the unknown.",
                   "Fractions: find the least common denominator. Brackets: open them. Unknowns on both sides: gather them.",

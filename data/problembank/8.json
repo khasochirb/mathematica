@@ -9855,7 +9855,7 @@
         },
         {
           "id": "g8-ts-v12",
-          "statement": "Write an equation of the form $ax + b = c$ whose solution is $x = 3$ ($a \\ne 1$, $b \\ne 0$). Check it by substituting $x = 3$.",
+          "statement": "Write an equation of the form $ax + b = c$ whose solution is $x = 3$ ($a \\ne 0$, $a \\ne 1$, $b \\ne 0$). Check it by substituting $x = 3$.",
           "options": [
             "For example $2x + 1 = 7$, because $2 \\cdot 3 + 1 = 7$",
             "$2x + 1 = 6$",
@@ -10880,12 +10880,12 @@
       "variants": [
         {
           "id": "g8-fm-v01",
-          "statement": "What is the right first step for solving $3x + 7 = 19$?",
+          "statement": "What is the best first step for solving $3x + 7 = 19$?",
           "options": [
             "Subtract $7$ from both sides",
             "Add $7$ to both sides",
             "Divide only $3x$ by $3$: $x + 7 = \\frac{19}{3}$",
-            "Subtract on the left side only"
+            "Subtract $7$ on the left side only"
           ],
           "correctIndex": 0,
           "explanation": "The right next step: subtract $7$ from both sides. It gives $3x = 12$.",
@@ -11070,7 +11070,7 @@
         },
         {
           "id": "g8-fm-v04",
-          "statement": "What is the right first step for solving $3y + 7 = 5y - 9$?",
+          "statement": "What is the best first step for solving $3y + 7 = 5y - 9$?",
           "options": [
             "Add $3y$ to both sides",
             "Subtract $3y$ on the left side only",
@@ -11273,7 +11273,7 @@
         },
         {
           "id": "g8-fm-v07",
-          "statement": "In a basketball game Bat scored $23$ points: $5$ three-pointers and the rest two-pointers. With $x$ two-pointers, which equation is right? Do not solve.",
+          "statement": "In a basketball game Bat scored $23$ points. He made $5$ three-pointers and the rest of his baskets were two-pointers. With $x$ two-pointers, which equation is right? Do not solve.",
           "options": [
             "$2x + 5 = 23$",
             "$3x + 10 = 23$",
@@ -11339,7 +11339,7 @@
         },
         {
           "id": "g8-fm-v08",
-          "statement": "What is the right first step for solving $5(n - 2) + 3 = 18$?",
+          "statement": "What is the best first step for solving $5(n - 2) + 3 = 18$?",
           "options": [
             "Open the bracket: $5(n - 2) = 5n - 2$",
             "Add the $2$ inside the bracket to both sides",
@@ -12241,7 +12241,7 @@
         },
         {
           "id": "g8-bk-v08",
-          "statement": "What is the right first step for solving $-2(x + 4) + 3x = 1$?",
+          "statement": "What is the best first step for solving $-2(x + 4) + 3x = 1$?",
           "options": [
             "Open the bracket: $-2(x + 4) = -2x + 4$",
             "Open the bracket: $-2(x + 4) = -2x + 8$",
@@ -12550,7 +12550,7 @@
         },
         {
           "id": "g8-bk-v12",
-          "statement": "A holiday camp at Terelj has a rectangular volleyball court. In the picture its length is $2x + 1$ m and its width $x$ m. The perimeter is $50$ m. Find $x$.",
+          "statement": "A holiday camp at Terelj has a rectangular playground. In the picture its length is $2x + 1$ m and its width $x$ m. The perimeter is $50$ m. Find $x$.",
           "options": [
             "$\\frac{49}{3}$",
             "$17$",
@@ -13137,7 +13137,7 @@
         },
         {
           "id": "g8-bs-v06",
-          "statement": "What is the right first step for solving $-2y + 8 = -5y - 7$?",
+          "statement": "What is the best first step for solving $-2y + 8 = -5y - 7$?",
           "options": [
             "Subtract $5y$ from both sides",
             "Add $5y$ to both sides",
@@ -14175,7 +14175,7 @@
         },
         {
           "id": "g8-we-v06",
-          "statement": "A bus is going from Ulaanbaatar to Erdenet. The graph shows how far from Ulaanbaatar it is, hour by hour. Erdenet is $380$ km away. After how many hours does the bus arrive?",
+          "statement": "A bus is going from Ulaanbaatar to Erdenet at a steady speed. The graph shows how far from Ulaanbaatar it is, hour by hour. Erdenet is $380$ km away. How many hours after the start of the graph does the bus arrive?",
           "options": [
             "$\\frac{19}{3}$",
             "$6$",
@@ -14569,7 +14569,7 @@
         },
         {
           "id": "g8-we-v11",
-          "statement": "Sarnai's phone battery drops by the same amount every hour. The graph shows the charge in percent. After how many hours will it be at $16\\%$?",
+          "statement": "Sarnai's phone battery drops by the same amount every hour. The graph shows the charge in percent. How many hours after the start of the graph will it be at $16\\%$?",
           "options": [
             "$-7$",
             "$-\\frac{29}{3}$",
@@ -14898,7 +14898,7 @@
         },
         {
           "id": "g8-fe-v03",
-          "statement": "Nomin solved $2 + 3(m + 3) = 3m + 11$ and answered $m = 4$. Is that answer right?",
+          "statement": "Nomin solved $2 + 3(m + 3) = 3m + 11$ and answered $m = 4$. Is $m = 4$ a solution of the equation?",
           "options": [
             "No, the left side comes out smaller",
             "You cannot tell without solving the equation first",
@@ -15741,7 +15741,7 @@
         },
         {
           "id": "g8-ms-v04",
-          "statement": "Two candles are lit together: one $20$ cm long, the other $16$ cm, and both burn $2$ cm an hour. The graph shows their lengths hour by hour. When are they the same length?",
+          "statement": "Two candles are lit together: one $20$ cm long, the other $16$ cm, and both burn $2$ cm an hour. The graph shows their lengths hour by hour. While both are burning, when are they the same length?",
           "options": [
             "At one particular hour",
             "Never",
@@ -16195,7 +16195,7 @@
         },
         {
           "id": "g8-ms-v09",
-          "statement": "Two buses set off for Darkhan at the same moment: the first from $30$ km outside Ulaanbaatar, the second from the city. Both travel $60$ km an hour. The graph shows their distances from Ulaanbaatar. When does the second bus catch the first?",
+          "statement": "Two buses set off for Erdenet at the same moment: the first from $30$ km outside Ulaanbaatar, the second from the city. Both travel $60$ km an hour. The graph shows their distances from Ulaanbaatar. When does the second bus catch the first?",
           "options": [
             "At one particular hour",
             "Never",
@@ -16370,7 +16370,7 @@
         },
         {
           "id": "g8-ms-v11",
-          "statement": "A rectangular carpet lies on a ger floor. In the picture its length is $x + 1$ m and its width $\\frac{x}{2}$ m. The perimeter is $20$ m. Find $x$.",
+          "statement": "A rectangular carpet lies on a meeting-room floor. In the picture its length is $x + 1$ m and its width $\\frac{x}{2}$ m. The perimeter is $20$ m. Find $x$.",
           "options": [
             "$\\frac{38}{3}$",
             "$7$",
