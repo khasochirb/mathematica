@@ -14,6 +14,19 @@ touching any of those; it is not summarised here.
 
 ---
 
+## 2026-12-23 01:50 — mode: ship (deploy)
+**Did:** Deployed the polish pass on the owner's "Deploy now".
+- Range: `37a2c2b..ac6a03e` → READY (`dpl_DDeQiAKH5PZQH1gUqTmzJGbJv1Yx`).
+- Rollback point: `dpl_2jtBwYhVHU1Za9Y2KdUhgC16NApR` (37a2c2b).
+
+**Verified on production:** home renders; `/practice/esh/progress` and `/practice/sat/progress` reach their reports; a new ЭШ figure is served; `/api/health/flags` shows 019, 020 and 022 applied; no runtime errors in the past hour, though the new build had only just gone live. Not checked signed in: lessons, PDF download, the first logged attempt.
+
+**Landed where:** main = production = branch @ `ac6a03e`, plus this entry.
+
+**Blocked on:** the owner: footer Mongolian approval; FLAG-011 (contact form).
+
+**Others should know:** supersedes "NOT deployed" in the entry below. 020's false "missing" is resolved.
+
 ## 2026-12-23 01:40 — mode: content, then ship fixes (owner asked for one polish pass over both)
 **Did:**
 - Bank: signs, coefficients and degrees typeset properly (3,920 variants) by a post-pass, `scripts/pb/tidy.py`. EN and MN regenerated.
