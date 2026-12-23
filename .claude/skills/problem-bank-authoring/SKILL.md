@@ -251,3 +251,13 @@ Check without writing: `python3 scripts/pb/kind_banks_tutor.py <course> <module>
   `None` (a worded idea) is allowed only on recall, explain, open and find-the-mistake: at most 4 a unit.
 - Three number sets per kind, chosen so that no wrong option equals the answer, results are friendly and
   the sets differ in more than size (signs, order, which quantity is unknown).
+- **No wrong option may be the right answer in another order** ("26, 25, 24" for "24, 25, 26"), and no wrong
+  worded option may open with the same word as the right one ("None. …" twice): the site marks what the
+  student types, and it accepts both.
+- **An instruction never says «сонго» or "choose",** and a statement never says "which equation /
+  expression / inequality": nothing is shown to choose from. Say what to write.
+- **Squared paper** for lengths, plans and shapes to be read by counting: `plane(..., bare=True)` draws the
+  squares without axes. Use axes only when coordinates or a graph are the point.
+- **Labels in a drawing** are pushed away from the middle of the whole figure. With two shapes side by
+  side, put the small one where its label falls outside it, and look at the drawing.
+- **Tables:** at most six short columns; a wider one is printed smaller to fit the column.
