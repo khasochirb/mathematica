@@ -59,3 +59,23 @@ describe("similarVariant", () => {
     }
   });
 });
+
+// Banks written by kind (scripts/pb/bank_kit.py): a page should show every
+// kind of problem before it shows any of them a second time.
+describe("banks written by kind", () => {
+  const units = banks.flatMap((b) => b.units.filter((u) => unitForms(b, u.id).some((f) => f.variants.some((v) => v.kind))).map((u) => [`${b.slug}/${u.id}`, b, u.id] as const));
+  const kindOf = (p: { form: (typeof banks)[0]["forms"][0]; vi: number }) => `${p.form.id}:${p.form.variants[p.vi].kind}`;
+  it("covers the six Grade 8 units", () => expect(units.length).toBeGreaterThanOrEqual(6));
+  it.each(units)("%s: one sheet never repeats a kind while another is unused", (_id, b, unit) => {
+    const total = new Set(unitForms(b, unit).flatMap((f) => f.variants.map((v) => `${f.id}:${v.kind}`))).size;
+    for (const count of [10, 20, 30, 40]) {
+      for (const seed of [1, 2, 3]) {
+        const [sheet] = pickSheets(b, [unit], count, 1, seed)!;
+        expect(new Set(sheet.map(kindOf)).size, `${count} problems, seed ${seed}`).toBe(Math.min(count, total));
+      }
+    }
+  });
+  it.each(units)("%s: «another like it» stays with the same kind", (_id, b, unit) => {
+    for (const f of unitForms(b, unit)) f.variants.forEach((v, i) => expect(f.variants[similarVariant(f, i, () => 0.5)].kind).toBe(v.kind));
+  });
+});

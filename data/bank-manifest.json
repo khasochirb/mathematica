@@ -5278,95 +5278,140 @@
     "blurb": "Unit-by-unit practice for the whole Grade 8 year — the real number system, exponents and scientific notation, roots, linear equations and functions, systems, and bivariate data.",
     "courseLadder": true,
     "unitCount": 7,
-    "problemCount": 1266,
+    "problemCount": 1063,
     "forms": [
       {
-        "id": "g8-classify",
+        "id": "g8-rn-A",
         "unit": "the-real-number-system",
         "level": 1
       },
       {
-        "id": "g8-fraction-decimal",
+        "id": "g8-rn-B",
         "unit": "the-real-number-system",
         "level": 1
       },
       {
-        "id": "g8-terminating",
+        "id": "g8-rn-C",
         "unit": "the-real-number-system",
         "level": 2
       },
       {
-        "id": "g8-compare-reals",
+        "id": "g8-rn-D",
         "unit": "the-real-number-system",
         "level": 2
       },
       {
-        "id": "g8-order-reals",
+        "id": "g8-rn-E",
         "unit": "the-real-number-system",
         "level": 2
       },
       {
-        "id": "g8-closure",
+        "id": "g8-rn-F",
+        "unit": "the-real-number-system",
+        "level": 2
+      },
+      {
+        "id": "g8-rn-G",
+        "unit": "the-real-number-system",
+        "level": 2
+      },
+      {
+        "id": "g8-rn-H",
         "unit": "the-real-number-system",
         "level": 3
       },
       {
-        "id": "g8-product-rule",
+        "id": "g8-rn-Challenge",
+        "unit": "the-real-number-system",
+        "level": 3
+      },
+      {
+        "id": "g8-ex-A",
         "unit": "exponents-and-scientific-notation",
         "level": 1
       },
       {
-        "id": "g8-quotient-rule",
+        "id": "g8-ex-B",
+        "unit": "exponents-and-scientific-notation",
+        "level": 2
+      },
+      {
+        "id": "g8-ex-C",
+        "unit": "exponents-and-scientific-notation",
+        "level": 2
+      },
+      {
+        "id": "g8-ex-D",
         "unit": "exponents-and-scientific-notation",
         "level": 1
       },
       {
-        "id": "g8-power-power",
+        "id": "g8-ex-E",
+        "unit": "exponents-and-scientific-notation",
+        "level": 1
+      },
+      {
+        "id": "g8-ex-F",
         "unit": "exponents-and-scientific-notation",
         "level": 2
       },
       {
-        "id": "g8-zero-negative",
+        "id": "g8-ex-G",
         "unit": "exponents-and-scientific-notation",
         "level": 2
       },
       {
-        "id": "g8-scientific",
-        "unit": "exponents-and-scientific-notation",
-        "level": 2
-      },
-      {
-        "id": "g8-sci-ops",
+        "id": "g8-ex-H",
         "unit": "exponents-and-scientific-notation",
         "level": 3
       },
       {
-        "id": "g8-square-roots",
+        "id": "g8-ex-Challenge",
+        "unit": "exponents-and-scientific-notation",
+        "level": 3
+      },
+      {
+        "id": "g8-rt-A",
         "unit": "roots",
         "level": 1
       },
       {
-        "id": "g8-cube-roots",
+        "id": "g8-rt-B",
         "unit": "roots",
         "level": 1
       },
       {
-        "id": "g8-estimate-root",
+        "id": "g8-rt-C",
+        "unit": "roots",
+        "level": 1
+      },
+      {
+        "id": "g8-rt-D",
         "unit": "roots",
         "level": 2
       },
       {
-        "id": "g8-solve-square",
+        "id": "g8-rt-E",
         "unit": "roots",
         "level": 2
       },
       {
-        "id": "g8-root-formula",
+        "id": "g8-rt-F",
         "unit": "roots",
         "level": 2
       },
       {
-        "id": "g8-simplify-radical",
+        "id": "g8-rt-G",
+        "unit": "roots",
+        "level": 2
+      },
+      {
+        "id": "g8-rt-H",
+        "unit": "roots",
+        "level": 3
+      },
+      {
+        "id": "g8-rt-Challenge",
         "unit": "roots",
         "level": 3
       },
@@ -5461,62 +5506,92 @@
         "level": 3
       },
       {
-        "id": "g8-substitution",
+        "id": "g8-sy-A",
         "unit": "systems-of-linear-equations",
         "level": 1
       },
       {
-        "id": "g8-elimination",
+        "id": "g8-sy-B",
+        "unit": "systems-of-linear-equations",
+        "level": 1
+      },
+      {
+        "id": "g8-sy-C",
         "unit": "systems-of-linear-equations",
         "level": 2
       },
       {
-        "id": "g8-graphing",
+        "id": "g8-sy-D",
         "unit": "systems-of-linear-equations",
         "level": 2
       },
       {
-        "id": "g8-system-count",
+        "id": "g8-sy-E",
         "unit": "systems-of-linear-equations",
         "level": 2
       },
       {
-        "id": "g8-system-word",
+        "id": "g8-sy-F",
+        "unit": "systems-of-linear-equations",
+        "level": 2
+      },
+      {
+        "id": "g8-sy-G",
+        "unit": "systems-of-linear-equations",
+        "level": 2
+      },
+      {
+        "id": "g8-sy-H",
         "unit": "systems-of-linear-equations",
         "level": 3
       },
       {
-        "id": "g8-check-solution",
+        "id": "g8-sy-Challenge",
         "unit": "systems-of-linear-equations",
-        "level": 1
+        "level": 3
       },
       {
-        "id": "g8-correlation",
+        "id": "g8-sc-A",
         "unit": "scatter-plots-and-bivariate-data",
         "level": 1
       },
       {
-        "id": "g8-outlier",
+        "id": "g8-sc-B",
         "unit": "scatter-plots-and-bivariate-data",
         "level": 1
       },
       {
-        "id": "g8-trend-slope",
+        "id": "g8-sc-C",
         "unit": "scatter-plots-and-bivariate-data",
         "level": 2
       },
       {
-        "id": "g8-trend-predict",
+        "id": "g8-sc-D",
         "unit": "scatter-plots-and-bivariate-data",
         "level": 2
       },
       {
-        "id": "g8-two-way",
+        "id": "g8-sc-E",
         "unit": "scatter-plots-and-bivariate-data",
         "level": 2
       },
       {
-        "id": "g8-relative-frequency",
+        "id": "g8-sc-F",
+        "unit": "scatter-plots-and-bivariate-data",
+        "level": 2
+      },
+      {
+        "id": "g8-sc-G",
+        "unit": "scatter-plots-and-bivariate-data",
+        "level": 2
+      },
+      {
+        "id": "g8-sc-H",
+        "unit": "scatter-plots-and-bivariate-data",
+        "level": 3
+      },
+      {
+        "id": "g8-sc-Challenge",
         "unit": "scatter-plots-and-bivariate-data",
         "level": 3
       }

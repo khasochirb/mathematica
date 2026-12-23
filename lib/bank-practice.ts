@@ -22,7 +22,6 @@ const TEST_ONLY_FORMS = new Set([
   "g3-fact-family", "g3-sorting", "g3-receipt",
   "g4-data-question",
   "g5-distributive-split",
-  "g8-closure",
   "finding-a-counterexample",
   "triangle-inequality",
   "im1-prove-parallelogram",

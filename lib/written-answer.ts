@@ -576,6 +576,10 @@ function compareTo(input: string, option: string): Same {
  */
 export function checkWritten(input: string, v: { options: string[]; correctIndex: number }): WrittenVerdict {
   const correct = v.options[v.correctIndex] ?? "";
+  // "Put <, > or = between them": the answer is the sign alone.
+  const sign = (s: string) => ({ "<": "<", ">": ">", "=": "=" } as Record<string, string>)[s.trim()];
+  const want = sign(plainMath(correct));
+  if (want) return sign(input) === want ? CORRECT : sign(input) ? INCORRECT : COMPARE;
   const same = compareTo(input, correct);
   if (same === "shape") return CORRECT;
   if (same === "value" || same === "near") return { kind: "compare", sameValue: true };

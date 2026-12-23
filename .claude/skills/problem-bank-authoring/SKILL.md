@@ -203,15 +203,22 @@ that writes both languages from the same numbers (§9.2) and is listed in
 | Position in part / ramp | the order of the form's `variants` array IS the ramp (easiest first) |
 | `type` (§4, §11) | variant `type` |
 | `difficulty_seed` | variant `difficulty` 1–5 |
+| Kind (the idea of a problem, whatever its numbers) | variant `kind`: the site's «another like it» stays inside a kind, and a sheet shows every kind once before repeating one (`kindSlots()` in `lib/worksheet.ts`) |
 | `misconceptions` | variant `misconceptions`: aligned with options, null at the answer, shared kebab-case tags (`sign-not-flipped`, `distribute-first-term-only`…) |
 | `prerequisites`, `skill_id`s | variant `prerequisites: string[]`, `skills: string[]` (primary first) |
 | `answer_format` | numeric when every option parses as a number (typed box), else choice; `self` for explain/open: `modelAnswer` shown after the student writes theirs, then they mark it |
 | `solution_steps` | variant `steps: [{do, why}]`, `hints`, `whyWrong` (Tutor.tsx) |
 | `figure` | variant `figure` (FigureSpec) or `geoFigure` |
 | `exam_tags` | variant `examTags: string[]` |
-| Verification (§9) | every variant has `check[]` (sympy), run by `scripts/verify-problembank.py` |
+| Verification (§9) | every variant has `check[]` (sympy), run by `scripts/verify-problembank.py`. A worded question with nothing to compute ("does this prove a cause?") carries `concept: true` instead; the gate allows it only on recall/explain/open/find-the-mistake and prints how many there are |
 
 Every Mongolian string is gated by `mn_bank.py check` and must pass the voice rules
 (`scripts/i18n/mn_voice.py` spirit: no CAPS, no em-dashes, no English idioms, «гигабайт» not «ГБ»,
 variables in maths). The runner (`components/bank/BankRunner.tsx`) offers the bank part by part,
 in order, with hints, diagnosis, a second try and step-by-step solutions.
+
+**New units: write by kind.** `scripts/pb/bank_kit.py` holds the tools and `scripts/pb/g8/*.py` are
+six finished examples. Each kind is one function of its numbers with three number sets, both
+languages side by side; the kit computes the answer checks, compares the two languages, needs three
+different named wrong options and reports every fault in the unit at once. Mongolian endings after a
+number come from `W(n, case)`, never by hand. Aim for about 50 kinds in 8 parts plus Challenge.

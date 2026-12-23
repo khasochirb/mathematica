@@ -61,6 +61,8 @@ describe("a right answer, however it is typed", () => {
     ["2x4", "$2 \\times 4$"],
     ["2^2*3", "$2^{2} \\times 3$"],
     ["(b)/(2a)", "$\\dfrac{b}{2a}$"],
+    [" > ", "$>$"],
+    ["=", "$=$"],
   ])("%s for %s", (typed, right) => expect(k(typed, right)).toBe("correct"));
 });
 
@@ -74,6 +76,7 @@ describe("a wrong answer", () => {
     ["-2", "$x = -2$ or $x = -1$"],
     ["(1,-3)", "$(-3,\\ 1)$"],
     ["7π", "$6\\pi$"],
+    ["<", "$>$"],
     ["1", "Step 2"],
     ["no", "Yes — every $y \\div x$ is the same"],
     ["y = 2x + 5", "$y = 2x - 5$"],

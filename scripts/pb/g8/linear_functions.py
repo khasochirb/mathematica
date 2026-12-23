@@ -140,7 +140,7 @@ def _(m, b, x):
     u, v = m * x + b, m * (x + 2) + b
     return P(f"$f(x) = {lin(m, b)}$ бол $f({x+2}) - f({x})$-ийг олоорой.", f"If $f(x) = {lin(m, b)}$, find $f({x+2}) - f({x})$.",
              f"${v-u}$", [(f"${2*m+b}$", "forgot-b", ("Энэ нь $f(2)$. Хоёр утгын ялгавар $f(2)$ биш.", "That is $f(2)$. The difference of two values is not $f(2)$.")), (f"${-(v-u)}$", "slope-sign"), (f"${m}$", "one-step-off", ("$x$ нэгээр биш, хоёроор өссөн.", "$x$ went up by two, not one.")), (f"${u+v}$", "added-instead", ("Хасахын оронд нэмжээ.", "Added instead of subtracting."))],
-             (f"$f({x+2}) = {v}$, $f({x}) = {u}$, ялгавар нь ${v} - {u} = {v-u}$. $x$ хоёроор өсөхөд утга ${m} \\cdot 2$-оор өснө.", f"$f({x+2}) = {v}$ and $f({x}) = {u}$, so the difference is ${v} - {u} = {v-u}$. When $x$ goes up by two the value goes up by ${m} \\cdot 2$."),
+             (f"$f({x+2}) = {v}$, $f({x}) = {u}$, ялгавар нь ${v} - {u} = {v-u}$. $x$ хоёроор өсөхөд утга ${m} \\cdot 2$ нэгжээр өснө.", f"$f({x+2}) = {v}$ and $f({x}) = {u}$, so the difference is ${v} - {u} = {v-u}$. When $x$ goes up by two the value goes up by ${m} \\cdot 2$."),
              ("Хоёр утгыг тус тусад нь олоорой.", "Find each value on its own."), [f"Eq(({m}*{x+2} + ({b})) - ({m}*{x} + ({b})), {v-u})"])
 
 
@@ -305,7 +305,7 @@ def _(b):
 def _(m, b):
     return P(f"Налалт нь ${m}$, $y$ тэнхлэгийг ${pt(0, b)}$ цэгт огтлох шулууны тэгшитгэлийг бичээрэй.", f"Write the equation of the line with slope ${m}$ that crosses the $y$-axis at ${pt(0, b)}$.",
              f"$y = {lin(m, b)}$", [(f"$y = {lin(b, m)}$", "swap-m-b"), (f"$y = {lin(m, -b)}$", "sign-of-b"), (f"$y = {lin(m, 0)}$", "forgot-b"), (f"$y = {lin(-m, b)}$", "sign-of-m")],
-             (f"$m = {m}$, $b = {b}$-г $y = mx + b$-д орлуулна: $y = {lin(m, b)}$.", f"Put $m = {m}$ and $b = {b}$ into $y = mx + b$: $y = {lin(m, b)}$."),
+             (f"$m = {m}$, $b = {b}$ утгуудыг $y = mx + b$ хэлбэрт орлуулна: $y = {lin(m, b)}$.", f"Put $m = {m}$ and $b = {b}$ into $y = mx + b$: $y = {lin(m, b)}$."),
              (f"${pt(0, b)}$ цэг $b$-г шууд өгч байна.", f"The point ${pt(0, b)}$ gives $b$ directly."), [f"Eq({m}*0 + ({b}), {b})"])
 
 
@@ -607,7 +607,7 @@ def _(m, p):
 def _(a, k, c):
     m, b = Q(-a, k), Q(c, k)
     return P(f"Тэмүүлэн ${a}x + {k}y = {c}$ тэгшитгэлээс $y = {lin(m, c)}$ гэж гаргав. Алдааг олж засаарай.", f"From ${a}x + {k}y = {c}$ Temuulen got $y = {lin(m, c)}$. Find and fix the mistake.",
-             (f"${c}$-г хуваагаагүй, $y = {lin(m, b)}$", f"${c}$ was not divided, $y = {lin(m, b)}$"), [((f"$x$-ийн тэмдэг буруу, $y = {lin(-m, c)}$", f"the sign of $x$ is wrong, $y = {lin(-m, c)}$"), "sign-of-m"), ((f"Хуваах хэрэггүй, $y = {lin(-a, c)}$", f"nothing should be divided, $y = {lin(-a, c)}$"), "slope-is-rise", ("$y$-ийн коэффициент $1$ биш.", "The coefficient of $y$ is not $1$.")), ((f"${c}$-ийн тэмдэг буруу, $y = {lin(m, -c)}$", f"the sign of ${c}$ is wrong, $y = {lin(m, -c)}$"), "sign-of-b")],
+             (f"{W(c,'acc')} хуваагаагүй, $y = {lin(m, b)}$", f"${c}$ was not divided, $y = {lin(m, b)}$"), [((f"$x$-ийн тэмдэг буруу, $y = {lin(-m, c)}$", f"the sign of $x$ is wrong, $y = {lin(-m, c)}$"), "sign-of-m"), ((f"Хуваах хэрэггүй, $y = {lin(-a, c)}$", f"nothing should be divided, $y = {lin(-a, c)}$"), "slope-is-rise", ("$y$-ийн коэффициент $1$ биш.", "The coefficient of $y$ is not $1$.")), ((f"{W(c,'gen')} тэмдэг буруу, $y = {lin(m, -c)}$", f"the sign of ${c}$ is wrong, $y = {lin(m, -c)}$"), "sign-of-b")],
              (f"${k}y = {lin(-a, c)}$. Гишүүн бүрийг {W(k,'dat')} хуваана: $y = {lin(m, b)}$.", f"${k}y = {lin(-a, c)}$. Divide every term by ${k}$: $y = {lin(m, b)}$."), (f"Бүх гишүүн {W(k,'dat')} хуваагдсан уу?", f"Was every term divided by ${k}$?"), [f"Eq({a}*1 + {k}*(Rational({m.p},{m.q}) + Rational({b.p},{b.q})), {c})"])
 
 
@@ -634,7 +634,7 @@ def _(xs, ys):
     d = ys[1] - ys[0]
     return P(f"Хүснэгтийн функцийг тэгшитгэлээр бичээрэй.{tab(xs, ys)}", f"Write the function in the table as an equation.{tab(xs, ys)}",
              f"$y = {lin(m, b)}$", [(f"$y = {lin(d, ys[0])}$", "slope-is-rise"), (f"$y = {lin(m, ys[0])}$", "forgot-b", ("Хүснэгтийн эхний утга $x = 0$ үеийнх биш.", "The first value in the table is not the one for $x = 0$.")), (f"$y = {lin(-m, b)}$", "sign-of-m"), (f"$y = {lin(m, -b)}$", "sign-of-b"), (f"$y = {lin(d, b)}$", "slope-is-rise")],
-             (f"$m = {F(d, xs[1]-xs[0])} = {rat(m)}$. $x = {xs[1]}$, $y = {ys[1]}$-г орлуулбал $b = {rat(b)}$.", f"$m = {F(d, xs[1]-xs[0])} = {rat(m)}$. Substituting $x = {xs[1]}$, $y = {ys[1]}$ gives $b = {rat(b)}$."), ("$x$ хэдээр өсөж байна вэ?", "How much does $x$ go up by?"), [f"Eq(Rational({m.p},{m.q})*({x}) + Rational({b.p},{b.q}), {y})" for x, y in zip(xs, ys)])
+             (f"$m = {F(d, xs[1]-xs[0])} = {rat(m)}$. $x = {xs[1]}$, $y = {ys[1]}$ утгыг орлуулбал $b = {rat(b)}$.", f"$m = {F(d, xs[1]-xs[0])} = {rat(m)}$. Substituting $x = {xs[1]}$, $y = {ys[1]}$ gives $b = {rat(b)}$."), ("$x$ хэдээр өсөж байна вэ?", "How much does $x$ go up by?"), [f"Eq(Rational({m.p},{m.q})*({x}) + Rational({b.p},{b.q}), {y})" for x, y in zip(xs, ys)])
 
 
 @H.kind("multi-step", 2, [(3, 4, (2, 1)), (-2, 7, (3, -1)), (5, -6, (1, 8))])

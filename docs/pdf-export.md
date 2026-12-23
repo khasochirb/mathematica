@@ -76,7 +76,8 @@ section, on full tests). No watermark, on purpose: a tint behind maths
 fights the figures and photocopies badly.
 
 A worksheet on one unit written to the problem-bank manual prints under that
-unit's part headings; every other one runs straight through, easier first.
+unit's part headings; every other one runs straight through, easier first. Where problems carry a `kind`, a sheet
+shows every kind once before any comes back with new numbers.
 Each answer in the key carries the problem's number on the site (`site #12`)
 so its step-by-step solution can be found. There is no "all" option: a unit
 holds up to 432 problems, too large and slow for the server's limits. A SAT test prints Module 1 and the harder

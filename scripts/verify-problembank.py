@@ -27,7 +27,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FILES = sorted(glob.glob(os.path.join(ROOT, "data", "problembank", "*.json")))
 
 failures = []
-topics = forms = variants = checks_run = 0
+topics = forms = variants = checks_run = concepts = 0
 seen_ids = set()
 
 # --- Render safety (mirrors components/esh/MathText.tsx) -------------------
@@ -158,6 +158,14 @@ for path in FILES:
                         if (i == ci) != (w is None):
                             failures.append(f"{vid}: whyWrong[{i}] must be null only at correctIndex")
             chks = v.get("check")
+            # A question about an idea ("does this prove a cause?") has nothing
+            # to compute. It must say so, only a kind that asks for words may,
+            # and the total is printed, so the flag cannot hide sums.
+            if v.get("concept") is True:
+                concepts += 1
+                if chks or v.get("type") not in ("recall", "explain", "open", "find-the-mistake"):
+                    failures.append(f"{vid}: concept is only for a worded question with no check[]")
+                continue
             if not isinstance(chks, list) or len(chks) == 0:
                 failures.append(f"{vid}: empty check[] — every answer must be sympy-verified")
                 continue
@@ -197,7 +205,8 @@ for path in FILES:
             failures.append(f"{slug}/{uid}: unit has only {unit_variant_count[uid]} problems (< 24)")
 
 print(f"verify:bank — subjects: {topics}, forms: {forms}, variants: {variants}, "
-      f"sympy checks run: {checks_run}, render-safety strings: {render_strings}")
+      f"sympy checks run: {checks_run}, "
+      f"worded questions with nothing to compute: {concepts}, render-safety strings: {render_strings}")
 if failures:
     for f in failures:
         print(f"  ✗ {f}")

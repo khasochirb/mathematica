@@ -40,6 +40,7 @@ WHY = {}  # tag -> (mn, en); each unit module adds its own
 
 
 def P(mn, en, ans, wrong, why, hint, check, fig=None):
+    wrong = [(re.sub(r"(\d)\.0(?=[ $])", r"\1", w[0]) if isinstance(w[0], str) else w[0], *w[1:]) for w in wrong]  # 7.0 -> 7
     return dict(st=(mn, en), ans=ans, wrong=wrong, why=why, hint=hint, check=check, fig=fig)
 
 
@@ -137,7 +138,8 @@ def _digits(s):
 def _once(t):
     """'= \\frac{4}{3} = \\frac{4}{3}' says the same thing twice."""
     def one(m):
-        parts = m.group(0).strip("$").split(" = ")
+        body = re.sub(r"((?:[+=-]|\\cdot|\\div) )\((\d+(?:\.\d+)?)\)(?!\^)", r"\1\2", m.group(0).strip("$"))  # 3 + (2)
+        parts = body.split(" = ")
         return "$" + " = ".join(x for i, x in enumerate(parts) if i == 0 or x != parts[i - 1]) + "$"
     return MATH.sub(one, t)
 
@@ -155,10 +157,13 @@ def _realise(vid, i, kind, type, difficulty, p, skill):
     opts = opts[:3]
     pos = i % 4
     opts.insert(pos, (ans, None, None))
-    for s in p["check"]:
+    # None says "a question about an idea, nothing to compute"; it is marked in
+    # the bank and counted by the gate. An empty list is a forgotten check.
+    concept = p["check"] is None
+    for s in p["check"] or []:
         ok = sp.sympify(s)
         assert ok is True or ok == sp.true, (vid, s, ok)
-    assert p["check"], vid
+    assert concept or p["check"], (vid, "no check")
     out = []
     for k in (0, 1):
         r = {"id": vid, "statement": p["st"][k], "options": [o[0][k] for o in opts], "correctIndex": pos,
@@ -167,7 +172,7 @@ def _realise(vid, i, kind, type, difficulty, p, skill):
         if fig:
             r["figure"] = fig[k] if isinstance(fig, tuple) else fig
         if k == 1:
-            r.update(check=p["check"], misconceptions=[o[1] for o in opts], type=type, kind=kind, difficulty=difficulty,
+            r.update(check=p["check"] or [], **({"concept": True} if concept else {}), misconceptions=[o[1] for o in opts], type=type, kind=kind, difficulty=difficulty,
                      skills=[skill], printOpen=True)
         tidy_variant(r, vid)
         assert len(set(r["options"])) == 4, (vid, r["options"])
