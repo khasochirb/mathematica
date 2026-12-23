@@ -146,7 +146,7 @@ export function parseStudentAnswer(raw: string): number | null {
   const relaxed = trimmed
     .replace(/^[a-zA-Z]\s*=\s*/, "") // x = 5
     .replace(UNIT_SUFFIX, "") // 5cm, 12 degrees
-    .replace(/\s+[a-zA-Z°²³]+\.?$/, "") // any other spaced-off word
+    .replace(/\s+(?!pi\b)[a-zA-Z°²³]+\.?$/i, "") // any other spaced-off word ("18 pi" is not 18)
     .trim();
   if (relaxed === trimmed) return null; // nothing was relaxed; don't re-parse
   return parseNumericAnswer(relaxed);

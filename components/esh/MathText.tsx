@@ -14,7 +14,46 @@ interface MathTextProps {
 // Strings without `\$` are untouched, so existing math content is unaffected.
 const DOLLAR_SENTINEL = "";
 
+// A block of `| a | b |` lines with a `| --- | --- |` rule under the first.
+const TABLE = /((?:^|\n)[ \t]*\|[^\n]*\n[ \t]*\|[ \t]*:?-{3,}[^\n]*(?:\n[ \t]*\|[^\n]*)*)/;
+
+/** Cells of one row. A bar inside `$…$` is maths, not a border. */
+const cells = (row: string) =>
+  row
+    .trim()
+    .replace(/^\||\|$/g, "")
+    .replace(/\$[^$]*\$/g, (m) => m.replace(/\|/g, "\uE001"))
+    .split("|")
+    .map((c) => c.replace(/\uE001/g, "|").trim());
+
+/** Spans, not <table>: statements are often printed inside a <p>. */
+function TextTable({ source }: { source: string }) {
+  const [head, , ...body] = source.trim().split("\n");
+  return (
+    <span role="table" className="text-table">
+      {[head, ...body].map((row, r) => (
+        <span role="row" key={r}>
+          {cells(row).map((c, i) => (
+            <span role={r === 0 ? "columnheader" : "cell"} key={i}>
+              <MathText text={c} />
+            </span>
+          ))}
+        </span>
+      ))}
+    </span>
+  );
+}
+
 export default function MathText({ text, className = "" }: MathTextProps) {
+  if (TABLE.test(text)) {
+    return (
+      <span className={className}>
+        {text.split(TABLE).map((part, i) =>
+          i % 2 ? <TextTable key={i} source={part} /> : part.trim() ? <MathText key={i} text={part.trim()} /> : null,
+        )}
+      </span>
+    );
+  }
   const escaped = text.replace(/\\\$/g, DOLLAR_SENTINEL);
 
   // Split on display math ($$...$$), inline math ($...$), and bold (**...**).

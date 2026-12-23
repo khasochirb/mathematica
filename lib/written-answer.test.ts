@@ -1,0 +1,125 @@
+import { describe, expect, it } from "vitest";
+import { getBankMirrorMn, getBankTopics, getIbBankTopic, getSatBankTopic } from "./bank-data";
+import { checkWritten, plainMath } from "./written-answer";
+import { practiceTopic } from "./bank-practice";
+
+const k = (typed: string, right: string, wrong: string[] = []) => {
+  const r = checkWritten(typed, { options: [right, ...wrong], correctIndex: 0 });
+  return r.kind === "compare" && r.sameValue ? "same value" : r.kind;
+};
+
+describe("a right answer, however it is typed", () => {
+  it.each([
+    ["(x+2)(x+1)", "$(x + 1)(x + 2)$"],
+    ["x^2-9x+20", "$x^2 - 9x + 20$"],
+    ["20 + x² − 9x", "$x^2 - 9x + 20$"],
+    ["2√2", "$2\\sqrt{2}$"],
+    ["2sqrt(2)", "$2\\sqrt{2}$"],
+    ["6π", "$6\\pi$"],
+    ["6pi", "$6\\pi$"],
+    ["12π cm²", "$12\\pi$"],
+    ["35", "$35^\\circ$"],
+    ["35°", "$35^\\circ$"],
+    ["pi/6", "$\\dfrac{\\pi}{6}$"],
+    ["x=-2 or x=-1", "$x = -2$ or $x = -1$"],
+    ["-1, -2", "$x = -2$ or $x = -1$"],
+    ["-1,-2", "$x = -2$ or $x = -1$"],
+    ["-1 ба -2", "$x = -2$ эсвэл $x = -1$"],
+    ["±4", "$x = \\pm 4$"],
+    ["4 or -4", "$x = \\pm 4$"],
+    ["x>3", "$x > 3$"],
+    ["3 < x", "$x > 3$"],
+    ["-5<x<-3", "$-5 < x < -3$"],
+    ["0<=x<=2", "$0 \\le x \\le 2$"],
+    ["(-3,1)", "$(-3,\\ 1)$"],
+    ["-3, 1", "$(-3,\\ 1)$"],
+    ["(-3; 1)", "$(-3,\\ 1)$"],
+    ["(1/2; √3/2)", "$(\\frac{1}{2}; \\frac{\\sqrt{3}}{2})$"],
+    ["[-8, -5)", "$[-8,\\ -5)$"],
+    ["y=2x-5", "$y = 2x - 5$"],
+    ["2x - 5", "$y = 2x - 5$"],
+    ["(x-2)^2+(y-3)^2=9", "$(x - 2)^2 + (y - 3)^2 = 9$"],
+    ["-6-i", "$-6 - i$"],
+    ["2^5", "$2^{5}$"],
+    ["x^3 + c", "$x^3 + C$"],
+    ["3x(2x+3)", "$3x(2x + 3)$"],
+    ["x=60+180k", "$x = 60^\\circ + k \\cdot 180^\\circ$"],
+    ["2", "Step 2"],
+    ["2", "2-р алхам"],
+    ["yes", "Yes — every $y \\div x$ is the same"],
+    ["Тийм", "Тийм, учир нь"],
+    ["no solution", "No solution"],
+    ["a circle", "circle"],
+    ["infinitely many", "infinitely many — every $x$ works"],
+    ["x+2, x≠2", "$x + 2$, with $x \\neq 2$"],
+    ["3", "$x = 3$ only"],
+    ["log_2(8)=3", "$\\log_{2} 8 = 3$"],
+    ["2:3", "$2 : 3$"],
+    ["2 1/3", "$2\\frac{1}{3}$"],
+    ["y=4|x+3|-5", "$y = 4|x + 3| - 5$"],
+    ["10-15", "$10$ to $15$"],
+    ["2x4", "$2 \\times 4$"],
+    ["2^2*3", "$2^{2} \\times 3$"],
+    ["(b)/(2a)", "$\\dfrac{b}{2a}$"],
+  ])("%s for %s", (typed, right) => expect(k(typed, right)).toBe("correct"));
+});
+
+describe("a wrong answer", () => {
+  it.each([
+    ["(x-2)(x-1)", "$(x + 1)(x + 2)$"],
+    ["2√3", "$2\\sqrt{2}$"],
+    ["x<3", "$x > 3$"],
+    ["x≥3", "$x > 3$"],
+    ["2 or 1", "$x = -2$ or $x = -1$"],
+    ["-2", "$x = -2$ or $x = -1$"],
+    ["(1,-3)", "$(-3,\\ 1)$"],
+    ["7π", "$6\\pi$"],
+    ["1", "Step 2"],
+    ["no", "Yes — every $y \\div x$ is the same"],
+    ["y = 2x + 5", "$y = 2x - 5$"],
+    ["(-8, -5)", "$[-8,\\ -5)$"],
+  ])("%s for %s", (typed, right) => expect(k(typed, right)).toBe("incorrect"));
+  it("is recognised in words when it is a known mistake", () => {
+    expect(k("composite", "Prime", ["Composite", "Neither"])).toBe("incorrect");
+  });
+});
+
+describe("the same value in another form is handed to the student", () => {
+  it.each([
+    ["√8", "$2\\sqrt{2}$"],
+    ["x^2+3x+2", "$(x + 1)(x + 2)$"],
+    ["32", "$2^{5}$"],
+    ["7/3", "$2\\frac{1}{3}$"],
+    ["18.85", "$6\\pi$"],
+  ])("%s for %s", (typed, right) => expect(k(typed, right)).toBe("same value"));
+  it("and so is anything it cannot read", () => {
+    expect(k("the slope is the same", "The lines are parallel")).toBe("compare");
+    expect(k("x + 2", "$x + 2$, with $x \\neq 2$")).toBe("compare"); // the restriction was asked for
+    expect(k("abc def", "$2\\sqrt{2}$")).toBe("compare");
+  });
+});
+
+// The whole corpus, both languages: an answer typed as authored is right, and
+// no authored wrong option is ever accepted.
+describe("every practice problem", () => {
+  const topics = [...getBankTopics(), getSatBankTopic(), getIbBankTopic("sl"), getIbBankTopic("hl")];
+  const all = topics.flatMap((t) => {
+    const mn = getBankMirrorMn(t.slug);
+    return [{ name: `${t.slug} en`, t }, ...(mn ? [{ name: `${t.slug} mn`, t: mn }] : [])];
+  });
+  // 38,000 problems in all, on cores the rest of the suite is using too.
+  it.each(all)("$name: accepts its own answer and none of its distractors", { timeout: 60000 }, ({ t: topic }) => {
+    const t = practiceTopic(topic);
+    const bad: string[] = [];
+      for (const f of t.forms)
+        for (const v of f.variants) {
+          if (v.answerFormat === "self") continue;
+          const right = v.options[v.correctIndex];
+          if (checkWritten(plainMath(right), v).kind !== "correct" && !/pmatrix|\\;/.test(right) && right.length < 50) bad.push(`${v.id} own: ${right} => ${plainMath(right)}`);
+          v.options.forEach((o, i) => {
+            if (i !== v.correctIndex && checkWritten(plainMath(o), v).kind === "correct") bad.push(`${v.id} accepts ${o} for ${right}`);
+          });
+        }
+    expect(bad.length, bad.filter((_, i) => i % Math.ceil(bad.length / 40) === 0).join("\n")).toBe(0);
+  });
+});

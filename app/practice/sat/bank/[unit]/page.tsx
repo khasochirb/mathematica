@@ -3,6 +3,7 @@ import BankBrowser from "@/components/bank/BankBrowser";
 import BankGate from "@/components/bank/BankGate";
 import { SAT_BANK_CHROME } from "@/components/bank/bank-chrome";
 import { getSatBankTopic } from "@/lib/bank-data";
+import { practiceTopic } from "@/lib/bank-practice";
 import { getBankUnit } from "@/lib/problem-bank";
 
 export function generateStaticParams() {
@@ -17,7 +18,7 @@ export function generateMetadata({ params }: { params: { unit: string } }) {
 // One SAT domain's browsable problem collection; the quiz-style runner lives
 // at ./practice.
 export default function SatBankUnitPage({ params }: { params: { unit: string } }) {
-  const topic = getSatBankTopic();
+  const topic = practiceTopic(getSatBankTopic());
   const unit = getBankUnit(topic, params.unit);
   if (!unit) notFound();
   return (

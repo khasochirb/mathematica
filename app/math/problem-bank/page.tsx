@@ -1,5 +1,6 @@
 import ProblemBankHub from "@/components/bank/ProblemBankHub";
 import { getBankTopics, getBankTopicMn } from "@/lib/bank-data";
+import { practiceTopic } from "@/lib/bank-practice";
 import { catalogSubject } from "@/lib/worksheet";
 
 // Grades 2–4 have no Mongolian bank mirror (data/problembank-mn/), so their
@@ -23,6 +24,7 @@ export default function ProblemBankPage() {
     const mn = getBankTopicMn(t.slug);
     if (mn?.blurb) blurbMn[t.slug] = mn.blurb;
   }
-  const catalog = getBankTopics().map((t) => catalogSubject(t, getBankTopicMn(t.slug)));
+  // Counted on the practice view, which an exam paper can always fill too.
+  const catalog = getBankTopics().map((t) => catalogSubject(practiceTopic(t), getBankTopicMn(t.slug)));
   return <ProblemBankHub blurbMn={blurbMn} catalog={catalog} />;
 }

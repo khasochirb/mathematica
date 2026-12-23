@@ -42,8 +42,7 @@ const T = {
     questions: "Бодлого",
     questionsRange: (a: string, b: string) => `${a}–${b}-р бодлого`,
     sitePos: (n: number) => `сайтад №${n}`,
-    howTo: "Сонгох бодлогод зөв хариултын үсгийг дугуйлж, бусад бодлогын хариуг зураас дээр бичнэ.",
-    howToWrite: "Бодлого бүрийн хариуг зураас дээр бичнэ.",
+    howTo: "Сонгох бодлогод зөв хариултын үсгийг дугуйлж, бусад бодлогын хариуг хүрээнд бичнэ.",
     howToChoose: "Бодлого бүр нэг зөв хариулттай. Үсгийг нь дугуйлна.",
     score: "Оноо",
     topics: "Бодлогуудын сэдэв",
@@ -64,8 +63,7 @@ const T = {
     questions: "Questions",
     questionsRange: (a: string, b: string) => `Questions ${a}–${b}`,
     sitePos: (n: number) => `site #${n}`,
-    howTo: "Where there are choices, circle the letter of the correct one. Write every other answer on the answer line.",
-    howToWrite: "Write each answer on the answer line.",
+    howTo: "Where there are choices, circle the letter of the correct one. Write every other answer in its box.",
     howToChoose: "Each question has one correct answer. Circle its letter.",
     score: "Score",
     topics: "Questions by topic",
@@ -98,10 +96,11 @@ function optionColumns(item: SheetItem, maxCols: number, narrow: boolean): numbe
   const longest = Math.max(...(item.options ?? []).map((o) => plainLen(o.text)));
   const n = item.options?.length ?? 0;
   if (narrow) {
-    // A column of a two-column page: five options fit on one line only when short.
-    if (longest <= 5 && n <= maxCols) return n;
-    if (longest <= 9) return 3;
-    if (longest <= 18) return 2;
+    // The ЭШ question column: five in a row, or three and two, as in the booklet.
+    if ((item.options ?? []).some((o) => o.text.includes("matrix"))) return 3;
+    if (longest <= 8 && n <= maxCols) return n;
+    if (longest <= 15) return 3;
+    if (longest <= 34) return 2;
     return 1;
   }
   if (longest <= 14 && n <= maxCols) return n;
@@ -117,13 +116,20 @@ function Logo() {
   );
 }
 
-function NameLine({ t }: { t: Tx }) {
+function NameLine({ t, score }: { t: Tx; score?: number }) {
   return (
     <div className="pp-name">
       <span>{t.name}:</span>
       <span className="pp-line pp-line-long" />
       <span>{t.date}:</span>
       <span className="pp-line" />
+      {score ? (
+        <>
+          <span>{t.score}:</span>
+          <span className="pp-line pp-line-short" />
+          <span>/ {score}</span>
+        </>
+      ) : null}
     </div>
   );
 }
@@ -136,47 +142,22 @@ function rangeOf(sec: SheetSection): [string, string] {
 // Covers
 // ---------------------------------------------------------------------------
 
-// The standard sheet's masthead: subject, title and logo on one line of sight,
-// then a single quiet row for the student to fill in.
+// The practice sheet's heading, as on the reference booklets: subject in black,
+// topic in blue, one line of facts, then the lines the student fills in.
 function Masthead({ sheet, t, nameLine }: { sheet: Sheet; t: Tx; nameLine: boolean }) {
   const items = sheet.sections.flatMap((s) => s.items);
   const choose = items.some((i) => i.options);
   const write = items.some((i) => i.spr);
   return (
-    <header className="pp-cover mh">
-      <div className="mh-top">
-        <div className="mh-text">
-          <div className="mh-kicker">{sheet.kicker}</div>
-          <h1 className="mh-title">{sheet.title}</h1>
-          {sheet.subtitle && <p className="mh-sub">{sheet.subtitle}</p>}
-        </div>
-        <LogoLockup className="mh-logo" markColor="#0a74da" textColor="#0f2747" />
-      </div>
-      <div className="mh-facts">
-        {(sheet.facts ?? [sheet.tagline]).map((f) => (
-          <span key={f}>{f}</span>
-        ))}
-      </div>
-      {(nameLine || sheet.scoreOf) && (
-        <div className="mh-fill">
-          {nameLine && (
-            <>
-              <span>{t.name}</span>
-              <i className="long" />
-              <span>{t.date}</span>
-              <i />
-            </>
-          )}
-          {sheet.scoreOf ? (
-            <>
-              <span>{t.score}</span>
-              <i className="short" />
-              <span className="mh-of">/ {sheet.scoreOf}</span>
-            </>
-          ) : null}
-        </div>
-      )}
-      <p className="mh-howto">{choose && write ? t.howTo : choose ? t.howToChoose : t.howToWrite}</p>
+    <header className="pp-cover st-cover">
+      <Logo />
+      <h1 className="pp-h1">{sheet.kicker}</h1>
+      <div className="pp-h2">{sheet.title}</div>
+      {sheet.subtitle && <p className="st-sub">{sheet.subtitle}</p>}
+      <p className="pp-tag">{(sheet.facts ?? [sheet.tagline]).join(" • ")}</p>
+      {nameLine && <NameLine t={t} score={sheet.scoreOf} />}
+      {/* Practice needs no telling: every problem has its answer box. */}
+      {choose && <p className="st-howto">{write ? t.howTo : t.howToChoose}</p>}
     </header>
   );
 }
@@ -206,7 +187,7 @@ function StandardItem({ item, t }: { item: SheetItem; t: Tx }) {
   );
   return (
     <section className="pp-item st-item">
-      <span className="st-num">{item.n}</span>
+      <span className="pp-num">{item.n}</span>
       <div className="pp-body">
         {beside ? (
           <div className="st-beside">
@@ -219,14 +200,14 @@ function StandardItem({ item, t }: { item: SheetItem; t: Tx }) {
         <div className="pp-space" />
         {item.written ? (
           <div className="st-lines">
-            <span>{t.answer}</span>
+            <span>{t.answer}:</span>
             <i />
             <i />
           </div>
         ) : item.spr ? (
-          <div className="st-answer">
-            <span>{t.answer}</span>
-            <i />
+          <div className="pp-spr">
+            <span>{t.answer}:</span>
+            <span className="pp-spr-box" />
           </div>
         ) : null}
       </div>
@@ -350,115 +331,190 @@ function SatTestInstructions({ sheet }: { sheet: Sheet }) {
   );
 }
 
+// The front page of an IB paper: course, level and paper number in bold, the
+// session line, the candidate's boxes, then the instructions. The layout is the
+// IB's; the logo, paper code and disclaimer are ours.
 function IbCover({ sheet, nameLine, t }: { sheet: Sheet; nameLine: boolean; t: Tx }) {
   const ib = sheet.ib;
+  if (!ib) {
+    return (
+      <header className="ib-cover">
+        <Logo />
+        <div className="ib-course">{sheet.kicker}</div>
+        <div className="ib-course">{sheet.title}</div>
+        <div className="ib-meta">{sheet.tagline}</div>
+        {nameLine && <NameLine t={t} />}
+        <div className="ib-rule" />
+      </header>
+    );
+  }
+  const two = sheet.sections.length > 1;
   return (
-    <header className={`ib-cover${ib ? " pp-cover-page" : ""}`}>
+    <header className="ib-cover pp-cover-page">
       <Logo />
-      <div className="ib-course">{sheet.kicker}</div>
-      <div className="ib-level">{sheet.title}</div>
-      <div className="ib-paper">{sheet.subtitle}</div>
+      <div className="ib-course">{ib.course}</div>
+      <div className="ib-course">{ib.level}</div>
+      <div className="ib-course">{sheet.subtitle}</div>
+      <div className="ib-session">
+        <div className="ib-meta">
+          <div>Practice paper</div>
+          <div>{sheet.tagline}</div>
+        </div>
+        <div className="ib-cand">
+          <span>Candidate session number</span>
+          <span className="ib-cells">
+            {Array.from({ length: 10 }, (_, i) => (
+              <span key={i} />
+            ))}
+          </span>
+        </div>
+      </div>
       <div className="ib-rule" />
-      {ib ? (
-        <>
-          <div className="ib-meta">
-            <div>Practice paper</div>
-            <div>{sheet.tagline}</div>
-          </div>
-          <div className="ib-cand">
-            <span>Candidate session number</span>
-            <span className="ib-cells">
-              {Array.from({ length: 12 }, (_, i) => (
-                <span key={i} />
-              ))}
-            </span>
-          </div>
-          <div className="ib-instr">
-            <div className="ib-instr-h">Instructions to candidates</div>
-            <ul>
-              <li>Write your session number in the boxes above.</li>
-              <li>Do not open this examination paper until instructed to do so.</li>
-              <li>
-                {ib.calculator
-                  ? "A graphic display calculator is required for this paper."
-                  : "You are not permitted access to any calculator for this paper."}
-              </li>
-              <li>Section A: answer all questions. Answers must be written within the answer space provided.</li>
-              {sheet.sections.length > 1 && (
-                <li>Section B: answer all questions on separate paper. Start each question on a new page.</li>
-              )}
-              <li>
-                Unless otherwise stated in the question, all numerical answers should be given exactly or correct to
-                three significant figures.
-              </li>
-              <li>A clean copy of the mathematics formula booklet is required for this paper.</li>
-              <li>
-                The maximum mark for this examination paper is <b>[{ib.totalMarks} marks]</b>.
-              </li>
-            </ul>
-          </div>
-          <p className="ib-disclaimer">
-            A Mongol Potential practice paper written in the IB examination format. It is not produced or endorsed by the
-            International Baccalaureate.
-          </p>
-        </>
-      ) : (
-        <>
-          <div className="ib-meta">{sheet.tagline}</div>
-          {nameLine && <NameLine t={t} />}
-        </>
-      )}
+      <div className="ib-instr">
+        <div className="ib-instr-h">Instructions to candidates</div>
+        <ul>
+          <li>Write your session number in the boxes above.</li>
+          <li>Do not open this examination paper until instructed to do so.</li>
+          <li>
+            {ib.calculator
+              ? "A graphic display calculator is required for this paper."
+              : "You are not permitted access to any calculator for this paper."}
+          </li>
+          <li>Section A: answer all questions. Answers must be written within the answer boxes provided.</li>
+          {two && (
+            <li>Section B: answer all questions on separate paper. Please start each question on a new page.</li>
+          )}
+          <li>
+            Unless otherwise stated in the question, all numerical answers should be given exactly or correct to three
+            significant figures.
+          </li>
+          <li>
+            A clean copy of the <b>mathematics: {ib.course.replace(/^Mathematics: /, "")} formula booklet</b> is required
+            for this paper.
+          </li>
+          <li>
+            The maximum mark for this examination paper is <b>[{ib.totalMarks} marks]</b>.
+          </li>
+        </ul>
+      </div>
+      <p className="ib-disclaimer">
+        A Mongol Potential practice paper written in the IB examination format. It is not produced or endorsed by the
+        International Baccalaureate.
+      </p>
     </header>
   );
 }
 
-function EshCover({ sheet, nameLine }: { sheet: Sheet; nameLine: boolean }) {
-  const p1 = sheet.sections[0];
-  const p2 = sheet.sections[1];
-  const pts = (s?: SheetSection) => (s ? s.items.reduce((a, i) => a + (i.points ?? 0), 0) : 0);
+const R = String.raw;
+
+/** The squared plane on the formula page, for rough work. */
+function EshPlane() {
+  const c = 20;
+  const xs = Array.from({ length: 20 }, (_, i) => i - 9);
+  const ys = Array.from({ length: 19 }, (_, i) => i - 9);
+  const X = (x: number) => (x + 9.7) * c;
+  const Y = (y: number) => (9.7 - y) * c;
+  const [w, h] = [20.5 * c, 19 * c];
+  return (
+    <svg className="esh-plane" viewBox={`0 0 ${w} ${h}`} role="img" aria-label="Координатын хавтгай">
+      <g stroke="#8a8a8a" strokeWidth={0.5}>
+        {xs.map((x) => (
+          <line key={x} x1={X(x)} x2={X(x)} y1={0} y2={h} />
+        ))}
+        {ys.map((y) => (
+          <line key={y} x1={0} x2={w} y1={Y(y)} y2={Y(y)} />
+        ))}
+      </g>
+      <g stroke="#111" strokeWidth={1.1} fill="none">
+        <path d={`M0 ${Y(0)}H${w - 1}m-5 -3l5 3l-5 3`} />
+        <path d={`M${X(0)} ${h}V1m-3 5l3 -5l3 5`} />
+      </g>
+      <g fontSize={8.5} fill="#111">
+        {xs.filter((x) => x).map((x) => (
+          <text key={x} x={X(x)} y={Y(0) + 9.5} textAnchor="middle">
+            {x}
+          </text>
+        ))}
+        {ys.filter((y) => y).map((y) => (
+          <text key={y} x={X(0) + (y > 0 ? 2 : -2)} y={Y(y) + 3} textAnchor={y > 0 ? "start" : "end"}>
+            {y}
+          </text>
+        ))}
+        <text x={X(0) - 3} y={Y(0) + 9.5} textAnchor="end">
+          0
+        </text>
+        <text x={w - 5} y={Y(0) + 11} textAnchor="middle" fontStyle="italic">
+          x
+        </text>
+        <text x={X(0) + 6} y={8} fontStyle="italic">
+          y
+        </text>
+      </g>
+    </svg>
+  );
+}
+
+const ESH_FORMULAS: { text: string; table?: boolean; lines?: string[] }[] = [
+  {
+    text: "$X$ дискрет санамсаргүй хувьсагчийн магадлалын тархалтын хүснэгт нь",
+    table: true,
+    lines: [
+      "бол $p_1 + p_2 + \\cdots + p_n = 1$,",
+      "математик дундаж нь $E(X) = x_1 \\cdot p_1 + x_2 \\cdot p_2 + \\cdots + x_n \\cdot p_n$,",
+      "дисперс нь $Var(X) = E(X^2) - (E(X))^2$ байна. Энд",
+      "$$E(X^2) = x_1^2 \\cdot p_1 + x_2^2 \\cdot p_2 + \\cdots + x_n^2 \\cdot p_n$$",
+    ],
+  },
+  { text: R`Хоёр векторын хоорондох өнцөг $\alpha$ бол скаляр үржвэр: $\vec{a} \cdot \vec{b} = |\vec{a}||\vec{b}|\cos\alpha$.` },
+  {
+    text: R`$f(x) = ax^2 + bx + c$ парабол ба $L$ шулуун $\alpha, \beta$ абсцисстай цэгүүдэд огтлолцдог бол эдгээрээр хашигдсан дүрсийн талбай $S = \dfrac{|a|(\beta - \alpha)^3}{6}$ байна. (Энд $\alpha < \beta$)`,
+  },
+  {
+    text: R`Бүтэн магадлалын томьёо: $A \subseteq B_1 \cup B_2 \cup \ldots \cup B_n$ ба $B_i \cap B_j = \varnothing,\ i \neq j$ бол`,
+    lines: [R`$$P(A) = P(A|B_1) \cdot P(B_1) + P(A|B_2) \cdot P(B_2) + \cdots + P(A|B_n) \cdot P(B_n)$$`],
+  },
+  { text: "Байесын томьёо:", lines: [R`$$P(B_i|A) = \dfrac{P(A|B_i) \cdot P(B_i)}{P(A)}$$`] },
+];
+
+/** Page 1 of the ЭШ booklet: the formula list and a coordinate plane. */
+function EshFormulas() {
   return (
     <header className="esh-cover pp-cover-page">
-      <Logo />
-      <div className="esh-band">{sheet.kicker.toUpperCase()}</div>
-      <h1 className="esh-subject">{sheet.title.toUpperCase()}</h1>
-      <div className="esh-variant">{sheet.subtitle}</div>
-      {nameLine && (
-        <div className="esh-id">
-          <div className="esh-id-row">
-            <span>Овог, нэр:</span>
-            <span className="pp-line pp-line-long" />
-          </div>
-          <div className="esh-id-row">
-            <span>Бүртгэлийн дугаар:</span>
-            <span className="ib-cells">
-              {Array.from({ length: 9 }, (_, i) => (
-                <span key={i} />
-              ))}
-            </span>
-          </div>
-        </div>
-      )}
-      <div className="esh-instr">
-        <div className="esh-instr-h">Шалгуулагчид өгөх заавар</div>
-        <ol>
-          <li>Шалгалтын хугацаа 100 минут.</li>
-          <li>
-            I хэсэг {p1.items.length} сонгох даалгавартай ({pts(p1)} оноо). Даалгавар бүр A, B, C, D, E гэсэн таван
-            хариултын нэг л зөвтэй. Зөв хариултын үсгийг хариултын хуудсанд будна.
+      <h2 className="esh-h">Даалгаварт хэрэглэгдэх зарим томьёо</h2>
+      <ol className="esh-formulas">
+        {ESH_FORMULAS.map((f) => (
+          <li key={f.text}>
+            <MathText text={f.text} />
+            {f.table && (
+              <table>
+                <tbody>
+                  {[
+                    ["x", "x_1", "x_2", R`\cdots`, "x_n"],
+                    ["P(X = x)", "p_1", "p_2", R`\cdots`, "p_n"],
+                  ].map((row) => (
+                    <tr key={row[0]}>
+                      {row.map((c, i) => (
+                        <td key={i}>
+                          <MathText text={`$${c}$`} />
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+            {f.lines?.map((l) => (
+              <div key={l}>
+                <MathText text={l} />
+              </div>
+            ))}
           </li>
-          {p2 && (
-            <li>
-              II хэсэг {new Set(p2.items.map((i) => i.n.split(".").slice(0, 2).join("."))).size} бодлоготой ({pts(p2)} оноо). Хүрээтэй нүд
-              бүрт нэг цифр эсвэл тэмдэг бичнэ.
-            </li>
-          )}
-          <li>Тооны машин, гар утас ашиглахгүй.</li>
-          <li>Ноорог хийхдээ даалгаврын хуудсыг ашиглаж болно.</li>
-        </ol>
-      </div>
-      <p className="ib-disclaimer">
-        Mongol Potential-ийн дасгалын хуудас. Даалгаврын агуулга сайтын {sheet.subtitle} хувилбартай ижил.
-      </p>
+        ))}
+      </ol>
+      <p className="esh-plane-h">Шаардлагатай бол координатын хавтгайг ашиглаарай.</p>
+      <EshPlane />
+      <p className="esh-luck">Эрхэм шалгуулагч танд амжилт хүсье!</p>
+      <p className="esh-own">Mongol Potential-ийн дасгалын хуудас. Боловсролын үнэлгээний төвийн албан ёсны хэвлэл биш. Шалгалтын хугацаа 100 минут.</p>
     </header>
   );
 }
@@ -490,15 +546,21 @@ function Figures({ item }: { item: SheetItem }) {
 
 function Options({ item, sep, maxCols, narrow = false }: { item: SheetItem; sep: string; maxCols: number; narrow?: boolean }) {
   if (!item.options) return null;
+  const cols = optionColumns(item, maxCols, narrow);
   return (
-    <ol className="pp-options" style={{ gridTemplateColumns: `repeat(${optionColumns(item, maxCols, narrow)}, minmax(0, 1fr))` }}>
+    <ol className="pp-options" style={{
+        gridTemplateColumns: narrow && cols > 3 ? `repeat(${cols}, auto)` : `repeat(${cols}, minmax(0, 1fr))`,
+        justifyContent: narrow && cols > 3 ? "space-between" : undefined,
+      }}>
       {item.options.map((o) => (
         <li key={o.label}>
           <b>
             {o.label}
             {sep}
           </b>{" "}
-          <MathText text={o.text} />
+          <span>
+            <MathText text={o.text} />
+          </span>
         </li>
       ))}
     </ol>
@@ -521,7 +583,7 @@ function BookletItem({ item, t }: { item: SheetItem; t: Tx }) {
           </p>
         )}
         <Figures item={item} />
-        <Options item={item} sep=")" maxCols={4} />
+        <Options item={item} sep="" maxCols={4} />
         {/* Working space sits between the question and the answer box, so
             the answer is written below the working, not above it. */}
         <div className="pp-space" />
@@ -536,35 +598,105 @@ function BookletItem({ item, t }: { item: SheetItem; t: Tx }) {
   );
 }
 
+function EshHeading({ item }: { item?: SheetItem }) {
+  return item?.heading ? <h3 className="esh-group">{item.heading}</h3> : null;
+}
+
+/** Section 1: the question in the left column; its figure and the working
+ *  space stand beside it. */
 function EshItem({ item }: { item: SheetItem }) {
   return (
-    <section className="pp-item esh-item">
-      <span className="pp-num">
-        {item.n}
-        {item.points ? <small>{item.points} оноо</small> : null}
-      </span>
-      <div className="pp-body">
-        {item.context && (
-          <p className="pp-context">
-            <MathText text={item.context} />
+    <div className="pp-item esh-item">
+      <EshHeading item={item} />
+      <div className="esh-row">
+        <span className="esh-n">{item.n}.</span>
+        <div className="esh-q">
+          <p className="pp-statement">
+            <MathText text={item.statement} />
           </p>
-        )}
-        <p className="pp-statement">
-          <MathText text={item.statement} />
-        </p>
+          <Options item={item} sep="." maxCols={5} narrow />
+          <div className="pp-space" />
+        </div>
         <Figures item={item} />
-        <Options item={item} sep="." maxCols={5} narrow />
-        <div className="pp-space" />
       </div>
-    </section>
+    </div>
   );
 }
 
-function IbItem({ item, lines }: { item: SheetItem; lines: boolean }) {
-  // Answer lines in proportion to the marks, as an IB Section A box is.
-  const n = item.marks ? Math.min(18, Math.max(6, item.marks * 2)) : 0;
+/** Section 2: one problem with its numbered steps, points at the right. */
+function EshProblem({ steps }: { steps: SheetItem[] }) {
+  const [first] = steps;
+  const figure = !!(first.image || first.figure || first.geoFigure);
   return (
-    <section className={`pp-item ib-item${item.marks ? "" : " ib-inline"}`}>
+    <div className="pp-item esh-problem">
+      <EshHeading item={first} />
+      <div className="esh-stem">
+        <b>{first.n.split(".").slice(0, 2).join(".")}.</b>
+        <span>{first.context && <MathText text={first.context} />}</span>
+      </div>
+      <div className={`esh-steps${figure ? " esh-has-fig" : ""}`}>
+        <div>
+          {steps.map((s) => (
+            <div key={s.n} className="esh-step">
+              <span>({s.n.split(".").pop()})</span>
+              <div>
+                <MathText text={s.statement} />
+              </div>
+              {s.points ? <span className="esh-pts">({s.points} оноо)</span> : null}
+            </div>
+          ))}
+        </div>
+        <Figures item={first} />
+      </div>
+      <div className="esh-work" />
+    </div>
+  );
+}
+
+function eshProblems(items: SheetItem[]): SheetItem[][] {
+  const out: SheetItem[][] = [];
+  const key = (i: SheetItem) => i.n.split(".").slice(0, 2).join(".");
+  for (const it of items) {
+    const last = out[out.length - 1];
+    if (last && key(last[0]) === key(it)) last.push(it);
+    else out.push([it]);
+  }
+  return out;
+}
+
+const DOTTED = Array.from({ length: 36 }, (_, i) => i);
+
+/** An IB answer box: dotted lines inside a frame. In a full paper the box
+ *  takes the rest of its page (fitIbBoxes), as in the real booklet. */
+function IbBox({ lines, fill }: { lines: number; fill?: boolean }) {
+  return (
+    <div className="ib-box" data-fill={fill ? "" : undefined} style={{ height: `${lines * IB_LINE + 4}mm` }}>
+      {DOTTED.map((i) => (
+        <div key={i} />
+      ))}
+    </div>
+  );
+}
+
+const IB_LINE = 8.4;
+/** Printable height of an A4 page inside the IB margins, less a hair. */
+const IB_PAGE = 297 - 22 - 20 - 3;
+
+function fitIbBoxes(root: ParentNode) {
+  root.querySelectorAll<HTMLElement>(".ib-box[data-fill]").forEach((box) => {
+    const page = box.closest<HTMLElement>(".pp-keep") ?? box.closest<HTMLElement>(".ib-item");
+    if (!page) return;
+    const mm = 96 / 25.4;
+    const used = (page.getBoundingClientRect().height - box.getBoundingClientRect().height) / mm;
+    const lines = Math.min(DOTTED.length, Math.floor((IB_PAGE - used - 4) / IB_LINE));
+    if (lines >= 5) box.style.height = `${lines * IB_LINE + 4}mm`;
+  });
+}
+
+function IbItem({ item, paper, section }: { item: SheetItem; paper: boolean; section: string }) {
+  const boxed = !paper || section === "Section A";
+  return (
+    <section className={`pp-item ib-item${paper && boxed ? " ib-own-page" : ""}${item.marks ? "" : " ib-plain"}`}>
       <div className="ib-qhead">
         <b>{item.n}.</b>
         {item.marks ? <span className="ib-max">[Maximum mark: {item.marks}]</span> : null}
@@ -581,31 +713,17 @@ function IbItem({ item, lines }: { item: SheetItem; lines: boolean }) {
           </p>
         )}
         <Figures item={item} />
-        <Options item={item} sep=")" maxCols={4} />
         {item.parts?.map((p) => (
           <div className="ib-part" key={p.label}>
-            <span className="ib-pl">({p.label.replace(".", ")(")})</span>
+            <span className="ib-pl">({p.label.replace(".", ") (")})</span>
             <div className="ib-pb">
               <MathText text={p.body} />
             </div>
             <span className="ib-pm">[{p.marks}]</span>
           </div>
         ))}
-        {item.spr && !item.parts && (
-          <div className="pp-spr">
-            <span>Answer:</span>
-            <span className="pp-spr-box" />
-          </div>
-        )}
-        {lines && n > 0 && (
-          <div className="ib-lines">
-            {Array.from({ length: n }, (_, i) => (
-              <div key={i} />
-            ))}
-          </div>
-        )}
-        <div className="pp-space" />
       </div>
+      {boxed && <IbBox lines={item.marks ? Math.max(8, item.marks * 2) : 4} fill={paper} />}
     </section>
   );
 }
@@ -616,20 +734,24 @@ function SectionBanner({ sheet, sec, t }: { sheet: Sheet; sec: SheetSection; t: 
   if (sheet.style === "ib") {
     return (
       <div className="ib-sec">
-        <h2>
-          {sec.label}
-          {sec.title ? ` · ${sec.title}` : ""}
-        </h2>
+        {sheet.ib &&
+          (sec.label === "Section A" ? (
+            <p className="ib-note">
+              Full marks are not necessarily awarded for a correct answer with no working. Answers must be supported by
+              working and/or explanations. Solutions found from a graphic display calculator should be supported by
+              suitable working. For example, if graphs are used to find a solution, you should sketch these as part of
+              your answer. Where an answer is incorrect, some marks may be given for a correct method, provided this is
+              shown by written working. You are therefore advised to show all working.
+            </p>
+          ) : (
+            <p className="ib-stopbox">
+              Do <b>not</b> write solutions on this page.
+            </p>
+          ))}
+        <h2>{sec.label}</h2>
         {sec.note && (
           <p>
             <MathText text={sec.note} />
-          </p>
-        )}
-        {sheet.ib && sec.label === "Section A" && (
-          <p className="ib-note">
-            Full marks are not necessarily awarded for a correct answer with no working. Answers must be supported by
-            working and/or explanations. Where an answer is incorrect, some marks may be given for a correct method,
-            provided this is shown by written working.
           </p>
         )}
       </div>
@@ -641,7 +763,11 @@ function SectionBanner({ sheet, sec, t }: { sheet: Sheet; sec: SheetSection; t: 
         <h2>
           {sec.label}. {sec.title}
         </h2>
-        {sec.note && <p>{sec.note}</p>}
+        {sec.note && (
+          <p>
+            <b>Санамж:</b> {sec.note}
+          </p>
+        )}
       </div>
     );
   }
@@ -650,21 +776,6 @@ function SectionBanner({ sheet, sec, t }: { sheet: Sheet; sec: SheetSection; t: 
       <div className="pp-module">
         <h2>
           {sec.label} — {sec.items.length} Questions — {sec.minutes} minutes
-        </h2>
-        {sec.note && (
-          <p>
-            <MathText text={sec.note} />
-          </p>
-        )}
-      </div>
-    );
-  }
-  if (sheet.style === "standard") {
-    return (
-      <div className="st-part">
-        <h2>
-          <span>{sec.label}</span>
-          {sec.title}
         </h2>
         {sec.note && (
           <p>
@@ -704,7 +815,7 @@ function SectionBanner({ sheet, sec, t }: { sheet: Sheet; sec: SheetSection; t: 
 // After the questions: ЭШ answer sheet, answer key, reference
 // ---------------------------------------------------------------------------
 
-function EshAnswerSheet({ sheet }: { sheet: Sheet }) {
+function EshAnswerSheet({ sheet, nameLine }: { sheet: Sheet; nameLine: boolean }) {
   const p1 = sheet.sections[0]?.items ?? [];
   const p2 = sheet.sections[1]?.items ?? [];
   const third = Math.ceil(p1.length / 3);
@@ -713,7 +824,19 @@ function EshAnswerSheet({ sheet }: { sheet: Sheet }) {
   return (
     <section className="esh-sheet">
       <h2 className="pp-key-h">Хариултын хуудас</h2>
-      <div className="esh-sheet-h">I хэсэг</div>
+      {nameLine && (
+        <div className="esh-id">
+          <span>Овог, нэр:</span>
+          <span className="pp-line pp-line-long" />
+          <span>Бүртгэлийн дугаар:</span>
+          <span className="ib-cells">
+            {Array.from({ length: 9 }, (_, i) => (
+              <span key={i} />
+            ))}
+          </span>
+        </div>
+      )}
+      <div className="esh-sheet-h">1-р хэсэг</div>
       <div className="esh-grid">
         {cols.map((col, ci) => (
           <table key={ci}>
@@ -734,7 +857,7 @@ function EshAnswerSheet({ sheet }: { sheet: Sheet }) {
       </div>
       {p2.length > 0 && (
         <>
-          <div className="esh-sheet-h">II хэсэг</div>
+          <div className="esh-sheet-h">2-р хэсэг</div>
           <div className="esh-slots">
             {p2.map((it) => (
               <div key={it.n} className="esh-slot-row">
@@ -742,7 +865,9 @@ function EshAnswerSheet({ sheet }: { sheet: Sheet }) {
                 {(it.slots ?? []).map((s) => (
                   <span key={s} className="esh-slot">
                     <i>{s}</i>
-                    <span className="esh-cell" />
+                    {s.replace(/[^a-z]/gi, "").split("").map((c) => (
+                      <span key={c} className="esh-cell" />
+                    ))}
                   </span>
                 ))}
               </div>
@@ -879,6 +1004,7 @@ export default function PrintSheet({
       } catch {
         // A missing image must not block the sheet; it prints without it.
       }
+      fitIbBoxes(document);
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
       if (cancelled) return;
       window.__READY__ = true;
@@ -894,7 +1020,7 @@ export default function PrintSheet({
     sheet.style === "ib" ? (
       <IbCover sheet={sheet} nameLine={nameLine} t={t} />
     ) : sheet.style === "esh" ? (
-      <EshCover sheet={sheet} nameLine={nameLine} />
+      <EshFormulas />
     ) : sheet.style === "standard" ? (
       <Masthead sheet={sheet} t={t} nameLine={nameLine} />
     ) : (
@@ -909,14 +1035,11 @@ export default function PrintSheet({
         {sheet.sections.map((sec, si) => (
           <Wrap key={si} named={named} name={`s${si}`} className={`pp-sec${si > 0 && named ? " pp-newpage" : ""}`}>
             {(() => {
-              const cols = sheet.style === "esh" && sec.items.every((i) => i.options);
               const render = (item: SheetItem, i: number) =>
                 sheet.style === "standard" ? (
                   <StandardItem key={`${item.n}-${i}`} item={item} t={t} />
                 ) : sheet.style === "ib" ? (
-                  <IbItem key={`${item.n}-${i}`} item={item} lines={(!!sheet.ib && sec.label === "Section A") || space} />
-                ) : sheet.style === "esh" ? (
-                  <EshItem key={`${item.n}-${i}`} item={item} />
+                  <IbItem key={`${item.n}-${i}`} item={item} paper={!!sheet.ib} section={sec.label} />
                 ) : (
                   <BookletItem key={`${item.n}-${i}`} item={item} t={t} />
                 );
@@ -936,13 +1059,13 @@ export default function PrintSheet({
                   <Promo t={t} />
                 </aside>
               ) : null;
-              if (cols) {
-                // Two-column ЭШ sections flow as columns; nothing to group.
+              if (sheet.style === "esh") {
                 return (
                   <>
                     {banner}
-                    <div className="pp-sec-items esh-cols">{sec.items.map(render)}</div>
-                    {stop}
+                    {sec.items.some((i) => i.options)
+                      ? sec.items.map((it) => <EshItem key={it.n} item={it} />)
+                      : eshProblems(sec.items).map((g) => <EshProblem key={g[0].n} steps={g} />)}
                     {closing}
                   </>
                 );
@@ -976,7 +1099,7 @@ export default function PrintSheet({
 
         {sheet.style === "esh" && (
           <Wrap named={named} name="sheet" className="pp-newpage">
-            <EshAnswerSheet sheet={sheet} />
+            <EshAnswerSheet sheet={sheet} nameLine={nameLine} />
           </Wrap>
         )}
 

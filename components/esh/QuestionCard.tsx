@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import MathText from "./MathText";
+import { bookFont } from "@/lib/book-font";
 import EshFigure from "./EshFigure";
 import {
   CheckCircle2,
@@ -87,12 +88,8 @@ function QuestionHeader({
     <div className="flex items-center justify-between mb-4 gap-2">
       <div className="flex items-center gap-2.5 flex-wrap">
         <span
-          className="mono tabular w-7 h-7 rounded-full flex items-center justify-center text-[12px]"
-          style={{
-            background: "var(--accent-wash)",
-            border: "1px solid var(--accent-line)",
-            color: "var(--accent)",
-          }}
+          className="tabular h-7 min-w-[28px] px-1.5 rounded-[3px] flex items-center justify-center text-[13px] font-semibold"
+          style={{ background: "var(--fg)", color: "var(--bg)" }}
         >
           {questionNumber}
         </span>
@@ -144,7 +141,7 @@ function QuestionHeader({
   );
 }
 
-function letterCircleStyle(state: "default" | "selected" | "correct" | "wrong") {
+function letterStyle(state: "default" | "selected" | "correct" | "wrong") {
   switch (state) {
     case "correct":
       return {
@@ -249,7 +246,7 @@ export default function QuestionCard(props: QuestionCardProps) {
 
         {question.figure && <EshFigure {...question.figure} />}
 
-        <div className="q-math text-[15px] leading-relaxed mb-5" style={{ color: "var(--fg)" }}>
+        <div className="q-math leading-relaxed mb-5" style={{ color: "var(--fg)", fontFamily: bookFont.style.fontFamily, fontSize: 18 }}>
           <MathText text={question.body} />
         </div>
 
@@ -265,12 +262,12 @@ export default function QuestionCard(props: QuestionCardProps) {
                   style={optionContainerStyle(isSelected ? "selected" : "default")}
                 >
                   <span
-                    className="mono w-7 h-7 rounded-full border flex items-center justify-center text-[12px] shrink-0"
-                    style={letterCircleStyle(isSelected ? "selected" : "default")}
+                    className="opt-letter"
+                    style={letterStyle(isSelected ? "selected" : "default")}
                   >
                     {letter}
                   </span>
-                  <span className="text-[14px]" style={{ color: "var(--fg-1)" }}>
+                  <span className={bookFont.className} style={{ fontSize: 16.5, color: "var(--fg-1)" }}>
                     <MathText text={text} />
                   </span>
                 </button>
@@ -319,7 +316,7 @@ export default function QuestionCard(props: QuestionCardProps) {
 
         {question.figure && <EshFigure {...question.figure} />}
 
-        <div className="q-math text-[15px] leading-relaxed mb-5" style={{ color: "var(--fg)" }}>
+        <div className="q-math leading-relaxed mb-5" style={{ color: "var(--fg)", fontFamily: bookFont.style.fontFamily, fontSize: 18 }}>
           <MathText text={question.body} />
         </div>
 
@@ -327,13 +324,13 @@ export default function QuestionCard(props: QuestionCardProps) {
           <div className="space-y-2 mb-4">
             {Object.entries(question.options).map(([letter, text]) => {
               let containerState: "correct" | "wrong" | "muted" = "muted";
-              let circleState: "correct" | "wrong" | "default" = "default";
+              let letterState: "correct" | "wrong" | "default" = "default";
               if (letter === question.answer) {
                 containerState = "correct";
-                circleState = "correct";
+                letterState = "correct";
               } else if (letter === selectedAnswer && !isCorrect) {
                 containerState = "wrong";
-                circleState = "wrong";
+                letterState = "wrong";
               }
 
               return (
@@ -343,12 +340,12 @@ export default function QuestionCard(props: QuestionCardProps) {
                   style={optionContainerStyle(containerState)}
                 >
                   <span
-                    className="mono w-7 h-7 rounded-full border flex items-center justify-center text-[12px] shrink-0"
-                    style={letterCircleStyle(circleState)}
+                    className="opt-letter"
+                    style={letterStyle(letterState)}
                   >
                     {letter}
                   </span>
-                  <span className="text-[14px]" style={{ color: "var(--fg-1)" }}>
+                  <span className={bookFont.className} style={{ fontSize: 16.5, color: "var(--fg-1)" }}>
                     <MathText text={text} />
                   </span>
                 </div>
@@ -486,7 +483,7 @@ export default function QuestionCard(props: QuestionCardProps) {
 
       {question.figure && <EshFigure {...question.figure} />}
 
-      <div className="q-math text-[15px] leading-relaxed mb-5" style={{ color: "var(--fg)" }}>
+      <div className="q-math leading-relaxed mb-5" style={{ color: "var(--fg)", fontFamily: bookFont.style.fontFamily, fontSize: 18 }}>
         <MathText text={question.body} />
       </div>
 
@@ -494,15 +491,15 @@ export default function QuestionCard(props: QuestionCardProps) {
         <div className="space-y-2 mb-4">
           {Object.entries(question.options).map(([letter, text]) => {
             let containerState: "default" | "correct" | "wrong" | "muted" = "default";
-            let circleState: "default" | "correct" | "wrong" = "default";
+            let letterState: "default" | "correct" | "wrong" = "default";
 
             if (selected) {
               if (letter === question.answer) {
                 containerState = "correct";
-                circleState = "correct";
+                letterState = "correct";
               } else if (letter === selected && !isCorrect) {
                 containerState = "wrong";
-                circleState = "wrong";
+                letterState = "wrong";
               } else {
                 containerState = "muted";
               }
@@ -520,12 +517,12 @@ export default function QuestionCard(props: QuestionCardProps) {
                 }}
               >
                 <span
-                  className="mono w-7 h-7 rounded-full border flex items-center justify-center text-[12px] shrink-0"
-                  style={letterCircleStyle(circleState)}
+                  className="opt-letter"
+                  style={letterStyle(letterState)}
                 >
                   {letter}
                 </span>
-                <span className="text-[14px]" style={{ color: "var(--fg-1)" }}>
+                <span className={bookFont.className} style={{ fontSize: 16.5, color: "var(--fg-1)" }}>
                   <MathText text={text} />
                 </span>
               </button>

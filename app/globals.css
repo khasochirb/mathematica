@@ -471,6 +471,46 @@
   line-height: 1.55;
   color: var(--fg);
 }
+/* A data table inside a problem (components/esh/MathText.tsx). */
+.text-table {
+  display: table;
+  border-collapse: collapse;
+  margin: 0.6em 0;
+  font-size: 0.95em;
+}
+.text-table > [role="row"] {
+  display: table-row;
+}
+.text-table > [role="row"] > * {
+  display: table-cell;
+  border: 1px solid var(--line-strong);
+  padding: 0.25em 0.8em;
+  text-align: center;
+}
+.text-table [role="columnheader"] {
+  font-weight: 600;
+}
+/* Answer letters in every test: a square, as on the printed papers. */
+.opt-letter {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 4px;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--fg-1);
+}
+.opt-letter[data-on] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
 .q-math .var {
   font-style: italic;
   color: var(--accent);

@@ -2,12 +2,12 @@
 // designs on top, keyed by the .pp-<style> class on the root:
 //   .pp-sat       Digital SAT booklet: Helvetica-style headings, Times-style
 //                 body, navy part banners, black number tabs, answer boxes
-//   .pp-standard  every generated worksheet and course exam: ink navy on
-//                 white, serif title, hairline rules, hanging numerals
+//   .pp-standard  practice sheets and course exams: the same booklet look,
+//                 one problem under another, an answer box at the right
 //   .pp-ib        IB exam paper: plain sans, [Maximum mark] headers, part
 //                 marks in the right margin, dotted answer lines
-//   .pp-esh       ЭШ booklet: serif body, two columns in section I, points
-//                 under each number, a bubble answer sheet
+//   .pp-esh       ЭШ booklet: Arial body, one question column with working
+//                 space beside it, mirrored headers, a bubble answer sheet
 //
 // The running header and footer live in @page margin boxes, so they repeat
 // on every page with no layout tricks. Full tests use named pages (one per
@@ -19,7 +19,7 @@ function cssString(s: string): string {
   return `"${s.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/[\r\n]+/g, " ")}"`;
 }
 
-export function printCss(sheet: Sheet, fonts: { sans: string; serif: string }, named: boolean): string {
+export function printCss(sheet: Sheet, fonts: { sans: string; serif: string; math: string }, named: boolean): string {
   const { sans, serif } = fonts;
   const mn = sheet.lang === "mn";
   const running =
@@ -29,15 +29,14 @@ export function printCss(sheet: Sheet, fonts: { sans: string; serif: string }, n
         ? [sheet.kicker, sheet.title, sheet.subtitle].filter(Boolean).join(" · ")
         : sheet.style === "esh"
           ? `Математик · ${sheet.subtitle}`
-          : [sheet.kicker, sheet.title, sheet.facts?.slice(1).join(" · ")].filter(Boolean).join(" · ");
-  const std = sheet.style === "standard";
-  const navy = sheet.style === "sat" ? "#22409a" : "#0a74da";
-  // Text is the book face everywhere except the IB paper, whose layout is a
-  // plain sans throughout.
-  const bodyFont = sheet.style === "ib" ? sans : serif;
+          : [sheet.kicker, sheet.title, sheet.facts?.slice(1).join(" · ")].filter(Boolean).join(" — ");
+  const navy = "#22409a";
+  // Text is the book face everywhere except the IB and ЭШ papers, which the
+  // real ones set in Arial.
+  const bodyFont = sheet.style === "ib" || sheet.style === "esh" ? sans : serif;
   const answersLabel = mn ? "Хариу" : "Answers";
 
-  const sectionPages = named
+  const sectionPages = named && sheet.style !== "ib" && !sheet.esh
     ? sheet.sections
         .map((s, i) => `@page s${i} { @top-right { content: ${cssString(s.label)}; } }`)
         .concat([
@@ -48,10 +47,42 @@ export function printCss(sheet: Sheet, fonts: { sans: string; serif: string }, n
         .join("\n")
     : "";
 
+  // An IB paper: "– 3 –" centred at the top, the paper code at the right.
+  const ibCode = sheet.ib ? `MP/${/analysis/.test(sheet.ib.course) ? "AA" : "AI"}${sheet.ib.level[0]}L/P${sheet.ib.paper}` : "";
   const margin = `font-family: ${sans}; font-size: 8.5pt; color: #333;`;
 
-  // The standard sheet runs lighter: hairlines in ink navy, page n / N.
-  const rule = std ? "0.4pt solid #9fb0c6" : "0.6pt solid #111";
+  const rule = "0.6pt solid #111";
+
+  const ibPages =
+    sheet.style === "ib"
+      ? `@page {
+          margin: 22mm 17mm 20mm 17mm;
+          @top-left { content: none; border: 0; }
+          @top-center { content: "– " counter(page) " –"; font-family: ${sans}; font-size: 10pt; color: #111; }
+          @top-right { content: ${cssString(ibCode)}; border: 0; padding: 0; margin: 0; vertical-align: middle; }
+          @bottom-center { content: none; }
+        }
+        @page :first { @top-center { content: none; } @top-right { content: none; } }`
+      : "";
+
+  // ЭШ: odd and even pages mirror each other, header and footer in italics.
+  const eshPages = sheet.esh
+    ? (["right", "left"] as const)
+        .map((side) => {
+          const [outer, inner] = side === "right" ? ["left", "right"] : ["right", "left"];
+          const font = `font-family: ${sans}; font-size: 10pt; font-style: italic; color: #111;`;
+          const head = `${font} vertical-align: bottom; padding-bottom: 0.6mm; margin-bottom: 4mm; border-bottom: ${rule};`;
+          return `@page :${side} {
+            margin: 23mm 19mm 22mm 19mm;
+            @top-${outer} { content: "Математик"; ${head} }
+            @top-${inner} { content: ${cssString(sheet.esh!.variant)}; ${head} }
+            @bottom-${outer} { content: ${cssString(sheet.esh!.exam)}; ${font} }
+            @bottom-center { content: counter(page); font-family: ${sans}; font-size: 10pt; color: #111; }
+            @bottom-${inner} { content: "mongolpotential.com"; font-family: ${sans}; font-size: 7.5pt; color: #777; }
+          }`;
+        })
+        .join("\n")
+    : "";
 
   return `
     html, body { background: #fff !important; }
@@ -59,17 +90,16 @@ export function printCss(sheet: Sheet, fonts: { sans: string; serif: string }, n
     main { padding: 0 !important; }
     @page {
       size: A4;
-      margin: 17mm 17mm 18mm 17mm;
-      @top-left { content: ${cssString(running)}; ${margin} vertical-align: bottom; padding-bottom: 2mm; border-bottom: ${rule}; }
-      @top-right { content: "Mongol Potential"; ${margin} vertical-align: bottom; padding-bottom: 2mm; border-bottom: ${rule}; }
-      @bottom-center { content: counter(page)${std ? ' " / " counter(pages)' : ""}; ${margin} }
+      margin: 20mm 17mm 18mm 17mm;
+      @top-left { content: ${cssString(running)}; ${margin} vertical-align: bottom; padding-bottom: 1.5mm; margin-bottom: 3mm; border-bottom: ${rule}; }
+      @top-right { content: "Mongol Potential"; ${margin} vertical-align: bottom; padding-bottom: 1.5mm; margin-bottom: 3mm; border-bottom: ${rule}; }
+      @bottom-center { content: counter(page); ${margin} }
       @bottom-right { content: "mongolpotential.com"; font-family: ${sans}; font-size: 7.5pt; color: #777; }
     }
-    @page :first {
-      @top-left { content: none; border: 0; }
-      @top-right { content: none; border: 0; }
-    }
+    ${sheet.esh ? "" : "@page :first { @top-left { content: none; border: 0; } @top-right { content: none; border: 0; } }"}
     ${sectionPages}
+    ${ibPages}
+    ${eshPages}
 
     .mp-print {
       --fg: #111; --fg-1: #222; --fg-2: #444; --fg-3: #666;
@@ -78,7 +108,7 @@ export function printCss(sheet: Sheet, fonts: { sans: string; serif: string }, n
       --navy: ${navy};
       font-family: ${bodyFont};
       /* The site's own faces are loaded Latin-only; inside the sheet every
-         one of them (headings, figure labels) resolves to the embedded Noto. */
+         one of them (headings, figure labels) resolves to the embedded face. */
       --font-inter: ${sans}; --font-space-grotesk: ${sans}; --font-serif: ${serif}; --font-mono: ${sans};
       color: #111; background: #fff;
       font-size: 10.5pt; line-height: 1.4;
@@ -89,7 +119,7 @@ export function printCss(sheet: Sheet, fonts: { sans: string; serif: string }, n
     /* One body face for everything but the maths. !important because figure
        components set fonts inline (serif labels, mono axes). */
     .mp-print *:not(.katex, .katex *) { font-family: ${bodyFont} !important; }
-    .mp-print :is(h1:not(.mh-title), h2, th, .pp-h2, .pp-banner, .pp-banner *, .pp-num, .pp-box-h, .pp-spr, .pp-spr *, .pp-tag, .pp-name, .pp-name *, .pp-key-sh, .pp-stop b, .pp-table td, .pp-key-n, .pp-corner *, .esh-band, .esh-sec h2, .esh-sheet-h, .esh-gn, .esh-bub, .ib-max, .ib-pm, .mh-kicker, .mh-facts, .mh-facts *, .mh-fill, .mh-fill *, .st-num, .st-options li > b, .st-answer span, .st-lines span, .st-part h2, .st-part h2 *, .st-key-of, .st-topics h3, .st-topics b) { font-family: ${sans} !important; }
+    .mp-print :is(h1, h2, th, .pp-h2, .pp-banner, .pp-banner *, .pp-num, .pp-box-h, .pp-spr, .pp-spr *, .pp-tag, .pp-name, .pp-name *, .pp-key-sh, .pp-stop b, .pp-table td, .pp-key-n, .pp-corner *, .esh-band, .esh-sec h2, .esh-sheet-h, .esh-gn, .esh-bub, .pp-options li > b, .st-lines span, .st-key-of, .st-topics h3, .st-topics b) { font-family: ${sans} !important; }
     /* Words inside formulas (\\text{эсвэл}): KaTeX's own fonts have no
        Cyrillic, so its fallback spans get the body face. */
     .mp-print .katex .cyrillic_fallback, .mp-print .katex .latin_fallback { font-family: ${bodyFont} !important; }
@@ -117,6 +147,7 @@ export function printCss(sheet: Sheet, fonts: { sans: string; serif: string }, n
     .pp-name { display: flex; align-items: flex-end; gap: 2mm; margin: 7mm 0 2mm; font-size: 10pt; text-align: left; }
     .pp-line { display: inline-block; border-bottom: 0.8pt solid #111; width: 38mm; height: 4mm; margin-right: 8mm; }
     .pp-line-long { flex: 1; }
+    .pp-line-short { width: 14mm; margin-right: 0; }
     .pp-table { margin: 6mm auto 0; border-collapse: collapse; font-size: 9.5pt; text-align: left; }
     .pp-table th { background: var(--navy); color: #fff; font-weight: 600; padding: 1.4mm 4mm; border: 0.6pt solid var(--navy); }
     .pp-table td { padding: 1.1mm 4mm; border: 0.6pt solid #111; }
@@ -156,7 +187,10 @@ export function printCss(sheet: Sheet, fonts: { sans: string; serif: string }, n
     .pp-img { display: block; max-width: min(100%, 95mm); max-height: 55mm; width: auto; height: auto; margin: 2mm auto 0; }
     .pp-options { list-style: none; padding: 0; margin: 2.5mm 0 0; display: grid; gap: 2mm 5mm; }
     .pp-options li { break-inside: avoid; display: flex; gap: 1.2mm; align-items: baseline; }
-    .pp-options li > b { flex-shrink: 0; }
+    /* Choices: the letter in a square, as Khas asked (23 Dec 2026). */
+    .pp-options li { gap: 2.4mm; }
+    .pp-options li > b { flex-shrink: 0; width: 5.2mm; height: 5.2mm; border: 0.8pt solid #111; border-radius: 0.6mm; font-size: 8pt; line-height: 1;
+      display: inline-flex; align-items: center; justify-content: center; position: relative; top: -0.2mm; }
     /* A choice never breaks inside its formula ("sin 2x + / C"). */
     .pp-options li .katex { white-space: nowrap; }
     .pp-spr { display: flex; justify-content: flex-end; align-items: center; gap: 2mm; margin-top: 2mm; font-size: 9.5pt; font-weight: 700; }
@@ -184,30 +218,21 @@ export function printCss(sheet: Sheet, fonts: { sans: string; serif: string }, n
     .pp-promo { margin-top: 2.5mm !important; padding-top: 2mm; border-top: 0.4pt solid #ccc; font-size: 8.5pt; color: #333; }
     .pp-promo-end { margin-top: 4mm; }
 
-    /* ---- standard worksheet ------------------------------------------------ */
-    .pp-standard { --ink: #0f2747; --hair: #c9d3e0; font-size: 11pt; line-height: 1.45; }
-    .mh { text-align: left; padding: 0; margin-bottom: 3mm; }
-    .mh-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10mm; }
-    .mh-kicker { font-size: 9.5pt; font-weight: 700; color: var(--navy); letter-spacing: 0.02em; }
-    .mh-title { font-size: 27pt; font-weight: 400; line-height: 1.1; letter-spacing: -0.012em; color: var(--ink); margin: 1.2mm 0 0; text-wrap: balance; }
-    .mh-sub { font-size: 10.5pt; font-style: italic; color: #43536a; margin-top: 1.8mm !important; line-height: 1.35; }
-    .mh-logo { height: 13mm; width: auto; flex-shrink: 0; display: block; }
-    .mh-facts { display: flex; font-size: 9pt; color: #33435a; margin-top: 5mm; padding: 2mm 0; border-top: 1.4pt solid var(--ink); border-bottom: 0.5pt solid var(--hair); }
-    .mh-facts span + span { margin-left: 4mm; padding-left: 4mm; border-left: 0.5pt solid #9fb0c6; }
-    .mh-fill { display: flex; align-items: flex-end; gap: 2.5mm; font-size: 9pt; color: #33435a; margin-top: 6mm; }
-    .mh-fill i { width: 34mm; border-bottom: 0.6pt solid #5b6b80; margin-right: 4mm; }
-    .mh-fill i.long { flex: 1; } .mh-fill i.short { width: 14mm; margin-right: 0; } .mh-fill i:last-child { margin-right: 0; }
-    .mh-howto { font-size: 10pt; font-style: italic; color: #43536a; margin-top: 5mm !important; }
-    .st-part { padding: 5mm 0 1.5mm; break-after: avoid; }
-    .st-part h2 { font-size: 11.5pt; font-weight: 700; color: var(--ink); margin: 0; line-height: 1.3; }
-    .st-part h2 span { color: var(--navy); margin-right: 3mm; }
-    .st-part p { font-style: italic; font-size: 10pt; color: #43536a; margin-top: 0.8mm !important; }
-    .st-item { gap: 0; padding: 3.6mm 0 4.2mm; border-top: 0.4pt solid var(--hair); }
-    .mh + .pp-sec > .pp-sec-items > .pp-keep:first-child > .st-item:first-child { border-top: 0; }
-    .st-item { align-items: baseline; }
-    .st-num { width: 10mm; flex-shrink: 0; font-size: 10.5pt; font-weight: 700; color: var(--navy); line-height: 1.45; }
+    /* ---- practice sheet and course exam (standard) ------------------------ */
+    .pp-standard { --ink: #0f2747; font-size: 11.5pt; line-height: 1.45; }
+    .st-cover { padding-top: 6mm; margin-bottom: 4mm; }
+    .st-cover .pp-h1 { font-size: 22pt; margin-top: 5mm; padding: 0 12mm; text-wrap: balance; }
+    .st-cover .pp-h2 { padding: 0 8mm; text-wrap: balance; }
+    .st-sub { font-size: 10pt; font-style: italic; color: #333; margin: 1.5mm auto 0 !important; max-width: 140mm; }
+    .st-cover .pp-tag { margin-top: 2.5mm !important; }
+    .st-cover .pp-name { margin: 7mm 0 1mm; }
+    .st-howto { font-size: 10pt; font-style: italic; color: #333; margin-top: 4mm !important; text-align: left; }
+    /* One column, one rhythm: tab, problem, answer box, the same gap. */
+    .st-item { gap: 5mm; padding: 3.2mm 0 5.2mm; }
+    .st-item .pp-num { min-width: 7mm; margin-top: 0.5mm; }
     .st-item .pp-fig { margin: 3mm 0 1mm; max-width: 118mm; }
     .st-item .pp-fig > div { justify-content: flex-start; }
+    .st-item .pp-spr { margin-top: 2.5mm; }
     .st-beside { display: grid; grid-template-columns: minmax(0, 1fr) 66mm; gap: 6mm; align-items: start; }
     .st-beside .pp-fig { margin: 0.5mm 0 0; display: flex; justify-content: flex-end; }
     .st-beside .pp-fig svg { max-height: 46mm; }
@@ -217,29 +242,17 @@ export function printCss(sheet: Sheet, fonts: { sans: string; serif: string }, n
     .pp-standard .pp-fig rect[rx="4"] { fill: #a9c0dc !important; stroke: #0f2747; }
     .pp-standard .pp-fig [stroke="#3b82f6" i] { stroke: #0f2747; } .pp-standard .pp-fig [fill="#3b82f6" i] { fill: #0f2747; }
     .pp-standard .pp-fig path[stroke="#f97316" i] { stroke: #9a4a07; stroke-dasharray: 6 4; } .pp-standard .pp-fig [fill="#f97316" i] { fill: #9a4a07; }
-    .st-options { margin-top: 2.8mm; gap: 2.2mm 6mm; }
-    .st-options li { gap: 2.2mm; align-items: center; }
-    .st-options li > b { width: 5mm; height: 5mm; border: 0.6pt solid #6b7b90; border-radius: 50%; font-size: 7.5pt; font-weight: 700; color: var(--ink); display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
-    .st-answer { display: flex; justify-content: flex-end; align-items: flex-end; gap: 2.5mm; margin-top: 3.5mm; font-size: 8.5pt; color: #43536a; }
-    .st-answer i { width: 46mm; border-bottom: 0.6pt solid #5b6b80; }
-    .st-lines { font-size: 8.5pt; color: #43536a; margin-top: 3mm; }
-    .st-lines i { display: block; height: 7.5mm; border-bottom: 0.6pt solid #9fb0c6; }
-    .mp-print.pp-standard h2.pp-key-h { font-size: 22pt; text-align: left; color: var(--ink); font-family: ${serif} !important; font-weight: 400; margin: 0; padding-top: 5mm; line-height: 1.15; }
-    .st-key-of { font-size: 9pt; color: #43536a; padding: 1.5mm 0 3mm; border-bottom: 1.4pt solid var(--ink); }
-    .pp-standard .pp-key-sec { margin: 0 0 3mm; break-inside: auto; }
-    .pp-standard .pp-key-sh { margin-top: 3mm; border: 0; font-size: 9.5pt; }
-    .pp-standard .pp-key-list { font-size: 10pt; }
-    .pp-standard .pp-key-list li { padding: 1.5mm 0; border-bottom: 0.4pt solid var(--hair); gap: 0; }
-    .pp-standard .pp-key-n { width: 9mm; background: none; color: var(--navy); font-size: 9pt; height: auto; justify-content: flex-start; padding: 0; align-items: baseline; }
-    .pp-standard .pp-key-list li { align-items: baseline; }
+    .st-lines { font-size: 9.5pt; font-weight: 700; margin-top: 2.5mm; }
+    .st-lines i { display: block; height: 7.5mm; border-bottom: 0.6pt solid #555; }
+    .st-key-of { font-size: 9.5pt; text-align: center; color: #333; margin: -3mm 0 4mm !important; }
+    .pp-standard .pp-key-list { font-size: 10.5pt; }
+    .pp-standard .pp-key-list li { padding: 1.1mm 0; }
     .st-topics { margin-top: 5mm; break-inside: avoid; font-size: 9.5pt; }
     .st-topics h3 { font-size: 9.5pt; font-weight: 700; color: var(--navy); margin: 0 0 1mm; }
-    .st-topics ul { list-style: none; margin: 0; padding: 0; }
-    .st-topics li { display: flex; justify-content: space-between; gap: 6mm; padding: 0.9mm 0; }
-    .st-topics b { font-weight: 400; font-size: 8.5pt; color: #43536a; text-align: right; }
-    .pp-standard .pp-solutions { border: 0; border-top: 0.5pt solid var(--hair); border-radius: 0; padding: 4mm 0 0; color: #33435a; }
-    .pp-standard .pp-promo { border: 0; padding: 0; margin-top: 1.5mm !important; color: #5b6b80; }
-    .pp-standard .pp-url { color: var(--ink); }
+    .st-topics ul { list-style: none; margin: 0; padding: 0; column-count: 2; column-gap: 10mm; }
+    .text-table { margin: 2mm 0; } .text-table > [role="row"] > * { border-color: #111; }
+    .st-topics li { display: flex; justify-content: space-between; gap: 6mm; padding: 0.9mm 0; break-inside: avoid; }
+    .st-topics b { white-space: nowrap; font-weight: 400; font-size: 8.5pt; color: #333; text-align: right; }
 
     /* ---- SAT reference sheet ---------------------------------------------- */
     .ref-h { margin-bottom: 6mm; }
@@ -250,63 +263,79 @@ export function printCss(sheet: Sheet, fonts: { sans: string; serif: string }, n
     .ref-cap { font-size: 9.5pt; }
     .ref-facts { margin-top: 8mm; border: 0.8pt solid #999; border-radius: 2mm; background: #f4f4f4; padding: 3mm 5mm; font-size: 10pt; }
 
-    /* ---- IB paper ---------------------------------------------------------- */
-    .pp-ib { font-size: 10.5pt; }
-    .ib-cover { position: relative; margin-bottom: 6mm; }
-    .ib-cover { padding-top: 9mm; }
-    .ib-course { font-size: 15pt; font-weight: 700; padding-right: 45mm; }
-    .ib-level, .ib-paper { font-size: 13pt; margin-top: 1mm; }
-    .ib-rule { border-top: 1.4pt solid #111; margin: 5mm 0 4mm; }
-    .ib-meta { font-size: 10.5pt; line-height: 1.6; }
-    .ib-cand { display: flex; align-items: center; justify-content: flex-end; gap: 4mm; margin-top: 6mm; font-size: 9.5pt; }
+    /* ---- IB paper ----------------------------------------------------------
+       The real paper sets Arial text with Times maths, and puts nothing but
+       the page number and paper code around the question. */
+    .pp-ib { font-size: 11pt; line-height: 1.4; }
+    .pp-ib .katex { font-family: ${fonts.math}, KaTeX_Main; }
+    .pp-ib .katex :is(.mathnormal, .mathit) { font-family: ${fonts.math}, KaTeX_Math; font-style: italic; }
+    .ib-cover { position: relative; padding-top: 14mm; }
+    .ib-course { font-size: 15pt; font-weight: 700; line-height: 1.35; padding-right: 45mm; }
+    .ib-session { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 9mm; }
+    .ib-meta { font-size: 11pt; line-height: 1.7; }
+    .ib-cand { display: flex; flex-direction: column; gap: 1.5mm; font-size: 10pt; }
     .ib-cells { display: inline-flex; }
-    .ib-cells span { width: 6.5mm; height: 8mm; border: 0.8pt solid #111; margin-left: -0.8pt; }
-    .ib-instr { margin-top: 9mm; }
-    .ib-instr-h { font-weight: 700; font-size: 11pt; margin-bottom: 2mm; }
+    .ib-cells span { width: 7.5mm; height: 9mm; border: 0.8pt solid #111; margin-left: -0.8pt; }
+    .ib-rule { border-top: 0.8pt solid #111; margin: 6mm 0 5mm; }
+    .ib-instr-h { font-weight: 700; font-size: 11pt; margin-bottom: 3mm; }
     .ib-instr ul { margin: 0; padding-left: 5mm; list-style: disc; }
-    .ib-instr li { margin: 1.6mm 0; }
-    .ib-disclaimer { margin-top: 14mm !important; font-size: 8.5pt; color: #555; border-top: 0.5pt solid #999; padding-top: 2mm; }
-    .ib-sec { margin-bottom: 4mm; break-after: avoid; }
-    .ib-sec h2 { font-size: 13pt; font-weight: 700; margin: 0 0 2mm; text-align: center; }
-    .ib-sec p { font-size: 10pt; margin-bottom: 1.5mm !important; }
-    .ib-note { font-style: italic; font-size: 9pt !important; color: #333; }
-    .ib-item { display: block; padding: 3mm 0 5mm; border-top: 0.5pt solid #bbb; }
-    .ib-qhead { display: flex; justify-content: space-between; margin-bottom: 2mm; }
-    .ib-inline { display: flex; gap: 2mm; }
-    .ib-inline .ib-qhead { margin: 0; min-width: 6mm; }
-    .ib-inline .ib-qbody { flex: 1; padding-left: 0; }
-    .ib-max { font-weight: 700; font-size: 10pt; }
-    .ib-qbody { padding-left: 7mm; }
-    .ib-part { display: flex; gap: 3mm; margin-top: 2mm; align-items: baseline; }
+    .ib-instr li { margin: 2mm 0; padding-left: 1mm; }
+    .ib-disclaimer { margin-top: 22mm !important; font-size: 8.5pt; color: #555; border-top: 0.5pt solid #999; padding-top: 2mm; }
+    .ib-sec { margin-bottom: 5mm; break-after: avoid; }
+    .ib-sec h2 { font-size: 12pt; font-weight: 700; margin: 5mm 0 4mm; text-align: center; }
+    .ib-stopbox { border: 0.8pt solid #111; text-align: center; padding: 2.5mm; width: 92mm; margin: 0 auto !important; }
+    .ib-item { display: block; padding: 2mm 0 7mm; }
+    .ib-plain { display: grid; grid-template-columns: 9mm 1fr; } .ib-plain .ib-qbody { padding: 0; } .ib-plain .ib-box { grid-column: 1 / -1; margin-top: 4mm; }
+    .ib-own-page { padding: 0; }
+    .ib-own-page + .ib-own-page, .ib-own-page + .pp-keep, .pp-keep + .ib-own-page { break-before: page; page-break-before: always; }
+    .ib-qhead { display: flex; margin-bottom: 3mm; }
+    .ib-qhead b { width: 9mm; flex-shrink: 0; }
+    .ib-qbody { padding-left: 9mm; }
+    .ib-part { display: flex; gap: 3mm; margin-top: 3mm; align-items: baseline; }
     .ib-pl { flex-shrink: 0; min-width: 8mm; }
     .ib-pb { flex: 1; }
-    .ib-pm { flex-shrink: 0; font-weight: 700; font-size: 10pt; }
-    .ib-lines { margin-top: 4mm; }
-    .ib-lines div { height: 7.5mm; border-bottom: 0.8pt dotted #555; }
-    .pp-ib .pp-name { margin-top: 6mm; }
+    .ib-pm { flex-shrink: 0; margin-left: 6mm; }
+    .ib-box { box-sizing: border-box; overflow: hidden; border: 0.8pt solid #111; margin-top: 6mm; padding: 0 5mm; }
+    .ib-box div { box-sizing: border-box; height: 8.4mm; border-bottom: 1pt dotted #444; }
 
-    /* ---- ЭШ booklet -------------------------------------------------------- */
-    .esh-cover { position: relative; text-align: center; }
-    .esh-band { margin-top: 10mm; font-size: 11pt; font-weight: 700; letter-spacing: 0.12em; border-top: 1.4pt solid #111; border-bottom: 1.4pt solid #111; padding: 2mm 0; }
-    .esh-subject { font-size: 30pt; font-weight: 700; letter-spacing: 0.14em; margin: 12mm 0 2mm; }
-    .esh-variant { font-size: 14pt; }
-    .esh-id { margin: 12mm auto 0; text-align: left; border: 0.8pt solid #111; padding: 4mm 5mm; }
-    .esh-id-row { display: flex; align-items: center; gap: 3mm; margin: 2mm 0; font-size: 10.5pt; }
-    .esh-id .ib-cells span { width: 7mm; height: 8.5mm; }
-    .esh-instr { margin-top: 10mm; text-align: left; }
-    .esh-instr-h { font-weight: 700; font-size: 11.5pt; text-align: center; margin-bottom: 3mm; }
-    .esh-instr ol { margin: 0; padding-left: 6mm; list-style: decimal; }
-    .esh-instr li { margin: 2mm 0; }
-    .esh-cover .ib-disclaimer { text-align: left; }
-    .esh-sec { margin-bottom: 4mm; break-after: avoid; border: 1pt solid #111; padding: 2mm 4mm; }
-    .esh-sec h2 { font-size: 12pt; font-weight: 700; margin: 0; }
-    .esh-sec p { font-size: 9.5pt; margin-top: 1mm !important; }
-    .esh-cols { column-count: 2; column-gap: 8mm; column-rule: 0.5pt solid #999; }
-    .esh-item { padding: 1.5mm 0 3.5mm; }
-    .esh-item .pp-num { align-self: flex-start; flex-direction: column; height: auto; padding: 0.6mm 1mm; background: transparent; color: #111; border: 0.9pt solid #111; min-width: 7mm; line-height: 1.15; }
-    .esh-item .pp-num small { font-size: 6pt; font-weight: 400; white-space: nowrap; }
-    .esh-cols .pp-options { gap: 1.2mm 3mm; }
-    .esh-cols .pp-fig, .esh-cols .pp-img { max-width: 100%; }
+    /* ---- ЭШ booklet --------------------------------------------------------
+       Measured from the 2026 booklet: Arial 11 pt, a 110 mm question column,
+       the rest of the line left for working and figures. */
+    .pp-esh { font-size: 11pt; line-height: 1.3; }
+    .pp-esh .katex { font-family: ${fonts.math}, KaTeX_Main; }
+    .pp-esh .katex :is(.mathnormal, .mathit) { font-family: ${fonts.math}, KaTeX_Math; font-style: italic; }
+    .esh-h { font-size: 11pt; font-weight: 700; text-align: center; margin: 0 0 3mm; }
+    .esh-formulas { margin: 0 0 0 13mm; padding: 0; list-style: decimal; }
+    .esh-formulas li { padding-left: 1.5mm; margin: 0.8mm 0; }
+    .esh-formulas .katex-display { margin: 1mm 0; }
+    .esh-formulas table { border-collapse: collapse; margin: 1mm auto; }
+    .esh-formulas td { border: 0.7pt solid #111; min-width: 18mm; white-space: nowrap; text-align: center; padding: 0.7mm 1mm; }
+    .esh-plane-h { margin: 1mm 0 3mm 13mm !important; }
+    .esh-plane { display: block; width: 126mm; margin: 0 auto; }
+    .esh-luck { text-align: center; margin-top: 7mm !important; }
+    .esh-own { text-align: center; font-size: 7.5pt; color: #666; margin-top: 2mm !important; }
+    .esh-sec { break-after: avoid; margin-bottom: 4mm; }
+    .esh-sec h2 { font-size: 11pt; font-weight: 700; text-align: center; margin: 0 0 3mm; }
+    .esh-sec p { text-align: justify; }
+    .esh-group { font-size: 11pt; font-weight: 700; text-decoration: underline; margin: 0 0 3mm; }
+    .esh-item { display: block; padding: 0 0 4.5mm; }
+    .esh-row { display: grid; grid-template-columns: 8mm 102mm 1fr; }
+    .esh-q .pp-statement { text-align: justify; }
+    .esh-row > .pp-fig, .esh-row > .pp-img { grid-column: 3; justify-self: end; align-self: center; width: auto; height: auto; max-width: 56mm; max-height: 52mm; margin: 0 0 0 4mm; }
+    .esh-item .pp-options { margin: 1.5mm 0 0 2mm; gap: 1.2mm 2mm; align-items: center; }
+    .esh-item .pp-options li { white-space: nowrap; }
+    .esh-item .pp-options li > b { all: unset; margin-right: 1.5mm; }
+    .esh-problem { display: block; padding: 0 0 3mm; }
+    .esh-stem { display: grid; grid-template-columns: 9mm 1fr; margin-bottom: 2mm; text-align: justify; }
+    .esh-steps { padding-left: 9mm; }
+    .esh-steps.esh-has-fig { display: grid; grid-template-columns: 1fr 58mm; gap: 4mm; }
+    .esh-steps .pp-img, .esh-steps .pp-fig { width: auto; height: auto; max-width: 58mm; max-height: 62mm; margin: 0; justify-self: end; }
+    .esh-step { display: grid; grid-template-columns: 7mm 1fr auto; margin: 2.2mm 0; }
+    .esh-step .katex-display { margin: 1.5mm 0; }
+    .esh-pts { align-self: end; padding-left: 3mm; white-space: nowrap; }
+    .esh-work { height: 26mm; }
+    .esh-id { display: flex; align-items: center; gap: 3mm; margin: 0 0 4mm; font-size: 10pt; white-space: nowrap; }
+    .esh-id .ib-cells span { width: 6mm; height: 7mm; }
     .esh-sheet-h { font-weight: 700; font-size: 11pt; margin: 5mm 0 2mm; }
     .esh-grid { display: flex; justify-content: space-between; gap: 6mm; }
     .esh-grid table { border-collapse: collapse; }

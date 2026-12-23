@@ -10,9 +10,13 @@
 //              Digital SAT booklet (parts/modules, answer boxes, reference sheet)
 //   ib       — IB bank units and IB papers, laid out like an IB exam paper
 //              ([Maximum mark: N], part marks in the margin, answer lines)
-//   esh      — ЭШ papers, laid out like the ЭШ booklet (points per question,
-//              I/II хэсэг, an answer grid)
-//   standard — every other bank unit and course exam
+//   esh      — ЭШ papers, laid out like the official booklet (formula page,
+//              one question column with working space beside it, points as
+//              group headings), then our own answer sheet
+//   standard — every practice set, and the exams of the other courses
+//
+// Practice sets are write-in, whatever the bank: choices are for exam papers
+// (lib/bank-practice.ts).
 
 import type { FigureSpec, GeoDiagramSpec } from "@/lib/genmath-interactive";
 import {
@@ -23,7 +27,9 @@ import {
 } from "@/lib/problem-bank";
 import { getBankMirrorMn, getBankTopic, getIbBankTopic, getSatBankTopic } from "@/lib/bank-data";
 import { formAnswerMode, seededOptionOrder } from "@/lib/bank-answer";
+import { practiceTopic } from "@/lib/bank-practice";
 import { buildSlots, spreadIndex } from "@/lib/bank-slots";
+import { wordy } from "@/lib/written-answer";
 import { getCourseExam } from "@/lib/course-exam";
 import { EXAMS_MN } from "@/lib/course-exam-mn";
 import { getTestInfo } from "@/lib/esh-questions";
@@ -53,6 +59,8 @@ export type SheetItem = {
   spr?: boolean;
   /** ЭШ: points the question is worth. */
   points?: number;
+  /** ЭШ: the points heading printed above the first question of a group. */
+  heading?: string;
   /** ЭШ section 2: the slot letters to fill (a, b, …), for the answer sheet. */
   slots?: string[];
   /** IB: the question's maximum mark; its parts carry their own marks. */
@@ -101,6 +109,8 @@ export type Sheet = {
   topics?: { title: string; path: string; items: string[] }[];
   /** IB: paper facts for the cover. */
   ib?: { course: string; level: string; paper: number; minutes: number; totalMarks: number; calculator: boolean };
+  /** ЭШ: the variant (header) and the exam line (footer). */
+  esh?: { variant: string; exam: string };
   /** SAT tests: print the formula reference sheet at the back. */
   reference?: boolean;
   /** Site path with the step-by-step solutions, printed with the key. */
@@ -142,13 +152,13 @@ export function resolveBank(slug: string): { topic: BankTopic; topicPath: string
 
 const byLevel = (a: BankForm, b: BankForm) => a.level - b.level;
 
-/** variant id -> its number on the unit's page, where the solution opens. */
-function sitePositions(topic: BankTopic, unitId: string): Map<BankForm, Map<number, number>> {
-  const forms = unitForms(topic, unitId).sort(byLevel);
+const siteKey = (form: BankForm, vi: number) => `${form.id}:${form.variants[vi]?.id}`;
+
+/** Each problem's number on the unit's page, where the solution opens. */
+function sitePositions(practice: BankTopic, unitId: string): Map<string, number> {
+  const forms = unitForms(practice, unitId).sort(byLevel);
   const rounds = forms.reduce((m, f) => Math.max(m, f.variants.length), 0);
-  const out = new Map<BankForm, Map<number, number>>(forms.map((f) => [f, new Map()]));
-  buildSlots(forms, rounds).forEach((s, i) => out.get(s.form)!.set(spreadIndex(s.round, s.form.variants.length), i + 1));
-  return out;
+  return new Map(buildSlots(forms, rounds).map((s, i) => [siteKey(s.form, spreadIndex(s.round, s.form.variants.length)), i + 1]));
 }
 
 /** Minutes for a generated paper: two a question, to the nearest five. */
@@ -161,16 +171,20 @@ function setSheet(o: PdfOptions & { source: SetSource }): Sheet | null {
   // Mongolian only where a Mongolian mirror exists (SAT, IB and grades 2-4 are
   // English-only): never Mongolian headings around English problems.
   const mirror = o.lang === "mn" ? getBankMirrorMn(found.topic.slug) : null;
-  const topic = mirror ? localizeTopic(found.topic, mirror) : found.topic;
+  const exam = s.style === "exam";
+  const full = mirror ? localizeTopic(found.topic, mirror) : found.topic;
+  const practice = practiceTopic(found.topic);
+  // IB papers have no multiple choice at all, so their exams are write-in too.
+  const choices = exam && !s.bank.startsWith("ib-");
+  const topic = choices ? full : mirror ? localizeTopic(practice, practiceTopic(mirror)) : practice;
   const mn = !!mirror;
   const units = s.units.length ? topic.units.filter((u) => s.units.includes(u.id)) : topic.units;
   if (units.length !== (s.units.length || topic.units.length)) return null;
   const picks = pickSheets(topic, units.map((u) => u.id), s.count, s.of, s.seed)?.[s.sheet - 1];
   if (!picks) return null;
 
-  const style: SheetStyle = s.bank === "sat" ? "sat" : s.bank.startsWith("ib-") ? "ib" : "standard";
-  const exam = s.style === "exam";
-  const pos = new Map(units.map((u) => [u.id, sitePositions(topic, u.id)]));
+  const style: SheetStyle = !exam ? "standard" : s.bank === "sat" ? "sat" : s.bank.startsWith("ib-") ? "ib" : "standard";
+  const pos = new Map(units.map((u) => [u.id, sitePositions(practice, u.id)]));
 
   const items = picks.map(({ form, vi }, i): SheetItem => {
     const v = form.variants[vi];
@@ -180,10 +194,12 @@ function setSheet(o: PdfOptions & { source: SetSource }): Sheet | null {
       geoFigure: v.geoFigure,
       figure: v.figure,
       unit: form.unit,
-      sitePos: pos.get(form.unit)?.get(form)?.get(vi),
+      sitePos: pos.get(form.unit)?.get(siteKey(form, vi)),
     };
     if (v.answerFormat === "self") return { ...base, spr: true, written: true, answer: v.modelAnswer ?? "" };
     const correct = v.options[v.correctIndex] ?? "";
+    // A sentence needs lines; a word or two fits the answer box.
+    if (!choices) return { ...base, spr: true, written: wordy(correct) && correct.length > 24, answer: correct };
     if (v.printOpen || formAnswerMode(form) === "numeric") return { ...base, spr: true, answer: correct };
     const disp = seededOptionOrder(v, `${v.id}:${s.seed}`);
     return {
@@ -306,6 +322,14 @@ function eshSheet(o: PdfOptions & { source: { kind: "esh" } }): Sheet | null {
       answer: answerText ? `${q.answer}) ${answerText}` : q.answer,
     };
   });
+  // Points come in runs (1, then 2, then 3), announced above each run.
+  part1.forEach((it, i) => {
+    if (!it.points || part1[i - 1]?.points === it.points) return;
+    let end = i;
+    while (part1[end + 1]?.points === it.points) end++;
+    it.heading = `Бодлого ${it.n} - ${part1[end].n} тус бүр ${it.points} оноотой.`;
+  });
+  const sum = (items: SheetItem[]) => items.reduce((a, i) => a + (i.points ?? 0), 0);
   const s2 = getTestSection2(o.source.testKey) ?? [];
   let lastProblem = "";
   const part2: SheetItem[] = s2.map((it) => {
@@ -325,17 +349,20 @@ function eshSheet(o: PdfOptions & { source: { kind: "esh" } }): Sheet | null {
   });
   const sections: SheetSection[] = [
     {
-      label: "I хэсэг",
-      title: "Сонгох даалгавар",
-      note: "Зөв хариултын үсгийг хариултын хуудсанд будна. Даалгавар бүрийн оноог дугаарын доор бичсэн.",
+      label: "Нэгдүгээр хэсэг",
+      title: "СОНГОХ ДААЛГАВАР",
+      note: `Нэгдүгээр хэсгийн ${part1.length} сонгох даалгавар нь нийт ${sum(part1)} оноотой. Даалгавар тус бүр 5 сонгох хариулттай. Тэдгээрийн зөвхөн нэг зөв хариултыг сонгож, хариултын хуудсанд будаж тэмдэглээрэй. Зураг бодит хэмжээтэй биш байж болохыг анхаараарай.`,
       items: part1,
     },
   ];
   if (part2.length) {
+    const problems = Array.from(new Set(s2.map((x) => x.problem)));
+    const each = problems.map((pr) => sum(part2.filter((_, i) => s2[i].problem === pr)));
+    if (each.every((x) => x === each[0])) part2[0].heading = `Хоёрдугаар хэсгийн бодлого бүр ${each[0]} оноотой.`;
     sections.push({
-      label: "II хэсэг",
-      title: "Нөхөх даалгавар",
-      note: "Хүрээтэй нүд бүрт нэг цифр эсвэл тэмдэг бичнэ.",
+      label: "Хоёрдугаар хэсэг",
+      title: "НӨХӨХ ДААЛГАВАР",
+      note: "Хүрээтэй үсэг бүрийн оронд нэг цифр эсвэл тэмдэг тохирно. Хариугаа хариултын хуудасны 2-р хэсэгт бичээрэй. Зураг бодит хэмжээтэй биш байж болохыг анхаараарай.",
       items: part2,
     });
   }
@@ -349,6 +376,10 @@ function eshSheet(o: PdfOptions & { source: { kind: "esh" } }): Sheet | null {
       ? `I хэсэг: ${part1.length} даалгавар · II хэсэг: ${new Set(s2.map((x) => x.problem)).size} бодлого`
       : `${part1.length} даалгавар`,
     sections,
+    esh: {
+      variant: info.isPracticeSet ? info.label : (info.label.split(" · ")[1] ?? info.label),
+      exam: info.isPracticeSet ? "Элсэлтийн шалгалтын дасгал" : `Элсэлтийн шалгалт ${info.key.slice(0, 4)}`,
+    },
     // The list, not the paper: opening the paper itself starts the timer.
     solutionsPath: `/practice/esh/test?type=${info.isPracticeSet ? "practice" : "previous"}`,
     solutionsMode: "sit",
@@ -431,7 +462,7 @@ function ibSheet(o: PdfOptions & { source: { kind: "ib" } }): Sheet | null {
     {
       label: "Section A",
       title: "",
-      note: "Answer **all** questions. Answers must be written within the answer space provided. Working may be continued below the lines, if necessary.",
+      note: "Answer **all** questions. Answers must be written within the answer boxes provided. Working may be continued below the lines, if necessary.",
       items: a,
     },
   ];
@@ -439,7 +470,7 @@ function ibSheet(o: PdfOptions & { source: { kind: "ib" } }): Sheet | null {
     sections.push({
       label: "Section B",
       title: "",
-      note: "Answer **all** questions on separate paper. Start each question on a new page.",
+      note: "Answer **all** questions on separate paper. Please start each question on a new page.",
       items: b,
     });
   }

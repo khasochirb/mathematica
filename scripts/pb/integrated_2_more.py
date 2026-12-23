@@ -284,7 +284,8 @@ def g_factor_by_grouping():
                     "statement": "Factor $%s$ completely." % quad(a, b, c),
                     "correct": "$(%s)(%s)$" % (lin(a, p), lin(1, q)),
                     "dvals": [
-                        "$(%s)(%s)$" % (lin(a, q), lin(1, p)),
+                        # swapped constants; with a = 1 that is the same answer
+                        "$(%s)(%s)$" % ((lin(a, q), lin(1, p)) if a != 1 else (lin(1, p), lin(1, -q))),
                         "$(%s)(%s)$" % (lin(a, -p), lin(1, -q)),
                         "$(%s)(%s)$" % (lin(a, b), lin(1, c)),
                     ],

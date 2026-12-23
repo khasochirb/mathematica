@@ -3,6 +3,7 @@ import BankGate from "@/components/bank/BankGate";
 import BankRunner from "@/components/bank/BankRunner";
 import { IB_BANK_CHROME } from "@/components/bank/bank-chrome";
 import { getIbBankTopic, type IbBankTier } from "@/lib/bank-data";
+import { practiceTopic } from "@/lib/bank-practice";
 import { getBankUnit } from "@/lib/problem-bank";
 
 const TIERS: IbBankTier[] = ["sl", "hl"];
@@ -22,7 +23,7 @@ export function generateMetadata({ params }: { params: { tier: string; unit: str
 export default function IbBankUnitPracticePage({ params }: { params: { tier: string; unit: string } }) {
   if (!TIERS.includes(params.tier as IbBankTier)) notFound();
   const tier = params.tier as IbBankTier;
-  const topic = getIbBankTopic(tier);
+  const topic = practiceTopic(getIbBankTopic(tier));
   const unit = getBankUnit(topic, params.unit);
   if (!unit) notFound();
   return (

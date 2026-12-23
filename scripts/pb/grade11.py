@@ -614,6 +614,10 @@ DEG_RAD = [(30, 1, 6), (45, 1, 4), (60, 1, 3), (90, 1, 2), (120, 2, 3), (135, 3,
 
 
 def _g_degrees_to_radians():
+    def rad(a, b):
+        top = "\\pi" if a == 1 else "%d\\pi" % a
+        return "$%s$" % (top if b == 1 else "\\dfrac{%s}{%d}" % (top, b))
+
     for (d, p, q) in DEG_RAD:
         lbl = ("\\pi" if p == 1 and q == 1 else
                "%d\\pi" % p if q == 1 else
@@ -623,9 +627,10 @@ def _g_degrees_to_radians():
             "statement": "Convert $%d°$ to radians." % d,
             "correct": "$%s$" % lbl,
             # used 360 instead of 180 / inverted / dropped pi
-            "dvals": ["$\\dfrac{%d\\pi}{%d}$" % (p, 2 * q),
-                      "$\\dfrac{%d\\pi}{%d}$" % (q, p),
-                      "$\\dfrac{%d}{%d}$" % (p, q)],
+            "dvals": [rad(p, 2 * q),
+                      # 180 degrees inverts to itself: doubled there instead
+                      rad(q, p) if p != q else rad(2, 1),
+                      "$\\dfrac{%d}{%d}$" % (p, q) if q != 1 else "$%d$" % p],
             "explanation": ("Multiply by $\\dfrac{\\pi}{180}$: "
                             "$%d \\times \\dfrac{\\pi}{180} = %s$." % (d, lbl)),
             "check": ["Eq(Rational(%d, 180), Rational(%d, %d))" % (d, p, q)],

@@ -659,7 +659,7 @@ function SittingQuestion({ context, q }: { context: "sat" | "ib"; q: RunQuestion
                 return (
                   <div
                     key={letter}
-                    className="text-[13px] rounded-md px-3 py-1.5"
+                    className="flex items-center gap-2.5 text-[13px] rounded-md px-3 py-1.5"
                     style={{
                       border: "1px solid",
                       borderColor: isKey ? "var(--accent-line)" : isWrongPick ? "var(--danger)" : "var(--line)",
@@ -667,7 +667,7 @@ function SittingQuestion({ context, q }: { context: "sat" | "ib"; q: RunQuestion
                       color: "var(--fg-1)",
                     }}
                   >
-                    <span className="mono mr-2" style={{ color: isKey ? "var(--accent)" : "var(--fg-3)" }}>
+                    <span className="opt-letter" data-on={isKey || undefined}>
                       {letter}
                     </span>
                     <MathText text={text} />

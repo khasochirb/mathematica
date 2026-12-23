@@ -3,6 +3,7 @@ import BankGate from "@/components/bank/BankGate";
 import BankRunner from "@/components/bank/BankRunner";
 import { SAT_BANK_CHROME } from "@/components/bank/bank-chrome";
 import { getSatBankTopic } from "@/lib/bank-data";
+import { practiceTopic } from "@/lib/bank-practice";
 import { getBankUnit } from "@/lib/problem-bank";
 
 export function generateStaticParams() {
@@ -15,7 +16,7 @@ export function generateMetadata({ params }: { params: { unit: string } }) {
 }
 
 export default function SatBankUnitPracticePage({ params }: { params: { unit: string } }) {
-  const topic = getSatBankTopic();
+  const topic = practiceTopic(getSatBankTopic());
   const unit = getBankUnit(topic, params.unit);
   if (!unit) notFound();
   return (

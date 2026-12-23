@@ -5,6 +5,7 @@ import useScrollToTop from "@/lib/use-scroll-to-top";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Check, X, Layers, Flag } from "lucide-react";
 import MathText from "@/components/esh/MathText";
+import { bookFont } from "@/lib/book-font";
 import GeoDiagram from "@/components/genmath/interactive/GeoDiagram";
 import TestTimer from "@/components/esh/TestTimer";
 import { useAuth } from "@/lib/auth-context";
@@ -291,7 +292,7 @@ export default function ExamRunner({ exam: examEn, examMn }: { exam: CourseExam;
           </button>
         </div>
 
-        <div className="q-math mb-4" style={{ fontSize: 16, color: "var(--fg)" }}>
+        <div className={`${bookFont.className} mb-4`} style={{ fontSize: 18, lineHeight: 1.55, color: "var(--fg)" }}>
           <MathText text={q.statement} />
         </div>
 
@@ -314,18 +315,10 @@ export default function ExamRunner({ exam: examEn, examMn }: { exam: CourseExam;
                   background: chosen ? "var(--accent-wash)" : "transparent",
                 }}
               >
-                <span
-                  className="mono text-[11px] rounded-sm flex items-center justify-center flex-shrink-0"
-                  style={{
-                    width: 22,
-                    height: 22,
-                    border: `1px solid ${chosen ? "var(--accent)" : "var(--line)"}`,
-                    color: chosen ? "var(--accent)" : "var(--fg-3)",
-                  }}
-                >
+                <span className="opt-letter" data-on={chosen || undefined}>
                   {"ABCD"[i]}
                 </span>
-                <span className="q-math" style={{ fontSize: 15, color: "var(--fg)" }}>
+                <span className={bookFont.className} style={{ fontSize: 17, color: "var(--fg)" }}>
                   <MathText text={opt} />
                 </span>
               </button>

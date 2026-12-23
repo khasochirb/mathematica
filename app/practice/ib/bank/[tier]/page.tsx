@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import BankUnitList from "@/components/bank/BankUnitList";
 import { IB_BANK_CHROME } from "@/components/bank/bank-chrome";
 import { getIbBankTopic, type IbBankTier } from "@/lib/bank-data";
+import { practiceTopic } from "@/lib/bank-practice";
 
 const TIERS: IbBankTier[] = ["sl", "hl"];
 
@@ -18,5 +19,5 @@ export function generateMetadata({ params }: { params: { tier: string } }) {
 export default function IbBankTierPage({ params }: { params: { tier: string } }) {
   if (!TIERS.includes(params.tier as IbBankTier)) notFound();
   const tier = params.tier as IbBankTier;
-  return <BankUnitList topic={getIbBankTopic(tier)} chrome={IB_BANK_CHROME[tier]} />;
+  return <BankUnitList topic={practiceTopic(getIbBankTopic(tier))} chrome={IB_BANK_CHROME[tier]} />;
 }

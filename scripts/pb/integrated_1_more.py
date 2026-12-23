@@ -1296,15 +1296,15 @@ def g_congruent_parts():
         for val in (5, 7, 9, 12, 14, 18):
             for which in range(3):
                 src = [(a + b, p + q), (b + c, q + r), (a + c, p + r)][which]
-                wrong = [(p + r), (q + r), (p + q)][which]
+                # The other two sides, and the given side itself. Never the
+                # right side read backwards: XZ and ZX are one segment.
+                others = [s for s in (p + q, q + r, p + r) if s != src[1]]
                 raws.append({
                     "statement": "Triangle $%s%s%s$ is congruent to triangle $%s%s%s$, and "
                                  "$%s = %d$. Which side of the second triangle must also "
                                  "measure $%d$?" % (a, b, c, p, q, r, src[0], val, val),
                     "correct": "$%s$" % src[1],
-                    "dvals": ["$%s$" % wrong if wrong != src[1] else "$%s%s$" % (q, p),
-                              "$%s%s$" % (r, p) if ("%s%s" % (r, p)) != src[1] else "$%s%s$" % (p, r),
-                              "$%s%s$" % (a, c)],
+                    "dvals": ["$%s$" % others[0], "$%s$" % others[1], "$%s$" % src[0]],
                     "explanation": "A congruence statement is an ORDER: $%s \\to %s$, "
                                    "$%s \\to %s$, $%s \\to %s$. So $%s$ corresponds to "
                                    "$%s$, and corresponding parts of congruent triangles "

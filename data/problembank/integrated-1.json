@@ -59179,9 +59179,9 @@
           "statement": "Triangle $ABC$ is congruent to triangle $PQR$, and $AB = 5$. Which side of the second triangle must also measure $5$?",
           "options": [
             "$PQ$",
+            "$QR$",
             "$PR$",
-            "$RP$",
-            "$AC$"
+            "$AB$"
           ],
           "correctIndex": 0,
           "explanation": "A congruence statement is an ORDER: $A \\to P$, $B \\to Q$, $C \\to R$. So $AB$ corresponds to $PQ$, and corresponding parts of congruent triangles are equal. Reading the letters out of order is what produces the wrong side.",
@@ -59194,10 +59194,10 @@
           "id": "im1-cgp-v02",
           "statement": "Triangle $ABC$ is congruent to triangle $PQR$, and $BC = 5$. Which side of the second triangle must also measure $5$?",
           "options": [
-            "$QP$",
+            "$PQ$",
             "$QR$",
-            "$RP$",
-            "$AC$"
+            "$PR$",
+            "$BC$"
           ],
           "correctIndex": 1,
           "explanation": "A congruence statement is an ORDER: $A \\to P$, $B \\to Q$, $C \\to R$. So $BC$ corresponds to $QR$, and corresponding parts of congruent triangles are equal. Reading the letters out of order is what produces the wrong side.",
@@ -59211,7 +59211,7 @@
           "statement": "Triangle $ABC$ is congruent to triangle $PQR$, and $AC = 5$. Which side of the second triangle must also measure $5$?",
           "options": [
             "$PQ$",
-            "$RP$",
+            "$QR$",
             "$PR$",
             "$AC$"
           ],
@@ -59226,9 +59226,9 @@
           "id": "im1-cgp-v04",
           "statement": "Triangle $ABC$ is congruent to triangle $PQR$, and $AB = 7$. Which side of the second triangle must also measure $7$?",
           "options": [
+            "$QR$",
             "$PR$",
-            "$RP$",
-            "$AC$",
+            "$AB$",
             "$PQ$"
           ],
           "correctIndex": 3,
@@ -59243,9 +59243,9 @@
           "statement": "Triangle $ABC$ is congruent to triangle $PQR$, and $BC = 7$. Which side of the second triangle must also measure $7$?",
           "options": [
             "$QR$",
-            "$QP$",
-            "$RP$",
-            "$AC$"
+            "$PQ$",
+            "$PR$",
+            "$BC$"
           ],
           "correctIndex": 0,
           "explanation": "A congruence statement is an ORDER: $A \\to P$, $B \\to Q$, $C \\to R$. So $BC$ corresponds to $QR$, and corresponding parts of congruent triangles are equal. Reading the letters out of order is what produces the wrong side.",
@@ -59260,7 +59260,7 @@
           "options": [
             "$PQ$",
             "$PR$",
-            "$RP$",
+            "$QR$",
             "$AC$"
           ],
           "correctIndex": 1,
@@ -59274,10 +59274,10 @@
           "id": "im1-cgp-v07",
           "statement": "Triangle $ABC$ is congruent to triangle $PQR$, and $AB = 9$. Which side of the second triangle must also measure $9$?",
           "options": [
+            "$QR$",
             "$PR$",
-            "$RP$",
             "$PQ$",
-            "$AC$"
+            "$AB$"
           ],
           "correctIndex": 2,
           "explanation": "A congruence statement is an ORDER: $A \\to P$, $B \\to Q$, $C \\to R$. So $AB$ corresponds to $PQ$, and corresponding parts of congruent triangles are equal. Reading the letters out of order is what produces the wrong side.",
@@ -59290,9 +59290,9 @@
           "id": "im1-cgp-v08",
           "statement": "Triangle $ABC$ is congruent to triangle $PQR$, and $BC = 9$. Which side of the second triangle must also measure $9$?",
           "options": [
-            "$QP$",
-            "$RP$",
-            "$AC$",
+            "$PQ$",
+            "$PR$",
+            "$BC$",
             "$QR$"
           ],
           "correctIndex": 3,
@@ -59308,7 +59308,7 @@
           "options": [
             "$PR$",
             "$PQ$",
-            "$RP$",
+            "$QR$",
             "$AC$"
           ],
           "correctIndex": 0,
@@ -59322,10 +59322,10 @@
           "id": "im1-cgp-v10",
           "statement": "Triangle $ABC$ is congruent to triangle $PQR$, and $AB = 12$. Which side of the second triangle must also measure $12$?",
           "options": [
-            "$PR$",
+            "$QR$",
             "$PQ$",
-            "$RP$",
-            "$AC$"
+            "$PR$",
+            "$AB$"
           ],
           "correctIndex": 1,
           "explanation": "A congruence statement is an ORDER: $A \\to P$, $B \\to Q$, $C \\to R$. So $AB$ corresponds to $PQ$, and corresponding parts of congruent triangles are equal. Reading the letters out of order is what produces the wrong side.",
@@ -59338,10 +59338,10 @@
           "id": "im1-cgp-v11",
           "statement": "Triangle $ABC$ is congruent to triangle $PQR$, and $BC = 12$. Which side of the second triangle must also measure $12$?",
           "options": [
-            "$QP$",
-            "$RP$",
+            "$PQ$",
+            "$PR$",
             "$QR$",
-            "$AC$"
+            "$BC$"
           ],
           "correctIndex": 2,
           "explanation": "A congruence statement is an ORDER: $A \\to P$, $B \\to Q$, $C \\to R$. So $BC$ corresponds to $QR$, and corresponding parts of congruent triangles are equal. Reading the letters out of order is what produces the wrong side.",
@@ -59355,7 +59355,7 @@
           "statement": "Triangle $ABC$ is congruent to triangle $PQR$, and $AC = 12$. Which side of the second triangle must also measure $12$?",
           "options": [
             "$PQ$",
-            "$RP$",
+            "$QR$",
             "$AC$",
             "$PR$"
           ],
@@ -59371,9 +59371,9 @@
           "statement": "Triangle $ABC$ is congruent to triangle $PQR$, and $AB = 14$. Which side of the second triangle must also measure $14$?",
           "options": [
             "$PQ$",
+            "$QR$",
             "$PR$",
-            "$RP$",
-            "$AC$"
+            "$AB$"
           ],
           "correctIndex": 0,
           "explanation": "A congruence statement is an ORDER: $A \\to P$, $B \\to Q$, $C \\to R$. So $AB$ corresponds to $PQ$, and corresponding parts of congruent triangles are equal. Reading the letters out of order is what produces the wrong side.",
@@ -59386,10 +59386,10 @@
           "id": "im1-cgp-v14",
           "statement": "Triangle $ABC$ is congruent to triangle $PQR$, and $BC = 14$. Which side of the second triangle must also measure $14$?",
           "options": [
-            "$QP$",
+            "$PQ$",
             "$QR$",
-            "$RP$",
-            "$AC$"
+            "$PR$",
+            "$BC$"
           ],
           "correctIndex": 1,
           "explanation": "A congruence statement is an ORDER: $A \\to P$, $B \\to Q$, $C \\to R$. So $BC$ corresponds to $QR$, and corresponding parts of congruent triangles are equal. Reading the letters out of order is what produces the wrong side.",
@@ -59403,7 +59403,7 @@
           "statement": "Triangle $ABC$ is congruent to triangle $PQR$, and $AC = 14$. Which side of the second triangle must also measure $14$?",
           "options": [
             "$PQ$",
-            "$RP$",
+            "$QR$",
             "$PR$",
             "$AC$"
           ],
@@ -59418,9 +59418,9 @@
           "id": "im1-cgp-v16",
           "statement": "Triangle $ABC$ is congruent to triangle $PQR$, and $AB = 18$. Which side of the second triangle must also measure $18$?",
           "options": [
+            "$QR$",
             "$PR$",
-            "$RP$",
-            "$AC$",
+            "$AB$",
             "$PQ$"
           ],
           "correctIndex": 3,
@@ -59435,9 +59435,9 @@
           "statement": "Triangle $ABC$ is congruent to triangle $PQR$, and $BC = 18$. Which side of the second triangle must also measure $18$?",
           "options": [
             "$QR$",
-            "$QP$",
-            "$RP$",
-            "$AC$"
+            "$PQ$",
+            "$PR$",
+            "$BC$"
           ],
           "correctIndex": 0,
           "explanation": "A congruence statement is an ORDER: $A \\to P$, $B \\to Q$, $C \\to R$. So $BC$ corresponds to $QR$, and corresponding parts of congruent triangles are equal. Reading the letters out of order is what produces the wrong side.",
@@ -59452,7 +59452,7 @@
           "options": [
             "$PQ$",
             "$PR$",
-            "$RP$",
+            "$QR$",
             "$AC$"
           ],
           "correctIndex": 1,
@@ -59466,10 +59466,10 @@
           "id": "im1-cgp-v19",
           "statement": "Triangle $DEF$ is congruent to triangle $XYZ$, and $DE = 5$. Which side of the second triangle must also measure $5$?",
           "options": [
+            "$YZ$",
             "$XZ$",
-            "$ZX$",
             "$XY$",
-            "$DF$"
+            "$DE$"
           ],
           "correctIndex": 2,
           "explanation": "A congruence statement is an ORDER: $D \\to X$, $E \\to Y$, $F \\to Z$. So $DE$ corresponds to $XY$, and corresponding parts of congruent triangles are equal. Reading the letters out of order is what produces the wrong side.",
@@ -59482,9 +59482,9 @@
           "id": "im1-cgp-v20",
           "statement": "Triangle $DEF$ is congruent to triangle $XYZ$, and $EF = 5$. Which side of the second triangle must also measure $5$?",
           "options": [
-            "$YX$",
-            "$ZX$",
-            "$DF$",
+            "$XY$",
+            "$XZ$",
+            "$EF$",
             "$YZ$"
           ],
           "correctIndex": 3,
@@ -59500,7 +59500,7 @@
           "options": [
             "$XZ$",
             "$XY$",
-            "$ZX$",
+            "$YZ$",
             "$DF$"
           ],
           "correctIndex": 0,
@@ -59514,10 +59514,10 @@
           "id": "im1-cgp-v22",
           "statement": "Triangle $DEF$ is congruent to triangle $XYZ$, and $DE = 7$. Which side of the second triangle must also measure $7$?",
           "options": [
-            "$XZ$",
+            "$YZ$",
             "$XY$",
-            "$ZX$",
-            "$DF$"
+            "$XZ$",
+            "$DE$"
           ],
           "correctIndex": 1,
           "explanation": "A congruence statement is an ORDER: $D \\to X$, $E \\to Y$, $F \\to Z$. So $DE$ corresponds to $XY$, and corresponding parts of congruent triangles are equal. Reading the letters out of order is what produces the wrong side.",
@@ -59530,10 +59530,10 @@
           "id": "im1-cgp-v23",
           "statement": "Triangle $DEF$ is congruent to triangle $XYZ$, and $EF = 7$. Which side of the second triangle must also measure $7$?",
           "options": [
-            "$YX$",
-            "$ZX$",
+            "$XY$",
+            "$XZ$",
             "$YZ$",
-            "$DF$"
+            "$EF$"
           ],
           "correctIndex": 2,
           "explanation": "A congruence statement is an ORDER: $D \\to X$, $E \\to Y$, $F \\to Z$. So $EF$ corresponds to $YZ$, and corresponding parts of congruent triangles are equal. Reading the letters out of order is what produces the wrong side.",
@@ -59547,7 +59547,7 @@
           "statement": "Triangle $DEF$ is congruent to triangle $XYZ$, and $DF = 7$. Which side of the second triangle must also measure $7$?",
           "options": [
             "$XY$",
-            "$ZX$",
+            "$YZ$",
             "$DF$",
             "$XZ$"
           ],
@@ -59563,9 +59563,9 @@
           "statement": "Triangle $DEF$ is congruent to triangle $XYZ$, and $DE = 9$. Which side of the second triangle must also measure $9$?",
           "options": [
             "$XY$",
+            "$YZ$",
             "$XZ$",
-            "$ZX$",
-            "$DF$"
+            "$DE$"
           ],
           "correctIndex": 0,
           "explanation": "A congruence statement is an ORDER: $D \\to X$, $E \\to Y$, $F \\to Z$. So $DE$ corresponds to $XY$, and corresponding parts of congruent triangles are equal. Reading the letters out of order is what produces the wrong side.",
@@ -59578,10 +59578,10 @@
           "id": "im1-cgp-v26",
           "statement": "Triangle $DEF$ is congruent to triangle $XYZ$, and $EF = 9$. Which side of the second triangle must also measure $9$?",
           "options": [
-            "$YX$",
+            "$XY$",
             "$YZ$",
-            "$ZX$",
-            "$DF$"
+            "$XZ$",
+            "$EF$"
           ],
           "correctIndex": 1,
           "explanation": "A congruence statement is an ORDER: $D \\to X$, $E \\to Y$, $F \\to Z$. So $EF$ corresponds to $YZ$, and corresponding parts of congruent triangles are equal. Reading the letters out of order is what produces the wrong side.",
@@ -59595,7 +59595,7 @@
           "statement": "Triangle $DEF$ is congruent to triangle $XYZ$, and $DF = 9$. Which side of the second triangle must also measure $9$?",
           "options": [
             "$XY$",
-            "$ZX$",
+            "$YZ$",
             "$XZ$",
             "$DF$"
           ],
@@ -59610,9 +59610,9 @@
           "id": "im1-cgp-v28",
           "statement": "Triangle $DEF$ is congruent to triangle $XYZ$, and $DE = 12$. Which side of the second triangle must also measure $12$?",
           "options": [
+            "$YZ$",
             "$XZ$",
-            "$ZX$",
-            "$DF$",
+            "$DE$",
             "$XY$"
           ],
           "correctIndex": 3,
@@ -59627,9 +59627,9 @@
           "statement": "Triangle $DEF$ is congruent to triangle $XYZ$, and $EF = 12$. Which side of the second triangle must also measure $12$?",
           "options": [
             "$YZ$",
-            "$YX$",
-            "$ZX$",
-            "$DF$"
+            "$XY$",
+            "$XZ$",
+            "$EF$"
           ],
           "correctIndex": 0,
           "explanation": "A congruence statement is an ORDER: $D \\to X$, $E \\to Y$, $F \\to Z$. So $EF$ corresponds to $YZ$, and corresponding parts of congruent triangles are equal. Reading the letters out of order is what produces the wrong side.",
@@ -59644,7 +59644,7 @@
           "options": [
             "$XY$",
             "$XZ$",
-            "$ZX$",
+            "$YZ$",
             "$DF$"
           ],
           "correctIndex": 1,
@@ -59658,10 +59658,10 @@
           "id": "im1-cgp-v31",
           "statement": "Triangle $DEF$ is congruent to triangle $XYZ$, and $DE = 14$. Which side of the second triangle must also measure $14$?",
           "options": [
+            "$YZ$",
             "$XZ$",
-            "$ZX$",
             "$XY$",
-            "$DF$"
+            "$DE$"
           ],
           "correctIndex": 2,
           "explanation": "A congruence statement is an ORDER: $D \\to X$, $E \\to Y$, $F \\to Z$. So $DE$ corresponds to $XY$, and corresponding parts of congruent triangles are equal. Reading the letters out of order is what produces the wrong side.",
@@ -59674,9 +59674,9 @@
           "id": "im1-cgp-v32",
           "statement": "Triangle $DEF$ is congruent to triangle $XYZ$, and $EF = 14$. Which side of the second triangle must also measure $14$?",
           "options": [
-            "$YX$",
-            "$ZX$",
-            "$DF$",
+            "$XY$",
+            "$XZ$",
+            "$EF$",
             "$YZ$"
           ],
           "correctIndex": 3,
@@ -59692,7 +59692,7 @@
           "options": [
             "$XZ$",
             "$XY$",
-            "$ZX$",
+            "$YZ$",
             "$DF$"
           ],
           "correctIndex": 0,
@@ -59706,10 +59706,10 @@
           "id": "im1-cgp-v34",
           "statement": "Triangle $DEF$ is congruent to triangle $XYZ$, and $DE = 18$. Which side of the second triangle must also measure $18$?",
           "options": [
-            "$XZ$",
+            "$YZ$",
             "$XY$",
-            "$ZX$",
-            "$DF$"
+            "$XZ$",
+            "$DE$"
           ],
           "correctIndex": 1,
           "explanation": "A congruence statement is an ORDER: $D \\to X$, $E \\to Y$, $F \\to Z$. So $DE$ corresponds to $XY$, and corresponding parts of congruent triangles are equal. Reading the letters out of order is what produces the wrong side.",
@@ -59722,10 +59722,10 @@
           "id": "im1-cgp-v35",
           "statement": "Triangle $DEF$ is congruent to triangle $XYZ$, and $EF = 18$. Which side of the second triangle must also measure $18$?",
           "options": [
-            "$YX$",
-            "$ZX$",
+            "$XY$",
+            "$XZ$",
             "$YZ$",
-            "$DF$"
+            "$EF$"
           ],
           "correctIndex": 2,
           "explanation": "A congruence statement is an ORDER: $D \\to X$, $E \\to Y$, $F \\to Z$. So $EF$ corresponds to $YZ$, and corresponding parts of congruent triangles are equal. Reading the letters out of order is what produces the wrong side.",
@@ -59739,7 +59739,7 @@
           "statement": "Triangle $DEF$ is congruent to triangle $XYZ$, and $DF = 18$. Which side of the second triangle must also measure $18$?",
           "options": [
             "$XY$",
-            "$ZX$",
+            "$YZ$",
             "$DF$",
             "$XZ$"
           ],

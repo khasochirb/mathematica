@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import BankGate from "@/components/bank/BankGate";
 import BankMixed from "@/components/bank/BankMixed";
 import { getBankMirrorMn, getBankTopic, getBankTopics } from "@/lib/bank-data";
+import { practiceTopic } from "@/lib/bank-practice";
 import type { BankTopic } from "@/lib/problem-bank";
 
 export function generateStaticParams() {
@@ -28,9 +29,9 @@ function slim(t: BankTopic): BankTopic {
 }
 
 export default function BankMixedPage({ params }: { params: { topic: string } }) {
-  const topic = getBankTopic(params.topic);
+  const topic = practiceTopic(getBankTopic(params.topic));
   if (!topic) notFound();
-  const mn = getBankMirrorMn(topic.slug);
+  const mn = practiceTopic(getBankMirrorMn(topic.slug));
   return (
     <BankGate topic={topic} unitId={topic.units[0].id} backHref={`/math/problem-bank/${params.topic}`}>
       <BankMixed topic={slim(topic)} topicMn={mn && slim(mn)} />

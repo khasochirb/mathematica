@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { ArrowLeft, ArrowRight, BarChart3, Check, ChevronDown, X } from "lucide-react";
 import MathText from "@/components/esh/MathText";
+import { bookFont } from "@/lib/book-font";
 import EshFigure from "@/components/esh/EshFigure";
 import TestTimer from "@/components/esh/TestTimer";
 import usePerformance from "@/lib/use-performance";
@@ -338,7 +339,7 @@ export default function SatTestRunnerPage() {
                           {Object.entries(q.options).map(([letter, text]) => (
                             <div
                               key={letter}
-                              className="text-sm rounded-md px-3 py-1.5"
+                              className="flex items-center gap-3 rounded-md px-3 py-1.5"
                               style={{
                                 border: "1px solid",
                                 borderColor: letter === q.answer ? "var(--accent-line)" : "var(--line)",
@@ -346,8 +347,10 @@ export default function SatTestRunnerPage() {
                                 color: "var(--fg-1)",
                               }}
                             >
-                              <span className="mono mr-2" style={{ color: "var(--fg-3)" }}>{letter}</span>
-                              <MathText text={text} />
+                              <span className="opt-letter" data-on={letter === q.answer || undefined}>{letter}</span>
+                              <span className={bookFont.className} style={{ fontSize: 16 }}>
+                                <MathText text={text} />
+                              </span>
                             </div>
                           ))}
                         </div>
@@ -438,7 +441,7 @@ export default function SatTestRunnerPage() {
             {q.format === "spr" ? "student-produced response" : ""}
           </div>
         </div>
-        <div className="text-[15px] mt-3" style={{ color: "var(--fg)", lineHeight: 1.7 }}>
+        <div className={`${bookFont.className} mt-3`} style={{ color: "var(--fg)", fontSize: 18, lineHeight: 1.6 }}>
           <MathText text={q.body} />
         </div>
         {q.figure && (
@@ -460,7 +463,7 @@ export default function SatTestRunnerPage() {
               return (
                 <button
                   key={letter}
-                  className="w-full text-left rounded-md px-4 py-2.5 text-[14px] transition-colors"
+                  className="flex w-full items-center gap-3 text-left rounded-md px-4 py-3 transition-colors"
                   style={{
                     border: "1px solid",
                     borderColor: selected ? "var(--accent)" : "var(--line)",
@@ -469,10 +472,12 @@ export default function SatTestRunnerPage() {
                   }}
                   onClick={() => setAnswer(selected ? "" : letter)}
                 >
-                  <span className="mono mr-3" style={{ color: selected ? "var(--accent)" : "var(--fg-3)" }}>
+                  <span className="opt-letter" data-on={selected || undefined}>
                     {letter}
                   </span>
-                  <MathText text={text} />
+                  <span className={bookFont.className} style={{ fontSize: 17 }}>
+                    <MathText text={text} />
+                  </span>
                 </button>
               );
             })}

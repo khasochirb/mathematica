@@ -260,7 +260,8 @@ def _g_factor_trinomial():
         raws.append({
             "statement": "Factor $%s$ completely." % quad(1, b, c),
             "correct": "$%s%s$" % (xpm(p), xpm(q)),
-            "dvals": ["$%s%s$" % (xpm(-p), xpm(-q)), "$%s%s$" % (xpm(b), xpm(c)),
+            # p = -q: flipping both signs would give the right answer back
+            "dvals": ["$%s%s$" % (xpm(-p), xpm(-p if p == -q else -q)), "$%s%s$" % (xpm(b), xpm(c)),
                       "$%s%s$" % (xpm(p), xpm(-q))],
             "explanation": ("Find two numbers multiplying to $%d$ and adding to $%d$: "
                             "$%d$ and $%d$. So the factorisation is $%s%s$. Check by "

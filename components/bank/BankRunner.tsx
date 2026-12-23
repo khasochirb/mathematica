@@ -30,6 +30,7 @@ import {
   saveBankSession, localizeTopic } from "@/lib/problem-bank";
 import useScrollToTop from "@/lib/use-scroll-to-top";
 import { logBankAttempt } from "@/lib/learning-log";
+import { bookFont } from "@/lib/book-font";
 import AnswerPrompt, { type AnswerOutcome } from "./AnswerPrompt";
 import { type BankChrome, defaultBankChrome, levelLabel } from "./bank-chrome";
 import { Diagnosis, HintPanel, MethodCard, StepSolution, SelfAnswer, MasteryHeader } from "./Tutor";
@@ -137,7 +138,6 @@ export default function BankRunner({ topic: topicEn, topicMn, unit: unitEn, chro
               variant={variantData}
               mode={mode}
               isRetry={item.isRetry}
-              salt={String(session.pos)}
               isLast={session.pos + 1 >= session.queue.length}
               mn={mn}
               onNext={(o) => next(o)}
@@ -160,12 +160,12 @@ export default function BankRunner({ topic: topicEn, topicMn, unit: unitEn, chro
 // for learning and never turns a miss into a hit (lib/problem-bank queues the
 // similar problem off that first answer, exactly as before).
 function ProblemView({
-  bank, form, variant, mode, isRetry, salt, isLast, mn, onNext,
+  bank, form, variant, mode, isRetry, isLast, mn, onNext,
 }: {
   /** The bank's slug, for the learning-data log (form.unit gives the unit). */
   bank: string;
   form: BankForm; variant: BankVariant; mode: ReturnType<typeof formAnswerMode>; isRetry: boolean;
-  salt: string; isLast: boolean; mn: boolean; onNext: (first: AnswerOutcome) => void;
+  isLast: boolean; mn: boolean; onNext: (first: AnswerOutcome) => void;
 }) {
   // Learning-data log (lib/learning-log.ts): time on this problem, hints opened.
   const startedAt = useRef(Date.now());
@@ -183,9 +183,9 @@ function ProblemView({
       : null;
   // A tutored problem offers one second try after any wrong answer (with its
   // diagnosis when the answer matches a known mistake). Others behave as before.
-  // (Not for a self-marked open answer: the model answer is already shown.)
+  // (Not for a self-marked answer: the right one is already shown.)
   const canRetry =
-    tutored && variant.answerFormat !== "self" && attempt === 1 && latest !== null && !latest.correct && !latest.revealed;
+    tutored && variant.answerFormat !== "self" && !latest?.selfMarked && attempt === 1 && latest !== null && !latest.correct && !latest.revealed;
   const finished = latest !== null && (latest.correct || latest.revealed || !canRetry || showSolution);
 
   function commit(o: AnswerOutcome) {
@@ -199,7 +199,7 @@ function ProblemView({
       variantId: variant.id,
       answer: variant.answerFormat === "self"
         ? { selfMarkedCorrect: o.correct, revealed: o.revealed }
-        : { picked: o.picked ?? null, typed: o.typed ?? null, revealed: o.revealed },
+        : { picked: o.picked ?? null, typed: o.typed ?? null, revealed: o.revealed, ...(o.selfMarked && { selfMarkedCorrect: o.correct }) },
       source: isRetry ? "review" : "practice",
       timeSpentMs: Date.now() - startedAt.current,
       hintsUsed: hintsOpened.current,
@@ -218,7 +218,7 @@ function ProblemView({
         )}
       </div>
 
-      <p className="font-sans" style={{ fontSize: 18, lineHeight: 1.5, color: "var(--fg)" }}>
+      <p className={bookFont.className} style={{ fontSize: 21, lineHeight: 1.5, color: "var(--fg)" }}>
         <MathText text={variant.statement} />
       </p>
 
@@ -245,9 +245,7 @@ function ProblemView({
           mode={mode}
           outcome={latest}
           onCommit={commit}
-          salt={`${salt}:${attempt}`}
           autoFocus
-          hideAnswer={canRetry && !showSolution}
         />
         )}
       </div>
@@ -302,7 +300,7 @@ function ProblemView({
             )
           ) : (
             <div className="mt-4 rounded-xl p-3" style={{ background: "var(--bg-1)", border: "1px solid var(--line)" }}>
-              <p className="font-sans" style={{ fontSize: 14, lineHeight: 1.55, color: "var(--fg-1)" }}>
+              <p className={bookFont.className} style={{ fontSize: 16.5, lineHeight: 1.55, color: "var(--fg-1)" }}>
                 <b>{mn ? "Хариу: " : "Answer: "}<MathText text={answer} /></b>{" "}
                 <MathText text={variant.explanation} />
               </p>
@@ -376,9 +374,9 @@ function Setup({ unit, forms, onStart, onStartParts, mn }: { unit: BankUnit; for
         <li className="flex items-start gap-2">
           <PencilLine className="mt-0.5 h-4 w-4 flex-shrink-0" style={{ color: "var(--accent)" }} />
           {mn ? (
-            <span><b>Хариугаа өөрөө оруулна</b>: тоо бол бичнэ, тоо биш бол сонголтоос сонгоно. Бодолт нь хариугаа шалгуулсны дараа л нээгдэнэ.</span>
+            <span><b>Хариугаа өөрөө бичнэ.</b> Бодолт нь хариугаа шалгуулсны дараа л нээгдэнэ.</span>
           ) : (
-            <span>You <b>enter the answer</b> — typed where it's a number, picked from the options where it isn't. The solution opens after you check, never before.</span>
+            <span>You <b>write the answer yourself</b>. The solution opens after you check, never before.</span>
           )}
         </li>
         {tutored && (
@@ -656,7 +654,6 @@ function PartRun({ topic, formIds, mn, onExit }: { topic: BankTopic; formIds: st
         variant={cur.variant}
         mode={variantAnswerMode(cur.variant)}
         isRetry={false}
-        salt="part"
         isLast={pos + 1 >= items.length}
         mn={mn}
         onNext={(o) => {

@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import BankGate from "@/components/bank/BankGate";
 import BankRunner from "@/components/bank/BankRunner";
 import { getBankTopic, getBankTopicMn, getBankTopics } from "@/lib/bank-data";
+import { practiceTopic } from "@/lib/bank-practice";
 import { getBankUnit } from "@/lib/problem-bank";
 
 export function generateStaticParams() {
@@ -22,13 +23,13 @@ export function generateMetadata({ params }: { params: { topic: string; unit: st
 }
 
 export default function BankUnitPracticePage({ params }: { params: { topic: string; unit: string } }) {
-  const topic = getBankTopic(params.topic);
+  const topic = practiceTopic(getBankTopic(params.topic));
   if (!topic) notFound();
   const unit = getBankUnit(topic, params.unit);
   if (!unit) notFound();
   return (
     <BankGate topic={topic} unitId={unit.id} backHref={`/math/problem-bank/${params.topic}`}>
-      <BankRunner topic={topic} topicMn={getBankTopicMn(topic.slug, unit.id)} unit={unit} />
+      <BankRunner topic={topic} topicMn={practiceTopic(getBankTopicMn(topic.slug, unit.id))} unit={unit} />
     </BankGate>
   );
 }

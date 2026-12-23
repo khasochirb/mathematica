@@ -10,8 +10,8 @@ import {
   type AnswerMode,
   checkNumericAnswer,
   matchTypedOption,
-  seededOptionOrder,
 } from "@/lib/bank-answer";
+import { checkWritten, matchWritten, wordy } from "@/lib/written-answer";
 
 // COMMIT, THEN FIND OUT. The one control both bank surfaces use to take an
 // answer, shared so the browse list and the practice runner behave
@@ -22,13 +22,13 @@ import {
 // students, and a peeked problem teaches nothing. So there is no way to see
 // the solution here without first putting an answer on the record.
 //
-// Two modes, chosen per problem type by lib/bank-answer:
-//   numeric — a text box, no options in sight, nothing to back-solve from.
-//   choice  — the four authored options, for answers that cannot be typed
-//             reliably (expressions, equations, sentences).
-//
-// Selecting is not committing: in both modes the student picks or types,
-// then presses Check. A mis-tap should never spend the attempt.
+// PRACTICE IS WRITE-IN (Khas, 23 Dec 2026). Multiple choice lives in practice
+// tests only; here the student always writes the answer:
+//   numeric: the answer is one number, so an unreadable entry is sent back.
+//   anything else: expressions, equations, points, words. lib/written-answer
+//             settles what it can; where it cannot be sure (words, the same
+//             value in another form) the answer is shown and the student marks
+//             their own, so nobody is failed for how they typed it.
 //
 // The escape hatch is deliberate and priced. "Stuck? Show me" is always
 // available — trapping a student who genuinely cannot start is worse than
@@ -39,10 +39,12 @@ import {
 export type AnswerOutcome = {
   correct: boolean;
   revealed: boolean;
-  /** The authored option the student chose or typed (original index), when known. */
+  /** The authored option the typed answer equals (original index), when known. */
   picked?: number | null;
-  /** The raw typed answer (numeric prompts), so the server can re-check it. */
+  /** The raw typed answer, so the server can re-check it. */
   typed?: string;
+  /** The checker could not settle it; the student compared and marked it. */
+  selfMarked?: boolean;
 };
 
 export default function AnswerPrompt({
@@ -50,27 +52,20 @@ export default function AnswerPrompt({
   mode,
   outcome,
   onCommit,
-  salt = "",
   autoFocus = false,
-  hideAnswer = false,
 }: {
   variant: { id: string; options: string[]; correctIndex: number };
   mode: AnswerMode;
   /** Null until the student commits; set by the parent to lock and paint. */
   outcome: AnswerOutcome | null;
   onCommit: (outcome: AnswerOutcome) => void;
-  /** Reshuffles the option order when it changes (e.g. after a reroll). */
-  salt?: string;
   autoFocus?: boolean;
-  /** Lock and mark the wrong pick but do not light up the right option yet
-   *  (a tutored problem's second try is still to come). */
-  hideAnswer?: boolean;
 }) {
   const { lang } = useLang();
   return mode === "numeric" ? (
     <NumericPrompt variant={variant} outcome={outcome} onCommit={onCommit} autoFocus={autoFocus} />
   ) : (
-    <ChoicePrompt variant={variant} outcome={outcome} onCommit={onCommit} salt={salt} mn={lang === "mn"} hideAnswer={hideAnswer} />
+    <WritePrompt variant={variant} outcome={outcome} onCommit={onCommit} autoFocus={autoFocus} mn={lang === "mn"} />
   );
 }
 
@@ -198,112 +193,137 @@ function NumericPrompt({
 }
 
 // ---------------------------------------------------------------------------
-// Multiple choice
+// Written answers: expressions, equations, points, words
 // ---------------------------------------------------------------------------
 
-function ChoicePrompt({
+const KEYS = ["√", "π", "²", "^", "/", "±", "≤", "≥", "°", "∞"];
+
+function WritePrompt({
   variant,
   outcome,
   onCommit,
-  salt,
+  autoFocus,
   mn,
-  hideAnswer = false,
 }: {
-  variant: { id: string; options: string[]; correctIndex: number };
+  variant: { options: string[]; correctIndex: number };
   outcome: AnswerOutcome | null;
   onCommit: (outcome: AnswerOutcome) => void;
-  salt: string;
+  autoFocus?: boolean;
   mn: boolean;
-  hideAnswer?: boolean;
 }) {
-  const [picked, setPicked] = useState<number | null>(null);
+  const { lang } = useLang();
+  const [text, setText] = useState("");
+  const [compare, setCompare] = useState<{ sameValue: boolean } | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
   const answered = outcome !== null;
-  // Seeded, not random: these rows are server-rendered, so a Math.random
-  // order would hydrate differently than it was sent.
-  const disp = seededOptionOrder(variant, salt);
+  const locked = answered || compare !== null;
+  const answer = variant.options[variant.correctIndex] ?? "";
+  const inWords = wordy(answer);
+
+  function submit() {
+    if (locked || text.trim() === "") return;
+    const v = checkWritten(text, variant);
+    if (v.kind === "compare") return setCompare({ sameValue: v.sameValue });
+    const correct = v.kind === "correct";
+    onCommit({ correct, revealed: false, typed: text, picked: correct ? variant.correctIndex : matchWritten(text, variant.options) });
+  }
+
+  function insert(key: string) {
+    const el = inputRef.current;
+    const from = el?.selectionStart ?? text.length;
+    const to = el?.selectionEnd ?? from;
+    setText(text.slice(0, from) + key + text.slice(to));
+    requestAnimationFrame(() => {
+      el?.focus();
+      el?.setSelectionRange(from + key.length, from + key.length);
+    });
+  }
+
+  const ring = !answered || outcome.revealed ? "var(--line)" : outcome.correct ? "#3fb27f" : "rgba(215,80,63,0.5)";
 
   return (
     <div className="mt-3">
-      <div className="grid gap-2 sm:grid-cols-2">
-        {disp.options.map((opt, i) => {
-          const isCorrect = answered && i === disp.correctIndex && (!hideAnswer || outcome?.correct);
-          const isWrongPick = answered && i === picked && i !== disp.correctIndex;
-          const isSelected = !answered && i === picked;
-
-          let bg = "var(--bg-2)";
-          let border = "var(--line)";
-          let color = "var(--fg)";
-          if (isCorrect) {
-            bg = "rgba(63,178,127,0.14)";
-            border = "#3fb27f";
-          } else if (isWrongPick) {
-            bg = "rgba(215,80,63,0.10)";
-            border = "rgba(215,80,63,0.5)";
-            color = "var(--fg-2)";
-          } else if (isSelected) {
-            bg = "var(--accent-wash)";
-            border = "var(--accent)";
-          }
-
-          return (
-            <button
-              key={i}
-              type="button"
-              onClick={() => !answered && setPicked(i)}
-              disabled={answered}
-              aria-pressed={isSelected}
-              className="gm-press flex items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-left"
-              style={{
-                background: bg,
-                border: `1.5px solid ${border}`,
-                color,
-                opacity: answered && !isCorrect && i !== picked && !hideAnswer ? 0.45 : 1,
-              }}
-            >
-              <span className="q-math" style={{ fontSize: 14.5 }}>
-                <MathText text={opt} />
-              </span>
-              {isCorrect && (
-                <span
-                  className="grid h-5 w-5 flex-shrink-0 place-items-center rounded-full"
-                  style={{ background: "#3fb27f", color: "#fff" }}
-                >
-                  <Check className="h-3.5 w-3.5" />
-                </span>
-              )}
-              {isWrongPick && (
-                <span
-                  className="grid h-5 w-5 flex-shrink-0 place-items-center rounded-full"
-                  style={{ background: "rgba(215,80,63,0.85)", color: "#fff" }}
-                >
-                  <X className="h-3.5 w-3.5" />
-                </span>
-              )}
-            </button>
-          );
-        })}
-      </div>
-
-      <div className="mt-2.5 flex items-center gap-2 flex-wrap">
-        {!answered ? (
-          <>
-            {picked !== null && (
-              <button
-                type="button"
-                onClick={() =>
-                  onCommit({ correct: picked === disp.correctIndex, revealed: false, picked: disp.toOriginal[picked] })
-                }
-                className="btn btn-primary gm-fade text-[13px]"
-              >
-                {mn ? "Шалгах" : "Check"}
-              </button>
-            )}
-            <GiveUpButton mn={mn} onGiveUp={() => onCommit({ correct: false, revealed: true })} />
-          </>
-        ) : (
-          <Verdict outcome={outcome} mn={mn} />
+      <div className="flex items-center gap-2 flex-wrap">
+        <input
+          ref={inputRef}
+          type="text"
+          autoComplete="off"
+          autoCorrect="off"
+          autoCapitalize="off"
+          spellCheck={false}
+          autoFocus={autoFocus}
+          value={text}
+          disabled={locked}
+          placeholder={chrome("Your answer", lang)}
+          aria-label={chrome("Your answer", lang)}
+          onChange={(e) => setText(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              submit();
+            }
+          }}
+          className="rounded-lg px-3 py-2 text-[15px] outline-none"
+          style={{
+            background: locked ? "var(--bg-1)" : "var(--bg-2)",
+            border: `1.5px solid ${ring}`,
+            color: "var(--fg)",
+            width: 300,
+            maxWidth: "100%",
+          }}
+        />
+        {!locked && text.trim() !== "" && (
+          <button type="button" onClick={submit} className="btn btn-primary gm-fade inline-flex items-center gap-1.5 text-[13px]">
+            {mn ? "Шалгах" : "Check"}
+            <CornerDownLeft className="h-3.5 w-3.5" />
+          </button>
         )}
+        {answered && <Verdict outcome={outcome} mn={mn} />}
+        {!locked && <GiveUpButton mn={mn} onGiveUp={() => onCommit({ correct: false, revealed: true })} />}
       </div>
+
+      {!locked && !inWords && (
+        <div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label={mn ? "Математик тэмдэг" : "Maths symbols"}>
+          {KEYS.map((k) => (
+            <button
+              key={k}
+              type="button"
+              // Keep the caret where it is: the key goes in at that point.
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => insert(k)}
+              className="gm-press grid h-8 min-w-[32px] place-items-center rounded-md px-2 text-[14px]"
+              style={{ background: "var(--bg-1)", border: "1px solid var(--line)", color: "var(--fg-1)" }}
+            >
+              {k}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {compare && !answered && (
+        <div className="gm-fade mt-3 rounded-lg px-3.5 py-3" style={{ background: "var(--bg-1)", border: "1px solid var(--line)" }}>
+          <p className="text-[13px]" style={{ color: "var(--fg-2)" }}>
+            {compare.sameValue
+              ? mn
+                ? "Утга нь тэнцүү, харин хэлбэр нь өөр байна. Бодлогод шаардсан хэлбэрт оруулсан уу?"
+                : "The value matches, but the form is different. Is yours in the form the problem asks for?"
+              : mn
+                ? "Хариугаа зөв хариутай харьцуулаарай."
+                : "Compare your answer with this one."}
+          </p>
+          <p className="mt-1.5" style={{ fontSize: 16, color: "var(--fg)" }}>
+            <MathText text={answer} />
+          </p>
+          <div className="mt-2.5 flex flex-wrap gap-2">
+            <button type="button" className="btn btn-line text-[13px]" onClick={() => onCommit({ correct: true, revealed: false, typed: text, selfMarked: true })}>
+              <Check className="h-3.5 w-3.5" /> {mn ? "Миний хариу зөв" : "Mine is right"}
+            </button>
+            <button type="button" className="btn btn-line text-[13px]" onClick={() => onCommit({ correct: false, revealed: false, typed: text, selfMarked: true })}>
+              <X className="h-3.5 w-3.5" /> {mn ? "Миний хариу буруу" : "Mine is not"}
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

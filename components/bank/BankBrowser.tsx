@@ -17,6 +17,7 @@ import {
   LEVEL_LABELS,
   recordCheckedResult,
   unitForms, localizeTopic } from "@/lib/problem-bank";
+import { bookFont } from "@/lib/book-font";
 import AnswerPrompt, { type AnswerOutcome } from "./AnswerPrompt";
 import { logBankAttempt } from "@/lib/learning-log";
 import { type BankChrome, defaultBankChrome, levelLabel } from "./bank-chrome";
@@ -188,12 +189,10 @@ function ExerciseSet({ topic, forms, userId, mn }: { topic: BankTopic; forms: Ba
         <span>
           {mn ? (
             <>
-              Хариу нь тоо бол бичиж оруул; тоо биш бол сонголтоос сонго. Аль ч
-              тохиолдолд шалгах хүртэл бодолт хаалттай байна.
+              Бодоод хариугаа бичээрэй. Хариугаа шалгуулсны дараа бодолт нээгдэнэ.
             </>
           ) : (<>
-          Type the answer where it&apos;s a number; pick from the options where it
-          isn&apos;t. Either way the solution stays closed until you check.
+          Solve it, then write your answer. The solution opens after you check.
           </>)}
         </span>
       </p>
@@ -269,7 +268,7 @@ export function ExerciseRow({
       variantId: v.id,
       answer: v.answerFormat === "self"
         ? { selfMarkedCorrect: o.correct, revealed: o.revealed }
-        : { picked: o.picked ?? null, typed: o.typed ?? null, revealed: o.revealed },
+        : { picked: o.picked ?? null, typed: o.typed ?? null, revealed: o.revealed, ...(o.selfMarked && { selfMarkedCorrect: o.correct }) },
       source: "practice",
       timeSpentMs: null,
       hintsUsed: 0,
@@ -278,14 +277,14 @@ export function ExerciseRow({
   }
 
   return (
-    <div className="py-4" style={{ borderBottom: "1px solid var(--line)" }}>
+    <div className="py-6" style={{ borderBottom: "1px solid var(--line)" }}>
       <div className="flex items-start gap-3">
-        <span className="mono text-[12px] tabular flex-shrink-0 mt-1 select-none" style={{ color: "var(--fg-3)", minWidth: 24, textAlign: "right" }}>
-          {number}.
+        <span className="grid h-6 flex-shrink-0 select-none place-items-center rounded-[3px] text-[12.5px] font-semibold tabular" style={{ background: "var(--fg)", color: "var(--bg)", width: 30, marginTop: 1 }}>
+          {number}
         </span>
         <div className="flex-1 min-w-0">
           {label && <p className="mb-1 text-[12px]" style={{ color: "var(--fg-2)" }}>{label}</p>}
-          <p className="font-sans" style={{ fontSize: 15.5, lineHeight: 1.5, color: "var(--fg)" }}>
+          <p className={bookFont.className} style={{ fontSize: 18, lineHeight: 1.5, color: "var(--fg)" }}>
             <MathText text={v.statement} />
           </p>
           {v.geoFigure && (
@@ -310,13 +309,12 @@ export function ExerciseRow({
               mode={mode}
               outcome={outcome}
               onCommit={commit}
-              salt={v.id}
             />
           )}
 
           {outcome && (
             <div className="mt-2.5 rounded-lg px-3.5 py-3" style={{ background: "var(--bg-1)", border: "1px solid var(--line)" }}>
-              <p className="font-sans" style={{ fontSize: 14, lineHeight: 1.55, color: "var(--fg-1)" }}>
+              <p className={bookFont.className} style={{ fontSize: 16.5, lineHeight: 1.55, color: "var(--fg-1)" }}>
                 <b>{mn ? "Хариу: " : "Answer: "}<MathText text={v.options[v.correctIndex]} /></b>{" "}
                 <MathText text={v.explanation} />
               </p>

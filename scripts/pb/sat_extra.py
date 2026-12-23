@@ -299,7 +299,8 @@ def g_quad_roots_text():
                 "statement": "What are the solutions to $%s = 0$?" % quad(1, b, c),
                 "correct": "$x = %d$ and $x = %d$" % (p, q),
                 # signs unflipped; one sign flipped; sum/product confused
-                "dvals": ["$x = %d$ and $x = %d$" % (-p, -q),
+                # (p = -q: unflipped signs are the right answer; there, no root taken)
+                "dvals": ["$x = %d$ and $x = %d$" % ((-p, -q) if p != -q else (p * p, -p * p)),
                           "$x = %d$ and $x = %d$" % (p, -q),
                           "$x = %d$ and $x = %d$" % (b, c)],
                 "explanation": "Two numbers multiplying to $%d$ and adding to $%d$ are $%d$ "

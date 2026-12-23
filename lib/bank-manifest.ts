@@ -9,6 +9,7 @@
 // see the header of lib/bank-data.ts.
 
 import manifest from "@/data/bank-manifest.json";
+import { isPracticeForm } from "@/lib/bank-practice";
 import type { BankProgress } from "@/lib/problem-bank";
 
 export type BankFormMeta = {
@@ -46,8 +47,10 @@ export function manifestMastery(
   topic: BankTopicMeta,
   progress: BankProgress,
 ): { mastered: number; total: number } {
+  // Types kept for tests only never come up in practice, so they cannot count.
+  const forms = topic.forms.filter((f) => isPracticeForm(f.id));
   return {
-    mastered: topic.forms.filter((f) => progress.forms[f.id]?.mastered).length,
-    total: topic.forms.length,
+    mastered: forms.filter((f) => progress.forms[f.id]?.mastered).length,
+    total: forms.length,
   };
 }

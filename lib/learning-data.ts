@@ -22,6 +22,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { getBankTopic, getIbBankTopic, getSatBankTopic } from "@/lib/bank-data";
 import { checkNumericAnswer } from "@/lib/bank-answer";
+import { checkWritten } from "@/lib/written-answer";
 import type { BankForm, BankTopic, BankVariant } from "@/lib/problem-bank";
 
 export type Exam = "esh" | "sat" | "ib" | "ap" | "general";
@@ -82,7 +83,7 @@ export function bankDifficulty(form: BankForm, v: BankVariant): number {
 export type BankAnswer = {
   /** Original (authored) option index the student chose, or the typed answer matched to one. */
   picked?: number | null;
-  /** The raw typed answer, for a numeric form. */
+  /** The raw typed answer. */
   typed?: string | null;
   /** The student asked to see the answer instead of answering. */
   revealed?: boolean;
@@ -102,8 +103,15 @@ export function judgeBankAnswer(form: BankForm, v: BankVariant, a: BankAnswer): 
   // against the authored answer), whatever the form's overall mode.
   if (typeof a.typed === "string" && a.typed.trim() !== "") {
     const verdict = checkNumericAnswer(a.typed, v.options[v.correctIndex] ?? "");
-    if (verdict === "unparsed") return { error: "unparsed answer" };
-    return { isCorrect: verdict === "correct", selfMarked: false };
+    if (verdict !== "unparsed") return { isCorrect: verdict === "correct", selfMarked: false };
+    const written = checkWritten(a.typed, v);
+    if (written.kind !== "compare") return { isCorrect: written.kind === "correct", selfMarked: false };
+    // Where the checker cannot settle it (words, the same value in another
+    // form), the student compared it with the answer and marked it, and the
+    // row says so. Without a mark, the page matched it to an authored option:
+    // Mongolian words, which this English-side check cannot read.
+    if (typeof a.selfMarkedCorrect === "boolean") return { isCorrect: a.selfMarkedCorrect, selfMarked: true };
+    if (a.picked == null) return { error: "unparsed answer" };
   }
   if (typeof a.picked !== "number" || !Number.isInteger(a.picked) || a.picked < 0 || a.picked >= v.options.length) {
     return { error: "picked must be an option index" };

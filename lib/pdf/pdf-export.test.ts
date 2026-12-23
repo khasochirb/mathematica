@@ -1,3 +1,4 @@
+import { practiceTopic } from "@/lib/bank-practice";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 // PDF export: option parsing, the print-token signature, the worksheet model
@@ -91,11 +92,11 @@ describe("worksheet model", () => {
     expect(at({ seed: 8 })).not.toEqual(at({}));
   });
   it("keeps a lettered unit's parts, Challenge last, and shows no difficulty labels anywhere", () => {
-    const labels = at({ lang: "en", count: 30 }).sections.map((s) => s.label);
+    const labels = at({ lang: "en", count: 20 }).sections.map((s) => s.label);
     expect(labels[0]).toBe("Part A");
     expect(labels[labels.length - 1]).toBe("Challenge");
     for (const units of [["linear-equations"], []]) {
-      expect(JSON.stringify(at({ units, count: 30 }))).not.toMatch(/Түвшин|Level \d|★/);
+      expect(JSON.stringify(at({ units, count: 20 }))).not.toMatch(/Түвшин|Level \d|★/);
     }
   });
   it("a mixed sheet and an exam cover every topic; the exam has a time and a score", () => {
@@ -115,7 +116,7 @@ describe("worksheet model", () => {
     expect(at({ bank: "3", units: [] }).lang).toBe("en");
   });
   it("prints a printOpen problem as a write-in, points each problem at its place on the site, and carries no solutions", () => {
-    const { topic } = resolveBank("algebra-2")!;
+    const topic = practiceTopic(resolveBank("algebra-2")!.topic);
     const unit = "radicals-and-rational-exponents";
     const sheet = at({ bank: "algebra-2", units: [unit], lang: "en", count: 30, of: 1, sheet: 1 });
     const forms = topic.forms.filter((f) => f.unit === unit).sort((a, b) => a.level - b.level);
@@ -138,13 +139,31 @@ describe("worksheet model", () => {
   it("picks the design from the source", () => {
     expect(buildSheet(parsePdfOptions(BANK)!)!.style).toBe("standard");
     const sat = buildSheet(parsePdfOptions({ ...BANK, bank: "sat", units: [resolveBank("sat")!.topic.units[0].id], count: 20 })!)!;
-    expect(sat.style).toBe("sat");
+    expect(sat.style).toBe("standard");
     expect(sat.lang).toBe("en");
+    const exam = (bank: string) => buildSheet(parsePdfOptions({ ...BANK, bank, units: [], style: "exam", count: 20 })!)!;
+    expect([exam("sat").style, exam("ib-sl").style, exam("8").style]).toEqual(["sat", "ib", "standard"]);
+  });
+  it("keeps multiple choice for exams: practice is write-in, and so are IB papers", () => {
+    for (const bank of ["8", "sat", "ib-sl"]) {
+      const items = sheetItems(at({ bank, units: [], count: 20 }));
+      expect(items.every((i) => i.spr && !i.options)).toBe(true);
+    }
+    const choices = (bank: string) => sheetItems(at({ bank, units: [], style: "exam", count: 20 })).filter((i) => i.options).length;
+    expect(choices("8")).toBeGreaterThan(0);
+    expect(choices("sat")).toBeGreaterThan(0);
+    expect(choices("ib-sl")).toBe(0);
   });
   it("builds an ЭШ paper with both sections, points and boxed slots", () => {
     const sheet = buildSheet(parsePdfOptions({ kind: "esh", testKey: "2024A" })!)!;
     expect(sheet.style).toBe("esh");
     expect(sheet.sections[0].items).toHaveLength(36);
+    expect(sheet.sections[0].items.flatMap((i) => i.heading ?? [])).toEqual([
+      "Бодлого 1 - 12 тус бүр 1 оноотой.",
+      "Бодлого 13 - 24 тус бүр 2 оноотой.",
+      "Бодлого 25 - 36 тус бүр 3 оноотой.",
+    ]);
+    expect(sheet.esh).toEqual({ variant: "Хувилбар А", exam: "Элсэлтийн шалгалт 2024" });
     expect(sheet.sections[0].items.reduce((a, i) => a + (i.points ?? 0), 0)).toBe(72);
     const s2 = sheet.sections[1].items;
     expect(s2.reduce((a, i) => a + (i.points ?? 0), 0)).toBe(28);

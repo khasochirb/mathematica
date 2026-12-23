@@ -70,6 +70,16 @@ describe("judgeBankAnswer — the server's own verdict", () => {
     expect(judgeBankAnswer(form, variant(), { picked: 1.5 })).toHaveProperty("error");
     expect(judgeBankAnswer(form, variant(), {})).toHaveProperty("error");
   });
+  it("grades a written expression itself, and never lets a self-mark override it", () => {
+    const v = variant({ options: ["$x+3$", "$x-3$", "$3x$", "$x$"], correctIndex: 0 } as Partial<BankVariant>);
+    expect(judgeBankAnswer(form, v, { typed: "x + 3" })).toEqual({ isCorrect: true, selfMarked: false });
+    expect(judgeBankAnswer(form, v, { typed: "x - 3", selfMarkedCorrect: true })).toEqual({ isCorrect: false, selfMarked: false });
+  });
+  it("records a self-mark as one when the answer is in words", () => {
+    const v = variant({ options: ["The slope doubles every time", "It stays the same", "It halves", "It is zero"], correctIndex: 0 } as Partial<BankVariant>);
+    expect(judgeBankAnswer(form, v, { typed: "gets twice as steep", selfMarkedCorrect: true })).toEqual({ isCorrect: true, selfMarked: true });
+    expect(judgeBankAnswer(form, v, { typed: "gets twice as steep" })).toHaveProperty("error");
+  });
   it("grades a typed answer, ignoring any claimed pick", () => {
     expect(judgeBankAnswer(form, variant(), { typed: "5", picked: 0 })).toEqual({ isCorrect: true, selfMarked: false });
     expect(judgeBankAnswer(form, variant(), { typed: "6", picked: 1 })).toEqual({ isCorrect: false, selfMarked: false });
