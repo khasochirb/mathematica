@@ -173,7 +173,14 @@
       "E": "Аль нь ч биш"
     },
     "answer": "B",
-    "solution": "**Бодолт.** Зурагт $\\left[\\frac{1}{2}; \\frac{2}{3}\\right]$ хаалттай завсар үзүүлсэн. $6x^2 - 7x + 2 = (2x-1)(3x-2) \\leq 0$ нь $\\frac{1}{2} \\leq x \\leq \\frac{2}{3}$ шийдтэй. Хариу: **B**."
+    "solution": "**Бодолт.** Зурагт $\\left[\\frac{1}{2}; \\frac{2}{3}\\right]$ хаалттай завсар үзүүлсэн. $6x^2 - 7x + 2 = (2x-1)(3x-2) \\leq 0$ нь $\\frac{1}{2} \\leq x \\leq \\frac{2}{3}$ шийдтэй. Хариу: **B**.",
+    "figure": {
+      "src": "/section1-figures/practice-4a-Q8.png",
+      "alt_mn": "Тоон шулуун дээр 1/2 ба 2/3 цэгүүдийг дүүргэсэн дугуйгаар тэмдэглэж, тэдгээрийн хоорондох хэсгийг бүдүүн зураасаар будсан.",
+      "alt_en": "Number line with filled dots at 1/2 and 2/3 and the segment between them drawn thick.",
+      "width": 1032,
+      "height": 209
+    }
   },
   {
     "source": "Test-4A-Q9",
@@ -525,7 +532,14 @@
       "E": "$]-\\infty; -2[\\cup]3; \\infty[$"
     },
     "answer": "C",
-    "solution": "**Бодолт.** Графикаас $f(x) < 0$ байх завсар $(-2; 3)$. Хариу: **C**."
+    "solution": "**Бодолт.** Графикаас $f(x) < 0$ байх завсар $(-2; 3)$. Хариу: **C**.",
+    "figure": {
+      "src": "/section1-figures/practice-4a-Q24.png",
+      "alt_mn": "Торон дэвсгэр дээрх дээшээ салаатай парабол y=f(x); x тэнхлэгийг −2 ба 3 цэгт огтолно.",
+      "alt_en": "Upward-opening parabola y=f(x) on a grid, crossing the x-axis at −2 and 3.",
+      "width": 908,
+      "height": 748
+    }
   },
   {
     "source": "Test-4A-Q25",
@@ -679,7 +693,14 @@
       "E": "Венн диаграмм E"
     },
     "answer": "A",
-    "solution": "**Бодолт.** $A \\cap \\overline{B}$ нь $A$-д орших боловч $B$-д орохгүй цэгүүдийн олонлог. Венн диаграммд $A$ дугуйгаас $B$-тэй огтлолцох хэсгийг хасч авсан хүрэн муж. Хариу: **A**."
+    "solution": "**Бодолт.** $A \\cap \\overline{B}$ нь $A$-д орших боловч $B$-д орохгүй цэгүүдийн олонлог. Венн диаграммд $A$ дугуйгаас $B$-тэй огтлолцох хэсгийг хасч авсан хүрэн муж. Хариу: **A**.",
+    "figure": {
+      "src": "/section1-figures/practice-4a-Q31.png",
+      "alt_mn": "(A)–(E) гэж тэмдэглэсэн таван Венн диаграмм; тус бүр U тэгш өнцөгт дотор огтлолцсон A, B дугуйтай бөгөөд өөр өөр мужийг саарлаар будсан.",
+      "alt_en": "Five Venn diagrams labelled (A) to (E), each with overlapping circles A and B inside rectangle U and a different region shaded grey.",
+      "width": 1342,
+      "height": 764
+    }
   },
   {
     "source": "Test-4A-Q32",

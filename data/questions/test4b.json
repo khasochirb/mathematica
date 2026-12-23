@@ -173,7 +173,14 @@
       "E": "Аль нь ч биш"
     },
     "answer": "B",
-    "solution": "**Бодолт.** $2x^2 - 7x - 4 = (2x+1)(x-4)$. $\\leq 0$ нөхцөл $-\\frac{1}{2} \\leq x \\leq 4$ хаалттай завсарын шийд өгнө. Хариу: **B**."
+    "solution": "**Бодолт.** $2x^2 - 7x - 4 = (2x+1)(x-4)$. $\\leq 0$ нөхцөл $-\\frac{1}{2} \\leq x \\leq 4$ хаалттай завсарын шийд өгнө. Хариу: **B**.",
+    "figure": {
+      "src": "/section1-figures/practice-4b-Q8.png",
+      "alt_mn": "Тоон шулуун дээр −1/2 ба 4 цэгүүдийг дүүргэсэн дугуйгаар тэмдэглэж, тэдгээрийн хоорондох хэсгийг бүдүүн зураасаар будсан.",
+      "alt_en": "Number line with filled dots at −1/2 and 4 and the segment between them drawn thick.",
+      "width": 1032,
+      "height": 209
+    }
   },
   {
     "source": "Test-4B-Q9",
@@ -525,7 +532,14 @@
       "E": "$]-\\infty; -1[\\cup]3; \\infty[$"
     },
     "answer": "E",
-    "solution": "**Бодолт.** Графикаас $f(x) > 0$ байх завсар $(-\\infty; -1) \\cup (3; \\infty)$. Хариу: **E**."
+    "solution": "**Бодолт.** Графикаас $f(x) > 0$ байх завсар $(-\\infty; -1) \\cup (3; \\infty)$. Хариу: **E**.",
+    "figure": {
+      "src": "/section1-figures/practice-4b-Q24.png",
+      "alt_mn": "Торон дэвсгэр дээрх дээшээ салаатай парабол y=f(x); x тэнхлэгийг −1 ба 3 цэгт огтолно.",
+      "alt_en": "Upward-opening parabola y=f(x) on a grid, crossing the x-axis at −1 and 3.",
+      "width": 908,
+      "height": 748
+    }
   },
   {
     "source": "Test-4B-Q25",
@@ -679,7 +693,14 @@
       "E": "$\\overline{A} \\cup B$"
     },
     "answer": "C",
-    "solution": "**Бодолт.** Зурагт $A$-д орохгүй боловч $B$-д орох цэгүүдийг будсан. Энэ нь $\\overline{A} \\cap B$ олонлог. Хариу: **C**."
+    "solution": "**Бодолт.** Зурагт $A$-д орохгүй боловч $B$-д орох цэгүүдийг будсан. Энэ нь $\\overline{A} \\cap B$ олонлог. Хариу: **C**.",
+    "figure": {
+      "src": "/section1-figures/practice-4b-Q31.png",
+      "alt_mn": "U тэгш өнцөгт дотор огтлолцсон A, B дугуйтай Венн диаграмм; нэг мужийг саарлаар будсан.",
+      "alt_en": "Venn diagram with overlapping circles A and B inside rectangle U, with one region shaded grey.",
+      "width": 660,
+      "height": 453
+    }
   },
   {
     "source": "Test-4B-Q32",
