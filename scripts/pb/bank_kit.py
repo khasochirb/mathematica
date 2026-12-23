@@ -161,6 +161,107 @@ def polygon(*pts, **kw):
     return {"kind": "polygon", "points": list(pts), **kw}
 
 
+# --- exact numbers and number lines -----------------------------------------
+from decimal import Decimal  # noqa: E402
+
+Q = sp.Rational
+
+
+def dec(v):
+    """An exact decimal: dec(Q(-5, 4)) -> '-1.25'."""
+    v = Q(v)
+    s = format(Decimal(v.p) / Decimal(v.q), "f")
+    assert Q(s) == v, ("does not terminate", v)
+    return s
+
+
+def br(v, f=rat):
+    """A number after an operation: brackets when it is negative."""
+    s = f(v)
+    if not s.startswith("-"):
+        return s
+    return f"\\left({s}\\right)" if "frac" in s else f"({s})"
+
+
+def S(v):
+    v = Q(v)
+    return f"Rational({v.p},{v.q})"
+
+
+def nline(lo, hi, den, pts):
+    """A number line in equal steps of 1/den, whole numbers labelled, points lettered."""
+    k = 10 / (hi - lo)
+    P_, O, hide = [], [], []
+
+    def pt_(i, x, y, label=""):
+        P_.append({"id": i, "x": round(x * k, 3), "y": y, "label": label})
+        if not label:
+            hide.append(i)
+    pt_("L", lo, 0), pt_("R", hi, 0), pt_("up", lo, 0.5)
+    O.append({"kind": "line", "from": "L", "to": "R"})
+    for n in range((hi - lo) * den + 1):
+        x = Q(n, den) + lo
+        h = 0.26 if x.q == 1 else 0.15
+        pt_(f"a{n}", x, -h), pt_(f"b{n}", x, h)
+        O.append({"kind": "segment", "from": f"a{n}", "to": f"b{n}"})
+        if x.q == 1:
+            pt_(f"c{n}", x - Q(1, 100), 0), pt_(f"d{n}", x + Q(1, 100), 0)
+            P_[-2]["x"], P_[-1]["x"] = round(float(x) * k - 0.1, 3), round(float(x) * k + 0.1, 3)
+            O.append({"kind": "segment", "from": f"c{n}", "to": f"d{n}", "label": str(x).replace("-", "−")})
+    for L, v in pts:
+        pt_(L, Q(v), 0, L)
+    for p in P_:
+        p["x"] = float(p["x"])
+    return {"mode": "geo", "geo": {"points": P_, "objects": O, "hidePoints": hide, "height": 120}}
+
+
+def _named(pts, objs, hide, height=130):
+    return {"mode": "geo", "geo": {"points": [{"id": i, "x": round(float(x), 3), "y": round(float(y), 3), "label": l} for i, x, y, l in pts], "objects": objs, "hidePoints": hide, "height": height}}
+
+
+def ineq_line(a, s, lo, hi):
+    """The graph of x (s) a on a number line: open or filled end, arrow the right way."""
+    right, closed = s in (">", "\\ge"), s in ("\\le", "\\ge")
+    k, r = 10 / (hi - lo), 0.2
+    pts, objs, hide = [("up", lo * k, 0.5, "")], [], []
+    line = lambda i, j, **kw: objs.append({"kind": "segment", "from": i, "to": j, **kw})
+
+    def p(i, x, y=0, label=""):
+        pts.append((i, x, y, label))
+    # axis: broken at an open end so the ring stays empty
+    p("L", lo * k), p("R", hi * k)
+    if closed:
+        objs.append({"kind": "line", "from": "L", "to": "R"})
+    else:
+        p("gl", a * k - r), p("gr", a * k + r)
+        objs.append({"kind": "ray", "from": "gl", "to": "L"})
+        objs.append({"kind": "ray", "from": "gr", "to": "R"})
+    for n in range(lo, hi + 1):
+        t = str(n).replace("-", "−")
+        if n == a and not closed:
+            p("ea", a * k - 0.05, -0.02), p("eb", a * k + 0.05, -0.02)
+            continue
+        p(f"a{n}", n * k, -0.16), p(f"b{n}", n * k, 0.16), p(f"c{n}", n * k - 0.1), p(f"d{n}", n * k + 0.1)
+        line(f"a{n}", f"b{n}")
+        line(f"c{n}", f"d{n}", label=t)
+    p("e", (hi if right else lo) * k)
+    if closed:
+        p("s", a * k)
+        objs.append({"kind": "ray", "from": "s", "to": "e", "color": "accent"})
+        p("dot", a * k, 0, " ")
+    else:
+        objs.append({"kind": "ray", "from": "gr" if right else "gl", "to": "e", "color": "accent"})
+        m = 16
+        for i in range(m):
+            w = 2 * math.pi * (i - 0.5) / m - math.pi / 2
+            p(f"o{i}", a * k + r * math.cos(w), r * math.sin(w))
+        for i in range(m):
+            line(f"o{i}", f"o{(i+1) % m}", **({"label": str(a).replace("-", "−")} if i == 0 else {}))
+    hide = [q[0] for q in pts if q[0] != "dot"]
+    used = {o[e] for o in objs for e in ("from", "to")} | {"up", "dot"}
+    return _named([q for q in pts if q[0] in used], objs, [h for h in hide if h in used], 120)
+
+
 # --- realise ---------------------------------------------------------------
 def _pair(t):
     return t if isinstance(t, tuple) else (t, t)
