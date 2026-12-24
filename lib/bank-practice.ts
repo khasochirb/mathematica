@@ -32,8 +32,6 @@ const TEST_ONLY_FORMS = new Set([
   "im1-sys-inequality-point",
   "im2-irrational-combination",
   "im3-confidence-interpret",
-  "sat-psd-outlier",
-  "sat-claim-design",
 ]);
 
 /** Single problems inside otherwise fine types: the list is in the options. */
@@ -65,9 +63,6 @@ const REWORD: Record<string, Rule[]> = {
     [/^Which expression is equivalent to (.+)\?$/, "Factor $1."],
     [/^Аль илэрхийлэл (.+) илэрхийлэлтэй тэнцүү вэ\?$/, "$1 илэрхийллийг үржигдэхүүн болгон задлаарай."],
   ],
-  "sat-adv-factored-form": [[/^Which of the following is equivalent to (.+)\?$/, "Factor $1."]],
-  "sat-eq-expand": [[/^Which expression is equivalent to (.+)\?$/, "Expand and simplify $1."]],
-  "sat-eq-rational": [[/^For (.+), which expression is equivalent to (.+)\?$/, "For $1, simplify $2."]],
   "g8-first-move": [
     [/^Which line opens the brackets of (.+) correctly\?$/, "Open the brackets in $1. Do not solve."],
     [/^(.+) тэгшитгэлийн хаалтыг зөв нээсэн мөр аль нь вэ\?$/, "$1 тэгшитгэлийн хаалтыг нээгээрэй. Тэгшитгэлийг бодох шаардлагагүй."],

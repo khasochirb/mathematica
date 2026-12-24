@@ -33,13 +33,10 @@ describe("practice is write-in", () => {
 
   it("reworded problems read as tasks", () => {
     const get = (slug: string, form: string, mn = false) => {
-      const src = slug === "sat" ? getSatBankTopic() : topics.find((t) => t.slug === slug)!;
-      const p = practiceTopic(src);
+      const p = practiceTopic(topics.find((t) => t.slug === slug)!);
       const m = getBankMirrorMn(slug);
       return (mn ? localizeTopic(p, practiceTopic(m)) : p).forms.find((f) => f.id === form)!.variants[0].statement;
     };
-    expect(get("sat", "sat-eq-expand")).toBe("Expand and simplify $(x - 5)(x - 4)$.");
-    expect(get("sat", "sat-eq-rational")).toMatch(/^For \$x \\ne \d+\$, simplify /);
     expect(get("calculus", "antiderivative")).toMatch(/^Find an antiderivative of \$f\(x\)/);
     expect(get("calculus", "antiderivative", true)).toMatch(/функцийн нэг эх функцийг олоорой\.$/);
     expect(get("precalculus", "general-solution-form", true)).toMatch(/^\$k\$ дурын бүхэл тоо/);

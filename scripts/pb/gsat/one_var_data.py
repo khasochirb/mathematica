@@ -389,11 +389,16 @@ D = Part("D", 2, "What moves and what stays", "Ask two questions about each chan
          "The mean follows the size of every value. The median follows the order. The spread follows the distances between values, so a shift leaves it alone and a multiplication changes it.")
 
 
+def duo(a, b):
+    """The two changes as an ordered pair, so that the order counts."""
+    return f"$({n_(a)},\\ {n_(b)})$"
+
+
 @D.kind("direct", 1, [(9, "The greatest number is increased by $36$.", 36), (8, "The least number is decreased by $20$.", 20), (10, "The two greatest numbers are each increased by $12$.", 24)])
 def _(n, change, t):
     d = Q(t, n)
-    return E(f"A list has ${n}$ different numbers. {change} By how much does the mean change, and by how much does the median change? Write the two amounts in that order.",
-             both(d, 0), [(both(d, d), "outlier-median"), (both(t, 0), "not-divided"), (both(0, 0), "wrong-idea", "The total changes, so the mean must change."), (both(t, t), "not-divided")],
+    return E(f"A list has ${n}$ different numbers. {change} By how much does the mean change, and by how much does the median change? Write the answer as (mean, median).",
+             duo(d, 0), [(duo(d, d), "outlier-median"), (duo(t, 0), "not-divided"), (duo(0, 0), "wrong-idea", "The total changes, so the mean must change."), (duo(t, t), "not-divided")],
              f"The total changes by ${t}$, so the mean changes by ${F(t, n)} = {n_(d)}$. The order of the numbers is the same and the middle is not touched, so the median changes by $0$.",
              "Is any number in the middle of the list different after the change?",
              [eq(f"{cx(range(1, n + 1))}/{n} + {d} - ({cx(range(1, n + 1))}+{t})/{n}", 0)])
@@ -405,8 +410,8 @@ def _(c, o, x):
     ys = [v for v in xs if v != o]
     dm, dd = abs(mean(ys) - mean(xs)), abs(med(ys) - med(xs))
     up = mean(ys) > mean(xs)
-    return E(f"The dot plot shows the ages, in years, of the dogs at a show. The value ${o}$ is removed. By how much does the mean change, and by how much does the median change? Write the two amounts in that order.",
-             both(dm, dd), [(both(dm, 0 if dd else dm), "outlier-median"), (both(mean(ys), med(ys)), "stops-early", "These are the new mean and median. Compare them with the old ones."), (both(Q(o, len(xs)), dd), "wrong-count", "The number of values changes too, so find the new mean from the new total."), (both(dm + 1, dd), "arith")],
+    return E(f"The dot plot shows the ages, in years, of the dogs at a show. The value ${o}$ is removed. By how much does the mean change, and by how much does the median change? Write the answer as (mean, median).",
+             duo(dm, dd), [(duo(dm, 0 if dd else dm), "outlier-median"), (duo(mean(ys), med(ys)), "stops-early", "These are the new mean and median. Compare them with the old ones."), (duo(Q(o, len(xs)), dd), "wrong-count", "The number of values changes too, so find the new mean from the new total."), (duo(dm + 1, dd), "arith")],
              f"The mean goes from ${F(sum(xs), len(xs))} = {n_(mean(xs))}$ to ${F(sum(ys), len(ys))} = {n_(mean(ys))}$. The median goes from {m(med(xs))} to {m(med(ys))}. The changes are {both(dm, dd)}.",
              "Find both measures before and after. The number of dots changes too.", [eq(f"Abs({cx(xs)}/{len(xs)} - {cx(ys)}/{len(ys)})", dm), eq(f"Abs({mx(xs)} - {mx(ys)})", dd)],
              fig=dots(c, x, "Age (years)", "Dogs"))

@@ -7163,381 +7163,831 @@
     "blurb": "Topic-focused practice across the four Digital SAT domains — Algebra, Advanced Math, Problem-Solving & Data Analysis, and Geometry & Trigonometry — at the exam's three difficulty tiers.",
     "courseLadder": false,
     "unitCount": 20,
-    "problemCount": 2595,
+    "problemCount": 2643,
     "forms": [
       {
-        "id": "sat-alg-linear-solve",
+        "id": "sat-l1-A",
         "unit": "linear-equations-one-variable",
         "level": 1
       },
       {
-        "id": "sat-alg-slope-meaning",
+        "id": "sat-l1-B",
+        "unit": "linear-equations-one-variable",
+        "level": 1
+      },
+      {
+        "id": "sat-l1-C",
+        "unit": "linear-equations-one-variable",
+        "level": 2
+      },
+      {
+        "id": "sat-l1-D",
+        "unit": "linear-equations-one-variable",
+        "level": 2
+      },
+      {
+        "id": "sat-l1-E",
+        "unit": "linear-equations-one-variable",
+        "level": 2
+      },
+      {
+        "id": "sat-l1-F",
+        "unit": "linear-equations-one-variable",
+        "level": 2
+      },
+      {
+        "id": "sat-l1-G",
+        "unit": "linear-equations-one-variable",
+        "level": 3
+      },
+      {
+        "id": "sat-l1-Challenge",
+        "unit": "linear-equations-one-variable",
+        "level": 3
+      },
+      {
+        "id": "sat-lf-A",
         "unit": "linear-functions",
         "level": 1
       },
       {
-        "id": "sat-alg-systems",
-        "unit": "systems-of-linear-equations",
+        "id": "sat-lf-B",
+        "unit": "linear-functions",
+        "level": 1
+      },
+      {
+        "id": "sat-lf-C",
+        "unit": "linear-functions",
         "level": 2
       },
       {
-        "id": "sat-alg-two-points",
-        "unit": "linear-equations-two-variables",
+        "id": "sat-lf-D",
+        "unit": "linear-functions",
         "level": 2
       },
       {
-        "id": "sat-alg-inequality",
-        "unit": "linear-inequalities",
+        "id": "sat-lf-E",
+        "unit": "linear-functions",
         "level": 2
       },
       {
-        "id": "sat-alg-no-solution",
-        "unit": "systems-of-linear-equations",
-        "level": 3
+        "id": "sat-lf-F",
+        "unit": "linear-functions",
+        "level": 2
       },
       {
-        "id": "sat-alg-linear-function",
+        "id": "sat-lf-G",
         "unit": "linear-functions",
         "level": 3
       },
       {
-        "id": "sat-adv-vieta",
+        "id": "sat-lf-H",
+        "unit": "linear-functions",
+        "level": 3
+      },
+      {
+        "id": "sat-lf-Challenge",
+        "unit": "linear-functions",
+        "level": 3
+      },
+      {
+        "id": "sat-sy-A",
+        "unit": "systems-of-linear-equations",
+        "level": 1
+      },
+      {
+        "id": "sat-sy-B",
+        "unit": "systems-of-linear-equations",
+        "level": 1
+      },
+      {
+        "id": "sat-sy-C",
+        "unit": "systems-of-linear-equations",
+        "level": 2
+      },
+      {
+        "id": "sat-sy-D",
+        "unit": "systems-of-linear-equations",
+        "level": 2
+      },
+      {
+        "id": "sat-sy-E",
+        "unit": "systems-of-linear-equations",
+        "level": 2
+      },
+      {
+        "id": "sat-sy-F",
+        "unit": "systems-of-linear-equations",
+        "level": 2
+      },
+      {
+        "id": "sat-sy-G",
+        "unit": "systems-of-linear-equations",
+        "level": 3
+      },
+      {
+        "id": "sat-sy-Challenge",
+        "unit": "systems-of-linear-equations",
+        "level": 3
+      },
+      {
+        "id": "sat-l2-A",
+        "unit": "linear-equations-two-variables",
+        "level": 1
+      },
+      {
+        "id": "sat-l2-B",
+        "unit": "linear-equations-two-variables",
+        "level": 1
+      },
+      {
+        "id": "sat-l2-C",
+        "unit": "linear-equations-two-variables",
+        "level": 2
+      },
+      {
+        "id": "sat-l2-D",
+        "unit": "linear-equations-two-variables",
+        "level": 2
+      },
+      {
+        "id": "sat-l2-E",
+        "unit": "linear-equations-two-variables",
+        "level": 2
+      },
+      {
+        "id": "sat-l2-F",
+        "unit": "linear-equations-two-variables",
+        "level": 3
+      },
+      {
+        "id": "sat-l2-G",
+        "unit": "linear-equations-two-variables",
+        "level": 3
+      },
+      {
+        "id": "sat-l2-Challenge",
+        "unit": "linear-equations-two-variables",
+        "level": 3
+      },
+      {
+        "id": "sat-iq-A",
+        "unit": "linear-inequalities",
+        "level": 1
+      },
+      {
+        "id": "sat-iq-B",
+        "unit": "linear-inequalities",
+        "level": 1
+      },
+      {
+        "id": "sat-iq-C",
+        "unit": "linear-inequalities",
+        "level": 2
+      },
+      {
+        "id": "sat-iq-D",
+        "unit": "linear-inequalities",
+        "level": 2
+      },
+      {
+        "id": "sat-iq-E",
+        "unit": "linear-inequalities",
+        "level": 2
+      },
+      {
+        "id": "sat-iq-F",
+        "unit": "linear-inequalities",
+        "level": 3
+      },
+      {
+        "id": "sat-iq-G",
+        "unit": "linear-inequalities",
+        "level": 3
+      },
+      {
+        "id": "sat-iq-H",
+        "unit": "linear-inequalities",
+        "level": 3
+      },
+      {
+        "id": "sat-iq-Challenge",
+        "unit": "linear-inequalities",
+        "level": 3
+      },
+      {
+        "id": "sat-ne-A",
         "unit": "nonlinear-equations-one-variable",
         "level": 1
       },
       {
-        "id": "sat-adv-exponents",
-        "unit": "equivalent-expressions",
-        "level": 1
-      },
-      {
-        "id": "sat-adv-vertex",
-        "unit": "nonlinear-functions",
-        "level": 2
-      },
-      {
-        "id": "sat-adv-evaluate",
-        "unit": "nonlinear-functions",
-        "level": 2
-      },
-      {
-        "id": "sat-adv-factored-form",
-        "unit": "equivalent-expressions",
-        "level": 2
-      },
-      {
-        "id": "sat-adv-one-solution",
+        "id": "sat-ne-B",
         "unit": "nonlinear-equations-one-variable",
-        "level": 3
-      },
-      {
-        "id": "sat-adv-exponential",
-        "unit": "nonlinear-functions",
-        "level": 3
-      },
-      {
-        "id": "sat-psd-percent",
-        "unit": "percentages",
         "level": 1
       },
       {
-        "id": "sat-psd-ratio",
-        "unit": "ratios-rates-proportions-units",
-        "level": 1
-      },
-      {
-        "id": "sat-psd-new-mean",
-        "unit": "one-variable-data",
-        "level": 2
-      },
-      {
-        "id": "sat-psd-rate",
-        "unit": "ratios-rates-proportions-units",
-        "level": 2
-      },
-      {
-        "id": "sat-psd-outlier",
-        "unit": "one-variable-data",
-        "level": 2
-      },
-      {
-        "id": "sat-psd-weighted-mean",
-        "unit": "one-variable-data",
-        "level": 3
-      },
-      {
-        "id": "sat-psd-conditional",
-        "unit": "probability-and-conditional-probability",
-        "level": 3
-      },
-      {
-        "id": "sat-geo-angles",
-        "unit": "lines-angles-and-triangles",
-        "level": 1
-      },
-      {
-        "id": "sat-geo-area",
-        "unit": "area-and-volume",
-        "level": 1
-      },
-      {
-        "id": "sat-geo-pythagorean",
-        "unit": "right-triangles-and-trigonometry",
-        "level": 2
-      },
-      {
-        "id": "sat-geo-circle",
-        "unit": "circles",
-        "level": 2
-      },
-      {
-        "id": "sat-geo-volume",
-        "unit": "area-and-volume",
-        "level": 2
-      },
-      {
-        "id": "sat-geo-cofunction",
-        "unit": "right-triangles-and-trigonometry",
-        "level": 3
-      },
-      {
-        "id": "sat-geo-similar",
-        "unit": "lines-angles-and-triangles",
-        "level": 3
-      },
-      {
-        "id": "sat-lin1-fractions",
-        "unit": "linear-equations-one-variable",
-        "level": 2
-      },
-      {
-        "id": "sat-lin1-fee",
-        "unit": "linear-equations-one-variable",
-        "level": 2
-      },
-      {
-        "id": "sat-lin2-intercept",
-        "unit": "linear-equations-two-variables",
-        "level": 1
-      },
-      {
-        "id": "sat-lin2-point-slope",
-        "unit": "linear-equations-two-variables",
-        "level": 2
-      },
-      {
-        "id": "sat-linf-evaluate",
-        "unit": "linear-functions",
-        "level": 1
-      },
-      {
-        "id": "sat-linf-solve",
-        "unit": "linear-functions",
-        "level": 2
-      },
-      {
-        "id": "sat-sys-word",
-        "unit": "systems-of-linear-equations",
-        "level": 2
-      },
-      {
-        "id": "sat-ineq-flip",
-        "unit": "linear-inequalities",
-        "level": 2
-      },
-      {
-        "id": "sat-ineq-budget",
-        "unit": "linear-inequalities",
-        "level": 2
-      },
-      {
-        "id": "sat-eq-expand",
-        "unit": "equivalent-expressions",
-        "level": 1
-      },
-      {
-        "id": "sat-nleq-roots",
+        "id": "sat-ne-C",
         "unit": "nonlinear-equations-one-variable",
         "level": 2
       },
       {
-        "id": "sat-nlsys-parabola",
-        "unit": "systems-nonlinear-two-variables",
+        "id": "sat-ne-D",
+        "unit": "nonlinear-equations-one-variable",
         "level": 2
       },
       {
-        "id": "sat-nlsys-tangent",
-        "unit": "systems-nonlinear-two-variables",
+        "id": "sat-ne-E",
+        "unit": "nonlinear-equations-one-variable",
+        "level": 2
+      },
+      {
+        "id": "sat-ne-F",
+        "unit": "nonlinear-equations-one-variable",
+        "level": 2
+      },
+      {
+        "id": "sat-ne-G",
+        "unit": "nonlinear-equations-one-variable",
         "level": 3
       },
       {
-        "id": "sat-nlsys-circle",
-        "unit": "systems-nonlinear-two-variables",
-        "level": 2
-      },
-      {
-        "id": "sat-ratio-three",
-        "unit": "ratios-rates-proportions-units",
-        "level": 2
-      },
-      {
-        "id": "sat-pct-reverse",
-        "unit": "percentages",
-        "level": 2
-      },
-      {
-        "id": "sat-pct-successive",
-        "unit": "percentages",
+        "id": "sat-ne-Challenge",
+        "unit": "nonlinear-equations-one-variable",
         "level": 3
       },
       {
-        "id": "sat-2var-predict",
-        "unit": "two-variable-data",
+        "id": "sat-ee-A",
+        "unit": "equivalent-expressions",
         "level": 1
       },
       {
-        "id": "sat-2var-residual",
-        "unit": "two-variable-data",
-        "level": 2
-      },
-      {
-        "id": "sat-2var-slope",
-        "unit": "two-variable-data",
-        "level": 2
-      },
-      {
-        "id": "sat-prob-table",
-        "unit": "probability-and-conditional-probability",
+        "id": "sat-ee-B",
+        "unit": "equivalent-expressions",
         "level": 1
       },
       {
-        "id": "sat-prob-conditional-table",
-        "unit": "probability-and-conditional-probability",
-        "level": 3
-      },
-      {
-        "id": "sat-inf-interval",
-        "unit": "inference-and-margin-of-error",
+        "id": "sat-ee-C",
+        "unit": "equivalent-expressions",
         "level": 1
       },
       {
-        "id": "sat-inf-sample-size",
-        "unit": "inference-and-margin-of-error",
-        "level": 3
-      },
-      {
-        "id": "sat-inf-claim",
-        "unit": "inference-and-margin-of-error",
+        "id": "sat-ee-D",
+        "unit": "equivalent-expressions",
         "level": 2
       },
       {
-        "id": "sat-claim-generalise",
-        "unit": "evaluating-statistical-claims",
-        "level": 1
-      },
-      {
-        "id": "sat-claim-causation",
-        "unit": "evaluating-statistical-claims",
+        "id": "sat-ee-E",
+        "unit": "equivalent-expressions",
         "level": 2
       },
       {
-        "id": "sat-claim-design",
-        "unit": "evaluating-statistical-claims",
-        "level": 3
-      },
-      {
-        "id": "sat-av-scaling",
-        "unit": "area-and-volume",
-        "level": 3
-      },
-      {
-        "id": "sat-lat-exterior",
-        "unit": "lines-angles-and-triangles",
+        "id": "sat-ee-F",
+        "unit": "equivalent-expressions",
         "level": 2
       },
       {
-        "id": "sat-rt-special",
-        "unit": "right-triangles-and-trigonometry",
-        "level": 2
-      },
-      {
-        "id": "sat-cir-radius",
-        "unit": "circles",
-        "level": 1
-      },
-      {
-        "id": "sat-cir-arc-sector",
-        "unit": "circles",
-        "level": 2
-      },
-      {
-        "id": "sat-lin1-no-solution",
-        "unit": "linear-equations-one-variable",
-        "level": 3
-      },
-      {
-        "id": "sat-lin2-perpendicular",
-        "unit": "linear-equations-two-variables",
-        "level": 3
-      },
-      {
-        "id": "sat-sys-easy",
-        "unit": "systems-of-linear-equations",
-        "level": 1
-      },
-      {
-        "id": "sat-ineq-easy",
-        "unit": "linear-inequalities",
-        "level": 1
-      },
-      {
-        "id": "sat-ineq-compound",
-        "unit": "linear-inequalities",
-        "level": 3
-      },
-      {
-        "id": "sat-eq-rational",
+        "id": "sat-ee-G",
         "unit": "equivalent-expressions",
         "level": 3
       },
       {
-        "id": "sat-nlsys-easy",
-        "unit": "systems-nonlinear-two-variables",
-        "level": 1
+        "id": "sat-ee-Challenge",
+        "unit": "equivalent-expressions",
+        "level": 3
       },
       {
-        "id": "sat-nlf-vertex-form",
+        "id": "sat-nf-A",
         "unit": "nonlinear-functions",
         "level": 1
       },
       {
-        "id": "sat-ratio-constraint",
+        "id": "sat-nf-B",
+        "unit": "nonlinear-functions",
+        "level": 2
+      },
+      {
+        "id": "sat-nf-C",
+        "unit": "nonlinear-functions",
+        "level": 1
+      },
+      {
+        "id": "sat-nf-D",
+        "unit": "nonlinear-functions",
+        "level": 3
+      },
+      {
+        "id": "sat-nf-E",
+        "unit": "nonlinear-functions",
+        "level": 2
+      },
+      {
+        "id": "sat-nf-F",
+        "unit": "nonlinear-functions",
+        "level": 2
+      },
+      {
+        "id": "sat-nf-G",
+        "unit": "nonlinear-functions",
+        "level": 2
+      },
+      {
+        "id": "sat-nf-H",
+        "unit": "nonlinear-functions",
+        "level": 3
+      },
+      {
+        "id": "sat-nf-Challenge",
+        "unit": "nonlinear-functions",
+        "level": 3
+      },
+      {
+        "id": "sat-pc-A",
+        "unit": "percentages",
+        "level": 1
+      },
+      {
+        "id": "sat-pc-B",
+        "unit": "percentages",
+        "level": 1
+      },
+      {
+        "id": "sat-pc-C",
+        "unit": "percentages",
+        "level": 2
+      },
+      {
+        "id": "sat-pc-D",
+        "unit": "percentages",
+        "level": 2
+      },
+      {
+        "id": "sat-pc-E",
+        "unit": "percentages",
+        "level": 2
+      },
+      {
+        "id": "sat-pc-F",
+        "unit": "percentages",
+        "level": 3
+      },
+      {
+        "id": "sat-pc-G",
+        "unit": "percentages",
+        "level": 3
+      },
+      {
+        "id": "sat-pc-H",
+        "unit": "percentages",
+        "level": 3
+      },
+      {
+        "id": "sat-pc-Challenge",
+        "unit": "percentages",
+        "level": 3
+      },
+      {
+        "id": "sat-rr-A",
+        "unit": "ratios-rates-proportions-units",
+        "level": 1
+      },
+      {
+        "id": "sat-rr-B",
+        "unit": "ratios-rates-proportions-units",
+        "level": 1
+      },
+      {
+        "id": "sat-rr-C",
+        "unit": "ratios-rates-proportions-units",
+        "level": 2
+      },
+      {
+        "id": "sat-rr-D",
+        "unit": "ratios-rates-proportions-units",
+        "level": 2
+      },
+      {
+        "id": "sat-rr-E",
+        "unit": "ratios-rates-proportions-units",
+        "level": 2
+      },
+      {
+        "id": "sat-rr-F",
+        "unit": "ratios-rates-proportions-units",
+        "level": 2
+      },
+      {
+        "id": "sat-rr-G",
         "unit": "ratios-rates-proportions-units",
         "level": 3
       },
       {
-        "id": "sat-1var-median",
+        "id": "sat-rr-Challenge",
+        "unit": "ratios-rates-proportions-units",
+        "level": 3
+      },
+      {
+        "id": "sat-d1-A",
         "unit": "one-variable-data",
         "level": 1
       },
       {
-        "id": "sat-2var-overestimate",
-        "unit": "two-variable-data",
+        "id": "sat-d1-B",
+        "unit": "one-variable-data",
+        "level": 2
+      },
+      {
+        "id": "sat-d1-C",
+        "unit": "one-variable-data",
+        "level": 2
+      },
+      {
+        "id": "sat-d1-D",
+        "unit": "one-variable-data",
+        "level": 2
+      },
+      {
+        "id": "sat-d1-E",
+        "unit": "one-variable-data",
+        "level": 2
+      },
+      {
+        "id": "sat-d1-F",
+        "unit": "one-variable-data",
+        "level": 2
+      },
+      {
+        "id": "sat-d1-G",
+        "unit": "one-variable-data",
         "level": 3
       },
       {
-        "id": "sat-prob-union",
+        "id": "sat-d1-Challenge",
+        "unit": "one-variable-data",
+        "level": 3
+      },
+      {
+        "id": "sat-pr-A",
+        "unit": "probability-and-conditional-probability",
+        "level": 1
+      },
+      {
+        "id": "sat-pr-B",
+        "unit": "probability-and-conditional-probability",
+        "level": 1
+      },
+      {
+        "id": "sat-pr-C",
         "unit": "probability-and-conditional-probability",
         "level": 2
       },
       {
-        "id": "sat-rt-ratio",
+        "id": "sat-pr-D",
+        "unit": "probability-and-conditional-probability",
+        "level": 2
+      },
+      {
+        "id": "sat-pr-E",
+        "unit": "probability-and-conditional-probability",
+        "level": 2
+      },
+      {
+        "id": "sat-pr-F",
+        "unit": "probability-and-conditional-probability",
+        "level": 3
+      },
+      {
+        "id": "sat-pr-G",
+        "unit": "probability-and-conditional-probability",
+        "level": 3
+      },
+      {
+        "id": "sat-pr-Challenge",
+        "unit": "probability-and-conditional-probability",
+        "level": 3
+      },
+      {
+        "id": "sat-lt-A",
+        "unit": "lines-angles-and-triangles",
+        "level": 1
+      },
+      {
+        "id": "sat-lt-B",
+        "unit": "lines-angles-and-triangles",
+        "level": 1
+      },
+      {
+        "id": "sat-lt-C",
+        "unit": "lines-angles-and-triangles",
+        "level": 2
+      },
+      {
+        "id": "sat-lt-D",
+        "unit": "lines-angles-and-triangles",
+        "level": 2
+      },
+      {
+        "id": "sat-lt-E",
+        "unit": "lines-angles-and-triangles",
+        "level": 2
+      },
+      {
+        "id": "sat-lt-F",
+        "unit": "lines-angles-and-triangles",
+        "level": 2
+      },
+      {
+        "id": "sat-lt-G",
+        "unit": "lines-angles-and-triangles",
+        "level": 2
+      },
+      {
+        "id": "sat-lt-H",
+        "unit": "lines-angles-and-triangles",
+        "level": 3
+      },
+      {
+        "id": "sat-lt-Challenge",
+        "unit": "lines-angles-and-triangles",
+        "level": 3
+      },
+      {
+        "id": "sat-av-A",
+        "unit": "area-and-volume",
+        "level": 1
+      },
+      {
+        "id": "sat-av-B",
+        "unit": "area-and-volume",
+        "level": 2
+      },
+      {
+        "id": "sat-av-C",
+        "unit": "area-and-volume",
+        "level": 1
+      },
+      {
+        "id": "sat-av-D",
+        "unit": "area-and-volume",
+        "level": 2
+      },
+      {
+        "id": "sat-av-E",
+        "unit": "area-and-volume",
+        "level": 2
+      },
+      {
+        "id": "sat-av-F",
+        "unit": "area-and-volume",
+        "level": 2
+      },
+      {
+        "id": "sat-av-G",
+        "unit": "area-and-volume",
+        "level": 2
+      },
+      {
+        "id": "sat-av-H",
+        "unit": "area-and-volume",
+        "level": 3
+      },
+      {
+        "id": "sat-av-Challenge",
+        "unit": "area-and-volume",
+        "level": 3
+      },
+      {
+        "id": "sat-rt-A",
         "unit": "right-triangles-and-trigonometry",
         "level": 1
       },
       {
-        "id": "sat-cir-complete-square",
+        "id": "sat-rt-B",
+        "unit": "right-triangles-and-trigonometry",
+        "level": 1
+      },
+      {
+        "id": "sat-rt-C",
+        "unit": "right-triangles-and-trigonometry",
+        "level": 1
+      },
+      {
+        "id": "sat-rt-D",
+        "unit": "right-triangles-and-trigonometry",
+        "level": 2
+      },
+      {
+        "id": "sat-rt-E",
+        "unit": "right-triangles-and-trigonometry",
+        "level": 2
+      },
+      {
+        "id": "sat-rt-F",
+        "unit": "right-triangles-and-trigonometry",
+        "level": 2
+      },
+      {
+        "id": "sat-rt-G",
+        "unit": "right-triangles-and-trigonometry",
+        "level": 2
+      },
+      {
+        "id": "sat-rt-H",
+        "unit": "right-triangles-and-trigonometry",
+        "level": 3
+      },
+      {
+        "id": "sat-rt-Challenge",
+        "unit": "right-triangles-and-trigonometry",
+        "level": 3
+      },
+      {
+        "id": "sat-ci-A",
         "unit": "circles",
+        "level": 1
+      },
+      {
+        "id": "sat-ci-B",
+        "unit": "circles",
+        "level": 2
+      },
+      {
+        "id": "sat-ci-C",
+        "unit": "circles",
+        "level": 1
+      },
+      {
+        "id": "sat-ci-D",
+        "unit": "circles",
+        "level": 2
+      },
+      {
+        "id": "sat-ci-E",
+        "unit": "circles",
+        "level": 2
+      },
+      {
+        "id": "sat-ci-F",
+        "unit": "circles",
+        "level": 2
+      },
+      {
+        "id": "sat-ci-G",
+        "unit": "circles",
+        "level": 2
+      },
+      {
+        "id": "sat-ci-H",
+        "unit": "circles",
+        "level": 3
+      },
+      {
+        "id": "sat-ci-Challenge",
+        "unit": "circles",
+        "level": 3
+      },
+      {
+        "id": "sat-ns-A",
+        "unit": "systems-nonlinear-two-variables",
+        "level": 1
+      },
+      {
+        "id": "sat-ns-B",
+        "unit": "systems-nonlinear-two-variables",
+        "level": 1
+      },
+      {
+        "id": "sat-ns-C",
+        "unit": "systems-nonlinear-two-variables",
+        "level": 2
+      },
+      {
+        "id": "sat-ns-D",
+        "unit": "systems-nonlinear-two-variables",
+        "level": 2
+      },
+      {
+        "id": "sat-ns-E",
+        "unit": "systems-nonlinear-two-variables",
+        "level": 2
+      },
+      {
+        "id": "sat-ns-F",
+        "unit": "systems-nonlinear-two-variables",
+        "level": 2
+      },
+      {
+        "id": "sat-ns-G",
+        "unit": "systems-nonlinear-two-variables",
+        "level": 3
+      },
+      {
+        "id": "sat-ns-Challenge",
+        "unit": "systems-nonlinear-two-variables",
+        "level": 3
+      },
+      {
+        "id": "sat-d2-A",
+        "unit": "two-variable-data",
+        "level": 1
+      },
+      {
+        "id": "sat-d2-B",
+        "unit": "two-variable-data",
+        "level": 1
+      },
+      {
+        "id": "sat-d2-C",
+        "unit": "two-variable-data",
+        "level": 2
+      },
+      {
+        "id": "sat-d2-D",
+        "unit": "two-variable-data",
+        "level": 2
+      },
+      {
+        "id": "sat-d2-E",
+        "unit": "two-variable-data",
+        "level": 2
+      },
+      {
+        "id": "sat-d2-F",
+        "unit": "two-variable-data",
+        "level": 3
+      },
+      {
+        "id": "sat-d2-Challenge",
+        "unit": "two-variable-data",
+        "level": 3
+      },
+      {
+        "id": "sat-in-A",
+        "unit": "inference-and-margin-of-error",
+        "level": 1
+      },
+      {
+        "id": "sat-in-B",
+        "unit": "inference-and-margin-of-error",
+        "level": 1
+      },
+      {
+        "id": "sat-in-C",
+        "unit": "inference-and-margin-of-error",
+        "level": 2
+      },
+      {
+        "id": "sat-in-D",
+        "unit": "inference-and-margin-of-error",
+        "level": 2
+      },
+      {
+        "id": "sat-in-E",
+        "unit": "inference-and-margin-of-error",
+        "level": 2
+      },
+      {
+        "id": "sat-in-F",
+        "unit": "inference-and-margin-of-error",
+        "level": 3
+      },
+      {
+        "id": "sat-in-Challenge",
+        "unit": "inference-and-margin-of-error",
+        "level": 3
+      },
+      {
+        "id": "sat-cl-A",
+        "unit": "evaluating-statistical-claims",
+        "level": 1
+      },
+      {
+        "id": "sat-cl-B",
+        "unit": "evaluating-statistical-claims",
+        "level": 1
+      },
+      {
+        "id": "sat-cl-C",
+        "unit": "evaluating-statistical-claims",
+        "level": 2
+      },
+      {
+        "id": "sat-cl-D",
+        "unit": "evaluating-statistical-claims",
+        "level": 2
+      },
+      {
+        "id": "sat-cl-E",
+        "unit": "evaluating-statistical-claims",
+        "level": 2
+      },
+      {
+        "id": "sat-cl-F",
+        "unit": "evaluating-statistical-claims",
+        "level": 3
+      },
+      {
+        "id": "sat-cl-Challenge",
+        "unit": "evaluating-statistical-claims",
         "level": 3
       }
     ]
