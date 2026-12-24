@@ -143,6 +143,22 @@ describe("an unnamed function is not a number", () => {
   });
 });
 
+describe("infinity", () => {
+  const v = (right: string) => ({ options: [right, "$0$"], correctIndex: 0 });
+  const k = (typed: string, right: string) => checkWritten(typed, v(right)).kind;
+  it("reads the usual ways to type it, with its sign", () => {
+    for (const t of ["∞", "+∞", "inf", "infinity", "хязгааргүй"]) expect(k(t, "$\\infty$"), t).toBe("correct");
+    for (const t of ["-∞", "−∞", "- inf", "-infinity", "хасах хязгааргүй"]) expect(k(t, "$-\\infty$"), t).toBe("correct");
+    expect(k("∞", "$-\\infty$")).toBe("incorrect");
+    expect(k("-∞", "$\\infty$")).toBe("incorrect");
+  });
+  it("is not a number", () => {
+    expect(k("5", "$\\infty$")).toBe("incorrect");
+    expect(k("∞", "$5$")).toBe("incorrect");
+    expect(k("∞", "хязгаар оршихгүй")).not.toBe("correct");
+  });
+});
+
 describe("every practice problem", () => {
   const topics = [...getBankTopics(), getSatBankTopic(), getIbBankTopic("sl"), getIbBankTopic("hl")];
   const all = topics.flatMap((t) => {

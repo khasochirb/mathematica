@@ -599,6 +599,12 @@ function compareTo(input: string, option: string): Same {
   return sameSet(mine, list);
 }
 
+/** +1 for an answer that is infinity alone, -1 for minus infinity, else 0. */
+function infinite(raw: string): number {
+  const m = /^\$?\s*([+\-\u2212\u2013]?)\s*(?:\\infty|\u221e|inf(?:inity|ty)?|oo|хязгааргүй)\s*\$?\.?$/i.exec(raw.replace(/^\s*(?:minus|хасах)\s+/i, "-").trim());
+  return m ? (m[1] === "" || m[1] === "+" ? 1 : -1) : 0;
+}
+
 /**
  * Grade a written answer against the problem's own options: the right one, and
  * the wrong ones, each of which is a mistake we recognise.
@@ -609,6 +615,9 @@ export function checkWritten(input: string, v: { options: string[]; correctIndex
   const sign = (s: string) => ({ "<": "<", ">": ">", "=": "=" } as Record<string, string>)[s.trim()];
   const want = sign(plainMath(correct));
   if (want) return sign(input) === want ? CORRECT : sign(input) ? INCORRECT : COMPARE;
+  const inf = infinite(correct), typed = infinite(input);
+  if (inf && typed) return inf === typed ? CORRECT : INCORRECT;
+  if (inf ? parseNumericAnswer(input) !== null : typed && parseNumericAnswer(correct) !== null) return INCORRECT;
   if (checkVariantNumber(input, v) === "incorrect") return INCORRECT;
   const same = compareTo(input, correct);
   if (same === "shape") return CORRECT;
