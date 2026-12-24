@@ -14,6 +14,12 @@ touching any of those; it is not summarised here.
 
 ---
 
+## 2026-12-24 01:20 UTC — mode: ship
+**Did:** deployed on Khas's word ("yes" to deploying both): the Grade 11 problem bank (1,275 problems), the faster bank pages and the answer checker fix. Live checks: Grade 11 list, a unit and mixed page answer 200 with the new content; `/api/bank/mixed` signed out gives 401; no runtime errors in the first minutes. The signed-in walk was done locally, not on production.
+**Landed where:** production, commit de65194, deployment dpl_F8EiqVsmSzGAAP36uBhp7TRZSAuk. Rollback target: 490d25c.
+**Blocked on:** Khas's word to deploy 7d116a4 (branch only): Mongolian grammar in one Grade 11 complex number kind (3 problems) and brackets in four solutions. No answers change; all gates pass, no new `next build` run.
+**Others should know:** no migrations. The two entries below say "NOT deployed"; both are live now. FLAG-009, 002, 003 and 012 (text only) are still listed open.
+
 ## 2026-12-23 18:35 UTC — mode: content
 **Did:** Grade 11 problem bank rebuilt by kind: 7 units, 425 kinds, 1,275 problems, both languages. Every problem re-solved without the key by an independent reader; two impossible trigonometry problems found and fixed. The answer checker marked `-f(x)` right for `f(-x)` and cm² right for cm; both fixed with tests. Old grey figure cards lose their box in the bank (Grades 6 to 8 too). Gates: vitest 1,514, tsc, build, verify:bank.
 **Landed where:** branch `claude/grade-6-math-verify-xe1tak`, on top of the page-speed fix. NOT deployed.
