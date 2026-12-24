@@ -45,10 +45,17 @@ def P(mn, en, ans, wrong, why, hint, check, fig=None):
     return dict(st=(mn, en), ans=ans, wrong=wrong, why=why, hint=hint, check=check, fig=fig)
 
 
+def E(st, ans, wrong, why, hint, check, fig=None):
+    """A problem of an English-only bank (SAT, IB): the module sets ENGLISH = True and writes plain strings,
+    in its parts, WHY, BLURB and MASTERY too."""
+    return P(st, st, ans, wrong, why, hint, check, fig)
+
+
 class Part:
     def __init__(self, letter, level, title, note, skill, method):
         assert level in (1, 2, 3), (letter, level)  # the sheet picker sorts by these three
-        self.letter, self.level, self.title, self.note, self.skill, self.method = letter, level, title, note, skill, method
+        self.letter, self.level = letter, level
+        self.title, self.note, self.skill, self.method = map(_pair, (title, note, skill, method))
         self.kinds = []
         assert "$" not in "".join(title), title  # headings print as plain text
 
@@ -347,7 +354,7 @@ def _once(t):
     return MATH.sub(one, t)
 
 
-def _realise(vid, i, kind, type, difficulty, p, skill):
+def _realise(vid, i, kind, type, difficulty, p, skill, english=False):
     ans = _pair(p["ans"])
     assert all(len([c for c in t if c.isalnum()]) >= 5 for t in _pair(p["st"])), (vid, "the question is missing", p["st"])
     opts, seen = [], {ans[0], ans[1]}
@@ -356,7 +363,7 @@ def _realise(vid, i, kind, type, difficulty, p, skill):
         if text[0] in seen or text[1] in seen:
             continue
         seen.update(text)
-        opts.append((text, w[1], w[2] if len(w) > 2 else WHY[w[1]]))
+        opts.append((text, w[1], _pair(w[2] if len(w) > 2 else WHY[w[1]])))
     assert len(opts) >= 3, (vid, "needs three wrong options that differ", ans, [o[0] for o in opts])
     opts = opts[:3]
     pos = i % 4
@@ -371,7 +378,7 @@ def _realise(vid, i, kind, type, difficulty, p, skill):
     out = []
     for k in (0, 1):
         r = {"id": vid, "statement": p["st"][k], "options": [o[0][k] for o in opts], "correctIndex": pos,
-             "explanation": _once(p["why"][k]), "hints": [p["hint"][k]], "whyWrong": [None if o[2] is None else o[2][k] for o in opts]}
+             "explanation": _once(_pair(p["why"])[k]), "hints": [_pair(p["hint"])[k]], "whyWrong": [None if o[2] is None else o[2][k] for o in opts]}
         fig = p["fig"]
         if fig:
             r["figure"] = fig[k] if isinstance(fig, tuple) else fig
@@ -386,7 +393,7 @@ def _realise(vid, i, kind, type, difficulty, p, skill):
         for t in [r["statement"], r["explanation"], *r["options"], *r["hints"], *[w for w in r["whyWrong"] if w]]:
             assert t.count("$") % 2 == 0, (vid, t)
             assert "—" not in t and "–" not in t, (vid, t)
-            if k == 1:
+            if k == 1 or english:
                 assert not CYR.search(t), (vid, "Cyrillic in English", t)
             else:
                 assert not re.search(r"\b[A-Za-z]{3,}\b", MATH.sub(" ", t)), (vid, "English in Mongolian", t)
@@ -408,11 +415,13 @@ def type_name(e):
 
 def build_unit(course, mod, dry=False):
     """dry: run every check, write nothing. Otherwise replace a unit's forms in data/problembank/<course>.json and write its Mongolian table."""
-    unit, prefix = mod.UNIT, mod.PREFIX
+    unit, prefix, english = mod.UNIT, mod.PREFIX, getattr(mod, "ENGLISH", False)
+    TITLE, BLURB = _pair(mod.TITLE), _pair(mod.BLURB)
+    MASTERY = {k: [_pair(m) for m in v] if k == "mistakes" else _pair(v) for k, v in mod.MASTERY.items()}
     bank_path = os.path.join(ROOT, "data", "problembank", f"{course}.json")
     bank = json.load(open(bank_path, encoding="utf-8"))
-    forms, table_ = [], {"unit": {"title": mod.TITLE[0], "blurb": mod.BLURB[0],
-                                  "mastery": {k: ([m[0] for m in v] if k == "mistakes" else v[0]) for k, v in mod.MASTERY.items()}}, "forms": {}}
+    forms, table_ = [], {"unit": {"title": TITLE[0], "blurb": BLURB[0],
+                                  "mastery": {k: ([m[0] for m in v] if k == "mistakes" else v[0]) for k, v in MASTERY.items()}}, "forms": {}}
     statements, n, faults = {}, 0, []
     for part in mod.PARTS:
         fid = f"{prefix}-{part.letter}"
@@ -424,7 +433,7 @@ def build_unit(course, mod, dry=False):
                     continue
                 vid = f"{fid}-{j + 1}{'abcdefgh'[r]}"
                 try:
-                    mn, en = _realise(vid, n, str(j + 1), type, diff, fn(*sets[r]), fid)
+                    mn, en = _realise(vid, n, str(j + 1), type, diff, fn(*sets[r]), fid, english)
                     key = (en["statement"], json.dumps(en.get("figure")))
                     assert key not in statements, (vid, "same problem as", statements[key])
                 except Exception as e:  # noqa: BLE001 - report every fault of the unit at once
@@ -440,6 +449,13 @@ def build_unit(course, mod, dry=False):
                       "instruction": part.note[1], "skill": part.skill[1], "method": [part.method[1]], "variants": ens})
         table_["forms"][fid] = {"title": part.title[0], "skill": part.skill[0], "method": [part.method[0]],
                                 "instruction": part.note[0], "variants": mns}
+    if english:  # an exam sheet prints options, except for the kinds the real test leaves open: about one in four
+        for f in forms:
+            for v in f["variants"]:
+                v.pop("printOpen", None)
+                right = v["options"][v["correctIndex"]]
+                if int(v["kind"]) % 3 == 0 and re.fullmatch(r"\$-?\d{1,4}(\.\d+)?\$", right):
+                    v["printOpen"] = True
     if faults:
         raise SystemExit("\n".join(faults))
     if dry:
@@ -450,13 +466,14 @@ def build_unit(course, mod, dry=False):
     bank["forms"] = keep[:first] + forms + keep[first:]
     for u in bank["units"]:
         if u["id"] == unit:
-            u.update(blurb=mod.BLURB[1], calculator=False,
-                     mastery={k: ([m[1] for m in v] if k == "mistakes" else v[1]) for k, v in mod.MASTERY.items()})
+            u.update(blurb=BLURB[1], **({} if english else {"calculator": False}),
+                     mastery={k: ([m[1] for m in v] if k == "mistakes" else v[1]) for k, v in MASTERY.items()})
     json.dump(bank, open(bank_path, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
     open(bank_path, "a").write("\n")
-    tp = os.path.join(ROOT, "i18n", "bank-tables", course, f"{unit}.mn.json")
-    json.dump(table_, open(tp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    open(tp, "a").write("\n")
+    if not english:
+        tp = os.path.join(ROOT, "i18n", "bank-tables", course, f"{unit}.mn.json")
+        json.dump(table_, open(tp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        open(tp, "a").write("\n")
     mp = os.path.join(ROOT, "data", "bank-manifest.json")
     man = json.load(open(mp, encoding="utf-8"))
     for t in man:

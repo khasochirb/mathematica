@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import {
+  ascendingOptions,
   checkNumericAnswer,
   formAnswerMode,
   parseNumericAnswer,
@@ -192,5 +193,17 @@ describe("option order", () => {
     const a = seededOptionOrder(v, "1").options.join("");
     const b = seededOptionOrder(v, "2").options.join("");
     expect(a === b && a === seededOptionOrder(v, "3").options.join("")).toBe(false);
+  });
+});
+
+describe("ascendingOptions", () => {
+  it("lists numbers from least to greatest and follows the key", () => {
+    const o = ascendingOptions({ options: ["$12\\,000$", "$-3$", "$\\frac{1}{2}$", "$2.5$ cm"], correctIndex: 0 })!;
+    expect(o.options).toEqual(["$-3$", "$\\frac{1}{2}$", "$2.5$ cm", "$12\\,000$"]);
+    expect(o.correctIndex).toBe(3);
+  });
+  it("leaves expressions and words alone", () => {
+    expect(ascendingOptions({ options: ["$2x$", "$1$", "$3$", "$4$"], correctIndex: 0 })).toBeNull();
+    expect(ascendingOptions({ options: ["always", "$1$", "$3$", "$4$"], correctIndex: 0 })).toBeNull();
   });
 });

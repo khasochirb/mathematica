@@ -294,6 +294,22 @@ export function seededOptionOrder(
   };
 }
 
+/** The options from least to greatest when every one is a plain number, else null. */
+export function ascendingOptions(v: { options: string[]; correctIndex: number }): { options: string[]; correctIndex: number } | null {
+  const value = v.options.map(optionValue);
+  if (value.some((x) => x === null)) return null;
+  const idx = v.options.map((_, i) => i).sort((a, b) => value[a]! - value[b]!);
+  return { options: idx.map((i) => v.options[i]), correctIndex: idx.indexOf(v.correctIndex) };
+}
+
+/** "$-3$", "$2.5$", "$12\\,000$", "$\\frac{3}{4}$", with or without a unit after it. */
+function optionValue(option: string): number | null {
+  const m = option.match(/^\$(-?)(?:([\d.,\\]+)|\\d?frac\{(\d+)\}\{(\d+)\})(?:\\%|\^\\circ)?\$(?: [a-z .]+)?$/i);
+  if (!m) return null;
+  const x = m[2] !== undefined ? Number(m[2].replace(/\\?,/g, "")) : Number(m[3]) / Number(m[4]);
+  return Number.isFinite(x) ? (m[1] ? -x : x) : null;
+}
+
 /**
  * Which authored option a typed answer equals, if any: lets a typed wrong
  * answer get the same diagnosis (whyWrong) as picking that option would.

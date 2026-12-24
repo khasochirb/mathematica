@@ -26,7 +26,7 @@ import {
   localizeTopic,
 } from "@/lib/problem-bank";
 import { getBankMirrorMn, getBankTopic, getIbBankTopic, getSatBankTopic } from "@/lib/bank-data";
-import { formAnswerMode, seededOptionOrder } from "@/lib/bank-answer";
+import { ascendingOptions, formAnswerMode, seededOptionOrder } from "@/lib/bank-answer";
 import { practiceTopic } from "@/lib/bank-practice";
 import { bankParts, partLetter } from "@/lib/bank-slots";
 import { wordy } from "@/lib/written-answer";
@@ -213,7 +213,8 @@ function setSheet(o: PdfOptions & { source: SetSource }): Sheet | null {
     // A sentence needs lines; a word or two fits the answer box.
     if (!choices) return { ...base, spr: true, written: wordy(correct) && correct.length > 24, answer: correct };
     if (v.printOpen || formAnswerMode(form) === "numeric") return { ...base, spr: true, answer: correct };
-    const disp = seededOptionOrder(v, `${v.id}:${s.seed}`);
+    // The real SAT lists number options from least to greatest.
+    const disp = (s.bank === "sat" && ascendingOptions(v)) || seededOptionOrder(v, `${v.id}:${s.seed}`);
     return {
       ...base,
       options: disp.options.map((text, k) => ({ label: LETTERS[k], text })),
