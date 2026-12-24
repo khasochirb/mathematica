@@ -521,6 +521,9 @@ def _(e, st, k, how, c):
                           ("\\frac{\\cos x}{1 - \\sin x} - \\frac{\\cos x}{1 + \\sin x} = \\frac{\\square}{1 - \\sin^2 x} = \\frac{2\\sin x}{\\cos x}", "2\\sin x\\cos x", ["2\\cos x", "0", "2\\sin x"], ("$\\cos x(1 + \\sin x) - \\cos x(1 - \\sin x) = 2\\sin x\\cos x$.",) * 2, "cos(X)*(1+sin(X))-cos(X)*(1-sin(X))", "2*sin(X)*cos(X)"),
                           ("\\frac{1 + \\sin x}{1 - \\sin x} + \\frac{1 - \\sin x}{1 + \\sin x} = \\frac{\\square}{\\cos^2 x} = \\frac{4}{\\cos^2 x} - 2", "2 + 2\\sin^2 x", ["2", "4", "2 - 2\\sin^2 x"], ("$(1 + \\sin x)^2 + (1 - \\sin x)^2 = 2 + 2\\sin^2 x$.",) * 2, "(1+sin(X))**2+(1-sin(X))**2", "2+2*sin(X)**2")])
 def _(e, v, w, how, a, b):
+    # Two lines: the whole chain is wider than a column of the page.
+    one, two = e.split(" = \\frac{\\square}")
+    e = f"\\begin{{aligned}}&{one}\\\\[4pt]&= \\frac{{\\square}}{two}\\end{{aligned}}"
     return P(f"Баталгааны нэг хэсгийг $\\square$-аар халхалжээ: $${e}$$ $\\square$-ийн оронд орох хүртвэрийг хялбарчилж бичээрэй.", f"One part of a proof is covered by $\\square$: $${e}$$ Write the numerator that belongs in place of $\\square$, simplified.",
              f"${v}$", [(f"${t}$", "arith", ("Хүртвэрүүдийг ерөнхий хуваарьт шилжүүлж задлахдаа алдсан байна.", "There is a slip in expanding the numerators over the common denominator.")) for t in w], how,
              ("Ерөнхий хуваарьт шилжүүлэхэд хүртвэр бүр юугаар үржих вэ?", "What is each numerator multiplied by when you go to the common denominator?"), [z(a.replace("X", XV), b.replace("X", XV))])

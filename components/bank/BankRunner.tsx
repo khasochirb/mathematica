@@ -31,6 +31,7 @@ import {
 import useScrollToTop from "@/lib/use-scroll-to-top";
 import { logBankAttempt } from "@/lib/learning-log";
 import { bookFont } from "@/lib/book-font";
+import { useFitTables } from "@/lib/fit-tables";
 import AnswerPrompt, { type AnswerOutcome } from "./AnswerPrompt";
 import { type BankChrome, defaultBankChrome, levelLabel } from "./bank-chrome";
 import { Diagnosis, HintPanel, MethodCard, StepSolution, SelfAnswer, MasteryHeader } from "./Tutor";
@@ -170,6 +171,7 @@ function ProblemView({
   // Learning-data log (lib/learning-log.ts): time on this problem, hints opened.
   const startedAt = useRef(Date.now());
   const hintsOpened = useRef(0);
+  const statement = useFitTables<HTMLParagraphElement>(variant.statement);
   const [first, setFirst] = useState<AnswerOutcome | null>(null);
   const [latest, setLatest] = useState<AnswerOutcome | null>(null);
   const [attempt, setAttempt] = useState(1);
@@ -218,7 +220,7 @@ function ProblemView({
         )}
       </div>
 
-      <p className={bookFont.className} style={{ fontSize: 21, lineHeight: 1.5, color: "var(--fg)" }}>
+      <p ref={statement} className={bookFont.className} style={{ fontSize: 21, lineHeight: 1.5, color: "var(--fg)" }}>
         <MathText text={variant.statement} />
       </p>
 

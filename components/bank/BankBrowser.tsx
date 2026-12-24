@@ -18,6 +18,7 @@ import {
   recordCheckedResult,
   localizeTopic } from "@/lib/problem-bank";
 import { bookFont } from "@/lib/book-font";
+import { useFitTables } from "@/lib/fit-tables";
 import AnswerPrompt, { type AnswerOutcome } from "./AnswerPrompt";
 import { logBankAttempt } from "@/lib/learning-log";
 import { type BankChrome, defaultBankChrome, levelLabel } from "./bank-chrome";
@@ -168,6 +169,7 @@ export function ProblemCell({
   const [open, setOpen] = useState(false);
   const [outcome, setOutcome] = useState<AnswerOutcome | null>(null);
   const v = form.variants[idx] ?? form.variants[0];
+  const statement = useFitTables<HTMLParagraphElement>(v.statement);
 
   function reroll() {
     setIdx((i) => similarVariant(form, i));
@@ -203,7 +205,7 @@ export function ProblemCell({
     <div className="min-w-0 rounded-lg px-2 py-1.5" style={open ? { background: "var(--bg-1)", boxShadow: "inset 0 0 0 1px var(--line)" } : undefined}>
       <div className="flex items-start gap-1.5">
         <div className="min-w-0 flex-1 cursor-pointer" onClick={toggle}>
-          <p className={bookFont.className} style={{ fontSize: 16.5, lineHeight: 1.45, color: "var(--fg)" }}>
+          <p ref={statement} className={bookFont.className} style={{ fontSize: 16.5, lineHeight: 1.45, color: "var(--fg)" }}>
             <button
               type="button"
               aria-expanded={open}
