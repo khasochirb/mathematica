@@ -14,6 +14,18 @@ touching any of those; it is not summarised here.
 
 ---
 
+## 2026-12-24 04:20 — mode: ship
+**Did:** deployed the IB SL and HL problem banks and the answer-marking changes (commit 255a4e5), on Khas's request ("start the IB banks and deploy when ready"). Rollback target: 7cb1eaa.
+**Landed where:** merged to main; production. No migration.
+**Blocked on:** nothing
+**Others should know:** signed-in pages were checked locally only.
+
+## 2026-12-24 04:10 — mode: content
+**Did:** rebuilt both IB AA banks by kind: SL 5 units, 1,200 problems; HL 5 units, 1,077 problems, English only, British spelling. Generators in `scripts/pb/gib_sl/` and `scripts/pb/gib_hl/`, run with `kind_banks_tutor.py ib-sl|ib-hl`. Each unit was solved blind by a separate checker; no key was wrong. `lib/written-answer.ts` now reads intervals for inequalities, cube roots, cis, `5.07x10^-5`, `cos π/9`, bracketed pairs, and compares very small numbers by relative size. Pairs of named constants are read in the order asked.
+**Landed where:** main
+**Blocked on:** nothing
+**Others should know:** the subject course banks (Algebra, Geometry, Calculus and so on) are the last ones in the old style.
+
 ## 2026-12-24 03:20 UTC — mode: ship
 **Did:** deployed on Khas's word ("deploy it when the SAT bank is ready"): the SAT problem bank, plus answer checker fixes that apply to every bank: a bare 67 is right for 67%, "8, 0" is right for two values 0 and 8, typed θ is read, a degree sign inside a fraction no longer breaks marking. Grade 12 vectors show a real skill line in place of one stray letter; Grade 8 solutions show "5 = 5" whole. Checked live: /practice/sat/bank/circles serves the new problems, homepage 200, no runtime errors in the last hour, health flags as before.
 **Landed where:** production, commit be70bbe, deployment dpl_DfjiN8RRFwCqTt41has6UsyLUy2A. Rollback target: 03d8ccf.
