@@ -108,6 +108,10 @@ export function plainMath(raw: string): string {
     .replace(/−/g, "-").replace(/(?<!\d)\s*–(?=\S)/g, " -")
     .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, (m) => `^(${m.split("").map((c) => SUPER[c]).join("")})`)
     .replace(/√\s*(\d+(?:\.\d+)?|[a-zA-Z])/g, " root(2¦$1) ").replace(/√\s*\(/g, " root(2¦")
+    .replace(/∛\s*(\d+(?:\.\d+)?|[a-zA-Z])/g, " root(3¦$1) ").replace(/(?:∛|(?<![a-zA-Z])cbrt)\s*\(/gi, " root(3¦")
+    // 5.07x10^-5, typed with the letter x
+    .replace(/(\d)\s*[xх]\s*(?=10\s*\^)/gi, "$1*")
+    .replace(/\\cup\b|∪/g, " or ")
     .replace(/(?<![a-zA-Z])sqrt\s*\(/gi, " root(2¦").replace(/(?<![a-zA-Z])sqrt\s*(\d+|[a-zA-Z])/gi, " root(2¦$1) ")
     .replace(/\\(sin|cos|tan|cot|sec|csc|ln|log|arcsin|arccos|arctan)/g, " $1 ")
     .replace(/[{]/g, "(").replace(/[}]/g, ")")
@@ -228,6 +232,13 @@ function parseExpr(src: string): Node | null {
       const call: Node = { t: "fn", f: name, a: arg };
       return exp ? { t: "pow", a: call, b: exp } : call;
     }
+    // r cis θ is short for r e^(iθ).
+    if (low.startsWith("cis")) {
+      i += 3;
+      ws();
+      const a = s[i] === "(" ? power() : argument();
+      return { t: "pow", a: { t: "var", v: "e" }, b: { t: "mul", a: [{ t: "var", v: "i" }, a] } };
+    }
     // f(-x) is the function f at -x, not f times -x: it is not -f(x).
     if (/^[fg]\(/.test(s.slice(i))) {
       const f = s[i++];
@@ -249,6 +260,9 @@ function parseExpr(src: string): Node | null {
   function argument(): Node {
     const parts: Node[] = [power()];
     for (ws(); i < s.length && /[\da-zA-Z]/.test(s[i]) && !FNS.some((f) => s.startsWith(f, i)); ws()) parts.push(power());
+    // cos π/9 is the cosine of a ninth of π.
+    const over = parts.some((p) => p.t === "var" && p.v === "pi") && /^\/\s*(\d+)(?![\d.])/.exec(s.slice(i));
+    if (over) { i += over[0].length; parts.push({ t: "inv", a: { t: "num", v: Number(over[1]) } }); }
     return parts.length === 1 ? parts[0] : { t: "mul", a: parts };
   }
   try {
@@ -366,7 +380,9 @@ function sameExpr(got: string, want: string): Same {
     const y = value(b, point(vars, k));
     if (!Number.isFinite(x) || !Number.isFinite(y)) continue;
     seen++;
-    const d = Math.abs(x - y) / Math.max(1, Math.abs(y));
+    // Two plain numbers are compared by their size, so 0.005 is not 0.00005.
+    const small = !vars.length && Math.abs(x) > 1e-10 && Math.abs(y) > 1e-10;
+    const d = Math.abs(x - y) / (small ? Math.max(Math.abs(x), Math.abs(y)) : Math.max(1, Math.abs(y)));
     if (d > 1e-9) {
       if (d > 0.01 || vars.length) near = false;
       if (!near) return "no";
@@ -436,10 +452,22 @@ function sameRelation(got: string, want: string): Same {
   if (same.some((x) => x === "unknown")) return "unknown";
   // A rearranged inequality (x + 1 > 4 for x > 3) is not wrong, just not done.
   if (same.some((x) => x === "no" || x === "near")) {
-    const bare = (x: string) => /^[a-zA-Z]$/.test(x);
+    const bare = (x: string) => /^[a-zA-Z](?:\s*\(\s*[a-zA-Z]\s*\))?$/.test(x);
     return a.ex.some(bare) && b.ex.some(bare) ? "no" : "unknown";
   }
   return a.ops.join("") === b.ops.join("") ? (same.every((x) => x === "shape") ? "shape" : "value") : "no";
+}
+
+/** An inequality as it is; an interval as the inequality it stands for, about the quantity the other side names. */
+function asRelation(s: string, other: string): string | null {
+  if (REL.test(s)) return s;
+  const m = /^(?:[a-zA-Z]\s*(?:∈|\\in)\s*)?([([])(.+)([)\]])$/.exec(s);
+  const ends = m && splitTop(m[2], /^[,;]/);
+  const ex = other.split(REL).map((x) => x.trim());
+  const middle = ex.length === 3 ? ex[1] : ex.find((x) => /^[a-zA-Z](?:\s*\(\s*[a-zA-Z]\s*\))?$/.test(x));
+  if (!m || !ends || ends.length !== 2 || !middle || /≠/.test(other)) return null;
+  const inf = (x: string) => /^[+-]?\s*(?:inf|oo|infinity)$/i.test(x);
+  return `${inf(ends[0]) ? "" : `${ends[0]} ${m[1] === "[" ? "≤" : "<"} `}${middle}${inf(ends[1]) ? "" : ` ${m[3] === "]" ? "≤" : "<"} ${ends[1]}`}`;
 }
 
 /** Pairs whose order is the answer: a ratio, a clock time, a size, a range. */
@@ -457,7 +485,15 @@ function sameOne(got: string, want: string): Same {
     const q = [g, w].map((m) => Number(m[1]) / Number(m[2]));
     return p === PAIRS[0] && Math.abs(q[0] - q[1]) < 1e-9 ? "value" : p === PAIRS[1] && g[1] === w[2] ? "value" : "no";
   }
-  if (REL.test(want) || REL.test(got)) return REL.test(want) && REL.test(got) ? sameRelation(got, want) : "unknown";
+  if (REL.test(want) || REL.test(got)) {
+    // [-3, 5] and -3 ≤ x ≤ 5 say the same thing; so do y and f(x) in a range.
+    const [w, g] = [asRelation(want, got), asRelation(got, want)];
+    if (!w || !g) return "unknown";
+    const fn = /(?<![a-zA-Z])[a-zA-Z]\s*\(\s*[a-zA-Z]\s*\)/, y = /(?<![a-zA-Z])y(?![a-zA-Z(])/;
+    if (fn.test(w) && !fn.test(g) && y.test(g)) return sameRelation(g, w.replace(fn, "y"));
+    if (fn.test(g) && !fn.test(w) && y.test(w)) return sameRelation(g.replace(fn, "y"), w);
+    return sameRelation(g, w);
+  }
 
   const group = (s: string) => {
     const m = /^([([{])(.*)([)\]}])$/.exec(s);
@@ -565,7 +601,7 @@ function sameWords(got: string, want: string): Same {
 /** Does this answer say something in words (rather than in symbols)? */
 export function wordy(s: string): boolean {
   if (YES.test(words(s)) || NO.test(words(s))) return true;
-  const t = plainMath(head(s)).replace(/\b(?:or|and|эсвэл|буюу|ба|болон|only|root|pi|inf|arcsin|arccos|arctan|sin|cos|tan|cot|sec|csc|ln|log)\b/gi, " ")
+  const t = plainMath(head(s)).replace(/\b(?:or|and|эсвэл|буюу|ба|болон|only|root|pi|inf|cis|arcsin|arccos|arctan|sin|cos|tan|cot|sec|csc|ln|log)\b/gi, " ")
     .replace(/(^|\s)(?:эсвэл|буюу|ба|болон)(?=\s|$)/gi, " ");
   return /[a-zA-Z]{3,}|[\u0400-\u04ff]/.test(t);
 }
@@ -605,6 +641,20 @@ function compareTo(input: string, option: string): Same {
   if (list.length > 1 && mine.length < list.length) mine = pieces(g.s, true);
   // "1 2 3 6" for a list: numbers with only spaces between them.
   if (list.length > 1 && mine.length === 1 && /^-?[\d.]+(?: -?[\d.]+)+$/.test(g.s)) mine = g.s.split(" ");
+  // (-3, -8) typed for "p = -3, q = -8": the brackets add nothing.
+  if (list.length > 1 && mine.length === 1) {
+    const inner = /^\(([^()]*,[^()]*)\)$/.exec(mine[0]);
+    const xs = inner ? splitTop(inner[1], /^,/) : [];
+    if (xs.length === list.length) mine = xs;
+  }
+  // Bare values for differently named constants are read in the order asked.
+  const names = list.map((x) => /^([a-zA-Z])\s*=/.exec(x)?.[1]);
+  if (list.length > 1 && mine.length === list.length && names.every(Boolean) && new Set(names).size === names.length && mine.every((x) => !x.includes("="))) {
+    const each = mine.map((x, i) => sameOne(x, list[i]));
+    if (each.includes("unknown")) return "unknown";
+    if (each.some((x) => x === "no" || x === "near")) return "no";
+    return each.every((x) => x === "shape") ? "shape" : "value";
+  }
   return sameSet(mine, list);
 }
 

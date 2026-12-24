@@ -14,8 +14,8 @@ export default function BarChartView({ spec }: { spec: NonNullable<FigureSpec["b
   const { lang } = useLang();
   const { categories, unit, highlight } = spec;
   const step = spec.step && spec.step > 0 ? spec.step : 1;
-  const dataMax = Math.max(...categories.map((c) => c.value), 1);
-  const max = spec.max && spec.max >= dataMax ? spec.max : Math.ceil(dataMax / step) * step;
+  const dataMax = Math.max(...categories.map((c) => c.value), step < 1 ? step : 1);
+  const max = spec.max && spec.max >= dataMax ? spec.max : Number((Math.ceil(dataMax / step - 1e-9) * step).toFixed(6));
 
   // Room for the longest category name under its bar, and for wide numbers.
   const longest = Math.max(...categories.map((c) => c.label.length));
@@ -30,7 +30,8 @@ export default function BarChartView({ spec }: { spec: NonNullable<FigureSpec["b
 
   const y = (v: number) => bottom - (v / max) * plotH;
   const lines: number[] = [];
-  for (let v = 0; v <= max; v += step) lines.push(v);
+  // Counted, not added up: 0.1 + 0.2 must read 0.3.
+  for (let i = 0; i * step <= max + 1e-9; i++) lines.push(Number((i * step).toFixed(6)));
 
   return (
     <div className="gm-fade flex justify-center rounded-xl p-3" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
