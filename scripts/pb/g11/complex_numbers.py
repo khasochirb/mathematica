@@ -162,7 +162,7 @@ def _(n, v, how):
 def _(N, r):
     c = (N - r) // 4 + 1
     last = r + 4 * (c - 1)
-    return P(f"$1$-ээс {W(N, 'dat')} хүртэлх натурал тоонуудын хэд нь $i^n = {UNITS[r]}$ тэнцэтгэлийг хангах вэ? Энд $n$ нь тухайн тоо.", f"How many of the whole numbers $n$ from $1$ to ${N}$ satisfy $i^n = {UNITS[r]}$?".replace("$n$ ", "$n$ "),
+    return P(f"$1$-ээс ${N}$ хүртэлх натурал $n$ тоонуудын хэд нь $i^n = {UNITS[r]}$ тэнцэтгэлийг хангах вэ?", f"How many of the whole numbers $n$ from $1$ to ${N}$ satisfy $i^n = {UNITS[r]}$?".replace("$n$ ", "$n$ "),
              f"${c}$", [(f"${c-1}$", "arith", (f"$({last} - {r}) \\div 4$ нь алхмын тоо. Тоонуудын тоо нэгээр их.", f"$({last} - {r}) \\div 4$ counts the steps. There is one more number than steps.")), (f"${2*c}$", "cycle", ("Дараалсан дөрвөн илтгэгчийн зөвхөн нэг нь тохирно.", "Only one exponent in every four fits.")), (f"${c+1}$", "arith", (f"Дараагийн тохирох тоо ${last+4}$ нь {W(N, 'abl')} их.", f"The next number that fits, ${last+4}$, is greater than ${N}$."))],
              (f"Тохирох тоонууд: ${r},\\ {r+4},\\ {r+8},\\ \\ldots,\\ {last}$. Тоо нь $({last} - {r}) \\div 4 + 1 = {c}$.", f"The numbers that fit: ${r},\\ {r+4},\\ {r+8},\\ \\ldots,\\ {last}$. There are $({last} - {r}) \\div 4 + 1 = {c}$."),
              ("Тохирох эхний тоог олоорой. Дараагийнх нь хэдээр их вэ?", "Find the first number that fits. How much greater is the next one?"), [f"Eq(I**{last}, {UNITS[r].replace('i', 'I')})", f"{last + 4} > {N}", f"Eq({r} + 4*({c} - 1), {last})"])
@@ -311,6 +311,12 @@ def _(z):
              ("$(p + q)^2$ томьёо хэдэн гишүүнтэй вэ?", "How many terms does the formula for $(p + q)^2$ have?"), [eq(f"{ex(z)}**2", ex(v))])
 
 
+def pi_(b, power=False):
+    """bi as a factor: brackets only when it is negative or a power is taken of it."""
+    t = co(0, b)
+    return f"({t})" if b < 0 or power else t
+
+
 @CC.kind("figure", 2, [((3, 2), (2, -3)), ((1, -3), (4, 2)), ((4, 1), (-2, 3))])
 def _(z, w):
     a, b, c, d = *z, *w
@@ -318,7 +324,7 @@ def _(z, w):
     t = table(["$\\cdot$", f"${a}$", f"${co(0, b)}$"], [["$?$", f"${a*c}$", f"${co(0, b*c)}$"], ["$?$", f"${co(0, a*d)}$", "$?$"]])
     return P(f"Хүснэгтээр хоёр комплекс тоог үржүүлж байна. Нэг үржигдэхүүн нь ${co(*z)}$. Дутуу нүднүүдийг нөхөж, үржвэрийг $a + bi$ хэлбэрээр бичээрэй.{t}", f"The table multiplies two complex numbers. One factor is ${co(*z)}$. Fill in the missing cells and write the product in the form $a + bi$.{t}", C(v),
              [(C((a * c, a * d + b * c)), "arith", ("Сүүлийн нүдний үржвэрийг нэмээгүй байна.", "The product in the last cell was not added.")), (C((a * c + b * d, a * d + b * c)), "i2-plus"), (C(w), "arith", ("Энэ нь хоёр дахь үржигдэхүүн. Үржвэрийг асуусан.", "That is the second factor. The product was asked for."))],
-             (f"Нөгөө үржигдэхүүн нь ${co(*w)}$. Сүүлийн нүд: $({co(0, b)}) \\cdot ({co(0, d)}) = {-b*d}$. Нийлбэр: ${co(*v)}$.", f"The other factor is ${co(*w)}$. The last cell: $({co(0, b)}) \\cdot ({co(0, d)}) = {-b*d}$. The sum: ${co(*v)}$."),
+             (f"Нөгөө үржигдэхүүн нь ${co(*w)}$. Сүүлийн нүд: ${pi_(b)} \\cdot {pi_(d)} = {-b*d}$. Нийлбэр: ${co(*v)}$.", f"The other factor is ${co(*w)}$. The last cell: ${pi_(b)} \\cdot {pi_(d)} = {-b*d}$. The sum: ${co(*v)}$."),
              (f"Мөр бүрийн эхэнд юу байх вэ? {W(a, 'com')} баганыг ашиглаарай.", f"What stands at the start of each row? Use the column of ${a}$."), [eq(f"{ex(z)}*{ex(w)}", ex(v))])
 
 
@@ -351,7 +357,7 @@ def _(z, c):
     l = f"(x {sg(-a)})^2"
     return P(f"$x = {co(*z)}$ үед ${e}$ илэрхийллийн утгыг олоорой.", f"Find the value of ${e}$ when $x = {co(*z)}$.", f"${v}$",
              [(f"${b*b + c - a*a}$", "i2-plus"), (f"${-b*b + c}$", "arith", (f"${l}$ хэлбэрт оруулахад {W(a*a, 'acc')} хасах ёстой.", f"When ${l}$ is formed, ${a*a}$ has to be subtracted.")), (C((v, 2 * a * b)), "arith", ("Хуурмаг гишүүд бие биеэ устгана. Дахин шалгаарай.", "The imaginary terms cancel. Check them again."))],
-             (f"${e} = {l} {sg(c - a*a)}$. $x {sg(-a)} = {co(0, b)}$ тул утга нь $({co(0, b)})^2 {sg(c - a*a)} = {v}$.", f"${e} = {l} {sg(c - a*a)}$. Since $x {sg(-a)} = {co(0, b)}$, the value is $({co(0, b)})^2 {sg(c - a*a)} = {v}$."),
+             (f"${e} = {l} {sg(c - a*a)}$. $x {sg(-a)} = {co(0, b)}$ тул утга нь ${'i' if b == 1 else pi_(b, True)}^2 {sg(c - a*a)} = {v}$.", f"${e} = {l} {sg(c - a*a)}$. Since $x {sg(-a)} = {co(0, b)}$, the value is ${'i' if b == 1 else pi_(b, True)}^2 {sg(c - a*a)} = {v}$."),
              ("Шууд орлуулж болно. Бүтэн квадрат ялгавал илүү хурдан.", "Direct substitution works. Completing the square is faster."), [eq(f"{ex(z)}**2 - {2*a}*{ex(z)} + {c}", str(v))])
 
 

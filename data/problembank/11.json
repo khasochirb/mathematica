@@ -84577,7 +84577,7 @@
             "$2 - 3i$"
           ],
           "correctIndex": 0,
-          "explanation": "The other factor is $2 - 3i$. The last cell: $(2i) \\cdot (-3i) = 6$. The sum: $12 - 5i$.",
+          "explanation": "The other factor is $2 - 3i$. The last cell: $2i \\cdot (-3i) = 6$. The sum: $12 - 5i$.",
           "hints": [
             "What stands at the start of each row? Use the column of $3$."
           ],
@@ -84836,7 +84836,7 @@
             "$10 - 10i$"
           ],
           "correctIndex": 3,
-          "explanation": "The other factor is $4 + 2i$. The last cell: $(-3i) \\cdot (2i) = 6$. The sum: $10 - 10i$.",
+          "explanation": "The other factor is $4 + 2i$. The last cell: $(-3i) \\cdot 2i = 6$. The sum: $10 - 10i$.",
           "hints": [
             "What stands at the start of each row? Use the column of $1$."
           ],
@@ -85095,7 +85095,7 @@
             "$-2 + 3i$"
           ],
           "correctIndex": 2,
-          "explanation": "The other factor is $-2 + 3i$. The last cell: $(i) \\cdot (3i) = -3$. The sum: $-11 + 10i$.",
+          "explanation": "The other factor is $-2 + 3i$. The last cell: $i \\cdot 3i = -3$. The sum: $-11 + 10i$.",
           "hints": [
             "What stands at the start of each row? Use the column of $4$."
           ],
@@ -85206,7 +85206,7 @@
             "$-5 - 6i$"
           ],
           "correctIndex": 1,
-          "explanation": "$x^2 + 6x + 5 = (x + 3)^2 - 4$. Since $x + 3 = i$, the value is $(i)^2 - 4 = -5$.",
+          "explanation": "$x^2 + 6x + 5 = (x + 3)^2 - 4$. Since $x + 3 = i$, the value is $i^2 - 4 = -5$.",
           "hints": [
             "Direct substitution works. Completing the square is faster."
           ],
