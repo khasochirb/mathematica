@@ -14,6 +14,18 @@ touching any of those; it is not summarised here.
 
 ---
 
+## 2026-12-24 03:20 UTC — mode: ship
+**Did:** deployed on Khas's word ("deploy it when the SAT bank is ready"): the SAT problem bank, plus answer checker fixes that apply to every bank: a bare 67 is right for 67%, "8, 0" is right for two values 0 and 8, typed θ is read, a degree sign inside a fraction no longer breaks marking. Grade 12 vectors show a real skill line in place of one stray letter; Grade 8 solutions show "5 = 5" whole. Checked live: /practice/sat/bank/circles serves the new problems, homepage 200, no runtime errors in the last hour, health flags as before.
+**Landed where:** production, commit be70bbe, deployment dpl_DfjiN8RRFwCqTt41has6UsyLUy2A. Rollback target: 03d8ccf.
+**Blocked on:** nothing
+**Others should know:** no migrations, no new routes. Closes the "Blocked on" of the entry below.
+
+## 2026-12-24 03:10 UTC — mode: content
+**Did:** SAT problem bank rebuilt by kind: 20 units, 2,643 problems, English with American spelling. Every problem solved by an independent reader without the key; one question had a wrong key as worded and is fixed, the rest were wording and feedback. Generators in scripts/pb/gsat/, built with `kind_banks_tutor.py sat`. SAT exam sheets list number options in ascending order.
+**Landed where:** branch claude/grade-6-math-verify-xe1tak, be70bbe.
+**Blocked on:** nothing
+**Others should know:** bank_kit has an English-only mode (`ENGLISH = True`, `E(...)`) ready for the IB banks, which are next on Khas's word and still in the old style. The unit ids are unchanged, so course links and bank skills hold.
+
 ## 2026-12-24 02:35 UTC — mode: ship
 **Did:** deployed on Khas's word: the Grade 12 problem bank (1,308 problems), tables that fit their column on every bank page, the wider answer checker, axis names on graphs. Live checks: the Grade 12 list and the vectors page answer 200 with the new content, `/api/bank/mixed` signed out gives 401, no runtime errors. The signed-in walk was done locally, not on production.
 **Landed where:** production, commit 7998049, deployment dpl_BSKQgKaFTmQGob5K6hdnghLTXPVT. Rollback target: 55b5cb3.
