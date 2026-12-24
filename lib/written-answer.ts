@@ -505,7 +505,7 @@ function sameOne(got: string, want: string): Same {
   };
   const strip = (s: string) => s.replace(/^[a-zA-Z]'?\s*=\s*(?=[([{])/, "").replace(/^[A-Z](?=\()/, "");
   const wg = group(strip(want));
-  const gg = group(strip(got)) ?? (wg && wg.l === "(" ? group(`(${got})`) : null);
+  const gg = group(strip(got)) ?? (wg && (wg.l === "(" || wg.l === "{") ? group(`${wg.l}${got}${wg.r}`) : null);
   if (wg) {
     if (!gg || gg.xs.length !== wg.xs.length) return "unknown";
     if (wg.l === "{") return sameSet(gg.xs, wg.xs);
@@ -534,6 +534,8 @@ function sameOne(got: string, want: string): Same {
   // Two whole equations: the same curve when one is a multiple of the other.
   const exact = [sameExpr(g.l, w.l), sameExpr(g.r, w.r)];
   if (exact.every((x) => x === "shape")) return "shape";
+  // 2x + 1 = 7 and 7 = 2x + 1 are one equation.
+  if (sameExpr(g.l, w.r) === "shape" && sameExpr(g.r, w.l) === "shape") return "shape";
   const a = parseExpr(`(${g.l})-(${g.r})`);
   const b = parseExpr(`(${w.l})-(${w.r})`);
   if (!a || !b) return "unknown";
