@@ -23,6 +23,7 @@ MODULES = {
     "9": ["equations", "inequalities", "functions", "models", "systems", "piecewise", "distributions"],
     "10": ["polynomials", "quadratic_equations", "parabolas", "rational", "radicals", "exponential", "probability"],
     "11": ["functions", "polynomials", "logarithms", "sequences", "trigonometry", "complex_numbers", "statistics_data"],
+    "12": ["trig_identities", "limits", "derivatives", "derivative_uses", "integrals", "vectors", "conics"],
 }
 
 if __name__ == "__main__":
