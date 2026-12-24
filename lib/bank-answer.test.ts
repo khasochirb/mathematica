@@ -95,6 +95,10 @@ describe("grading a typed answer", () => {
     expect(checkNumericAnswer("2/3", "$\\frac{2}{3}$")).toBe("correct");
     expect(checkNumericAnswer("4/6", "$\\frac{2}{3}$")).toBe("correct"); // unreduced
     expect(checkNumericAnswer("0.25", "$25\\%$")).toBe("correct");
+    expect(checkNumericAnswer("25", "$25\\%$")).toBe("correct");
+    expect(checkNumericAnswer("0.25%", "$25\\%$")).toBe("incorrect");
+    expect(checkNumericAnswer("2500", "$25\\%$")).toBe("incorrect");
+    expect(checkNumericAnswer("25%", "$25$")).toBe("incorrect");
     expect(checkNumericAnswer("-6", "$-6$")).toBe("correct");
   });
 

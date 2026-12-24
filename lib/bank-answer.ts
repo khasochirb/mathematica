@@ -177,7 +177,10 @@ export function checkNumericAnswer(input: string, correct: string): NumericVerdi
   if (expected === null) return "unparsed";
   const got = parseStudentAnswer(input);
   if (got === null) return "unparsed";
-  return numbersEqual(got, expected) ? "correct" : "incorrect";
+  if (numbersEqual(got, expected)) return "correct";
+  // "What percent …?" answered 67: the question already said percent.
+  if (/%/.test(correct) && !/%/.test(input) && numbersEqual(got, expected * 100)) return "correct";
+  return "incorrect";
 }
 
 // The same characters whether typed "45/100" or authored "\frac{45}{100}".
