@@ -159,6 +159,21 @@ describe("infinity", () => {
   });
 });
 
+describe("tangent as Mongolian schools write it", () => {
+  const k = (typed: string, right: string) => checkWritten(typed, { options: [right, "$7$"], correctIndex: 0 }).kind;
+  it("takes tg and tan as one function", () => {
+    for (const t of ["tg x", "tgx", "tan x", "tanx", "tg(x)"]) expect(k(t, "$\\text{tg} x$"), t).toBe("correct");
+    for (const t of ["tg^2 x", "tan^2 x", "(tg x)^2"]) expect(k(t, "$\\tan^2 x$"), t).toBe("correct");
+    expect(k("ctg x", "$\\cot x$")).toBe("correct");
+    expect(k("ctg x", "$\\text{tg} x$")).toBe("incorrect");
+    expect(k("tg x", "$\\sin x$")).toBe("incorrect");
+  });
+  it("separates a letter from the function after it", () => {
+    for (const t of ["2sin xcos x", "2sinxcosx", "2 sin x cos x"]) expect(k(t, "$2\\sin x\\cos x$"), t).toBe("correct");
+    expect(k("arcsin x", "$\\arcsin x$")).toBe("correct");
+  });
+});
+
 describe("every practice problem", () => {
   const topics = [...getBankTopics(), getSatBankTopic(), getIbBankTopic("sl"), getIbBankTopic("hl")];
   const all = topics.flatMap((t) => {

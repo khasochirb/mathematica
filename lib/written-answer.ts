@@ -108,7 +108,11 @@ export function plainMath(raw: string): string {
     .replace(/(?<![a-zA-Z])sqrt\s*\(/gi, " root(2¦").replace(/(?<![a-zA-Z])sqrt\s*(\d+|[a-zA-Z])/gi, " root(2¦$1) ")
     .replace(/\\(sin|cos|tan|cot|sec|csc|ln|log|arcsin|arccos|arctan)/g, " $1 ")
     .replace(/[{]/g, "(").replace(/[}]/g, ")")
-    .replace(/⟦/g, "{").replace(/⟧/g, "}");
+    .replace(/⟦/g, "{").replace(/⟧/g, "}")
+    // Mongolian schools write tg and ctg.
+    .replace(/(?<![a-zA-Z])(arc)?(c|co)?tg(?![a-zA-Z]{2})/gi, (_m, arc, co) => ` ${arc ? "arc" : ""}${co ? "cot" : "tan"} `)
+    // sin xcos x, sinxcosx: a letter run into the next function.
+    .replace(/((?<![a-zA-Z])|sin|cos|tan|cot)([b-zB-Z])(?=(?:sin|cos|tan|cot)(?![a-zA-Z]{2}))/g, "$1 $2 ");
   return s.replace(/\s+/g, " ").trim();
 }
 
