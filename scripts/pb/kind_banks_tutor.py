@@ -33,6 +33,7 @@ MODULES = {
     "ib-hl": ["algebra", "functions", "geometry", "statistics", "calculus"],
     # subject courses, both languages
     "algebra-1": ["expressions", "equations", "inequalities", "functions", "linear_functions", "systems", "factoring", "quadratics"],
+    "algebra-2": ["functions", "quadratics", "systems", "polynomials", "radicals", "logarithms", "rational", "sequences"],
 }
 
 if __name__ == "__main__":
