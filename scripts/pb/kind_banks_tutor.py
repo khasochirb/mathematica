@@ -31,6 +31,8 @@ MODULES = {
             "inference", "claims", "area_volume", "lines_triangles", "right_triangles", "circles"],
     "ib-sl": ["algebra", "functions", "geometry", "statistics", "calculus"],
     "ib-hl": ["algebra", "functions", "geometry", "statistics", "calculus"],
+    # subject courses, both languages
+    "algebra-1": ["expressions", "equations", "inequalities", "functions", "linear_functions", "systems", "factoring", "quadratics"],
 }
 
 if __name__ == "__main__":
