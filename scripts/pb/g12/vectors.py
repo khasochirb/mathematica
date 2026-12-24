@@ -152,7 +152,7 @@ def box(*pts, pad=1):
 # === A: components and length =============================================
 A = Part("A", 1, ("Вектор, координат, урт", "Vectors, components and length"),
          ("Векторыг төгсгөл хасах эхлэлээр байгуулж, уртыг Пифагорын теоремоор олно.", "A vector is end minus start, and its length comes from the Pythagorean theorem."),
-         "vector-components",
+         ("Векторын координат ба уртыг олж, тэнцүү векторуудыг таньна.", "Find the components and the length of a vector and recognize equal vectors."),
          ("$A(x_1,\\ y_1)$, $B(x_2,\\ y_2)$ бол $\\overrightarrow{AB} = \\langle x_2 - x_1,\\ y_2 - y_1 \\rangle$. Урт нь $|\\langle a,\\ b \\rangle| = \\sqrt{a^2 + b^2}$. Урт ба чиглэл нь ижил векторууд тэнцүү, хаанаас эхэлсэн нь хамаагүй.",
           "For $A(x_1,\\ y_1)$ and $B(x_2,\\ y_2)$, $\\overrightarrow{AB} = \\langle x_2 - x_1,\\ y_2 - y_1 \\rangle$. The length is $|\\langle a,\\ b \\rangle| = \\sqrt{a^2 + b^2}$. Vectors with the same length and direction are equal, wherever they start."))
 
@@ -251,7 +251,7 @@ def _(i):
 
 # === B: adding and scaling ================================================
 B = Part("B", 1, ("Нэмэх, хасах, тоогоор үржүүлэх", "Adding, subtracting and scaling"),
-         ("Үйлдлийг координат бүр дээр тусад нь хийнэ.", "Every operation is done on each component separately."), "vector-operations",
+         ("Үйлдлийг координат бүр дээр тусад нь хийнэ.", "Every operation is done on each component separately."), ("Векторуудыг координатаар болон зураг дээр нэмж, хасаж, тоогоор үржүүлнэ.", "Add, subtract and scale vectors with components and in a picture."),
          ("$\\langle a,\\ b \\rangle + \\langle c,\\ d \\rangle = \\langle a + c,\\ b + d \\rangle$, $k\\langle a,\\ b \\rangle = \\langle ka,\\ kb \\rangle$. Зураг дээр хоёр дахь векторыг эхнийхийн төгсгөлөөс эхлүүлнэ. Нэг векторыг тоогоор үржүүлэхэд нөгөө нь гардаг бол хоёр вектор параллель.",
           "$\\langle a,\\ b \\rangle + \\langle c,\\ d \\rangle = \\langle a + c,\\ b + d \\rangle$ and $k\\langle a,\\ b \\rangle = \\langle ka,\\ kb \\rangle$. In a picture the second vector starts where the first one ends. Two vectors are parallel when one is a multiple of the other."))
 
@@ -336,7 +336,7 @@ def _(u, v, sg_, _x):
 
 # === C: unit vectors and direction ========================================
 C = Part("C", 1, ("Нэгж вектор ба чиглэл", "Unit vectors and direction"),
-         ("Чиглэлийг нэгж вектороор, хэмжээг тоогоор өгнө.", "A unit vector gives the direction and a number gives the size."), "unit-vector",
+         ("Чиглэлийг нэгж вектороор, хэмжээг тоогоор өгнө.", "A unit vector gives the direction and a number gives the size."), ("Нэгж вектор олж, өгсөн урт, чиглэлтэй векторыг бичнэ.", "Find a unit vector and write a vector with a given length and direction."),
          (f"${V_}$-ийн чиглэлтэй нэгж вектор нь $\\frac{{{V_}}}{{|{V_}|}}$. Үүнийг $r$-ээр үржүүлбэл ижил чиглэлтэй, $r$ урттай вектор гарна. $x$ тэнхлэгийн эерэг чиглэлээс $\\theta$ өнцөг үүсгэх $r$ урттай вектор $\\langle r\\cos\\theta,\\ r\\sin\\theta \\rangle$. $\\vec{{i}} = \\langle 1,\\ 0 \\rangle$, $\\vec{{j}} = \\langle 0,\\ 1 \\rangle$.",
           f"The unit vector in the direction of ${V_}$ is $\\frac{{{V_}}}{{|{V_}|}}$. Multiplied by $r$ it gives the vector of length $r$ in that direction. A vector of length $r$ at an angle $\\theta$ to the positive $x$-axis is $\\langle r\\cos\\theta,\\ r\\sin\\theta \\rangle$. $\\vec{{i}} = \\langle 1,\\ 0 \\rangle$, $\\vec{{j}} = \\langle 0,\\ 1 \\rangle$."))
 
@@ -439,7 +439,7 @@ def _(a, b, d):
 
 # === D: geometry with vectors =============================================
 D = Part("D", 2, ("Геометр дэх вектор", "Vectors in geometry"),
-         ("Зургийн талуудыг цөөн вектороор илэрхийлж, дүгнэлт гаргана.", "Write the sides of a figure with a few vectors and draw conclusions."), "vector-geometry",
+         ("Зургийн талуудыг цөөн вектороор илэрхийлж, дүгнэлт гаргана.", "Write the sides of a figure with a few vectors and draw conclusions."), ("Геометрийн дүрсийн дүгнэлтийг вектороор батална.", "Use vectors to prove facts about geometric figures."),
          ("Нэг цэгээс нөгөө рүү очих замыг мэдэгдэж буй векторуудаар нийлүүлнэ: $\\overrightarrow{AC} = \\overrightarrow{AB} + \\overrightarrow{BC}$. $\\overrightarrow{AB}$ ба $\\overrightarrow{AC}$ параллель бол $A$, $B$, $C$ нэг шулуун дээр оршино. Дунд цэгт хүрэх вектор бүтэн векторын хагас.",
           "Build a path from one point to another out of known vectors: $\\overrightarrow{AC} = \\overrightarrow{AB} + \\overrightarrow{BC}$. If $\\overrightarrow{AB}$ and $\\overrightarrow{AC}$ are parallel, then $A$, $B$ and $C$ lie on one line. The vector to a midpoint is half of the whole vector."))
 
@@ -546,7 +546,7 @@ def _(a, b, c, d):
 
 # === E: dot product =======================================================
 E = Part("E", 2, ("Скаляр үржвэр", "The dot product"),
-         ("Скаляр үржвэр бол тоо. Тэмдэг нь өнцгийн төрлийг хэлнэ.", "The dot product is a number. Its sign tells the kind of angle."), "dot-product",
+         ("Скаляр үржвэр бол тоо. Тэмдэг нь өнцгийн төрлийг хэлнэ.", "The dot product is a number. Its sign tells the kind of angle."), ("Скаляр үржвэрийг бодож, векторууд перпендикуляр эсэхийг тогтооно.", "Work out a dot product and decide whether vectors are perpendicular."),
          ("$\\langle a,\\ b \\rangle \\cdot \\langle c,\\ d \\rangle = ac + bd$. Өнцгөөр: $\\vec{u} \\cdot \\vec{v} = |\\vec{u}||\\vec{v}|\\cos\\theta$. Тэг биш векторууд перпендикуляр байвал үржвэр нь $0$. $\\vec{u} \\cdot \\vec{u} = |\\vec{u}|^2$.",
           "$\\langle a,\\ b \\rangle \\cdot \\langle c,\\ d \\rangle = ac + bd$. With the angle: $\\vec{u} \\cdot \\vec{v} = |\\vec{u}||\\vec{v}|\\cos\\theta$. For perpendicular vectors that are not zero the product is $0$. $\\vec{u} \\cdot \\vec{u} = |\\vec{u}|^2$."))
 
@@ -644,7 +644,7 @@ def _(u, v, d):
 
 # === F: angles ============================================================
 F_ = Part("F", 2, ("Векторуудын хоорондох өнцөг", "The angle between vectors"),
-          ("Скаляр үржвэрийг хоёр уртын үржвэрт хувааж, косинусыг олно.", "Divide the dot product by the product of the lengths to get the cosine."), "vector-angle",
+          ("Скаляр үржвэрийг хоёр уртын үржвэрт хувааж, косинусыг олно.", "Divide the dot product by the product of the lengths to get the cosine."), ("Хоёр векторын хоорондох өнцгийг скаляр үржвэрээр олно.", "Find the angle between two vectors with the dot product."),
           ("$\\cos\\theta = \\frac{\\vec{u} \\cdot \\vec{v}}{|\\vec{u}||\\vec{v}|}$, $0^\\circ \\le \\theta \\le 180^\\circ$. Гурвалжны өнцгийг олохдоо хоёр векторыг тэр оройгоос эхлүүлнэ.",
            "$\\cos\\theta = \\frac{\\vec{u} \\cdot \\vec{v}}{|\\vec{u}||\\vec{v}|}$ with $0^\\circ \\le \\theta \\le 180^\\circ$. For an angle of a triangle both vectors start at that vertex."))
 R3 = sp.sqrt(3)
@@ -761,7 +761,7 @@ def _(u, a, b, c):
 
 # === G: motion and force ==================================================
 G = Part("G", 3, ("Хөдөлгөөн, хүч, ажил", "Motion, force and work"),
-         ("Чиглэл бүхий хэмжигдэхүүнийг вектороор бичиж, дараа нь тоо руу буцаана.", "Write quantities with a direction as vectors, then go back to numbers."), "vector-applications",
+         ("Чиглэл бүхий хэмжигдэхүүнийг вектороор бичиж, дараа нь тоо руу буцаана.", "Write quantities with a direction as vectors, then go back to numbers."), ("Хөдөлгөөн, хүч, ажлын бодлогыг вектороор бодно.", "Solve problems about motion, force and work with vectors."),
          ("Тэнхлэгүүдээ тогтоогоод шилжилт, хурд, хүч бүрийг координатаар бичнэ. Хамтын үйлчлэл нь векторуудын нийлбэр. $\\theta$ өнцгөөр үйлчлэх $F$ хүч $\\langle F\\cos\\theta,\\ F\\sin\\theta \\rangle$. Ажил нь $\\vec{F} \\cdot \\vec{d}$.",
           "Fix the axes and write every displacement, velocity and force with components. Acting together means adding the vectors. A force $F$ at an angle $\\theta$ is $\\langle F\\cos\\theta,\\ F\\sin\\theta \\rangle$. Work is $\\vec{F} \\cdot \\vec{d}$."))
 
@@ -857,7 +857,7 @@ def _(f, t):
 
 # === H: exam level ========================================================
 H = Part("H", 3, ("Шалгалтын түвшний бодлого", "Exam-level problems"),
-         ("Нөхцөл бүрийг вектороор бичиж, тэгшитгэл болгоно.", "Write every condition with vectors and turn it into an equation."), "vector-problem-solving",
+         ("Нөхцөл бүрийг вектороор бичиж, тэгшитгэл болгоно.", "Write every condition with vectors and turn it into an equation."), ("Урт, өнцөг, талбайн нөхцөлийг вектороор бичиж бодно.", "Write conditions on lengths, angles and areas with vectors and solve."),
          ("Урттай нөхцөлийг квадрат зэрэгт дэвшүүлбэл скаляр үржвэр гарна: $|\\vec{u} + \\vec{v}|^2 = |\\vec{u}|^2 + 2\\vec{u} \\cdot \\vec{v} + |\\vec{v}|^2$. Перпендикуляр нь тэг скаляр үржвэр, шулуун дээрх цэг нь $\\overrightarrow{AP} = t\\overrightarrow{AB}$. Гурвалжны талбай $\\frac{1}{2}|\\vec{u}||\\vec{v}|\\sin\\theta$.",
           "Squaring a condition on lengths brings in the dot product: $|\\vec{u} + \\vec{v}|^2 = |\\vec{u}|^2 + 2\\vec{u} \\cdot \\vec{v} + |\\vec{v}|^2$. Perpendicular means a zero dot product, and a point on a line is $\\overrightarrow{AP} = t\\overrightarrow{AB}$. The area of a triangle is $\\frac{1}{2}|\\vec{u}||\\vec{v}|\\sin\\theta$."))
 
@@ -956,7 +956,7 @@ def _(v, r):
 
 # === Challenge ============================================================
 X = Part("Challenge", 3, ("Сорил", "Challenge"),
-         ("Хэд хэдэн санааг нэгтгэнэ.", "Several ideas come together."), "vector-challenge",
+         ("Хэд хэдэн санааг нэгтгэнэ.", "Several ideas come together."), ("Векторын хэд хэдэн санааг нэг бодлогод нэгтгэн хэрэглэнэ.", "Combine several ideas about vectors in one problem."),
          ("Тохиромжтой цэг эсвэл вектор оруулж, нөхцөлүүдийг квадрат зэрэгт дэвшүүлж, скаляр үржвэрийн хамгийн их утгыг $|\\vec{u}||\\vec{v}|$-ээр үнэлнэ.",
           "Bring in a helpful point or vector, square the conditions, and use $|\\vec{u}||\\vec{v}|$ as the greatest value of a dot product."))
 

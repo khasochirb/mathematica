@@ -56,6 +56,7 @@ class Part:
         assert level in (1, 2, 3), (letter, level)  # the sheet picker sorts by these three
         self.letter, self.level = letter, level
         self.title, self.note, self.skill, self.method = map(_pair, (title, note, skill, method))
+        assert all(" " in t for t in self.skill), (letter, "the skill is a sentence the student reads", self.skill)
         self.kinds = []
         assert "$" not in "".join(title), title  # headings print as plain text
 
@@ -350,6 +351,8 @@ def _once(t):
     def one(m):
         body = re.sub(r"((?:[+=-]|\\cdot|\\div) )\((\d+(?:\.\d+)?)\)(?!\^)", r"\1\2", m.group(0).strip("$"))  # 3 + (2)
         parts = body.split(" = ")
+        if len(set(parts)) == 1 and not re.search(r"frac|:", body):  # "0 = 0" is a statement of its own: true for every x
+            return "$" + body + "$"
         return "$" + " = ".join(x for i, x in enumerate(parts) if i == 0 or x != parts[i - 1]) + "$"
     return MATH.sub(one, t)
 

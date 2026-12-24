@@ -93733,7 +93733,7 @@
       "unit": "vectors",
       "part": "A",
       "instruction": "A vector is end minus start, and its length comes from the Pythagorean theorem.",
-      "skill": "e",
+      "skill": "Find the components and the length of a vector and recognize equal vectors.",
       "method": [
         "For $A(x_1,\\ y_1)$ and $B(x_2,\\ y_2)$, $\\overrightarrow{AB} = \\langle x_2 - x_1,\\ y_2 - y_1 \\rangle$. The length is $|\\langle a,\\ b \\rangle| = \\sqrt{a^2 + b^2}$. Vectors with the same length and direction are equal, wherever they start."
       ],
@@ -94842,7 +94842,7 @@
       "unit": "vectors",
       "part": "B",
       "instruction": "Every operation is done on each component separately.",
-      "skill": "e",
+      "skill": "Add, subtract and scale vectors with components and in a picture.",
       "method": [
         "$\\langle a,\\ b \\rangle + \\langle c,\\ d \\rangle = \\langle a + c,\\ b + d \\rangle$ and $k\\langle a,\\ b \\rangle = \\langle ka,\\ kb \\rangle$. In a picture the second vector starts where the first one ends. Two vectors are parallel when one is a multiple of the other."
       ],
@@ -95885,7 +95885,7 @@
       "unit": "vectors",
       "part": "C",
       "instruction": "A unit vector gives the direction and a number gives the size.",
-      "skill": "n",
+      "skill": "Find a unit vector and write a vector with a given length and direction.",
       "method": [
         "The unit vector in the direction of $\\vec{v}$ is $\\frac{\\vec{v}}{|\\vec{v}|}$. Multiplied by $r$ it gives the vector of length $r$ in that direction. A vector of length $r$ at an angle $\\theta$ to the positive $x$-axis is $\\langle r\\cos\\theta,\\ r\\sin\\theta \\rangle$. $\\vec{i} = \\langle 1,\\ 0 \\rangle$, $\\vec{j} = \\langle 0,\\ 1 \\rangle$."
       ],
@@ -96913,7 +96913,7 @@
       "unit": "vectors",
       "part": "D",
       "instruction": "Write the sides of a figure with a few vectors and draw conclusions.",
-      "skill": "e",
+      "skill": "Use vectors to prove facts about geometric figures.",
       "method": [
         "Build a path from one point to another out of known vectors: $\\overrightarrow{AC} = \\overrightarrow{AB} + \\overrightarrow{BC}$. If $\\overrightarrow{AB}$ and $\\overrightarrow{AC}$ are parallel, then $A$, $B$ and $C$ lie on one line. The vector to a midpoint is half of the whole vector."
       ],
@@ -98982,7 +98982,7 @@
       "unit": "vectors",
       "part": "E",
       "instruction": "The dot product is a number. Its sign tells the kind of angle.",
-      "skill": "o",
+      "skill": "Work out a dot product and decide whether vectors are perpendicular.",
       "method": [
         "$\\langle a,\\ b \\rangle \\cdot \\langle c,\\ d \\rangle = ac + bd$. With the angle: $\\vec{u} \\cdot \\vec{v} = |\\vec{u}||\\vec{v}|\\cos\\theta$. For perpendicular vectors that are not zero the product is $0$. $\\vec{u} \\cdot \\vec{u} = |\\vec{u}|^2$."
       ],
@@ -100073,7 +100073,7 @@
       "unit": "vectors",
       "part": "F",
       "instruction": "Divide the dot product by the product of the lengths to get the cosine.",
-      "skill": "e",
+      "skill": "Find the angle between two vectors with the dot product.",
       "method": [
         "$\\cos\\theta = \\frac{\\vec{u} \\cdot \\vec{v}}{|\\vec{u}||\\vec{v}|}$ with $0^\\circ \\le \\theta \\le 180^\\circ$. For an angle of a triangle both vectors start at that vertex."
       ],
@@ -101024,7 +101024,7 @@
       "unit": "vectors",
       "part": "G",
       "instruction": "Write quantities with a direction as vectors, then go back to numbers.",
-      "skill": "e",
+      "skill": "Solve problems about motion, force and work with vectors.",
       "method": [
         "Fix the axes and write every displacement, velocity and force with components. Acting together means adding the vectors. A force $F$ at an angle $\\theta$ is $\\langle F\\cos\\theta,\\ F\\sin\\theta \\rangle$. Work is $\\vec{F} \\cdot \\vec{d}$."
       ],
@@ -103021,7 +103021,7 @@
       "unit": "vectors",
       "part": "H",
       "instruction": "Write every condition with vectors and turn it into an equation.",
-      "skill": "e",
+      "skill": "Write conditions on lengths, angles and areas with vectors and solve.",
       "method": [
         "Squaring a condition on lengths brings in the dot product: $|\\vec{u} + \\vec{v}|^2 = |\\vec{u}|^2 + 2\\vec{u} \\cdot \\vec{v} + |\\vec{v}|^2$. Perpendicular means a zero dot product, and a point on a line is $\\overrightarrow{AP} = t\\overrightarrow{AB}$. The area of a triangle is $\\frac{1}{2}|\\vec{u}||\\vec{v}|\\sin\\theta$."
       ],
@@ -104073,7 +104073,7 @@
       "unit": "vectors",
       "part": "Challenge",
       "instruction": "Several ideas come together.",
-      "skill": "e",
+      "skill": "Combine several ideas about vectors in one problem.",
       "method": [
         "Bring in a helpful point or vector, square the conditions, and use $|\\vec{u}||\\vec{v}|$ as the greatest value of a dot product."
       ],
