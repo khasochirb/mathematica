@@ -887,7 +887,7 @@ def _(k, lo, hi):
              fig=gr(pf(P), points=tp))
 
 
-@G.kind("conceptual", 2, [("If $f$ is an odd function, then the graph of $y = |f(x)|$ is symmetric about the $y$-axis.", "Always", "$|f(-x)| = |-f(x)| = |f(x)|$, so $|f|$ is an even function. This works for every odd function."),
+@G.kind("explain", 2, [("If $f$ is an odd function, then the graph of $y = |f(x)|$ is symmetric about the $y$-axis.", "Always", "$|f(-x)| = |-f(x)| = |f(x)|$, so $|f|$ is an even function. This works for every odd function."),
                           ("$f(|x|) = |f(x)|$ for all real $x$.", "Sometimes", "It is true for $f(x) = x^2$. It is not true for $f(x) = x - 1$: at $x = 0$ the left side is $-1$ and the right side is $1$."),
                           ("If $f$ is a polynomial, then the graph of $y = \\frac{1}{f(x)}$ crosses the $x$-axis.", "Never", "A fraction with numerator $1$ is never zero. The graph can come close to the $x$-axis, but it cannot meet it.")])
 def _(s, a, why):

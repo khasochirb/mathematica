@@ -147,11 +147,11 @@ def _(i, c1, c2, v):
              fig=plane(paths=[fl(q) for q in paths], points=fl(dots), open=fl(opens)))
 
 
-@A.kind("explain", 1, [("If $f$ is continuous at $x = a$, then $f$ is differentiable at $x = a$.", "sometimes", "$|x|$ at $x = 0$ is continuous but has a corner, while $x^2$ is continuous and differentiable there."),
-                       ("If $f$ is differentiable at $x = a$, then $f$ is continuous at $x = a$.", "always", "If the limit of $\\frac{f(a + h) - f(a)}{h}$ exists, the numerator must go to $0$, so $f(a + h) \\to f(a)$."),
-                       ("The graph of $f$ has a break at $x = a$, and $f'(a)$ exists.", "never", "If $f'(a)$ exists, then $f(a + h) \\to f(a)$, so there is no break.")])
-def _(s, a, why):
-    wr = [(t, "case") for t in ("always", "sometimes", "never") if t != a] + [("only when $f(a) = 0$", "case", "The value $f(a)$ plays no part. What matters is how $f$ behaves near $a$.")]
+@A.kind("explain", 1, [("If $f$ is continuous at $x = a$, then $f$ is differentiable at $x = a$.", "sometimes", "The function $|x|$ is continuous at $x = 0$ but has a corner there. The function $x^2$ is both continuous and differentiable there. So the statement is sometimes true.", "Compare $|x|$ and $x^2$ at $x = 0$. The statement is false for one of them and true for the other."),
+                       ("If $f$ is differentiable at $x = a$, then $f$ is continuous at $x = a$.", "always", "If the limit of $\\frac{f(a + h) - f(a)}{h}$ exists, the numerator must go to $0$, so $f(a + h) \\to f(a)$. So the statement is always true.", "A function that is not continuous at $x = a$ has no derivative there, so there is no exception."),
+                       ("The graph of $f$ has a break at $x = a$, and $f'(a)$ exists.", "never", "If $f'(a)$ exists, then $f(a + h) \\to f(a)$, so there is no break. So the statement is never true.", "If the derivative exists at $x = a$, the graph cannot have a break there.")])
+def _(s, a, why, no):
+    wr = [(t, "case", no) for t in ("always", "sometimes", "never") if t != a] + [("only when $f(a) = 0$", "case", "The value $f(a)$ plays no part. What matters is how $f$ behaves near $a$.")]
     return E(f"Is this statement always, sometimes or never true? “{s}” Answer with one word.", a, wr, why, "Differentiable needs more than continuous: no break and no corner.", None)
 
 
@@ -175,7 +175,7 @@ def _(f, s, a, sd, ans, piece, sgn):
 
 
 @A.kind("reverse", 3, [(rf"a{ee}^{{2x}} + b", "6x + 5", "{a}*exp(2*x)+({b})", "6*x+5", (3, 2), "2a = 6", "a + b = 5", [(6, -1, "chain"), (3, 5, "form", f"${ee}^0 = 1$, not $0$, so $b$ is not the whole value at $x = 0$."), (3, 8, "sign")]),
-                       (r"a\sin 2x + b\cos x", "4x - 3", "{a}*sin(2*x)+({b})*cos(x)", "4*x-3", (2, -3), "2a = 4", "b = -3", [(4, -3, "chain"), (2, 3, "sign"), (-3, 2, "swapped")]),
+                       (r"a\sin 2x + b\cos x", "4x - 3", "{a}*sin(2*x)+({b})*cos(x)", "4*x-3", (2, -3), "2a = 4", "a \\cdot 0 + b = -3", [(4, -3, "chain"), (2, 3, "sign"), (-3, 2, "swapped")]),
                        (r"a\sqrt{x + 4} + b", "3x - 1", "{a}*sqrt(x+4)+({b})", "3*x-1", (12, -25), r"\frac{a}{4} = 3", "2a + b = -1", [(6, -13, "chain", r"The derivative of $\sqrt{x + 4}$ is $\frac{1}{2\sqrt{x + 4}}$. The factor $\frac{1}{2}$ is missing."), (12, -1, "form", r"$\sqrt{0 + 4} = 2$, not $0$, so the first term counts at $x = 0$."), (12, 23, "sign")])])
 def _(f, g, sf, sg_, ab, e1, e2, wr):
     u, v = ("x < 0", "x \\ge 0") if "sqrt" not in f else ("x \\ge 0", "x < 0")
@@ -328,7 +328,7 @@ def impl(F, x0, y0, m):
                       (r"x^2 + xy + \ln y = 6", "x**2+x*y+log(y)-6", (2, 1), Q(-5, 3), rf"2x + y + x{DY} + \frac{{1}}{{y}}{DY} = 0", rf"4 + 1 + 2{DY} + {DY} = 0", [("-3", "no-dydx"), (r"-\frac{4}{3}", "product"), (r"\frac{5}{3}", "sign")])])
 def _(c, F, p, m, line, line2, wr):
     return E(f"A curve has equation ${c}$. Find the gradient of the curve at the point {pp(*p)}.", f"${rat(m)}$", w(*wr),
-             f"Differentiate: ${line}$. At {pp(*p)} this is ${line2}$, so ${DY} = {rat(m)}$.", "One term is a product of $x$ and $y$, so it needs the product rule.", impl(F, *p, m))
+             f"Differentiate: ${line}$. At {pp(*p)} this is ${line2}$, so ${DY} = {rat(m)}$.", "One term contains both $x$ and $y$, so it needs the product rule.", impl(F, *p, m))
 
 
 @D.kind("multi-step", 2, [("x^2 + xy + y^2 = 12", "x**2+x*y+y**2-12", 0, (2, -4), (4, -2), (2, 4), "2x + y = 0", "3x^2 = 12"), ("x^2 - xy + y^2 = 27", "x**2-x*y+y**2-27", 1, (6, 3), (3, 6), (6, -3), "2y - x = 0", "3y^2 = 27"), ("x^2 + 2xy + 3y^2 = 18", "x**2+2*x*y+3*y**2-18", 0, (3, -3), None, (3, 3), "2x + 2y = 0", "2x^2 = 18")])
@@ -343,7 +343,7 @@ def _(c, F, vert, p, other, bad, cond, last):
              f"Is the numerator or the denominator of ${DY}$ equal to zero there?", [f"Eq(({F}).subs(x,{p[0]}).subs(y,{p[1]}),0)", f"Eq(diff({F},{'y' if vert else 'x'}).subs(x,{p[0]}).subs(y,{p[1]}),0)"])
 
 
-@D.kind("reverse", 2, [(3, 1, 2), (-1, 3, 1), (2, 2, -1)])
+@D.kind("reverse", 2, [(3, 1, 2), (-1, 3, 1), (5, 2, -1)])
 def _(a, x0, y0):
     b = x0 ** 2 + a * x0 * y0 + y0 ** 2
     m = -Q(2 * x0 + a * y0, a * x0 + 2 * y0)
@@ -399,12 +399,12 @@ EE = Part("E", 2, "Related rates and optimisation", "Write the relationship firs
 def _(l, b, dl, db):
     d = math.isqrt(l * l + b * b)
     v = Q(l * dl + b * db, d)
-    say = lambda r: f"{'increasing' if r > 0 else 'decreasing'} at ${abs(r)}$ cm s$^{{-1}}$"
-    return E(f"The length $l$ of a rectangle is {say(dl)} and its width $w$ is {say(db)}. Find the rate of change of the diagonal $d$, in cm s$^{{-1}}$, at the moment when $l = {l}$ cm and $w = {b}$ cm. Use a negative sign for a decrease.", f"${rat(v)}$",
+    say = lambda r: f"{'increasing' if r > 0 else 'decreasing'} at ${abs(r)}$ $\\text{{cm s}}^{{-1}}$"
+    return E(f"The length $l$ of a rectangle is {say(dl)} and its width $w$ is {say(db)}. Find the rate of change of the diagonal $D$, in $\\text{{cm s}}^{{-1}}$, at the moment when $l = {l}$ cm and $w = {b}$ cm. Use a negative sign for a decrease.", f"${rat(v)}$",
              w((str(dl + db), "not-this", "The rates cannot simply be added. Use Pythagoras for the lengths and then differentiate."), (rf"\sqrt{{{dl * dl + db * db}}}", "not-this", "The rates were put into Pythagoras like lengths. Differentiate the equation for the lengths."), (str(l * db + b * dl), "not-this", "That is the rate of change of the area.")),
-             rf"$d^2 = l^2 + w^2$, so $d\frac{{dd}}{{dt}} = l\frac{{dl}}{{dt}} + w\frac{{dw}}{{dt}}$. At this moment $d = {d}$, and ${d}\frac{{dd}}{{dt}} = {l} \cdot {pa(dl)} + {b} \cdot {pa(db)} = {l * dl + b * db}$. The rate is ${rat(v)}$ cm s$^{{-1}}$.",
+             rf"$D^2 = l^2 + w^2$, so $D\frac{{dD}}{{dt}} = l\frac{{dl}}{{dt}} + w\frac{{dw}}{{dt}}$. At this moment $D = {d}$, and ${d}\frac{{dD}}{{dt}} = {l} \cdot {pa(dl)} + {b} \cdot {pa(db)} = {l * dl + b * db}$. The rate is ${rat(v)}$ $\text{{cm s}}^{{-1}}$.",
              "Write an equation that joins the diagonal, the length and the width at every moment.", [f"Eq(diff(sqrt(({l}+({dl})*x)**2+({b}+({db})*x)**2),x).subs(x,0),{S(v)})"],
-             fig=geo_fig({"a": (0, 0), "b": (l, 0), "c": (l, b), "d": (0, b)}, [seg("a", "b", "l"), seg("b", "c", "w"), seg("c", "d"), seg("d", "a"), seg("a", "c", "d", color="accent")], height=150))
+             fig=geo_fig({"a": (0, 0), "b": (l, 0), "c": (l, b), "d": (0, b)}, [seg("a", "b", "l"), seg("b", "c", "w"), seg("c", "d"), seg("d", "a"), seg("a", "c", "D", color="accent")], height=150))
 
 
 @EE.kind("figure", 2, [("Nadia", "Her", Q(9, 2), Q(3, 2), Q(6, 5)), ("Hugo", "His", 6, Q(3, 2), Q(3, 2)), ("Sofia", "Her", 5, Q(9, 5), Q(8, 5))])
@@ -414,20 +414,20 @@ def _(who, her, L, p, v):
     s = k * v
     x = 5.0
     z = x + float(k) * x
-    return E(f"{who} is ${nn(p)}$ m tall and walks away from a street lamp that is ${nn(L)}$ m high. {her} speed is ${nn(v)}$ m s$^{{-1}}$. Find the rate, in m s$^{{-1}}$, at which the length $s$ of the shadow is increasing.", f"${nn(s)}$",
+    return E(f"{who} is ${nn(p)}$ m tall and walks away from a street lamp that is ${nn(L)}$ m high. {her} speed is ${nn(v)}$ $\\text{{m s}}^{{-1}}$. Find the rate, in $\\text{{m s}}^{{-1}}$, at which the length $s$ of the shadow is increasing.", f"${nn(s)}$",
              w((nn(v + s), "stops-early", "That is the speed of the tip of the shadow along the ground, not the rate at which the shadow gets longer."), (nn(p / L * v), "not-this", "The ratio of the heights equals the ratio of the shadow to the whole distance from the lamp, not to the distance walked."), (nn(v), "not-this", "The shadow does not grow at the walking speed.")),
-             rf"Similar triangles give $\frac{{s}}{{x + s}} = \frac{{{nn(p)}}}{{{nn(L)}}}$, so $s = {rat(k)}x$. Then $\frac{{ds}}{{dt}} = {rat(k)} \cdot {nn(v)} = {nn(s)}$ m s$^{{-1}}$.",
+             rf"Similar triangles give $\frac{{s}}{{x + s}} = \frac{{{nn(p)}}}{{{nn(L)}}}$, so $s = {rat(k)}x$. Then $\frac{{ds}}{{dt}} = {rat(k)} \cdot {nn(v)} = {nn(s)}$ $\text{{m s}}^{{-1}}$.",
              "Two similar triangles share the tip of the shadow.", [f"Eq(solve(z/(x+z)-{S(p)}/{S(L)},z)[0].subs(x,1)*{S(v)},{S(s)})"],
-             fig=geo_fig({"O": (0, 0), "L": (0, L), "A": (x, 0), "B": (x, p), "T": (z, 0)}, [seg("O", "L", f"{nn(L)} m"), seg("A", "B", f"{nn(p)} m"), seg("O", "A", "x"), seg("A", "T", "s"), seg("L", "T", dashed=True)], height=170))
+             fig=geo_fig({"O": (0, 0), "L": (0, L), "A": (x, 0), "B": (x, p), "T": (z, 0), "M": (1.08 * z, 0), "N": (1.08 * z, p)}, [seg("O", "L", f"{nn(L)} m"), seg("A", "B"), seg("M", "N", f"{nn(p)} m", dashed=True), seg("O", "A", "x"), seg("A", "T", "s"), seg("L", "T", dashed=True)], height=170))
 
 
-@EE.kind("figure", 2, [("balloon", "rises", 40, 30, Q(2)), ("drone", "rises", 60, 80, Q(5)), ("drone", "comes down", 24, 7, Q(-5, 2))])
+@EE.kind("figure", 2, [("balloon", "rises", 40, 30, Q(2)), ("drone", "rises", 60, 80, Q(5)), ("drone", "comes down", 24, 18, Q(-3))])
 def _(th, does, d, h, v):
     D2 = d * d + h * h
     a = v * d / D2
     cs = rat(Q(d, math.isqrt(D2)))
-    return E(f"A {th} {does} vertically at ${nn(abs(v))}$ m s$^{{-1}}$. An observer stands on level ground ${d}$ m from the point below it. Let $\\theta$ be the angle of elevation of the {th} in radians. Find the value of $\\frac{{d\\theta}}{{dt}}$ when the {th} is ${h}$ m above the ground.", f"${nn(a)}$",
-             w((nn(v / d), "chain", r"That is the rate of change of $\tan\theta$, not of $\theta$."), (nn(v / d * Q(D2, d * d)), "upside-down", r"Divide by $\sec^2\theta$. It was multiplied."), (nn(v * h / D2), "not-this", r"The sine and the cosine of $\theta$ are mixed up."), (nn(-a), "sign")),
+    return E(f"A {th} {does} vertically at ${nn(abs(v))}$ $\\text{{m s}}^{{-1}}$. An observer stands on level ground ${d}$ m from the point directly below it. Let $\\theta$ be the angle of elevation of the {th} in radians. Find the value of $\\frac{{d\\theta}}{{dt}}$, in radians per second, when the {th} is ${h}$ m above the ground.", f"${nn(a)}$",
+             w((nn(v / d), "chain", r"That is the rate of change of $\tan\theta$, not of $\theta$."), (nn(v / d * Q(D2, d * d)), "upside-down", r"Divide by $\sec^2\theta$. It was multiplied."), (nn(v * h / D2), "not-this", r"The factor is $\cos^2\theta$. The product $\sin\theta\cos\theta$ was used."), (nn(-a), "sign")),
              rf"$\tan\theta = \frac{{y}}{{{d}}}$, so $\sec^2\theta\,\frac{{d\theta}}{{dt}} = \frac{{1}}{{{d}}} \cdot \frac{{dy}}{{dt}} = {nn(v / d)}$. When $y = {h}$ the distance to the {th} is ${math.isqrt(D2)}$ m, so $\cos\theta = {cs}$. Then $\frac{{d\theta}}{{dt}} = {nn(v / d)} \cdot \left({cs}\right)^2 = {nn(a)}$ radians per second.",
              r"Write $\tan\theta$ in terms of the height.", [f"Eq(diff(atan(({h}+({S(v)})*x)/{d}),x).subs(x,0),{S(a)})"],
              fig=geo_fig({"O": (0, 0), "A": (d, 0), "B": (d, h)}, [seg("O", "A", f"{d} m"), seg("A", "B", "y"), seg("O", "B", dashed=True), ang("O", "A", "B", "θ")], show=("O", "B"), height=170))
@@ -439,11 +439,11 @@ def _(R, H, q, h, how):
     f = lambda t: ("-" if t < 0 else "") + (rf"\frac{{{abs(t.p)}}}{{\pi}}" if t.q == 1 else rf"\frac{{{abs(t.p)}}}{{{t.q}\pi}}")
     k = Q(R * R, H * H)
     co = lambda t: "" if t == 1 else rat(t)
-    return E(f"A container is a cone with its vertex at the bottom. Its height is ${H}$ cm and the radius of the top is ${R}$ cm. Water is {how} at ${abs(q)}$ cm$^3$ s$^{{-1}}$. Find the rate of change of the depth of the water, in cm s$^{{-1}}$, when the depth is ${h}$ cm. Give an exact answer.", f"${f(c)}$",
+    return E(f"A container is a cone with its vertex at the bottom. Its height is ${H}$ cm and the radius of the top is ${R}$ cm. Water is {how} at ${abs(q)}$ $\\text{{cm}}^3\\text{{ s}}^{{-1}}$. Find the rate of change of the depth of the water, in $\\text{{cm s}}^{{-1}}$, when the depth is ${h}$ cm. Give an exact answer.", f"${f(c)}$",
              w((f(Q(q, R * R)), "not-this", "The radius of the water surface is not the radius of the top. It changes with the depth."), (f(3 * c), "chain", "The radius was treated as a constant. Write $V$ in terms of $h$ alone before you differentiate."), (f(Q(q * R * R, H * H * h * h)), "upside-down", "The ratio of radius to height is upside down."), (f(-c), "sign")),
              rf"Similar triangles give $r = {rat(Q(R, H))}h$, so $V = \frac{{1}}{{3}}\pi r^2h = {rat(k / 3)}\pi h^3$ and $\frac{{dV}}{{dt}} = {rat(k)}\pi h^2\frac{{dh}}{{dt}}$. With $h = {h}$: ${q} = {co(k * h * h)}\pi\frac{{dh}}{{dt}}$, so $\frac{{dh}}{{dt}} = {f(c)}$.",
              "Use similar triangles to write the radius of the water in terms of its depth.", [f"Eq(simplify(diff(pi*({S(Q(R, H))}*x)**2*x/3,x).subs(x,{h})*({S(c)})/pi-({q})),0)"],
-             fig=geo_fig({"V": (0, 0), "A": (-R, H), "B": (R, H), "C": (0, H), "P": (-R * h / H, h), "Q": (R * h / H, h)}, [seg("V", "A"), seg("V", "B"), seg("A", "C"), seg("C", "B", f"{R} cm"), seg("V", "C", f"{H} cm", dashed=True), seg("P", "Q", color="accent")], height=190))
+             fig=geo_fig({"V": (0, 0), "A": (-R, H), "B": (R, H), "C": (0, H), "M": (-1.3 * R, 0), "N": (-1.3 * R, H), "P": (-R * h / H, h), "Q": (R * h / H, h)}, [seg("V", "A"), seg("V", "B"), seg("A", "C"), seg("C", "B", f"{R} cm"), seg("V", "C", dashed=True), seg("M", "N", f"{H} cm", dashed=True), seg("P", "Q", color="accent")], height=190))
 
 
 @EE.kind("multi-step", 3, [(2, 1, 3), (2, 2, 1), (3, 1, 2)])
@@ -451,21 +451,21 @@ def _(k, m, y):
     x, c = k * m * y, (k * m * y) ** 2 + k * y * y
     st = "the $y$-coordinate is decreasing at the same rate as the $x$-coordinate is increasing" if m == 1 else "the $y$-coordinate is decreasing at twice the rate at which the $x$-coordinate is increasing"
     r = sp.sqrt(Q(c, m * m + k))
-    bad = f"$({sp.latex(m * r)},\\ {sp.latex(r)})$"
+    bad = "$(" + ",\\ ".join(sp.latex(z).replace(" ", "") for z in (m * r, r)) + ")$"
     return E(f"A point $P$ moves along the part of the curve $x^2 + {k}y^2 = {c}$ where $x > 0$ and $y > 0$. At one moment {st}. Find the coordinates of $P$ at this moment.", pp(x, y),
              [(bad, "chain", f"The coefficient ${k}$ of $y^2$ was lost when the equation was differentiated."), (pp(y, x), "swapped"), (pp(x, -y), "sign", r"Both coordinates are positive. It is $\frac{dy}{dt}$ that is negative.")],
              rf"Differentiate with respect to $t$: $2x\frac{{dx}}{{dt}} + {2 * k}y\frac{{dy}}{{dt}} = 0$. Put in $\frac{{dy}}{{dt}} = -{'' if m == 1 else m}\frac{{dx}}{{dt}}$: $2x = {2 * k * m}y$, so $x = {k * m}y$. The equation of the curve gives ${(k * m) ** 2 + k}y^2 = {c}$, so $y = {y}$ and $x = {x}$.",
              r"Write the condition as an equation between $\frac{dx}{dt}$ and $\frac{dy}{dt}$.", [f"Eq({x}**2+{k}*{y}**2,{c})", f"Eq(2*{x}-{m}*2*{k}*{y},0)"])
 
 
-@EE.kind("figure", 3, [(9, 4, "A film screen"), (8, 2, "A large painting"), (12, 3, "A sign")])
-def _(a, b, what):
+@EE.kind("figure", 3, [(9, 4, "A film screen", 8), (8, 2, "A large painting", 6), (12, 3, "A large sign", 9)])
+def _(a, b, what, d):
     r = math.isqrt(a * b)
-    return E(f"{what} hangs on a vertical wall. Its lower edge is ${b}$ m and its upper edge is ${a}$ m above the eye level of a visitor. The visitor stands $x$ m from the wall and sees it under the angle $\\theta$, as shown. Find the value of $x$ for which $\\theta$ is greatest.", f"${r}$",
+    return E(f"{what} hangs on a vertical wall. Its lower edge is ${b}$ m and its upper edge is ${a}$ m above the eye level of a visitor. The visitor stands $x$ m from the wall. The lines from the visitor's eye to the two edges form the angle $\\theta$, as shown. Find the value of $x$ for which $\\theta$ is greatest.", f"${r}$",
              w((nn(Q(a + b, 2)), "not-this", "That is the height of the middle, not the best distance."), (str(a - b), "not-this", "That is the height of the object itself."), (str(a * b), "stops-early", "That is $x^2$. The square root still has to be taken.")),
              rf"$\theta = \arctan\frac{{{a}}}{{x}} - \arctan\frac{{{b}}}{{x}}$, so $\frac{{d\theta}}{{dx}} = -\frac{{{a}}}{{x^2 + {a * a}}} + \frac{{{b}}}{{x^2 + {b * b}}}$. This is zero when ${a}(x^2 + {b * b}) = {b}(x^2 + {a * a})$, so $x^2 = {a * b}$ and $x = {r}$. A graph of $\theta$ shows that this is a maximum.",
              r"Write $\theta$ as a difference of two arctangents.", [f"Eq(simplify(diff(atan({a}/x)-atan({b}/x),x).subs(x,{r})),0)", f"diff(atan({a}/x)-atan({b}/x),x).subs(x,{r - 1}) > 0", f"diff(atan({a}/x)-atan({b}/x),x).subs(x,{r + 1}) < 0"],
-             fig=geo_fig({"E": (0, 0), "W": (r, 0), "L": (r, b), "U": (r, a)}, [seg("E", "W", "x"), seg("W", "L", f"{b} m"), seg("L", "U", color="accent"), seg("E", "L"), seg("E", "U"), ang("E", "L", "U", "θ")], show=("E",), height=210))
+             fig=geo_fig({"E": (0, 0), "W": (d, 0), "L": (d, b), "U": (d, a)}, [seg("E", "W", "x"), seg("W", "L", f"{b} m"), seg("L", "U", color="accent"), seg("E", "L"), seg("E", "U"), ang("E", "L", "U", "θ")], show=("E",), height=210))
 
 
 # ---------------------------------------------------------------- F
@@ -474,9 +474,9 @@ F_ = Part("F", 2, "Integrating the library and partial fractions", "Change the i
           r"$\int \frac{1}{a^2 + x^2}\,dx = \frac{1}{a}\arctan\frac{x}{a} + C$ and $\int \frac{1}{\sqrt{a^2 - x^2}}\,dx = \arcsin\frac{x}{a} + C$. Partial fractions lead to logarithms.")
 
 
-@F_.kind("find-the-mistake", 1, [("Mira", r"\arctan\frac{x}{3}", r"\frac{1}{x^2 + 9}", "atan(x/3)", "1/(x**2+9)", Q(1, 3), r"\frac{3}{x^2 + 9}", [("3", "upside-down"), (r"\frac{1}{9}", "a-factor", "The factor is one over $a$, not one over $a^2$."), ("1", "a-factor")]),
-                                  ("Jonas", r"\frac{1}{4}\arcsin\frac{x}{4}", r"\frac{1}{\sqrt{16 - x^2}}", "asin(x/4)/4", "1/sqrt(16-x**2)", Q(4), r"\frac{1}{4\sqrt{16 - x^2}}", [(r"\frac{1}{4}", "upside-down"), ("1", "a-factor", "The arcsin form has no factor in front. Differentiate $F(x)$ to see this."), ("16", "power-inside", "Differentiate $F(x)$ and compare it with $f(x)$.")]),
-                                  ("Amira", r"5\tan 5x", r"\sec^2 5x", "5*tan(5*x)", "sec(5*x)**2", Q(1, 25), r"25\sec^2 5x", [(r"\frac{1}{5}", "chain", r"The derivative of $5\tan 5x$ is $25\sec^2 5x$, not $5\sec^2 5x$."), ("5", "upside-down"), ("25", "upside-down")])])
+@F_.kind("find-the-mistake", 1, [("Mira", r"\arctan\frac{x}{3}", r"\frac{1}{x^2 + 9}", "atan(x/3)", "1/(x**2+9)", Q(1, 3), r"\frac{3}{x^2 + 9}", [("3", "upside-down", "$F'(x)$ is $3$ times $f(x)$, so divide by $3$. It was multiplied."), (r"\frac{1}{9}", "a-factor", "The factor is one over $a$, not one over $a^2$."), ("1", "a-factor")]),
+                                  ("Jonas", r"\frac{1}{4}\arcsin\frac{x}{4}", r"\frac{1}{\sqrt{16 - x^2}}", "asin(x/4)/4", "1/sqrt(16-x**2)", Q(4), r"\frac{1}{4\sqrt{16 - x^2}}", [(r"\frac{1}{4}", "upside-down", r"$F'(x)$ is $\frac{1}{4}$ of $f(x)$, so multiply by $4$. It was divided."), ("1", "a-factor", "The arcsin form has no factor in front. Differentiate $F(x)$ to see this."), ("16", "power-inside", "Differentiate $F(x)$ and compare it with $f(x)$.")]),
+                                  ("Amira", r"5\tan 5x", r"\sec^2 5x", "5*tan(5*x)", "sec(5*x)**2", Q(1, 25), r"25\sec^2 5x", [(r"\frac{1}{5}", "chain", r"The derivative of $5\tan 5x$ is $25\sec^2 5x$, not $5\sec^2 5x$."), ("5", "upside-down", "$F'(x)$ is larger than $f(x)$, so the constant must be less than $1$."), ("25", "upside-down", "$F'(x)$ is $25$ times $f(x)$, so divide by $25$. It was multiplied.")])])
 def _(who, G_, f, sG, sf, k, d, wr):
     return E(rf"{who} writes $F(x) = {G_}$ as an antiderivative of $f(x) = {f}$. This is not correct. By what constant must $F(x)$ be multiplied to make it correct?", f"${rat(k)}$", w(*wr),
              rf"$F'(x) = {d}$. This is not $f(x)$, but ${rat(k)} \cdot F'(x) = f(x)$. So the constant is ${rat(k)}$.", "Differentiate $F(x)$ and compare the result with $f(x)$.", [nz(f"{S(k)}*diff({sG},x).subs(x,Rational(1,7))", f"({sf}).subs(x,Rational(1,7))")])
@@ -574,7 +574,7 @@ def _(p, itg, u, k, U, xm, du):
     kk = "" if k == 1 else r"\frac{1}{2}"
     return E(f"The graph of $y = f(x)$ is shown. Find ${itg}$.", f"${rat(v)}$", w(*wr),
              rf"Let ${u}$, so ${du}$. The limits of $u$ are $0$ and ${U}$, and the integral is ${kk}\displaystyle\int_0^{U} f(u)\,du$. Areas from the graph give $\displaystyle\int_0^{U} f(u)\,du = {pw} = {rat(T)}$. The answer is ${rat(v)}$.",
-             "Substitute first. Then read an area from the graph.", [f"Eq({S(k)}*({chk}),{S(v)})"], fig=plane(x=(-1, 7), y=(-3, 5), paths=[fl(p)]))
+             "Substitute first. Then use areas from the graph. An area below the $x$-axis counts as negative.", [f"Eq({S(k)}*({chk}),{S(v)})"], fig=plane(x=(-1, 7), y=(-3, 5), paths=[fl(p)]))
 
 
 @G.kind("multi-step", 2, [(r"\frac{x}{\sqrt{x + 1}}", "x/sqrt(x+1)", "3", "u = x + 1", Q(8, 3), IN(1, 4, r"\frac{u - 1}{\sqrt{u}}", "u"), [("0", "x-limits"), (rat(Q(20, 3)), "sign", "If $u = x + 1$, then $x = u - 1$."), (rat(Q(14, 3)), "not-this", "The numerator $x$ was replaced by $u$, not by $u - 1$.")]),
@@ -676,7 +676,7 @@ I_ = Part("I", 2, "Areas and volumes of revolution", "Decide which axis is used.
 
 @I_.kind("figure", 1, [("ln", r"y = \ln x", r"the lines $y = 0$ and $y = \ln 3$", "2", "2", "exp(x)", 0, "log(3)", rf"{ee}^y", r"\ln 3", [(r"3\ln 3 - 2", "not-this", "That is the area between the curve and the $x$-axis."), ("3", "lower-limit"), (r"\ln 3", "stops-early", "That is only the height of the region.")]),
                        ("sqrt", r"y = \sqrt{x}", "the lines $y = 1$ and $y = 3$", r"\frac{26}{3}", "Rational(26,3)", "x**2", 1, "3", "y^2", "3", [(r"\frac{52}{3}", "not-this", "That is the area between the curve and the $x$-axis."), ("9", "lower-limit"), ("26", "power-inside", r"An antiderivative of $y^2$ is $\frac{y^3}{3}$. The division by $3$ is missing.")]),
-                       ("side", r"x = 4y - y^2", "", r"\frac{32}{3}", "Rational(32,3)", "4*x-x**2", 0, "4", "(4y - y^2)", "4", [(r"\frac{512}{15}", "power-inside", "The square belongs to a volume. For an area integrate $x$ itself."), (r"\frac{16}{3}", "lower-limit", "The curve meets the $y$-axis at $y = 0$ and $y = 4$. Only half of the region was used."), ("32", "stops-early", "The term $-y^2$ was not integrated.")])])
+                       ("side", r"x = 4y - y^2", "", r"\frac{32}{3}", "Rational(32,3)", "4*x-x**2", 0, "4", "(4y - y^2)", "4", [(r"\frac{512}{15}", "power-inside", "The square belongs to a volume. For an area integrate $x$ itself."), (r"\frac{16}{3}", "lower-limit", "The curve meets the $y$-axis at $y = 0$ and $y = 4$. Only half of the region was used."), ("32", "stops-early", "The term $-y^2$ was left out.")])])
 def _(key, c, lines, ans, v, s, a, sb, g, top, wr):
     if key == "ln":
         t = math.log(3)
@@ -701,7 +701,7 @@ def _(c, s, b, sb, ans, v, sq, wr, win, hi, end):
     xs = [hi * i / 60 for i in range(61)]
     return E(rf"The shaded region is bounded by the curve ${c}$, the two axes and the line $x = {b}$. It is rotated through $2\pi$ about the $x$-axis. Find the exact volume of the solid formed.", f"${ans}$", w(*wr),
              rf"$V = \pi{IN(0, b, 'y^2')} = \pi{IN(0, b, sq)} = {ans}$.", "Square the function first. The square is a standard form.", [f"Abs(N(pi*Integral(({s})**2,(x,0,{sb})))-N({v}))<1e-9"],
-             fig=plane(x=win[:2], y=win[2:], paths=curve(f, (0, end), win[2:], 200) + [fl([(hi, 0), (hi, f(hi))])], regions=[fl([(0, 0)] + [(t, f(t)) for t in xs] + [(hi, 0)])]))
+             fig=plane(x=win[:2], y=win[2:], data=True, xLabel="x", yLabel="y", xStep=0.5 if win[1] == 2 else 1, yStep=1 if win[3] > 2 else 0.5, paths=curve(f, (0, end), win[2:], 200) + [fl([(hi, 0), (hi, f(hi))])], regions=[fl([(0, 0)] + [(t, f(t)) for t in xs] + [(hi, 0)])]))
 
 
 @I_.kind("figure", 2, [("sq", r"y = 4 - x^2$, the $x$-axis and the $y$-axis, where $x \ge 0$", "4-x", 0, "4", r"8\pi", "8*pi", "4 - y", [(r"\frac{256\pi}{15}", "not-this", "That is the volume when the region is rotated about the $x$-axis."), (r"6\pi", "x-limits", "The integral is with respect to $y$, so the limits must be values of $y$."), (r"\frac{16\pi}{3}", "no-square", r"Each slice is a disc of area $\pi x^2$. The radius was not squared.")]),
@@ -718,7 +718,7 @@ def _(key, c, s, a, sb, ans, v, g, wr):
              fig=plane(x=(-1, 5), y=(-1, 5), paths=curve(f, (0 if key == "sq" else 0.01, 5), (-1, 5), 400), lines=ls, regions=[fl([(0, a)] + [(X_(y), y) for y in ys] + [(0, b)])]))
 
 
-@I_.kind("figure", 3, [("y = 2x", "y = x^2", "2*x", "x**2", 0, 2, (-1, 3, -1, 5)), (r"y = \sqrt{x}", r"y = \frac{x}{2}", "sqrt(x)", "x/2", 0, 4, (-1, 5, -1, 3)), ("y = x + 4", "y = x^2 + 2", "x+4", "x**2+2", -1, 2, (-3, 3, 0, 7))])
+@I_.kind("figure", 3, [("y = 2x", "y = x^2", "2*x", "x**2", 0, 2, (-1, 3, -1, 5)), (r"y = \sqrt{x}", r"y = \frac{x}{2}", "sqrt(x)", "x/2", 0, 4, (-1, 5, -1, 3)), ("y = x + 4", "y = x^2 + 2", "x+4", "x**2+2", -1, 2, (-3, 3, -1, 7))])
 def _(c1, c2, f, g, a, b, win):
     x = sp.Symbol("x", nonnegative=True) if a >= 0 else sp.Symbol("x", real=True)
     F1, G1 = (sp.sympify(t, locals={"x": x}) for t in (f, g))
@@ -739,13 +739,13 @@ def _(c1, c2, f, g, a, b, win):
 @I_.kind("figure", 3, [(4, 6, 72), (9, 4, 72), (6, 5, 75)])
 def _(c, h, V):
     assert V == Q(c * h * h, 2)
-    r = sp.latex(sp.sqrt(Q(V, c)))
+    r = sp.latex(sp.sqrt(Q(V, c))).replace(" ", "")
     k = rat(Q(c, 2))
-    return E(rf"A bowl is formed by rotating the curve $y = \frac{{x^2}}{{{c}}}$, shown here, through $2\pi$ about the $y$-axis. One unit on each axis is $1$ cm. The bowl stands upright and holds ${V}\pi$ cm$^3$ of water. Find the depth of the water, in cm.", f"${h}$",
+    return E(rf"A bowl is formed by rotating the curve $y = \frac{{x^2}}{{{c}}}$, shown here, through $2\pi$ about the $y$-axis. One unit on each axis is $1$ cm. The bowl stands upright and holds ${V}\pi$ $\text{{cm}}^3$ of water. Find the depth of the water, in cm.", f"${h}$",
              w((r, "power-inside", r"An antiderivative of $y$ is $\frac{y^2}{2}$. The division by $2$ is missing."), (str(h * h), "stops-early", "That is the square of the depth."), (nn(Q(V, c)), "not-this", "That is the depth in a cylinder. In the bowl the radius grows with the height.")),
              rf"On the curve $x^2 = {c}y$. For depth $h$ the volume is $\pi{IN(0, 'h', f'{c}y', 'y')} = {k}\pi h^2$. So ${k}\pi h^2 = {V}\pi$, $h^2 = {h * h}$ and $h = {h}$.",
              "Write the volume of water in terms of its depth $h$.", [f"Eq(integrate({c}*x,(x,0,{h})),{V})"],
-             fig=plane(x=(-9, 9), y=(-1, 9), xStep=3, yStep=1, paths=curve(lambda x: x * x / c, (-9, 9), (-1, 9), 200)))
+             fig=plane(x=(-9, 9), y=(-3, 9), xStep=3, yStep=3, paths=curve(lambda x: x * x / c, (-9, 9), (-1, 9), 200)))
 
 
 # ---------------------------------------------------------------- J
@@ -777,16 +777,16 @@ def _(f, s, F, x0, y0, h):
              "Find $y_1$ first. Then work out the gradient at the new point.", [f"Eq({y0}+{S(h)}*{sub(x0, y0)},{S(y1)})", f"Eq({S(y1)}+{S(h)}*{sub(x1, y1)},{S(y2)})"])
 
 
-@J.kind("figure", 2, [((0, 2, 6), 3, 6, 5, 0.12), ((1, 4), 6, 4, 2, 0.5), ((0, 3, 5), 2, 0, 1, 0.2)])
+@J.kind("figure", 2, [((0, 2, 6), 3, 6, 5, 0.12), ((1, 4), 5, 4, 2, 0.5), ((0, 3, 5), 2, 0, 1, 0.2)])
 def _(roots, p0, lim, pk, k):
     f = lambda x: -k * math.prod(x - r for r in roots)
     d = f(p0)
     rr = "*".join(f"(x-{r})" for r in roots)
-    wr = [(str(r), "not-this", f"From this start $P$ moves away from ${r}$. Look at the sign of the rate.") for r in roots if r != lim] + [(str(p0), "stops-early", r"At the start $\frac{dP}{dt}$ is not zero, so $P$ does not stay at this value."), (str(pk), "not-this", "Look for the places where the rate is zero.")]
+    wr = [(str(r), "not-this", f"From this start $P$ never reaches ${r}$. Look at the sign of the rate and where it first becomes zero.") for r in roots if r != lim] + [(str(p0), "stops-early", r"At the start $\frac{dP}{dt}$ is not zero, so $P$ does not stay at this value."), (str(pk), "not-this", "Look for the places where the rate is zero.")]
     return E(rf"The number of fish in a lake after $t$ years is $P$ thousand. The graph shows $\frac{{dP}}{{dt}}$ on the vertical axis against $P$ on the horizontal axis. At $t = 0$, $P = {p0}$. Write down the value that $P$ approaches as $t$ increases.", f"${lim}$", w(*wr),
              rf"At $P = {p0}$ the rate $\frac{{dP}}{{dt}}$ is {'positive, so $P$ increases' if d > 0 else 'negative, so $P$ decreases'}. The rate keeps this sign until $P$ comes close to ${lim}$, where the rate is $0$. So $P$ approaches ${lim}$.",
              "Is $P$ increasing or decreasing at the start? Where does the change stop?", [f"Eq(({rr}).subs(x,{lim}),0)", f"(-({rr}).subs(x,{p0}))*({lim}-{p0}) > 0", f"(-({rr}).subs(x,Rational({p0}+3*{lim},4)))*({lim}-{p0}) > 0"],
-             fig=plane(x=(-1, 7), y=(-4, 4), paths=curve(f, (0, 7), (-4, 4), 200)))
+             fig=plane(x=(-1, 7), y=(-4, 4), xLabel="P", yLabel="dP/dt", paths=curve(f, (0, 7), (-4, 4), 200)))
 
 
 @J.kind("modelling", 2, [(100, 64, 10), (81, 36, 6), (144, 100, 5)])
@@ -883,7 +883,7 @@ def _(what, V, r, c, s0, T):
         sol = rf"S = {lim} - {-d}{ee}^{{-{nn(k)}t}}"
     return E(f"A tank of ${V}$ litres is full and {st}. {inn} at ${r}$ litres per minute. The mixture is stirred well and flows out at the same rate. Find the mass of {what} in the tank after ${T}$ minutes, in grams, correct to $3$ significant figures.", f"${r3(val)}$", w(*wr),
              rf"Let $S$ be the mass in grams. {rates} So ${eq}$. With $S = {s0}$ at $t = 0$ this gives ${sol}$. At $t = {T}$, $S \approx {r3(val)}$.",
-             "Rate of change equals rate in minus rate out. The amount in one litre of the mixture is $S$ divided by the volume.", [f"Abs(N({lim}+({d})*exp(-{S(k)}*{T}))-{r3(val)})<{0.05 if val < 100 else 0.5}", f"Eq(simplify(diff({lim}+({d})*exp(-{S(k)}*x),x)-({r * c}-{S(k)}*({lim}+({d})*exp(-{S(k)}*x)))),0)"])
+             "Rate of change equals rate in minus rate out. The amount in one litre of the mixture is $S$ divided by the volume, where $S$ is the amount in the tank.", [f"Abs(N({lim}+({d})*exp(-{S(k)}*{T}))-{r3(val)})<{0.05 if val < 100 else 0.5}", f"Eq(simplify(diff({lim}+({d})*exp(-{S(k)}*x),x)-({r * c}-{S(k)}*({lim}+({d})*exp(-{S(k)}*x)))),0)"])
 
 
 # ---------------------------------------------------------------- L
@@ -903,7 +903,7 @@ def _(f, s, n, ans, v, base, u, wr):
 PAIR = "More than one pair of terms gives $x^3$. One pair is missing."
 
 
-@L_.kind("multi-step", 2, [(rf"{ee}^x\cos 2x", "exp(x)*cos(2*x)", Q(-11, 6), r"\left(1 + x + \frac{x^2}{2} + \frac{x^3}{6}\right)\left(1 - 2x^2\right)", r"\frac{1}{6} + 1 \cdot (-2)", [(Q(-1, 3), "power-inside", r"$\cos 2x = 1 - \frac{(2x)^2}{2} + \ldots$. The $2$ must be squared."), (Q(13, 6), "sign"), (Q(1, 6), "product", PAIR)]),
+@L_.kind("multi-step", 2, [(rf"{ee}^x\cos 2x", "exp(x)*cos(2*x)", Q(-11, 6), r"\left(1 + x + \frac{x^2}{2} + \frac{x^3}{6}\right)\left(1 - 2x^2\right)", r"\frac{1}{6} + 1 \cdot (-2)", [(Q(-5, 6), "power-inside", r"$\cos 2x = 1 - \frac{(2x)^2}{2} + \ldots$. The $2$ must be squared."), (Q(13, 6), "sign"), (Q(1, 6), "product", PAIR)]),
                            (rf"{ee}^{{2x}}\ln(1 + x)", "exp(2*x)*log(1+x)", Q(4, 3), r"\left(1 + 2x + 2x^2\right)\left(x - \frac{x^2}{2} + \frac{x^3}{3}\right)", r"\frac{1}{3} + 2 \cdot \left(-\frac{1}{2}\right) + 2 \cdot 1", [(Q(10, 3), "sign"), (Q(7, 6), "factorial", r"In the series of $\ln(1 + x)$ the third term is divided by $3$, not by $3!$."), (Q(1, 3), "product", "Three pairs of terms give $x^3$. Not all of them were used, or $2x$ was not squared.")]),
                            (r"\frac{\sin x}{1 - 2x}", "sin(x)/(1-2*x)", Q(23, 6), r"\left(x - \frac{x^3}{6}\right)\left(1 + 2x + 4x^2\right)", r"1 \cdot 4 - \frac{1}{6}", [(Q(25, 6), "sign"), (Q(11, 6), "power-inside", r"The third term of $\frac{1}{1 - 2x}$ is $(2x)^2 = 4x^2$."), (Q(4), "product", PAIR)])])
 def _(f, s, v, prod, summ, wr):
@@ -960,7 +960,7 @@ def _(f, y0, ds, lines, bad, s, sf):
 # ---------------------------------------------------------------- M
 M = Part("M", 3, "Exam-style problems", "Each problem joins two or more methods. Decide on a plan before you start.",
          "Combine derivatives, integrals, limits and differential equations in one longer problem.",
-         "Write down what you know and what you need. Then choose the method for each step.")
+         "Write down what you know and what you need. Then decide on a method for each step.")
 
 
 @M.kind("figure", 2, [(rf"x{ee}^{{-2x}}", "x*exp(-2*x)", 0, Q(1, 4), rf"\frac{{1}}{{4}} - \frac{{k}}{{2{ee}^{{2k}}}} - \frac{{1}}{{4{ee}^{{2k}}}}", "(1/4-x/2*exp(-2*x)-exp(-2*x)/4)", "", [(r"\frac{1}{2}", "chain", rf"Integrating ${ee}^{{-2x}}$ gives a factor $-\frac{{1}}{{2}}$ each time."), (r"-\frac{1}{4}", "sign", "An area above the $x$-axis cannot be negative.")], (0, 3, 0, 0.3), 1.5, 1, 0.1),
@@ -987,20 +987,21 @@ def _(f, s, a, B_, sB, area, ans, v, If, rec):
              fig=plane(x=(0, 3) if big_ else (0, 2), y=(0, 14) if big_ else (0, 4), data=True, xStep=1, yStep=2 if big_ else 1, xLabel="x", yLabel="y", paths=curve(g, (0, 3 if big_ else 2), (0, 14 if big_ else 4), 120), points=[(a, round(g(a), 4), "A")]))
 
 
-@M.kind("figure", 3, [(Q(1, 5), Q(1), (0, 13)), (Q(1, 4), Q(2), (0, 8)), (Q(1, 4), Q(1, 2), (0, 20))])
+@M.kind("figure", 3, [(Q(1, 5), Q(1), (0, 13)), (Q(1, 4), Q(2), (0, 8)), (Q(1, 6), Q(1, 2), (0, 20))])
 def _(a, b, xw):
     r = a / b
     t = lambda q: rf"{ee}^{{-\pi}}" if q == 1 else rf"{ee}^{{-\frac{{{'' if q.p == 1 else q.p}\pi}}{{{q.q}}}}}"
     bx = "x" if b == 1 else "2x" if b == 2 else r"\frac{x}{2}"
+    hw = math.pi / float(b)
     hp = r"\pi" if b == 1 else r"\frac{\pi}{2}" if b == 2 else r"2\pi"
     fn = lambda x: math.exp(-float(a) * x) * math.sin(float(b) * x)
     P_ = f"(pi/{S(b)})"
     ar = lambda n: f"Integral(exp(-{S(a)}*x)*sin({S(b)}*x),(x,{n}*{P_},{n + 1}*{P_}))"
-    return E(rf"The curve $y = {ee}^{{-\frac{{x}}{{{a.q}}}}}\sin {bx}$, where $x \ge 0$, is shown. The areas of the regions between the curve and the $x$-axis, from left to right, are $A_1,\ A_2,\ A_3,\ \ldots$ These areas form a geometric sequence. Find the exact value of its common ratio.", f"${t(r)}$",
+    return E(rf"The curve $y = {ee}^{{-\frac{{x}}{{{a.q}}}}}\sin {bx}$, where $x \ge 0$, is shown, and its first three regions with the $x$-axis are shaded. The areas of all the regions between the curve and the $x$-axis, from left to right, are $A_1,\ A_2,\ A_3,\ \ldots$, and they form a geometric sequence. Find the exact value of its common ratio.", f"${t(r)}$",
              w(("-" + t(r), "sign", "The integrals change sign, but areas are positive."), (t(2 * r), "x-limits", "That is the factor for a whole period of the sine. One region is only half a period wide."), (rf"{ee}^{{-\frac{{1}}{{{a.q}}}}}", "x-limits", "The regions are not $1$ unit wide. Find where the curve crosses the axis.")),
              rf"The curve crosses the $x$-axis every ${hp}$ units. If $x$ is replaced by $x + {hp}$, the sine only changes its sign, and the exponential is multiplied by ${t(r)}$. So each area is ${t(r)}$ times the one before.",
              "How wide is one region? What happens to each factor of $y$ when $x$ increases by this width?", [f"Abs(N(-{ar(1)}/{ar(0)}-exp(-{S(r)}*pi)))<1e-9"],
-             fig=plane(x=xw, y=(-1, 1), xStep=1 if xw[1] < 10 else 2, yStep=1, paths=curve(fn, xw, (-1, 1), 300)))
+             fig=plane(x=xw, y=(-0.6, 1), data=True, xLabel="x", yLabel="y", xStep=1 if xw[1] < 10 else 2, yStep=0.2, lines=[(0, 0, None, True)], regions=[fl([(j * hw + hw * i / 40, fn(j * hw + hw * i / 40)) for i in range(41)]) for j in range(3)], paths=curve(fn, xw, (-1, 1), 300)))
 
 
 @M.kind("modelling", 3, [(4, 4, 9), (6, 2, 4), (2, 6, 9)])
@@ -1009,7 +1010,7 @@ def _(c, q, H_):
     s = math.isqrt(H_)
     T = Q(2, 3) * s ** 3 / k
     V = Q(c * H_ * H_, 2)
-    return E(rf"A bowl is formed by rotating the curve $y = \frac{{x^2}}{{{c}}}$ through $2\pi$ about the $y$-axis. Lengths are in cm. It is filled with water to a depth of ${H_}$ cm. Water then leaks out so that when the depth is $h$ cm, the volume decreases at ${q}\pi\sqrt{{h}}$ cm$^3$ s$^{{-1}}$. Find the time in seconds until the bowl is empty.", f"${rat(T)}$",
+    return E(rf"A bowl is formed by rotating the curve $y = \frac{{x^2}}{{{c}}}$ through $2\pi$ about the $y$-axis. Lengths are in cm. It is filled with water to a depth of ${H_}$ cm. Water then leaks out so that when the depth is $h$ cm, the volume decreases at ${q}\pi\sqrt{{h}}$ $\text{{cm}}^3\text{{ s}}^{{-1}}$. Find the time in seconds until the bowl is empty.", f"${rat(T)}$",
              w((rat(V / (q * s)), "not-this", "The rate at the start was used for the whole time, but the rate gets smaller."), (rat(T * Q(3, 2)), "power-inside", r"An antiderivative of $\sqrt{h}$ is $\frac{2}{3}h^{\frac{3}{2}}$. The factor $\frac{2}{3}$ is missing."), (rat(T / 2), "chain", rf"$\frac{{dV}}{{dh}} = {c}\pi h$. A factor $2$ was lost when $V$ was differentiated.")),
              rf"$V = \pi{IN(0, 'h', f'{c}y', 'y')} = {rat(Q(c, 2)) if c != 2 else ''}\pi h^2$, so $\frac{{dV}}{{dt}} = {c}\pi h\frac{{dh}}{{dt}} = -{q}\pi\sqrt{{h}}$. This gives $\sqrt{{h}}\,\frac{{dh}}{{dt}} = -{rat(k)}$. Integrate from depth ${H_}$ to $0$: $\frac{{2}}{{3}} \cdot {H_}^{{\frac{{3}}{{2}}}} = {'' if k == 1 else rat(k)}T$, so $T = {rat(T)}$.",
              r"Write $V$ in terms of $h$. Then use $\frac{dV}{dt} = \frac{dV}{dh} \cdot \frac{dh}{dt}$.", [f"Eq(integrate({c}*sqrt(x)/{q},(x,0,{H_})),{S(T)})"])
@@ -1023,7 +1024,7 @@ def _(what, a, s, v0, sv, ans, v, wr):
     ask = "Find the exact distance in metres that the particle travels before it stops." if d else "Find the exact time in seconds until the particle stops."
     eq = rf"v\frac{{dv}}{{ds}} = -({a})" if d else rf"\frac{{dv}}{{dt}} = -({a})"
     itg = IN(0, v0, rf"\frac{{v}}{{{a}}}" if d else rf"\frac{{1}}{{{a}}}", "v")
-    return E(rf"A particle moves in a straight line. When its velocity is $v$ m s$^{{-1}}$, its acceleration is $-({a})$ m s$^{{-2}}$. Its initial velocity is ${v0}$ m s$^{{-1}}$. {ask}", f"${ans}$", w(*wr),
+    return E(rf"A particle moves in a straight line. When its velocity is $v$ $\text{{m s}}^{{-1}}$, its acceleration is $-({a})$ $\text{{m s}}^{{-2}}$. Its initial velocity is ${v0}$ $\text{{m s}}^{{-1}}$. {ask}", f"${ans}$", w(*wr),
              (r"The acceleration is $v\frac{dv}{ds}$" if d else r"The acceleration is $\frac{dv}{dt}$") + rf". So ${eq}$. Separate the variables: the {what} is ${itg} = {ans}$.",
              r"Acceleration can be written as $\frac{dv}{dt}$ or as $v\frac{dv}{ds}$. Which one brings in the quantity asked for?", [iz(("x" if d else "1") + f"/({s})", 0, sv, v)])
 
