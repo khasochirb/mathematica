@@ -237,7 +237,7 @@ def _(t, s, xs):
 def _(m, b, c):
     k = m * c + b
     return P(f"$f(x) = {lin(m, b)}$ бол $f({c} - x)$ илэрхийллийг хялбарчлаарай.", f"If $f(x) = {lin(m, b)}$, simplify $f({c} - x)$.", f"${lin(-m, k)}$",
-             [(f"${lin(-1, k)}$", "part-substituted", (f"$x$-ийн өмнөх үржүүлэгч бүтэн ${c} - x$ илэрхийллийг үржүүлнэ.", f"The factor of $x$ multiplies the whole of ${c} - x$.")), (f"${lin(m, k)}$", "sign", ("Хаалт задлахад $x$-ийн тэмдэг алдагджээ.", "The sign of $x$ was lost when the bracket was opened.")), (f"${lin(-m, c - b)}$", "outside", (f"${c}$ тооноос $f(x)$-ийг хасжээ. Оролт нь ${c} - x$ байх ёстой.", f"$f(x)$ was subtracted from ${c}$. The input should be ${c} - x$."))],
+             [(f"${lin(-1, k)}$", "part-substituted", (f"$x$-ийн өмнөх үржүүлэгч бүтэн ${c} - x$ илэрхийллийг үржүүлнэ.", f"The factor of $x$ multiplies the whole of ${c} - x$.")), (f"${lin(m, k)}$", "sign", ("Хаалт нээхад $x$-ийн тэмдэг алдагджээ.", "The sign of $x$ was lost when the bracket was opened.")), (f"${lin(-m, c - b)}$", "outside", (f"${c}$ тооноос $f(x)$-ийг хасжээ. Оролт нь ${c} - x$ байх ёстой.", f"$f(x)$ was subtracted from ${c}$. The input should be ${c} - x$."))],
              (f"$f({c} - x) = {m}({c} - x) {sg(b)} = {lin(-m, m*c)} {sg(b)} = {lin(-m, k)}$.",) * 2, (f"$x$-ийн оронд $({c} - x)$ гэж хаалттай бичээрэй.", f"Write $({c} - x)$, with brackets, in place of $x$."), [f"Eq(expand({m}*({c}-x)+({b})), {-m}*x+({k}))"])
 
 
@@ -314,7 +314,7 @@ def _(m, b, k, op):
 def _(b, d, v):
     i = f"{v} {sg(d)}"
     s, k = ("-" if b < 0 else "+"), abs(b)
-    return P(f"$f(x) = {qd(1, b, 0)}$. $f({i})$-ийн илэрхийллийг бичээрэй. Хаалтыг задлахгүй.", f"$f(x) = {qd(1, b, 0)}$. Write the expression for $f({i})$. Do not expand the brackets.", f"$({i})^2 {s} {k}({i})$",
+    return P(f"$f(x) = {qd(1, b, 0)}$. $f({i})$-ийн илэрхийллийг бичээрэй. Хаалтыг нээхгүй.", f"$f(x) = {qd(1, b, 0)}$. Write the expression for $f({i})$. Do not expand the brackets.", f"$({i})^2 {s} {k}({i})$",
              [(f"$({i})^2 {s} {k}{v}$", "part-substituted", ("Хоёр дахь $x$-ийн оронд бүтэн оролтыг тавиагүй байна.", "The whole input was not used for the second $x$.")), (f"${v}^2 {sg(d)} {s} {k}({i})$", "part-substituted", ("Квадрат зэрэг бүтэн оролтод хамаарна.", "The whole input has to be squared.")), (f"${v}^2 {s} {k}{v} {sg(d)}$", "outside", (f"Энэ нь $f({v}) {sg(d)}$.", f"That is $f({v}) {sg(d)}$."))],
              (f"$x$ бүрийн оронд $({i})$ тавина: $({i})^2 {s} {k}({i})$.", f"Put $({i})$ in place of every $x$: $({i})^2 {s} {k}({i})$."), ("$x$ хэдэн удаа орсныг тоолоорой.", "Count how many times $x$ appears."), [f"Eq(expand((x**2+({b})*x).subs(x, y+({d}))), expand((y+({d}))**2+({b})*(y+({d}))))"])
 
@@ -384,7 +384,7 @@ def _(m, b, p, q, v):
     i = lin(p, q, "k")
     return P(f"$f(x) = {rev(m, b)}$. $f({i}) = {v}$ байх $k$-г олоорой.", f"$f(x) = {rev(m, b)}$. Find $k$ if $f({i}) = {v}$.", f"$k = {rat(k)}$",
              [(f"$k = {rat(u)}$", "halfway", (f"Энэ нь ${i}$ илэрхийллийн утга.", f"That is the value of ${i}$.")), (f"$k = {rat(p*u+q)}$", "forward", (f"${i}$ илэрхийлэлд орлуулжээ. ${i} = {rat(u)}$ тэгшитгэлийг бодно.", f"The number was put into ${i}$. Solve ${i} = {rat(u)}$ instead.")), (f"$k = {rat(Q(u+q, p))}$", "sign")],
-             (f"$f(x) = {v}$ үед $x = {rat(u)}$. Иймд ${i} = {rat(u)}$, $k = {rat(k)}$. Энэ аргаар хаалт задлах шаардлагагүй.", f"$f(x) = {v}$ when $x = {rat(u)}$. So ${i} = {rat(u)}$ and $k = {rat(k)}$. This way no brackets have to be expanded."),
+             (f"$f(x) = {v}$ үед $x = {rat(u)}$. Иймд ${i} = {rat(u)}$, $k = {rat(k)}$. Энэ аргаар хаалт нээх шаардлагагүй.", f"$f(x) = {v}$ when $x = {rat(u)}$. So ${i} = {rat(u)}$ and $k = {rat(k)}$. This way no brackets have to be expanded."),
              (f"Эхлээд ямар оролтын гаралт ${v}$ болохыг олоорой.", f"First find the input whose output is ${v}$."), [f"Eq({m}*({p}*({S(k)})+({q}))+({b}), {v})"])
 
 
@@ -594,7 +594,7 @@ def _(m, b, d, nm):
     f = lin(m, b)
     return P(f"$f(x) = {f}$. {nm[0]} $f({i}) = {lin(m, b+d)}$ гэж бичжээ. $f({i})$-ийн зөв илэрхийллийг хялбарчилж бичээрэй.", f"$f(x) = {f}$. {nm[1]} wrote $f({i}) = {lin(m, b+d)}$. Write the right expression for $f({i})$, simplified.", f"${lin(m, m*d+b)}$",
              [(f"${lin(m, b+d)}$", "outside", (f"Энэ нь $f(x) {sg(d)}$. Өөрчлөлт хаалтан дотор хийгдэх ёстой.", f"That is $f(x) {sg(d)}$. The change belongs inside the bracket.")), (f"${lin(m, m*d)}$", "forgot-constant", ("Сул гишүүнийг орхижээ.", "The constant term was left out.")), (f"${lin(m, b-m*d)}$", "sign")],
-             (f"Алдаа: {W(d, 'acc')} гаралтад нэмжээ. Зөв нь $f({i}) = {m}({i}) {sg(b)} = {lin(m, m*d+b)}$.", f"The mistake: ${d}$ was added to the output. Rightly $f({i}) = {m}({i}) {sg(b)} = {lin(m, m*d+b)}$."), (f"$x$-ийн оронд $({i})$ бичээд хаалтыг задлаарай.", f"Write $({i})$ in place of $x$ and expand."), [f"Eq(expand({m}*(x+({d}))+({b})), {m}*x+({m*d+b}))"])
+             (f"Алдаа: {W(d, 'acc')} гаралтад нэмжээ. Зөв нь $f({i}) = {m}({i}) {sg(b)} = {lin(m, m*d+b)}$.", f"The mistake: ${d}$ was added to the output. Rightly $f({i}) = {m}({i}) {sg(b)} = {lin(m, m*d+b)}$."), (f"$x$-ийн оронд $({i})$ бичээд хаалтыг нээгээрэй.", f"Write $({i})$ in place of $x$ and expand."), [f"Eq(expand({m}*(x+({d}))+({b})), {m}*x+({m*d+b}))"])
 
 
 @G.kind("find-the-mistake", 1, [(-4, 21, 5, TEMUULEN), (3, 12, 3, NOMIN), (10, 74, 8, BOLD)])
