@@ -14,6 +14,12 @@ touching any of those; it is not summarised here.
 
 ---
 
+## 2026-12-24 01:30 UTC — mode: ship
+**Did:** deployed on Khas's word: the Grade 11 complex number wording fix. Checked live, no runtime errors.
+**Landed where:** production, commit b955ef3, deployment dpl_31grNfHW57q4T7fSyDc2Y8nZaLyU. Rollback target: e8dad4a.
+**Blocked on:** nothing
+**Others should know:** closes the "Blocked on" of the entry below. Grade 12 (content mode) started after this, on Khas's word, on the branch; it gets its own entry.
+
 ## 2026-12-24 01:20 UTC — mode: ship
 **Did:** deployed on Khas's word ("yes" to deploying both): the Grade 11 problem bank (1,275 problems), the faster bank pages and the answer checker fix. Live checks: Grade 11 list, a unit and mixed page answer 200 with the new content; `/api/bank/mixed` signed out gives 401; no runtime errors in the first minutes. The signed-in walk was done locally, not on production.
 **Landed where:** production, commit de65194, deployment dpl_F8EiqVsmSzGAAP36uBhp7TRZSAuk. Rollback target: 490d25c.
