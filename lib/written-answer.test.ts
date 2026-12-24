@@ -77,6 +77,7 @@ describe("a right answer, however it is typed", () => {
     ["2sin(theta)", "$2\\sin\\theta$"],
     ["tan α", "$\\tan \\alpha$"],
     ["∛10", "$\\sqrt[3]{10}$"],
+    ["Always true", "always"],
     ["2cos π/9", "$2\\cos\\frac{\\pi}{9}$"],
     ["4cis(π/3)", "$4e^{\\frac{i\\pi}{3}}$"],
     ["4 cis π/3", "$4\\,\\mathrm{cis}\\frac{\\pi}{3}$"],
