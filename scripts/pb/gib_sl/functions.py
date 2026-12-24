@@ -532,7 +532,7 @@ def _(h, k, r, s):
 
 
 # ---------------------------------------------------------------- F
-Fp = Part("F", 2, "Quadratic functions in three forms", "Choose the form that shows what you know.",
+Fp = Part("F", 2, "Quadratic functions in three forms", "Start from the form that shows what you know.",
           "Move between the three forms of a quadratic function and build one from given features.",
           "$a(x - p)(x - q)$ shows the zeros, $a(x - h)^2 + k$ shows the vertex, $ax^2 + bx + c$ shows the $y$-intercept. The number $a$ is the same in all three.")
 
@@ -821,7 +821,7 @@ def _(what, r, d, q, t):
 
 
 # ---------------------------------------------------------------- J
-J = Part("J", 2, "Solving equations", "Look at the structure before you choose a method.",
+J = Part("J", 2, "Solving equations", "Look at the structure before you start.",
          "Solve equations with a substitution, with exact logarithms, or with graphs on a calculator.",
          "If one expression appears both alone and squared, call it $u$. Solve for $u$, reject impossible values, and return to $x$.")
 

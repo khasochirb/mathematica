@@ -876,7 +876,7 @@ def _(a, b, v, bad, w, z, c):
 
 
 # ---------------------------------------------------------------- I
-II = Part("I", 2, "Identities", "Choose the form of $\\cos 2\\theta$ that uses only what you know.",
+II = Part("I", 2, "Identities", "Use the form of $\\cos 2\\theta$ that needs only what you know.",
           "Move from one ratio to another and to double angles, exactly and with the right sign.",
           "$\\sin^2\\theta + \\cos^2\\theta = 1$, $\\sin 2\\theta = 2\\sin\\theta\\cos\\theta$, $\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = 2\\cos^2\\theta - 1 = 1 - 2\\sin^2\\theta$.")
 

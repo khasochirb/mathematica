@@ -276,7 +276,7 @@ def _(who, f, d, bad, v, s):
              rf"At $x = 0$ the denominator is not $0$, so the form is not indeterminate and l'Hôpital's rule does not apply. Put in $x = 0$: the limit is ${rat(v)}$.", "What are the values of the numerator and the denominator at $x = 0$?", [lz(s, 0, S(v))])
 
 
-@C.kind("figure", 2, [(2, 2, -1, 1, 1), (-1, Q(1, 2), 2, 1, -1), (1, -3, Q(3, 2), 1, 1)])
+@C.kind("figure", 2, [(2, 2, -1, 1, 1), (-1, Q(1, 2), 2, 1, -1), (1, 3, Q(1, 2), -1, 1)])
 def _(a, m1, m2, c1, c2):
     m1, m2 = Q(m1), Q(m2)
     v = m1 / m2
