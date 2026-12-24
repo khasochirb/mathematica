@@ -102,6 +102,9 @@ export function plainMath(raw: string): string {
     .replace(/\\leq?\b|≤|<=|=</g, "≤").replace(/\\geq?\b|≥|>=|=>/g, "≥")
     .replace(/\\neq?\b|≠|!=/g, "≠").replace(/\\lt\b/g, "<").replace(/\\gt\b/g, ">")
     .replace(/\\pi\b|π/g, " pi ").replace(/\\infty\b|∞/g, " inf ")
+    // f’(x), f′(x), f″(x) and \frac{dy}{dx} or dy/dx for y'
+    .replace(/[’′´]/g, "'").replace(/[″”]/g, "''").replace(/\^\s*\{?\\prime\}?/g, "'")
+    .replace(/^\s*(?:\(\(dy\)\/\(dx\)\)|dy\s*\/\s*dx)\s*(?==)/, "y' ")
     .replace(/−/g, "-").replace(/(?<!\d)\s*–(?=\S)/g, " -")
     .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, (m) => `^(${m.split("").map((c) => SUPER[c]).join("")})`)
     .replace(/√\s*(\d+(?:\.\d+)?|[a-zA-Z])/g, " root(2¦$1) ").replace(/√\s*\(/g, " root(2¦")
@@ -478,8 +481,8 @@ function sameOne(got: string, want: string): Same {
   const eq = (s: string) => {
     const xs = s.split("=").map((x) => x.trim());
     if (xs.length !== 2) return null;
-    // y = 2x + 1, x = 3, f(x) = …, f^{-1}(x) = …: the right side is the answer.
-    const named = /^[a-zA-Z](?:_?\w)?(?:\s*\^\s*\(\s*-\s*1\s*\))?(?:\s*\(\s*[a-zA-Z]\s*\))?'?$/.test(xs[0]);
+    // y = 2x + 1, x = 3, f(x) = …, f'(x) = …, f^{-1}(x) = …: the right side is the answer.
+    const named = /^[a-zA-Z](?:_?\w)?'{0,3}(?:\s*\^\s*\(\s*-\s*1\s*\))?(?:\s*\(\s*[a-zA-Z]\s*\))?'?$/.test(xs[0]);
     return { l: xs[0], r: xs[1], named };
   };
   const w = eq(want);

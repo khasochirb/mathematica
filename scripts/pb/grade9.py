@@ -775,9 +775,7 @@ def build():
         "slug": "9",
         "title": "Grade 9",
         "titleMn": "9-р анги",
-        "blurb": "The Mid school band's exit level, drilled by topic — equations and "
-                 "inequalities through functions, models, and data. Level 3 sits at "
-                 "high-school-entrance difficulty.",
+        "blurb": "Unit-by-unit practice for the whole Grade 9 year — equations and formulas, inequalities and absolute value, functions, linear models, systems of inequalities, piecewise graphs, and data distributions.",
         "units": UNITS,
         "forms": forms,
     }

@@ -174,6 +174,16 @@ describe("tangent as Mongolian schools write it", () => {
   });
 });
 
+describe("a derivative with its name in front", () => {
+  const k = (typed: string, right: string) => checkWritten(typed, { options: [right, "$7$"], correctIndex: 0 }).kind;
+  it("needs only the right side, and takes any prime sign", () => {
+    for (const t of ["f'(x) = 4x - 1", "f’(x)=4x-1", "f′(x) = -1 + 4x", "4x - 1"]) expect(k(t, "$f'(x) = 4x - 1$"), t).toBe("correct");
+    expect(k("f'(x) = 4x + 1", "$f'(x) = 4x - 1$")).toBe("incorrect");
+    expect(k("f''(x) = 6x", "$f''(x) = 6x$")).toBe("correct");
+    expect(k("dy/dx = 2x", "$y' = 2x$")).toBe("correct");
+  });
+});
+
 describe("every practice problem", () => {
   const topics = [...getBankTopics(), getSatBankTopic(), getIbBankTopic("sl"), getIbBankTopic("hl")];
   const all = topics.flatMap((t) => {

@@ -848,9 +848,7 @@ def build():
         "slug": "12",
         "title": "Grade 12",
         "titleMn": "12-р анги",
-        "blurb": "The High school band's exit level, drilled by topic — trig identities "
-                 "and limits through calculus, vectors and conics. Level 3 sits at ЭШ "
-                 "difficulty.",
+        "blurb": "Unit-by-unit practice for the whole Grade 12 year — trigonometric identities, limits and continuity, derivatives and their uses, integrals, vectors, and conic sections.",
         "units": UNITS,
         "forms": forms,
     }
