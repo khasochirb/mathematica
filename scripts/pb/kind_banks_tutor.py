@@ -8,7 +8,7 @@ its rows in data/bank-manifest.json and its table in i18n/bank-tables/<course>/.
     python3 scripts/pb/kind_banks_tutor.py 7 probability --check   # check only, write nothing
 
 Then `python3 scripts/i18n/mn_bank.py assemble <course>` for the Mongolian mirror
-(not for sat, which is English only).
+(not for sat, ib-sl and ib-hl, which are English only).
 """
 import importlib
 import os
@@ -29,6 +29,8 @@ MODULES = {
     "sat": ["linear_one", "linear_two", "linear_functions", "systems_linear", "inequalities", "expressions", "nonlinear_equations",
             "systems_nonlinear", "nonlinear_functions", "ratios", "percentages", "one_var_data", "two_var_data", "probability",
             "inference", "claims", "area_volume", "lines_triangles", "right_triangles", "circles"],
+    "ib-sl": ["algebra", "functions", "geometry", "statistics", "calculus"],
+    "ib-hl": ["algebra", "functions", "geometry", "statistics", "calculus"],
 }
 
 if __name__ == "__main__":
@@ -39,4 +41,4 @@ if __name__ == "__main__":
     for course in args[:1] or MODULES:
         for m in args[1:] or MODULES[course]:
             WHY.clear()  # each module names its own feedback; none may lean on the one built before it
-            build_unit(course, importlib.import_module(f"g{course}.{m}"), dry=dry)
+            build_unit(course, importlib.import_module(f"g{course}.{m}".replace("-", "_")), dry=dry)
