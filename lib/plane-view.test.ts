@@ -21,4 +21,14 @@ describe("PlaneView", () => {
     expect(svg.match(/<rect/g)).toHaveLength(2);
     expect(svg).toContain(">A</text>");
   });
+
+  it("names the axes x and y unless told otherwise, and never cuts off the y numbers", () => {
+    expect(draw({ x: [-4, 4], y: [-4, 4] })).toMatch(/>x<\/text>.*>y<\/text>/);
+    const motion = draw({ x: [0, 8], y: [-4, 4], xLabel: "t", yLabel: "v" });
+    expect(motion).toMatch(/>t<\/text>.*>v<\/text>/);
+    expect(motion).not.toMatch(/>[xy]<\/text>/);
+    const at = Number(/<text[^>]*?x="([\d.]+)"[^>]*>−4<\/text>/.exec(motion)![1]);
+    expect(at).toBeGreaterThanOrEqual(15);
+    expect(draw({ x: [0, 7], y: [0, 7], xLabel: "Улаан шоо", yLabel: "Цэнхэр шоо" })).toContain("Улаан шоо</text>");
+  });
 });

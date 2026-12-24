@@ -66,7 +66,12 @@ function Grid({ spec }: { spec: PlaneSpec }) {
   // Named lines carry their name just outside the grid, so the frame widens to fit it.
   const named = Math.max(0, ...(spec.lines ?? []).map((l) => (l.label ?? "").length));
   const r = named ? Math.max(16, 8 + named * 8) : 16;
-  const pad = data ? { ...PAD, r, b: spec.xLabel ? 38 : PAD.b, t: spec.yLabel ? 24 : PAD.t } : { l: 12, r, t: 16, b: named ? 16 : 12 };
+  // An axis name of a letter or two stands at the arrow; a longer one gets its own line.
+  const long = (l?: string) => (l ?? "").length > 3;
+  // The y numbers stand left of the y axis; when the grid starts there they need the room.
+  const digits = Math.max(...ticks(y0, y1, spec.yStep ?? 1).map((y) => String(y).length));
+  const side = spec.bare ? 0 : digits * 6.5 + 6 + (x0 / (x1 - x0)) * W;
+  const pad = data ? { ...PAD, r, b: spec.xLabel ? 38 : PAD.b, t: spec.yLabel ? 24 : PAD.t } : { l: Math.max(12, side), r, t: long(spec.yLabel) ? 28 : 16, b: long(spec.xLabel) ? 28 : named ? 16 : 12 };
   const px = (x: number) => pad.l + ((x - x0) / (x1 - x0)) * W;
   const py = (y: number) => pad.t + H - ((y - y0) / (y1 - y0)) * H;
   const ax = data ? x0 : 0; // where the y axis stands
@@ -172,8 +177,12 @@ function Grid({ spec }: { spec: PlaneSpec }) {
             </>
           ) : (
             <>
-              <text {...num} fontSize={14} fontStyle="italic" x={px(x1) + 8} y={py(0) - 6} fill="var(--fg)">x</text>
-              <text {...num} fontSize={14} fontStyle="italic" x={px(0) + 6} y={py(y1) - 5} fill="var(--fg)">y</text>
+              {long(spec.xLabel)
+                ? <text {...num} fontSize={12} x={px(x1)} y={py(y0) + 24} textAnchor="end" fill="var(--fg)">{spec.xLabel}</text>
+                : <text {...num} fontSize={14} fontStyle="italic" x={px(x1) + 8} y={py(0) - 6} fill="var(--fg)">{spec.xLabel ?? "x"}</text>}
+              {long(spec.yLabel)
+                ? <text {...num} fontSize={12} x={px(x0)} y={12} fill="var(--fg)">{spec.yLabel}</text>
+                : <text {...num} fontSize={14} fontStyle="italic" x={px(0) + 6} y={py(y1) - 5} fill="var(--fg)">{spec.yLabel ?? "y"}</text>}
             </>
           )}
         </>
