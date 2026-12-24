@@ -14,6 +14,12 @@ touching any of those; it is not summarised here.
 
 ---
 
+## 2026-12-24 02:20 UTC — mode: content
+**Did:** Grade 12 problem bank rebuilt by kind: 7 units, 436 kinds, 1,308 problems, both languages. Every problem re-solved by an independent reader without the key; one wrong key (vectors) and one problem with many valid answers (limits) found and fixed, plus wording. The answer checker now reads signed infinity, tg/ctg, and answers that start with f'(x) = or y' =. Graphs can name their axes. Tables wider than their column are set smaller on the bank pages; on live Grade 6, 7 and 9 pages they run into the next problem today. Gates: vitest, tsc, build, verify:bank (37,007 variants); overflow measured on the Grade 6 to 12 unit pages.
+**Landed where:** branch claude/grade-6-math-verify-xe1tak, a1d6290. NOT deployed.
+**Blocked on:** Khas's word to deploy.
+**Others should know:** no migrations, no new routes. The table fix is lib/fit-tables.ts and ships with Grade 12.
+
 ## 2026-12-24 01:30 UTC — mode: ship
 **Did:** deployed on Khas's word: the Grade 11 complex number wording fix. Checked live, no runtime errors.
 **Landed where:** production, commit b955ef3, deployment dpl_31grNfHW57q4T7fSyDc2Y8nZaLyU. Rollback target: e8dad4a.
