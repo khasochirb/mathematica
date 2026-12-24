@@ -6,37 +6,52 @@
     "blurb": "Unit-by-unit practice for the Algebra 1 course — expressions to quadratics, every unit with its own problem collection.",
     "courseLadder": true,
     "unitCount": 8,
-    "problemCount": 1053,
+    "problemCount": 1277,
     "forms": [
       {
-        "id": "combine-like-terms",
+        "id": "alg1-ex-A",
         "unit": "expressions-and-operations",
         "level": 1
       },
       {
-        "id": "evaluate-expression",
+        "id": "alg1-ex-B",
         "unit": "expressions-and-operations",
         "level": 1
       },
       {
-        "id": "exponent-laws",
-        "unit": "expressions-and-operations",
-        "level": 1
-      },
-      {
-        "id": "order-of-operations",
-        "unit": "expressions-and-operations",
-        "level": 1
-      },
-      {
-        "id": "words-to-algebra",
-        "unit": "expressions-and-operations",
-        "level": 1
-      },
-      {
-        "id": "distribute-simplify",
+        "id": "alg1-ex-C",
         "unit": "expressions-and-operations",
         "level": 2
+      },
+      {
+        "id": "alg1-ex-D",
+        "unit": "expressions-and-operations",
+        "level": 1
+      },
+      {
+        "id": "alg1-ex-E",
+        "unit": "expressions-and-operations",
+        "level": 2
+      },
+      {
+        "id": "alg1-ex-F",
+        "unit": "expressions-and-operations",
+        "level": 2
+      },
+      {
+        "id": "alg1-ex-G",
+        "unit": "expressions-and-operations",
+        "level": 2
+      },
+      {
+        "id": "alg1-ex-H",
+        "unit": "expressions-and-operations",
+        "level": 3
+      },
+      {
+        "id": "alg1-ex-Challenge",
+        "unit": "expressions-and-operations",
+        "level": 3
       },
       {
         "id": "equation-both-sides",
@@ -69,182 +84,272 @@
         "level": 3
       },
       {
-        "id": "one-step-inequality",
+        "id": "alg1-in-A",
         "unit": "inequalities",
         "level": 1
       },
       {
-        "id": "absolute-equation",
+        "id": "alg1-in-B",
+        "unit": "inequalities",
+        "level": 1
+      },
+      {
+        "id": "alg1-in-C",
         "unit": "inequalities",
         "level": 2
       },
       {
-        "id": "compound-inequality",
+        "id": "alg1-in-D",
         "unit": "inequalities",
         "level": 2
       },
       {
-        "id": "inequality-flip",
+        "id": "alg1-in-E",
         "unit": "inequalities",
         "level": 2
       },
       {
-        "id": "inequality-word",
+        "id": "alg1-in-F",
         "unit": "inequalities",
         "level": 2
       },
       {
-        "id": "absolute-inequality",
+        "id": "alg1-in-G",
+        "unit": "inequalities",
+        "level": 2
+      },
+      {
+        "id": "alg1-in-H",
         "unit": "inequalities",
         "level": 3
       },
       {
-        "id": "evaluate-function",
+        "id": "alg1-in-Challenge",
+        "unit": "inequalities",
+        "level": 3
+      },
+      {
+        "id": "alg1-fn-A",
         "unit": "functions",
         "level": 1
       },
       {
-        "id": "function-table",
+        "id": "alg1-fn-B",
         "unit": "functions",
         "level": 1
       },
       {
-        "id": "function-domain",
+        "id": "alg1-fn-C",
+        "unit": "functions",
+        "level": 1
+      },
+      {
+        "id": "alg1-fn-D",
         "unit": "functions",
         "level": 2
       },
       {
-        "id": "function-sum",
+        "id": "alg1-fn-E",
         "unit": "functions",
         "level": 2
       },
       {
-        "id": "range-from-domain",
+        "id": "alg1-fn-F",
         "unit": "functions",
         "level": 2
       },
       {
-        "id": "solve-function-equation",
+        "id": "alg1-fn-G",
         "unit": "functions",
         "level": 2
       },
       {
-        "id": "slope-intercept-read",
+        "id": "alg1-fn-H",
+        "unit": "functions",
+        "level": 3
+      },
+      {
+        "id": "alg1-fn-Challenge",
+        "unit": "functions",
+        "level": 3
+      },
+      {
+        "id": "alg1-lf-A",
         "unit": "linear-functions",
         "level": 1
       },
       {
-        "id": "slope-two-points",
+        "id": "alg1-lf-B",
         "unit": "linear-functions",
         "level": 1
       },
       {
-        "id": "line-through-point",
+        "id": "alg1-lf-C",
+        "unit": "linear-functions",
+        "level": 1
+      },
+      {
+        "id": "alg1-lf-D",
         "unit": "linear-functions",
         "level": 2
       },
       {
-        "id": "parallel-perpendicular-slope",
+        "id": "alg1-lf-E",
         "unit": "linear-functions",
         "level": 2
       },
       {
-        "id": "x-intercept",
+        "id": "alg1-lf-F",
         "unit": "linear-functions",
         "level": 2
       },
       {
-        "id": "standard-to-slope",
+        "id": "alg1-lf-G",
+        "unit": "linear-functions",
+        "level": 2
+      },
+      {
+        "id": "alg1-lf-H",
         "unit": "linear-functions",
         "level": 3
       },
       {
-        "id": "elimination-solve",
+        "id": "alg1-lf-Challenge",
+        "unit": "linear-functions",
+        "level": 3
+      },
+      {
+        "id": "alg1-se-A",
         "unit": "systems-of-equations",
         "level": 1
       },
       {
-        "id": "substitution-solve",
+        "id": "alg1-se-B",
         "unit": "systems-of-equations",
         "level": 1
       },
       {
-        "id": "system-2x2",
+        "id": "alg1-se-C",
         "unit": "systems-of-equations",
         "level": 2
       },
       {
-        "id": "system-word",
+        "id": "alg1-se-D",
         "unit": "systems-of-equations",
         "level": 2
       },
       {
-        "id": "solution-count",
+        "id": "alg1-se-E",
+        "unit": "systems-of-equations",
+        "level": 2
+      },
+      {
+        "id": "alg1-se-F",
+        "unit": "systems-of-equations",
+        "level": 2
+      },
+      {
+        "id": "alg1-se-G",
+        "unit": "systems-of-equations",
+        "level": 2
+      },
+      {
+        "id": "alg1-se-H",
         "unit": "systems-of-equations",
         "level": 3
       },
       {
-        "id": "system-parameter",
+        "id": "alg1-se-Challenge",
         "unit": "systems-of-equations",
         "level": 3
       },
       {
-        "id": "distribute-monomial",
+        "id": "alg1-pf-A",
         "unit": "polynomials-and-factoring",
         "level": 1
       },
       {
-        "id": "expand-product",
+        "id": "alg1-pf-B",
         "unit": "polynomials-and-factoring",
         "level": 1
       },
       {
-        "id": "gcf-factor",
+        "id": "alg1-pf-C",
         "unit": "polynomials-and-factoring",
+        "level": 2
+      },
+      {
+        "id": "alg1-pf-D",
+        "unit": "polynomials-and-factoring",
+        "level": 2
+      },
+      {
+        "id": "alg1-pf-E",
+        "unit": "polynomials-and-factoring",
+        "level": 2
+      },
+      {
+        "id": "alg1-pf-F",
+        "unit": "polynomials-and-factoring",
+        "level": 3
+      },
+      {
+        "id": "alg1-pf-G",
+        "unit": "polynomials-and-factoring",
+        "level": 3
+      },
+      {
+        "id": "alg1-pf-H",
+        "unit": "polynomials-and-factoring",
+        "level": 3
+      },
+      {
+        "id": "alg1-pf-Challenge",
+        "unit": "polynomials-and-factoring",
+        "level": 3
+      },
+      {
+        "id": "alg1-qe-A",
+        "unit": "quadratic-equations",
         "level": 1
       },
       {
-        "id": "difference-of-squares",
-        "unit": "polynomials-and-factoring",
-        "level": 2
-      },
-      {
-        "id": "factor-quadratic",
-        "unit": "polynomials-and-factoring",
-        "level": 2
-      },
-      {
-        "id": "factor-trinomial",
-        "unit": "polynomials-and-factoring",
-        "level": 2
-      },
-      {
-        "id": "factored-roots",
+        "id": "alg1-qe-B",
         "unit": "quadratic-equations",
         "level": 1
       },
       {
-        "id": "vertex-read",
+        "id": "alg1-qe-C",
         "unit": "quadratic-equations",
         "level": 1
       },
       {
-        "id": "complete-square-min",
+        "id": "alg1-qe-D",
         "unit": "quadratic-equations",
         "level": 2
       },
       {
-        "id": "discriminant",
+        "id": "alg1-qe-E",
         "unit": "quadratic-equations",
         "level": 2
       },
       {
-        "id": "quadratic-inequality",
+        "id": "alg1-qe-F",
         "unit": "quadratic-equations",
         "level": 2
       },
       {
-        "id": "tangency-parameter",
+        "id": "alg1-qe-G",
+        "unit": "quadratic-equations",
+        "level": 2
+      },
+      {
+        "id": "alg1-qe-H",
+        "unit": "quadratic-equations",
+        "level": 3
+      },
+      {
+        "id": "alg1-qe-Challenge",
         "unit": "quadratic-equations",
         "level": 3
       }

@@ -592,6 +592,8 @@ function sameWords(got: string, want: string): Same {
   // "all numbers", "бүх бодит тоо" for "any number", "дурын тоо".
   const all = /^(?:any|all|every|дурын|бүх|аливаа)(?: (?:real|бодит))? (?:numbers?|тоо)$/;
   if (all.test(w) && all.test(g)) return "shape";
+  const endless = /^(?:infinitely many|infinite|төгсгөлгүй олон|хязгааргүй олон)(?: (?:solutions?|шийд(?:тэй)?))?$/;
+  if (endless.test(w) && endless.test(g)) return "shape";
   // "always true" for "always".
   const ever = /^(always|sometimes|never)(?: true)?$/;
   if (ever.test(w) && ever.test(g)) return ever.exec(w)![1] === ever.exec(g)![1] ? "shape" : "no";

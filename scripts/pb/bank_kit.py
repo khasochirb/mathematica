@@ -378,6 +378,7 @@ def _realise(vid, i, kind, type, difficulty, p, skill, english=False):
         ok = sp.sympify(s)
         assert ok is True or ok == sp.true, (vid, s, ok)
     assert concept or p["check"], (vid, "no check")
+    assert not concept or type in ("recall", "explain", "open", "find-the-mistake"), (vid, "check=None is for worded kinds: recall, explain, open or find-the-mistake", type)
     out = []
     for k in (0, 1):
         r = {"id": vid, "statement": p["st"][k], "options": [o[0][k] for o in opts], "correctIndex": pos,
