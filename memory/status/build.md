@@ -14,6 +14,12 @@ touching any of those; it is not summarised here.
 
 ---
 
+## 2026-12-24 02:35 UTC — mode: ship
+**Did:** deployed on Khas's word: the Grade 12 problem bank (1,308 problems), tables that fit their column on every bank page, the wider answer checker, axis names on graphs. Live checks: the Grade 12 list and the vectors page answer 200 with the new content, `/api/bank/mixed` signed out gives 401, no runtime errors. The signed-in walk was done locally, not on production.
+**Landed where:** production, commit 7998049, deployment dpl_BSKQgKaFTmQGob5K6hdnghLTXPVT. Rollback target: 55b5cb3.
+**Blocked on:** nothing
+**Others should know:** no migrations. Closes the "Blocked on" of the entry below. Grades 6 to 12 are now all rebuilt by kind.
+
 ## 2026-12-24 02:20 UTC — mode: content
 **Did:** Grade 12 problem bank rebuilt by kind: 7 units, 436 kinds, 1,308 problems, both languages. Every problem re-solved by an independent reader without the key; one wrong key (vectors) and one problem with many valid answers (limits) found and fixed, plus wording. The answer checker now reads signed infinity, tg/ctg, and answers that start with f'(x) = or y' =. Graphs can name their axes. Tables wider than their column are set smaller on the bank pages; on live Grade 6, 7 and 9 pages they run into the next problem today. Gates: vitest, tsc, build, verify:bank (37,007 variants); overflow measured on the Grade 6 to 12 unit pages.
 **Landed where:** branch claude/grade-6-math-verify-xe1tak, a1d6290. NOT deployed.
