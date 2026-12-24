@@ -112,6 +112,8 @@ export function plainMath(raw: string): string {
     .replace(/\\(sin|cos|tan|cot|sec|csc|ln|log|arcsin|arccos|arctan)/g, " $1 ")
     .replace(/[{]/g, "(").replace(/[}]/g, ")")
     .replace(/⟦/g, "{").replace(/⟧/g, "}")
+    // Angles: one letter each, so sin θ reads like sin x.
+    .replace(/\\(?:var)?theta(?![a-zA-Z])|(?<![a-zA-Z\\])theta(?![a-zA-Z])|[θϑ]/g, " q ").replace(/\\alpha(?![a-zA-Z])|(?<![a-zA-Z\\])alpha(?![a-zA-Z])|α/g, " w ")
     // Mongolian schools write tg and ctg.
     .replace(/(?<![a-zA-Z])(arc)?(c|co)?tg(?![a-zA-Z]{2})/gi, (_m, arc, co) => ` ${arc ? "arc" : ""}${co ? "cot" : "tan"} `)
     // sin xcos x, sinxcosx: a letter run into the next function.

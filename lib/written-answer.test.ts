@@ -68,6 +68,14 @@ describe("a right answer, however it is typed", () => {
     ["(b)/(2a)", "$\\dfrac{b}{2a}$"],
     [" > ", "$>$"],
     ["=", "$=$"],
+    ["8, 0", "$0$, $8$"],
+    ["8, 0", "$0,\\ 8$"],
+    ["0,8", "$0$, $8$"],
+    ["0,8", "$0.8$"],
+    ["50 sinθ cosθ", "$50\\sin \\theta \\cos \\theta$"],
+    ["50 cos(θ) sin(θ)", "$50\\sin \\theta \\cos \\theta$"],
+    ["2sin(theta)", "$2\\sin\\theta$"],
+    ["tan α", "$\\tan \\alpha$"],
   ])("%s for %s", (typed, right) => expect(k(typed, right)).toBe("correct"));
 });
 
@@ -81,6 +89,8 @@ describe("a wrong answer", () => {
     ["-2", "$x = -2$ or $x = -1$"],
     ["(1,-3)", "$(-3,\\ 1)$"],
     ["7π", "$6\\pi$"],
+    ["0.8", "$0$, $8$"],
+    ["2 cos θ", "$2\\sin \\theta$"],
     ["<", "$>$"],
     ["1", "Step 2"],
     ["no", "Yes — every $y \\div x$ is the same"],

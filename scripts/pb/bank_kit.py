@@ -420,6 +420,9 @@ def type_name(e):
 _US = [(r"litre", "liter"), (r"(centi|milli|kilo|\b)metre", r"\1meter"), (r"centre", "center"), (r"theatre", "theater"), (r"fibre", "fiber"),
        (r"(col|neighb|fav|behavi|harb|lab|hon|rum|flav)our(?!glass)", r"\1or"), (r"(mode|labe|trave|cance|fue|leve|tota|signa)ll(ed|ing|er)", r"\1l\2"),
        (r"(recogn|organ|real|memor|summar|general|minim|maxim|factor|simpl|util|random|standard|special|emphas)is(e[sdr]?|ing|ation)\b", r"\1iz\2"),
+       # round brackets are parentheses there
+       (r"product of two brackets", "product of two factors"), (r"(expression in|inside|outside|in|on|into|opens?|before|after) the bracket\b", r"\1 the parentheses"),
+       (r"the whole bracket\b", "the whole expression in parentheses"), (r"the bracket\b", "the expression in parentheses"), (r"\bbrackets\b", "parentheses"),
        (r"\bmaths\b", "math"), (r"\bgrey", "gray"), (r"\bprogramme(s?)\b", r"program\1"), (r"\bpractis(e[sd]?|ing)\b", r"practic\1"),
        (r"\baluminium", "aluminum"), (r"\btonne", "metric ton"), (r"\bcatalogue", "catalog"), (r"\bcheque", "check"), (r"analys(e[sd]?|ing)\b", r"analyz\1")]
 

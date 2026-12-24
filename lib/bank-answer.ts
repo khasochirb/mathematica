@@ -118,6 +118,8 @@ function toNumber(normalized: string): number | null {
  * is asked — keep it strict.
  */
 export function parseNumericAnswer(raw: string): number | null {
+  // "$0$, $8$" is two answers, not the decimal 0,8.
+  if (/\d\$?,(?:\s|\\[ ;:]|~)*(?:\s|\\[ ;:]|~|\$)\$?[-\u2212]?\d/.test(raw)) return null;
   return toNumber(stripMathWrapping(raw));
 }
 
