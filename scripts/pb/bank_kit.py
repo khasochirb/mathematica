@@ -413,6 +413,26 @@ def type_name(e):
     return e.__class__.__name__
 
 
+# English-only banks are read in the spelling of the exam they prepare for: the SAT is set in the United States.
+_US = [(r"litre", "liter"), (r"(centi|milli|kilo|\b)metre", r"\1meter"), (r"centre", "center"), (r"theatre", "theater"), (r"fibre", "fiber"),
+       (r"(col|neighb|fav|behavi|harb|lab|hon|rum|flav)our(?!glass)", r"\1or"), (r"(mode|labe|trave|cance|fue|leve|tota|signa)ll(ed|ing|er)", r"\1l\2"),
+       (r"(recogn|organ|real|memor|summar|general|minim|maxim|factor|simpl|util|random|standard|special|emphas)is(e[sdr]?|ing|ation)\b", r"\1iz\2"),
+       (r"\bmaths\b", "math"), (r"\bgrey", "gray"), (r"\bprogramme(s?)\b", r"program\1"), (r"\bpractis(e[sd]?|ing)\b", r"practic\1"),
+       (r"\baluminium", "aluminum"), (r"\btonne", "metric ton"), (r"\bcatalogue", "catalog"), (r"\bcheque", "check"), (r"analys(e[sd]?|ing)\b", r"analyz\1")]
+
+
+def us_spelling(x):
+    """American spelling in every string of x, except ids."""
+    if isinstance(x, dict):
+        return {k: v if k in ("id", "unit", "type", "kind", "part") else us_spelling(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [us_spelling(v) for v in x]
+    if isinstance(x, str):
+        for a, b in _US:
+            x = re.sub(a, lambda m, b=b: m.expand(b)[0].upper() + m.expand(b)[1:] if m[0][0].isupper() else m.expand(b), x, flags=re.I)
+    return x
+
+
 def build_unit(course, mod, dry=False):
     """dry: run every check, write nothing. Otherwise replace a unit's forms in data/problembank/<course>.json and write its Mongolian table."""
     unit, prefix, english = mod.UNIT, mod.PREFIX, getattr(mod, "ENGLISH", False)
@@ -458,6 +478,8 @@ def build_unit(course, mod, dry=False):
                     v["printOpen"] = True
     if faults:
         raise SystemExit("\n".join(faults))
+    if course == "sat":
+        forms, BLURB, MASTERY = us_spelling(forms), us_spelling(BLURB), us_spelling(MASTERY)
     if dry:
         print(f"{course}/{unit}: OK, {len(forms)} parts, {sum(len(p.kinds) for p in mod.PARTS)} kinds, {n} problems (nothing written)")
         return forms, table_

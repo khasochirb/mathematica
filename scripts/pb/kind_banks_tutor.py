@@ -7,7 +7,8 @@ its rows in data/bank-manifest.json and its table in i18n/bank-tables/<course>/.
     python3 scripts/pb/kind_banks_tutor.py 7 [module ...]     # one course
     python3 scripts/pb/kind_banks_tutor.py 7 probability --check   # check only, write nothing
 
-Then `python3 scripts/i18n/mn_bank.py assemble <course>` for the Mongolian mirror.
+Then `python3 scripts/i18n/mn_bank.py assemble <course>` for the Mongolian mirror
+(not for sat, which is English only).
 """
 import importlib
 import os
@@ -24,6 +25,10 @@ MODULES = {
     "10": ["polynomials", "quadratic_equations", "parabolas", "rational", "radicals", "exponential", "probability"],
     "11": ["functions", "polynomials", "logarithms", "sequences", "trigonometry", "complex_numbers", "statistics_data"],
     "12": ["trig_identities", "limits", "derivatives", "derivative_uses", "integrals", "vectors", "conics"],
+    # English only; in the order of the hub's twenty topics
+    "sat": ["linear_one", "linear_two", "linear_functions", "systems_linear", "inequalities", "expressions", "nonlinear_equations",
+            "systems_nonlinear", "nonlinear_functions", "ratios", "percentages", "one_var_data", "two_var_data", "probability",
+            "inference", "claims", "area_volume", "lines_triangles", "right_triangles", "circles"],
 }
 
 if __name__ == "__main__":
