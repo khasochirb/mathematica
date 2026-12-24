@@ -51,7 +51,7 @@ WHY.update({
     "formula-sign": "One sign in the compound angle identity is wrong.",
     "not-linear": "The function was applied to each angle separately. A trigonometric function of a sum is not the sum of two values.",
     "sign": "One sign is wrong. Check the calculation again.",
-    "arith": "There is a slip in the calculation. Check it again.",
+    "arith": "There is a mistake in the calculation. Check it again.",
     "swapped": "The two values are in the wrong order.",
     "reversed": "The vector points the opposite way. Subtract the start from the end.",
     "added": "The position vectors were added. A displacement is the end minus the start.",
@@ -322,7 +322,7 @@ def _(g, v, c2, iv, f, k, o, ot, why):
     sq = dict(cot="C/(1-C)", sec="1/C", csc="1/(1-C)")[f].replace("C", c2)
     return N(f"It is given that $\\{g}\\theta = {L(v)}$ and ${iv}$. Find the exact value of $\\{f}\\theta$.", k,
              [(-k, "quadrant"), (sp.radsimp(1 / sp.sympify(k)), "not-flipped"), (o, "other-ratio", ot)], why,
-             "Use $\\sin^2\\theta + \\cos^2\\theta = 1$ or one of the two identities that come from it. Choose the sign last.", [f"Eq(simplify(({sp.sstr(k)})**2 - {sq}), 0)"])
+             "Use $\\sin^2\\theta + \\cos^2\\theta = 1$ or one of the two identities that come from it. Decide the sign last.", [f"Eq(simplify(({sp.sstr(k)})**2 - {sq}), 0)"])
 
 
 @A.kind("direct", 2, [("(\\csc x - \\sin x)\\tan x", "\\cos x", "\\frac{1 - \\sin^2 x}{\\sin x} \\cdot \\frac{\\sin x}{\\cos x} = \\frac{\\cos^2 x}{\\cos x}", "(1/sin(x)-sin(x))*tan(x)", "cos(x)", ["\\sin x", "\\cos^2 x", "\\sec x"]),
@@ -373,10 +373,10 @@ def _(f, a, b, st):
         return None if abs(c) < 1e-9 else a / c
     asy = [Q(90 if f == "sec" else 0, b) + Q(180 * k, b) for k in range(2 * b + 1)]
     return E(f"The graph shows $y = a\\{f}(bx)$ for $0^\\circ \\le x \\le 360^\\circ$, where $a$ and $b$ are integers and $b > 0$. The dashed lines are asymptotes. Write down the pair $(a,\\ b)$.", f"${pt(a, b)}$",
-             [(f"${pt(-a, b)}$", "sign", "Look at the branch nearest to $x = 0^\\circ$. Is it above or below the $x$-axis?"), (f"${pt(a, 360 // b)}$", "stops-early", "The second number is the period, not $b$."), (f"${pt(a, 2 * b)}$", "double", "The graph repeats only after two branches, one up and one down. So $b$ is half of this.")],
-             f"The branches turn at $y = {abs(a)}$ and $y = -{abs(a)}$. " + (f"At $x = 0^\\circ$ the value is $a\\sec 0^\\circ = a$, so $a = {a}$." if f == "sec" else f"Just to the right of $x = 0^\\circ$ the graph is above the axis, so $a = {a}$.") + f" The graph repeats after ${360//b}^\\circ$, so $b = \\frac{{360}}{{{360//b}}} = {b}$.",
+             [(f"${pt(-a, b)}$", "sign", "Look at the branch nearest to $x = 0^\\circ$. Are its values of $y$ positive or negative?"), (f"${pt(a, 360 // b)}$", "stops-early", "The second number is the period, not $b$."), (f"${pt(a, 2 * b)}$", "double", "The graph repeats only after two branches, one up and one down. So $b$ is half of this.")],
+             f"The branches turn at $y = {abs(a)}$ and $y = -{abs(a)}$. " + (f"At $x = 0^\\circ$ the value is $a\\sec 0^\\circ = a$, so $a = {a}$." if f == "sec" else f"Just to the right of $x = 0^\\circ$ the values of $y$ are positive, so $a = {a}$.") + f" The graph repeats after ${360//b}^\\circ$, so $b = \\frac{{360}}{{{360//b}}} = {b}$.",
              "Where are the turning points of the branches? After how many degrees does the picture repeat?", [f"Eq({a}*{f}({b}*({'0' if f == 'sec' else f'pi/{2*b}'})), {a})", f"Abs(N({f}({b}*(pi/7 + 2*pi/{b})) - {f}({b}*pi/7))) < 10**(-12)"],
-             plane(x=(0, 360), y=(-6, 6), xStep=st, paths=curve(h, (0, 360), (-6, 6), 720), verticals=[dict(x=float(v), dashed=True) for v in asy if 0 < v < 360]))
+             plane(x=(0, 360), y=(-5, 5), data=True, xLabel="x, degrees", yLabel="y", xStep=st, paths=curve(h, (0, 360), (-5, 5), 720), verticals=[dict(x=float(v), dashed=True) for v in asy if 0 < v < 360]))
 
 
 @A.kind("explain", 2, [("\\sec x = k", 1, 0), ("3\\csc x = 2k", Q(3, 2), 0), ("2\\sec x + 1 = k", 2, 1)])
@@ -423,12 +423,12 @@ def _(f, a, b):
              [(f"${pt(b, a)}$", "swapped"), (f"${pt(a, Q(1, b))}$", "not-flipped", "The graph ends where $\\frac{x}{b} = 1$, so $b$ is the last value of $x$ itself."), (f"${pt(a, 2 * b)}$", "double", "The domain goes from $-b$ to $b$. Its length is $2b$."), (f"${pt(2 * a, b)}$", "double", "Compare the highest value with the highest value of the inverse function itself.")],
              f"The domain is $-{b} \\le x \\le {b}$, and $\\frac{{x}}{{b}}$ goes from $-1$ to $1$, so $b = {b}$. The highest value of the inverse function is ${180 if f == 'cos' else 90}^\\circ$ and the graph reaches ${top}^\\circ$, so $a = {a}$.",
              "Look at the two ends of the graph.", [f"Eq({a}*a{f}({'-' if f == 'cos' else ''}Rational({b},{b}))*180/pi, {top})"],
-             plane(x=(-b - 1, b + 1), y=(0, 180 * a) if f == "cos" else (-90 * a, 90 * a), yStep=90, paths=[path], points=[(-b, round(h(-b))), (b, round(h(b)))]))
+             plane(x=(-b - 1, b + 1), y=(0, 180 * a) if f == "cos" else (-90 * a, 90 * a), data=True, xLabel="x", yLabel="y, degrees", yStep=90, paths=[path], points=[(-b, round(h(-b))), (b, round(h(b)))]))
 
 
 @B.kind("reverse", 2, [("\\arcsin(2x - 5)", "2x - 5", 2, 3, [(4, 6, "arith", "Divide by $2$ at the end."), (-3, -2, "sign")], "Add $5$, then divide by $2$", "2*x-5"),
                        ("\\arccos\\left(\\frac{x + 1}{3}\\right)", "\\frac{x + 1}{3}", -4, 2, [(-2, 0, "arith", "The denominator $3$ was not used."), (-2, 4, "sign")], "Multiply by $3$, then subtract $1$", "(x+1)/3"),
-                       ("\\arcsin(4 - x)", "4 - x", 3, 5, [(-5, -3, "sign"), (-3, 5, "arith", "Subtract $4$ in all three parts of the double inequality.")], "Subtract $4$, then multiply by $-1$, which turns the signs round", "4-x")])
+                       ("\\arcsin(4 - x)", "4 - x", 3, 5, [(-5, -3, "sign"), (-3, 5, "arith", "Subtract $4$ in all three parts of the double inequality.")], "Subtract $4$, then multiply by $-1$, which reverses the inequality signs", "4-x")])
 def _(e, u, lo, hi, w, how, chk):
     i = lambda a, b, s="\\le": f"${a} {s} x {s} {b}$"
     return E(f"Find the largest possible domain of $f(x) = {e}$. Write your answer as an inequality for $x$.", i(lo, hi),
@@ -437,13 +437,13 @@ def _(e, u, lo, hi, w, how, chk):
              [f"Eq(solveset(Abs({chk}) <= 1, x, S.Reals), Interval({lo}, {hi}))"])
 
 
-@B.kind("multi-step", 3, [("\\sin(\\arctan x)", "", "\\frac{x}{\\sqrt{1 + x^2}}", ["\\frac{1}{\\sqrt{1 + x^2}}", "\\frac{x}{\\sqrt{1 - x^2}}", "\\frac{\\sqrt{1 + x^2}}{x}"], "Let $\\theta = \\arctan x$, so $\\tan\\theta = x$. A right triangle with opposite side $x$ and adjacent side $1$ has hypotenuse $\\sqrt{1 + x^2}$, so $\\sin\\theta = \\frac{x}{\\sqrt{1 + x^2}}$.", "sin(atan(x))", "x/sqrt(1+x**2)", "That is the cosine of the angle."),
-                          ("\\tan(\\arccos x)", ", where $0 < x \\le 1$,", "\\frac{\\sqrt{1 - x^2}}{x}", ["\\sqrt{1 - x^2}", "\\frac{\\sqrt{1 + x^2}}{x}", "\\frac{x}{\\sqrt{1 - x^2}}"], "Let $\\theta = \\arccos x$, so $\\cos\\theta = x$. A right triangle with adjacent side $x$ and hypotenuse $1$ has opposite side $\\sqrt{1 - x^2}$, so $\\tan\\theta = \\frac{\\sqrt{1 - x^2}}{x}$.", "tan(acos(x))", "sqrt(1-x**2)/x", "That is the sine of the angle."),
+@B.kind("multi-step", 3, [("\\sin(\\arctan x)", "", "\\frac{x}{\\sqrt{1 + x^2}}", ["\\frac{1}{\\sqrt{1 + x^2}}", "\\frac{x}{\\sqrt{1 - x^2}}", "\\frac{\\sqrt{1 + x^2}}{x}"], "Let $\\theta = \\arctan x$, so $\\tan\\theta = x$. A right-angled triangle with opposite side $x$ and adjacent side $1$ has hypotenuse $\\sqrt{1 + x^2}$, so $\\sin\\theta = \\frac{x}{\\sqrt{1 + x^2}}$.", "sin(atan(x))", "x/sqrt(1+x**2)", "That is the cosine of the angle."),
+                          ("\\tan(\\arccos x)", ", where $0 < x \\le 1$,", "\\frac{\\sqrt{1 - x^2}}{x}", ["\\sqrt{1 - x^2}", "\\frac{\\sqrt{1 + x^2}}{x}", "\\frac{x}{\\sqrt{1 - x^2}}"], "Let $\\theta = \\arccos x$, so $\\cos\\theta = x$. A right-angled triangle with adjacent side $x$ and hypotenuse $1$ has opposite side $\\sqrt{1 - x^2}$, so $\\tan\\theta = \\frac{\\sqrt{1 - x^2}}{x}$.", "tan(acos(x))", "sqrt(1-x**2)/x", "That is the sine of the angle."),
                           ("\\cos(2\\arcsin x)", "", "1 - 2x^2", ["2x\\sqrt{1 - x^2}", "1 + 2x^2", "2x^2 - 1"], "Let $\\theta = \\arcsin x$, so $\\sin\\theta = x$. Then $\\cos 2\\theta = 1 - 2\\sin^2\\theta = 1 - 2x^2$.", "cos(2*asin(x))", "1-2*x**2", "That is the sine of the double angle.")])
 def _(e, dom, a, w, why, s1, s2, o):
     return E(f"Express ${e}${dom} in terms of $x$, without trigonometric functions.", f"${a}$",
              [(f"${w[0]}$", "other-ratio", o), (f"${w[1]}$", "sign"), (f"${w[2]}$", *(("not-flipped",) if "frac" in a else ("sign", "The terms are in the wrong order. Test your expression at $x = 0$.")))],
-             why, "Give the angle a name and draw a right triangle, or use an identity.", [f"Eq(simplify(({s1} - ({s2})).subs(x, {v})), 0)" for v in ("Rational(3,5)", "Rational(1,2)")])
+             why, "Give the angle a name and draw a right-angled triangle, or use an identity.", [f"Eq(simplify(({s1} - ({s2})).subs(x, {v})), 0)" for v in ("Rational(3,5)", "Rational(1,2)")])
 
 
 @B.kind("reverse", 3, [(1, -1, pi / 6, "\\arcsin x - \\arccos x"), (3, 1, 5 * pi / 6, "3\\arcsin x + \\arccos x"), (-2, 1, pi, "\\arccos x - 2\\arcsin x")])
@@ -482,7 +482,7 @@ def _(m1, b1, m2, b2):
              plane(x=(-5, 5), y=(-5, 6), lines=[(m1, b1), (m2, b2)]))
 
 
-@C.kind("figure", 2, [(2, 3, 6), (1, 4, 8), (3, 8, 6)])
+@C.kind("figure", 2, [(2, 3, 6), (3, 6, 9), (3, 8, 6)])
 def _(p, q, h):
     a, b = Q(p, h), Q(q, h)
     k = (a + b) / (1 - a * b)
@@ -563,9 +563,9 @@ def _(f, a, c):
     z = 360 - c
     return N(f"The graph shows $y = {a}\\{f}(x + c)$ for $0^\\circ \\le x \\le 360^\\circ$, where $0^\\circ < c < 360^\\circ$. Find the value of $c$ in degrees.", c,
              [(z, "sign", f"The graph of $y = {a}\\{f} x$ was moved to the left by $c$, not to the right."), ((c - 90 if f == "sin" else c + 90) % 360, "other-ratio", "Here the graph was compared with the wrong function. Sine and cosine differ by $90^\\circ$."), ((c + 180) % 360, "wrong-pair", "This shift turns the graph upside down.")],
-             (f"$y = {a}\\sin x$ crosses the $x$-axis going up where its angle is $0^\\circ$ or $360^\\circ$. This graph does so at $x = {z}^\\circ$, so ${z}^\\circ + c = 360^\\circ$ and $c = {c}^\\circ$." if f == "sin" else f"$y = {a}\\cos x$ has a highest point where its angle is $0^\\circ$ or $360^\\circ$. This graph has its highest point at $x = {z}^\\circ$, so ${z}^\\circ + c = 360^\\circ$ and $c = {c}^\\circ$."),
-             "Find where the graph crosses the axis going up." if f == "sin" else "Find where the graph has its highest point.", [f"Eq({f}(({z}+{c})*pi/180), {0 if f == 'sin' else 1})", f"Eq({f}((0+{c})*pi/180), {sp.sstr((sp.sin if f == 'sin' else sp.cos)(pi*c/180))})"],
-             plane(x=(0, 360), y=(-a - 1, a + 1), xStep=60, paths=curve(lambda x: a * g(math.radians(x + c)), (0, 360), (-a - 1, a + 1), 120)), f=dgm)
+             (f"$y = {a}\\sin x$ goes up through $y = 0$ where its angle is $0^\\circ$ or $360^\\circ$. This graph does so at $x = {z}^\\circ$, so ${z}^\\circ + c = 360^\\circ$ and $c = {c}^\\circ$." if f == "sin" else f"$y = {a}\\cos x$ has a highest point where its angle is $0^\\circ$ or $360^\\circ$. This graph has its highest point at $x = {z}^\\circ$, so ${z}^\\circ + c = 360^\\circ$ and $c = {c}^\\circ$."),
+             "Find where the graph goes up through $y = 0$." if f == "sin" else "Find where the graph has its highest point.", [f"Eq({f}(({z}+{c})*pi/180), {0 if f == 'sin' else 1})", f"Eq({f}((0+{c})*pi/180), {sp.sstr((sp.sin if f == 'sin' else sp.cos)(pi*c/180))})"],
+             plane(x=(0, 360), y=(-a - 1, a + 1), data=True, xLabel="x, degrees", yLabel="y", xStep=60, paths=curve(lambda x: a * g(math.radians(x + c)), (0, 360), (-a - 1, a + 1), 120)), f=dgm)
 
 
 @D.kind("explain", 3, [("\\sin x = 0.7", "4\\pi", 6 * pi, [(pi, "stops-early", "That is the sum of the first two solutions only."), (2 * pi, "arith", "The two solutions in the second period add up to more than $\\pi$."), (5 * pi, "stops-early", "That is the sum of the last two solutions only.")], "In the first period the solutions are $\\alpha$ and $\\pi - \\alpha$, with sum $\\pi$. In the second period they are $2\\pi + \\alpha$ and $3\\pi - \\alpha$, with sum $5\\pi$. The total is $6\\pi$.", "asin(Rational(7,10))", 1, "sin", ("a", "pi-a", "2*pi+a", "3*pi-a")),
@@ -619,7 +619,7 @@ def _(u, v, k):
     pp, qq = next(b for a, b in zip(u, v) if a == "p"), next(a for a, b in zip(u, v) if b == "q")
     p, q = pp / k, k * qq
     return E(f"The vectors ${V(u)}$ and ${V(v)}$ are parallel. Find the pair $(p,\\ q)$.", tm(p, q),
-             [(tm(q, p), "swapped"), (tm(-p, -q), "sign", "The sign of the factor is wrong. The two vectors can point in opposite directions."), (tm(pp * k, qq / k), "not-flipped", "The factor was used the wrong way round: multiply in one direction and divide in the other.")],
+             [(tm(q, p), "swapped"), (tm(-p, -q), "sign", "The sign of the factor is wrong. Compare the signs of the two components without letters."), (tm(pp * k, qq / k), "not-flipped", "The factor was used the wrong way round: multiply in one direction and divide in the other.")],
              f"The components without letters give the factor: ${L(c[1])} = {br(k)} \\cdot {br(c[0])}$. So the second vector is ${L(k)}$ times the first. Then ${L(pp)} = {L(k)}p$ gives $p = {L(p)}$, and $q = {br(k)} \\cdot {br(qq)} = {L(q)}$.",
              "Find the pair of components without letters. What is the factor?", [f"Eq({S(k)}*({S(p)}), {S(pp)})", f"Eq({S(k)}*({S(qq)}), {S(q)})", f"Eq({S(k)}*({S(c[0])}), {S(c[1])})"])
 
@@ -644,9 +644,9 @@ def _(a, b, r2):
 def _(a, b, p, q):
     c = tuple(p * x + q * y for x, y in zip(a, b))
     eq1, eq2 = (f"{comb((a[i], b[i]), 'pq')} = {c[i]}" for i in (0, 1))
-    return N(f"The vector $\\mathbf{{c}} = {V((c[0], c[1], 'k'))}$ can be written as $p\\mathbf{{a}} + q\\mathbf{{b}}$, where $\\mathbf{{a}} = {ijk(a)}$ and $\\mathbf{{b}} = {ijk(b)}$. Find the value of $k$.", c[2],
+    return N(f"The vector $\\mathbf{{c}} = {V((c[0], c[1], 't'))}$ can be written as $p\\mathbf{{a}} + q\\mathbf{{b}}$, where $\\mathbf{{a}} = {ijk(a)}$ and $\\mathbf{{b}} = {ijk(b)}$. Find the value of $t$.", c[2],
              [(q * a[2] + p * b[2], "swapped", "The values of $p$ and $q$ are in the wrong places."), (p * a[2] - q * b[2], "sign"), (a[2] + b[2], "stops-early", "Find $p$ and $q$ first. They are not both $1$."), (p + q, "stops-early", "That is $p + q$.")],
-             f"The first two components give ${eq1}$ and ${eq2}$, so $p = {p}$ and $q = {q}$. The third component gives $k = {br(p)} \\cdot {br(a[2])} + {br(q)} \\cdot {br(b[2])} = {c[2]}$.",
+             f"The first two components give ${eq1}$ and ${eq2}$, so $p = {p}$ and $q = {q}$. The third component gives $t = {br(p)} \\cdot {br(a[2])} + {br(q)} \\cdot {br(b[2])} = {c[2]}$.",
              "Two of the components of $\\mathbf{c}$ are known. Use them to find $p$ and $q$.", [f"Eq(Matrix([[{a[0]},{b[0]},{c[0]}],[{a[1]},{b[1]},{c[1]}],[{a[2]},{b[2]},{c[2]}]]).det(), 0)"])
 
 
@@ -691,7 +691,7 @@ def _(a, b, c, nm):
              "Draw the corner $B$. From which point must both arrows start?", [cang(sub(a, b), sub(c, b), good, ab=False), cang(sub(b, a), sub(c, b), k, ab=False)])
 
 
-@FF.kind("figure", 2, [(4, 3, 12, "OF", "BD"), (2, 3, 6, "OF", "AG"), (2, 6, 3, "OF", "AC")])
+@FF.kind("figure", 2, [(2, 6, 9, "OF", "BD"), (2, 3, 6, "OF", "AG"), (2, 6, 3, "OF", "AC")])
 def _(a, b, c, p, q):
     v = cub(a, b, c)
     u, w = sub(v[p[1]], v[p[0]]), sub(v[q[1]], v[q[0]])
@@ -707,7 +707,7 @@ def _(a, b, c, p, q):
                         ((-2, 3, 1), ("t", 1, 5), "acute", "-2t + 8 > 0", "", "$t < 4$", ["$t > 4$", "$t < -4$", "$t \\le 4$"], "-2*t+8>0", "Interval.open(-oo,4)")])
 def _(u, v, w, e, f, a, bad, c1, c2):
     return E(f"The angle between the vectors ${V(u)}$ and ${V(v)}$ is {w}. Find all possible values of $t$. Write your answer as an inequality.", a,
-             [(bad[0], "flip"), (bad[1], "sign"), (bad[2], "end-value", "At the end value the vectors are perpendicular.")],
+             [(bad[0], "flip"), (bad[1], "sign"), (bad[2], "end-value", "At an end value the vectors are perpendicular.")],
              f"The angle is {w} when the scalar product is {'negative' if w == 'obtuse' else 'positive'}: ${e}$" + (f", so ${f}$" if f else "") + f". This gives {a}. The two vectors are not parallel for any $t$, so no value has to be left out.",
              f"What is the sign of the scalar product when the angle is {w}?", [f"Eq(solveset({c1}, t, S.Reals), {c2})"])
 
@@ -800,9 +800,9 @@ def _(t1, a, t2, b):
     d = sub(b, a)
     v = tuple(x / (t2 - t1) for x in d)
     k = ln(v)
-    return N("A small aircraft flies in a straight line with constant velocity. The table gives its coordinates, in kilometres, at two times $t$, in minutes. Find its speed in kilometres per minute. Give an exact value." + table(["$t$", "$x$", "$y$", "$z$"], [[f"${x}$" for x in (t1, *a)], [f"${x}$" for x in (t2, *b)]]), k,
-             [(ln(d), "stops-early", "That is the distance between the two points. Divide it by the time."), (ln(d) / t2, "arith", f"The time between the two rows is not ${t2}$ minutes."), (k**2, "no-root"), (sum(abs(x) for x in v), "not-linear", "The components of the velocity were added. The speed is the length of the velocity vector.")],
-             f"The displacement is ${V(d)}$ in ${t2-t1}$ minutes, so the velocity is ${V(v)}$. The speed is $\\sqrt{{{' + '.join(L(x*x) for x in v)}}} = {L(k)}$.",
+    return N("A drone flies in a straight line with constant velocity. The table gives its coordinates, in metres, at two times $t$, in seconds. Find its speed in metres per second. Give an exact value." + table(["$t$", "$x$", "$y$", "$z$"], [[f"${x}$" for x in (t1, *a)], [f"${x}$" for x in (t2, *b)]]), k,
+             [(ln(d), "stops-early", "That is the distance between the two points. Divide it by the time."), (ln(d) / t2, "arith", f"The time between the two rows is not ${t2}$ seconds."), (k**2, "no-root"), (sum(abs(x) for x in v), "not-linear", "The components of the velocity were added. The speed is the length of the velocity vector.")],
+             f"The displacement is ${V(d)}$ in ${t2-t1}$ seconds, so the velocity is ${V(v)}$. The speed is $\\sqrt{{{' + '.join(L(x*x) for x in v)}}} = {L(k)}$.",
              "Find the velocity vector first. Speed is its magnitude.", [f"Eq({Mx(d)}.norm()/({t2}-{t1}), {sp.sstr(k)})"])
 
 
@@ -829,7 +829,7 @@ def _(a, b, c, d, k):
     why = {"Skew": "The directions are not multiples of each other, so the lines are not parallel. The first two equations are $1 + \\lambda = 3 + 2\\mu$ and $2 - \\lambda = 1 + \\mu$, with solution $\\lambda = \\frac{4}{3}$, $\\mu = -\\frac{1}{3}$. In the third component the first line then gives $\\frac{8}{3}$ and the second gives $\\frac{4}{3}$. The lines do not meet, so they are skew.",
            "Same line": "The second direction is $-\\frac{3}{2}$ times the first, so the directions are parallel. The point $(2,\\ 1,\\ 1)$ is on the first line, with $\\lambda = \\frac{1}{2}$ in all three components. So both equations describe the same line.",
            "Parallel": "The second direction is $-\\frac{3}{2}$ times the first. The point $(2,\\ 0,\\ 4)$ would need $\\lambda = \\frac{1}{2}$ in the first two components, but then the third is $2 + 6 \\cdot \\frac{1}{2} = 5$, not $4$. The lines have no common point, so they are parallel."}[k]
-    fb = {"Intersecting": "Test all three component equations. They do not have just one common solution.", "Parallel": "Compare the directions, and test whether the lines have a common point.", "Same line": "Two equations describe the same line only if a point of one satisfies the other in all three components.", "Skew": "Skew lines are never parallel. Compare the two directions."}
+    fb = {"Intersecting": "Test all three component equations. They do not have just one common solution.", "Parallel": "Parallel lines have directions that are multiples of each other, and no common point. Test both.", "Same line": "Two equations describe the same line only if a point of one satisfies the other in all three components.", "Skew": "Skew lines are never parallel. Compare the two directions."}
     if k == "Skew":
         chk = [f"Ne({Mx(n)}.dot({Mx(e)}), 0)"]
     else:
@@ -1038,16 +1038,16 @@ def _(P, b, c):
     nm = (n[0], -n[1], n[2])
     par_ = "" if tuple(cross(b, c)) == n else f", which is parallel to ${V(n)}$"
     return E(f"The lines ${line(a1, b)}$ and ${line(a2, c, MU)}$ intersect. Find the equation of the plane that contains both lines, in the form ${pl((n[0], 'b', 'c'), 'd')}$.", f"${pl(n, d)}$",
-             [(f"${pl(nm, dot(nm, a1))}$", "middle"), (f"${pl(n, 0) if d else pl(n, 1)}$", "constant", "Substitute a point of one of the lines to find the constant."), (f"${pl(add(b, c), dot(add(b, c), a1))}$", "normal", "The sum of the directions lies in the plane. It is not a normal vector.")],
+             [(f"${pl(nm, dot(nm, a1))}$", "middle"), (f"${pl(n, 0) if d else pl(n, 1)}$", "constant", "Substitute a point of one of the lines to find the constant."), (f"${pl(add(b, c), dot(add(b, c), a1))}$", "normal", "The sum of the directions is parallel to the plane. It is not a normal vector.")],
              f"A normal vector is perpendicular to both directions: ${V(b)} \\times {V(c)} = {V(cross(b, c))}${par_}. The point ${T(a1)}$ lies in the plane, so $d = {dots(n, a1)} = {L(d)}$. The plane is ${pl(n, d)}$.",
              "Which vector is perpendicular to both directions?", [cdot(n, b, 0), cdot(n, c, 0), cdot(n, a1, d), cdot(n, a2, d)])
 
 
-@J.kind("explain", 2, [("Two planes that are both perpendicular to a third plane are parallel to each other.", "Sometimes", "Look at two walls of a room and the floor. Two opposite walls are parallel, but two walls that meet at a corner are not. All of them are perpendicular to the floor.", "Think of the walls and the floor of a room."),
-                       ("Two different lines that are both perpendicular to the same plane are parallel to each other.", "Always", "Both lines have the direction of the normal vector of the plane. Different lines with the same direction are parallel.", "What is the direction of a line that is perpendicular to a plane?"),
-                       ("Two different planes have exactly one point in common.", "Never", "Two different planes are parallel, with no common point, or they meet in a line, with infinitely many common points.", "Which figures can two planes have in common?")])
-def _(s, a, why, hint):
-    return E(f"Is this statement about space true always, sometimes or never? “{s}” Answer with one word.", a, [(w, "example") for w in ("Always", "Sometimes", "Never") if w != a] + [("Only when a plane goes through the origin", "example", "The position of the origin does not matter here.")], why, hint, None)
+@J.kind("explain", 2, [("Two planes that are both perpendicular to a third plane are parallel to each other.", "Sometimes", "Look at two walls of a room and the floor. Two opposite walls are parallel, but two walls that meet at a corner are not. All of them are perpendicular to the floor.", "Think of the walls and the floor of a room.", dict(Always="Think of two walls that meet at a corner of the room.", Never="Think of two opposite walls of the room.")),
+                       ("Two different lines that are both perpendicular to the same plane are parallel to each other.", "Always", "Both lines have the direction of the normal vector of the plane. Different lines with the same direction are parallel.", "What is the direction of a line that is perpendicular to a plane?", dict(Sometimes="Try to draw two such lines with different directions. Is it possible?", Never="Think of two vertical posts on flat ground.")),
+                       ("Two different planes have exactly one point in common.", "Never", "Two different planes are parallel, with no common point, or they meet in a line, with infinitely many common points.", "Which figures can two planes have in common?", dict(Always="Parallel planes have no common point.", Sometimes="If two different planes meet, their common points form a whole line."))])
+def _(s, a, why, hint, fb):
+    return E(f"Is this statement about space true always, sometimes or never? “{s}” Answer with one word.", a, [(w, "example", x) for w, x in fb.items()] + [("Only when a plane goes through the origin", "example", "The position of the origin does not matter here.")], why, hint, None)
 
 
 # ---------------------------------------------------------------- K
@@ -1145,12 +1145,12 @@ def _(p, n, d):
 # ---------------------------------------------------------------- L
 LL = Part("L", 3, "Exam-style problems", "Write down what you know as vectors or as one identity. Then decide which result you need.",
           "Join trigonometry, lines and planes in longer problems and real situations.",
-          "Use an earlier result when the problem says hence. In a situation, choose a coordinate system and name the unknown parameter.")
+          "Use an earlier result when the problem says hence. In a situation, set up a coordinate system and name the unknown parameter.")
 
 
 @LL.kind("multi-step", 3, [("\\cot x - \\tan x = 2\\cot 2x", "\\cot x - \\tan x = 2", "$2\\cot 2x = 2$, so $\\tan 2x = 1$", [pi / 8, 5 * pi / 8], [([pi / 8], "one-only"), ([pi / 4, 5 * pi / 4], "stops-early", "These are the values of $2x$."), ([pi / 8, 3 * pi / 8], "wrong-pair", "This is the symmetry of sine. The tangent repeats after $\\pi$.")], "cos(x)/sin(x)-tan(x)-2"),
                            ("\\csc 2x + \\cot 2x = \\cot x", "\\csc 2x + \\cot 2x = 3\\tan x", "$\\cot x = 3\\tan x$, so $\\tan^2 x = \\frac{1}{3}$ and $\\tan x = \\pm\\frac{1}{\\sqrt{3}}$", [pi / 6, 5 * pi / 6], [([pi / 6], "one-only", "The equation for $\\tan^2 x$ also has a negative root."), ([pi / 3, 2 * pi / 3], "not-flipped", "Here $\\tan^2 x = 3$ was used."), ([pi / 6, 7 * pi / 6], "extra", "The second value is not in the interval, and the negative root is missing.")], "(1+cos(2*x))/sin(2*x)-3*tan(x)"),
-                           ("\\tan x + \\cot x = 2\\csc 2x", "\\tan x + \\cot x = 4", "$2\\csc 2x = 4$, so $\\sin 2x = \\frac{1}{2}$", [pi / 12, 5 * pi / 12], [([pi / 12], "one-only"), ([pi / 6, 5 * pi / 6], "stops-early", "These are the values of $2x$."), ([pi / 6], "other-ratio", "Here $\\cos 2x = \\frac{1}{2}$ was used.")], "tan(x)+cos(x)/sin(x)-4")])
+                           ("\\tan x + \\cot x = 2\\csc 2x", "\\tan x + \\cot x = 4", "$2\\csc 2x = 4$, so $\\sin 2x = \\frac{1}{2}$", [pi / 12, 5 * pi / 12], [([pi / 12], "one-only"), ([pi / 6, 5 * pi / 6], "stops-early", "These are the values of $2x$."), ([pi / 12, 11 * pi / 12], "wrong-pair", "This is the symmetry of cosine. For sine the second value of $2x$ is $\\pi$ minus the first.")], "tan(x)+cos(x)/sin(x)-4")])
 def _(g, e, st, s, w, chk):
     return E(f"It is given that ${g}$ for all $x$ for which both sides are defined. Hence solve the equation ${e}$ for $0 < x < \\pi$. Give all solutions.", xs(s), [(xs(a), *b) for a, *b in w],
              f"With the given result the equation becomes {st}. In the interval the solutions are {xs(s)}.", "Use the given result, so that the equation becomes shorter.", [f"Abs(N(({chk}).subs(x, {sp.sstr(v)}))) < 10**(-12)" for v in s])
@@ -1162,7 +1162,7 @@ def _(r, ho, ha, hc):
     u, w = (a, 0, ha - ho), (0, b, hc - ho)
     n = cross(u, w)
     k = deg_(n[2] / ln(n))
-    return A3(f"A flat roof covers the rectangle $OABC$. The plan shows the rectangle from above, in metres. The roof is ${ho}$ m above $O$, ${ha}$ m above $A$ and ${hc}$ m above $C$. Find the angle between the roof and the horizontal in degrees, correct to 3 significant figures.", k,
+    return A3(f"A sloping roof is part of one plane. The plan shows it from above as the rectangle $OABC$, in metres. The roof is ${ho}$ m above the ground at $O$, ${ha}$ m at $A$ and ${hc}$ m at $C$. Find the angle between the roof and the horizontal in degrees, correct to 3 significant figures.", k,
               [(90 - k, "complement"), (deg_(Q(ha - ho, a), math.atan), "stops-early", "That is the slope along the edge $OA$ only."), (deg_(Q(hc - ho, b), math.atan), "stops-early", "That is the slope along the edge $OC$ only.")],
               f"Two edges of the roof have directions ${V(u)}$ and ${V(w)}$. Their vector product ${V(n)}$ is normal to the roof, and ${V((0, 0, 1))}$ is normal to a horizontal plane. So $\\cos\\theta = \\frac{{{L(n[2])}}}{{{L(ln(n))}}}$ and $\\theta = {sf(k)}^\\circ$.",
               "Find a normal vector of the roof. Which vector is normal to a horizontal plane?", [near(f"acos({Mx(u)}.cross({Mx(w)}).dot(Matrix([0,0,1]))/{Mx(u)}.cross({Mx(w)}).norm())*180/pi", sf(k))],
@@ -1175,7 +1175,7 @@ def _(a, b, k):
     x = sp.Symbol("x")
     s = sorted(sp.solve(k * (x**2 + a * b) - (b - a) * x, x))
     q = (b - a) / k
-    return E(f"A screen on a wall has its lower edge ${a}$ m and its upper edge ${b}$ m above the eye level of a viewer. The viewer $V$ is $x$ m from the wall and sees the screen under the angle $\\theta$, where $\\tan\\theta = {L(k)}$. The figure is not to scale. Find both possible values of $x$.", xs(s),
+    return E(f"A screen on a wall has its lower edge ${a}$ m and its upper edge ${b}$ m above the eye level of a viewer. The viewer $V$ is $x$ m from the wall. The lines from $V$ to the two edges of the screen make an angle $\\theta$, where $\\tan\\theta = {L(k)}$. The figure is not to scale. Find both possible values of $x$.", xs(s),
              [(f"${L(s[1])}$", "one-of-two"), (f"${L(q)}$", "stops-early", "This is the distance for a screen whose lower edge is at eye level."), (f"${L(s[0])}$", "one-of-two")],
              f"$\\theta$ is the difference of two angles with tangents $\\frac{{{b}}}{{x}}$ and $\\frac{{{a}}}{{x}}$. The compound angle identity gives $\\tan\\theta = \\frac{{{ct(b-a, 'x', True)}}}{{x^2 + {a*b}}}$. This equals ${L(k)}$, so $x^2 - {L(q)}x + {a*b} = 0$ and $x = {L(s[0])}$ or $x = {L(s[1])}$.",
              "Write $\\theta$ as the difference of two angles at $V$ and use the identity for $\\tan(A - B)$.", [f"Eq((Rational({b},{v})-Rational({a},{v}))/(1+Rational({a*b},{v**2})), {S(k)})" for v in s],
@@ -1221,7 +1221,7 @@ def _(n, d, a, b):
     assert k.is_Integer and (dot(a, n) - d) * (dot(b, n) - d) > 0
     da, db = abs(dot(a, n) - d) / ln(n), abs(dot(b, n) - d) / ln(n)
     return N(f"A flat mirror lies in the plane ${pl(n, d)}$. Light goes from a lamp at $A{T(a)}$ to the mirror and then to $B{T(b)}$ on the same side, and it takes the shortest such path. Find the length of this path.", k,
-             [(ln(sub(b, a)), "stops-early", "That is the direct distance $AB$. The light has to touch the mirror."), (sp.radsimp(da + db), "arith", "This adds the two shortest distances to the mirror. They do not meet it at the same point."), (k**2, "no-root"), (ln(sub(b, add(a, n, t))), "stops-early", "The point $A$ was moved to the mirror, but the image lies on the other side of it.")],
+             [(ln(sub(b, a)), "stops-early", "That is the direct distance $AB$. The light has to touch the mirror."), (sp.radsimp(da + db) if abs(float(da + db - k)) > 0.2 else None, "arith", "This adds the two shortest distances to the mirror. They do not meet it at the same point."), (k**2, "no-root"), (ln(sub(b, add(a, n, t))), "stops-early", "The point $A$ was moved to the mirror, but the image lies on the other side of it.")],
              f"Reflect $A$ in the plane. The line ${line(a, n)}$ meets the plane at ${LA} = {L(t)}$, so the image is at ${LA} = {L(2*t)}$: $A'{T(im)}$. For every point $P$ of the mirror $AP = A'P$, so the shortest path has length $A'B = \\sqrt{{{' + '.join(L(x*x) for x in sub(b, im))}}} = {L(k)}$.",
              "Reflect $A$ in the mirror. Why does this turn the path into one straight segment?", [cdot(tuple((x + y) / 2 for x, y in zip(a, im)), n, d), f"Eq({Mx(sub(b, im))}.norm(), {k})"])
 
@@ -1245,7 +1245,7 @@ def _(dm_, p, q):
     w_ = ov(p[0] + q[0])
     return N(CUB + f"{dims(*dm_)}. Find the exact shortest distance between the lines $({p})$ and $({q})$.", k,
              [(d, "one-length", "Divide by the length of the common perpendicular vector."), (ln(e), "stops-early", f"That is the length ${p[0]}{q[0]}$. This segment is not perpendicular to both lines."), (Q(d) / dot(n, n), "no-root", "Divide by the length of the vector, not by its square."), (sp.Integer(0), "example", "The lines are skew, so they have no common point.")],
-             f"The directions are ${V(u)}$ and ${V(w)}$. Their vector product is parallel to $\\mathbf{{n}} = {V(n)}$, which is perpendicular to both lines. The shortest distance is the part of ${w_} = {V(e)}$ along $\\mathbf{{n}}$: $\\frac{{|{w_} \\cdot \\mathbf{{n}}|}}{{|\\mathbf{{n}}|}} = {L(d)} \\div {L(ln(n))} = {L(k)}$.",
+             f"The directions are ${V(u)}$ and ${V(w)}$. Their vector product is parallel to $\\mathbf{{n}} = {V(n)}$, which is perpendicular to both lines. The shortest distance is the part of ${w_} = {V(e)}$ along $\\mathbf{{n}}$: $\\frac{{|{w_} \\cdot \\mathbf{{n}}|}}{{|\\mathbf{{n}}|}} = \\frac{{{L(d)}}}{{{L(ln(n))}}} = {L(k)}$.",
              "Find a plane that contains one line and is parallel to the other.", [cdot(n, u, 0), cdot(n, w, 0), f"Eq(simplify(Abs({Mx(e)}.dot({Mx(n)}))/{Mx(n)}.norm() - {sp.sstr(k)}), 0)"], box(*dm_, [seg(p[0], p[1], color="accent"), seg(q[0], q[1], color="accent")]))
 
 
@@ -1271,7 +1271,7 @@ def _(e, r, t, w, chk):
              "Put $c = \\cos\\alpha$ into the equation and divide by $2$.", [f"Abs(N(({chk}).subs(c, cos({sp.sstr(v)})))) < 10**(-12)" for v in (k, *w)] + [f"N(cos({sp.sstr(k)}) - cos({sp.sstr(v)})) > 0" for v in w])
 
 
-@X.kind("multi-step", 4, [9, 20, 48])
+@X.kind("multi-step", 4, [9, 7, 12])
 def _(n):
     k = Q(n, n + 2)
     return N(f"It is given that $\\arctan\\frac{{1}}{{n^2 + n + 1}} = \\arctan(n + 1) - \\arctan n$ for every positive integer $n$. Let $S = \\arctan\\frac{{1}}{{3}} + \\arctan\\frac{{1}}{{7}} + \\arctan\\frac{{1}}{{13}} + \\dots + \\arctan\\frac{{1}}{{{n*n+n+1}}}$. Find the exact value of $\\tan S$.", k,
