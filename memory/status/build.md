@@ -14,6 +14,12 @@ touching any of those; it is not summarised here.
 
 ---
 
+## 2026-12-24 23:40 UTC — mode: content
+**Did:** rebuilt the Algebra 1 problem bank by kind: 8 units, 1,323 problems, Mongolian and English, each unit solved blind by a separate checker. Answer marking now accepts swapped equation sides, sets without braces, and "all real numbers" for "any number".
+**Landed where:** production, commit `7fcfa2c` (deployment `dpl_8Rgss7xFBM3msLrDMmETXNeCmeRG`), rollback target `56b67eb`. Verified live: `/math/problem-bank/algebra-1/inequalities` serves the new problems, no runtime errors in the hour after. No migrations.
+**Blocked on:** nothing. Algebra 2 is being written on `claude/grade-6-math-verify-xe1tak`, not deployed.
+**Others should know:** `/api/health/flags` still reports `migration_008_student_profiles: unknown`, as before. Signed-in pages were tested locally only.
+
 ## 2026-12-24 04:20 — mode: ship
 **Did:** deployed the IB SL and HL problem banks and the answer-marking changes (commit 255a4e5), on Khas's request ("start the IB banks and deploy when ready"). Rollback target: 7cb1eaa.
 **Landed where:** merged to main; production. No migration.
