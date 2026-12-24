@@ -90,10 +90,11 @@ export function plainMath(raw: string): string {
   // 2\frac{1}{3} and a typed "2 1/3" are mixed numbers, not products.
   s = s
     .replace(/(\d)\s*\\[dt]?frac\{(\d+)\}\{(\d+)\}/g, (m, w, a, b, at: number, all: string) => {
-      const whole = /\d*$/.exec(all.slice(0, at))![0];
+      // Not 12\frac{1}{3} read from its second digit, nor the base in \log_5\frac{1}{25}.
+      const whole = /[\d_]*$/.exec(all.slice(0, at))![0];
       return whole ? m : `(${w}+${a}/${b})`;
     })
-    .replace(/(?<![\d.\/])(\d+)\s+(\d+)\/(\d+)(?![\d.])/g, "($1+$2/$3)");
+    .replace(/(?<![\d.\/_])(\d+)\s+(\d+)\/(\d+)(?![\d.])/g, "($1+$2/$3)");
   s = unfold(s)
     .replace(/\\langle/g, "(").replace(/\\rangle/g, ")")
     .replace(/\\(?:cdot|times)|[·×⋅∙]/g, "*")
@@ -219,9 +220,17 @@ function parseExpr(src: string): Node | null {
       ws();
       if (s[i] === "_") {
         i++;
-        const m = (/^(?:\((\w+)\)|(\w))/.exec(s.slice(i)) ?? fail()) as string[];
-        name += `_${m[1] ?? m[2]}`;
-        i += m[0].length;
+        // log_(3/2), log_1.5, log_12 (5): a base that is more than one sign.
+        const over = /^\((?:\s|\()*(\d+)\s*\)?\s*\/\s*\(?\s*(\d+)\s*\)(?:\s|\))*/.exec(s.slice(i));
+        const long = /^(?:\d+\.\d+|\d{2,}(?=\s*\(|\s))/.exec(s.slice(i));
+        if (over || long) {
+          name += `_${over ? Number(over[1]) / Number(over[2]) : Number(long![0])}`;
+          i += (over ?? long)![0].length;
+        } else {
+          const m = (/^(?:\(\s*([\w.]+)\s*\)|(\w))/.exec(s.slice(i)) ?? fail()) as string[];
+          name += `_${m[1] ?? m[2]}`;
+          i += m[0].length;
+        }
       }
       ws();
       let exp: Node | null = null;
@@ -455,7 +464,7 @@ function sameRelation(got: string, want: string): Same {
     const bare = (x: string) => /^[a-zA-Z](?:\s*\(\s*[a-zA-Z]\s*\))?$/.test(x);
     return a.ex.some(bare) && b.ex.some(bare) ? "no" : "unknown";
   }
-  return a.ops.join("") === b.ops.join("") ? (same.every((x) => x === "shape") ? "shape" : "value") : "no";
+  return a.ops.join("") === b.ops.join("") ? (same.every((x, i) => x === "shape" || (x === "value" && !/[a-z]/i.test(a.ex[i] + b.ex[i]))) ? "shape" : "value") : "no";
 }
 
 /** An inequality as it is; an interval as the inequality it stands for, about the quantity the other side names. */
@@ -678,7 +687,25 @@ function infinite(raw: string): number {
  * Grade a written answer against the problem's own options: the right one, and
  * the wrong ones, each of which is a mistake we recognise.
  */
+/** Other ways to read what was typed: 2⁴√5 is twice a fourth root as well as 16√5, and log2(8) has base 2. */
+function rereadings(input: string): string[] {
+  const index = (s: string) => s.replace(/([²³⁴-⁹])\s*√\s*(?:\(([^()]*)\)|(\d+(?:\.\d+)?|[a-zA-Z]))/g, (_m, n, a, b) => `\\sqrt[${SUPER[n]}]{${a ?? b}}`);
+  const base = (s: string) => s
+    .replace(/[₀-₉]+/g, (m) => `_{${Array.from(m).map((c) => c.charCodeAt(0) - 0x2080).join("")}}`)
+    .replace(/(?<![a-zA-Z])log(\d+(?:\.\d+)?)(?=\s*\(|\s+[\da-zA-Z]|[a-zA-Z])/gi, "log_{$1}")
+    // log_5 1/25 without brackets
+    .replace(/(log_(?:\{[^{}]*\}|\w))\s*(\d+\s*\/\s*\d+)/gi, "$1($2)");
+  return [index(input), base(input), base(index(input))].filter((s, i, all) => s !== input && all.indexOf(s) === i);
+}
+
 export function checkWritten(input: string, v: { options: string[]; correctIndex: number }): WrittenVerdict {
+  const first = checkReading(input, v);
+  if (first.kind === "correct") return first;
+  const other = rereadings(input).map((s) => checkReading(s, v));
+  return other.find((x) => x.kind === "correct") ?? (first.kind === "incorrect" ? other.find((x) => x.kind === "compare") : null) ?? first;
+}
+
+function checkReading(input: string, v: { options: string[]; correctIndex: number }): WrittenVerdict {
   const correct = v.options[v.correctIndex] ?? "";
   // "Put <, > or = between them": the answer is the sign alone.
   const sign = (s: string) => ({ "<": "<", ">": ">", "=": "=" } as Record<string, string>)[s.trim()];

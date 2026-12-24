@@ -377,65 +377,95 @@
     "blurb": "Unit-by-unit practice for the Algebra 2 course — transformations, complex numbers, polynomials, logs, rationals, and sequences.",
     "courseLadder": true,
     "unitCount": 8,
-    "problemCount": 1243,
+    "problemCount": 1290,
     "forms": [
       {
-        "id": "composition",
+        "id": "alg2-ft-A",
         "unit": "functions-and-transformations",
         "level": 1
       },
       {
-        "id": "shift-vertex",
+        "id": "alg2-ft-B",
         "unit": "functions-and-transformations",
         "level": 1
       },
       {
-        "id": "even-odd-a2",
+        "id": "alg2-ft-C",
+        "unit": "functions-and-transformations",
+        "level": 1
+      },
+      {
+        "id": "alg2-ft-D",
         "unit": "functions-and-transformations",
         "level": 2
       },
       {
-        "id": "inverse-of-linear",
+        "id": "alg2-ft-E",
         "unit": "functions-and-transformations",
         "level": 2
       },
       {
-        "id": "transform-point-function",
+        "id": "alg2-ft-F",
         "unit": "functions-and-transformations",
         "level": 2
       },
       {
-        "id": "inverse-value",
+        "id": "alg2-ft-G",
+        "unit": "functions-and-transformations",
+        "level": 2
+      },
+      {
+        "id": "alg2-ft-H",
         "unit": "functions-and-transformations",
         "level": 3
       },
       {
-        "id": "complex-add-scale",
+        "id": "alg2-ft-Challenge",
+        "unit": "functions-and-transformations",
+        "level": 3
+      },
+      {
+        "id": "alg2-qc-A",
         "unit": "quadratics-and-complex-numbers",
         "level": 1
       },
       {
-        "id": "complex-arithmetic",
-        "unit": "quadratics-and-complex-numbers",
-        "level": 1
-      },
-      {
-        "id": "conjugate-product",
-        "unit": "quadratics-and-complex-numbers",
-        "level": 1
-      },
-      {
-        "id": "complex-magnitude",
+        "id": "alg2-qc-B",
         "unit": "quadratics-and-complex-numbers",
         "level": 2
       },
       {
-        "id": "discriminant-nature",
+        "id": "alg2-qc-C",
+        "unit": "quadratics-and-complex-numbers",
+        "level": 1
+      },
+      {
+        "id": "alg2-qc-D",
         "unit": "quadratics-and-complex-numbers",
         "level": 2
       },
       {
-        "id": "complex-roots",
+        "id": "alg2-qc-E",
+        "unit": "quadratics-and-complex-numbers",
+        "level": 2
+      },
+      {
+        "id": "alg2-qc-F",
+        "unit": "quadratics-and-complex-numbers",
+        "level": 2
+      },
+      {
+        "id": "alg2-qc-G",
+        "unit": "quadratics-and-complex-numbers",
+        "level": 2
+      },
+      {
+        "id": "alg2-qc-H",
+        "unit": "quadratics-and-complex-numbers",
+        "level": 3
+      },
+      {
+        "id": "alg2-qc-Challenge",
         "unit": "quadratics-and-complex-numbers",
         "level": 3
       },
@@ -470,192 +500,227 @@
         "level": 3
       },
       {
-        "id": "degree-of-product",
+        "id": "alg2-pl-A",
         "unit": "polynomial-functions",
         "level": 1
       },
       {
-        "id": "end-behavior",
+        "id": "alg2-pl-B",
         "unit": "polynomial-functions",
         "level": 1
       },
       {
-        "id": "factored-cubic",
-        "unit": "polynomial-functions",
-        "level": 1
-      },
-      {
-        "id": "remainder-theorem",
+        "id": "alg2-pl-C",
         "unit": "polynomial-functions",
         "level": 2
       },
       {
-        "id": "vieta-a2",
+        "id": "alg2-pl-D",
         "unit": "polynomial-functions",
         "level": 2
       },
       {
-        "id": "zeros-multiplicity",
+        "id": "alg2-pl-E",
         "unit": "polynomial-functions",
         "level": 2
       },
       {
-        "id": "a2rad-A-rational-exponents",
+        "id": "alg2-pl-F",
+        "unit": "polynomial-functions",
+        "level": 3
+      },
+      {
+        "id": "alg2-pl-G",
+        "unit": "polynomial-functions",
+        "level": 3
+      },
+      {
+        "id": "alg2-pl-H",
+        "unit": "polynomial-functions",
+        "level": 3
+      },
+      {
+        "id": "alg2-pl-Challenge",
+        "unit": "polynomial-functions",
+        "level": 3
+      },
+      {
+        "id": "alg2-ra-A",
         "unit": "radicals-and-rational-exponents",
         "level": 1
       },
       {
-        "id": "a2rad-B-exponent-laws",
-        "unit": "radicals-and-rational-exponents",
-        "level": 1
-      },
-      {
-        "id": "a2rad-C-simplify-radicals",
-        "unit": "radicals-and-rational-exponents",
-        "level": 1
-      },
-      {
-        "id": "a2rad-D-conditions",
+        "id": "alg2-ra-B",
         "unit": "radicals-and-rational-exponents",
         "level": 2
       },
       {
-        "id": "a2rad-E-one-root",
+        "id": "alg2-ra-C",
         "unit": "radicals-and-rational-exponents",
         "level": 2
       },
       {
-        "id": "a2rad-F-odd-roots-substitution",
+        "id": "alg2-ra-D",
         "unit": "radicals-and-rational-exponents",
         "level": 2
       },
       {
-        "id": "a2rad-G-two-radicals",
+        "id": "alg2-ra-E",
+        "unit": "radicals-and-rational-exponents",
+        "level": 2
+      },
+      {
+        "id": "alg2-ra-F",
         "unit": "radicals-and-rational-exponents",
         "level": 3
       },
       {
-        "id": "a2rad-H-find-the-mistake",
-        "unit": "radicals-and-rational-exponents",
-        "level": 3
-      },
-      {
-        "id": "a2rad-I-models-functions",
+        "id": "alg2-ra-G",
         "unit": "radicals-and-rational-exponents",
         "level": 2
       },
       {
-        "id": "a2rad-challenge",
+        "id": "alg2-ra-H",
         "unit": "radicals-and-rational-exponents",
         "level": 3
       },
       {
-        "id": "exp-equation",
+        "id": "alg2-ra-Challenge",
+        "unit": "radicals-and-rational-exponents",
+        "level": 3
+      },
+      {
+        "id": "alg2-lg-A",
         "unit": "exponentials-and-logarithms",
         "level": 1
       },
       {
-        "id": "log-add-rule",
+        "id": "alg2-lg-B",
         "unit": "exponentials-and-logarithms",
         "level": 1
       },
       {
-        "id": "log-evaluate",
+        "id": "alg2-lg-C",
         "unit": "exponentials-and-logarithms",
         "level": 1
       },
       {
-        "id": "exp-substitution",
+        "id": "alg2-lg-D",
         "unit": "exponentials-and-logarithms",
         "level": 2
       },
       {
-        "id": "log-chain",
+        "id": "alg2-lg-E",
         "unit": "exponentials-and-logarithms",
         "level": 2
       },
       {
-        "id": "log-equation",
+        "id": "alg2-lg-F",
         "unit": "exponentials-and-logarithms",
         "level": 2
       },
       {
-        "id": "exp-inequality-flip",
+        "id": "alg2-lg-G",
+        "unit": "exponentials-and-logarithms",
+        "level": 2
+      },
+      {
+        "id": "alg2-lg-H",
         "unit": "exponentials-and-logarithms",
         "level": 3
       },
       {
-        "id": "log-inequality",
+        "id": "alg2-lg-Challenge",
         "unit": "exponentials-and-logarithms",
         "level": 3
       },
       {
-        "id": "add-rational-numeric",
+        "id": "alg2-rf-A",
         "unit": "rational-functions",
         "level": 1
       },
       {
-        "id": "add-rational-expr",
+        "id": "alg2-rf-B",
         "unit": "rational-functions",
         "level": 2
       },
       {
-        "id": "rational-function-features",
+        "id": "alg2-rf-C",
+        "unit": "rational-functions",
+        "level": 1
+      },
+      {
+        "id": "alg2-rf-D",
         "unit": "rational-functions",
         "level": 2
       },
       {
-        "id": "simplify-rational",
+        "id": "alg2-rf-E",
         "unit": "rational-functions",
         "level": 2
       },
       {
-        "id": "solve-rational-eq",
+        "id": "alg2-rf-F",
         "unit": "rational-functions",
         "level": 2
       },
       {
-        "id": "hole-or-asymptote",
+        "id": "alg2-rf-G",
         "unit": "rational-functions",
         "level": 3
       },
       {
-        "id": "arith-find-d",
+        "id": "alg2-rf-H",
+        "unit": "rational-functions",
+        "level": 3
+      },
+      {
+        "id": "alg2-rf-Challenge",
+        "unit": "rational-functions",
+        "level": 3
+      },
+      {
+        "id": "alg2-sq-A",
         "unit": "sequences-and-series",
         "level": 1
       },
       {
-        "id": "arith-nth",
+        "id": "alg2-sq-B",
         "unit": "sequences-and-series",
         "level": 1
       },
       {
-        "id": "geo-nth",
+        "id": "alg2-sq-C",
         "unit": "sequences-and-series",
         "level": 1
       },
       {
-        "id": "arith-sum",
+        "id": "alg2-sq-D",
         "unit": "sequences-and-series",
         "level": 2
       },
       {
-        "id": "geo-sum",
+        "id": "alg2-sq-E",
         "unit": "sequences-and-series",
         "level": 2
       },
       {
-        "id": "which-term",
+        "id": "alg2-sq-F",
         "unit": "sequences-and-series",
         "level": 2
       },
       {
-        "id": "geo-two-terms",
+        "id": "alg2-sq-G",
+        "unit": "sequences-and-series",
+        "level": 2
+      },
+      {
+        "id": "alg2-sq-H",
         "unit": "sequences-and-series",
         "level": 3
       },
       {
-        "id": "infinite-geo",
+        "id": "alg2-sq-Challenge",
         "unit": "sequences-and-series",
         "level": 3
       }

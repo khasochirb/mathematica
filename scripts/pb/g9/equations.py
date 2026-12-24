@@ -30,7 +30,7 @@ MASTERY = {
         ("$0 = 0$ гарсныг $x = 0$ гэж ойлгох.", "Reading $0 = 0$ as $x = 0$."),
         ("Томьёоны нэг л гишүүнийг хуваах.", "Dividing only one term of a formula."),
         ("Гүйцэх хөдөлгөөнд хурдуудыг нэмэх.", "Adding the speeds when one traveller chases the other."),
-        ("Эзлэхүүнийг тооцохгүйгээр хувиудын дунджийг авах.", "Averaging percents without looking at the amounts."),
+        ("Эзэлхүүнийг тооцохгүйгээр хувиудын дунджийг авах.", "Averaging percents without looking at the amounts."),
     ],
     "canDo": ("Шинэ бодлогод нэг үл мэдэгдэгч сонгож, бусдыг түүгээр илэрхийлэн тэгшитгэл зохиож, яг асуусан зүйлд хариулна.",
               "Choose one unknown in an unfamiliar story, write everything else with it, solve, and answer exactly what was asked."),
@@ -266,7 +266,7 @@ def _(v, w, h):
 def _(p, n, q):
     c, d = Q(p, 100), Q(q * n, 100)
     return P(f"$x$ л ${p}\\%$ шүүстэй ундаанд ${n}$ л ${q}\\%$ шүүстэй ундаа нэмэв. Холимогт хэдэн литр цэвэр шүүс байгааг $x$-ээр илэрхийлээрэй. Аравтын бутархай ашиглана.", f"${n}$ L of a ${q}\\%$ juice drink is added to $x$ L of a ${p}\\%$ juice drink. Write the number of litres of pure juice in the mixture in terms of $x$. Use decimals.", f"${dlin(c, d)}$",
-             [(f"${dlin(c, n)}$", "partial-answer", (f"${n}$ л нь бүгд цэвэр шүүс биш.", f"The ${n}$ L is not all pure juice.")), (f"${p}x + {q*n}$", "arith", ("Хувийг аравтын бутархайд шилжүүлээгүй байна.", "The percents were not turned into decimals.")), (f"${dec(c + Q(q, 100))}(x + {n})$", "averaged-percents", ("Хувиудыг шууд нэмж болохгүй. Ундаа бүрийн цэвэр шүүсийг тусад нь олоорой.", "The percents cannot simply be added. Find the pure juice in each drink separately.")), (f"${dlin(1, n)}$", "partial-answer", ("Энэ нь холимгийн нийт эзлэхүүн.", "That is the total volume of the mixture."))],
+             [(f"${dlin(c, n)}$", "partial-answer", (f"${n}$ л нь бүгд цэвэр шүүс биш.", f"The ${n}$ L is not all pure juice.")), (f"${p}x + {q*n}$", "arith", ("Хувийг аравтын бутархайд шилжүүлээгүй байна.", "The percents were not turned into decimals.")), (f"${dec(c + Q(q, 100))}(x + {n})$", "averaged-percents", ("Хувиудыг шууд нэмж болохгүй. Ундаа бүрийн цэвэр шүүсийг тусад нь олоорой.", "The percents cannot simply be added. Find the pure juice in each drink separately.")), (f"${dlin(1, n)}$", "partial-answer", ("Энэ нь холимгийн нийт эзэлхүүн.", "That is the total volume of the mixture."))],
              (f"${dec(c)}x$ ба ${dec(Q(q, 100))} \\cdot {n} = {dec(d)}$ нийлээд ${dlin(c, d)}$.", f"${dec(c)}x$ and ${dec(Q(q, 100))} \\cdot {n} = {dec(d)}$ together give ${dlin(c, d)}$."), ("Ундаа тус бүрд хэдэн литр цэвэр шүүс байна вэ?", "How much pure juice does each drink hold?"), [f"Eq({S(d)}, Rational({q}, 100)*{n})", f"Eq({S(c)}*100, {p})"])
 
 

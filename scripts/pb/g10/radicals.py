@@ -702,9 +702,9 @@ def _(t, L):
 def _(s, q):
     a = rt(q)
     v = rt(q, q)
-    return P(f"Кубын гадаргуугийн талбай ${s}$ см². Эзлэхүүнийг хамгийн энгийн язгуур хэлбэрээр олоорой.", f"The surface area of a cube is ${s}$ cm². Find its volume in simplest radical form.",
+    return P(f"Кубын гадаргуугийн талбай ${s}$ см². Эзэлхүүнийг хамгийн энгийн язгуур хэлбэрээр олоорой.", f"The surface area of a cube is ${s}$ cm². Find its volume in simplest radical form.",
              (f"${v}$ см³", f"${v}$ cm³"), [((f"${a}$ см³", f"${a}$ cm³"), "ra-halfway", ("Энэ нь кубын ирмэгийн урт.", "That is the length of an edge.")), ((f"${q}$ см³", f"${q}$ cm³"), "ra-halfway", ("Энэ нь нэг талсын талбай.", "That is the area of one face.")), ((f"${rt(q, 2 * q)}$ см³", f"${rt(q, 2 * q)}$ cm³"), "ra-slip")],
-             (f"Нэг талсын талбай ${s} \\div 6 = {q}$. Ирмэг нь ${R(q)} = {a}$. Эзлэхүүн нь ${q} \\cdot {a} = {v}$ см³.", f"One face has area ${s} \\div 6 = {q}$. The edge is ${R(q)} = {a}$. The volume is ${q} \\cdot {a} = {v}$ cm³."),
+             (f"Нэг талсын талбай ${s} \\div 6 = {q}$. Ирмэг нь ${R(q)} = {a}$. Эзэлхүүн нь ${q} \\cdot {a} = {v}$ см³.", f"One face has area ${s} \\div 6 = {q}$. The edge is ${R(q)} = {a}$. The volume is ${q} \\cdot {a} = {v}$ cm³."),
              ("Куб зургаан тэнцүү талстай.", "A cube has six equal faces."), [num(f"{R(q)}^3", v), f"Eq(6*{q}, {s})"], fig=cube_fig())
 
 
@@ -749,7 +749,7 @@ def _(V, U, g, v, a, b):
     gr = lambda t: (f"${rat(t)}$ г", f"${rat(t)}$ g")
     e = f"\\left({F(U, V)}\\right)"
     return P(f"Хоёр төсөөтэй сав ${V}$ л ба ${U}$ л багтаамжтай. Гадаргууг ижил зузаантай будахад бага саванд ${g}$ г будаг орсон. Их саванд хэдэн грамм будаг орох вэ?", f"Two similar containers hold ${V}$ L and ${U}$ L. Painting the surface of the smaller one takes ${g}$ g of paint. How many grams does the larger one need for the same thickness?",
-             gr(v), [(gr(Q(g * U, V)), "ra-linear", ("Энэ нь эзлэхүүний харьцаа. Будаг гадаргууд ордог.", "That is the ratio of the volumes. Paint covers the surface.")), (gr(Q(g * b, a)), "ra-power-lost", ("Энэ нь уртын харьцаа. Талбайн харьцаа түүний квадрат.", "That is the ratio of the lengths. The ratio of the areas is its square.")), (gr(Q(g * a * a, b * b)), "ra-slip", ("Их саванд бага савнаас илүү будаг орох ёстой.", "The larger container needs more paint than the smaller one."))],
+             gr(v), [(gr(Q(g * U, V)), "ra-linear", ("Энэ нь эзэлхүүний харьцаа. Будаг гадаргууд ордог.", "That is the ratio of the volumes. Paint covers the surface.")), (gr(Q(g * b, a)), "ra-power-lost", ("Энэ нь уртын харьцаа. Талбайн харьцаа түүний квадрат.", "That is the ratio of the lengths. The ratio of the areas is its square.")), (gr(Q(g * a * a, b * b)), "ra-slip", ("Их саванд бага савнаас илүү будаг орох ёстой.", "The larger container needs more paint than the smaller one."))],
              (f"Уртын харьцаа ${e}^{{{F(1, 3)}}} = {F(b, a)}$, талбайн харьцаа $\\left({F(b, a)}\\right)^2 = {F(b * b, a * a)}$. Будаг ${g} \\cdot {F(b * b, a * a)} = {v}$ г.", f"The ratio of lengths is ${e}^{{{F(1, 3)}}} = {F(b, a)}$ and the ratio of areas is $\\left({F(b, a)}\\right)^2 = {F(b * b, a * a)}$. The paint is ${g} \\cdot {F(b * b, a * a)} = {v}$ g."),
              ("Багтаамжийн харьцаанаас уртын харьцааг, дараа нь талбайн харьцааг олоорой.", "From the ratio of the volumes find the ratio of the lengths, then of the areas."), [f"Eq({g}*Rational({U},{V})**Rational(2,3), {v})"])
 

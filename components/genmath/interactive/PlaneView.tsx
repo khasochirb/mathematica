@@ -70,8 +70,9 @@ function Grid({ spec }: { spec: PlaneSpec }) {
   const long = (l?: string) => (l ?? "").length > 3;
   // The y numbers stand left of the y axis; when the grid starts there they need the room.
   const digits = Math.max(...ticks(y0, y1, spec.yStep ?? 1).map((y) => String(y).length));
+  // The x numbers hang under the x axis, and need the room when the grid starts there.
   const side = spec.bare ? 0 : digits * 6.5 + 6 + (x0 / (x1 - x0)) * W;
-  const pad = data ? { ...PAD, r, b: spec.xLabel ? 38 : PAD.b, t: spec.yLabel ? 24 : PAD.t } : { l: Math.max(12, side), r, t: long(spec.yLabel) ? 28 : 16, b: long(spec.xLabel) ? 28 : named ? 16 : 12 };
+  const pad = data ? { ...PAD, r, b: spec.xLabel ? 38 : PAD.b, t: spec.yLabel ? 24 : PAD.t } : { l: Math.max(12, side), r, t: long(spec.yLabel) ? 28 : 16, b: Math.max(long(spec.xLabel) ? 28 : named ? 16 : 12, spec.bare ? 0 : 16 - (Math.max(0, -y0) / (y1 - y0)) * H) };
   const px = (x: number) => pad.l + ((x - x0) / (x1 - x0)) * W;
   const py = (y: number) => pad.t + H - ((y - y0) / (y1 - y0)) * H;
   const ax = data ? x0 : 0; // where the y axis stands
