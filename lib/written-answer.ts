@@ -589,6 +589,9 @@ function sameWords(got: string, want: string): Same {
   if (!g) return "unknown";
   if (g === w || g === words(want)) return "shape";
   if (NONE.test(g) && NONE.test(w)) return "shape";
+  // "all numbers", "бүх бодит тоо" for "any number", "дурын тоо".
+  const all = /^(?:any|all|every|дурын|бүх|аливаа)(?: (?:real|бодит))? (?:numbers?|тоо)$/;
+  if (all.test(w) && all.test(g)) return "shape";
   // "always true" for "always".
   const ever = /^(always|sometimes|never)(?: true)?$/;
   if (ever.test(w) && ever.test(g)) return ever.exec(w)![1] === ever.exec(g)![1] ? "shape" : "no";

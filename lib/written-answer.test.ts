@@ -77,6 +77,8 @@ describe("a right answer, however it is typed", () => {
     ["2sin(theta)", "$2\\sin\\theta$"],
     ["tan α", "$\\tan \\alpha$"],
     ["∛10", "$\\sqrt[3]{10}$"],
+    ["бүх бодит тоо", "дурын тоо"],
+    ["all real numbers", "any number"],
     ["15 = 4a + 3", "$4a + 3 = 15$"],
     ["0, 1, 3", "$\\{0,\\ 1,\\ 3\\}$"],
     ["3; 1; 0", "$\\{0,\\ 1,\\ 3\\}$"],
