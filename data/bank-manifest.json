@@ -6508,7 +6508,7 @@
     "slug": "9",
     "title": "Grade 9",
     "titleMn": "9-р анги",
-    "blurb": "The Mid school band's exit level, drilled by topic — equations and inequalities through functions, models, and data. Level 3 sits at high-school-entrance difficulty.",
+    "blurb": "Unit-by-unit practice for the whole Grade 9 year — equations and formulas, inequalities and absolute value, functions, linear models, systems of inequalities, piecewise graphs, and data distributions.",
     "courseLadder": true,
     "unitCount": 7,
     "problemCount": 1230,
@@ -6834,218 +6834,323 @@
     "slug": "12",
     "title": "Grade 12",
     "titleMn": "12-р анги",
-    "blurb": "The High school band's exit level, drilled by topic — trig identities and limits through calculus, vectors and conics. Level 3 sits at ЭШ difficulty.",
+    "blurb": "Unit-by-unit practice for the whole Grade 12 year — trigonometric identities, limits and continuity, derivatives and their uses, integrals, vectors, and conic sections.",
     "courseLadder": true,
     "unitCount": 7,
-    "problemCount": 1327,
+    "problemCount": 1308,
     "forms": [
       {
-        "id": "G12-TI1",
+        "id": "g12-ti-A",
         "unit": "trigonometric-identities",
         "level": 1
       },
       {
-        "id": "G12-TI2",
+        "id": "g12-ti-B",
+        "unit": "trigonometric-identities",
+        "level": 1
+      },
+      {
+        "id": "g12-ti-C",
         "unit": "trigonometric-identities",
         "level": 2
       },
       {
-        "id": "G12-TI3",
+        "id": "g12-ti-D",
+        "unit": "trigonometric-identities",
+        "level": 2
+      },
+      {
+        "id": "g12-ti-E",
+        "unit": "trigonometric-identities",
+        "level": 2
+      },
+      {
+        "id": "g12-ti-F",
+        "unit": "trigonometric-identities",
+        "level": 2
+      },
+      {
+        "id": "g12-ti-G",
         "unit": "trigonometric-identities",
         "level": 3
       },
       {
-        "id": "G12-LC1",
+        "id": "g12-ti-H",
+        "unit": "trigonometric-identities",
+        "level": 3
+      },
+      {
+        "id": "g12-ti-Challenge",
+        "unit": "trigonometric-identities",
+        "level": 3
+      },
+      {
+        "id": "g12-lc-A",
         "unit": "limits-and-continuity",
         "level": 1
       },
       {
-        "id": "G12-LC2",
+        "id": "g12-lc-B",
+        "unit": "limits-and-continuity",
+        "level": 1
+      },
+      {
+        "id": "g12-lc-C",
         "unit": "limits-and-continuity",
         "level": 2
       },
       {
-        "id": "G12-LC3",
+        "id": "g12-lc-D",
+        "unit": "limits-and-continuity",
+        "level": 2
+      },
+      {
+        "id": "g12-lc-E",
+        "unit": "limits-and-continuity",
+        "level": 2
+      },
+      {
+        "id": "g12-lc-F",
+        "unit": "limits-and-continuity",
+        "level": 2
+      },
+      {
+        "id": "g12-lc-G",
+        "unit": "limits-and-continuity",
+        "level": 2
+      },
+      {
+        "id": "g12-lc-H",
         "unit": "limits-and-continuity",
         "level": 3
       },
       {
-        "id": "G12-DV1",
+        "id": "g12-lc-Challenge",
+        "unit": "limits-and-continuity",
+        "level": 3
+      },
+      {
+        "id": "g12-dv-A",
         "unit": "derivatives",
         "level": 1
       },
       {
-        "id": "G12-DV2",
+        "id": "g12-dv-B",
+        "unit": "derivatives",
+        "level": 1
+      },
+      {
+        "id": "g12-dv-C",
+        "unit": "derivatives",
+        "level": 1
+      },
+      {
+        "id": "g12-dv-D",
         "unit": "derivatives",
         "level": 2
       },
       {
-        "id": "G12-DV3",
+        "id": "g12-dv-E",
+        "unit": "derivatives",
+        "level": 2
+      },
+      {
+        "id": "g12-dv-F",
+        "unit": "derivatives",
+        "level": 2
+      },
+      {
+        "id": "g12-dv-G",
+        "unit": "derivatives",
+        "level": 2
+      },
+      {
+        "id": "g12-dv-H",
         "unit": "derivatives",
         "level": 3
       },
       {
-        "id": "G12-AD1",
+        "id": "g12-dv-Challenge",
+        "unit": "derivatives",
+        "level": 3
+      },
+      {
+        "id": "g12-ad-A",
         "unit": "applications-of-derivatives",
         "level": 1
       },
       {
-        "id": "G12-AD2",
+        "id": "g12-ad-B",
+        "unit": "applications-of-derivatives",
+        "level": 1
+      },
+      {
+        "id": "g12-ad-C",
         "unit": "applications-of-derivatives",
         "level": 2
       },
       {
-        "id": "G12-AD3",
+        "id": "g12-ad-D",
+        "unit": "applications-of-derivatives",
+        "level": 2
+      },
+      {
+        "id": "g12-ad-E",
+        "unit": "applications-of-derivatives",
+        "level": 2
+      },
+      {
+        "id": "g12-ad-F",
+        "unit": "applications-of-derivatives",
+        "level": 2
+      },
+      {
+        "id": "g12-ad-G",
+        "unit": "applications-of-derivatives",
+        "level": 2
+      },
+      {
+        "id": "g12-ad-H",
         "unit": "applications-of-derivatives",
         "level": 3
       },
       {
-        "id": "G12-IG1",
+        "id": "g12-ad-Challenge",
+        "unit": "applications-of-derivatives",
+        "level": 3
+      },
+      {
+        "id": "g12-in-A",
         "unit": "integrals",
         "level": 1
       },
       {
-        "id": "G12-IG2",
+        "id": "g12-in-B",
+        "unit": "integrals",
+        "level": 1
+      },
+      {
+        "id": "g12-in-C",
         "unit": "integrals",
         "level": 2
       },
       {
-        "id": "G12-IG3",
+        "id": "g12-in-D",
+        "unit": "integrals",
+        "level": 2
+      },
+      {
+        "id": "g12-in-E",
+        "unit": "integrals",
+        "level": 2
+      },
+      {
+        "id": "g12-in-F",
+        "unit": "integrals",
+        "level": 2
+      },
+      {
+        "id": "g12-in-G",
+        "unit": "integrals",
+        "level": 2
+      },
+      {
+        "id": "g12-in-H",
         "unit": "integrals",
         "level": 3
       },
       {
-        "id": "G12-VC1",
+        "id": "g12-in-Challenge",
+        "unit": "integrals",
+        "level": 3
+      },
+      {
+        "id": "g12-ve-A",
         "unit": "vectors",
         "level": 1
       },
       {
-        "id": "G12-VC2",
+        "id": "g12-ve-B",
+        "unit": "vectors",
+        "level": 1
+      },
+      {
+        "id": "g12-ve-C",
+        "unit": "vectors",
+        "level": 1
+      },
+      {
+        "id": "g12-ve-D",
         "unit": "vectors",
         "level": 2
       },
       {
-        "id": "G12-VC3",
+        "id": "g12-ve-E",
+        "unit": "vectors",
+        "level": 2
+      },
+      {
+        "id": "g12-ve-F",
+        "unit": "vectors",
+        "level": 2
+      },
+      {
+        "id": "g12-ve-G",
         "unit": "vectors",
         "level": 3
       },
       {
-        "id": "G12-CS1",
+        "id": "g12-ve-H",
+        "unit": "vectors",
+        "level": 3
+      },
+      {
+        "id": "g12-ve-Challenge",
+        "unit": "vectors",
+        "level": 3
+      },
+      {
+        "id": "g12-cs-A",
         "unit": "conic-sections",
         "level": 1
       },
       {
-        "id": "G12-CS2",
+        "id": "g12-cs-B",
         "unit": "conic-sections",
         "level": 2
       },
       {
-        "id": "G12-CS3",
-        "unit": "conic-sections",
-        "level": 3
-      },
-      {
-        "id": "G12-TI4",
-        "unit": "trigonometric-identities",
-        "level": 1
-      },
-      {
-        "id": "G12-TI5",
-        "unit": "trigonometric-identities",
-        "level": 2
-      },
-      {
-        "id": "G12-TI6",
-        "unit": "trigonometric-identities",
-        "level": 3
-      },
-      {
-        "id": "G12-LC4",
-        "unit": "limits-and-continuity",
-        "level": 1
-      },
-      {
-        "id": "G12-LC5",
-        "unit": "limits-and-continuity",
-        "level": 2
-      },
-      {
-        "id": "G12-LC6",
-        "unit": "limits-and-continuity",
-        "level": 3
-      },
-      {
-        "id": "G12-DV4",
-        "unit": "derivatives",
-        "level": 1
-      },
-      {
-        "id": "G12-DV5",
-        "unit": "derivatives",
-        "level": 2
-      },
-      {
-        "id": "G12-DV6",
-        "unit": "derivatives",
-        "level": 3
-      },
-      {
-        "id": "G12-AD4",
-        "unit": "applications-of-derivatives",
-        "level": 1
-      },
-      {
-        "id": "G12-AD5",
-        "unit": "applications-of-derivatives",
-        "level": 2
-      },
-      {
-        "id": "G12-AD6",
-        "unit": "applications-of-derivatives",
-        "level": 3
-      },
-      {
-        "id": "G12-IG4",
-        "unit": "integrals",
-        "level": 1
-      },
-      {
-        "id": "G12-IG5",
-        "unit": "integrals",
-        "level": 2
-      },
-      {
-        "id": "G12-IG6",
-        "unit": "integrals",
-        "level": 3
-      },
-      {
-        "id": "G12-VC4",
-        "unit": "vectors",
-        "level": 1
-      },
-      {
-        "id": "G12-VC5",
-        "unit": "vectors",
-        "level": 2
-      },
-      {
-        "id": "G12-VC6",
-        "unit": "vectors",
-        "level": 3
-      },
-      {
-        "id": "G12-CS4",
+        "id": "g12-cs-C",
         "unit": "conic-sections",
         "level": 1
       },
       {
-        "id": "G12-CS5",
+        "id": "g12-cs-D",
         "unit": "conic-sections",
         "level": 2
       },
       {
-        "id": "G12-CS6",
+        "id": "g12-cs-E",
+        "unit": "conic-sections",
+        "level": 2
+      },
+      {
+        "id": "g12-cs-F",
+        "unit": "conic-sections",
+        "level": 2
+      },
+      {
+        "id": "g12-cs-G",
+        "unit": "conic-sections",
+        "level": 3
+      },
+      {
+        "id": "g12-cs-H",
+        "unit": "conic-sections",
+        "level": 3
+      },
+      {
+        "id": "g12-cs-Challenge",
         "unit": "conic-sections",
         "level": 3
       }
