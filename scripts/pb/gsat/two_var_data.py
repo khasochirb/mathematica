@@ -353,7 +353,7 @@ def _(l, rs, x):
              fig=plane(x=(0, 10), y=(-5, 5), points=[(float(a), float(b)) for a, b in rs], xLabel="x", yLabel="Residual"))
 
 
-@C.kind("figure", 2, [(((1, 3), (2, 1), (3, -1), (4, -2), (5, -3), (6, -2), (7, -1), (8, 1), (9, 3)), "no"), (((1, 1), (2, -2), (3, 0), (4, 2), (5, -1), (6, -2), (7, 2), (8, 1), (9, -1)), "yes"), (((1, -4), (2, -2), (3, 0), (4, 2), (5, 3), (6, 2), (7, 1), (8, -1), (9, -3)), "no")])
+@C.kind("explain", 2, [(((1, 3), (2, 1), (3, -1), (4, -2), (5, -3), (6, -2), (7, -1), (8, 1), (9, 3)), "no"), (((1, 1), (2, -2), (3, 0), (4, 2), (5, -1), (6, -2), (7, 2), (8, 1), (9, -1)), "yes"), (((1, -4), (2, -2), (3, 0), (4, 2), (5, 3), (6, 2), (7, 1), (8, -1), (9, -3)), "no")])
 def _(rs, a):
     return E("A line was fitted to some data. The graph shows the residual for each value of $x$. Is a straight line a suitable kind of model for these data? Write yes or no.",
              a, [("yes" if a == "no" else "no", "wrong-idea", "The residuals follow a clear curve, so the data bend away from the line in a regular way." if a == "no" else "The residuals are small and show no pattern, and this is what a good fit looks like."), ("only for small $x$", "wrong-idea", "Look at the pattern of all the residuals together."), ("only for large $x$", "wrong-idea", "Look at the pattern of all the residuals together.")],

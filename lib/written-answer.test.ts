@@ -76,6 +76,8 @@ describe("a right answer, however it is typed", () => {
     ["50 cos(θ) sin(θ)", "$50\\sin \\theta \\cos \\theta$"],
     ["2sin(theta)", "$2\\sin\\theta$"],
     ["tan α", "$\\tan \\alpha$"],
+    ["9/cos28", "$\\frac{9}{\\cos 28^\\circ}$"],
+    ["x = 9/cos(28°)", "$x = \\frac{9}{\\cos 28^{\\circ}}$"],
   ])("%s for %s", (typed, right) => expect(k(typed, right)).toBe("correct"));
 });
 

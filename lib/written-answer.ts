@@ -85,7 +85,7 @@ export function plainMath(raw: string): string {
     .replace(/\\(?:left|right|displaystyle|limits)/g, "")
     .replace(/\\(?:text|textrm|mathrm|mbox|mathbf|operatorname|vec|overrightarrow)\{([^{}]*)\}/g, " $1 ")
     .replace(/\\(?:qquad|quad|[!,;: ])/g, " ")
-    .replace(/\^\s*\{?\\circ\}?|°/g, " ")
+    .replace(/\^\s*(?:\{\s*\\circ\s*\}|\\circ)|°/g, " ")
     .replace(/\\?%/g, " % ");
   // 2\frac{1}{3} and a typed "2 1/3" are mixed numbers, not products.
   s = s

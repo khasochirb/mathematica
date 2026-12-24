@@ -522,7 +522,7 @@ def _(p, q):
              "Write an equation with a multiplier on each side.", [f"Eq(100*(solve((1+Rational({p},100))-(1-Rational({q},100))*x, x)[0]-1), {S(100 * (k - 1))})"])
 
 
-@G.kind("conceptual", 3, [("A price rises by $p\\%$ and then falls by $p\\%$, where $0 < p < 100$. The final price is lower than the starting price", "Always", "The multiplier is $\\left(1 + \\frac{p}{100}\\right)\\left(1 - \\frac{p}{100}\\right) = 1 - \\left(\\frac{p}{100}\\right)^2$, which is less than $1$."),
+@G.kind("explain", 3, [("A price rises by $p\\%$ and then falls by $p\\%$, where $0 < p < 100$. The final price is lower than the starting price", "Always", "The multiplier is $\\left(1 + \\frac{p}{100}\\right)\\left(1 - \\frac{p}{100}\\right) = 1 - \\left(\\frac{p}{100}\\right)^2$, which is less than $1$."),
                            ("Anna is paid $p\\%$ more than Ben, where $p > 0$. Then Ben is paid $p\\%$ less than Anna", "Never", "The difference is the same number of dollars, but Anna's pay is larger than Ben's. So it is a smaller percent of Anna's pay."),
                            ("A price rises by $20\\%$ and then falls by $p\\%$, where $0 < p < 100$. The final price is lower than the starting price", "Sometimes", "With $p = 10$ the multiplier is $1.2 \\cdot 0.9 = 1.08$, which is higher. With $p = 50$ it is $1.2 \\cdot 0.5 = 0.6$, which is lower.")])
 def _(s, r, why):

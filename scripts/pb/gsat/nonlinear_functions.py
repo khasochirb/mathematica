@@ -620,7 +620,7 @@ def _(h, k, d):
              "How far is each intercept from the axis of symmetry?", [f"Eq({S(a)}*Rational({d},2)**2+({k}), 0)"])
 
 
-@H.kind("conceptual", 3, [("If $c < 0$, the graph of $y = x^2 + bx + c$ has two $x$-intercepts", "Always", "The parabola opens upward and passes through $(0,\\ c)$, below the $x$-axis. It must cross the axis on both sides of that point.", "Where is the point with $x = 0$?"),
+@H.kind("explain", 3, [("If $c < 0$, the graph of $y = x^2 + bx + c$ has two $x$-intercepts", "Always", "The parabola opens upward and passes through $(0,\\ c)$, below the $x$-axis. It must cross the axis on both sides of that point.", "Where is the point with $x = 0$?"),
                            ("If $f$ is a quadratic function and $f(1) = f(7)$, then the least value of $f(x)$ is at $x = 4$", "Sometimes", "The axis of symmetry is $x = 4$. If the parabola opens upward, the least value is there. If it opens downward, the greatest value is there.", "Think about both directions in which a parabola can open."),
                            ("If $a > 0$ and $b > 1$, the graph of $y = a(b)^x + 5$ crosses the $x$-axis", "Never", "$a(b)^x$ is always positive, so $y$ is always greater than $5$.", "Can $a(b)^x$ be negative?")])
 def _(s, r, why, hint):
