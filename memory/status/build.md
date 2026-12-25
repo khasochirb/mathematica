@@ -14,6 +14,12 @@ touching any of those; it is not summarised here.
 
 ---
 
+## 2026-12-25 09:40 UTC — mode: content
+**Did:** Geometry bank rebuilt by kind (13 units, 2,154 problems, MN+EN), every unit solved blind by a second checker. The build ran out of memory with it in, so banks are now read from disk when a page needs them (`lib/bank-file.ts`) instead of static imports, and stored one problem per line (`scripts/bank_json.py`; 104 to 60 MB). Answer checker reads geometry names, sums of angles and `=>`. Deployed on Khas's "yes". Trigonometry bank started on the branch.
+**Landed where:** production, `dd976d8` (dpl_3HVk3kncrvHvaygRm6AUou2EeCx4, READY; live page and health flags checked, no runtime errors in the first minutes). Roll back to `988ba79`. No migrations. Trigonometry: branch `claude/grade-6-math-verify-xe1tak` only.
+**Blocked on:** nothing. A signed-in PDF download on the live site is still to be tried by Khas; it now reads the bank files at run time.
+**Others should know:** Security: until this deploy the static browser chunk of `/math/print` held every problem bank with its answers (`PrintSheet`, a client component, imported a helper from `lib/pdf/sheet.ts`). Fixed; `lib/bank-split.test.ts` now follows client imports, and `lib/bank-file.ts` uses `fs`, so a client import fails the build. `next build` peaks near 6 GB instead of 11.
+
 ## 2026-12-25 00:10 UTC — mode: content
 **Did:** Algebra 2 bank rebuilt by kind (8 units, 1,338 problems, MN+EN), every unit solved blind by a second checker; answer checker now reads root indices, log bases and swapped sides; «эзэлхүүн» spelled one way. Deployed on Khas's "deploy Algebra 2 when ready". Geometry bank started on the branch (figure marks and solids in the kit).
 **Landed where:** production, `889ab9e` (dpl_C6zNuEzDGBCqqqs99BJ5NCfqg6yT, READY; live page and health flags checked, no runtime errors). Roll back to `a63b705`. Geometry: branch `claude/grade-6-math-verify-xe1tak` only.
