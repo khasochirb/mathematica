@@ -1344,185 +1344,275 @@
     "blurb": "Unit-by-unit practice for the Trigonometry course — right triangles to identities and the laws.",
     "courseLadder": true,
     "unitCount": 6,
-    "problemCount": 741,
+    "problemCount": 990,
     "forms": [
       {
-        "id": "ratio-choice",
+        "id": "tri-rt-A",
         "unit": "right-triangle-trigonometry",
         "level": 1
       },
       {
-        "id": "right-triangle-side",
+        "id": "tri-rt-B",
         "unit": "right-triangle-trigonometry",
         "level": 1
       },
       {
-        "id": "elevation-depression",
+        "id": "tri-rt-C",
+        "unit": "right-triangle-trigonometry",
+        "level": 1
+      },
+      {
+        "id": "tri-rt-D",
         "unit": "right-triangle-trigonometry",
         "level": 2
       },
       {
-        "id": "find-the-angle",
+        "id": "tri-rt-E",
         "unit": "right-triangle-trigonometry",
         "level": 2
       },
       {
-        "id": "hypotenuse-from-angle",
+        "id": "tri-rt-F",
         "unit": "right-triangle-trigonometry",
         "level": 2
       },
       {
-        "id": "sin-to-cos-tan",
+        "id": "tri-rt-G",
         "unit": "right-triangle-trigonometry",
-        "level": 2
+        "level": 3
       },
       {
-        "id": "exact-values",
+        "id": "tri-rt-H",
+        "unit": "right-triangle-trigonometry",
+        "level": 3
+      },
+      {
+        "id": "tri-rt-Challenge",
+        "unit": "right-triangle-trigonometry",
+        "level": 3
+      },
+      {
+        "id": "tri-sp-A",
         "unit": "special-triangles-and-exact-values",
         "level": 1
       },
       {
-        "id": "quadrant-signs",
+        "id": "tri-sp-B",
         "unit": "special-triangles-and-exact-values",
         "level": 1
       },
       {
-        "id": "special-triangle-sides",
+        "id": "tri-sp-C",
         "unit": "special-triangles-and-exact-values",
         "level": 1
       },
       {
-        "id": "tan-exact",
-        "unit": "special-triangles-and-exact-values",
-        "level": 1
-      },
-      {
-        "id": "exact-value-combo",
+        "id": "tri-sp-D",
         "unit": "special-triangles-and-exact-values",
         "level": 2
       },
       {
-        "id": "reciprocal-ratios",
+        "id": "tri-sp-E",
         "unit": "special-triangles-and-exact-values",
         "level": 2
       },
       {
-        "id": "angle-quadrant",
+        "id": "tri-sp-F",
+        "unit": "special-triangles-and-exact-values",
+        "level": 2
+      },
+      {
+        "id": "tri-sp-G",
+        "unit": "special-triangles-and-exact-values",
+        "level": 3
+      },
+      {
+        "id": "tri-sp-H",
+        "unit": "special-triangles-and-exact-values",
+        "level": 3
+      },
+      {
+        "id": "tri-sp-Challenge",
+        "unit": "special-triangles-and-exact-values",
+        "level": 3
+      },
+      {
+        "id": "tri-uc-A",
         "unit": "radians-and-the-unit-circle",
         "level": 1
       },
       {
-        "id": "coterminal",
+        "id": "tri-uc-B",
         "unit": "radians-and-the-unit-circle",
         "level": 1
       },
       {
-        "id": "deg-rad",
+        "id": "tri-uc-C",
+        "unit": "radians-and-the-unit-circle",
+        "level": 2
+      },
+      {
+        "id": "tri-uc-D",
         "unit": "radians-and-the-unit-circle",
         "level": 1
       },
       {
-        "id": "arc-length",
+        "id": "tri-uc-E",
         "unit": "radians-and-the-unit-circle",
         "level": 2
       },
       {
-        "id": "reference-angle",
+        "id": "tri-uc-F",
         "unit": "radians-and-the-unit-circle",
         "level": 2
       },
       {
-        "id": "sector-area-radians",
+        "id": "tri-uc-G",
         "unit": "radians-and-the-unit-circle",
-        "level": 2
+        "level": 3
       },
       {
-        "id": "amplitude-period",
+        "id": "tri-uc-H",
+        "unit": "radians-and-the-unit-circle",
+        "level": 3
+      },
+      {
+        "id": "tri-uc-Challenge",
+        "unit": "radians-and-the-unit-circle",
+        "level": 3
+      },
+      {
+        "id": "tri-gr-A",
         "unit": "graphs-of-trig-functions",
         "level": 1
       },
       {
-        "id": "midline",
+        "id": "tri-gr-B",
         "unit": "graphs-of-trig-functions",
         "level": 1
       },
       {
-        "id": "b-from-period",
+        "id": "tri-gr-C",
+        "unit": "graphs-of-trig-functions",
+        "level": 1
+      },
+      {
+        "id": "tri-gr-D",
         "unit": "graphs-of-trig-functions",
         "level": 2
       },
       {
-        "id": "max-min-value",
+        "id": "tri-gr-E",
         "unit": "graphs-of-trig-functions",
         "level": 2
       },
       {
-        "id": "tan-asymptotes",
+        "id": "tri-gr-F",
         "unit": "graphs-of-trig-functions",
         "level": 2
       },
       {
-        "id": "phase-shift",
+        "id": "tri-gr-G",
         "unit": "graphs-of-trig-functions",
         "level": 3
       },
       {
-        "id": "cofunction",
+        "id": "tri-gr-H",
+        "unit": "graphs-of-trig-functions",
+        "level": 3
+      },
+      {
+        "id": "tri-gr-Challenge",
+        "unit": "graphs-of-trig-functions",
+        "level": 3
+      },
+      {
+        "id": "tri-id-A",
+        "unit": "identities-and-equations",
+        "level": 1
+      },
+      {
+        "id": "tri-id-B",
+        "unit": "identities-and-equations",
+        "level": 1
+      },
+      {
+        "id": "tri-id-C",
         "unit": "identities-and-equations",
         "level": 2
       },
       {
-        "id": "pythagorean-identity",
+        "id": "tri-id-D",
         "unit": "identities-and-equations",
         "level": 2
       },
       {
-        "id": "solve-cos",
+        "id": "tri-id-E",
         "unit": "identities-and-equations",
         "level": 2
       },
       {
-        "id": "solve-sin",
+        "id": "tri-id-F",
         "unit": "identities-and-equations",
         "level": 2
       },
       {
-        "id": "double-angle",
+        "id": "tri-id-G",
         "unit": "identities-and-equations",
         "level": 3
       },
       {
-        "id": "simplify-expression",
+        "id": "tri-id-H",
         "unit": "identities-and-equations",
         "level": 3
       },
       {
-        "id": "law-of-sines-angle",
+        "id": "tri-id-Challenge",
+        "unit": "identities-and-equations",
+        "level": 3
+      },
+      {
+        "id": "tri-lw-A",
+        "unit": "laws-of-sines-and-cosines",
+        "level": 1
+      },
+      {
+        "id": "tri-lw-B",
+        "unit": "laws-of-sines-and-cosines",
+        "level": 1
+      },
+      {
+        "id": "tri-lw-C",
+        "unit": "laws-of-sines-and-cosines",
+        "level": 1
+      },
+      {
+        "id": "tri-lw-D",
         "unit": "laws-of-sines-and-cosines",
         "level": 2
       },
       {
-        "id": "triangle-area-sine",
+        "id": "tri-lw-E",
         "unit": "laws-of-sines-and-cosines",
         "level": 2
       },
       {
-        "id": "ambiguous-case",
+        "id": "tri-lw-F",
+        "unit": "laws-of-sines-and-cosines",
+        "level": 2
+      },
+      {
+        "id": "tri-lw-G",
+        "unit": "laws-of-sines-and-cosines",
+        "level": 2
+      },
+      {
+        "id": "tri-lw-H",
         "unit": "laws-of-sines-and-cosines",
         "level": 3
       },
       {
-        "id": "cos-from-sides",
-        "unit": "laws-of-sines-and-cosines",
-        "level": 3
-      },
-      {
-        "id": "law-of-cosines",
-        "unit": "laws-of-sines-and-cosines",
-        "level": 3
-      },
-      {
-        "id": "law-of-sines",
+        "id": "tri-lw-Challenge",
         "unit": "laws-of-sines-and-cosines",
         "level": 3
       }
