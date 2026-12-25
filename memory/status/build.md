@@ -14,6 +14,13 @@ touching any of those; it is not summarised here.
 
 ---
 
+## 2026-12-25 00:10 UTC — mode: content
+**Did:** Algebra 2 bank rebuilt by kind (8 units, 1,338 problems, MN+EN), every unit solved blind by a second checker; answer checker now reads root indices, log bases and swapped sides; «эзэлхүүн» spelled one way. Deployed on Khas's "deploy Algebra 2 when ready". Geometry bank started on the branch (figure marks and solids in the kit).
+**Landed where:** production, `889ab9e` (dpl_C6zNuEzDGBCqqqs99BJ5NCfqg6yT, READY; live page and health flags checked, no runtime errors). Roll back to `a63b705`. Geometry: branch `claude/grade-6-math-verify-xe1tak` only.
+**Blocked on:** nothing
+**Others should know:** `next build` now peaks near 11 GB of memory because every bank is a static import; run it alone. Geometry must not be deployed without Khas's word.
+
+
 ## 2026-12-24 23:40 UTC — mode: content
 **Did:** rebuilt the Algebra 1 problem bank by kind: 8 units, 1,323 problems, Mongolian and English, each unit solved blind by a separate checker. Answer marking now accepts swapped equation sides, sets without braces, and "all real numbers" for "any number".
 **Landed where:** production, commit `7fcfa2c` (deployment `dpl_8Rgss7xFBM3msLrDMmETXNeCmeRG`), rollback target `56b67eb`. Verified live: `/math/problem-bank/algebra-1/inequalities` serves the new problems, no runtime errors in the hour after. No migrations.
