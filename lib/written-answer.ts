@@ -683,6 +683,60 @@ function infinite(raw: string): number {
   return m ? (m[1] === "" || m[1] === "+" ? 1 : -1) : 0;
 }
 
+const LOOKALIKE: Record<string, string> = { А: "A", В: "B", С: "C", Е: "E", К: "K", М: "M", Н: "H", О: "O", Р: "P", Т: "T", Х: "X" };
+
+/**
+ * An answer made of the names in a figure (∠ABC, AB ∥ CD, △ABC ≅ △DEF, or a
+ * list of them) in one fixed spelling, or null when it is anything else.
+ * With `like`, the spelling of the right answer, signs a pupil leaves out are
+ * filled in: "abc" for ∠ABC, "AB || CD".
+ */
+function figureNames(raw: string, like?: string): string | null {
+  let s = raw
+    .replace(/\$|\\left|\\right|\\[,;: !]|°/g, " ")
+    .replace(/\\(?:overline|text|mathrm)\{([^{}]*)\}/g, " $1 ")
+    .replace(/(\w)_\{?(\d)\}?/g, "$1$2").replace(/[₀-₉]/g, (c) => String(c.charCodeAt(0) - 0x2080))
+    .replace(/\\(?:parallel|\|)|\|\|/g, "∥").replace(/\\perp/g, "⊥").replace(/\\cong|≡/g, "≅").replace(/\\sim(?:eq)?|∼/g, "~")
+    .replace(/\\(?:m?angle)(?![a-z])|(?<![a-zA-Z])angle\s|өнцөг\s/gi, "∠").replace(/\\triangle|(?<![a-zA-Z])triangle\s|гурвалжин\s|Δ/gi, "△");
+  if (like) {
+    if (!/[A-Z\u0410-\u042f]/.test(s)) s = s.replace(/(?<=^|[\s=∠△∥⊥≅~,;])[a-zа-я]{1,3}\d?(?=$|[\s=∠△∥⊥≅~,;])/g, (m) => (/^(?:ба|and)$/.test(m) ? m : m.toUpperCase()));
+    s = s.replace(/[АВСЕКМНОРТХ]/g, (c) => LOOKALIKE[c]);
+  }
+  const one = "[A-Z]'?\\d?";
+  const letters = (t: string): string[] => Array.from(t.match(/[A-Z]'?\d?/g) ?? []);
+  const term = (t: string): string | null => {
+    let x = t.replace(/\s+/g, "");
+    if (like && new RegExp(`^(?:${one}|\\d+)$`).test(x) && like.includes("∠")) x = `∠${x}`;
+    if (like && new RegExp(`^(?:${one}){3}$`).test(x)) x = (like.includes("△") ? "△" : "∠") + x;
+    if (new RegExp(`^(?:${one}){2}$`).test(x)) return letters(x).sort().join("");
+    if (new RegExp(`^∠(?:${one}|\\d+)$`).test(x) || new RegExp(`^△(?:${one}){3}$`).test(x)) return x;
+    if (new RegExp(`^∠(?:${one}){3}$`).test(x)) {
+      const [a, b, c] = letters(x);
+      return `∠${a < c ? a + b + c : c + b + a}`;
+    }
+    return null;
+  };
+  const item = (t: string): string | null => {
+    const ops = t.match(/[=∥⊥≅~]/g) ?? [];
+    if (new Set(ops).size > 1) return null;
+    const ts = t.split(/[=∥⊥≅~]/).map(term);
+    if (ts.some((x) => x === null)) return null;
+    const xs = ts as string[];
+    if (xs.length === 2 && xs.every((x) => x[0] === "△") && ops[0] !== "=") {
+      // The order of the corners says which match: ABC ≅ DEF is BCA ≅ EFD.
+      const [p, q] = xs.map(letters);
+      const way = (u: string[], w: string[]) => u.map((c, i) => c + w[i]).sort().join(" ");
+      return ops[0] + [way(p, q), way(q, p)].sort()[0];
+    }
+    return (ops[0] ?? "") + xs.map((x) => (x[0] === "△" && ops[0] === "=" ? `△${letters(x).sort().join("")}` : x)).sort().join(" ");
+  };
+  const items = s.split(/[,;]|\s(?:ба|and|болон)\s/).map((x) => x.trim()).filter(Boolean).map(item);
+  if (!items.length || items.some((x) => x === null)) return null;
+  // A lone AB is left to the expression reader: it may be a product.
+  if (!like && items.length === 1 && /^[A-Z]'?\d?[A-Z]'?\d?$/.test(items[0]!)) return null;
+  return items.sort().join(" ; ");
+}
+
 /**
  * Grade a written answer against the problem's own options: the right one, and
  * the wrong ones, each of which is a mistake we recognise.
@@ -707,6 +761,13 @@ export function checkWritten(input: string, v: { options: string[]; correctIndex
 
 function checkReading(input: string, v: { options: string[]; correctIndex: number }): WrittenVerdict {
   const correct = v.options[v.correctIndex] ?? "";
+  // ∠ABC is ∠CBA and AB = CD is DC = BA. Another name may still mean the same
+  // angle, so only a mistake we wrote down ourselves is marked wrong.
+  const named = figureNames(correct);
+  if (named) {
+    const mine = figureNames(input, named);
+    if (mine) return mine === named ? CORRECT : v.options.some((o, i) => i !== v.correctIndex && figureNames(o) === mine) ? INCORRECT : COMPARE;
+  }
   // "Put <, > or = between them": the answer is the sign alone.
   const sign = (s: string) => ({ "<": "<", ">": ">", "=": "=" } as Record<string, string>)[s.trim()];
   const want = sign(plainMath(correct));

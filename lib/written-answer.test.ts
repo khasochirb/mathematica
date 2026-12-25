@@ -266,3 +266,25 @@ describe("every practice problem", () => {
     expect(bad.length, bad.filter((_, i) => i % Math.ceil(bad.length / 40) === 0).join("\n")).toBe(0);
   });
 });
+
+describe("names in a figure", () => {
+  it.each([
+    ["∠CBA", "$\\angle ABC$"],
+    ["abc", "$\\angle ABC$"],
+    ["В", "$\\angle B$"], // typed with a Cyrillic letter
+    ["DC = BA", "$AB = CD$"],
+    ["∠D=∠A", "$\\angle A = \\angle D$"],
+    ["angle D = angle A", "$\\angle A = \\angle D$"],
+    ["a=d", "$\\angle A = \\angle D$"],
+    ["CD || AB", "$AB \\parallel CD$"],
+    ["△BCA ≅ △EFD", "$\\triangle ABC \\cong \\triangle DEF$"],
+    ["∠3 ба ∠1", "$\\angle 1$, $\\angle 3$"],
+    ["1, 3", "$\\angle 1$, $\\angle 3$"],
+  ])("%s is %s", (typed, right) => expect(k(typed, right)).toBe("correct"));
+
+  it("marks a recorded mistake wrong and asks the pupil to compare another name", () => {
+    expect(k("∠ACB", "$\\angle ABC$", ["$\\angle BCA$"])).toBe("incorrect");
+    expect(k("∠DBE", "$\\angle ABC$", ["$\\angle BCA$"])).toBe("compare");
+    expect(k("△ABC ≅ △EDF", "$\\triangle ABC \\cong \\triangle DEF$")).toBe("compare");
+  });
+});
