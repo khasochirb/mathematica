@@ -24,7 +24,11 @@ export function readBank(dir: "problembank" | "problembank-mn", slug: string): B
   const key = `${dir}/${slug}`;
   const hit = cache.get(key);
   if (hit) return hit;
-  const topic = JSON.parse(readFileSync(join(process.cwd(), "data", dir, `${slug}.json`), "utf8")) as BankTopic;
+  // Two literal folders, so that Next traces these two and not all of data/.
+  const file = dir === "problembank"
+    ? join(process.cwd(), "data/problembank", `${slug}.json`)
+    : join(process.cwd(), "data/problembank-mn", `${slug}.json`);
+  const topic = JSON.parse(readFileSync(file, "utf8")) as BankTopic;
   for (const f of topic.forms) for (const v of f.variants as (BankVariant & { check?: unknown })[]) delete v.check;
   cache.set(key, topic);
   return topic;
