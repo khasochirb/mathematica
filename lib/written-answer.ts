@@ -774,10 +774,31 @@ function rereadings(input: string): string[] {
   const pair = two && two[1] < two[3] ? `(${two[2]}, ${two[4]})` : input;
   const name = input.replace(/^\s*(?:∠|angle\s|өнцөг\s)\s*(?=[A-Za-z]{3}\s*$)/i, "");
   const step = input.replace(/^\s*(?:step|line|алхам|мөр)\s*(?:№\s*)?(\d+)\s*$|^\s*(\d+)\s*(?:-?(?:р|дугаар|дүгээр))?\s*(?:алхам|мөр)\s*$/i, "$1$2");
-  return [index(input), base(input), base(index(input)), bare, step, pair, name].filter((s, i, all) => s !== input && all.indexOf(s) === i);
+  // cos x/30 is also how people type cos(x/30); and sinpix/2 for sin(πx/2).
+  const wave = input
+    .replace(/(sin|cos|tan|ctg|cot|tg)\s*pi(?![a-z]{2})/gi, "$1 pi ")
+    .replace(/(sin|cos|tan|ctg|cot|tg)\s*((?:\d+(?:\.\d+)?|pi|π|[a-zA-Zα-ω]|\s|\*)+?)\s*\/\s*(\d+|pi|π)(?![\d.a-zA-Z(])/gi, "$1($2/$3)");
+  return [index(input), base(input), base(index(input)), bare, step, pair, name, wave].filter((s, i, all) => s !== input && all.indexOf(s) === i);
+}
+
+const RATE = /\s*(см|км|м|рад|cm|km|m|rad)\s*\/\s*(сек|с|мин|цаг|ц|sec|s|min|h)\s*\.?\s*$/i;
+const RATE_WORDS: Record<string, string> = { см: "cm", км: "km", м: "m", рад: "rad", сек: "s", с: "s", sec: "s", мин: "min", цаг: "h", ц: "h" };
+
+/** "$\frac{3}{2}$ м/с": the unit is set aside, on both sides, when it is the same one or not typed. One value only: two speeds have an order. */
+function withoutRate(input: string, v: { options: string[]; correctIndex: number }): { input: string; v: { options: string[]; correctIndex: number } } | null {
+  const unit = (s: string) => { const m = RATE.exec(s); return m && [m[1], m[2]].map((x) => RATE_WORDS[x.toLowerCase()] ?? x.toLowerCase()).join("/"); };
+  const asked = v.options[v.correctIndex] ?? "";
+  const want = /^\s*\$[^$]+\$[^$]*$/.test(asked) ? unit(asked) : null;
+  if (!want) return null;
+  const typed = unit(input);
+  if (typed && typed !== want) return null;
+  const strip = (s: string) => (unit(s) === want ? s.replace(RATE, "") : s);
+  return { input: strip(input), v: { ...v, options: v.options.map(strip) } };
 }
 
 export function checkWritten(input: string, v: { options: string[]; correctIndex: number }): WrittenVerdict {
+  const bare = withoutRate(input, v);
+  if (bare) return checkWritten(bare.input, bare.v);
   const first = checkReading(input, v);
   if (first.kind === "correct") return first;
   const other = rereadings(input).map((s) => checkReading(s, v));
