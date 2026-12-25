@@ -214,12 +214,12 @@ def note(at, label, **kw):
 
 def seg(a, b, label=None, **kw):
     """ticks=1..3 marks equal sides, arrows=1..3 parallel sides (pointing a to b); dashed=True."""
-    return {"kind": "segment", "from": a, "to": b, **({"label": label} if label else {}), **kw}
+    return {"kind": "segment", "from": a, "to": b, **({"label": str(label)} if label else {}), **kw}
 
 
 def ang(at, a, b, label=None, **kw):
     """The angle a-at-b (always the one under 180). right=True: the square corner; right=False: a plain arc even at 90° (which would give the answer away); arcs=1..3 marks equal angles."""
-    return {"kind": "angle", "at": at, "from": a, "to": b, **({"label": label} if label else {}), **kw}
+    return {"kind": "angle", "at": at, "from": a, "to": b, **({"label": str(label)} if label else {}), **kw}
 
 
 def circle(at, r, **kw):
