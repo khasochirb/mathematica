@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { getCoursePlacementBank, getCoursePlacementBankMn, getCourseTitleMn } from "./placement-course-bank";
 import { getBankTopics } from "./bank-data";
-import { BANK_MN } from "./bank-data-mn";
+import { BANK_MN_SLUGS } from "./bank-data-mn";
 
 // The harvested course placement banks: every problem-bank subject must
 // yield a usable adaptive bank — every unit represented, three difficulty
@@ -55,7 +55,7 @@ describe("getCoursePlacementBank", () => {
 // different sitting: same ids in the same order, same answer key, same unit
 // slugs (results, storage and the engine all key on these).
 describe("getCoursePlacementBankMn", () => {
-  const mirrored = Object.keys(BANK_MN).filter((slug) => getCoursePlacementBank(slug).length > 0);
+  const mirrored = BANK_MN_SLUGS.filter((slug) => getCoursePlacementBank(slug).length > 0);
 
   it("every mirrored course yields a Mongolian bank", () => {
     expect(mirrored.length).toBeGreaterThan(0);

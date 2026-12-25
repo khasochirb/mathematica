@@ -125,13 +125,6 @@ export function sheetItems(sheet: Sheet): SheetItem[] {
   return sheet.sections.flatMap((s) => s.items);
 }
 
-/** Full tests (SAT test, IB paper, ЭШ paper) put each section on its own
- *  pages, with the section's name in the running header. Bank worksheets
- *  flow part into part, so they keep one page style. */
-export function usesNamedPages(sheet: Sheet): boolean {
-  return !!sheet.reference || !!sheet.ib || sheet.style === "esh";
-}
-
 const LETTERS = ["A", "B", "C", "D", "E", "F"];
 
 // ---------------------------------------------------------------------------

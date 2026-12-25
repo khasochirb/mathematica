@@ -5,7 +5,8 @@ import QRCode from "qrcode";
 import PrintSheet from "@/components/pdf/PrintSheet";
 import { printCss } from "@/lib/pdf/print-css";
 import { canonicalQuery, parsePdfOptions } from "@/lib/pdf/options";
-import { buildSheet, usesNamedPages } from "@/lib/pdf/sheet";
+import { usesNamedPages } from "@/lib/pdf/named-pages";
+import { buildSheet } from "@/lib/pdf/sheet";
 import { verifyPrint } from "@/lib/pdf/token";
 
 // The printable worksheet. Not a page anyone browses to: POST /api/pdf signs

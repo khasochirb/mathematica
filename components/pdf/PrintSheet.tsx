@@ -7,7 +7,8 @@ import RatioFigure from "@/components/genmath/interactive/RatioFigure";
 import LogoLockup from "@/components/layout/LogoLockup";
 import SatReferenceSheet from "@/components/pdf/SatReferenceSheet";
 import { LangContext } from "@/lib/lang-context";
-import { type Sheet, type SheetItem, type SheetSection, usesNamedPages } from "@/lib/pdf/sheet";
+import { usesNamedPages } from "@/lib/pdf/named-pages";
+import type { Sheet, SheetItem, SheetSection } from "@/lib/pdf/sheet";
 
 // The worksheet itself, sized for A4 and laid out by print CSS
 // (lib/pdf/print-css.ts). Four designs share this one tree, switched by

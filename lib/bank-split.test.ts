@@ -4,7 +4,7 @@ import path from "node:path";
 import { getBankTopics, getSatBankTopic, getIbBankTopic } from "./bank-data";
 import { bankManifest, courseLadderManifest } from "./bank-manifest";
 
-// The bank data/logic split (2026-08-01): lib/bank-data.ts holds the ~9 MB
+// The bank data/logic split (2026-08-01): lib/bank-data.ts holds the
 // corpus and is SERVER-ONLY; client code renders topic lists from the ~55 KB
 // manifest. Before the split, lib/problem-bank.ts mixed both, so every
 // client page touching bank logic — including the ratings card, i.e. the
@@ -12,7 +12,7 @@ import { bankManifest, courseLadderManifest } from "./bank-manifest";
 // tests are the fence that keeps the corpus from creeping back.
 
 const ROOT = path.resolve(__dirname, "..");
-const CORPUS_MODULES = [/@\/lib\/bank-data/, /@\/lib\/placement-course-bank/, /@\/data\/problembank\//];
+const CORPUS_MODULES = [/@\/lib\/bank-data/, /@\/lib\/bank-file/, /@\/lib\/placement-course-bank/, /@\/data\/problembank\//];
 
 function walk(dir: string, out: string[] = []): string[] {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -39,6 +39,42 @@ describe("the corpus stays out of the client bundle", () => {
       }
     }
     expect(offenders, `client files importing the corpus: ${offenders.join(", ")}`).toEqual([]);
+  });
+
+  // The print page once shipped every bank to the browser: PrintSheet, a client
+  // component, took one helper from lib/pdf/sheet.ts, which reads the banks.
+  // So follow the imports, not only the first step of them.
+  it("no client component reaches the bank files through its imports", () => {
+    const resolve = (from: string, spec: string): string | null => {
+      const base = spec.startsWith("@/") ? path.join(ROOT, spec.slice(2)) : spec.startsWith(".") ? path.resolve(path.dirname(from), spec) : null;
+      if (!base) return null;
+      return [base, `${base}.ts`, `${base}.tsx`, path.join(base, "index.ts"), path.join(base, "index.tsx")].find((p) => /\.tsx?$/.test(p) && fs.existsSync(p)) ?? null;
+    };
+    const edges = new Map<string, string[]>();
+    const importsOf = (file: string) => {
+      const known = edges.get(file);
+      if (known) return known;
+      const src = fs.readFileSync(file, "utf8");
+      const out: string[] = [];
+      for (const m of Array.from(src.matchAll(/^(?:import|export)\s+(?!type\b)(?:[^;"']*?\sfrom\s+)?["']([^"']+)["']|\bimport\(\s*["']([^"']+)["']/gm))) {
+        const p = resolve(file, m[1] ?? m[2]);
+        if (p) out.push(p);
+      }
+      edges.set(file, out);
+      return out;
+    };
+    const target = path.join(ROOT, "lib/bank-file.ts");
+    const from = new Map<string, string>();
+    const queue = [...walk(path.join(ROOT, "app")), ...walk(path.join(ROOT, "components"))].filter((f) => /^\s*["']use client["']/m.test(fs.readFileSync(f, "utf8").slice(0, 200)));
+    const seen = new Set(queue);
+    expect(queue.length).toBeGreaterThan(50);
+    while (queue.length) {
+      const file = queue.shift()!;
+      for (const next of importsOf(file)) if (!seen.has(next)) { seen.add(next); from.set(next, file); queue.push(next); }
+    }
+    const trail: string[] = [];
+    if (seen.has(target)) for (let f: string | undefined = target; f; f = from.get(f)) trail.push(path.relative(ROOT, f));
+    expect(trail, "a client component reaches the banks").toEqual([]);
   });
 
   it("client-reachable lib modules do not import the corpus", () => {

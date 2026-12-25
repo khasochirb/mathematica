@@ -608,8 +608,9 @@ def build_unit(course, mod, dry=False):
         if u["id"] == unit:
             u.update(blurb=BLURB[1], **({} if english else {"calculator": False}),
                      mastery={k: ([m[1] for m in v] if k == "mistakes" else v[1]) for k, v in MASTERY.items()})
-    json.dump(bank, open(bank_path, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
-    open(bank_path, "a").write("\n")
+    _sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import bank_json
+    bank_json.write(bank, bank_path)
     if not english:
         tp = os.path.join(ROOT, "i18n", "bank-tables", course, f"{unit}.mn.json")
         json.dump(table_, open(tp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

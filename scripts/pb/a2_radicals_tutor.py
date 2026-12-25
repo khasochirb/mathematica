@@ -108,9 +108,9 @@ def main():
             u["blurb"] = UNIT_EN["blurb"]
             u["mastery"] = UNIT_MASTERY_EN
             u["calculator"] = False
-    with open(BANK, "w", encoding="utf-8") as fh:
-        json.dump(bank, fh, indent=2, ensure_ascii=False)
-        fh.write("\n")
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import bank_json
+    bank_json.write(bank, BANK)
     os.makedirs(os.path.dirname(TABLE), exist_ok=True)
     with open(TABLE, "w", encoding="utf-8") as fh:
         json.dump(table, fh, ensure_ascii=False, indent=1)

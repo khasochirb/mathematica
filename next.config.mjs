@@ -34,8 +34,14 @@ const nextConfig = {
     // real node_modules, not bundled, and Chromium's compressed binary is read
     // from disk at runtime, so it is traced into that one function explicitly.
     serverComponentsExternalPackages: ["@sparticuz/chromium", "puppeteer-core"],
+    // The problem banks are read from disk (lib/bank-file.ts), so they are
+    // traced into every function that can serve one.
     outputFileTracingIncludes: {
-      "/api/pdf": ["./node_modules/@sparticuz/chromium/bin/**"],
+      "/math/**": ["./data/problembank/**", "./data/problembank-mn/**"],
+      "/practice/**": ["./data/problembank/**", "./data/problembank-mn/**"],
+      "/api/bank/**": ["./data/problembank/**", "./data/problembank-mn/**"],
+      "/api/attempt": ["./data/problembank/**", "./data/problembank-mn/**"],
+      "/api/pdf": ["./node_modules/@sparticuz/chromium/bin/**", "./data/problembank/**", "./data/problembank-mn/**"],
     },
   },
   images: {

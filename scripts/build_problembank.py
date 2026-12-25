@@ -15,6 +15,8 @@ import json
 import os
 import sys
 
+import bank_json
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PB_DIR = os.path.join(ROOT, "scripts", "pb")
 OUT = os.path.join(ROOT, "data", "problembank")
@@ -111,9 +113,7 @@ def main():
         grand_forms += n_forms
         grand_vars += n_vars
         path = os.path.join(OUT, f"{slug}.json")
-        with open(path, "w") as fh:
-            json.dump(topic, fh, indent=2, ensure_ascii=False)
-            fh.write("\n")
+        bank_json.write(topic, path)
         manifest.append({
             "slug": slug,
             "title": topic["title"],
@@ -162,9 +162,7 @@ def main():
                 n_tidied += tidy_variant(v, f["id"])
                 opts = v.get("options") or []
                 assert len(set(opts)) == len(opts), f"{f['id']}/{v['id']}: options collide after tidy: {opts}"
-        with open(path, "w") as fh:
-            json.dump(topic, fh, indent=2, ensure_ascii=False)
-            fh.write("\n")
+        bank_json.write(topic, path)
     print(f"tidy: {n_tidied} variants retypeset")
 
 
