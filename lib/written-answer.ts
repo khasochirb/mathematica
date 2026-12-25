@@ -119,7 +119,10 @@ export function plainMath(raw: string): string {
     .replace(/⟦/g, "{").replace(/⟧/g, "}")
     // Angles: one letter each, so sin θ reads like sin x.
     .replace(/\\(?:var)?theta(?![a-zA-Z])|(?<![a-zA-Z\\])theta(?![a-zA-Z])|[θϑ]/g, " q ").replace(/\\alpha(?![a-zA-Z])|(?<![a-zA-Z\\])alpha(?![a-zA-Z])|α/g, " w ")
-    // Mongolian schools write tg and ctg.
+    .replace(/\\beta(?![a-zA-Z])|(?<![a-zA-Z\\])beta(?![a-zA-Z])|β/g, " b_(eta) ").replace(/\\gamma(?![a-zA-Z])|(?<![a-zA-Z\\])gamma(?![a-zA-Z])|γ/g, " g_(amma) ")
+    .replace(/\\(?:var)?phi(?![a-zA-Z])|(?<![a-zA-Z\\])phi(?![a-zA-Z])|[φϕ]/g, " p_(hi) ")
+    // Mongolian schools write tg and ctg, and k tg α run together.
+    .replace(/(?<![a-zA-Z])([bd-z])(?=c?tg(?![a-zA-Z]{2}))/g, "$1 ")
     .replace(/(?<![a-zA-Z])(arc)?(c|co)?tg(?![a-zA-Z]{2})/gi, (_m, arc, co) => ` ${arc ? "arc" : ""}${co ? "cot" : "tan"} `)
     // sin xcos x, sinxcosx: a letter run into the next function.
     .replace(/((?<![a-zA-Z])|sin|cos|tan|cot)([b-zB-Z])(?=(?:sin|cos|tan|cot)(?![a-zA-Z]{2}))/g, "$1 $2 ");
