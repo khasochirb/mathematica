@@ -103,6 +103,21 @@ export function Ticks({ x1, y1, x2, y2, count, color }: { x1: number; y1: number
   return <>{marks}</>;
 }
 
+// The marks of parallel sides: `count` small chevrons at the middle, or a
+// little past it when congruence ticks already sit there.
+function ParallelMarks({ x1, y1, x2, y2, count, color, shift }: { x1: number; y1: number; x2: number; y2: number; count: number; color: string; shift: boolean }) {
+  const deg = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI;
+  const t = shift ? 0.66 : 0.5;
+  return (
+    <g transform={`translate(${x1 + (x2 - x1) * t}, ${y1 + (y2 - y1) * t}) rotate(${deg})`} fill="none" stroke={color} strokeWidth={1.6}>
+      {Array.from({ length: count }, (_, i) => {
+        const x = (i - (count - 1) / 2) * 5 + 2;
+        return <path key={i} d={`M ${x - 5} -4.5 L ${x} 0 L ${x - 5} 4.5`} />;
+      })}
+    </g>
+  );
+}
+
 // ---------------------------------------------------------------------------
 // The static diagram
 // ---------------------------------------------------------------------------
@@ -132,7 +147,7 @@ export function roundOutline(o: GeoRoundSpec, get: (id: string) => Pt): Pt[] {
   const out: Pt[] = [];
   for (let i = 0; i <= n; i++) {
     const t = ((a + ((b - a) * i) / n) * Math.PI) / 180;
-    out.push({ x: c.x + o.r * Math.cos(t), y: c.y + o.r * Math.sin(t) });
+    out.push({ x: c.x + o.r * Math.cos(t), y: c.y + (o.ry ?? o.r) * Math.sin(t) });
   }
   if (o.kind === "arc" && o.sector) return [c, ...out, c];
   return out;
@@ -174,7 +189,7 @@ export default function GeoDiagram({ spec }: { spec: GeoDiagramSpec }) {
   const cxAll = points.reduce((s, p) => s + px(p.x), 0) / Math.max(points.length, 1);
   const cyAll = points.reduce((s, p) => s + py(p.y), 0) / Math.max(points.length, 1);
 
-  const sidePos = (x1: number, y1: number, x2: number, y2: number, label: string) => {
+  const sidePos = (x1: number, y1: number, x2: number, y2: number, label: string, marked = false) => {
     const len = Math.hypot(x2 - x1, y2 - y1);
     if (len < 1) return null;
     // Halfway along, unless a lettered point is there (a midpoint M).
@@ -189,11 +204,11 @@ export default function GeoDiagram({ spec }: { spec: GeoDiagramSpec }) {
       ny = -ny;
     }
     // Clear of the line by the label's own size in that direction.
-    const off = 6 + Math.abs(nx) * (label.length * 3.2 + 1) + Math.abs(ny) * 7;
+    const off = (marked ? 9 : 6) + Math.abs(nx) * (label.length * 3.2 + 1) + Math.abs(ny) * 7;
     return { x: mx + nx * off, y: my + ny * off + 4 };
   };
-  const sideLabel = (x1: number, y1: number, x2: number, y2: number, label: string, color: string, i: number) => {
-    const at = sidePos(x1, y1, x2, y2, label);
+  const sideLabel = (x1: number, y1: number, x2: number, y2: number, label: string, color: string, i: number, marked = false) => {
+    const at = sidePos(x1, y1, x2, y2, label, marked);
     if (!at) return null;
     return (
       <text
@@ -214,7 +229,7 @@ export default function GeoDiagram({ spec }: { spec: GeoDiagramSpec }) {
   // The drawn ends of every straight object: rays and lines run 26px past
   // their points to the arrowhead.
   const strokes = objects.flatMap((o) => {
-    if (o.kind === "angle") return [];
+    if (o.kind === "angle" || o.kind === "text") return [];
     if (isRound(o)) {
       const ps = roundOutline(o, get);
       return ps.slice(1).map((q, i) => ({ x1: px(ps[i].x), y1: py(ps[i].y), x2: px(q.x), y2: py(q.y) }));
@@ -342,7 +357,7 @@ export default function GeoDiagram({ spec }: { spec: GeoDiagramSpec }) {
       const best = far(sides[0]) > far(sides[1]) ? sides[0] : sides[1];
       return { r, x: best.x, y: best.y + 4 };
     }
-    const dist = Math.max(r + 11, half < 0.8 ? Math.min(17 / Math.sin(inner ? half / 2 : half), 72) : 0);
+    const dist = Math.max(r + 11 + ((o.arcs ?? 1) - 1) * 3.5, half < 0.8 ? Math.min(17 / Math.sin(inner ? half / 2 : half), 72) : 0);
     return { r, x: vx + Math.cos(mid) * dist, y: vy + Math.sin(mid) * dist + 4 };
   };
 
@@ -371,15 +386,26 @@ export default function GeoDiagram({ spec }: { spec: GeoDiagramSpec }) {
       cover(g.x, g.y - 4, o.label.length * 3.6 + 2, 8);
       continue;
     }
+    if (o.kind === "text") {
+      cover(px(get(o.at).x), py(get(o.at).y), o.label.length * 3.6 + 2, 8);
+      continue;
+    }
     const a = get(o.from);
     const b = get(o.to);
-    const at = sidePos(px(a.x), py(a.y), px(b.x), py(b.y), o.label);
+    const at = sidePos(px(a.x), py(a.y), px(b.x), py(b.y), o.label, o.kind === "segment" && !!(o.ticks || o.arrows));
     if (at) cover(at.x, at.y - 4, o.label.length * 3.8 + 2, 9);
   }
   const vw = box.x2 - box.x1;
   const vh = box.y2 - box.y1;
 
   const renderObject = (o: GeoObjectSpec, i: number) => {
+    if (o.kind === "text") {
+      return (
+        <text key={i} className="gm-fade" style={delay(i, 0.3)} x={px(get(o.at).x)} y={py(get(o.at).y) + 4} fontSize="12.5" textAnchor="middle" fontFamily="serif" fill={resolveColor(o.color, "var(--fg)")}>
+          {o.label}
+        </text>
+      );
+    }
     if (o.kind === "angle") {
       const at = get(o.at);
       const a1 = dirDeg(at, get(o.from));
@@ -401,7 +427,9 @@ export default function GeoDiagram({ spec }: { spec: GeoDiagramSpec }) {
       const g = arcGeom(o);
       return (
         <g key={i}>
-          <path className="gm-arc-sweep" pathLength={1} style={delay(i)} d={arcPath(px(at.x), py(at.y), g.r, a1, a2)} fill="none" stroke={color} strokeWidth={1.8} />
+          {Array.from({ length: o.arcs ?? 1 }, (_, k) => (
+            <path key={k} className="gm-arc-sweep" pathLength={1} style={delay(i)} d={arcPath(px(at.x), py(at.y), g.r + k * 3.5, a1, a2)} fill="none" stroke={color} strokeWidth={o.arcs ? 1.5 : 1.8} />
+          ))}
           {o.label && (
             <text
               className="gm-fade"
@@ -432,10 +460,11 @@ export default function GeoDiagram({ spec }: { spec: GeoDiagramSpec }) {
       };
       if (o.kind === "polygon") return <polygon key={i} {...line} points={o.points.map((id) => `${px(get(id).x)},${py(get(id).y)}`).join(" ")} />;
       const m = get(o.at);
+      if (o.kind === "circle" && o.ry) return <ellipse key={i} {...line} cx={px(m.x)} cy={py(m.y)} rx={o.r * scale} ry={o.ry * scale} />;
       if (o.kind === "circle") return <circle key={i} {...line} cx={px(m.x)} cy={py(m.y)} r={o.r * scale} />;
-      const end = (deg: number) => `${px(m.x + o.r * Math.cos((deg * Math.PI) / 180))} ${py(m.y + o.r * Math.sin((deg * Math.PI) / 180))}`;
+      const end = (deg: number) => `${px(m.x + o.r * Math.cos((deg * Math.PI) / 180))} ${py(m.y + (o.ry ?? o.r) * Math.sin((deg * Math.PI) / 180))}`;
       const R = o.r * scale;
-      const d = `${end(o.start)} A ${R} ${R} 0 ${o.end - o.start > 180 ? 1 : 0} 0 ${end(o.end)}`;
+      const d = `${end(o.start)} A ${R} ${(o.ry ?? o.r) * scale} 0 ${o.end - o.start > 180 ? 1 : 0} 0 ${end(o.end)}`;
       return <path key={i} {...line} d={o.sector ? `M ${px(m.x)} ${py(m.y)} L ${d} Z` : `M ${d}`} />;
     }
 
@@ -453,7 +482,8 @@ export default function GeoDiagram({ spec }: { spec: GeoDiagramSpec }) {
             ? <line className="gm-fade" style={delay(i)} x1={x1} y1={y1} x2={x2} y2={y2} stroke={color} strokeWidth={2} strokeDasharray={dash} />
             : <line className="gm-arc-sweep" pathLength={1} style={delay(i)} x1={x1} y1={y1} x2={x2} y2={y2} stroke={color} strokeWidth={2} />}
           {o.ticks ? <g className="gm-fade" style={delay(i, 0.3)}><Ticks x1={x1} y1={y1} x2={x2} y2={y2} count={o.ticks} color={color} /></g> : null}
-          {o.label ? sideLabel(x1, y1, x2, y2, o.label, labelColor, i) : null}
+          {o.arrows ? <g className="gm-fade" style={delay(i, 0.3)}><ParallelMarks x1={x1} y1={y1} x2={x2} y2={y2} count={o.arrows} color={color} shift={!!o.ticks} /></g> : null}
+          {o.label ? sideLabel(x1, y1, x2, y2, o.label, labelColor, i, !!(o.ticks || o.arrows)) : null}
         </g>
       );
     }

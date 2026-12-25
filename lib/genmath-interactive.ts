@@ -555,22 +555,26 @@ export interface GeoPointSpec {
 export type GeoObjectSpec =
   // segment: both ends fixed; ray: from → through to, extended past `to`;
   // line: extended past both ends. `ticks` draws congruence marks at the middle.
+  // `arrows` on a segment draws the marks of parallel sides, pointing from → to.
   // `label` sits at the midpoint, offset to the side away from the figure.
   // `bare` on a segment writes only its label, no stroke (numbers in a factor tree).
-  | { kind: "segment" | "ray" | "line"; from: string; to: string; label?: string; color?: string; ticks?: number; dashed?: boolean; bare?: boolean }
+  | { kind: "segment" | "ray" | "line"; from: string; to: string; label?: string; color?: string; ticks?: number; arrows?: number; dashed?: boolean; bare?: boolean }
   // angle arc at vertex `at` between rays toward `from` and `to` (small arc).
+  // `arcs` (1 to 3) draws several arcs, the marks of equal angles.
   // `right` draws the square corner instead. `label` sits along the arc.
-  | { kind: "angle"; at: string; from: string; to: string; label?: string; color?: string; right?: boolean; radius?: number }
+  | { kind: "angle"; at: string; from: string; to: string; label?: string; color?: string; right?: boolean; radius?: number; arcs?: number }
+  // text: `label` centred on the point `at`, no line drawn.
+  | { kind: "text"; at: string; label: string; color?: string }
   | GeoRoundSpec;
 
-// circle: centre `at` (a point id), radius `r` in diagram units.
+// circle: centre `at` (a point id), radius `r` in diagram units; `ry` makes an ellipse (the base of a cylinder).
 // arc: the part of that circle from `start` to `end` degrees, anticlockwise from
 // the positive x direction; `sector` joins it to the centre.
 // polygon: a closed shape through `points`. `fill` shades it; "paper" cuts it out of a shaded shape drawn before it.
 // Give a radius or diameter its own segment; these three carry no label.
 export type GeoRoundSpec =
-  | { kind: "circle"; at: string; r: number; color?: string; dashed?: boolean; fill?: boolean | "paper" }
-  | { kind: "arc"; at: string; r: number; start: number; end: number; sector?: boolean; color?: string; dashed?: boolean; fill?: boolean | "paper" }
+  | { kind: "circle"; at: string; r: number; ry?: number; color?: string; dashed?: boolean; fill?: boolean | "paper" }
+  | { kind: "arc"; at: string; r: number; ry?: number; start: number; end: number; sector?: boolean; color?: string; dashed?: boolean; fill?: boolean | "paper" }
   | { kind: "polygon"; points: string[]; color?: string; dashed?: boolean; fill?: boolean | "paper" };
 
 // A complete static diagram (renders in GeoDiagram; also the figure "geo" mode).

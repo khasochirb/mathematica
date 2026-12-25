@@ -27,4 +27,24 @@ describe("circles, arcs and polygons in GeoDiagram", () => {
     expect(Math.min(w, h)).toBeGreaterThan(2 * r);
     expect(svg).toMatch(/A [\d.]+ [\d.]+ 0 1 0 /); // 270 degrees is the long way round
   });
+
+  it("draws the marks geometry needs: free text, parallel sides, equal angles, ellipses", () => {
+    const svg = draw({
+      points: [{ id: "A", x: 0, y: 0 }, { id: "B", x: 5, y: 0 }, { id: "C", x: 2, y: 4 }, { id: "n", x: 2.4, y: 1.4 }],
+      hidePoints: ["n"],
+      objects: [
+        { kind: "segment", from: "A", to: "B", arrows: 2, ticks: 1, label: "8" },
+        { kind: "angle", at: "A", from: "B", to: "C", arcs: 3 },
+        { kind: "text", at: "n", label: "S = 24" },
+        { kind: "circle", at: "A", r: 2, ry: 1 },
+        { kind: "arc", at: "A", r: 3, ry: 1, start: 180, end: 360, dashed: true },
+      ],
+    });
+    expect(svg).not.toContain("NaN");
+    expect(svg).toContain("S = 24");
+    expect(svg.match(/L -?\d[\d.]* 0 L/g)).toHaveLength(2); // two chevrons
+    expect(svg.match(/<path class="gm-arc-sweep"/g)).toHaveLength(3); // three arcs
+    const [rx, ry] = /<ellipse[^>]*rx="([\d.]+)" ry="([\d.]+)"/.exec(svg)!.slice(1).map(Number);
+    expect(rx / ry).toBeCloseTo(2);
+  });
 });

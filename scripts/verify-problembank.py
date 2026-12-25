@@ -169,6 +169,8 @@ for path in FILES:
                         return o.get("at") in ids and size and (k == "circle" or (isinstance(o.get("start"), (int, float)) and isinstance(o.get("end"), (int, float)) and 0 < o["end"] - o["start"] < 360))
                     if k == "polygon":
                         return len(o.get("points") or []) >= 3 and set(o["points"]) <= ids
+                    if k == "text":
+                        return o.get("at") in ids and bool(str(o.get("label") or "").strip())
                     need = ("at", "from", "to") if k == "angle" else ("from", "to")
                     return k in ("segment", "ray", "line", "angle") and all(o.get(e) in ids for e in need)
                 if not objs or not all(drawable(o) for o in objs):

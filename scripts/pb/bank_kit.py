@@ -207,15 +207,23 @@ def geo_fig(pts, objects, show=(), height=170):
                                    "hidePoints": [i for i in pts if i not in show], "height": height, "objects": list(objects)}}
 
 
+def note(at, label, **kw):
+    """Text centred on the point `at`, with no line: a length inside a shape, a region's name."""
+    return {"kind": "text", "at": at, "label": str(label), **kw}
+
+
 def seg(a, b, label=None, **kw):
+    """ticks=1..3 marks equal sides, arrows=1..3 parallel sides (pointing a to b); dashed=True."""
     return {"kind": "segment", "from": a, "to": b, **({"label": label} if label else {}), **kw}
 
 
 def ang(at, a, b, label=None, **kw):
+    """The angle a-at-b (always the one under 180). right=True: the square corner; arcs=1..3 marks equal angles."""
     return {"kind": "angle", "at": at, "from": a, "to": b, **({"label": label} if label else {}), **kw}
 
 
 def circle(at, r, **kw):
+    """ry=... makes an ellipse; fill=True shades, fill="paper" cuts out of a shaded shape drawn before."""
     return {"kind": "circle", "at": at, "r": float(r), **kw}
 
 
@@ -226,6 +234,109 @@ def arc(at, r, start, end, **kw):
 
 def polygon(*pts, **kw):
     return {"kind": "polygon", "points": list(pts), **kw}
+
+
+# --- solids, drawn to scale in a slanted view; hidden edges are dashed --------
+_DEPTH = (0.42, 0.34)  # where one unit of depth goes on the page
+
+
+def _solid(pts, objs, letters, extra, height, show=()):
+    """letters: None, or {point id: letter}. `extra`: more objects between the solid's points (a diagonal, a section)."""
+    f = geo_fig(pts, [*objs, *extra], show=list(letters or {}) + list(show), height=height)
+    for p in f["geo"]["points"]:
+        if letters and p["id"] in letters:
+            p["label"] = letters[p["id"]]
+    return f
+
+
+def _letters(ids, letters):
+    return dict(zip(ids, letters)) if letters else None
+
+
+def prism_fig(face, depth, labels=(), depth_label=None, letters=None, extra=(), height=170, more=None):
+    """A right prism lying on its side: `face` = the front face's corners [(x, y), …] anticlockwise, pushed back by `depth`.
+    labels: texts for the front edges in order (None to skip). Points: P0, P1, … in front, Q0, Q1, … behind.
+    letters: a string or list for P0…, Q0…. more: extra points {id: (x, y)}."""
+    n, (vx, vy) = len(face), (depth * _DEPTH[0], depth * _DEPTH[1])
+    face = [(float(x), float(y)) for x, y in face]
+    assert sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(face, face[1:] + face[:1])) > 0, "face must run anticlockwise"
+    seen = [(face[(i + 1) % n][1] - face[i][1]) * vx - (face[(i + 1) % n][0] - face[i][0]) * vy > 1e-9 for i in range(n)]
+    pts = {**{f"P{i}": p for i, p in enumerate(face)}, **{f"Q{i}": (x + vx, y + vy) for i, (x, y) in enumerate(face)}, **(more or {})}
+    lab = list(labels) + [None] * n
+    objs = [seg(f"P{i}", f"P{(i + 1) % n}", lab[i]) for i in range(n)]
+    vis = [seen[i] or seen[i - 1] for i in range(n)]
+    # the depth label goes on the lowest edge in sight, on the right
+    best = max((i for i in range(n) if vis[i]), key=lambda i: face[i][0] - face[i][1])
+    objs += [seg(f"P{i}", f"Q{i}", depth_label if i == best else None, **({} if vis[i] else {"dashed": True})) for i in range(n)]
+    objs += [seg(f"Q{i}", f"Q{(i + 1) % n}", **({} if seen[i] else {"dashed": True})) for i in range(n)]
+    return _solid(pts, objs, _letters([f"P{i}" for i in range(n)] + [f"Q{i}" for i in range(n)], letters), extra, height)
+
+
+def box_fig(w, d, h, labels=(None, None, None), letters=None, extra=(), height=170, more=None):
+    """A rectangular box w wide, d deep, h high; labels in that order.
+    Points: P0 P1 (front bottom), P2 P3 (front top, right then left), Q0…Q3 behind them. more: extra points."""
+    return prism_fig([(0, 0), (w, 0), (w, h), (0, h)], d, labels=(labels[0], None, None, labels[2]), depth_label=labels[1], letters=letters, extra=extra, height=height, more=more)
+
+
+def pyramid_fig(n, side, h, labels=(None, None, None), letters=None, extra=(), height=180, slant=False):
+    """A regular pyramid with n = 3 or 4 base sides. labels: base side, height, slant height of the front face.
+    Points: A, B (front edge), C, (D), S the top, O the foot of the height, M the middle of AB. letters=("A", "S", …) shows those."""
+    assert n in (3, 4)
+    f = lambda x, y, z=0: (float(x + y * _DEPTH[0]), float(y * _DEPTH[1] + z))
+    a = float(side)
+    pts = {"A": f(0, 0), "B": f(a, 0), "C": f(a, a) if n == 4 else f(a / 2, a * 3 ** .5 / 2), "M": f(a / 2, 0)}
+    o = (a / 2, a / 2) if n == 4 else (a / 2, a / (2 * 3 ** .5))
+    pts |= {"O": f(*o), "S": f(*o, h)}
+    if n == 4:
+        pts["D"] = f(0, a)
+        objs = [seg("A", "B", labels[0]), seg("B", "C"), seg("C", "D", dashed=True), seg("D", "A", dashed=True), seg("S", "A"), seg("S", "B"), seg("S", "C"), seg("S", "D", dashed=True)]
+    else:
+        inside = pts["C"][0] < pts["B"][0] + (pts["S"][0] - pts["B"][0]) * pts["C"][1] / pts["S"][1]
+        back = {"dashed": True} if inside else {}
+        objs = [seg("A", "B", labels[0]), seg("B", "C", **back), seg("C", "A", dashed=True), seg("S", "A"), seg("S", "B"), seg("S", "C", **back)]
+    if labels[1]:
+        objs += [seg("S", "O", labels[1], dashed=True), ang("O", "S", "M", right=True)]
+    if labels[2] or slant:
+        objs += [seg("S", "M", labels[2], color="accent"), ang("M", "S", "B", right=True)]
+    return _solid(pts, objs, {k: k for k in letters} if letters else None, extra, height)
+
+
+def cylinder_fig(r, h, labels=(None, None), extra=(), height=170, more=None, letters=None):
+    """labels: radius, height. Points: O (bottom centre), T (top centre), A and B (bottom left, right), C and D (top right, left)."""
+    r, h, e = float(r), float(h), 0.3 * float(r)
+    pts = {"O": (0, 0), "T": (0, h), "A": (-r, 0), "B": (r, 0), "C": (r, h), "D": (-r, h), **(more or {})}
+    objs = [circle("T", r, ry=e), arc("O", r, 180, 360, ry=e), arc("O", r, 0, 180, ry=e, dashed=True), seg("A", "D"), seg("B", "C", labels[1])]
+    if labels[0]:
+        pts["r_"] = (r / 2, h + e + 0.07 * max(h + 2 * e, 1.2 * r))  # above the rim: on the radius it would touch the curve
+        objs += [seg("T", "C"), note("r_", labels[0])]
+    return _solid(pts, objs, {k: k for k in letters} if letters else None, extra, height, show=["T"] if labels[0] and not letters else [])
+
+
+def cone_fig(r, h, labels=(None, None, None), extra=(), height=180, top=0, letters=None, more=None):
+    """labels: radius, height, slant height. top=r2 cuts the top off: a frustum with top radius r2 (add its label through `extra`).
+    Points: O (base centre), S (the tip, or T the top centre of a frustum), A and B (base left, right), D and C (top left, right)."""
+    r, h, t = float(r), float(h), float(top)
+    e, k = 0.3 * r, "T" if t else "S"
+    pts = {"O": (0, 0), k: (0, h), "A": (-r, 0), "B": (r, 0), **({"C": (t, h), "D": (-t, h)} if t else {}), **(more or {})}
+    objs = [arc("O", r, 180, 360, ry=e), arc("O", r, 0, 180, ry=e, dashed=True), seg("A", "D" if t else "S"), seg("B", "C" if t else "S", labels[2])]
+    if t:
+        objs.append(circle("T", t, ry=0.3 * t))
+    if labels[1]:
+        objs += [seg("O", k, labels[1], dashed=True), ang("O", k, "B", right=True)]
+    if labels[0]:
+        objs.append(seg("O", "B", labels[0], dashed=True))
+    return _solid(pts, objs, {q: q for q in letters} if letters else None, extra, height)
+
+
+def sphere_fig(r, label=None, half=False, extra=(), height=160, letters=None, more=None):
+    """A ball, or with half=True a dome standing on its flat side. Points: O the centre, B on the right."""
+    r = float(r)
+    pts = {"O": (0, 0), "B": (r, 0), **(more or {})}
+    objs = [arc("O", r, 0, 180) if half else circle("O", r), arc("O", r, 180, 360, ry=0.38 * r), arc("O", r, 0, 180, ry=0.38 * r, dashed=True)]
+    if label:
+        pts["r_"] = (0.42 * r, 0.16 * r)
+        objs += [seg("O", "B", dashed=True), note("r_", label)]
+    return _solid(pts, objs, {k: k for k in letters} if letters else None, extra, height)
 
 
 # --- exact numbers and number lines -----------------------------------------
