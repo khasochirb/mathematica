@@ -15,6 +15,7 @@ describe("a right answer, however it is typed", () => {
     ["20 + x² − 9x", "$x^2 - 9x + 20$"],
     ["2√2", "$2\\sqrt{2}$"],
     ["2sqrt(2)", "$2\\sqrt{2}$"],
+    ["h=asqrt(3)", "$h = a\\sqrt{3}$"],
     ["6π", "$6\\pi$"],
     ["6pi", "$6\\pi$"],
     ["12π cm²", "$12\\pi$"],
@@ -285,12 +286,21 @@ describe("names in a figure", () => {
     ["a=d", "$\\angle A = \\angle D$"],
     ["CD || AB", "$AB \\parallel CD$"],
     ["△BCA ≅ △EFD", "$\\triangle ABC \\cong \\triangle DEF$"],
+    ["∠COD+∠BOC", "$\\angle BOC + \\angle COD$"],
+    ["∠3 + ∠2", "$\\angle 2 + \\angle 3$"],
+    ["AC = BC + AB", "$AB + BC = AC$"],
+    ["S => P", "$S \\Rightarrow P$"],
+    ["s->p", "$S \\Rightarrow P$"],
+    ["x^2<=25 => x<=5", "$x^2 \\le 25 \\Rightarrow x \\le 5$"],
+    ["x² ≤ 25 ⇒ x ≤ 5", "$x^2 \\le 25 \\Rightarrow x \\le 5$"],
     ["∠3 ба ∠1", "$\\angle 1$, $\\angle 3$"],
     ["1, 3", "$\\angle 1$, $\\angle 3$"],
   ])("%s is %s", (typed, right) => expect(k(typed, right)).toBe("correct"));
 
   it("marks a recorded mistake wrong and asks the pupil to compare another name", () => {
     expect(k("∠ACB", "$\\angle ABC$", ["$\\angle BCA$"])).toBe("incorrect");
+    expect(k("P => S", "$S \\Rightarrow P$", ["$P \\Rightarrow S$"])).toBe("incorrect");
+    expect(k("x^2<25 => x<5", "$x^2 \\le 25 \\Rightarrow x \\le 5$")).toBe("incorrect");
     expect(k("∠DBE", "$\\angle ABC$", ["$\\angle BCA$"])).toBe("compare");
     expect(k("△ABC ≅ △EDF", "$\\triangle ABC \\cong \\triangle DEF$")).toBe("compare");
   });

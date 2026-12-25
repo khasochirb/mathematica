@@ -113,7 +113,7 @@ export function plainMath(raw: string): string {
     // 5.07x10^-5, typed with the letter x
     .replace(/(\d)\s*[xх]\s*(?=10\s*\^)/gi, "$1*")
     .replace(/\\cup\b|∪/g, " or ")
-    .replace(/(?<![a-zA-Z])sqrt\s*\(/gi, " root(2¦").replace(/(?<![a-zA-Z])sqrt\s*(\d+|[a-zA-Z])/gi, " root(2¦$1) ")
+    .replace(/(?<![a-zA-Z]{2})sqrt\s*\(/gi, " root(2¦").replace(/(?<![a-zA-Z]{2})sqrt\s*(\d+|[a-zA-Z])/gi, " root(2¦$1) ")
     .replace(/\\(sin|cos|tan|cot|sec|csc|ln|log|arcsin|arccos|arctan)/g, " $1 ")
     .replace(/[{]/g, "(").replace(/[}]/g, ")")
     .replace(/⟦/g, "{").replace(/⟧/g, "}")
@@ -640,7 +640,18 @@ function withUnit(option: string): string | null {
   return m && parseNumericAnswer(m[1]) !== null ? m[1] : null;
 }
 
+const ARROW = /\\(?:Rightarrow|implies|to)(?![a-zA-Z])|⇒|→|[=-]>/;
+
 function compareTo(input: string, option: string): Same {
+  // p ⇒ q, typed "p => q": each side is judged by itself, in this order.
+  if (/\\(?:Rightarrow|implies)(?![a-zA-Z])|⇒/.test(option)) {
+    const [g, w] = [input, option].map((s) => s.replace(/\$/g, "").split(ARROW).map((x) => x.trim()));
+    if (g.length !== w.length || g.some((x) => !x)) return "unknown";
+    const same = g.map((x, i) => compareTo(x, `$${w[i]}$`));
+    if (same.includes("unknown")) return "unknown";
+    if (same.some((x) => x === "no" || x === "near")) return "no";
+    return same.every((x) => x === "shape") ? "shape" : "value";
+  }
   // 6 cm² is not 6 cm. An answer typed without a unit is judged by its number.
   const units = [tidy(input).unit, tidy(option).unit];
   if (units[0] && units[1] && units[0] !== units[1]) return "unknown";
@@ -699,7 +710,7 @@ function figureNames(raw: string, like?: string): string | null {
     .replace(/\\(?:parallel|\|)|\|\|/g, "∥").replace(/\\perp/g, "⊥").replace(/\\cong|≡/g, "≅").replace(/\\sim(?:eq)?|∼/g, "~")
     .replace(/\\(?:m?angle)(?![a-z])|(?<![a-zA-Z])angle\s|өнцөг\s/gi, "∠").replace(/\\triangle|(?<![a-zA-Z])triangle\s|гурвалжин\s|Δ/gi, "△");
   if (like) {
-    if (!/[A-Z\u0410-\u042f]/.test(s)) s = s.replace(/(?<=^|[\s=∠△∥⊥≅~,;])[a-zа-я]{1,3}\d?(?=$|[\s=∠△∥⊥≅~,;])/g, (m) => (/^(?:ба|and)$/.test(m) ? m : m.toUpperCase()));
+    if (!/[A-Z\u0410-\u042f]/.test(s)) s = s.replace(/(?<=^|[\s=+∠△∥⊥≅~,;])[a-zа-я]{1,3}\d?(?=$|[\s=+∠△∥⊥≅~,;])/g, (m) => (/^(?:ба|and)$/.test(m) ? m : m.toUpperCase()));
     s = s.replace(/[АВСЕКМНОРТХ]/g, (c) => LOOKALIKE[c]);
   }
   const one = "[A-Z]'?\\d?";
@@ -719,7 +730,12 @@ function figureNames(raw: string, like?: string): string | null {
   const item = (t: string): string | null => {
     const ops = t.match(/[=∥⊥≅~]/g) ?? [];
     if (new Set(ops).size > 1) return null;
-    const ts = t.split(/[=∥⊥≅~]/).map(term);
+    // One side is a name or a sum of names, in any order.
+    const side = (x: string) => {
+      const parts = x.split("+").map(term);
+      return parts.some((y) => y === null) ? null : (parts as string[]).sort().join("+");
+    };
+    const ts = t.split(/[=∥⊥≅~]/).map(side);
     if (ts.some((x) => x === null)) return null;
     const xs = ts as string[];
     if (xs.length === 2 && xs.every((x) => x[0] === "△") && ops[0] !== "=") {
