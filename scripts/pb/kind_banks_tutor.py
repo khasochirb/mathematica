@@ -35,6 +35,7 @@ MODULES = {
     "algebra-1": ["expressions", "equations", "inequalities", "functions", "linear_functions", "systems", "factoring", "quadratics"],
     "algebra-2": ["functions", "quadratics", "systems", "polynomials", "radicals", "logarithms", "rational", "sequences"],
     "geometry": ["foundations", "proof", "parallel", "congruence", "relationships", "polygons", "similarity", "trigonometry", "circles", "area", "solids", "transformations", "coordinate"],
+    "trigonometry": ["right_triangles", "special_triangles", "unit_circle", "graphs", "identities", "laws"],
 }
 
 if __name__ == "__main__":
