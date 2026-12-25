@@ -749,7 +749,9 @@ function rereadings(input: string): string[] {
     .replace(/(?<![a-zA-Z])log(\d+(?:\.\d+)?)(?=\s*\(|\s+[\da-zA-Z]|[a-zA-Z])/gi, "log_{$1}")
     // log_5 1/25 without brackets
     .replace(/(log_(?:\{[^{}]*\}|\w))\s*(\d+\s*\/\s*\d+)/gi, "$1($2)");
-  return [index(input), base(input), base(index(input))].filter((s, i, all) => s !== input && all.indexOf(s) === i);
+  const bare = input.replace(/\s*(?:₮|төгрөг|төг\.?|tugriks?|MNT)\s*$/i, "");
+  const step = input.replace(/^\s*(?:step|line|алхам|мөр)\s*(?:№\s*)?(\d+)\s*$|^\s*(\d+)\s*(?:-?(?:р|дугаар|дүгээр))?\s*(?:алхам|мөр)\s*$/i, "$1$2");
+  return [index(input), base(input), base(index(input)), bare, step].filter((s, i, all) => s !== input && all.indexOf(s) === i);
 }
 
 export function checkWritten(input: string, v: { options: string[]; correctIndex: number }): WrittenVerdict {
