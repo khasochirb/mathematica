@@ -750,8 +750,12 @@ function rereadings(input: string): string[] {
     // log_5 1/25 without brackets
     .replace(/(log_(?:\{[^{}]*\}|\w))\s*(\d+\s*\/\s*\d+)/gi, "$1($2)");
   const bare = input.replace(/\s*(?:₮|төгрөг|төг\.?|tugriks?|MNT)\s*$/i, "");
+  // x = 50, y = 35 for the pair (50, 35), and ∠ACD for "ACD".
+  const two = /^\s*([a-zA-Z])\s*=\s*([^=]+?)\s*(?:[,;]\s|[,;](?=[a-zA-Z])|\sба\s|\sand\s|\s)\s*([a-zA-Z])\s*=\s*([^=]+?)\s*$/.exec(input);
+  const pair = two && two[1] < two[3] ? `(${two[2]}, ${two[4]})` : input;
+  const name = input.replace(/^\s*(?:∠|angle\s|өнцөг\s)\s*(?=[A-Za-z]{3}\s*$)/i, "");
   const step = input.replace(/^\s*(?:step|line|алхам|мөр)\s*(?:№\s*)?(\d+)\s*$|^\s*(\d+)\s*(?:-?(?:р|дугаар|дүгээр))?\s*(?:алхам|мөр)\s*$/i, "$1$2");
-  return [index(input), base(input), base(index(input)), bare, step].filter((s, i, all) => s !== input && all.indexOf(s) === i);
+  return [index(input), base(input), base(index(input)), bare, step, pair, name].filter((s, i, all) => s !== input && all.indexOf(s) === i);
 }
 
 export function checkWritten(input: string, v: { options: string[]; correctIndex: number }): WrittenVerdict {

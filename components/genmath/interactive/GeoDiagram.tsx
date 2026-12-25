@@ -312,8 +312,8 @@ export default function GeoDiagram({ spec }: { spec: GeoDiagramSpec }) {
     while (d > 180) d -= 360;
     return { a1, d };
   };
-  // An unlabelled 90° mark is a right angle, whether or not the spec says so.
-  const isRight = (o: GeoObjectSpec & { kind: "angle" }) => !!o.right || (!o.label && Math.abs(Math.abs(span(o).d) - 90) < 0.5);
+  // An unlabelled 90° mark is a right angle unless the spec says right: false.
+  const isRight = (o: GeoObjectSpec & { kind: "angle" }) => o.right ?? (!o.label && Math.abs(Math.abs(span(o).d) - 90) < 0.5);
   const arcs = objects.filter((o): o is GeoObjectSpec & { kind: "angle" } => o.kind === "angle" && !isRight(o));
   const inside = (o: GeoObjectSpec & { kind: "angle" }) => {
     const me = span(o);
