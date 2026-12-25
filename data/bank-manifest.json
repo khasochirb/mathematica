@@ -748,397 +748,592 @@
     "blurb": "Unit-by-unit practice for the Geometry course — from points and angles to circles, area, and coordinates.",
     "courseLadder": true,
     "unitCount": 13,
-    "problemCount": 1512,
+    "problemCount": 2154,
     "forms": [
       {
-        "id": "angle-addition",
+        "id": "geo-fo-A",
         "unit": "foundations",
         "level": 1
       },
       {
-        "id": "angle-bisector",
+        "id": "geo-fo-B",
         "unit": "foundations",
         "level": 1
       },
       {
-        "id": "angle-pairs",
+        "id": "geo-fo-C",
         "unit": "foundations",
-        "level": 1
+        "level": 2
       },
       {
-        "id": "classify-an-angle",
+        "id": "geo-fo-D",
         "unit": "foundations",
-        "level": 1
+        "level": 2
       },
       {
-        "id": "number-line-midpoint",
+        "id": "geo-fo-E",
         "unit": "foundations",
-        "level": 1
+        "level": 2
       },
       {
-        "id": "segment-addition",
+        "id": "geo-fo-F",
         "unit": "foundations",
+        "level": 2
+      },
+      {
+        "id": "geo-fo-G",
+        "unit": "foundations",
+        "level": 2
+      },
+      {
+        "id": "geo-fo-H",
+        "unit": "foundations",
+        "level": 3
+      },
+      {
+        "id": "geo-fo-Challenge",
+        "unit": "foundations",
+        "level": 3
+      },
+      {
+        "id": "geo-pf-A",
+        "unit": "reasoning-and-proof",
         "level": 1
       },
       {
-        "id": "angles-around-point",
+        "id": "geo-pf-B",
+        "unit": "reasoning-and-proof",
+        "level": 1
+      },
+      {
+        "id": "geo-pf-C",
         "unit": "reasoning-and-proof",
         "level": 2
       },
       {
-        "id": "converse-of-a-statement",
+        "id": "geo-pf-D",
         "unit": "reasoning-and-proof",
         "level": 2
       },
       {
-        "id": "finding-a-counterexample",
+        "id": "geo-pf-E",
         "unit": "reasoning-and-proof",
         "level": 2
       },
       {
-        "id": "justifying-a-step",
+        "id": "geo-pf-F",
         "unit": "reasoning-and-proof",
         "level": 2
       },
       {
-        "id": "linear-pair-solve",
+        "id": "geo-pf-G",
         "unit": "reasoning-and-proof",
-        "level": 2
+        "level": 3
       },
       {
-        "id": "vertical-linear-angles",
+        "id": "geo-pf-H",
         "unit": "reasoning-and-proof",
-        "level": 2
+        "level": 3
       },
       {
-        "id": "transversal-adjacent",
+        "id": "geo-pf-Challenge",
+        "unit": "reasoning-and-proof",
+        "level": 3
+      },
+      {
+        "id": "geo-pl-A",
         "unit": "parallel-and-perpendicular",
         "level": 1
       },
       {
-        "id": "transversal-angles",
+        "id": "geo-pl-B",
         "unit": "parallel-and-perpendicular",
         "level": 1
       },
       {
-        "id": "parallel-and-perpendicular-slopes",
+        "id": "geo-pl-C",
+        "unit": "parallel-and-perpendicular",
+        "level": 1
+      },
+      {
+        "id": "geo-pl-D",
         "unit": "parallel-and-perpendicular",
         "level": 2
       },
       {
-        "id": "perpendicular-composition",
+        "id": "geo-pl-E",
         "unit": "parallel-and-perpendicular",
         "level": 2
       },
       {
-        "id": "proving-lines-parallel",
+        "id": "geo-pl-F",
         "unit": "parallel-and-perpendicular",
         "level": 2
       },
       {
-        "id": "transversal-solve",
+        "id": "geo-pl-G",
         "unit": "parallel-and-perpendicular",
-        "level": 2
+        "level": 3
       },
       {
-        "id": "classify-by-sides",
+        "id": "geo-pl-H",
+        "unit": "parallel-and-perpendicular",
+        "level": 3
+      },
+      {
+        "id": "geo-pl-Challenge",
+        "unit": "parallel-and-perpendicular",
+        "level": 3
+      },
+      {
+        "id": "geo-cg-A",
         "unit": "triangles-and-congruence",
         "level": 1
       },
       {
-        "id": "isosceles-angles",
+        "id": "geo-cg-B",
         "unit": "triangles-and-congruence",
         "level": 1
       },
       {
-        "id": "triangle-angle-sum",
-        "unit": "triangles-and-congruence",
-        "level": 1
-      },
-      {
-        "id": "congruence-shortcuts",
+        "id": "geo-cg-C",
         "unit": "triangles-and-congruence",
         "level": 2
       },
       {
-        "id": "congruent-parts",
+        "id": "geo-cg-D",
         "unit": "triangles-and-congruence",
         "level": 2
       },
       {
-        "id": "exterior-angle",
+        "id": "geo-cg-E",
         "unit": "triangles-and-congruence",
         "level": 2
       },
       {
-        "id": "midsegment",
+        "id": "geo-cg-F",
+        "unit": "triangles-and-congruence",
+        "level": 2
+      },
+      {
+        "id": "geo-cg-G",
+        "unit": "triangles-and-congruence",
+        "level": 2
+      },
+      {
+        "id": "geo-cg-H",
+        "unit": "triangles-and-congruence",
+        "level": 3
+      },
+      {
+        "id": "geo-cg-Challenge",
+        "unit": "triangles-and-congruence",
+        "level": 3
+      },
+      {
+        "id": "geo-rl-A",
+        "unit": "relationships-in-triangles",
+        "level": 1
+      },
+      {
+        "id": "geo-rl-B",
+        "unit": "relationships-in-triangles",
+        "level": 1
+      },
+      {
+        "id": "geo-rl-C",
+        "unit": "relationships-in-triangles",
+        "level": 1
+      },
+      {
+        "id": "geo-rl-D",
         "unit": "relationships-in-triangles",
         "level": 2
       },
       {
-        "id": "naming-special-segments",
+        "id": "geo-rl-E",
         "unit": "relationships-in-triangles",
         "level": 2
       },
       {
-        "id": "side-angle-order",
+        "id": "geo-rl-F",
         "unit": "relationships-in-triangles",
         "level": 2
       },
       {
-        "id": "third-side-count",
+        "id": "geo-rl-G",
         "unit": "relationships-in-triangles",
         "level": 2
       },
       {
-        "id": "triangle-inequality",
-        "unit": "relationships-in-triangles",
-        "level": 2
-      },
-      {
-        "id": "the-centroid",
+        "id": "geo-rl-H",
         "unit": "relationships-in-triangles",
         "level": 3
       },
       {
-        "id": "exterior-angle-regular",
+        "id": "geo-rl-Challenge",
+        "unit": "relationships-in-triangles",
+        "level": 3
+      },
+      {
+        "id": "geo-qp-A",
         "unit": "quadrilaterals-and-polygons",
         "level": 1
       },
       {
-        "id": "polygon-angles",
+        "id": "geo-qp-B",
         "unit": "quadrilaterals-and-polygons",
         "level": 1
       },
       {
-        "id": "quad-fourth-angle",
+        "id": "geo-qp-C",
         "unit": "quadrilaterals-and-polygons",
         "level": 1
       },
       {
-        "id": "parallelogram-solve",
+        "id": "geo-qp-D",
         "unit": "quadrilaterals-and-polygons",
         "level": 2
       },
       {
-        "id": "sides-from-an-interior-angle",
+        "id": "geo-qp-E",
         "unit": "quadrilaterals-and-polygons",
         "level": 2
       },
       {
-        "id": "trapezoid-midsegment",
+        "id": "geo-qp-F",
         "unit": "quadrilaterals-and-polygons",
         "level": 2
       },
       {
-        "id": "solving-a-proportion",
+        "id": "geo-qp-G",
+        "unit": "quadrilaterals-and-polygons",
+        "level": 2
+      },
+      {
+        "id": "geo-qp-H",
+        "unit": "quadrilaterals-and-polygons",
+        "level": 3
+      },
+      {
+        "id": "geo-qp-Challenge",
+        "unit": "quadrilaterals-and-polygons",
+        "level": 3
+      },
+      {
+        "id": "geo-sm-A",
         "unit": "similarity",
         "level": 1
       },
       {
-        "id": "perimeter-ratio",
+        "id": "geo-sm-B",
+        "unit": "similarity",
+        "level": 1
+      },
+      {
+        "id": "geo-sm-C",
         "unit": "similarity",
         "level": 2
       },
       {
-        "id": "shadows-and-similar-triangles",
+        "id": "geo-sm-D",
         "unit": "similarity",
         "level": 2
       },
       {
-        "id": "similar-triangles",
+        "id": "geo-sm-E",
         "unit": "similarity",
         "level": 2
       },
       {
-        "id": "side-splitter",
+        "id": "geo-sm-F",
+        "unit": "similarity",
+        "level": 2
+      },
+      {
+        "id": "geo-sm-G",
+        "unit": "similarity",
+        "level": 2
+      },
+      {
+        "id": "geo-sm-H",
         "unit": "similarity",
         "level": 3
       },
       {
-        "id": "similar-area-ratio",
+        "id": "geo-sm-Challenge",
         "unit": "similarity",
         "level": 3
       },
       {
-        "id": "pythagoras",
+        "id": "geo-rt-A",
         "unit": "right-triangles-and-trig",
         "level": 1
       },
       {
-        "id": "pythagorean-leg",
+        "id": "geo-rt-B",
         "unit": "right-triangles-and-trig",
         "level": 1
       },
       {
-        "id": "right-acute-or-obtuse",
+        "id": "geo-rt-C",
+        "unit": "right-triangles-and-trig",
+        "level": 1
+      },
+      {
+        "id": "geo-rt-D",
         "unit": "right-triangles-and-trig",
         "level": 2
       },
       {
-        "id": "special-triangles",
+        "id": "geo-rt-E",
         "unit": "right-triangles-and-trig",
         "level": 2
       },
       {
-        "id": "trig-ratio-read",
+        "id": "geo-rt-F",
         "unit": "right-triangles-and-trig",
         "level": 2
       },
       {
-        "id": "angles-of-elevation",
+        "id": "geo-rt-G",
         "unit": "right-triangles-and-trig",
         "level": 3
       },
       {
-        "id": "circle-basics",
+        "id": "geo-rt-H",
+        "unit": "right-triangles-and-trig",
+        "level": 3
+      },
+      {
+        "id": "geo-rt-Challenge",
+        "unit": "right-triangles-and-trig",
+        "level": 3
+      },
+      {
+        "id": "geo-cr-A",
         "unit": "circles",
         "level": 1
       },
       {
-        "id": "arc-length-deg",
+        "id": "geo-cr-B",
+        "unit": "circles",
+        "level": 1
+      },
+      {
+        "id": "geo-cr-C",
         "unit": "circles",
         "level": 2
       },
       {
-        "id": "sector-area",
+        "id": "geo-cr-D",
         "unit": "circles",
         "level": 2
       },
       {
-        "id": "cyclic-quadrilaterals",
+        "id": "geo-cr-E",
+        "unit": "circles",
+        "level": 2
+      },
+      {
+        "id": "geo-cr-F",
+        "unit": "circles",
+        "level": 2
+      },
+      {
+        "id": "geo-cr-G",
         "unit": "circles",
         "level": 3
       },
       {
-        "id": "inscribed-angle",
+        "id": "geo-cr-H",
+        "unit": "circles",
+        "level": 2
+      },
+      {
+        "id": "geo-cr-Challenge",
         "unit": "circles",
         "level": 3
       },
       {
-        "id": "tangent-length",
-        "unit": "circles",
-        "level": 3
-      },
-      {
-        "id": "parallelogram-area",
+        "id": "geo-ar-A",
         "unit": "area-and-perimeter",
         "level": 1
       },
       {
-        "id": "perimeter-from-area",
-        "unit": "area-and-perimeter",
-        "level": 1
-      },
-      {
-        "id": "triangle-area",
-        "unit": "area-and-perimeter",
-        "level": 1
-      },
-      {
-        "id": "l-shape-area",
+        "id": "geo-ar-B",
         "unit": "area-and-perimeter",
         "level": 2
       },
       {
-        "id": "trapezoid-area",
+        "id": "geo-ar-C",
         "unit": "area-and-perimeter",
         "level": 2
       },
       {
-        "id": "area-from-an-apothem",
+        "id": "geo-ar-D",
+        "unit": "area-and-perimeter",
+        "level": 2
+      },
+      {
+        "id": "geo-ar-E",
+        "unit": "area-and-perimeter",
+        "level": 2
+      },
+      {
+        "id": "geo-ar-F",
         "unit": "area-and-perimeter",
         "level": 3
       },
       {
-        "id": "box-volume",
+        "id": "geo-ar-G",
+        "unit": "area-and-perimeter",
+        "level": 2
+      },
+      {
+        "id": "geo-ar-H",
+        "unit": "area-and-perimeter",
+        "level": 3
+      },
+      {
+        "id": "geo-ar-Challenge",
+        "unit": "area-and-perimeter",
+        "level": 3
+      },
+      {
+        "id": "geo-sv-A",
         "unit": "surface-area-and-volume",
         "level": 1
       },
       {
-        "id": "cylinder-surface-area",
+        "id": "geo-sv-B",
+        "unit": "surface-area-and-volume",
+        "level": 1
+      },
+      {
+        "id": "geo-sv-C",
         "unit": "surface-area-and-volume",
         "level": 2
       },
       {
-        "id": "prism-surface-area",
+        "id": "geo-sv-D",
         "unit": "surface-area-and-volume",
         "level": 2
       },
       {
-        "id": "sphere-surface-area",
+        "id": "geo-sv-E",
         "unit": "surface-area-and-volume",
         "level": 2
       },
       {
-        "id": "solid-volumes",
+        "id": "geo-sv-F",
+        "unit": "surface-area-and-volume",
+        "level": 2
+      },
+      {
+        "id": "geo-sv-G",
+        "unit": "surface-area-and-volume",
+        "level": 2
+      },
+      {
+        "id": "geo-sv-H",
         "unit": "surface-area-and-volume",
         "level": 3
       },
       {
-        "id": "volume-scale-factor",
+        "id": "geo-sv-Challenge",
         "unit": "surface-area-and-volume",
         "level": 3
       },
       {
-        "id": "counting-symmetry",
+        "id": "geo-tr-A",
         "unit": "transformations",
         "level": 1
       },
       {
-        "id": "transform-point",
+        "id": "geo-tr-B",
         "unit": "transformations",
         "level": 1
       },
       {
-        "id": "translation-rule",
+        "id": "geo-tr-C",
         "unit": "transformations",
+        "level": 2
+      },
+      {
+        "id": "geo-tr-D",
+        "unit": "transformations",
+        "level": 2
+      },
+      {
+        "id": "geo-tr-E",
+        "unit": "transformations",
+        "level": 2
+      },
+      {
+        "id": "geo-tr-F",
+        "unit": "transformations",
+        "level": 2
+      },
+      {
+        "id": "geo-tr-G",
+        "unit": "transformations",
+        "level": 2
+      },
+      {
+        "id": "geo-tr-H",
+        "unit": "transformations",
+        "level": 3
+      },
+      {
+        "id": "geo-tr-Challenge",
+        "unit": "transformations",
+        "level": 3
+      },
+      {
+        "id": "geo-co-A",
+        "unit": "coordinate-geometry",
         "level": 1
       },
       {
-        "id": "dilations",
-        "unit": "transformations",
-        "level": 2
-      },
-      {
-        "id": "reflecting-over-a-diagonal",
-        "unit": "transformations",
-        "level": 2
-      },
-      {
-        "id": "rotate-point",
-        "unit": "transformations",
-        "level": 2
-      },
-      {
-        "id": "midpoint",
+        "id": "geo-co-B",
         "unit": "coordinate-geometry",
         "level": 1
       },
       {
-        "id": "slope-from-two-points",
+        "id": "geo-co-C",
         "unit": "coordinate-geometry",
         "level": 1
       },
       {
-        "id": "distance-points",
+        "id": "geo-co-D",
         "unit": "coordinate-geometry",
         "level": 2
       },
       {
-        "id": "equation-of-a-line",
+        "id": "geo-co-E",
         "unit": "coordinate-geometry",
         "level": 2
       },
       {
-        "id": "missing-endpoint",
+        "id": "geo-co-F",
         "unit": "coordinate-geometry",
         "level": 2
       },
       {
-        "id": "reading-a-circle-equation",
+        "id": "geo-co-G",
         "unit": "coordinate-geometry",
-        "level": 2
+        "level": 3
+      },
+      {
+        "id": "geo-co-H",
+        "unit": "coordinate-geometry",
+        "level": 3
+      },
+      {
+        "id": "geo-co-Challenge",
+        "unit": "coordinate-geometry",
+        "level": 3
       }
     ]
   },
