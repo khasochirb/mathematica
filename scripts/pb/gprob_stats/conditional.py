@@ -285,7 +285,7 @@ def _(mn, en, k, why, test):
     S6 = [frozenset(x for x in range(6) if n >> x & 1) for n in range(1, 64)]  # every pair of events on a die
     assert {test(a, b) for a in S6 for b in S6} == ({True}, {True, False}, {False})[k]
     ans, wrong = words(k)
-    return P(f"$A$, $B$ үзэгдлийн магадлал эерэг. «{mn}» гэдэг хэр олонтаа үнэн бэ? {AON[0]}", f"Events $A$ and $B$ have positive probabilities. When is the statement “{en}” true? {AON[1]}",
+    return P(f"$A$, $B$ үзэгдлийн магадлал эерэг. «{mn}» гэдэг хэр олонтаа үнэн бэ? {AON[0]}", f"Events $A$ and $B$ have positive probabilities. How often is the statement “{en}” true? {AON[1]}",
              ans, wrong, why, ("$P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}$ томьёог ашиглаарай. Шооны жишээгээр шалгаж болно.", "Use $P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}$. You can test it with a die."),
              ["Rational(1,6)/Rational(1,2) > Rational(1,6)", "Eq(Rational(1,6)/Rational(1,2), Rational(1,3))", "Eq(Rational(0)/Rational(1,2), 0)"])
 
@@ -411,7 +411,7 @@ def _(c, k, why):
     r = {2: {ind(a, b) for a, b in pairs if not a & b}, 0: {ind(a, U - b) for a, b in pairs if ind(a, b)}, 1: {ind(a, b) for a, b in pairs if len(a) == len(b) == 2}}[k]
     assert r == ({True}, {True, False}, {False})[k]
     ans, wrong = words(k)
-    return P(f"$A$, $B$ үзэгдлийн магадлал $0$-ээс их, $1$-ээс бага. «{c[0]}» гэдэг хэр олонтаа үнэн бэ? {AON[0]}", f"The probabilities of events $A$ and $B$ are greater than $0$ and less than $1$. When is the statement “{c[1]}” true? {AON[1]}",
+    return P(f"$A$, $B$ үзэгдлийн магадлал $0$-ээс их, $1$-ээс бага. «{c[0]}» гэдэг хэр олонтаа үнэн бэ? {AON[0]}", f"The probabilities of events $A$ and $B$ are greater than $0$ and less than $1$. How often is the statement “{c[1]}” true? {AON[1]}",
              ans, wrong, why, ("$P(A \\cap B)$ ба $P(A) \\cdot P(B)$ хоёрыг жишээрэй.", "Compare $P(A \\cap B)$ with $P(A) \\cdot P(B)$."),
              ["Rational(1,2)*Rational(1,2) > 0", "Eq(expand(a - a*b - a*(1-b)), 0)", "Eq(Rational(1,2)*Rational(1,2), Rational(1,4))"])
 
@@ -503,7 +503,7 @@ def _(n, a, b, c):
     g = Q(len(t), len(ab))
     v = abs(g - p)
     st = lambda s: "$\\{" + ",\\ ".join(map(str, sorted(s))) + "\\}$"
-    return P(f"$1$-ээс ${n}$ хүртэл дугаарласан ${n}$ картаас нэгийг санамсаргүйгээр авна. Гарсан тоо {st(a)} дотор байвал $A$, {st(b)} дотор байвал $B$, {st(c)} дотор байвал $C$ үзэгдэл болно. Эдгээрийн аль ч хоёр нь хараат бус. $A$, $B$ хоёулаа болсныг мэдсэн үеийн $C$-ийн магадлал $P(C)$-ээс хэдээр ялгаатай вэ?{FR[0]}", f"One card is taken at random from ${n}$ cards numbered $1$ to ${n}$. $A$ happens if the number is in {st(a)}, $B$ if it is in {st(b)}, and $C$ if it is in {st(c)}. Any two of these events are independent. By how much does the probability of $C$, when you know that $A$ and $B$ have both happened, differ from $P(C)$?{FR[1]}",
+    return P(f"$1$-ээс ${n}$ хүртэл дугаарласан ${n}$ картаас нэгийг санамсаргүйгээр авна. Гарсан тоо {st(a)} дотор байвал $A$, {st(b)} дотор байвал $B$, {st(c)} дотор байвал $C$ үзэгдэл болно. Эдгээрийн дурын хоёр нь хараат бус. $A$, $B$ хоёулаа болсныг мэдсэн үеийн $C$-ийн магадлал $P(C)$-ээс хэдээр ялгаатай вэ?{FR[0]}", f"One card is taken at random from ${n}$ cards numbered $1$ to ${n}$. $A$ happens if the number is in {st(a)}, $B$ if it is in {st(b)}, and $C$ if it is in {st(c)}. Any two of these events are independent. By how much does the probability of $C$, when you know that $A$ and $B$ have both happened, differ from $P(C)$?{FR[1]}",
              m(v), [("$0$", "assumed-independent", ("Хос хосоороо хараат бус байх нь гурвуулаа хараат бус гэсэн үг биш.", "Independent in pairs does not mean that all three are independent."))] + ws((p, "other-value", ("Энэ нь $P(C)$.", "That is $P(C)$.")), (g, "other-value", ("Энэ нь нөхцөлт магадлал. Ялгаврыг олно.", "That is the conditional probability. Find the difference.")), (Q(len(t), n), "path-only", ("Энэ нь гурван үзэгдэл хамт болох магадлал.", "That is the probability that all three happen.")), top=2),
              (f"$A$, $B$ хоёулаа болсон бол {st(ab)} үлдэнэ. Үүнээс $C$-д {st(t)} багтах тул нөхцөлт магадлал ${rat(g)}$. $P(C) = {rat(p)}$ тул ялгавар ${rat(v)}$.", f"If both $A$ and $B$ happened, {st(ab)} is left. Of these, {st(t)} belongs to $C$, so the conditional probability is ${rat(g)}$. $P(C) = {rat(p)}$, so the difference is ${rat(v)}$."),
              ("$A$ ба $B$-д хоёуланд нь багтах тоонуудыг бичээрэй.", "Write the numbers that are in both $A$ and $B$."), [eq(f"Abs(Rational({len(t)},{len(ab)})-Rational({len(c)},{n}))", v)])

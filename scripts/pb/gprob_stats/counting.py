@@ -983,7 +983,7 @@ CLAIM = [("sometimes", ("Дор хаяж нэг дугуйланд явдаг с
 def _(i):
     a, c, why, f = CLAIM[i]
     bad = [(W3[k], "claim", f[k]) for k in f] + [(("$A$, $B$ тэнцүү үед л", "only when $A$ and $B$ are equal"), "claim", ("Хоёр дугуйлангийн сурагчийн тоо тэнцүү эсэх нь үүнийг шийдэхгүй.", "Whether the clubs have equal numbers does not decide this."))]
-    return P(f"Сурагчид $A$, $B$ хоёр дугуйланд явдаг. «{c[0]}» Энэ өгүүлбэр ямар үед үнэн бэ? «Үргэлж», «заримдаа», «хэзээ ч үгүй» гэсэн гурван хариултын нэгийг бичээрэй.", f"Pupils go to two clubs, $A$ and $B$. “{c[1]}” When is this sentence true? Answer with one word: always, sometimes or never.",
+    return P(f"Сурагчид $A$, $B$ хоёр дугуйланд явдаг. «{c[0]}» Энэ өгүүлбэр хэр олонтаа үнэн бэ? «Үргэлж», «заримдаа», «хэзээ ч үгүй» гэсэн гурван хариултын нэгийг бичээрэй.", f"Pupils go to two clubs, $A$ and $B$. “{c[1]}” How often is this sentence true? Answer with one word: always, sometimes or never.",
              W3[a], bad, why, ("Давхцаагүй, хэсэгчлэн давхцсан, нэг нь нөгөөдөө багтсан гурван диаграмм зураад шалгаарай.", "Draw three diagrams: no overlap, some overlap, and one club inside the other."), None)
 
 

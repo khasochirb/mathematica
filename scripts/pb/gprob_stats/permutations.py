@@ -236,7 +236,7 @@ def _(n):
 
 # ---------------------------------------------------------------- B
 B = Part("B", 1, ("Заримыг нь байрлуулах", "Arranging some of them"),
-         ("Байр бүрд хэдэн сонголт байгааг дарааллаар нь бичээд үржүүлээрэй.", "Write how many choices each place has, in order, and multiply."),
+         ("Байр бүрийг хэдэн янзаар дүүргэж болохыг дарааллаар нь бичээд үржүүлээрэй.", "Write how many choices each place has, in order, and multiply."),
          ("Ялгаатай зүйлсийн заримыг дарааллаар нь байрлуулах аргыг нөхцөлтэй ба нөхцөлгүй үед тоолох.", "Count the ways to arrange some of several different things, with and without a condition."),
          ("$n$ зүйлээс $r$-ийг дарааллаар нь байрлуулах аргын тоо: $A_n^r = \\frac{n!}{(n-r)!}$ (сэлгэмэл). Энэ нь $n$-ээс эхэлж нэгээр буурсан $r$ тооны үржвэр.", "The number of ways to place $r$ of $n$ things in order is $A_n^r = \\frac{n!}{(n-r)!}$, also written $P(n, r)$. It is a product of $r$ numbers going down by one from $n$."))
 
