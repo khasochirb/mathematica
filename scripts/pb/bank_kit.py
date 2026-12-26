@@ -643,6 +643,66 @@ def us_spelling(x):
     return x
 
 
+# --- The slope is k in Mongolian -------------------------------------------
+_CASES = {"ийг": "г", "ийн": "гийн", "ээс": "аас", "ээр": "аар", "ээ": "гаа", "тэй": "тай", "д": "д", "т": "д"}
+
+
+def _k_math(m):
+    """Every m that stands alone in one piece of maths becomes k; words and units inside \\text stay."""
+    return "".join(s if s.startswith("\\text") else re.sub(r"(?<![a-zA-Z\\])m(?![a-wA-Z])", "k", s)
+                   for s in re.split(r"(\\text\{[^{}]*\})", m))
+
+
+def slope_k(table_):
+    """Mongolian schools and all our lessons write y = kx + b, English ones y = mx + b.
+    Generators may write m on both sides: here the Mongolian one gets k. A kind that already
+    has a k of its own is left alone (write its letters by hand)."""
+    def walk(o, fn):
+        return fn(o) if isinstance(o, str) else {a: walk(b, fn) for a, b in o.items()} if isinstance(o, dict) else [walk(b, fn) for b in o] if isinstance(o, list) else o
+
+    def sub(s):  # odd pieces are maths
+        parts = s.split("$")
+        for i in range(1, len(parts), 2):
+            new = _k_math(parts[i])
+            if new != parts[i] and i + 1 < len(parts) and re.search(r"k$", new):
+                parts[i + 1] = re.sub(r"^-(ийг|ийн|ээс|ээр|тэй|ээ|д|т)(?![а-яёөү])", lambda e: "-" + _CASES[e[1]], parts[i + 1])
+            parts[i] = new
+        return "$".join(parts)
+
+    def form(s):  # titles, blurbs, method lines
+        return re.sub(r"(?<![a-zA-Z])m(?=x \+ b|\(x - x_1\))", "k", s)
+
+    for f in table_["forms"].values():
+        kinds = {}
+        for vid in f["variants"]:
+            kinds.setdefault(vid[:-1], []).append(vid)
+        for ids in kinds.values():
+            text = json.dumps([f["variants"][i] for i in ids], ensure_ascii=False)
+            maths = " ".join(m for m in re.findall(r"\$([^$]*)\$", text))
+            about = re.search(r"= mx|= m\(x [-+]", maths) or ("налалт" in text and re.search(r"(?<![a-zA-Z\\])m(?![a-wA-Z(])", maths) and "m(" not in maths)
+            if about and not re.search(r"(?<![a-zA-Z\\])k(?![a-wA-Z])", maths):
+                for i in ids:
+                    f["variants"][i] = walk(f["variants"][i], sub)
+        for a in ("title", "skill", "method", "instruction"):
+            f[a] = walk(f[a], form)
+    table_["unit"] = walk(table_["unit"], form)
+
+
+def _alone(letter, variant):
+    text = re.sub(r"\\\\text\{[^{}]*\}", "", json.dumps(variant, ensure_ascii=False))
+    return any(re.search(r"(?<![a-zA-Z\\])" + letter + r"(?![a-wA-Z])", x) for x in re.findall(r"\$([^$]*)\$", text))
+
+
+def mark_slope_k(forms, table_):
+    """Tell scripts/i18n/mn_bank.py where the Mongolian k stands for the English m, so its
+    comparison of the two renames that one letter there and stays exact everywhere else."""
+    for f in forms:
+        for en in f["variants"]:
+            mn = table_["forms"][f["id"]]["variants"][en["id"]]
+            if _alone("m", en) and not _alone("k", en) and _alone("k", mn) and not _alone("m", mn):
+                mn["slopeK"] = True
+
+
 def build_unit(course, mod, dry=False):
     """dry: run every check, write nothing. Otherwise replace a unit's forms in data/problembank/<course>.json and write its Mongolian table."""
     unit, prefix, english = mod.UNIT, mod.PREFIX, getattr(mod, "ENGLISH", False)
@@ -681,6 +741,8 @@ def build_unit(course, mod, dry=False):
                       "instruction": part.note[1], "skill": part.skill[1], "method": [part.method[1]], "variants": ens})
         table_["forms"][fid] = {"title": part.title[0], "skill": part.skill[0], "method": [part.method[0]],
                                 "instruction": part.note[0], "variants": mns}
+    slope_k(table_)
+    mark_slope_k(forms, table_)
     if english:  # an exam sheet prints options, except for the kinds the real test leaves open: about one in four
         for f in forms:
             for v in f["variants"]:

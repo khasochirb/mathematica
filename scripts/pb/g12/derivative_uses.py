@@ -984,7 +984,7 @@ def _(a, s):
 @H.kind("multi-step", 3, [(16, 2), (2, 1), (-54, -3)])
 def _(k, a):
     m = 3 * a * a
-    e = f"a^3 {pm(k)} {abs(k)} = ma = 3a^3"
+    e = f"a^3 {pm(k)} {abs(k)} = m \\cdot a = 3a^3"
     return P(f"$y = mx$ шулуун $y = {pol([1, 0, 0, k])}$ муруйг шүргэнэ. $m$-ийг олоорой.", f"The line $y = mx$ is tangent to the curve $y = {pol([1, 0, 0, k])}$. Find $m$.",
              n(m), [(n(a), "x-not-value", ("Энэ нь шүргэлтийн цэгийн $x$. Налалтыг асуусан.", "That is the $x$ of the point of tangency. The slope was asked for.")), (n(k), "arith", ("Энэ нь муруйн сул гишүүн. Шулуун координатын эхийг дайрдаг гэдгийг ашиглаарай.", "That is the constant of the curve. Use the fact that the line passes through the origin.")), (n(-m), "sign"), (n(a * a), "arith", ("$x^3$-ийн уламжлал $3x^2$.", "The derivative of $x^3$ is $3x^2$."))],
              (f"Шүргэлтийн цэг $x = a$: $3a^2 = m$, ${e}$. $2a^3 = {k}$, $a = {a}$, $m = {m}$.", f"At the point of tangency $x = a$: $3a^2 = m$ and ${e}$. So $2a^3 = {k}$, $a = {a}$, $m = {m}$."),

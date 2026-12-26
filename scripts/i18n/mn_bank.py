@@ -95,6 +95,20 @@ def maths(s):
     return [words_free(m) for m in MATH.findall(s.replace("\\$", "\x00"))]
 
 
+def slope_letter(o):
+    """The English variant with a lone m in its maths written k; everything else unchanged."""
+    if isinstance(o, dict):
+        return {a: slope_letter(b) if a in ("statement", "explanation", "options", "steps", "hints", "whyWrong", "do", "why") else b for a, b in o.items()}
+    if isinstance(o, list):
+        return [slope_letter(b) for b in o]
+    if not isinstance(o, str):
+        return o
+    def one(x):
+        return "".join(s if s.startswith("\\text") else re.sub(r"(?<![a-zA-Z\\])m(?![a-wA-Z])", "k", s)
+                       for s in re.split(r"(\\text\{[^{}]*\})", x[0]))
+    return re.sub(r"\$[^$]*\$", one, o)
+
+
 def digits(s):
     # digits outside maths, with thousands separators (",", " ", thin space) removed
     t = strip_math(s)
@@ -216,6 +230,8 @@ def check_unit(corpus, unit, t=None, quiet=False):
             if not m:
                 errs.append(f"{where} missing")
                 continue
+            if m.get("slopeK"):  # the slope is m in English, k in Mongolian (scripts/pb/bank_kit.py, slope_k)
+                v = slope_letter(v)
             st, ex, op = m.get("statement", ""), m.get("explanation", ""), m.get("options", [])
             if not st or not ex:
                 errs.append(f"{where}: statement/explanation empty")

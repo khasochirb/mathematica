@@ -464,7 +464,7 @@ def _(i):
         (("Налалт нь өөр хоёр шулууны систем шийдгүй байна.", "A system of two lines with different slopes has no solution."), NEVER,
          [("$y = x$, $y = 2x$ системийг бодоод үзээрэй.", "Solve the system $y = x$, $y = 2x$ and see."), ("Налалт өөр бол $(m - k)x = c - b$ тэгшитгэл үргэлж шийдтэй.", "When the slopes differ, the equation $(m - k)x = c - b$ always has a solution.")],
          ("$mx + b = kx + c$ тэгшитгэлээс $(m - k)x = c - b$. $m \\ne k$ тул $x$ үргэлж олдоно.", "From $mx + b = kx + c$ we get $(m - k)x = c - b$. Since $m \\ne k$, there is always an $x$."), ["Eq(simplify(m*(c-b)/(m-k)+b - (k*(c-b)/(m-k)+c)), 0)"])][i]
-    return P(f"Өгүүлбэр хэр үнэн бэ? «{st[0]}»" + THREE[0], f"How often is this statement true? “{st[1]}”" + THREE[1], k, claim(k, w3), why, ("Хоёр шулууныг $y = mx + b$, $y = kx + c$ гэж бичээд жишээрэй.", "Write the lines as $y = mx + b$, $y = kx + c$ and compare."), c)
+    return P(f"Өгүүлбэр хэр үнэн бэ? «{st[0]}»" + THREE[0], f"How often is this statement true? “{st[1]}”" + THREE[1], k, claim(k, w3), why, ("Хоёр шулууныг $y = kx + b$, $y = px + c$ гэж бичээд жишээрэй.", "Write the lines as $y = mx + b$, $y = kx + c$ and compare."), c)
 
 
 # ---------------------------------------------------------------- E
