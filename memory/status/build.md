@@ -14,6 +14,12 @@ touching any of those; it is not summarised here.
 
 ---
 
+## 2026-12-26 11:08 — mode: content
+**Did:** Precalculus problem bank rebuilt by kind: 8 units, 1,329 problems, Mongolian and English. Every unit solved blind by a second checker (0 answer mismatches), then figures, PDFs, overflow and tests checked. Shared graph helpers in `scripts/pb/graph_kit.py`. Calculus (6 units) started on the branch.
+**Landed where:** merged to main and live, code commit `a378596`, deployment `dpl_3wfbbUf52drYWx52P7r74PoE8i1G` READY, on Khas's yes. Verified live: course page shows 1,329, conics serves the new problems, no `check` data in the page, health flags unchanged (008 "unknown" as before), no runtime errors. No migration. Rollback target: `a24fa17`.
+**Blocked on:** nothing
+**Others should know:** `verify:mn-terms` still exits 1 only for «хэв маяг» in old lesson files under `data/genmath/`; the banks are clean.
+
 ## 2026-12-26 10:00 UTC — mode: content
 **Did:** Probability and Statistics bank rebuilt by kind (12 units, 1,983 problems, MN+EN), every unit solved blind by a second checker, no wrong key; a few impossible or unclear problems replaced. Answer checker: "70%" typed for a key of 70 is shown for comparison instead of marked wrong. The bank gate allows figures made only of dots. Deployed on Khas's yes. Precalculus bank started on the branch.
 **Landed where:** production, `ae41233` (dpl_6cntgzqqfGVUVxJBfmbJ9xD2PTqg, READY; live practice page serves the new problems with no `check`, no runtime errors). Roll back to `026016a`. No migrations. Precalculus: branch `claude/grade-6-math-verify-xe1tak` only.
