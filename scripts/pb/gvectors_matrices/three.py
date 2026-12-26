@@ -790,7 +790,7 @@ def _(A, w, i, j):
     assert v == det(A)
     e = A[i][j]
     where = ({"r0": "Эхний мөр", "r1": "Хоёр дахь мөр", "c1": "Хоёр дахь багана"}[w + str(i if w == "r" else j)], {"r0": "The first row", "r1": "The second row", "c1": "The second column"}[w + str(i if w == "r" else j)])
-    return P(f"Хамгийн богино замаар бодоорой: $\\det {mat(*A)}$.", f"Work it out in the shortest way: $\\det {mat(*A)}$.",
+    return P(f"Хамгийн богино замаар бодоорой: $\\det {mat(*A)}.$", f"Work it out in the shortest way: $\\det {mat(*A)}.$",
              n(v), [(n(-v), "minor-sign", ("Элементийн байрны тэмдгийг буруу авчээ.", "The sign that belongs to the place of the entry is wrong.")),
                     (n(sgn * e * (a * d + b * c)), "plus-in-minor", ("Минорыг $ad + bc$ гэж бодсон байна. $ad - bc$ байх ёстой.", "The minor was worked out as $ad + bc$. It should be $ad - bc$.")),
                     (n(M_), "entry-forgotten", ("Минорыг олсон ч элементээр нь үржүүлээгүй байна.", "The minor is right, but it was not multiplied by the entry.")), (n(0), "zeros-kill", ("Хоёр тэг байгаа ч мөр бүхэлдээ тэг биш.", "There are two zeros, but not the whole row is zero."))],

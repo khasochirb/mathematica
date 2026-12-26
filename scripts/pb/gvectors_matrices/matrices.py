@@ -814,7 +814,7 @@ def _(k, N):
     last = {"1": "n", "odd": "2n - 1", "two": "2^n"}[k]
     fm = {"1": "\\frac{n(n + 1)}{2}", "odd": "n^2", "two": "2^{n+1} - 2"}[k]
     wr = {"1": [N+1, N-1, 2*N+1, N//2], "odd": [2*N-1, N+1, N-1, 2*N], "two": [N+1, 2**N, N-1, 2*N]}[k]
-    prod = f"{sh(f(1))}{sh(f(2))}{sh(f(3))} \\cdots {sh(last)}"
+    prod = f"{sh(f(1))}{sh(f(2))}{sh(f(3))}$ $\\cdots {sh(last)}"
     def fb(v):
         if k != "1" and v == f(N):
             return (f"Энэ бол сүүлчийн матрицын буланд байгаа тоо. $n$-ийг өөрийг нь асуусан.", f"That is the number in the corner of the last matrix. The question asks for $n$ itself.")

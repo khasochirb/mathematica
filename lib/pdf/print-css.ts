@@ -131,9 +131,10 @@ export function printCss(sheet: Sheet, fonts: { sans: string; serif: string; mat
        delays up to ~1 s). Paper gets the finished drawing: without this the
        PDF caught figures half-drawn, labels and angle marks missing. */
     .mp-print *, .mp-print *::before, .mp-print *::after { animation: none !important; transition: none !important; }
-    /* The figures' orange accent is pale on a black-and-white photocopy. */
-    .mp-print .pp-fig [stroke="#e8913c" i] { stroke: #9a4a07 !important; }
-    .mp-print .pp-fig [fill="#e8913c" i] { fill: #9a4a07 !important; }
+    /* The figures' orange accent is pale on a black-and-white photocopy. Darker here,
+       but still orange: statements call it by that name. */
+    .mp-print .pp-fig [stroke="#e8913c" i] { stroke: #c85a00 !important; }
+    .mp-print .pp-fig [fill="#e8913c" i] { fill: #c85a00 !important; }
     /* Keep-together blocks: a part heading travels with its first question,
        the STOP box and the closing line with the last one. */
     .pp-keep { break-inside: avoid; page-break-inside: avoid; }
