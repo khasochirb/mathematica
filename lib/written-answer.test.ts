@@ -325,6 +325,10 @@ describe("names in a figure", () => {
     expect(k("P => S", "$S \\Rightarrow P$", ["$P \\Rightarrow S$"])).toBe("incorrect");
     expect(k("x^2<25 => x<5", "$x^2 \\le 25 \\Rightarrow x \\le 5$")).toBe("incorrect");
     expect(k("∠DBE", "$\\angle ABC$", ["$\\angle BCA$"])).toBe("compare");
+    expect(k("70%", "$70$", ["$30$"])).toBe("compare");
+    expect(k("70%", "$70$", ["$70\\%$"])).toBe("incorrect");
+    expect(k("0.7%", "$0.7$", ["$0.3$"])).toBe("incorrect");
+    expect(k("30%", "$70$", ["$30$"])).toBe("incorrect");
     expect(k("△ABC ≅ △EDF", "$\\triangle ABC \\cong \\triangle DEF$")).toBe("compare");
   });
 });

@@ -812,6 +812,12 @@ export function checkWritten(input: string, v: { options: string[]; correctIndex
   if (bare) return checkWritten(bare.input, bare.v);
   const first = checkReading(input, v);
   if (first.kind === "correct") return first;
+  // "How many percent?" keyed 70, typed "70%". The question may also have asked
+  // for a plain number, so the pupil compares. 0.7% for 0.7 stays wrong.
+  if (first.kind === "incorrect" && /^[^%]*\d\s*%\s*$/.test(input) && !v.options.some((o) => o.includes("%"))) {
+    const n = input.replace("%", "").trim();
+    if (Math.abs(parseNumericAnswer(n) ?? 0) > 1 && checkReading(n, v).kind === "correct") return COMPARE;
+  }
   const other = rereadings(input).map((s) => checkReading(s, v));
   return other.find((x) => x.kind === "correct") ?? (first.kind === "incorrect" ? other.find((x) => x.kind === "compare") : null) ?? first;
 }
