@@ -539,7 +539,7 @@ def _(t, ls, flip):
     rev = {x[::-1] for x in rot}
     v = sum(x in rot or (flip and x in rev) for x in ls)
     r1 = sum(x in rot for x in ls)
-    lst = ",\\ ".join(ls)
+    lst = "$, $".join(ls)  # apart, so a narrow card can break the line
     if flip:
         st = (f"Зурагт ${n}$ өөр өнгийн сувдтай бугуйвчийг үсгээр тэмдэглэн үзүүлэв. Тойруулан эргүүлэх, нөгөө талаар нь харуулахад давхцаж байвал ижил бугуйвч гэнэ. Дөрвөн бугуйвчийн сувдыг цагийн зүүний дагуу уншвал ${lst}$. Тэдний хэд нь зурагтай ижил вэ?", f"The figure shows a bracelet of ${n}$ beads of different colours, marked with letters. Bracelets that match after turning round or turning over are the same. Read clockwise, the beads of four bracelets are ${lst}$. How many of the four are the same as the one in the figure?")
     else:

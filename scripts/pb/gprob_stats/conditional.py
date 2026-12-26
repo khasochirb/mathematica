@@ -206,10 +206,10 @@ def _(w, ba, ab, both):
     pa, pb = Q(both, ba), Q(both, ab)
     assert pa + pb - Q(both, 100) <= 1
     v = [Q(ab, 100), Q(ba, 100), 1 - Q(ab, 100)][w]
-    s = ["P(A \\mid B)", "P(B \\mid A)", "P(A' \\mid B)"][w]
+    s = ["P(A \\mid B)", "P(B \\mid A)", "P(\\bar{A} \\mid B)"][w]
     st = [(f"$A$ нь бороо орох, $B$ нь автобус хоцрох үзэгдэл. Бороотой өдрүүдийн ${ba}\\%$-д автобус хоцордог. Автобус хоцорсон өдрүүдийн ${ab}\\%$-д бороо ордог. Бүх өдрийн ${both}\\%$-д бороо ч орж, автобус ч хоцордог.", f"$A$ is the event that it rains and $B$ that the bus is late. The bus is late on ${ba}\\%$ of rainy days. It rains on ${ab}\\%$ of the days when the bus is late. On ${both}\\%$ of all days it rains and the bus is late."),
           (f"$A$ нь сурагч сагсан бөмбөг тоглодог, $B$ нь усанд сэлдэг байх үзэгдэл. Сагсан бөмбөг тоглодог сурагчдын ${ba}\\%$ нь усанд сэлдэг. Усанд сэлдэг сурагчдын ${ab}\\%$ нь сагсан бөмбөг тоглодог. Бүх сурагчийн ${both}\\%$ нь хоёуланг нь хийдэг.", f"$A$ is the event that a pupil plays basketball and $B$ that the pupil swims. Of those who play basketball ${ba}\\%$ swim. Of those who swim ${ab}\\%$ play basketball. ${both}\\%$ of all pupils do both."),
-          (f"$A$ нь ном роман байх, $B$ нь орчуулга байх үзэгдэл. $A'$ нь $A$-ийн эсрэг үзэгдэл. Номын сангийн романуудын ${ba}\\%$ нь орчуулга. Орчуулгуудын ${ab}\\%$ нь роман. Бүх номын ${both}\\%$ нь орчуулгын роман.", f"$A$ is the event that a book is a novel and $B$ that it is a translation. $A'$ is the opposite of $A$. In a library ${ba}\\%$ of the novels are translations. ${ab}\\%$ of the translations are novels. ${both}\\%$ of all the books are translated novels.")][w]
+          (f"$A$ нь ном роман байх, $B$ нь орчуулга байх үзэгдэл. $\\bar{{A}}$ нь $A$-ийн эсрэг үзэгдэл. Номын сангийн романуудын ${ba}\\%$ нь орчуулга. Орчуулгуудын ${ab}\\%$ нь роман. Бүх номын ${both}\\%$ нь орчуулгын роман.", f"$A$ is the event that a book is a novel and $B$ that it is a translation. $\\bar{{A}}$ is the opposite of $A$. In a library ${ba}\\%$ of the novels are translations. ${ab}\\%$ of the translations are novels. ${both}\\%$ of all the books are translated novels.")][w]
     why = [(f"Зураасны баруун талд $B$ байгаа тул автобус хоцорсон өдрүүдийг үзнэ. Тэдний ${ab}\\%$-д бороо ордог: ${s} = {dec(v)}$.", f"$B$ stands to the right of the bar, so look only at the days when the bus is late. It rains on ${ab}\\%$ of them: ${s} = {dec(v)}$."),
            (f"Зураасны баруун талд $A$ байгаа тул сагсан бөмбөг тоглодог сурагчдыг үзнэ. Тэдний ${ba}\\%$ нь усанд сэлдэг: ${s} = {dec(v)}$.", f"$A$ stands to the right of the bar, so look only at those who play basketball. Of them ${ba}\\%$ swim: ${s} = {dec(v)}$."),
            (f"Зураасны баруун талд $B$ байгаа тул орчуулгуудыг үзнэ. Тэдний ${ab}\\%$ нь роман, үлдсэн ${100 - ab}\\%$ нь роман биш: ${s} = {dec(v)}$.", f"$B$ stands to the right of the bar, so look only at the translations. ${ab}\\%$ of them are novels and the other ${100 - ab}\\%$ are not: ${s} = {dec(v)}$.")][w]
@@ -423,14 +423,14 @@ def _(a, b, shown, ask):
     v, s = val[ask], [val[k] for k in shown]
     other = next(val[k] for k in val if k not in shown and k != ask)
     cell = lambda k: dec(val[k]) if k in shown else "?" if k == ask else ""
-    fig = square_model([a / 100, 1 - a / 100], [b / 100, 1 - b / 100], [[cell("ab"), cell("xb")], [cell("ay"), cell("xy")]], ("B", "B′"), ("A", "A′"))
-    nm = {"a": ("A", Q(a, 100)), "x": ("A'", 1 - Q(a, 100)), "b": ("B", Q(b, 100)), "y": ("B'", 1 - Q(b, 100))}
+    fig = square_model([a / 100, 1 - a / 100], [b / 100, 1 - b / 100], [[cell("ab"), cell("xb")], [cell("ay"), cell("xy")]], ("B", "B̄"), ("A", "Ā"))
+    nm = {"a": ("A", Q(a, 100)), "x": ("\\bar{A}", 1 - Q(a, 100)), "b": ("B", Q(b, 100)), "y": ("\\bar{B}", 1 - Q(b, 100))}
     row = shown[0][1] == shown[1][1]  # the two known parts share a row (or a column)
     l1, side = nm[shown[0][1] if row else shown[0][0]]
     l2, nxt = nm[shown[0][0] if row else shown[0][1]]
     assert side == s[0] + s[1] and nxt == s[0] / side
     (n1, p1), (n2, p2) = nm[ask[0]], nm[ask[1]]
-    return P(f"$1$ талтай квадратыг хоёр шулуунаар хуваажээ. $A$, $B$ хараат бус үзэгдэл, $A'$, $B'$ нь тэдгээрийн эсрэг үзэгдэл. Хэсэг бүрийн талбай нь харгалзах хоёр үзэгдэл хамт болох магадлалтай тэнцүү. Асуултын тэмдэгтэй хэсгийн магадлалыг олоорой.{DC[0]}", f"A square with side $1$ is cut by two straight lines. $A$ and $B$ are independent events, and $A'$ and $B'$ are their opposites. The area of each part is the probability that its two events happen together. Find the probability of the part with the question mark.{DC[1]}",
+    return P(f"$1$ талтай квадратыг хоёр шулуунаар хуваажээ. $A$, $B$ хараат бус үзэгдэл, $\\bar{{A}}$, $\\bar{{B}}$ нь тэдгээрийн эсрэг үзэгдэл. Хэсэг бүрийн талбай нь харгалзах хоёр үзэгдэл хамт болох магадлалтай тэнцүү. Асуултын тэмдэгтэй хэсгийн магадлалыг олоорой.{DC[0]}", f"A square with side $1$ is cut by two straight lines. $A$ and $B$ are independent events, and $\\bar{{A}}$ and $\\bar{{B}}$ are their opposites. The area of each part is the probability that its two events happen together. Find the probability of the part with the question mark.{DC[1]}",
              D_(v), ws((other, "other-value", ("Энэ нь хоосон үлдсэн нөгөө хэсгийн магадлал.", "That is the probability of the other part, the empty one.")), (1 - s[0] - s[1], "other-value", ("Энэ нь мэдэгдээгүй хоёр хэсгийн нийлбэр.", "That is the sum of the two unknown parts.")), ((1 - s[0] - s[1]) / 2, "unweighted", ("Мэдэгдээгүй хоёр хэсэг тэнцүү биш.", "The two unknown parts are not equal.")), f=D_),
              (f"$P({l1}) = {dec(s[0])} + {dec(s[1])} = {dec(side)}$, $P({l2}) = {dec(s[0])} : {dec(side)} = {dec(nxt)}$. Иймд $P({n1}) \\cdot P({n2}) = {dec(p1)} \\cdot {dec(p2)} = {dec(v)}$.", f"$P({l1}) = {dec(s[0])} + {dec(s[1])} = {dec(side)}$, $P({l2}) = {dec(s[0])} : {dec(side)} = {dec(nxt)}$. So $P({n1}) \\cdot P({n2}) = {dec(p1)} \\cdot {dec(p2)} = {dec(v)}$."),
              ("Мэдэгдсэн хоёр хэсгийн нийлбэр аль үзэгдлийн магадлал вэ?", "The two known parts add up to the probability of which event?"), [eq(f"{_s(p1)}*{_s(p2)}", v), eq(f"{_s(s[0])}/({_s(s[0])}+{_s(s[1])})", nxt)], fig=fig)
@@ -892,11 +892,11 @@ def _(x):
     a = Q(x, 100)
     t = a * 2 * a + (1 - a) * a
     assert [i for i in range(51) if Q(i, 100) ** 2 + Q(i, 100) == t] == [x]
-    fig = tree([("x", "A", [("2x", "B"), (None, "B′")]), (None, "A′", [("x", "B"), (None, "B′")])])
-    return P(f"Модны схемд $A$, $B$ үзэгдэл ба тэдгээрийн эсрэг $A'$, $B'$ үзэгдлийг үзүүлэв. $P(B) = {dec(t)}$. $x$-ийг олоорой.{DC[0]}", f"The tree shows the events $A$ and $B$ and their opposites $A'$ and $B'$. $P(B) = {dec(t)}$. Find $x$.{DC[1]}",
+    fig = tree([("x", "A", [("2x", "B"), (None, "B̄")]), (None, "Ā", [("x", "B"), (None, "B̄")])])
+    return P(f"Модны схемд $A$, $B$ үзэгдэл ба тэдгээрийн эсрэг $\\bar{{A}}$, $\\bar{{B}}$ үзэгдлийг үзүүлэв. $P(B) = {dec(t)}$. $x$-ийг олоорой.{DC[0]}", f"The tree shows the events $A$ and $B$ and their opposites $\\bar{{A}}$ and $\\bar{{B}}$. $P(B) = {dec(t)}$. Find $x$.{DC[1]}",
              D_(a), ws((1 - a, "opposite", ("Энэ нь $A$ болохгүй байх магадлал.", "That is the probability that $A$ does not happen.")), (2 * a, "other-value", ("Энэ нь $P(B \\mid A)$.", "That is $P(B \\mid A)$.")), (2 * a * a, "path-missing", ("Энэ нь зөвхөн $A$ үзэгдлээр дамжих замын магадлал.", "That is the probability of the path through $A$ only.")), f=D_),
              (f"$P(B) = x \\cdot 2x + (1 - x) \\cdot x = x^2 + x$. $x^2 + x = {dec(t)}$ тэгшитгэлийн эерэг шийд $x = {dec(a)}$.", f"$P(B) = x \\cdot 2x + (1 - x) \\cdot x = x^2 + x$. The positive solution of $x^2 + x = {dec(t)}$ is $x = {dec(a)}$."),
-             ("$B$-д хүрэх хоёр зам бий. $A'$ руу очих салбарын магадлалыг $x$-ээр бичээрэй.", "There are two paths to $B$. Write the probability of the branch to $A'$ in terms of $x$."), [eq(f"{_s(a)}*2*{_s(a)}+(1-{_s(a)})*{_s(a)}", t)], fig=fig)
+             ("$B$-д хүрэх хоёр зам бий. $\\bar{A}$ руу очих салбарын магадлалыг $x$-ээр бичээрэй.", "There are two paths to $B$. Write the probability of the branch to $\\bar{A}$ in terms of $x$."), [eq(f"{_s(a)}*2*{_s(a)}+(1-{_s(a)})*{_s(a)}", t)], fig=fig)
 
 
 # ---------------------------------------------------------------- Challenge
