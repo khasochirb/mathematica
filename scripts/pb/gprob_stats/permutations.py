@@ -677,7 +677,7 @@ def _(k):
     return P(f"${k}$ хүү, ${k}$ охин эгнээнд ээлжлэн зогсоно. Охидын нэг Ану, хөвгүүдийн нэг Бат хоёр заавал зэрэгцэж зогсоно. Хэдэн өөр эгнээ байх вэ?", f"${k}$ boys and ${k}$ girls stand in a row, boys and girls alternately. One of the girls, Anu, and one of the boys, Bat, must stand next to each other. How many different rows are there?", N(v),
              ws((al, "no-condition", ("Ану, Бат зэрэгцэх нөхцөлийг тооцоогүй байна.", "The condition that Anu and Bat are neighbours was not used.")), (v // 2, "one-pattern", ("Эгнээ хүүгээр ч, охиноор ч эхэлж болно. Зөвхөн нэгийг нь тооцжээ.", "The row may begin with a boy or with a girl. Only one of these was counted.")), (2 * fa(n - 1), "no-alternation", ("Ээлжлэх нөхцөлийг тооцоогүй байна.", "The condition that boys and girls alternate was not used."))),
              (f"Эхний хүн хүү эсвэл охин: $2$. Зэрэгцэх хос байр ${n-1}$. Бусад хүү, охид ${k-1}! \\cdot {k-1}!$. Нийт $2 \\cdot {n-1} \\cdot {k-1}! \\cdot {k-1}! = {v}$.", f"The row begins with a boy or a girl: $2$. There are ${n-1}$ pairs of neighbouring places. The other boys and girls: ${k-1}! \\cdot {k-1}!$. In all $2 \\cdot {n-1} \\cdot {k-1}! \\cdot {k-1}! = {v}$."),
-             ("Ээлжлэх хэв маягийг тогтоогоод Ану, Бат хаана зогсож болохыг тоолоорой.", "Fix who begins, then count the places where Anu and Bat can stand."), [f"Eq(2*{n-1}*factorial({k-1})**2, {v})"])
+             ("Эхэнд охин, хөвгүүний аль нь зогсохыг тогтоогоод Ану, Бат хаана зогсож болохыг тоолоорой.", "Fix who begins, then count the places where Anu and Bat can stand."), [f"Eq(2*{n-1}*factorial({k-1})**2, {v})"])
 
 
 # ---------------------------------------------------------------- G

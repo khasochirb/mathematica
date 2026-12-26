@@ -173,7 +173,8 @@ for path in FILES:
                         return o.get("at") in ids and bool(str(o.get("label") or "").strip())
                     need = ("at", "from", "to") if k == "angle" else ("from", "to")
                     return k in ("segment", "ray", "line", "angle") and all(o.get(e) in ids for e in need)
-                if not objs or not all(drawable(o) for o in objs):
+                dots = ids - set(g.get("hidePoints") or [])  # a board of dots needs no lines
+                if not isinstance(objs, list) or not (objs or len(dots) > 1) or not all(drawable(o) for o in objs):
                     failures.append(f"{vid}: geo figure needs objects with a kind, between named points")
             chks = v.get("check")
             # A question about an idea ("does this prove a cause?") has nothing

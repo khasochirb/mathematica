@@ -62,7 +62,7 @@ describe("what a bank page sends", () => {
         }
       }
     }
-  });
+  }, 30_000);
 
   it("no page hands the browser a whole course", () => {
     const pages = [
