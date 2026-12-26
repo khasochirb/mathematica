@@ -619,7 +619,7 @@ def _(h, k):
              (f"Графикууд ${pt(*V[1])}$ ба ${pt(*V[3])}$ цэгт огтлолцоно. Эх цэгээс эдгээр цэг хүртэлх талуудын урт ${side_(abs(a))}$ ба ${side_(abs(b))}$. Талбай ${rat(abs(a))} \\cdot {rat(abs(b))} \\cdot 2 = {rat(r)}$.", f"The graphs meet at ${pt(*V[1])}$ and ${pt(*V[3])}$. The sides from the origin to these points have lengths ${side_(abs(a))}$ and ${side_(abs(b))}$. The area is ${rat(abs(a))} \\cdot {rat(abs(b))} \\cdot 2 = {rat(r)}$."),
              ("Хоёр графикийн огтлолцох цэгүүдийг олоорой. Тэр цэгүүд координатын эхээс ямар зайтай вэ?", "Find where the two graphs meet. How far are those points from the origin?"),
              [f"Eq(Abs({S(t)}), {k}-Abs({S(t)}-({h})))" for t in (a, b)] + [f"Eq({S(abs(a))}*sqrt(2)*{S(abs(b))}*sqrt(2), {S(r)})"],
-             fig=gr([(-6, 6), (0, 0), (6, 6)], [(-6, k - abs(-6 - h)), (h, k), (6, k - abs(6 - h))], y=(-4, 8)))
+             fig=gr([(-6, 6), (0, 0), (6, 6)], [(-6, k - abs(-6 - h)), (h, k), (6, k - abs(6 - h))], y=(-4, 8), blue=[1]))
 
 
 @EE.kind("figure", 3, [(2, -4, -3), (-1, 3, -4), (Q(1, 2), 1, -6)])
@@ -775,7 +775,7 @@ def _(p, lo, hi):
     d = hi - lo
     r = Q(9, 5) * d
     deg = lambda v: (f"${rat(v)}$ °F",) * 2
-    fig = plane(x=(0, 24), y=(-20, 20), xStep=2, yStep=5, paths=[p], xLabel="t", yLabel="°C")
+    fig = plane(x=(0, 24), y=(min(lo - 5, 0) if lo < 0 else 0, hi + 5), xStep=2, yStep=5, paths=[p], xLabel="t", yLabel="°C")
     return P("Зурагт шөнө дундаас хойш $t$ цагийн дараах агаарын температур $C(t)$-г Цельсийн градусаар өгчээ. Фаренгейтийн градусаар $F(t) = 1.8 \\cdot C(t) + 32$. Энэ хоногийн хамгийн дулаан ба хамгийн хүйтэн үеийн температур Фаренгейтийн хэдэн градусаар ялгаатай вэ?", "The figure shows the air temperature $C(t)$ in degrees Celsius, $t$ hours after midnight. In degrees Fahrenheit it is $F(t) = 1.8 \\cdot C(t) + 32$. By how many degrees Fahrenheit do the warmest and the coldest moments of this day differ?",
              deg(r), [(deg(r + 32), "shift-counted", ("$32$ нэмэх нь хоёр температурыг ижилхэн өөрчилдөг тул ялгаварт нөлөөлөхгүй.", "Adding $32$ changes both temperatures alike, so it does not affect the difference.")), (deg(d), "a-ignored", ("Энэ нь Цельсийн градусаар илэрхийлсэн ялгавар.", "That is the difference in degrees Celsius.")), (deg(Q(9, 5) * hi + 32), "one-end", ("Энэ нь хамгийн дулаан үеийн температур, ялгавар биш.", "That is the temperature of the warmest moment, not the difference."))],
              (f"Цельсийн ялгавар ${hi} - {par(lo)} = {d}$. Босоо шилжилт ялгаврыг өөрчлөхгүй, харин сунгалт $1.8$ дахин ихэсгэнэ: $1.8 \\cdot {d} = {rat(r)}$.", f"In Celsius the difference is ${hi} - {par(lo)} = {d}$. The vertical shift keeps a difference and the stretch multiplies it by $1.8$: $1.8 \\cdot {d} = {rat(r)}$."),
@@ -1015,7 +1015,7 @@ def _(i):
              (f"Квадрат зэрэгт дэвшүүлбэл $k = {poly(sq)}$, энд {dom[0]}. Энэ параболын орой $x = {rat(tang)}$ үед $k = {rat(lo)}$, хилийн $x = {rat(x0)}$ үед $k = {rat(hi)}$. Хоёр шийд {K('<', '=')} үед гарна.", f"Squaring gives $k = {poly(sq)}$ with {dom[1]}. This parabola has its vertex at $x = {rat(tang)}$ with $k = {rat(lo)}$, and at the end $x = {rat(x0)}$ it has $k = {rat(hi)}$. There are two solutions for {K('<', '=')}."),
              ("Хоёр онцгой байрлалыг олоорой: муруй шулууныг шүргэх үе ба муруйн эхлэл шулуун дээр байх үе.", "Find two special positions: the curve touching the line, and the start of the curve lying on the line."),
              [f"Eq(({sq}).subs(x, {S(tang)}), {S(lo)})", f"Eq(({sq}).subs(x, {S(x0)}), {S(hi)})", f"Eq(diff({sq}, x).subs(x, {S(tang)}), 0)"],
-             fig=plane(paths=curve(lambda t: max(t + 3, 0) ** .5, (-3, 6), (-6, 6), 160), lines=[(float(m), c)]))
+             fig=plane(paths=curve(lambda t: max(t + 3, 0) ** .5, (-3, 6), (-6, 6), 160), lines=[(float(m), c)], blue=[0]))
 
 
 PARTS = [A, B, C, D, EE, FF, G, HH, Z]
