@@ -409,7 +409,7 @@ def _(m, e, k, f):
     assert k == (0 if all(r) else 1 if any(r) else 2)
     W3 = [("үргэлж", "always"), ("заримдаа", "sometimes"), ("хэзээ ч үгүй", "never")]
     why = [("$n \\ge 2$ үед үржвэрт $2$ орсон тул $n!$ тэгш.", "For $n \\ge 2$ the product contains $2$, so $n!$ is even."), ("$5! = 120$ нь $6$-д хуваагдана. Харин $4! = 24$ нь $5$-д хуваагдахгүй.", "$5! = 120$ is divisible by $6$, but $4! = 24$ is not divisible by $5$."), ("$n \\ge 2$ үед $n!$ тэгш тоо. $5$ цифрээр төгссөн тоо сондгой.", "For $n \\ge 2$ the number $n!$ is even, and a number that ends in $5$ is odd.")][k]
-    return P(f"$n \\ge 2$ нь натурал тоо. «{m[:-1]}». Энэ хэзээ үнэн бэ? «үргэлж», «заримдаа», «хэзээ ч үгүй» гэсний нэгийг бичээрэй.", f"Let $n \\ge 2$ be a natural number. “{e[:-1]}.” When is this true? Write one of the words always, sometimes, never.", W3[k],
+    return P(f"$n \\ge 2$ нь натурал тоо. «{m[:-1]}». Энэ хэр олонтаа үнэн бэ? «үргэлж», «заримдаа», «хэзээ ч үгүй» гэсний нэгийг бичээрэй.", f"Let $n \\ge 2$ be a natural number. “{e[:-1]}.” How often is this true? Write one of the words always, sometimes, never.", W3[k],
              [(w, "test-it", why) for i, w in enumerate(W3) if i != k] + [(("зөвхөн $n = 3$ үед", "only for $n = 3$"), "test-it", why)],
              why, ("$n = 2, 3, 4, 5$ үед шалгаад, дараа нь шалтгааныг нь олоорой.", "Try $n = 2, 3, 4, 5$, then look for the reason."), [["Eq(Mod(factorial(2), 2), 0)", "Eq(Mod(factorial(7), 2), 0)"], ["Eq(Mod(factorial(5), 6), 0)", "Ne(Mod(factorial(4), 5), 0)"], ["Eq(Mod(factorial(2), 2), 0)", "Ne(Mod(factorial(5), 10), 5)"]][k])
 

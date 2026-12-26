@@ -439,7 +439,7 @@ def _(ops, r):
      ("Хүчийг $|r|$ хэлнэ: $0.9 > 0.5$. Хасах тэмдэг зөвхөн чиглэлийг заана.", "The strength is $|r|$, and $0.9 > 0.5$. The minus sign gives only the direction."), ("Хамаарлын хүчийг $r$-ийн тэмдэг хэлэх үү, хэмжээ нь хэлэх үү?", "Is the strength told by the sign of $r$ or by its size?"))])
 def _(mn, en, k, why, hint):
     o = [("үргэлж", "always"), ("заримдаа", "sometimes"), ("хэзээ ч үгүй", "never")]
-    return P(f"«{mn}». Энэ хэллэг хэр олонтаа үнэн бэ? {AON[0]}", f"“{en}.” When is this statement true? {AON[1]}", o[k],
+    return P(f"«{mn}». Энэ хэллэг хэр олонтаа үнэн бэ? {AON[0]}", f"“{en}.” How often is this statement true? {AON[1]}", o[k],
              [(o[j], "wrong-word") for j in range(3) if j != k] + [(("зөвхөн $x$ эерэг үед", "only when $x$ is positive"), "wrong-word", ("$x$-ийн тэмдэг энд хамаагүй.", "The sign of $x$ does not matter here."))], why, hint, None)
 
 

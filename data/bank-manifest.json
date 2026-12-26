@@ -1906,367 +1906,547 @@
     "blurb": "Unit-by-unit practice for the Probability & Statistics course — counting to inference, every unit with its own exercise set.",
     "courseLadder": true,
     "unitCount": 12,
-    "problemCount": 971,
+    "problemCount": 1983,
     "forms": [
       {
-        "id": "multi-stage-journeys",
+        "id": "pst-ct-A",
         "unit": "counting-principles",
         "level": 1
       },
       {
-        "id": "multiplication-principle",
+        "id": "pst-ct-B",
         "unit": "counting-principles",
         "level": 1
       },
       {
-        "id": "strings-with-repeats",
+        "id": "pst-ct-C",
         "unit": "counting-principles",
         "level": 1
       },
       {
-        "id": "addition-or-multiplication",
+        "id": "pst-ct-D",
         "unit": "counting-principles",
         "level": 2
       },
       {
-        "id": "complementary-counting",
+        "id": "pst-ct-E",
         "unit": "counting-principles",
         "level": 2
       },
       {
-        "id": "restricted-arrangements",
+        "id": "pst-ct-F",
+        "unit": "counting-principles",
+        "level": 2
+      },
+      {
+        "id": "pst-ct-G",
+        "unit": "counting-principles",
+        "level": 2
+      },
+      {
+        "id": "pst-ct-H",
         "unit": "counting-principles",
         "level": 3
       },
       {
-        "id": "npr-value",
+        "id": "pst-ct-Challenge",
+        "unit": "counting-principles",
+        "level": 3
+      },
+      {
+        "id": "pst-pm-A",
         "unit": "permutations",
         "level": 1
       },
       {
-        "id": "permutation-formula",
+        "id": "pst-pm-B",
         "unit": "permutations",
         "level": 1
       },
       {
-        "id": "arrangements",
+        "id": "pst-pm-C",
+        "unit": "permutations",
+        "level": 1
+      },
+      {
+        "id": "pst-pm-D",
         "unit": "permutations",
         "level": 2
       },
       {
-        "id": "ordered-selections",
+        "id": "pst-pm-E",
         "unit": "permutations",
         "level": 2
       },
       {
-        "id": "arrangements-with-repeats",
+        "id": "pst-pm-F",
+        "unit": "permutations",
+        "level": 2
+      },
+      {
+        "id": "pst-pm-G",
+        "unit": "permutations",
+        "level": 2
+      },
+      {
+        "id": "pst-pm-H",
         "unit": "permutations",
         "level": 3
       },
       {
-        "id": "circular-arrangements",
+        "id": "pst-pm-Challenge",
         "unit": "permutations",
         "level": 3
       },
       {
-        "id": "handshakes",
+        "id": "pst-cb-A",
         "unit": "combinations",
         "level": 1
       },
       {
-        "id": "ncr-value",
+        "id": "pst-cb-B",
         "unit": "combinations",
         "level": 1
       },
       {
-        "id": "combination-symmetry",
+        "id": "pst-cb-C",
         "unit": "combinations",
         "level": 2
       },
       {
-        "id": "committee",
+        "id": "pst-cb-D",
         "unit": "combinations",
         "level": 2
       },
       {
-        "id": "at-least-one",
-        "unit": "combinations",
-        "level": 3
-      },
-      {
-        "id": "pascal-entry",
-        "unit": "binomial-theorem",
-        "level": 1
-      },
-      {
-        "id": "pascal-row",
-        "unit": "binomial-theorem",
-        "level": 1
-      },
-      {
-        "id": "binomial-coefficient",
-        "unit": "binomial-theorem",
-        "level": 2
-      },
-      {
-        "id": "binomial-constant-term",
-        "unit": "binomial-theorem",
-        "level": 2
-      },
-      {
-        "id": "pascal-row-sum",
-        "unit": "binomial-theorem",
-        "level": 2
-      },
-      {
-        "id": "binomial-general-term",
-        "unit": "binomial-theorem",
-        "level": 3
-      },
-      {
-        "id": "mutually-exclusive-or",
-        "unit": "probability-models",
-        "level": 1
-      },
-      {
-        "id": "single-event",
-        "unit": "probability-models",
-        "level": 1
-      },
-      {
-        "id": "complement",
-        "unit": "probability-models",
-        "level": 2
-      },
-      {
-        "id": "odds-to-probability",
-        "unit": "probability-models",
-        "level": 2
-      },
-      {
-        "id": "at-least-one-probability",
-        "unit": "probability-models",
-        "level": 3
-      },
-      {
-        "id": "without-replacement",
-        "unit": "probability-models",
-        "level": 3
-      },
-      {
-        "id": "tree-multiplication",
-        "unit": "conditional-probability",
-        "level": 1
-      },
-      {
-        "id": "conditional-from-a-table",
-        "unit": "conditional-probability",
-        "level": 2
-      },
-      {
-        "id": "independent-and",
-        "unit": "conditional-probability",
-        "level": 2
-      },
-      {
-        "id": "conditional-from-counts",
-        "unit": "conditional-probability",
-        "level": 3
-      },
-      {
-        "id": "independence-test",
-        "unit": "conditional-probability",
-        "level": 3
-      },
-      {
-        "id": "reverse-conditioning",
-        "unit": "conditional-probability",
-        "level": 3
-      },
-      {
-        "id": "linearity-of-expectation",
-        "unit": "random-variables",
-        "level": 1
-      },
-      {
-        "id": "expected-gain",
-        "unit": "random-variables",
-        "level": 2
-      },
-      {
-        "id": "expected-value-from-a-distribution",
-        "unit": "random-variables",
-        "level": 2
-      },
-      {
-        "id": "expected-value",
-        "unit": "random-variables",
-        "level": 3
-      },
-      {
-        "id": "variance-two-point",
-        "unit": "random-variables",
-        "level": 3
-      },
-      {
-        "id": "binomial-conditions",
-        "unit": "binomial-distribution",
-        "level": 1
-      },
-      {
-        "id": "binomial-mean",
-        "unit": "binomial-distribution",
-        "level": 1
-      },
-      {
-        "id": "binomial-variance",
-        "unit": "binomial-distribution",
-        "level": 2
-      },
-      {
-        "id": "binomial-at-most-one",
-        "unit": "binomial-distribution",
-        "level": 3
-      },
-      {
-        "id": "binomial-exact",
-        "unit": "binomial-distribution",
-        "level": 3
-      },
-      {
-        "id": "mean-median",
-        "unit": "describing-data",
-        "level": 1
-      },
-      {
-        "id": "median-even-count",
-        "unit": "describing-data",
-        "level": 1
-      },
-      {
-        "id": "range-against-mode",
-        "unit": "describing-data",
-        "level": 1
-      },
-      {
-        "id": "add-a-value",
-        "unit": "describing-data",
-        "level": 2
-      },
-      {
-        "id": "weighted-mean",
-        "unit": "describing-data",
-        "level": 2
-      },
-      {
-        "id": "outlier-effect-on-mean",
-        "unit": "describing-data",
-        "level": 3
-      },
-      {
-        "id": "percentile-from-counts",
-        "unit": "distributions-and-position",
-        "level": 1
-      },
-      {
-        "id": "range-iqr-position",
-        "unit": "distributions-and-position",
-        "level": 1
-      },
-      {
-        "id": "frequency-mean",
-        "unit": "distributions-and-position",
-        "level": 2
-      },
-      {
-        "id": "skew-from-mean-and-median",
-        "unit": "distributions-and-position",
-        "level": 2
-      },
-      {
-        "id": "shifting-a-distribution",
-        "unit": "distributions-and-position",
-        "level": 3
-      },
-      {
-        "id": "expected-correlation",
-        "unit": "two-variable-data",
-        "level": 1
-      },
-      {
-        "id": "scatterplot-association",
-        "unit": "two-variable-data",
-        "level": 1
-      },
-      {
-        "id": "line-of-fit",
-        "unit": "two-variable-data",
-        "level": 2
-      },
-      {
-        "id": "residuals",
-        "unit": "two-variable-data",
-        "level": 2
-      },
-      {
-        "id": "correlation-and-causation",
-        "unit": "two-variable-data",
-        "level": 3
-      },
-      {
-        "id": "interpreting-slope",
-        "unit": "two-variable-data",
-        "level": 3
-      },
-      {
-        "id": "sampling-methods",
-        "unit": "inference-and-studies",
-        "level": 1
-      },
-      {
-        "id": "study-type",
-        "unit": "inference-and-studies",
-        "level": 1
-      },
-      {
-        "id": "sample-vs-population",
-        "unit": "inference-and-studies",
-        "level": 2
-      },
-      {
-        "id": "sources-of-bias",
-        "unit": "inference-and-studies",
-        "level": 2
-      },
-      {
-        "id": "margin-of-error",
-        "unit": "inference-and-studies",
-        "level": 3
-      },
-      {
-        "id": "population-and-sample",
-        "unit": "inference-and-studies",
-        "level": 3
-      },
-      {
-        "id": "ps-perm-comb",
+        "id": "pst-cb-E",
         "unit": "combinations",
         "level": 2
       },
       {
-        "id": "ps-binomial",
-        "unit": "binomial-distribution",
+        "id": "pst-cb-F",
+        "unit": "combinations",
         "level": 2
       },
       {
-        "id": "ps-expected-value",
+        "id": "pst-cb-G",
+        "unit": "combinations",
+        "level": 2
+      },
+      {
+        "id": "pst-cb-H",
+        "unit": "combinations",
+        "level": 3
+      },
+      {
+        "id": "pst-cb-Challenge",
+        "unit": "combinations",
+        "level": 3
+      },
+      {
+        "id": "pst-bt-A",
+        "unit": "binomial-theorem",
+        "level": 1
+      },
+      {
+        "id": "pst-bt-B",
+        "unit": "binomial-theorem",
+        "level": 1
+      },
+      {
+        "id": "pst-bt-C",
+        "unit": "binomial-theorem",
+        "level": 2
+      },
+      {
+        "id": "pst-bt-D",
+        "unit": "binomial-theorem",
+        "level": 2
+      },
+      {
+        "id": "pst-bt-E",
+        "unit": "binomial-theorem",
+        "level": 2
+      },
+      {
+        "id": "pst-bt-F",
+        "unit": "binomial-theorem",
+        "level": 2
+      },
+      {
+        "id": "pst-bt-G",
+        "unit": "binomial-theorem",
+        "level": 2
+      },
+      {
+        "id": "pst-bt-H",
+        "unit": "binomial-theorem",
+        "level": 3
+      },
+      {
+        "id": "pst-bt-Challenge",
+        "unit": "binomial-theorem",
+        "level": 3
+      },
+      {
+        "id": "pst-pr-A",
+        "unit": "probability-models",
+        "level": 1
+      },
+      {
+        "id": "pst-pr-B",
+        "unit": "probability-models",
+        "level": 1
+      },
+      {
+        "id": "pst-pr-C",
+        "unit": "probability-models",
+        "level": 2
+      },
+      {
+        "id": "pst-pr-D",
+        "unit": "probability-models",
+        "level": 2
+      },
+      {
+        "id": "pst-pr-E",
+        "unit": "probability-models",
+        "level": 2
+      },
+      {
+        "id": "pst-pr-F",
+        "unit": "probability-models",
+        "level": 2
+      },
+      {
+        "id": "pst-pr-G",
+        "unit": "probability-models",
+        "level": 3
+      },
+      {
+        "id": "pst-pr-H",
+        "unit": "probability-models",
+        "level": 3
+      },
+      {
+        "id": "pst-pr-Challenge",
+        "unit": "probability-models",
+        "level": 3
+      },
+      {
+        "id": "pst-cp-A",
+        "unit": "conditional-probability",
+        "level": 1
+      },
+      {
+        "id": "pst-cp-B",
+        "unit": "conditional-probability",
+        "level": 1
+      },
+      {
+        "id": "pst-cp-C",
+        "unit": "conditional-probability",
+        "level": 2
+      },
+      {
+        "id": "pst-cp-D",
+        "unit": "conditional-probability",
+        "level": 2
+      },
+      {
+        "id": "pst-cp-E",
+        "unit": "conditional-probability",
+        "level": 2
+      },
+      {
+        "id": "pst-cp-F",
+        "unit": "conditional-probability",
+        "level": 2
+      },
+      {
+        "id": "pst-cp-G",
+        "unit": "conditional-probability",
+        "level": 2
+      },
+      {
+        "id": "pst-cp-H",
+        "unit": "conditional-probability",
+        "level": 3
+      },
+      {
+        "id": "pst-cp-Challenge",
+        "unit": "conditional-probability",
+        "level": 3
+      },
+      {
+        "id": "pst-rv-A",
+        "unit": "random-variables",
+        "level": 1
+      },
+      {
+        "id": "pst-rv-B",
+        "unit": "random-variables",
+        "level": 1
+      },
+      {
+        "id": "pst-rv-C",
+        "unit": "random-variables",
+        "level": 1
+      },
+      {
+        "id": "pst-rv-D",
         "unit": "random-variables",
         "level": 2
       },
       {
-        "id": "ps-zscore",
+        "id": "pst-rv-E",
+        "unit": "random-variables",
+        "level": 2
+      },
+      {
+        "id": "pst-rv-F",
+        "unit": "random-variables",
+        "level": 2
+      },
+      {
+        "id": "pst-rv-G",
+        "unit": "random-variables",
+        "level": 3
+      },
+      {
+        "id": "pst-rv-H",
+        "unit": "random-variables",
+        "level": 3
+      },
+      {
+        "id": "pst-rv-Challenge",
+        "unit": "random-variables",
+        "level": 3
+      },
+      {
+        "id": "pst-bd-A",
+        "unit": "binomial-distribution",
+        "level": 1
+      },
+      {
+        "id": "pst-bd-B",
+        "unit": "binomial-distribution",
+        "level": 1
+      },
+      {
+        "id": "pst-bd-C",
+        "unit": "binomial-distribution",
+        "level": 1
+      },
+      {
+        "id": "pst-bd-D",
+        "unit": "binomial-distribution",
+        "level": 2
+      },
+      {
+        "id": "pst-bd-E",
+        "unit": "binomial-distribution",
+        "level": 2
+      },
+      {
+        "id": "pst-bd-F",
+        "unit": "binomial-distribution",
+        "level": 2
+      },
+      {
+        "id": "pst-bd-G",
+        "unit": "binomial-distribution",
+        "level": 2
+      },
+      {
+        "id": "pst-bd-H",
+        "unit": "binomial-distribution",
+        "level": 3
+      },
+      {
+        "id": "pst-bd-Challenge",
+        "unit": "binomial-distribution",
+        "level": 3
+      },
+      {
+        "id": "pst-dd-A",
+        "unit": "describing-data",
+        "level": 1
+      },
+      {
+        "id": "pst-dd-B",
+        "unit": "describing-data",
+        "level": 1
+      },
+      {
+        "id": "pst-dd-C",
+        "unit": "describing-data",
+        "level": 2
+      },
+      {
+        "id": "pst-dd-D",
+        "unit": "describing-data",
+        "level": 2
+      },
+      {
+        "id": "pst-dd-E",
+        "unit": "describing-data",
+        "level": 2
+      },
+      {
+        "id": "pst-dd-F",
+        "unit": "describing-data",
+        "level": 3
+      },
+      {
+        "id": "pst-dd-G",
+        "unit": "describing-data",
+        "level": 2
+      },
+      {
+        "id": "pst-dd-H",
+        "unit": "describing-data",
+        "level": 3
+      },
+      {
+        "id": "pst-dd-Challenge",
+        "unit": "describing-data",
+        "level": 3
+      },
+      {
+        "id": "pst-dp-A",
+        "unit": "distributions-and-position",
+        "level": 1
+      },
+      {
+        "id": "pst-dp-B",
+        "unit": "distributions-and-position",
+        "level": 1
+      },
+      {
+        "id": "pst-dp-C",
+        "unit": "distributions-and-position",
+        "level": 1
+      },
+      {
+        "id": "pst-dp-D",
         "unit": "distributions-and-position",
         "level": 2
+      },
+      {
+        "id": "pst-dp-E",
+        "unit": "distributions-and-position",
+        "level": 2
+      },
+      {
+        "id": "pst-dp-F",
+        "unit": "distributions-and-position",
+        "level": 2
+      },
+      {
+        "id": "pst-dp-G",
+        "unit": "distributions-and-position",
+        "level": 3
+      },
+      {
+        "id": "pst-dp-H",
+        "unit": "distributions-and-position",
+        "level": 3
+      },
+      {
+        "id": "pst-dp-Challenge",
+        "unit": "distributions-and-position",
+        "level": 3
+      },
+      {
+        "id": "pst-tv-A",
+        "unit": "two-variable-data",
+        "level": 1
+      },
+      {
+        "id": "pst-tv-B",
+        "unit": "two-variable-data",
+        "level": 1
+      },
+      {
+        "id": "pst-tv-C",
+        "unit": "two-variable-data",
+        "level": 2
+      },
+      {
+        "id": "pst-tv-D",
+        "unit": "two-variable-data",
+        "level": 2
+      },
+      {
+        "id": "pst-tv-E",
+        "unit": "two-variable-data",
+        "level": 2
+      },
+      {
+        "id": "pst-tv-F",
+        "unit": "two-variable-data",
+        "level": 2
+      },
+      {
+        "id": "pst-tv-G",
+        "unit": "two-variable-data",
+        "level": 2
+      },
+      {
+        "id": "pst-tv-H",
+        "unit": "two-variable-data",
+        "level": 3
+      },
+      {
+        "id": "pst-tv-Challenge",
+        "unit": "two-variable-data",
+        "level": 3
+      },
+      {
+        "id": "pst-in-A",
+        "unit": "inference-and-studies",
+        "level": 1
+      },
+      {
+        "id": "pst-in-B",
+        "unit": "inference-and-studies",
+        "level": 1
+      },
+      {
+        "id": "pst-in-C",
+        "unit": "inference-and-studies",
+        "level": 1
+      },
+      {
+        "id": "pst-in-D",
+        "unit": "inference-and-studies",
+        "level": 2
+      },
+      {
+        "id": "pst-in-E",
+        "unit": "inference-and-studies",
+        "level": 2
+      },
+      {
+        "id": "pst-in-F",
+        "unit": "inference-and-studies",
+        "level": 2
+      },
+      {
+        "id": "pst-in-G",
+        "unit": "inference-and-studies",
+        "level": 3
+      },
+      {
+        "id": "pst-in-H",
+        "unit": "inference-and-studies",
+        "level": 3
+      },
+      {
+        "id": "pst-in-Challenge",
+        "unit": "inference-and-studies",
+        "level": 3
       }
     ]
   },

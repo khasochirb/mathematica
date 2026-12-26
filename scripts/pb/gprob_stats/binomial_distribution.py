@@ -872,7 +872,7 @@ def _(st, k, why, hint, test, ck):
     seen = {bool(test(n, Q(a, 10))) for n in range(1, 9) for a in range(1, 10)}
     assert seen == ({True}, {True, False}, {False})[k]
     a, w = words(k)
-    return P(f"«{st[0]}» Энэ өгүүлбэр хэзээ үнэн бэ? «Үргэлж», «заримдаа», «хэзээ ч үгүй» гэсэн гурван хариултын нэгийг бичээрэй.", f"“{st[1]}” When is this true? Write one of the answers “always”, “sometimes”, “never”.", a, w, why, hint, ck)
+    return P(f"«{st[0]}» Энэ өгүүлбэр хэр олонтаа үнэн бэ? «Үргэлж», «заримдаа», «хэзээ ч үгүй» гэсэн гурван хариултын нэгийг бичээрэй.", f"“{st[1]}” How often is this true? Write one of the answers “always”, “sometimes”, “never”.", a, w, why, hint, ck)
 
 
 # ---------------------------------------------------------------- H

@@ -285,7 +285,7 @@ def _(mn, en, k, why, test):
     S6 = [frozenset(x for x in range(6) if n >> x & 1) for n in range(1, 64)]  # every pair of events on a die
     assert {test(a, b) for a in S6 for b in S6} == ({True}, {True, False}, {False})[k]
     ans, wrong = words(k)
-    return P(f"$A$, $B$ үзэгдлийн магадлал эерэг. «{mn}» гэдэг хэзээ үнэн бэ? {AON[0]}", f"Events $A$ and $B$ have positive probabilities. When is the statement “{en}” true? {AON[1]}",
+    return P(f"$A$, $B$ үзэгдлийн магадлал эерэг. «{mn}» гэдэг хэр олонтаа үнэн бэ? {AON[0]}", f"Events $A$ and $B$ have positive probabilities. When is the statement “{en}” true? {AON[1]}",
              ans, wrong, why, ("$P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}$ томьёог ашиглаарай. Шооны жишээгээр шалгаж болно.", "Use $P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}$. You can test it with a die."),
              ["Rational(1,6)/Rational(1,2) > Rational(1,6)", "Eq(Rational(1,6)/Rational(1,2), Rational(1,3))", "Eq(Rational(0)/Rational(1,2), 0)"])
 
@@ -411,7 +411,7 @@ def _(c, k, why):
     r = {2: {ind(a, b) for a, b in pairs if not a & b}, 0: {ind(a, U - b) for a, b in pairs if ind(a, b)}, 1: {ind(a, b) for a, b in pairs if len(a) == len(b) == 2}}[k]
     assert r == ({True}, {True, False}, {False})[k]
     ans, wrong = words(k)
-    return P(f"$A$, $B$ үзэгдлийн магадлал $0$-ээс их, $1$-ээс бага. «{c[0]}» гэдэг хэзээ үнэн бэ? {AON[0]}", f"The probabilities of events $A$ and $B$ are greater than $0$ and less than $1$. When is the statement “{c[1]}” true? {AON[1]}",
+    return P(f"$A$, $B$ үзэгдлийн магадлал $0$-ээс их, $1$-ээс бага. «{c[0]}» гэдэг хэр олонтаа үнэн бэ? {AON[0]}", f"The probabilities of events $A$ and $B$ are greater than $0$ and less than $1$. When is the statement “{c[1]}” true? {AON[1]}",
              ans, wrong, why, ("$P(A \\cap B)$ ба $P(A) \\cdot P(B)$ хоёрыг жишээрэй.", "Compare $P(A \\cap B)$ with $P(A) \\cdot P(B)$."),
              ["Rational(1,2)*Rational(1,2) > 0", "Eq(expand(a - a*b - a*(1-b)), 0)", "Eq(Rational(1,2)*Rational(1,2), Rational(1,4))"])
 
