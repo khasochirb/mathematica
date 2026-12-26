@@ -19,6 +19,7 @@ import sympy as sp
 
 from bank_kit import WHY, F, Part, Q, W, circle, curve, geo_fig, note, polygon, rat, seg, sg, table
 from bank_kit import P as _P
+from graph_kit import GREY, dec_, gf, pf
 
 UNIT, PREFIX = "graphs-of-trig-functions", "tri-gr"
 TITLE = ("Тригонометр функцийн график", "Graphs of Trig Functions")
@@ -155,19 +156,6 @@ def pr(x, y):
     return brk(f"{L(x)},\\ {L(y)}")
 
 
-def pf(q):
-    """q times pi as plain text for a figure."""
-    q = Q(q)
-    if q == 0:
-        return "0"
-    return ("−" if q < 0 else "") + ("" if abs(q.p) == 1 else str(abs(q.p))) + "π" + (f"/{q.q}" if q.q > 1 else "")
-
-
-def dec_(v):
-    return f"{float(v):g}"
-
-
-GREY = "#c5cad3"
 MF = {"sin": math.sin, "cos": math.cos, "tan": math.tan}
 
 
@@ -175,64 +163,6 @@ def wf(a, f, b, d=0, c=0):
     """The wave as a function of a float."""
     a, b, c, d = (float(sp.sympify(v)) for v in (a, b, c, d))
     return lambda x: a * MF[f](b * (x - c)) + d
-
-
-def gf(fs, lo, hi, step, y, pi=True, ys=1, pts=None, hl=(), vd=(), nox=False, noy=False, every=1, shade=None, more=(), h=5.2, height=200, blue=(), names=("x", "y")):
-    """Graphs on a grid. x runs from lo to hi, in multiples of pi when pi=True. fs take the real x.
-    pts: {letter: (x in axis units, y)}, hl: horizontal lines, vd: dashed verticals, more: [(x1, y1, x2, y2, options)]."""
-    lo, hi, step = Q(lo), Q(hi), Q(step)
-    u, wide = (math.pi if pi else 1), 10.0
-    X = lambda t: (float(t) - float(lo)) / float(hi - lo) * wide
-    Y = lambda v: (float(v) - y[0]) / (y[1] - y[0]) * h
-    p, o = {}, []
-
-    def line(i, a, b, **kw):
-        p[i + "s"], p[i + "e"] = a, b
-        o.append(seg(i + "s", i + "e", **kw))
-    if shade:
-        f, a, b = shade
-        ids = []
-        for i in range(61):
-            t = a + (b - a) * i / 60
-            p[f"sh{i}"] = (X(t), Y(f(t * u)))
-            ids.append(f"sh{i}")
-        p["sha"], p["shb"] = (X(a), Y(0)), (X(b), Y(0))
-        o.append(polygon("sha", *ids, "shb", fill=True))
-    for i in range(int((hi - lo) / step) + 1):
-        t = lo + i * step
-        line(f"v{i}", (X(t), 0), (X(t), h), color=GREY)
-        if not nox and i % every == 0:
-            p[f"xl{i}"] = (X(t), -0.52)
-            o.append(note(f"xl{i}", pf(t) if pi else dec_(t).replace("-", "−")))
-    v = y[0]
-    while v <= y[1]:
-        line(f"h{v}", (0, Y(v)), (wide, Y(v)), color=GREY)
-        if not noy:
-            p[f"yl{v}"] = (-0.5, Y(v))
-            o.append(note(f"yl{v}", str(v).replace("-", "−")))
-        v += ys
-    base = Y(0) if y[0] <= 0 <= y[1] else 0
-    left = X(0) if lo <= 0 else 0
-    line("ax", (0, base), (wide + .35, base))
-    line("ay", (left, 0), (left, h + .3))
-    p["nx"], p["ny"] = (wide + .45 + .16 * len(names[0]), base), (left, h + .72)
-    o += [note("nx", names[0]), note("ny", names[1])]
-    for j, k in enumerate(hl):
-        line(f"k{j}", (0, Y(k)), (wide, Y(k)), color="blue")
-    for j, k in enumerate(vd):
-        line(f"d{j}", (X(k), 0), (X(k), h), dashed=True)
-    for j, (a, b, c, d, kw) in enumerate(more):
-        line(f"m{j}", (X(a), Y(b)), (X(c), Y(d)), **kw)
-    for j, f in enumerate(fs):
-        for r, run in enumerate(curve(f, (float(lo) * u, float(hi) * u), y, 160)):
-            ids = []
-            for i, (a, b) in enumerate(run):
-                p[f"c{j}_{r}_{i}"] = (X(a / u), Y(b))
-                ids.append(f"c{j}_{r}_{i}")
-            o.append(polygon(*ids, *ids[-2:0:-1], color="blue" if j in blue else "accent"))
-    for k, (a, b) in (pts or {}).items():
-        p[k] = (X(a), Y(b))
-    return geo_fig(p, o, show=tuple(pts or ()), height=height)
 
 
 def eqs(f, b, c, d, a, pts):
