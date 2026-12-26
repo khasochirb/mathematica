@@ -1625,185 +1625,275 @@
     "blurb": "Unit-by-unit practice for the Solid Geometry course — lines and planes in space through spheres and similar solids.",
     "courseLadder": true,
     "unitCount": 6,
-    "problemCount": 696,
+    "problemCount": 993,
     "forms": [
       {
-        "id": "classify-edge-pair",
+        "id": "sol-lp-A",
         "unit": "lines-and-planes-in-space",
         "level": 1
       },
       {
-        "id": "cube-edge-relations",
+        "id": "sol-lp-B",
         "unit": "lines-and-planes-in-space",
         "level": 1
       },
       {
-        "id": "determining-a-plane",
+        "id": "sol-lp-C",
         "unit": "lines-and-planes-in-space",
+        "level": 2
+      },
+      {
+        "id": "sol-lp-D",
+        "unit": "lines-and-planes-in-space",
+        "level": 2
+      },
+      {
+        "id": "sol-lp-E",
+        "unit": "lines-and-planes-in-space",
+        "level": 2
+      },
+      {
+        "id": "sol-lp-F",
+        "unit": "lines-and-planes-in-space",
+        "level": 2
+      },
+      {
+        "id": "sol-lp-G",
+        "unit": "lines-and-planes-in-space",
+        "level": 2
+      },
+      {
+        "id": "sol-lp-H",
+        "unit": "lines-and-planes-in-space",
+        "level": 3
+      },
+      {
+        "id": "sol-lp-Challenge",
+        "unit": "lines-and-planes-in-space",
+        "level": 3
+      },
+      {
+        "id": "sol-pr-A",
+        "unit": "prisms-and-the-cube",
         "level": 1
       },
       {
-        "id": "counting-in-space",
-        "unit": "lines-and-planes-in-space",
-        "level": 2
-      },
-      {
-        "id": "diagonal-projection",
-        "unit": "lines-and-planes-in-space",
-        "level": 2
-      },
-      {
-        "id": "skew-distance",
-        "unit": "lines-and-planes-in-space",
-        "level": 2
-      },
-      {
-        "id": "cube-diagonals",
+        "id": "sol-pr-B",
         "unit": "prisms-and-the-cube",
         "level": 1
       },
       {
-        "id": "cube-surface-volume",
+        "id": "sol-pr-C",
         "unit": "prisms-and-the-cube",
         "level": 1
       },
       {
-        "id": "prism-base-from-volume",
+        "id": "sol-pr-D",
         "unit": "prisms-and-the-cube",
         "level": 2
       },
       {
-        "id": "prism-lateral",
+        "id": "sol-pr-E",
         "unit": "prisms-and-the-cube",
         "level": 2
       },
       {
-        "id": "prism-volume",
+        "id": "sol-pr-F",
         "unit": "prisms-and-the-cube",
         "level": 2
       },
       {
-        "id": "space-diagonal",
+        "id": "sol-pr-G",
+        "unit": "prisms-and-the-cube",
+        "level": 2
+      },
+      {
+        "id": "sol-pr-H",
         "unit": "prisms-and-the-cube",
         "level": 3
       },
       {
-        "id": "pyramid-volume",
+        "id": "sol-pr-Challenge",
+        "unit": "prisms-and-the-cube",
+        "level": 3
+      },
+      {
+        "id": "sol-py-A",
         "unit": "pyramids",
         "level": 1
       },
       {
-        "id": "pyramid-height-from-volume",
+        "id": "sol-py-B",
+        "unit": "pyramids",
+        "level": 1
+      },
+      {
+        "id": "sol-py-C",
         "unit": "pyramids",
         "level": 2
       },
       {
-        "id": "pyramid-lateral",
+        "id": "sol-py-D",
         "unit": "pyramids",
         "level": 2
       },
       {
-        "id": "pyramid-slant",
+        "id": "sol-py-E",
         "unit": "pyramids",
         "level": 2
       },
       {
-        "id": "pyramid-total-surface",
-        "unit": "pyramids",
-        "level": 2
-      },
-      {
-        "id": "pyramid-base-from-volume",
+        "id": "sol-py-F",
         "unit": "pyramids",
         "level": 3
       },
       {
-        "id": "cone-volume",
+        "id": "sol-py-G",
+        "unit": "pyramids",
+        "level": 2
+      },
+      {
+        "id": "sol-py-H",
+        "unit": "pyramids",
+        "level": 3
+      },
+      {
+        "id": "sol-py-Challenge",
+        "unit": "pyramids",
+        "level": 3
+      },
+      {
+        "id": "sol-cc-A",
         "unit": "cylinders-and-cones",
         "level": 1
       },
       {
-        "id": "axial-section",
+        "id": "sol-cc-B",
         "unit": "cylinders-and-cones",
         "level": 2
       },
       {
-        "id": "cone-height-from-volume",
+        "id": "sol-cc-C",
         "unit": "cylinders-and-cones",
         "level": 2
       },
       {
-        "id": "cone-slant-lateral",
+        "id": "sol-cc-D",
         "unit": "cylinders-and-cones",
         "level": 2
       },
       {
-        "id": "cylinder-from-circumference",
+        "id": "sol-cc-E",
         "unit": "cylinders-and-cones",
         "level": 2
       },
       {
-        "id": "cylinder-surface",
+        "id": "sol-cc-F",
         "unit": "cylinders-and-cones",
         "level": 2
       },
       {
-        "id": "sphere-surface",
+        "id": "sol-cc-G",
+        "unit": "cylinders-and-cones",
+        "level": 3
+      },
+      {
+        "id": "sol-cc-H",
+        "unit": "cylinders-and-cones",
+        "level": 3
+      },
+      {
+        "id": "sol-cc-Challenge",
+        "unit": "cylinders-and-cones",
+        "level": 3
+      },
+      {
+        "id": "sol-sp-A",
         "unit": "spheres",
         "level": 1
       },
       {
-        "id": "sphere-volume-exact",
-        "unit": "spheres",
-        "level": 1
-      },
-      {
-        "id": "hemisphere",
+        "id": "sol-sp-B",
         "unit": "spheres",
         "level": 2
       },
       {
-        "id": "sphere-radius-from-surface",
+        "id": "sol-sp-C",
         "unit": "spheres",
         "level": 2
       },
       {
-        "id": "sphere-radius-from-volume",
+        "id": "sol-sp-D",
         "unit": "spheres",
         "level": 2
       },
       {
-        "id": "inscribed-sphere",
+        "id": "sol-sp-E",
+        "unit": "spheres",
+        "level": 2
+      },
+      {
+        "id": "sol-sp-F",
         "unit": "spheres",
         "level": 3
       },
       {
-        "id": "cross-section-shape",
+        "id": "sol-sp-G",
+        "unit": "spheres",
+        "level": 3
+      },
+      {
+        "id": "sol-sp-H",
+        "unit": "spheres",
+        "level": 3
+      },
+      {
+        "id": "sol-sp-Challenge",
+        "unit": "spheres",
+        "level": 3
+      },
+      {
+        "id": "sol-cs-A",
         "unit": "cross-sections-and-similar-solids",
         "level": 1
       },
       {
-        "id": "midsection-area",
+        "id": "sol-cs-B",
         "unit": "cross-sections-and-similar-solids",
         "level": 2
       },
       {
-        "id": "similar-mass",
+        "id": "sol-cs-C",
         "unit": "cross-sections-and-similar-solids",
         "level": 2
       },
       {
-        "id": "cut-cone-ratio",
+        "id": "sol-cs-D",
+        "unit": "cross-sections-and-similar-solids",
+        "level": 2
+      },
+      {
+        "id": "sol-cs-E",
+        "unit": "cross-sections-and-similar-solids",
+        "level": 2
+      },
+      {
+        "id": "sol-cs-F",
+        "unit": "cross-sections-and-similar-solids",
+        "level": 2
+      },
+      {
+        "id": "sol-cs-G",
+        "unit": "cross-sections-and-similar-solids",
+        "level": 2
+      },
+      {
+        "id": "sol-cs-H",
         "unit": "cross-sections-and-similar-solids",
         "level": 3
       },
       {
-        "id": "scale-from-volume-ratio",
-        "unit": "cross-sections-and-similar-solids",
-        "level": 3
-      },
-      {
-        "id": "similar-solids",
+        "id": "sol-cs-Challenge",
         "unit": "cross-sections-and-similar-solids",
         "level": 3
       }
