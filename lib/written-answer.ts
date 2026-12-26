@@ -782,17 +782,24 @@ function rereadings(input: string): string[] {
 }
 
 const RATE = /\s*(см|км|м|рад|cm|km|m|rad)\s*\/\s*(сек|с|мин|цаг|ц|sec|s|min|h)\s*\.?\s*$/i;
-const RATE_WORDS: Record<string, string> = { см: "cm", км: "km", м: "m", рад: "rad", сек: "s", с: "s", sec: "s", мин: "min", цаг: "h", ц: "h" };
+const SIZE = /\s*(?<![a-zA-Z])(мм|см|дм|км|м|mm|cm|dm|km|m)\s*(?:\^?\s*(?:\(\s*)?([23])(?:\s*\))?|([²³]))?\s*\.?\s*$/i;
+const RATE_WORDS: Record<string, string> = { мм: "mm", см: "cm", дм: "dm", км: "km", м: "m", рад: "rad", сек: "s", с: "s", sec: "s", мин: "min", цаг: "h", ц: "h" };
 
-/** "$\frac{3}{2}$ м/с": the unit is set aside, on both sides, when it is the same one or not typed. One value only: two speeds have an order. */
+/** "$\frac{3}{2}$ м/с", "$100\pi$ см²": the unit is set aside, on both sides, when it is the same one or not typed. One value only: two speeds have an order. */
 function withoutRate(input: string, v: { options: string[]; correctIndex: number }): { input: string; v: { options: string[]; correctIndex: number } } | null {
-  const unit = (s: string) => { const m = RATE.exec(s); return m && [m[1], m[2]].map((x) => RATE_WORDS[x.toLowerCase()] ?? x.toLowerCase()).join("/"); };
+  const unit = (s: string) => {
+    const word = (x: string) => RATE_WORDS[x.toLowerCase()] ?? x.toLowerCase();
+    const m = RATE.exec(s);
+    if (m) return `${word(m[1])}/${word(m[2])}`;
+    const z = SIZE.exec(s);
+    return z && word(z[1]) + (z[2] ?? (z[3] ? (z[3] === "²" ? "2" : "3") : ""));
+  };
   const asked = v.options[v.correctIndex] ?? "";
   const want = /^\s*\$[^$]+\$[^$]*$/.test(asked) ? unit(asked) : null;
   if (!want) return null;
   const typed = unit(input);
   if (typed && typed !== want) return null;
-  const strip = (s: string) => (unit(s) === want ? s.replace(RATE, "") : s);
+  const strip = (s: string) => (unit(s) === want ? s.replace(RATE.test(s) ? RATE : SIZE, "") : s);
   return { input: strip(input), v: { ...v, options: v.options.map(strip) } };
 }
 
