@@ -41,6 +41,7 @@ MODULES = {
     "precalculus": ["functions", "transformations", "polynomials", "rational", "exp_log", "unit_circle", "trig_graphs", "conics"],
     "calculus": ["limits", "derivative", "techniques", "derivative_uses", "integrals", "integral_uses"],
     "vectors-matrices": ["coordinates", "arithmetic", "dot", "space", "matrices", "inverses", "transforms", "three"],
+    "integrated-1": ["quantities", "equations", "functions", "linear_functions", "systems", "exponential", "transformations", "coordinate", "data"],
 }
 
 if __name__ == "__main__":
