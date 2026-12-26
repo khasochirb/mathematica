@@ -14,6 +14,12 @@ touching any of those; it is not summarised here.
 
 ---
 
+## 2026-12-26 12:20 UTC — mode: content
+**Did:** Calculus problem bank rebuilt by kind: 6 units, 990 problems, Mongolian and English. Every unit solved blind by a second checker (0 answer mismatches), then a third re-solved, figures, PDFs, overflow and tests checked. The kit now refuses wrongly lettered parts. Vectors and Matrices (8 units) started on the branch.
+**Landed where:** merged to main and live, commit `d0e53f2`, deployment `dpl_7WZ6cQBNnvXck5bLaPg77E97nHTp` READY, on Khas's yes. Verified live: course page shows 990, integrals serves the new problems, no `check` data in the page, health flags unchanged (008 "unknown" as before), no runtime errors. No migration. Rollback target: `87c46dd`.
+**Blocked on:** nothing
+**Others should know:** the branch adds matrix answers to the answer box (`components/bank/AnswerPrompt.tsx`, `lib/written-answer.ts`); not live until Khas says deploy.
+
 ## 2026-12-26 11:08 — mode: content
 **Did:** Precalculus problem bank rebuilt by kind: 8 units, 1,329 problems, Mongolian and English. Every unit solved blind by a second checker (0 answer mismatches), then figures, PDFs, overflow and tests checked. Shared graph helpers in `scripts/pb/graph_kit.py`. Calculus (6 units) started on the branch.
 **Landed where:** merged to main and live, code commit `a378596`, deployment `dpl_3wfbbUf52drYWx52P7r74PoE8i1G` READY, on Khas's yes. Verified live: course page shows 1,329, conics serves the new problems, no `check` data in the page, health flags unchanged (008 "unknown" as before), no runtime errors. No migration. Rollback target: `a24fa17`.
