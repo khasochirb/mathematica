@@ -14,6 +14,12 @@ touching any of those; it is not summarised here.
 
 ---
 
+## 2026-12-26 13:50 UTC — mode: content
+**Did:** Vectors and Matrices problem bank rebuilt by kind: 8 units, 1,317 problems, Mongolian and English. Every unit solved blind by a second checker (0 answer mismatches), then a third re-solved, figures, PDFs, overflow and tests checked. With it: matrix answers typed into a grid of boxes, a named vector has a direction (CB is not BC), a unit may touch its number («2кг»), and the orange lines of figures print orange instead of brown in every course's PDFs. Integrated Math 1 (9 units) started on the branch.
+**Landed where:** merged to main and live, commit `5c93160`, deployment `dpl_491fUaTvS3HN43cJJw1zEobM3xGe` READY, on Khas's yes. Verified live: course page shows 1,317, the matrices unit serves the new problems, no `check` data in the page, health flags unchanged (008 "unknown" as before), no runtime errors. No migration. Rollback target: `3b3d430`.
+**Blocked on:** nothing
+**Others should know:** Integrated Math 1 is on the branch only and must not be deployed without Khas's word. Two lessons of this course still say «хэв маяг» where the banks say «зүй тогтол».
+
 ## 2026-12-26 12:20 UTC — mode: content
 **Did:** Calculus problem bank rebuilt by kind: 6 units, 990 problems, Mongolian and English. Every unit solved blind by a second checker (0 answer mismatches), then a third re-solved, figures, PDFs, overflow and tests checked. The kit now refuses wrongly lettered parts. Vectors and Matrices (8 units) started on the branch.
 **Landed where:** merged to main and live, commit `d0e53f2`, deployment `dpl_7WZ6cQBNnvXck5bLaPg77E97nHTp` READY, on Khas's yes. Verified live: course page shows 990, integrals serves the new problems, no `check` data in the page, health flags unchanged (008 "unknown" as before), no runtime errors. No migration. Rollback target: `87c46dd`.
