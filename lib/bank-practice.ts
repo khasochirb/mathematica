@@ -96,8 +96,6 @@ const WRITE_IT: Rule[] = [
   [/Аль илэрхийлэл (.+) өнцгийг өгөх вэ\?$/, "$1 өнцгийг илэрхийллээр бичээрэй."],
   [/^Which function is the inverse of (.+), as confirmed by checking that both compositions give (.+)\?$/, "Find the inverse of $1. Check that both compositions give $2."],
   [/ функцийн урвуу функц аль нь вэ\?/, " функцийн урвуу функцийг олоорой."],
-  [/^Which row of an augmented matrix represents the equation (.+)\?$/, "Write the equation $1 as a row of an augmented matrix."],
-  [/ тэгшитгэлийг өргөтгөсөн матрицын аль мөр илэрхийлэх вэ\?$/, " тэгшитгэлийг өргөтгөсөн матрицын мөр болгож бичээрэй."],
 ];
 
 function reword(formId: string, statement: string): string {

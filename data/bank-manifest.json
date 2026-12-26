@@ -3109,247 +3109,367 @@
     "blurb": "Unit-by-unit practice for the Vectors & Matrices course — components and magnitudes to determinants and systems.",
     "courseLadder": true,
     "unitCount": 8,
-    "problemCount": 682,
+    "problemCount": 1317,
     "forms": [
       {
-        "id": "vector-from-points",
+        "id": "vec-co-A",
         "unit": "vectors-and-coordinates",
         "level": 1
       },
       {
-        "id": "vector-relation",
+        "id": "vec-co-B",
         "unit": "vectors-and-coordinates",
         "level": 1
       },
       {
-        "id": "scaled-magnitude",
+        "id": "vec-co-C",
         "unit": "vectors-and-coordinates",
         "level": 2
       },
       {
-        "id": "unit-vector",
+        "id": "vec-co-D",
         "unit": "vectors-and-coordinates",
         "level": 2
       },
       {
-        "id": "vector-magnitude",
+        "id": "vec-co-E",
         "unit": "vectors-and-coordinates",
         "level": 2
       },
       {
-        "id": "vector-combine",
-        "unit": "vector-arithmetic",
-        "level": 1
-      },
-      {
-        "id": "vector-subtract",
-        "unit": "vector-arithmetic",
-        "level": 1
-      },
-      {
-        "id": "parallel-scalar",
-        "unit": "vector-arithmetic",
-        "level": 2
-      },
-      {
-        "id": "tip-to-tail",
-        "unit": "vector-arithmetic",
-        "level": 2
-      },
-      {
-        "id": "section-point",
-        "unit": "vector-arithmetic",
-        "level": 3
-      },
-      {
-        "id": "dot-sign",
-        "unit": "the-dot-product",
-        "level": 1
-      },
-      {
-        "id": "dot-value",
-        "unit": "the-dot-product",
-        "level": 1
-      },
-      {
-        "id": "perpendicular-k",
-        "unit": "the-dot-product",
-        "level": 2
-      },
-      {
-        "id": "sum-square",
-        "unit": "the-dot-product",
-        "level": 3
-      },
-      {
-        "id": "vector-angle-special",
-        "unit": "the-dot-product",
-        "level": 3
-      },
-      {
-        "id": "midpoint-3d",
-        "unit": "vectors-in-space",
-        "level": 1
-      },
-      {
-        "id": "vector-from-points-3d",
-        "unit": "vectors-in-space",
-        "level": 1
-      },
-      {
-        "id": "magnitude-3d",
-        "unit": "vectors-in-space",
-        "level": 2
-      },
-      {
-        "id": "parallel-3d",
-        "unit": "vectors-in-space",
-        "level": 2
-      },
-      {
-        "id": "dot-3d",
-        "unit": "vectors-in-space",
-        "level": 3
-      },
-      {
-        "id": "perpendicular-3d",
-        "unit": "vectors-in-space",
-        "level": 3
-      },
-      {
-        "id": "matrix-dimensions",
-        "unit": "matrices-and-operations",
-        "level": 1
-      },
-      {
-        "id": "matrix-entry",
-        "unit": "matrices-and-operations",
-        "level": 1
-      },
-      {
-        "id": "scalar-matrix",
-        "unit": "matrices-and-operations",
-        "level": 1
-      },
-      {
-        "id": "transpose",
-        "unit": "matrices-and-operations",
-        "level": 1
-      },
-      {
-        "id": "matrix-product-entry",
-        "unit": "matrices-and-operations",
-        "level": 2
-      },
-      {
-        "id": "matrix-square",
-        "unit": "matrices-and-operations",
-        "level": 2
-      },
-      {
-        "id": "det-2x2",
-        "unit": "determinants-and-inverses",
-        "level": 1
-      },
-      {
-        "id": "inverse-2x2",
-        "unit": "determinants-and-inverses",
-        "level": 2
-      },
-      {
-        "id": "singular-k",
-        "unit": "determinants-and-inverses",
-        "level": 2
-      },
-      {
-        "id": "cramer-2x2",
-        "unit": "determinants-and-inverses",
-        "level": 3
-      },
-      {
-        "id": "unique-solution",
-        "unit": "determinants-and-inverses",
-        "level": 3
-      },
-      {
-        "id": "tm-image-of-point",
-        "unit": "transformation-matrices",
-        "level": 1
-      },
-      {
-        "id": "tm-matrix-from-rules",
-        "unit": "transformation-matrices",
-        "level": 1
-      },
-      {
-        "id": "tm-area-factor",
-        "unit": "transformation-matrices",
-        "level": 2
-      },
-      {
-        "id": "tm-identify",
-        "unit": "transformation-matrices",
-        "level": 2
-      },
-      {
-        "id": "tm-standard-matrix",
-        "unit": "transformation-matrices",
-        "level": 2
-      },
-      {
-        "id": "tm-compose",
-        "unit": "transformation-matrices",
-        "level": 3
-      },
-      {
-        "id": "su-equation-to-row",
-        "unit": "systems-in-three-unknowns",
-        "level": 1
-      },
-      {
-        "id": "su-row-operation",
-        "unit": "systems-in-three-unknowns",
-        "level": 1
-      },
-      {
-        "id": "su-back-substitution",
-        "unit": "systems-in-three-unknowns",
-        "level": 2
-      },
-      {
-        "id": "su-classify",
-        "unit": "systems-in-three-unknowns",
-        "level": 2
-      },
-      {
-        "id": "su-determinant-3x3",
-        "unit": "systems-in-three-unknowns",
-        "level": 2
-      },
-      {
-        "id": "su-cramer-3x3",
-        "unit": "systems-in-three-unknowns",
-        "level": 3
-      },
-      {
-        "id": "vm-magnitude",
+        "id": "vec-co-F",
         "unit": "vectors-and-coordinates",
-        "level": 1
+        "level": 2
       },
       {
-        "id": "vm-linear-combination",
+        "id": "vec-co-G",
+        "unit": "vectors-and-coordinates",
+        "level": 2
+      },
+      {
+        "id": "vec-co-H",
+        "unit": "vectors-and-coordinates",
+        "level": 3
+      },
+      {
+        "id": "vec-co-Challenge",
+        "unit": "vectors-and-coordinates",
+        "level": 3
+      },
+      {
+        "id": "vec-ar-A",
         "unit": "vector-arithmetic",
         "level": 1
       },
       {
-        "id": "vm-dot-product",
+        "id": "vec-ar-B",
+        "unit": "vector-arithmetic",
+        "level": 1
+      },
+      {
+        "id": "vec-ar-C",
+        "unit": "vector-arithmetic",
+        "level": 1
+      },
+      {
+        "id": "vec-ar-D",
+        "unit": "vector-arithmetic",
+        "level": 2
+      },
+      {
+        "id": "vec-ar-E",
+        "unit": "vector-arithmetic",
+        "level": 2
+      },
+      {
+        "id": "vec-ar-F",
+        "unit": "vector-arithmetic",
+        "level": 2
+      },
+      {
+        "id": "vec-ar-G",
+        "unit": "vector-arithmetic",
+        "level": 3
+      },
+      {
+        "id": "vec-ar-H",
+        "unit": "vector-arithmetic",
+        "level": 3
+      },
+      {
+        "id": "vec-ar-Challenge",
+        "unit": "vector-arithmetic",
+        "level": 3
+      },
+      {
+        "id": "vec-dp-A",
+        "unit": "the-dot-product",
+        "level": 1
+      },
+      {
+        "id": "vec-dp-B",
+        "unit": "the-dot-product",
+        "level": 1
+      },
+      {
+        "id": "vec-dp-C",
         "unit": "the-dot-product",
         "level": 2
       },
       {
-        "id": "vm-determinant",
+        "id": "vec-dp-D",
+        "unit": "the-dot-product",
+        "level": 2
+      },
+      {
+        "id": "vec-dp-E",
+        "unit": "the-dot-product",
+        "level": 2
+      },
+      {
+        "id": "vec-dp-F",
+        "unit": "the-dot-product",
+        "level": 2
+      },
+      {
+        "id": "vec-dp-G",
+        "unit": "the-dot-product",
+        "level": 2
+      },
+      {
+        "id": "vec-dp-H",
+        "unit": "the-dot-product",
+        "level": 3
+      },
+      {
+        "id": "vec-dp-Challenge",
+        "unit": "the-dot-product",
+        "level": 3
+      },
+      {
+        "id": "vec-sp-A",
+        "unit": "vectors-in-space",
+        "level": 1
+      },
+      {
+        "id": "vec-sp-B",
+        "unit": "vectors-in-space",
+        "level": 1
+      },
+      {
+        "id": "vec-sp-C",
+        "unit": "vectors-in-space",
+        "level": 2
+      },
+      {
+        "id": "vec-sp-D",
+        "unit": "vectors-in-space",
+        "level": 2
+      },
+      {
+        "id": "vec-sp-E",
+        "unit": "vectors-in-space",
+        "level": 2
+      },
+      {
+        "id": "vec-sp-F",
+        "unit": "vectors-in-space",
+        "level": 2
+      },
+      {
+        "id": "vec-sp-G",
+        "unit": "vectors-in-space",
+        "level": 3
+      },
+      {
+        "id": "vec-sp-H",
+        "unit": "vectors-in-space",
+        "level": 3
+      },
+      {
+        "id": "vec-sp-Challenge",
+        "unit": "vectors-in-space",
+        "level": 3
+      },
+      {
+        "id": "vec-ma-A",
+        "unit": "matrices-and-operations",
+        "level": 1
+      },
+      {
+        "id": "vec-ma-B",
+        "unit": "matrices-and-operations",
+        "level": 1
+      },
+      {
+        "id": "vec-ma-C",
+        "unit": "matrices-and-operations",
+        "level": 1
+      },
+      {
+        "id": "vec-ma-D",
+        "unit": "matrices-and-operations",
+        "level": 2
+      },
+      {
+        "id": "vec-ma-E",
+        "unit": "matrices-and-operations",
+        "level": 2
+      },
+      {
+        "id": "vec-ma-F",
+        "unit": "matrices-and-operations",
+        "level": 2
+      },
+      {
+        "id": "vec-ma-G",
+        "unit": "matrices-and-operations",
+        "level": 3
+      },
+      {
+        "id": "vec-ma-H",
+        "unit": "matrices-and-operations",
+        "level": 3
+      },
+      {
+        "id": "vec-ma-Challenge",
+        "unit": "matrices-and-operations",
+        "level": 3
+      },
+      {
+        "id": "vec-de-A",
+        "unit": "determinants-and-inverses",
+        "level": 1
+      },
+      {
+        "id": "vec-de-B",
+        "unit": "determinants-and-inverses",
+        "level": 1
+      },
+      {
+        "id": "vec-de-C",
+        "unit": "determinants-and-inverses",
+        "level": 1
+      },
+      {
+        "id": "vec-de-D",
         "unit": "determinants-and-inverses",
         "level": 2
+      },
+      {
+        "id": "vec-de-E",
+        "unit": "determinants-and-inverses",
+        "level": 2
+      },
+      {
+        "id": "vec-de-F",
+        "unit": "determinants-and-inverses",
+        "level": 2
+      },
+      {
+        "id": "vec-de-G",
+        "unit": "determinants-and-inverses",
+        "level": 2
+      },
+      {
+        "id": "vec-de-H",
+        "unit": "determinants-and-inverses",
+        "level": 3
+      },
+      {
+        "id": "vec-de-Challenge",
+        "unit": "determinants-and-inverses",
+        "level": 3
+      },
+      {
+        "id": "vec-tr-A",
+        "unit": "transformation-matrices",
+        "level": 1
+      },
+      {
+        "id": "vec-tr-B",
+        "unit": "transformation-matrices",
+        "level": 1
+      },
+      {
+        "id": "vec-tr-C",
+        "unit": "transformation-matrices",
+        "level": 2
+      },
+      {
+        "id": "vec-tr-D",
+        "unit": "transformation-matrices",
+        "level": 2
+      },
+      {
+        "id": "vec-tr-E",
+        "unit": "transformation-matrices",
+        "level": 2
+      },
+      {
+        "id": "vec-tr-F",
+        "unit": "transformation-matrices",
+        "level": 2
+      },
+      {
+        "id": "vec-tr-G",
+        "unit": "transformation-matrices",
+        "level": 3
+      },
+      {
+        "id": "vec-tr-H",
+        "unit": "transformation-matrices",
+        "level": 3
+      },
+      {
+        "id": "vec-tr-Challenge",
+        "unit": "transformation-matrices",
+        "level": 3
+      },
+      {
+        "id": "vec-su-A",
+        "unit": "systems-in-three-unknowns",
+        "level": 1
+      },
+      {
+        "id": "vec-su-B",
+        "unit": "systems-in-three-unknowns",
+        "level": 1
+      },
+      {
+        "id": "vec-su-C",
+        "unit": "systems-in-three-unknowns",
+        "level": 2
+      },
+      {
+        "id": "vec-su-D",
+        "unit": "systems-in-three-unknowns",
+        "level": 2
+      },
+      {
+        "id": "vec-su-E",
+        "unit": "systems-in-three-unknowns",
+        "level": 2
+      },
+      {
+        "id": "vec-su-F",
+        "unit": "systems-in-three-unknowns",
+        "level": 2
+      },
+      {
+        "id": "vec-su-G",
+        "unit": "systems-in-three-unknowns",
+        "level": 2
+      },
+      {
+        "id": "vec-su-H",
+        "unit": "systems-in-three-unknowns",
+        "level": 3
+      },
+      {
+        "id": "vec-su-Challenge",
+        "unit": "systems-in-three-unknowns",
+        "level": 3
       }
     ]
   },
