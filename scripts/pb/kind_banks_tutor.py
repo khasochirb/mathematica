@@ -37,6 +37,7 @@ MODULES = {
     "geometry": ["foundations", "proof", "parallel", "congruence", "relationships", "polygons", "similarity", "trigonometry", "circles", "area", "solids", "transformations", "coordinate"],
     "trigonometry": ["right_triangles", "special_triangles", "unit_circle", "graphs", "identities", "laws"],
     "solid-geometry": ["planes", "prisms", "pyramids", "round_solids", "spheres", "sections"],
+    "prob-stats": ["counting", "permutations", "combinations", "binomial_theorem", "probability_models", "conditional", "random_variables", "binomial_distribution", "describing_data", "position", "two_variable", "inference"],
 }
 
 if __name__ == "__main__":
