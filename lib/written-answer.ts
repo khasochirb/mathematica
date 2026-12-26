@@ -778,7 +778,11 @@ function rereadings(input: string): string[] {
   const wave = input
     .replace(/(sin|cos|tan|ctg|cot|tg)\s*pi(?![a-z]{2})/gi, "$1 pi ")
     .replace(/(sin|cos|tan|ctg|cot|tg)\s*((?:\d+(?:\.\d+)?|pi|π|[a-zA-Zα-ω]|\s|\*)+?)\s*\/\s*(\d+|pi|π)(?![\d.a-zA-Z(])/gi, "$1($2/$3)");
-  return [index(input), base(input), base(index(input)), bare, step, pair, name, wave].filter((s, i, all) => s !== input && all.indexOf(s) === i);
+  // 1,104 is read as 1104 first; it may also be 1.104 or the two numbers 1 and 104.
+  const comma = /^[^,;]*\d,\d{3}(?!\d)[^,;]*$/.test(input);
+  const decimal = comma ? input.replace(",", ".") : input;
+  const list = comma ? input.replace(",", ", ") : input;
+  return [index(input), base(input), base(index(input)), bare, step, pair, name, wave, decimal, list].filter((s, i, all) => s !== input && all.indexOf(s) === i);
 }
 
 const RATE = /\s*(см|км|м|рад|cm|km|m|rad)\s*\/\s*(сек|с|мин|цаг|ц|sec|s|min|h)\s*\.?\s*$/i;

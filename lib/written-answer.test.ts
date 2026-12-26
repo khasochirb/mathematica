@@ -313,10 +313,15 @@ describe("names in a figure", () => {
     ["x² ≤ 25 ⇒ x ≤ 5", "$x^2 \\le 25 \\Rightarrow x \\le 5$"],
     ["∠3 ба ∠1", "$\\angle 1$, $\\angle 3$"],
     ["1, 3", "$\\angle 1$, $\\angle 3$"],
+    ["1,104", "$1.104$"],
+    ["1,104", "$1104$"],
+    ["1,104 м", "$1.104$ м"],
+    ["2,125", "$2,\\ 125$"],
   ])("%s is %s", (typed, right) => expect(k(typed, right)).toBe("correct"));
 
   it("marks a recorded mistake wrong and asks the pupil to compare another name", () => {
     expect(k("∠ACB", "$\\angle ABC$", ["$\\angle BCA$"])).toBe("incorrect");
+    expect(k("12,500", "$1250$", ["$125$"])).toBe("incorrect");
     expect(k("P => S", "$S \\Rightarrow P$", ["$P \\Rightarrow S$"])).toBe("incorrect");
     expect(k("x^2<25 => x<5", "$x^2 \\le 25 \\Rightarrow x \\le 5$")).toBe("incorrect");
     expect(k("∠DBE", "$\\angle ABC$", ["$\\angle BCA$"])).toBe("compare");
