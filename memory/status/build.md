@@ -14,6 +14,12 @@ touching any of those; it is not summarised here.
 
 ---
 
+## 2026-12-26 07:05 UTC — mode: content
+**Did:** Solid Geometry bank rebuilt by kind (6 units, 993 problems, MN+EN), every unit solved blind by a second checker, no wrong key; one kind had impossible sizes and was replaced before release. Answer checker reads sizes with π or a root and a Mongolian unit. A broken character in the Mongolian cylinders-and-cones lesson fixed. Deployed on Khas's "yes". Probability and Statistics bank started on the branch, with shared diagrams in `scripts/pb/chart_kit.py`.
+**Landed where:** production, `51cec16` (dpl_HBWJeJL3YR6bxTzwTkQ3kx1TG8mS, READY; live practice page serves the 165 new sphere problems with no `check`, health flags as before, no runtime errors). Roll back to `c03b837`. No migrations. Probability and Statistics: branch `claude/grade-6-math-verify-xe1tak` only.
+**Blocked on:** nothing. A signed-in PDF download on the live site is still to be tried by Khas.
+**Others should know:** Probability and Statistics must not be deployed without Khas's word. Some Solid Geometry lessons still say «шоо» and «туяа» where the bank says «куб» and «цацраг».
+
 ## 2026-12-26 05:35 UTC — mode: content
 **Did:** Trigonometry bank rebuilt by kind (6 units, 990 problems, MN+EN), every unit solved blind by a second checker, no wrong key. Answer checker reads Greek letters, `ktgα`, waves typed without brackets and speeds with their unit. Deployed on Khas's "yes continue". Solid Geometry bank started on the branch; the kit now draws any convex solid to scale with its hidden edges (`poly3_fig`).
 **Landed where:** production, `d49ccc0` (dpl_GsLND8CfDbS1mnaX5it4ojGeiCyK, READY; live practice page serves the 165 new problems with no `check`, health flags as before, no runtime errors). Roll back to `116d1ad`. No migrations. Solid Geometry: branch `claude/grade-6-math-verify-xe1tak` only.
