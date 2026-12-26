@@ -2828,187 +2828,277 @@
     "blurb": "Unit-by-unit practice for the Calculus course — limits, derivatives, and integrals, exam-style.",
     "courseLadder": true,
     "unitCount": 6,
-    "problemCount": 540,
+    "problemCount": 990,
     "forms": [
       {
-        "id": "limit-laws",
+        "id": "cal-li-A",
         "unit": "limits-and-continuity",
         "level": 1
       },
       {
-        "id": "limit-substitution",
+        "id": "cal-li-B",
         "unit": "limits-and-continuity",
         "level": 1
       },
       {
-        "id": "discontinuity-type",
+        "id": "cal-li-C",
         "unit": "limits-and-continuity",
         "level": 2
       },
       {
-        "id": "limit-factor-cancel",
+        "id": "cal-li-D",
         "unit": "limits-and-continuity",
         "level": 2
       },
       {
-        "id": "limit-infinity",
+        "id": "cal-li-E",
         "unit": "limits-and-continuity",
         "level": 2
       },
       {
-        "id": "continuity-value",
+        "id": "cal-li-F",
+        "unit": "limits-and-continuity",
+        "level": 2
+      },
+      {
+        "id": "cal-li-G",
         "unit": "limits-and-continuity",
         "level": 3
       },
       {
-        "id": "derivative-function",
+        "id": "cal-li-H",
+        "unit": "limits-and-continuity",
+        "level": 3
+      },
+      {
+        "id": "cal-li-Challenge",
+        "unit": "limits-and-continuity",
+        "level": 3
+      },
+      {
+        "id": "cal-de-A",
         "unit": "the-derivative",
         "level": 1
       },
       {
-        "id": "power-rule-at-point",
+        "id": "cal-de-B",
         "unit": "the-derivative",
         "level": 1
       },
       {
-        "id": "derivative-definition",
+        "id": "cal-de-C",
         "unit": "the-derivative",
         "level": 2
       },
       {
-        "id": "normal-slope",
+        "id": "cal-de-D",
         "unit": "the-derivative",
         "level": 2
       },
       {
-        "id": "tangent-slope",
-        "unit": "the-derivative",
-        "level": 2
-      },
-      {
-        "id": "chain-rule-power",
-        "unit": "differentiation-techniques",
-        "level": 2
-      },
-      {
-        "id": "second-derivative",
-        "unit": "differentiation-techniques",
-        "level": 2
-      },
-      {
-        "id": "velocity-zero",
-        "unit": "differentiation-techniques",
-        "level": 2
-      },
-      {
-        "id": "product-rule-value",
-        "unit": "differentiation-techniques",
-        "level": 3
-      },
-      {
-        "id": "quotient-rule",
-        "unit": "differentiation-techniques",
-        "level": 3
-      },
-      {
-        "id": "critical-point",
-        "unit": "applications-of-derivatives",
-        "level": 2
-      },
-      {
-        "id": "extreme-value",
-        "unit": "applications-of-derivatives",
-        "level": 2
-      },
-      {
-        "id": "increasing-interval",
-        "unit": "applications-of-derivatives",
-        "level": 3
-      },
-      {
-        "id": "inflection",
-        "unit": "applications-of-derivatives",
-        "level": 3
-      },
-      {
-        "id": "tangent-line-y",
-        "unit": "applications-of-derivatives",
-        "level": 3
-      },
-      {
-        "id": "antiderivative",
-        "unit": "integrals",
-        "level": 1
-      },
-      {
-        "id": "antiderivative-condition",
-        "unit": "integrals",
-        "level": 2
-      },
-      {
-        "id": "definite-integral",
-        "unit": "integrals",
-        "level": 2
-      },
-      {
-        "id": "definite-quadratic",
-        "unit": "integrals",
-        "level": 2
-      },
-      {
-        "id": "integral-additivity",
-        "unit": "integrals",
-        "level": 2
-      },
-      {
-        "id": "accumulated-change",
-        "unit": "applications-of-integrals",
-        "level": 2
-      },
-      {
-        "id": "area-parabola",
-        "unit": "applications-of-integrals",
-        "level": 2
-      },
-      {
-        "id": "area-under-line",
-        "unit": "applications-of-integrals",
-        "level": 2
-      },
-      {
-        "id": "average-value",
-        "unit": "applications-of-integrals",
-        "level": 2
-      },
-      {
-        "id": "displacement",
-        "unit": "applications-of-integrals",
-        "level": 2
-      },
-      {
-        "id": "area-between",
-        "unit": "applications-of-integrals",
-        "level": 3
-      },
-      {
-        "id": "cal-power-rule",
+        "id": "cal-de-E",
         "unit": "the-derivative",
         "level": 1
       },
       {
-        "id": "cal-tangent-slope",
-        "unit": "applications-of-derivatives",
+        "id": "cal-de-F",
+        "unit": "the-derivative",
         "level": 2
       },
       {
-        "id": "cal-product-expand",
+        "id": "cal-de-G",
+        "unit": "the-derivative",
+        "level": 2
+      },
+      {
+        "id": "cal-de-H",
+        "unit": "the-derivative",
+        "level": 3
+      },
+      {
+        "id": "cal-de-Challenge",
+        "unit": "the-derivative",
+        "level": 3
+      },
+      {
+        "id": "cal-te-A",
+        "unit": "differentiation-techniques",
+        "level": 1
+      },
+      {
+        "id": "cal-te-B",
+        "unit": "differentiation-techniques",
+        "level": 1
+      },
+      {
+        "id": "cal-te-C",
         "unit": "differentiation-techniques",
         "level": 2
       },
       {
-        "id": "cal-definite-integral",
+        "id": "cal-te-D",
+        "unit": "differentiation-techniques",
+        "level": 2
+      },
+      {
+        "id": "cal-te-E",
+        "unit": "differentiation-techniques",
+        "level": 2
+      },
+      {
+        "id": "cal-te-F",
+        "unit": "differentiation-techniques",
+        "level": 2
+      },
+      {
+        "id": "cal-te-G",
+        "unit": "differentiation-techniques",
+        "level": 3
+      },
+      {
+        "id": "cal-te-H",
+        "unit": "differentiation-techniques",
+        "level": 3
+      },
+      {
+        "id": "cal-te-Challenge",
+        "unit": "differentiation-techniques",
+        "level": 3
+      },
+      {
+        "id": "cal-du-A",
+        "unit": "applications-of-derivatives",
+        "level": 1
+      },
+      {
+        "id": "cal-du-B",
+        "unit": "applications-of-derivatives",
+        "level": 1
+      },
+      {
+        "id": "cal-du-C",
+        "unit": "applications-of-derivatives",
+        "level": 2
+      },
+      {
+        "id": "cal-du-D",
+        "unit": "applications-of-derivatives",
+        "level": 2
+      },
+      {
+        "id": "cal-du-E",
+        "unit": "applications-of-derivatives",
+        "level": 2
+      },
+      {
+        "id": "cal-du-F",
+        "unit": "applications-of-derivatives",
+        "level": 3
+      },
+      {
+        "id": "cal-du-G",
+        "unit": "applications-of-derivatives",
+        "level": 3
+      },
+      {
+        "id": "cal-du-H",
+        "unit": "applications-of-derivatives",
+        "level": 3
+      },
+      {
+        "id": "cal-du-Challenge",
+        "unit": "applications-of-derivatives",
+        "level": 3
+      },
+      {
+        "id": "cal-in-A",
+        "unit": "integrals",
+        "level": 1
+      },
+      {
+        "id": "cal-in-B",
+        "unit": "integrals",
+        "level": 1
+      },
+      {
+        "id": "cal-in-C",
         "unit": "integrals",
         "level": 2
+      },
+      {
+        "id": "cal-in-D",
+        "unit": "integrals",
+        "level": 2
+      },
+      {
+        "id": "cal-in-E",
+        "unit": "integrals",
+        "level": 2
+      },
+      {
+        "id": "cal-in-F",
+        "unit": "integrals",
+        "level": 2
+      },
+      {
+        "id": "cal-in-G",
+        "unit": "integrals",
+        "level": 2
+      },
+      {
+        "id": "cal-in-H",
+        "unit": "integrals",
+        "level": 3
+      },
+      {
+        "id": "cal-in-Challenge",
+        "unit": "integrals",
+        "level": 3
+      },
+      {
+        "id": "cal-iu-A",
+        "unit": "applications-of-integrals",
+        "level": 1
+      },
+      {
+        "id": "cal-iu-B",
+        "unit": "applications-of-integrals",
+        "level": 2
+      },
+      {
+        "id": "cal-iu-C",
+        "unit": "applications-of-integrals",
+        "level": 2
+      },
+      {
+        "id": "cal-iu-D",
+        "unit": "applications-of-integrals",
+        "level": 2
+      },
+      {
+        "id": "cal-iu-E",
+        "unit": "applications-of-integrals",
+        "level": 2
+      },
+      {
+        "id": "cal-iu-F",
+        "unit": "applications-of-integrals",
+        "level": 3
+      },
+      {
+        "id": "cal-iu-G",
+        "unit": "applications-of-integrals",
+        "level": 2
+      },
+      {
+        "id": "cal-iu-H",
+        "unit": "applications-of-integrals",
+        "level": 3
+      },
+      {
+        "id": "cal-iu-Challenge",
+        "unit": "applications-of-integrals",
+        "level": 3
       }
     ]
   },

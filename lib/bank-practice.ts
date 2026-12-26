@@ -47,11 +47,7 @@ const TEST_ONLY_STATEMENT = [
 type Rule = [RegExp, string];
 
 const REWORD: Record<string, Rule[]> = {
-  antiderivative: [
-    [/^Which of the following is an antiderivative of (.+)\?$/, "Find an antiderivative of $1."],
-    [/^Дараахын аль нь (.+) функцийн эх функц вэ\?$/, "$1 функцийн нэг эх функцийг олоорой."],
-  ],
-  "point-on-circle": [
+  "im3-point-on-circle": [
     [/^The terminal point of (.+) on the unit circle is which of the following\?$/, "Find the terminal point of $1 on the unit circle."],
     [/^(.+) хүрэх цэг аль нь вэ\?$/, "$1 хүрэх цэгийг олоорой."],
   ],
@@ -71,7 +67,6 @@ const REWORD: Record<string, Rule[]> = {
   ],
 };
 REWORD["g8-find-error"] = REWORD["g8-first-move"];
-REWORD["im3-point-on-circle"] = REWORD["point-on-circle"];
 
 /** "Which equation ...?" with the equations gone: the student writes it. */
 const WRITE_IT: Rule[] = [
