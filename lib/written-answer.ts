@@ -856,7 +856,7 @@ function checkReading(input: string, v: { options: string[]; correctIndex: numbe
     if (mine) return mine === named ? CORRECT : v.options.some((o, i) => i !== v.correctIndex && figureNames(o) === mine) ? INCORRECT : COMPARE;
   }
   // "Put <, > or = between them": the answer is the sign alone.
-  const sign = (s: string) => ({ "<": "<", ">": ">", "=": "=" } as Record<string, string>)[s.trim()];
+  const sign = (s: string) => ({ "<": "<", ">": ">", "=": "=", "≤": "≤", "<=": "≤", "=<": "≤", "≥": "≥", ">=": "≥", "=>": "≥" } as Record<string, string>)[s.trim()];
   const want = sign(plainMath(correct));
   if (want) return sign(input) === want ? CORRECT : sign(input) ? INCORRECT : COMPARE;
   const inf = infinite(correct), typed = infinite(input);

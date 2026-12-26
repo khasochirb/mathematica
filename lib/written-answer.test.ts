@@ -376,3 +376,12 @@ describe("a fraction typed on one line without brackets", () => {
     expect(k("1/2x", "$\\dfrac{x}{2}$")).toBe("correct");
   });
 });
+
+describe("a sign alone", () => {
+  it("reads ≤ and ≥ however they are typed", () => {
+    expect(k("<=", "$\\le$")).toBe("correct");
+    expect(k("≥", "$\\ge$")).toBe("correct");
+    expect(k("<", "$\\le$")).toBe("incorrect");
+    expect(k("≥", "$\\le$")).toBe("incorrect");
+  });
+});
