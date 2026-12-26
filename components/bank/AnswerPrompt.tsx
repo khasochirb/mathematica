@@ -335,9 +335,9 @@ function WritePrompt({
         {!locked && <GiveUpButton mn={mn} onGiveUp={() => onCommit({ correct: false, revealed: true })} />}
       </div>
 
-      {!locked && !inWords && (
+      {!locked && (size || !inWords) && (
         <div className="mt-2 flex flex-wrap gap-1" role="group" aria-label={mn ? "Математик тэмдэг" : "Maths symbols"}>
-          {KEYS.map((k) => (
+          {(size ? ["√", "/"] : KEYS).map((k) => (
             <button
               key={k}
               type="button"
