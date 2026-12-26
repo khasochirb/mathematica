@@ -297,8 +297,97 @@ def pyramid_fig(n, side, h, labels=(None, None, None), letters=None, extra=(), h
     if labels[1]:
         objs += [seg("S", "O", labels[1], dashed=True), ang("O", "S", "M", right=True)]
     if labels[2] or slant:
-        objs += [seg("S", "M", labels[2], color="accent"), ang("M", "S", "B", right=True)]
+        objs += [seg("S", "M", color="accent"), ang("M", "S", "B", right=True)]
+        if labels[2]:
+            w = 0.045 * max(a, float(h)) * (1 + 0.45 * len(str(labels[2])))  # left of the slant height, clear of it
+            pts["l_"] = (pts["M"][0] * 0.65 + pts["S"][0] * 0.35 - w, pts["M"][1] * 0.65 + pts["S"][1] * 0.35)
+            objs.append(note("l_", labels[2]))
     return _solid(pts, objs, {k: k for k in letters} if letters else None, extra, height)
+
+
+def flat(p):
+    """Where the space point (x right, y back, z up) falls on the page: the same view as every solid here."""
+    x, y, z = (float(v) for v in p)
+    return (x + y * _DEPTH[0], y * _DEPTH[1] + z)
+
+
+def poly3_fig(pts, faces, labels=None, letters=(), extra=(), height=190):
+    """Any convex solid from its corners in space; edges that cannot be seen are found and dashed by themselves.
+    pts: {"A": (x, y, z), …}, also points that are not corners (a midpoint, the foot of a height), for `extra` to use.
+    faces: each face as its corners in order, "ABCD" or ("A", "B", …). letters: ids to show, or {id: letter}.
+    labels: {("A", "B"): "6"}: the text beside the middle of A-B, on the outer side; a third item turns the side: ("A", "B", -1).
+    extra: seg, ang, polygon(…, fill=True) for a section, and so on; right angles are drawn slanted, as they look."""
+    P3 = {k: tuple(float(v) for v in p) for k, p in pts.items()}
+    corners = [k for k in P3 if any(k in f for f in faces)]
+    mid = [sum(P3[k][i] for k in corners) / len(corners) for i in range(3)]
+    seen, edges = {}, []
+    for f in faces:
+        a, b, c = (P3[k] for k in tuple(f)[:3])
+        u, v = [b[i] - a[i] for i in range(3)], [c[i] - a[i] for i in range(3)]
+        nrm = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]
+        side = sum(nrm[i] * (a[i] - mid[i]) for i in range(3))
+        assert abs(side) > 1e-9, f"face {f} is flat or passes through the middle"
+        for k in f:
+            assert abs(sum(nrm[i] * (P3[k][i] - a[i]) for i in range(3))) < 1e-6 * (1 + abs(side)), f"face {f} is not plane"
+        front = (nrm[0] * _DEPTH[0] - nrm[1] + nrm[2] * _DEPTH[1]) * side > 1e-9
+        for p, q in zip(f, [*f[1:], f[0]]):
+            e = tuple(sorted((p, q)))
+            if e not in seen:
+                edges.append(e)
+            seen[e] = seen.get(e, False) or front
+    page = {k: flat(p) for k, p in P3.items()}
+    xs, ys = zip(*(page[k] for k in page))
+    px = max((max(xs) - min(xs)) / 250, (max(ys) - min(ys)) / (height - 30))  # about one pixel
+    cx, cy = flat(mid)
+    objs = [seg(p, q, **({} if seen[(p, q)] else {"dashed": True})) for p, q in sorted(edges, key=lambda e: seen[e])]
+    for i, (e, text) in enumerate((labels or {}).items()):
+        (x1, y1), (x2, y2) = page[e[0]], page[e[1]]
+        dx, dy = x2 - x1, y2 - y1
+        shown = [page[k] for k in letters if k not in e]
+        # halfway along, unless a lettered point is there (a midpoint M)
+        t = next((t for t in (0.5, 0.27, 0.73) if all(abs(x1 + dx * t - x) + abs(y1 + dy * t - y) > 16 * px for x, y in shown)), 0.5)
+        mx, my = x1 + dx * t, y1 + dy * t
+        d = (dx * dx + dy * dy) ** 0.5
+        nx, ny = -dy / d, dx / d
+        turn = e[2] if len(e) > 2 else 1
+        if nx * (mx - cx) + ny * (my - cy) < 0:
+            nx, ny = -nx, -ny
+        far = (8 + 3.2 * len(str(text)) * abs(nx) + 3 * abs(ny)) * px * turn
+        page[f"l{i}_"] = (mx + nx * far, my + ny * far)
+        objs.append(note(f"l{i}_", text))
+    letters = letters if isinstance(letters, dict) else {k: k for k in letters}
+    return _solid(page, objs, letters, extra, height)
+
+
+def _ring(n, side, turn, z=0.0):
+    import math
+    r = float(side) / (2 * math.sin(math.pi / n))
+    return [(r * math.cos(math.radians(turn) + 2 * math.pi * i / n), r * math.sin(math.radians(turn) + 2 * math.pi * i / n), z) for i in range(n)]
+
+
+def pyramid3(n, side, h, turn=None, top=0):
+    """Points and faces of a regular n-sided pyramid for poly3_fig: `pts, faces = pyramid3(3, 6, 8)`.
+    Corners A, B, C, …; S the tip; O the foot of the height; M the middle of AB (the front edge). top=b cuts it off: a frustum
+    whose upper corners are a, b, c, … with side `top`, o the middle of the top and m the middle of ab."""
+    turn = {3: -165, 4: -135, 6: -120}.get(n, -90 - 180 / n) if turn is None else turn
+    big = "ABCDEFGHIJKL"[:n]
+    pts = dict(zip(big, _ring(n, side, turn)))
+    half = lambda p, q: tuple((u + v) / 2 for u, v in zip(p, q))
+    pts |= {"O": (0, 0, 0), "M": half(pts["A"], pts["B"])}
+    if top:
+        low = big.lower()
+        pts |= dict(zip(low, _ring(n, top, turn, float(h))))
+        pts |= {"o": (0, 0, float(h)), "m": half(pts["a"], pts["b"])}
+        return pts, [big, low, *((big[i], big[(i + 1) % n], low[(i + 1) % n], low[i]) for i in range(n))]
+    pts["S"] = (0, 0, float(h))
+    return pts, [big, *((big[i], big[(i + 1) % n], "S") for i in range(n))]
+
+
+def prism3(n, side, h, turn=None):
+    """Points and faces of a regular n-sided prism standing on its base: corners A, B, … below and a, b, … above,
+    O and o the middles of the bases. Show them as A₁ with letters={"A": "A", "a": "A₁", …}."""
+    pts, faces = pyramid3(n, side, h, turn, top=side)
+    return pts, faces
 
 
 def cylinder_fig(r, h, labels=(None, None), extra=(), height=170, more=None, letters=None):
@@ -324,7 +413,9 @@ def cone_fig(r, h, labels=(None, None, None), extra=(), height=180, top=0, lette
     if labels[1]:
         objs += [seg("O", k, labels[1], dashed=True), ang("O", k, "B", right=True)]
     if labels[0]:
-        objs.append(seg("O", "B", labels[0], dashed=True))
+        # above the radius (below it the text would touch the rim), or under the whole cone when it is narrow
+        pts["r_"] = (0.62 * r, 0.075 * max(h, 1.1 * r)) if h < 2 * r else (r / 2, -e - 0.06 * h)
+        objs += [seg("O", "B", dashed=True), note("r_", labels[0])]
     return _solid(pts, objs, {q: q for q in letters} if letters else None, extra, height)
 
 
