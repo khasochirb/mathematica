@@ -847,7 +847,7 @@ def _(c, ask):
     fb = {"all": ("Энэ нь бүх сурагчийн тоо. Асуулт тодорхой нэг бүлгийн тухай.", "That is the number of all pupils. The question is about one group only."),
           "col": ("Энэ нь дугуйтай сурагчдын тоо. Асуулт өөр бүлгийн тухай.", "That is the number of pupils with a bicycle. The question is about another group."),
           "row": ("Энэ нь хөвгүүдийн тоо. Асуулт өөр бүлгийн тухай.", "That is the number of boys. The question is about another group.")}
-    return P(f"{T[0]}«{q_[0]}» гэсэн асуултад хариулахын тулд хүснэгтийн нэг нүдний тоог ямар тоонд хуваах вэ? Зөвхөн тэр тоог бичээрэй. Хувийг бүү бодоорой.", f"{T[1]}“{q_[1]}” To answer this question one cell of the table is divided by a number. Write only that number. Do not work out the percent.",
+    return P(f"Хүснэгтэд нэг сургуулийн сурагчдын тоог өгчээ.{T[0]}«{q_[0]}» гэсэн асуултад хариулахын тулд хүснэгтийн нэг нүдний тоог ямар тоонд хуваах вэ? Зөвхөн тэр тоог бичээрэй. Хувийг бүү бодоорой.", f"The table gives the numbers of pupils in a school.{T[1]}“{q_[1]}” To answer this question one cell of the table is divided by a number. Write only that number. Do not work out the percent.",
              n(x), [(n(v), "wrong-group", fb[k]) for k, v in tot.items() if k != ask] + [(n(top), "numerator", ("Энэ нь хуваагдах тоо буюу нүд өөрөө.", "That is the cell itself, the number to be divided."))],
              (f"Асуулт {what[0]} тухай тул тэдний тоонд хуваана: ${what[2]} = {x}$.", f"The question is about {what[1]}, so their number is the denominator: ${what[2]} = {x}$."),
              ("«Хэний хэдэн хувь» гэж асуусныг олоорой. Тэр бүлэгт хэдэн сурагч байгаа вэ?", "Find whose percent is asked. How many pupils are in that group?"),
