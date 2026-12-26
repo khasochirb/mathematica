@@ -822,6 +822,12 @@ export function checkWritten(input: string, v: { options: string[]; correctIndex
     const n = input.replace("%", "").trim();
     if (Math.abs(parseNumericAnswer(n) ?? 0) > 1 && checkReading(n, v).kind === "correct") return COMPARE;
   }
+  // C²/4π typed for C²/(4π): the line does not say what is under the fraction bar,
+  // so the pupil compares instead of being marked wrong.
+  if (first.kind === "incorrect") {
+    const under = input.replace(/\/\s*(\d+\s*(?:π|pi|[a-z])(?:\^?\d+|[²³])?)(?![a-zA-Z(])/g, "/($1)");
+    if (under !== input && checkReading(under, v).kind === "correct") return COMPARE;
+  }
   const other = rereadings(input).map((s) => checkReading(s, v));
   return other.find((x) => x.kind === "correct") ?? (first.kind === "incorrect" ? other.find((x) => x.kind === "compare") : null) ?? first;
 }

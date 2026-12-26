@@ -363,3 +363,16 @@ describe("vectors by name, and units run into the number", () => {
     expect(one("$2$ кг", "3кг")).toBe("incorrect");
   });
 });
+
+describe("a fraction typed on one line without brackets", () => {
+  it("is compared, not marked wrong", () => {
+    expect(k("C²/4π", "$\\dfrac{C^2}{4\\pi}$")).toBe("compare");
+    expect(k("C^2/4pi", "$\\dfrac{C^2}{4\\pi}$")).toBe("compare");
+    expect(k("1/2x", "$\\dfrac{1}{2x}$")).toBe("compare");
+  });
+  it("still marks a real mistake wrong", () => {
+    expect(k("C²/2π", "$\\dfrac{C^2}{4\\pi}$")).toBe("incorrect");
+    expect(k("C²/(4π)", "$\\dfrac{C^2}{4\\pi}$")).toBe("correct");
+    expect(k("1/2x", "$\\dfrac{x}{2}$")).toBe("correct");
+  });
+});
