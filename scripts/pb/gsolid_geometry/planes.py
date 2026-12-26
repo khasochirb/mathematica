@@ -293,7 +293,7 @@ def _(k):
     names = "ABCDEF"[:k]
     pts = {**{c: (x, y, 0) for c, (x, y) in zip(names, spots)}, "P": (4.4, 2.4, 3.4)}
     v = k * (k - 1) // 2 + 1
-    return P(f"Зурагт $\\alpha$ хавтгай дээр ${k}$ цэг байна. Тэдгээрийн аль ч гурав нь нэг шулуун дээр оршихгүй. $P$ цэг $\\alpha$ хавтгайн гадна оршино. Эдгээр цэгийн ядаж гурвыг дайрсан хэдэн өөр хавтгай байх вэ?", f"The figure shows ${k}$ points in the plane $\\alpha$. No three of them are on one line. The point $P$ is outside the plane $\\alpha$. How many different planes pass through at least three of all these points?",
+    return P(f"Зурагт $\\alpha$ хавтгай дээр ${k}$ цэг байна. Тэдгээрийн дурын гурав нь нэг шулуун дээр оршихгүй. $P$ цэг $\\alpha$ хавтгайн гадна оршино. Зургийн цэгүүдээс ядаж гурвыг нь дайрсан хэдэн өөр хавтгай байх вэ?", f"The figure shows ${k}$ points in the plane $\\alpha$. No three of them are on one line. The point $P$ is outside the plane $\\alpha$. How many different planes pass through at least three of all these points?",
              n(v), [w(v - 1, "$P$ цэгийг дайрсан хавтгайнуудыг зөв тоолжээ. $\\alpha$ хавтгай өөрөө үлджээ.", "The planes through $P$ are counted rightly. The plane $\\alpha$ itself is missing.", tag="miscount"),
                     w(sp.binomial(k + 1, 3), "$\\alpha$ хавтгай дээрх гурван цэг бүр шинэ хавтгай өгөхгүй. Тэд бүгд нэг $\\alpha$ хавтгайг өгнө.", "Three points in $\\alpha$ do not give a new plane each time. They all give the one plane $\\alpha$.", tag="miscount"),
                     w(k + 1, "$P$ ба $\\alpha$ дээрх нэг цэг хавтгай тодорхойлохгүй. Дахиад нэг цэг хэрэгтэй.", "$P$ and one point of $\\alpha$ do not fix a plane. One more point is needed.", tag="miscount")],
