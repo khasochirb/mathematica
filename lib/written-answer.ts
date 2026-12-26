@@ -825,7 +825,7 @@ export function checkWritten(input: string, v: { options: string[]; correctIndex
   // C²/4π typed for C²/(4π): the line does not say what is under the fraction bar,
   // so the pupil compares instead of being marked wrong.
   if (first.kind === "incorrect") {
-    const under = input.replace(/\/\s*(\d+\s*(?:π|pi|[a-z])(?:\^?\d+|[²³])?)(?![a-zA-Z(])/g, "/($1)");
+    const under = input.replace(/\/\s*(\d+\s*(?:π|pi|[a-z])(?:\^?\d+|[²³])?)(?![a-zA-Z(])/g, (_m, d: string) => "/" + `(${d})`);
     if (under !== input && checkReading(under, v).kind === "correct") return COMPARE;
   }
   const other = rereadings(input).map((s) => checkReading(s, v));
