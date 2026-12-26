@@ -810,6 +810,8 @@ function withoutRate(input: string, v: { options: string[]; correctIndex: number
 export function checkWritten(input: string, v: { options: string[]; correctIndex: number }): WrittenVerdict {
   const matrix = matrixCells(v.options[v.correctIndex] ?? "");
   if (matrix) return sameMatrix(matrixCells(input), matrix);
+  // 2кг is 2 кг
+  if (/^\s*[-−]?\d+(?:[.,/]\d+)?[а-яёөү]+\.?\s*$/i.test(input)) return checkWritten(input.replace(/(\d)(?=[а-яёөү])/i, "$1 "), v);
   const bare = withoutRate(input, v);
   if (bare) return checkWritten(bare.input, bare.v);
   const first = checkReading(input, v);
@@ -824,10 +826,24 @@ export function checkWritten(input: string, v: { options: string[]; correctIndex
   return other.find((x) => x.kind === "correct") ?? (first.kind === "incorrect" ? other.find((x) => x.kind === "compare") : null) ?? first;
 }
 
+/** "B C" for \\overrightarrow{BC}, and for a typed BC, bc, →BC or "вектор BC". */
+function vectorName(raw: string, arrowed = false): string | null {
+  const one = "([A-Z]'?\\d?)";
+  if (arrowed) return new RegExp(`^\\s*\\$?\\s*\\\\overrightarrow\\{${one}${one}\\}\\s*\\$?\\s*$`).exec(raw)?.slice(1, 3).join(" ") ?? null;
+  const t = raw.replace(/\\overrightarrow|вектор(?:ыг)?|vector|[→$\s{}]|->/gi, "").toUpperCase().replace(/[АВСЕКМНОРТХ]/g, (c) => LOOKALIKE[c]);
+  return new RegExp(`^${one}${one}$`).exec(t)?.slice(1, 3).join(" ") ?? null;
+}
+
 function checkReading(input: string, v: { options: string[]; correctIndex: number }): WrittenVerdict {
   const correct = v.options[v.correctIndex] ?? "";
   // ∠ABC is ∠CBA and AB = CD is DC = BA. Another name may still mean the same
   // angle, so only a mistake we wrote down ourselves is marked wrong.
+  // A vector has a direction: BC is not CB, though the segments are the same.
+  const arrow = vectorName(correct, true);
+  if (arrow) {
+    const mine = vectorName(input);
+    if (mine) return mine === arrow ? CORRECT : mine === arrow.split(" ").reverse().join(" ") || v.options.some((o, i) => i !== v.correctIndex && vectorName(o, true) === mine) ? INCORRECT : COMPARE;
+  }
   const named = figureNames(correct);
   if (named) {
     const mine = figureNames(input, named);

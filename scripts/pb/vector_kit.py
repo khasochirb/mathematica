@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Vectors and matrices for the banks: how they are written (x, y) and drawn. Used by scripts/pb/gvectors_matrices/."""
 import math
+import re
 
 import sympy as sp
 
@@ -12,7 +13,7 @@ def ex(v):
     if isinstance(v, str):
         return v
     v = sp.nsimplify(v)
-    return rat(v) if v.is_Rational else sp.latex(v)
+    return rat(v) if v.is_Rational else re.sub(r"^- ", "-", sp.latex(v))
 
 
 def vc(*c):

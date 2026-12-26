@@ -349,3 +349,17 @@ describe("matrices", () => {
     expect(checkWritten("[1/2; -√3/2]", r).kind).toBe("incorrect");
   });
 });
+
+describe("vectors by name, and units run into the number", () => {
+  const one = (k: string, t: string) => checkWritten(t, { options: [k, "$99$"], correctIndex: 0 }).kind;
+  it("a vector has a direction", () => {
+    for (const t of ["BC", "bc", "→BC", "ВС", "вектор BC"]) expect(one("$\\overrightarrow{BC}$", t), t).toBe("correct");
+    expect(one("$\\overrightarrow{BC}$", "CB")).toBe("incorrect");
+    expect(one("$\\overrightarrow{BC}$", "AD")).toBe("compare");
+  });
+  it("2кг is 2 кг", () => {
+    expect(one("$2$ кг", "2кг")).toBe("correct");
+    expect(one("$8$ минут", "8минут")).toBe("correct");
+    expect(one("$2$ кг", "3кг")).toBe("incorrect");
+  });
+});
