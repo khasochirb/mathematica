@@ -168,3 +168,16 @@ def strips(f, a, b, n, at=0):
 def touching(f, slope, a):
     """The tangent line at x = a as (m, b), for plane(lines=[touching(f, slope, a)]). slope is the derivative AT a, a number."""
     return (float(slope), float(f(a)) - float(slope) * a)
+
+
+def bars(f, a, b, n, x, y, at=0):
+    """The graph of f with its n rectangles shaded and edged in blue: plane(x=GX, y=GY, **bars(f, 0, 4, 4, GX, GY, at=1))."""
+    rects = strips(f, a, b, n, at)
+    c = curve(f, x, y)
+    return {"paths": c + rects, "blue": list(range(len(c), len(c) + n)), "regions": rects}
+
+
+def pieces(parts, y):
+    """A graph in pieces that are never joined across a jump: plane(paths=pieces([(f, -6, 1), (g, 1, 6)], GY),
+    open=[(1, 2)], points=[(1, 3)])."""
+    return [p for f, a, b in parts for p in curve(f, (a, b), y)]
