@@ -14,6 +14,12 @@ touching any of those; it is not summarised here.
 
 ---
 
+## 2026-12-26 05:35 UTC — mode: content
+**Did:** Trigonometry bank rebuilt by kind (6 units, 990 problems, MN+EN), every unit solved blind by a second checker, no wrong key. Answer checker reads Greek letters, `ktgα`, waves typed without brackets and speeds with their unit. Deployed on Khas's "yes continue". Solid Geometry bank started on the branch; the kit now draws any convex solid to scale with its hidden edges (`poly3_fig`).
+**Landed where:** production, `d49ccc0` (dpl_GsLND8CfDbS1mnaX5it4ojGeiCyK, READY; live practice page serves the 165 new problems with no `check`, health flags as before, no runtime errors). Roll back to `116d1ad`. No migrations. Solid Geometry: branch `claude/grade-6-math-verify-xe1tak` only.
+**Blocked on:** nothing. A signed-in PDF download on the live site is still to be tried by Khas.
+**Others should know:** Solid Geometry must not be deployed without Khas's word.
+
 ## 2026-12-25 09:40 UTC — mode: content
 **Did:** Geometry bank rebuilt by kind (13 units, 2,154 problems, MN+EN), every unit solved blind by a second checker. The build ran out of memory with it in, so banks are now read from disk when a page needs them (`lib/bank-file.ts`) instead of static imports, and stored one problem per line (`scripts/bank_json.py`; 104 to 60 MB). Answer checker reads geometry names, sums of angles and `=>`. Deployed on Khas's "yes". Trigonometry bank started on the branch.
 **Landed where:** production, `dd976d8` (dpl_3HVk3kncrvHvaygRm6AUou2EeCx4, READY; live page and health flags checked, no runtime errors in the first minutes). Roll back to `988ba79`. No migrations. Trigonometry: branch `claude/grade-6-math-verify-xe1tak` only.
