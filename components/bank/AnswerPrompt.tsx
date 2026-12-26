@@ -11,7 +11,7 @@ import {
   checkVariantNumber,
   matchTypedOption,
 } from "@/lib/bank-answer";
-import { checkWritten, matchWritten, wordy } from "@/lib/written-answer";
+import { checkWritten, matchWritten, matrixCells, wordy } from "@/lib/written-answer";
 
 // COMMIT, THEN FIND OUT. The one control both bank surfaces use to take an
 // answer, shared so the browse list and the practice runner behave
@@ -212,13 +212,24 @@ function WritePrompt({
   mn: boolean;
 }) {
   const { lang } = useLang();
-  const [text, setText] = useState("");
+  const [line, setText] = useState("");
   const [compare, setCompare] = useState<{ sameValue: boolean } | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const answered = outcome !== null;
   const locked = answered || compare !== null;
   const answer = variant.options[variant.correctIndex] ?? "";
   const inWords = wordy(answer);
+  // A matrix is written entry by entry, in a grid of its own size.
+  const size = matrixCells(answer);
+  const cols = size?.[0].length ?? 0;
+  const [cells, setCells] = useState<string[]>(() => size?.flat().map(() => "") ?? []);
+  const cellRefs = useRef<(HTMLInputElement | null)[]>([]);
+  const lastCell = useRef(0);
+  const text = !size
+    ? line
+    : cells.some((c) => c.trim() === "")
+      ? ""
+      : `[${size.map((_, r) => cells.slice(r * cols, (r + 1) * cols).map((c) => c.trim().replace(/,/g, ".")).join(", ")).join("; ")}]`;
 
   function submit() {
     if (locked || text.trim() === "") return;
@@ -229,10 +240,13 @@ function WritePrompt({
   }
 
   function insert(key: string) {
-    const el = inputRef.current;
-    const from = el?.selectionStart ?? text.length;
+    const el = size ? cellRefs.current[lastCell.current] : inputRef.current;
+    const was = size ? cells[lastCell.current] : line;
+    const from = el?.selectionStart ?? was.length;
     const to = el?.selectionEnd ?? from;
-    setText(text.slice(0, from) + key + text.slice(to));
+    const now = was.slice(0, from) + key + was.slice(to);
+    if (size) setCells(cells.map((c, i) => (i === lastCell.current ? now : c)));
+    else setText(now);
     requestAnimationFrame(() => {
       el?.focus();
       el?.setSelectionRange(from + key.length, from + key.length);
@@ -244,6 +258,44 @@ function WritePrompt({
   return (
     <div className="mt-3">
       <div className="flex items-center gap-2 flex-wrap">
+        {size ? (
+          <div
+            className="inline-grid gap-1.5 rounded-xl px-2.5 py-2"
+            role="group"
+            aria-label={mn ? "Матрицын элементүүд" : "Matrix entries"}
+            style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 60px))`, borderLeft: `2px solid ${ring}`, borderRight: `2px solid ${ring}` }}
+          >
+            {cells.map((cell, i) => {
+              const at = `${Math.floor(i / cols) + 1}, ${(i % cols) + 1}`;
+              return (
+                <input
+                  key={i}
+                  ref={(el) => { cellRefs.current[i] = el; }}
+                  type="text"
+                  autoComplete="off"
+                  autoCorrect="off"
+                  autoCapitalize="off"
+                  spellCheck={false}
+                  autoFocus={autoFocus && i === 0}
+                  value={cell}
+                  disabled={locked}
+                  aria-label={mn ? `Мөр, багана: ${at}` : `Row, column: ${at}`}
+                  onFocus={() => { lastCell.current = i; }}
+                  onChange={(e) => setCells(cells.map((c, j) => (j === i ? e.target.value : c)))}
+                  onKeyDown={(e) => {
+                    if (e.key !== "Enter") return;
+                    e.preventDefault();
+                    const empty = cells.findIndex((c) => c.trim() === "");
+                    if (empty < 0) submit();
+                    else cellRefs.current[empty]?.focus();
+                  }}
+                  className="w-full rounded-md px-1 py-1.5 text-center text-[15px] outline-none"
+                  style={{ background: locked ? "var(--bg-1)" : "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg)" }}
+                />
+              );
+            })}
+          </div>
+        ) : (
         <input
           ref={inputRef}
           type="text"
@@ -272,6 +324,7 @@ function WritePrompt({
             maxWidth: "100%",
           }}
         />
+        )}
         {!locked && text.trim() !== "" && (
           <button type="button" onClick={submit} className="btn btn-primary gm-fade inline-flex items-center gap-1.5 text-[13px]">
             {mn ? "Шалгах" : "Check"}

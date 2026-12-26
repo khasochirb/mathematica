@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getBankMirrorMn, getBankTopics, getIbBankTopic, getSatBankTopic } from "./bank-data";
-import { checkWritten, plainMath } from "./written-answer";
+import { checkWritten, matchWritten, plainMath } from "./written-answer";
 import { practiceTopic } from "./bank-practice";
 
 const k = (typed: string, right: string, wrong: string[] = []) => {
@@ -330,5 +330,22 @@ describe("names in a figure", () => {
     expect(k("0.7%", "$0.7$", ["$0.3$"])).toBe("incorrect");
     expect(k("30%", "$70$", ["$30$"])).toBe("incorrect");
     expect(k("△ABC ≅ △EDF", "$\\triangle ABC \\cong \\triangle DEF$")).toBe("compare");
+  });
+});
+
+describe("matrices", () => {
+  const v = { options: ["$\\begin{pmatrix} \\frac{3}{2} & -1 \\\\ 0 & 4 \\end{pmatrix}$", "$\\begin{pmatrix} 4 & 1 \\\\ 0 & \\frac{3}{2} \\end{pmatrix}$"], correctIndex: 0 };
+  it("compares entry by entry", () => {
+    for (const ok of ["[3/2, -1; 0, 4]", "[1.5, −1; 0, 4]", "[6/4, -1; 0, 8/2]"]) expect(checkWritten(ok, v).kind, ok).toBe("correct");
+    for (const no of ["[3/2, 1; 0, 4]", "[3/2, 0; -1, 4]", "[3/2, -1]", "[3/2, -1, 0; 0, 4, 0]"]) expect(checkWritten(no, v).kind, no).toBe("incorrect");
+  });
+  it("knows the authored mistake that was made", () => {
+    expect(matchWritten("[4, 1; 0, 3/2]", v.options)).toBe(1);
+    expect(matchWritten("[9, 9; 9, 9]", v.options)).toBeNull();
+  });
+  it("reads roots and columns", () => {
+    const r = { options: ["$\\begin{pmatrix} \\frac{\\sqrt{3}}{2} \\\\ -\\frac{1}{2} \\end{pmatrix}$"], correctIndex: 0 };
+    expect(checkWritten("[√3/2; -1/2]", r).kind).toBe("correct");
+    expect(checkWritten("[1/2; -√3/2]", r).kind).toBe("incorrect");
   });
 });

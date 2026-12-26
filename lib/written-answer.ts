@@ -808,6 +808,8 @@ function withoutRate(input: string, v: { options: string[]; correctIndex: number
 }
 
 export function checkWritten(input: string, v: { options: string[]; correctIndex: number }): WrittenVerdict {
+  const matrix = matrixCells(v.options[v.correctIndex] ?? "");
+  if (matrix) return sameMatrix(matrixCells(input), matrix);
   const bare = withoutRate(input, v);
   if (bare) return checkWritten(bare.input, bare.v);
   const first = checkReading(input, v);
@@ -846,8 +848,40 @@ function checkReading(input: string, v: { options: string[]; correctIndex: numbe
   return matchWritten(input, v.options.map((o, i) => (i === v.correctIndex ? "" : o))) === null ? COMPARE : INCORRECT;
 }
 
+/** The entries of a matrix, row by row: \\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}, or [1, 2; 3, 4] as the answer grid writes it. */
+export function matrixCells(raw: string): string[][] | null {
+  const tex = /^\s*\$?\s*\\begin\{pmatrix\}([\s\S]*)\\end\{pmatrix\}\s*\$?\s*$/.exec(raw);
+  const typed = /^\s*\[([^[\]]*)\]\s*$/.exec(raw);
+  if (!tex && !typed) return null;
+  if (tex && tex[1].includes("pmatrix")) return null; // a product of two
+  const rows = tex
+    ? tex[1].split(/\\\\(?:\[[^\]]*\])?/).filter((r) => r.trim() !== "").map((r) => r.split("&"))
+    : typed![1].split(";").map((r) => r.split(","));
+  const cells = rows.map((r) => r.map((c) => c.trim()));
+  return cells.every((r) => r.length === cells[0].length && r.every((c) => c !== "")) ? cells : null;
+}
+
+function sameMatrix(mine: string[][] | null, key: string[][]): WrittenVerdict {
+  if (!mine) return COMPARE;
+  if (mine.length !== key.length || mine[0].length !== key[0].length) return INCORRECT;
+  let sure = true;
+  for (let r = 0; r < key.length; r++)
+    for (let c = 0; c < key[r].length; c++) {
+      const e = checkWritten(mine[r][c], { options: [`$${key[r][c]}$`], correctIndex: 0 });
+      if (e.kind === "incorrect") return INCORRECT;
+      // 6/4 for 3/2 is the same entry: no form was asked for.
+      if (e.kind === "compare" && !e.sameValue) sure = false;
+    }
+  return sure ? CORRECT : COMPARE;
+}
+
 /** Which authored option a written answer is, if any (for its diagnosis). */
 export function matchWritten(input: string, options: string[]): number | null {
+  const mine = matrixCells(input);
+  if (mine) {
+    const at = options.findIndex((o) => { const m = matrixCells(o); return m !== null && sameMatrix(mine, m).kind === "correct"; });
+    return at < 0 ? null : at;
+  }
   const i = options.findIndex((o) => o !== "" && compareTo(input, o) === "shape");
   return i < 0 ? null : i;
 }
