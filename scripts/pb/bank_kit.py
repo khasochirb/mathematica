@@ -653,6 +653,8 @@ def build_unit(course, mod, dry=False):
     forms, table_ = [], {"unit": {"title": TITLE[0], "blurb": BLURB[0],
                                   "mastery": {k: ([m[0] for m in v] if k == "mistakes" else v[0]) for k, v in MASTERY.items()}}, "forms": {}}
     statements, n, faults = {}, 0, []
+    letters = [p.letter for p in mod.PARTS]
+    assert letters == list("ABCDEFGHIJKLMNOPQ"[:len(letters) - 1]) + ["Challenge"], ("the site knows parts A, B, C, … and then Challenge", letters)
     for part in mod.PARTS:
         fid = f"{prefix}-{part.letter}"
         rounds = max(len(k[2]) for k in part.kinds)

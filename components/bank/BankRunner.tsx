@@ -341,7 +341,7 @@ function partOrder(p?: string) {
 }
 
 function partLabel(p: string, mn: boolean) {
-  if (p === "Challenge") return mn ? "Сорилт" : "Challenge";
+  if (p === "Challenge") return mn ? "Сорил" : "Challenge";
   return mn ? `${p} хэсэг` : `Part ${p}`;
 }
 
