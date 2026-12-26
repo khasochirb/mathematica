@@ -32,13 +32,13 @@ describe("practice is write-in", () => {
   });
 
   it("reworded problems read as tasks", () => {
-    const get = (slug: string, form: string, mn = false) => {
+    const get = (slug: string, form: string, mn = false, i = 0) => {
       const p = practiceTopic(topics.find((t) => t.slug === slug)!);
       const m = getBankMirrorMn(slug);
-      return (mn ? localizeTopic(p, practiceTopic(m)) : p).forms.find((f) => f.id === form)!.variants[0].statement;
+      return (mn ? localizeTopic(p, practiceTopic(m)) : p).forms.find((f) => f.id === form)!.variants[i].statement;
     };
     expect(get("calculus", "antiderivative")).toMatch(/^Find an antiderivative of \$f\(x\)/);
     expect(get("calculus", "antiderivative", true)).toMatch(/функцийн нэг эх функцийг олоорой\.$/);
-    expect(get("integrated-2", "im2-polynomial-identity", true)).toMatch(/үржигдэхүүн болгон задлаарай\.$/);
+    expect(get("integrated-2", "im2-polynomial-identity", true, 18)).toMatch(/үржигдэхүүн болгон задлаарай\.$/);
   });
 });
