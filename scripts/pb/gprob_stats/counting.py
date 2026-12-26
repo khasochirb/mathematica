@@ -267,7 +267,7 @@ def _(i):
     per = [sum(ok(a, b) for b in L) for a in L]
     nod = sum(ok(a, b) for a in L for b in L if a != b)
     assert sum(per) == v
-    return P(f"Зурагт үзүүлсэн эргүүлгийг хоёр удаа эргүүлж, гарсан хоёр тоог дарааллаар нь бичнэ. {q[0]} хэдэн үр дүн байна вэ?", f"The spinner in the figure is spun twice, and the two numbers are written down in order. In how many of the results is it true that {q[1]}?",
+    return P(f"Зурагт үзүүлсэн эргэгчийг хоёр удаа эргүүлж, гарсан хоёр тоог дарааллаар нь бичнэ. {q[0]} хэдэн үр дүн байна вэ?", f"The spinner in the figure is spun twice, and the two numbers are written down in order. In how many of the results is it true that {q[1]}?",
              N(v), ws((n * n, "no-condition"), (nod, "one-case", ("Хоёр удаад ижил тоо гарах үр дүнг орхижээ.", "The results with the same number twice were left out.")), (n * n - v, "opposite-count"), (v + 1, "neighbour")),
              (f"Эхний тоо {lst(L)} бол тохирох хоёр дахь тоо харгалзан {lst(per)} ширхэг. Нийт ${plus(per)} = {v}$.", f"If the first number is {lst(L)}, there are {lst(per)} second numbers that fit. Together ${plus(per)} = {v}$."),
              ("Эхний тоо бүрд хэдэн хоёр дахь тоо тохирохыг бичээрэй.", "For each first number, write how many second numbers fit."), [eq("+".join(map(str, per)), v)], fig=spinner([(str(x), 360 / n) for x in L]))
@@ -945,7 +945,7 @@ def _(n):
     return P(f"Зоосыг ${n}$ удаа шидэхэд сүлд дор хаяж хоёр удаа буух үр дүнг Номин ингэж тоолжээ: «Нийт $2^{n} = {2 ** n}$. Эсрэг нь сүлд нэг ч удаа буухгүй, $1$ үр дүн. ${2 ** n} - 1 = {2 ** n - 1}$». Зөв тоог олоорой.", f"A coin is tossed ${n}$ times. Nomin counts the results with at least two heads: “There are $2^{n} = {2 ** n}$ results. The opposite is no heads, $1$ result. ${2 ** n} - 1 = {2 ** n - 1}$.” Find the right number.",
              N(v), ws((2 ** n - n, "one-case", ("Нэг ч сүлдгүй үр дүнг хасаагүй байна.", "The result with no heads was not taken away.")), (n + 1, "opposite-count"), (2 ** n - 2, "one-case", (f"Яг нэг сүлдтэй үр дүн $1$ биш, ${n}$ байдаг.", f"There are ${n}$ results with exactly one head, not $1$.")), (2 ** n, "no-condition")),
              (f"Дор хаяж хоёрын эсрэг нь $0$ эсвэл $1$ сүлд. Сүлдгүй нь $1$, яг нэг сүлдтэй нь ${n}$ үр дүн. ${2 ** n} - 1 - {n} = {v}$.", f"The opposite of at least two is $0$ or $1$ heads. No heads: $1$ result. Exactly one head: ${n}$ results. ${2 ** n} - 1 - {n} = {v}$."),
-             ("Яг нэг удаа сүлд буусан үр дүн нөхцөлийг хангах уу?", "Does a result with exactly one head fit the condition?"), [eq(f"2**{n}-1-{n}", v)])
+             ("Яг нэг удаа сүлдтэй тал буусан үр дүн нөхцөлийг хангах уу?", "Does a result with exactly one head fit the condition?"), [eq(f"2**{n}-1-{n}", v)])
 
 
 @G.kind("find-the-mistake", 3, [(((8, 3),), 6), (((12, 5),), 20), (((12, 5), (20, 6)), 60)])
