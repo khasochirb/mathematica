@@ -39,6 +39,7 @@ MODULES = {
     "solid-geometry": ["planes", "prisms", "pyramids", "round_solids", "spheres", "sections"],
     "prob-stats": ["counting", "permutations", "combinations", "binomial_theorem", "probability_models", "conditional", "random_variables", "binomial_distribution", "describing_data", "position", "two_variable", "inference"],
     "precalculus": ["functions", "transformations", "polynomials", "rational", "exp_log", "unit_circle", "trig_graphs", "conics"],
+    "calculus": ["limits", "derivative", "techniques", "derivative_uses", "integrals", "integral_uses"],
 }
 
 if __name__ == "__main__":

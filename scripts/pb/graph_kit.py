@@ -145,3 +145,26 @@ def sideways(h, k, p, x, y, n=80):
         if x[0] <= u <= x[1]:
             pts.append((round(u, 4), round(v, 4)))
     return [pts]
+
+
+def between(f, g, a, b, n=60):
+    """The region between two graphs from x = a to x = b, for plane(regions=[between(f, g, a, b)]).
+    Use g = lambda t: 0 for the area under one curve. Give each part of its own when the graphs cross."""
+    t = [a + (b - a) * i / n for i in range(n + 1)]
+    return [(round(u, 4), round(float(f(u)), 4)) for u in t] + [(round(u, 4), round(float(g(u)), 4)) for u in reversed(t)]
+
+
+def strips(f, a, b, n, at=0):
+    """n equal rectangles under the graph of f from a to b, for plane(regions=strips(...)). The height is taken
+    at the left end (at=0), the middle (at=0.5) or the right end (at=1) of each strip."""
+    w = (b - a) / n
+    out = []
+    for i in range(n):
+        u, h = a + i * w, float(f(a + (i + at) * w))
+        out.append([(round(u, 4), 0), (round(u, 4), round(h, 4)), (round(u + w, 4), round(h, 4)), (round(u + w, 4), 0)])
+    return out
+
+
+def touching(f, slope, a):
+    """The tangent line at x = a as (m, b), for plane(lines=[touching(f, slope, a)]). slope is the derivative AT a, a number."""
+    return (float(slope), float(f(a)) - float(slope) * a)
