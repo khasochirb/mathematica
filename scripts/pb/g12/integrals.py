@@ -376,7 +376,7 @@ def _(i):
     return P(f"Зурагт $y = f(x)$ функцийн график байна. ${IN(0, 8, 'f(x)')}$ утгыг олоорой.", f"The figure shows the graph of $y = f(x)$. Find ${IN(0, 8, 'f(x)')}$.",
              n(r), [(n(abs(u) + abs(v)), "signed"), (n(-r), "sign", ("Тэнхлэгийн дээрх хэсэг эерэг байна.", "The part above the axis is positive.")), (n(max(u, v)), "arith", ("Зөвхөн тэнхлэгийн дээрх хэсгийг тооцжээ.", "Only the part above the axis was counted."))],
              (f"$0 \\le x \\le 4$ үед ${rat(u)}$, $4 \\le x \\le 8$ үед ${rat(v)}$. Нийлбэр ${rat(r)}$.", f"For $0 \\le x \\le 4$ it is ${rat(u)}$, for $4 \\le x \\le 8$ it is ${rat(v)}$. The sum is ${rat(r)}$."),
-             ("Гурвалжин ба трапецуудад хувааж, доорх хэсгийг хасаарай.", "Split it into triangles and trapeziums, and subtract what is below."),
+             ("Гурвалжин ба трапецуудад хувааж, доорх хэсгийг хасаарай.", "Split it into triangles and trapezoids, and subtract what is below."),
              [f"Eq({chk_line(p)}, {S(r)})"], fig=plane(x=(0, 9), y=(-4, 5), paths=[p]))
 
 

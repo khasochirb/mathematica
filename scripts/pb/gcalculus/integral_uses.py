@@ -521,8 +521,8 @@ def _(a, v, h):
     return P(f"Лифт тайван байдлаас ${ad}$ м/с² хурдатгалтай хөдөлж, хурд нь ${v}$ м/с-д хүрээд жигд явж, эцэст нь мөн ${ad}$ м/с²-аар удааширч зогсов. Зурагт түүний хурдны графикийг үзүүлжээ. Лифт ${h}$ м өгссөн бол хэдэн секунд явсан бэ?",
              f"A lift starts from rest with acceleration ${ad}$ m/s², reaches ${v}$ m/s, moves at that speed for a while and then slows down, also at ${ad}$ m/s², until it stops. The figure shows the graph of its velocity. The lift went up ${h}$ m. How many seconds did the trip take?",
              n(T), [(n(Q(h, v)), "arith", ("Лифтийг эхнээс нь дуустал дээд хурдтай явсан гэж үзжээ.", "This takes the lift to move at its top speed the whole time.")), (n(Q(h, v) + 2 * up), "arith", ("Хурдсах ба удаашрах үед ч лифт зарим замыг туулна.", "The lift also covers some of the way while it speeds up and slows down.")), (n(Q(2 * h, v)), "arith", ("Дундаж хурдыг дээд хурдны хагас гэж үзжээ. Лифт ихэнх хугацаанд дээд хурдтай явсан.", "This takes the average speed to be half the top speed. The lift moves at top speed most of the time.")), (n(Q(h, v) - up), "sign", ("Хурдсах хугацааг нэмэх ёстой, хасахгүй.", "The time for speeding up is added, not subtracted."))],
-             (f"Хурдсахад ${v} \\div {ad} = {rat(up)}$ с, удаашрахад мөн адил. Нийт хугацаа $T$ бол трапецын талбай $\\frac{{T + (T - {rat(2*up)})}}{{2}} \\cdot {v} = {h}$, $T = {rat(T)}$.", f"Speeding up takes ${v} \\div {ad} = {rat(up)}$ s, and slowing down the same. If the whole time is $T$, the area of the trapezium is $\\frac{{T + (T - {rat(2*up)})}}{{2}} \\cdot {v} = {h}$, so $T = {rat(T)}$."),
-             ("Графикийн доорх трапецын талбай юутай тэнцүү вэ?", "What does the area of the trapezium under the graph equal?"), [f"Eq(({S(T)} + {S(T - 2*up)})/2*{v}, {h})"], fig=geo_fig(P_, ob, height=150))
+             (f"Хурдсахад ${v} \\div {ad} = {rat(up)}$ с, удаашрахад мөн адил. Нийт хугацаа $T$ бол трапецын талбай $\\frac{{T + (T - {rat(2*up)})}}{{2}} \\cdot {v} = {h}$, $T = {rat(T)}$.", f"Speeding up takes ${v} \\div {ad} = {rat(up)}$ s, and slowing down the same. If the whole time is $T$, the area of the trapezoid is $\\frac{{T + (T - {rat(2*up)})}}{{2}} \\cdot {v} = {h}$, so $T = {rat(T)}$."),
+             ("Графикийн доорх трапецын талбай юутай тэнцүү вэ?", "What does the area of the trapezoid under the graph equal?"), [f"Eq(({S(T)} + {S(T - 2*up)})/2*{v}, {h})"], fig=geo_fig(P_, ob, height=150))
 
 
 # ---------------------------------------------------------------- D
@@ -640,7 +640,7 @@ def _(p):
     return P(f"Зурагт $y = f(x)$ функцийн графикийг үзүүлжээ. ${a} \\le x \\le {b}$ дээрх $f$-ийн дундаж утгыг олоорой.", f"The figure shows the graph of $y = f(x)$. Find the average value of $f$ for ${a} \\le x \\le {b}$.",
              n(r), [(n(J), "integral-only"), (n(ab / (b - a)), "signed", ("Тэнхлэгийн доорх хэсгийг эерэгээр авчээ. Дундаж утгад тэр хэсэг сөрөг орно.", "The part below the axis was counted as positive. In the average it counts as negative.")), (n(Q(p[0][1] + p[-1][1], 2)), "ends")],
              (f"$\\int_{{{a}}}^{{{b}}} f(x)\\,dx = {rat(J)}$. Завсрын урт ${b-a}$. Дундаж утга ${rat(r)}$.", f"$\\int_{{{a}}}^{{{b}}} f(x)\\,dx = {rat(J)}$. The length of the interval is ${b-a}$. The average value is ${rat(r)}$."),
-             ("Гурвалжин, трапец, тэгш өнцөгтийн талбайг тэмдэгтэй нь нэмээрэй.", "Add the areas of the triangles, trapezia and rectangles with their signs."),
+             ("Гурвалжин, трапец, тэгш өнцөгтийн талбайг тэмдэгтэй нь нэмээрэй.", "Add the areas of the triangles, trapezoids and rectangles with their signs."),
              [f"Eq(({'+'.join(f'Rational({(d[0]-c[0])*(c[1]+d[1])}, 2)' for c, d in zip(p, p[1:]))})/{b-a}, {S(r)})"], fig=plane(x=X, y=Y, paths=[fp(p)], points=[tuple(map(float, k)) for k in p]))
 
 

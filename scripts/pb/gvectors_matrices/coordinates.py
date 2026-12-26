@@ -1145,7 +1145,7 @@ def _(a, b, c, k):
     assert quad(a, b, c, d)
     ks, AB, DC, CD = rat(k), ov("AB"), ov("DC"), ov("CD")
     e = f"{vc(f'{c[0]} - {b_(w[0])}', f'{c[1]} - {b_(w[1])}')} = {vc(*d)}"
-    return P(f"$ABCD$ трапецын $A$, $B$, $C$ оройг зурагт өгчээ. ${DC} = {ks} \\cdot {AB}$. $D$ оройн координатыг олоорой.", f"The figure shows the vertices $A$, $B$ and $C$ of the trapezium $ABCD$. ${DC} = {ks} \\cdot {AB}$. Find the coordinates of $D$.", V(*d),
+    return P(f"$ABCD$ трапецын $A$, $B$, $C$ оройг зурагт өгчээ. ${DC} = {ks} \\cdot {AB}$. $D$ оройн координатыг олоорой.", f"The figure shows the vertices $A$, $B$ and $C$ of the trapezoid $ABCD$. ${DC} = {ks} \\cdot {AB}$. Find the coordinates of $D$.", V(*d),
              [(V(c[0] + w[0], c[1] + w[1]), "wrong-way", (f"${CD} = {ks} \\cdot {AB}$ гэж авчээ. ${DC}$ ба ${CD}$ эсрэг чиглэлтэй.", f"This uses ${CD} = {ks} \\cdot {AB}$. But ${DC}$ and ${CD}$ have opposite directions.")), (V(c[0] - u[0], c[1] - u[1]), "parallelogram", (f"Энэ цэгийн хувьд ${DC} = {AB}$ буюу параллелограмм гарна.", f"With this point ${DC} = {AB}$, which gives a parallelogram.")), (V(*w), "vector-is-point", (f"Энэ бол ${DC}$ векторын координат.", f"Those are the components of ${DC}$.")), (V(d[1], d[0]), "swapped")],
              (f"${AB} = {vc(*u)}$, ${DC} = {vc(*w)}$. $D$ цэг: ${e}$.", f"${AB} = {vc(*u)}$, ${DC} = {vc(*w)}$. The point $D$: ${e}$."),
              (f"${DC}$ векторын төгсгөл нь $C$. Төгсгөлөөс эхлэл рүү хэрхэн буцах вэ?", f"The vector ${DC}$ ends at $C$. How do you get back from the end to the start?"),
@@ -1298,7 +1298,7 @@ def _(a, b, c, d):
     def lt(i):
         return f"{c[i]} - {u[i]}t" if u[i] > 0 else (f"{c[i]} + {-u[i]}t" if c[i] else f"{-u[i]}t")
     Dt, AB, DC = f"D{vc(lt(0), lt(1))}", ov("AB"), ov("DC")
-    return P("$ABCD$ нь адил хажуут трапец: $AB \\parallel DC$, $AD = BC$, гэхдээ $ABCD$ параллелограмм биш. $A$, $B$, $C$ оройг зурагт өгчээ. $D$ оройн координатыг олоорой.", "$ABCD$ is an isosceles trapezium: $AB \\parallel DC$ and $AD = BC$, but $ABCD$ is not a parallelogram. The figure shows the vertices $A$, $B$ and $C$. Find the coordinates of $D$.", V(*d),
+    return P("$ABCD$ нь адил хажуут трапец: $AB \\parallel DC$, $AD = BC$, гэхдээ $ABCD$ параллелограмм биш. $A$, $B$, $C$ оройг зурагт өгчээ. $D$ оройн координатыг олоорой.", "$ABCD$ is an isosceles trapezoid: $AB \\parallel DC$ and $AD = BC$, but $ABCD$ is not a parallelogram. The figure shows the vertices $A$, $B$ and $C$. Find the coordinates of $D$.", V(*d),
              [(V(c[0] - u[0], c[1] - u[1]), "parallelogram", ("Энэ цэгийн хувьд $ABCD$ параллелограмм болно.", "With this point $ABCD$ is a parallelogram.")), (V(c[0] + k * u[0], c[1] + k * u[1]), "wrong-way", ("$D$ цэгийг $C$ цэгийн буруу талд авчээ.", "The point $D$ was taken on the wrong side of $C$.")), (V(d[0] + 1, d[1]), "check-back"), (V(d[1], d[0]), "swapped")],
              (f"${AB} = {vc(*u)}$. ${DC} = t \\cdot {AB}$ гэвэл ${Dt}$. $AD^2 = BC^2 = {q}$ тэгшитгэлээс $t = 1$ эсвэл $t = {ex(k)}$. $t = 1$ үед параллелограмм, $t = {ex(k)}$ үед $D{vc(*d)}$.", f"${AB} = {vc(*u)}$. Let ${DC} = t \\cdot {AB}$, so ${Dt}$. The equation $AD^2 = BC^2 = {q}$ gives $t = 1$ or $t = {ex(k)}$. For $t = 1$ it is a parallelogram, for $t = {ex(k)}$ we get $D{vc(*d)}$."),
              (f"${DC} = t \\cdot {AB}$ гэж бичээд $D$ цэгийг $t$-ээр илэрхийлээрэй.", f"Write ${DC} = t \\cdot {AB}$ and express the point $D$ in terms of $t$."),

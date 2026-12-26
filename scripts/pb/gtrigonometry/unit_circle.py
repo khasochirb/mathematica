@@ -661,10 +661,10 @@ def _(a, b):
     calc = f"$AD = 2\\cos {pf(a % 2)} = {L(2*ca)}$, $BC = 2\\cos {pf(b)} = {L(2*cb)}$"
     hh = f"${L(sb)} - {neg(sa)} = {L(sb-sa)}$"
     ar = f"$S = \\frac{{1}}{{2}}\\left({L(2*ca)} + {L(2*cb)}\\right) \\cdot \\left({L(sb-sa)}\\right) = {L(v)}$"
-    return PT(f"Нэгж тойрог дээр $A$, $B$, $C$, $D$ цэгүүдийн өнцөг харгалзан {names}. $ABCD$ трапецын талбайг олоорой.", f"On the unit circle the points $A$, $B$, $C$, $D$ have the angles {names}, in that order. Find the area of trapezium $ABCD$.",
+    return PT(f"Нэгж тойрог дээр $A$, $B$, $C$, $D$ цэгүүдийн өнцөг харгалзан {names}. $ABCD$ трапецын талбайг олоорой.", f"On the unit circle the points $A$, $B$, $C$, $D$ have the angles {names}, in that order. Find the area of trapezoid $ABCD$.",
               v, [(sp.expand(2 * v), "forgot-half"), (sp.expand(v / 2), "arith", ("Суурийн уртад нэг оройн $x$ координатыг авчээ. Суурь түүнээс хоёр дахин урт.", "The $x$ coordinate of one corner was used as a base. The base is twice as long.")), (sp.expand(2 * (ca + cb)), "not-asked", ("Энэ нь хоёр суурийн нийлбэр.", "That is the sum of the two bases."))],
               (f"{calc}. Өндөр: {hh}. {ar}.", f"{calc}. Height: {hh}. {ar}."),
-              ("Дөрвөн цэгийн координатыг бичээрэй. Трапец $y$ тэнхлэгийн хувьд тэгш хэмтэй.", "Write the coordinates of the four points. The trapezium is symmetric about the $y$-axis."), [f"Eq(simplify((2*cos({S(a)}*pi)+2*cos({S(b)}*pi))*(sin({S(b)}*pi)-sin({S(a)}*pi))/2 - ({v})), 0)"], fg)
+              ("Дөрвөн цэгийн координатыг бичээрэй. Трапец $y$ тэнхлэгийн хувьд тэгш хэмтэй.", "Write the coordinates of the four points. The trapezoid is symmetric about the $y$-axis."), [f"Eq(simplify((2*cos({S(a)}*pi)+2*cos({S(b)}*pi))*(sin({S(b)}*pi)-sin({S(a)}*pi))/2 - ({v})), 0)"], fg)
 
 
 _TIMES = ("Хоёр утгыг нэмэхийн оронд үржүүлжээ.", "The two values were multiplied, not added.")
