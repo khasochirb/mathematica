@@ -85,6 +85,11 @@ def gf(fs, lo, hi, step, y, pi=True, ys=1, pts=None, hl=(), vd=(), nox=False, no
     return geo_fig(p, o, show=tuple(pts or ()), height=height)
 
 
+def two(a, b):
+    """Two graphs in two colours: plane(x=GX, y=GY, **two(curve(f, GX, GY), curve(g, GX, GY))). The second is blue."""
+    return {"paths": a + b, "blue": list(range(len(a), len(a) + len(b)))}
+
+
 def branches(f, poles, x, y, e=0.02, n=160):
     """The graph of f with a break at every x in poles, so that nothing joins across an asymptote."""
     cuts = [x[0]] + sorted(float(p) for p in poles if x[0] < p < x[1]) + [x[1]]

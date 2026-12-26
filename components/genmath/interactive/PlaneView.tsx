@@ -8,6 +8,7 @@ import type { PlaneSpec } from "@/lib/genmath-interactive";
 // plots), and plain squared paper (`bare`).
 
 const ACCENT = "#e8913c";
+const BLUE = "#5b8def"; // a second graph
 const PAD = { l: 34, r: 16, t: 16, b: 26 };
 
 const ticks = (min: number, max: number, step: number) => {
@@ -65,7 +66,8 @@ function Grid({ spec }: { spec: PlaneSpec }) {
   const H = data ? 160 : (W * (y1 - y0)) / (x1 - x0);
   // Named lines carry their name just outside the grid, so the frame widens to fit it.
   const named = Math.max(0, ...(spec.lines ?? []).map((l) => (l.label ?? "").length));
-  const r = named ? Math.max(16, 8 + named * 8) : 16;
+  const name = (spec.xLabel ?? "").length; // a name of two or three letters stands past the arrow
+  const r = Math.max(16, named ? 8 + named * 8 : 0, !data && (name === 2 || name === 3) ? 10 + name * 9 : 0);
   // An axis name of a letter or two stands at the arrow; a longer one gets its own line.
   const long = (l?: string) => (l ?? "").length > 3;
   // The y numbers stand left of the y axis; when the grid starts there they need the room.
@@ -189,7 +191,7 @@ function Grid({ spec }: { spec: PlaneSpec }) {
         </>
       )}
       {(spec.paths ?? []).map((p, i) => (
-        <polyline key={`p${i}`} points={p.map(([x, y]) => `${px(x)},${py(y)}`).join(" ")} fill="none" stroke={ACCENT} strokeWidth={2} strokeLinejoin="round" />
+        <polyline key={`p${i}`} points={p.map(([x, y]) => `${px(x)},${py(y)}`).join(" ")} fill="none" stroke={spec.blue?.includes(i) ? BLUE : ACCENT} strokeWidth={2} strokeLinejoin="round" />
       ))}
       {(spec.lines ?? []).map((l, i) => {
         const c = clip(l.m, l.b);

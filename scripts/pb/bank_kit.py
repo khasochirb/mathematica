@@ -117,7 +117,8 @@ def table(head, rows):
 # --- figures ---------------------------------------------------------------
 def plane(x=(-6, 6), y=(-6, 6), **kw):
     """A coordinate grid: lines=[(m, b) or (m, b, "k") or (m, b, "k" or None, True) for dashed], points=[(x, y) or (x, y, "A")],
-    paths=[[(x, y), …]], verticals=[dict(x=2, dashed=True)], regions=[region(…)], open=[(x, y)] for open end points."""
+    paths=[[(x, y), …]], verticals=[dict(x=2, dashed=True)], regions=[region(…)], open=[(x, y)] for open end points.
+    blue=[1, 2]: which of the paths, by index, are drawn blue (a second graph); curve() may give a graph several paths."""
     lines = [dict(m=float(l[0]), b=float(l[1]), **({"label": l[2]} if len(l) > 2 and l[2] else {}), **({"dashed": True} if len(l) > 3 and l[3] else {})) for l in kw.pop("lines", [])]
     spec = {"x": list(x), "y": list(y), **({"lines": lines} if lines else {}),
             **{k: [list(p) if k in ("points", "open") else [list(q) for q in p] for p in kw.pop(k)] for k in ("points", "paths", "regions", "open") if k in kw}, **kw}

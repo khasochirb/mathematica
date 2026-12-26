@@ -129,6 +129,8 @@ export interface PlaneSpec {
   points?: [number, number, string?][];
   /** Joined-up points: a graph that is not one straight line. */
   paths?: [number, number][][];
+  /** Which of the paths (by index) are drawn blue, to tell a second graph from the first. */
+  blue?: number[];
   /** x = a, top to bottom of the grid. */
   verticals?: { x: number; label?: string; dashed?: boolean }[];
   /** Shaded polygons, corner by corner: half-planes and the solutions of a system. */
