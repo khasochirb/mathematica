@@ -2457,247 +2457,367 @@
     "blurb": "Unit-by-unit practice for the Precalculus course — functions and transformations through conics.",
     "courseLadder": true,
     "unitCount": 8,
-    "problemCount": 656,
+    "problemCount": 1329,
     "forms": [
       {
-        "id": "evaluate-composite",
+        "id": "pcl-fn-A",
         "unit": "functions-and-their-graphs",
         "level": 1
       },
       {
-        "id": "even-odd",
+        "id": "pcl-fn-B",
         "unit": "functions-and-their-graphs",
         "level": 1
       },
       {
-        "id": "average-rate",
+        "id": "pcl-fn-C",
+        "unit": "functions-and-their-graphs",
+        "level": 1
+      },
+      {
+        "id": "pcl-fn-D",
         "unit": "functions-and-their-graphs",
         "level": 2
       },
       {
-        "id": "domain-combined",
+        "id": "pcl-fn-E",
         "unit": "functions-and-their-graphs",
         "level": 2
       },
       {
-        "id": "inverse-linear",
+        "id": "pcl-fn-F",
         "unit": "functions-and-their-graphs",
         "level": 2
       },
       {
-        "id": "describe-transform",
-        "unit": "transformations-of-graphs",
-        "level": 1
-      },
-      {
-        "id": "vertex-form",
-        "unit": "transformations-of-graphs",
-        "level": 1
-      },
-      {
-        "id": "write-transform",
-        "unit": "transformations-of-graphs",
-        "level": 1
-      },
-      {
-        "id": "horizontal-stretch",
-        "unit": "transformations-of-graphs",
-        "level": 2
-      },
-      {
-        "id": "shifted-domain",
-        "unit": "transformations-of-graphs",
-        "level": 2
-      },
-      {
-        "id": "transformed-point",
-        "unit": "transformations-of-graphs",
-        "level": 2
-      },
-      {
-        "id": "end-behaviour",
-        "unit": "polynomial-functions",
-        "level": 1
-      },
-      {
-        "id": "zeros-factored",
-        "unit": "polynomial-functions",
-        "level": 1
-      },
-      {
-        "id": "build-from-zeros",
-        "unit": "polynomial-functions",
-        "level": 2
-      },
-      {
-        "id": "multiplicity",
-        "unit": "polynomial-functions",
-        "level": 2
-      },
-      {
-        "id": "vieta",
-        "unit": "polynomial-functions",
-        "level": 2
-      },
-      {
-        "id": "polynomial-division",
-        "unit": "polynomial-functions",
-        "level": 3
-      },
-      {
-        "id": "rational-intercepts",
-        "unit": "rational-functions",
-        "level": 1
-      },
-      {
-        "id": "vertical-asymptotes",
-        "unit": "rational-functions",
-        "level": 1
-      },
-      {
-        "id": "horizontal-asymptote",
-        "unit": "rational-functions",
-        "level": 2
-      },
-      {
-        "id": "simplify-rational",
-        "unit": "rational-functions",
-        "level": 2
-      },
-      {
-        "id": "hole",
-        "unit": "rational-functions",
-        "level": 3
-      },
-      {
-        "id": "slant-asymptote",
-        "unit": "rational-functions",
-        "level": 3
-      },
-      {
-        "id": "exp-growth-value",
-        "unit": "exponentials-and-logarithms",
-        "level": 2
-      },
-      {
-        "id": "half-life",
-        "unit": "exponentials-and-logarithms",
-        "level": 2
-      },
-      {
-        "id": "log-condense",
-        "unit": "exponentials-and-logarithms",
-        "level": 2
-      },
-      {
-        "id": "log-solve-precalc",
-        "unit": "exponentials-and-logarithms",
-        "level": 2
-      },
-      {
-        "id": "coterminal",
-        "unit": "the-unit-circle",
-        "level": 1
-      },
-      {
-        "id": "degree-radian",
-        "unit": "the-unit-circle",
-        "level": 1
-      },
-      {
-        "id": "radian-exact",
-        "unit": "the-unit-circle",
-        "level": 1
-      },
-      {
-        "id": "point-on-circle",
-        "unit": "the-unit-circle",
-        "level": 2
-      },
-      {
-        "id": "reference-angle",
-        "unit": "the-unit-circle",
-        "level": 2
-      },
-      {
-        "id": "amplitude-period",
-        "unit": "trigonometric-graphs-and-equations",
-        "level": 1
-      },
-      {
-        "id": "general-solution-form",
-        "unit": "trigonometric-graphs-and-equations",
-        "level": 2
-      },
-      {
-        "id": "midline-range",
-        "unit": "trigonometric-graphs-and-equations",
-        "level": 2
-      },
-      {
-        "id": "phase-shift",
-        "unit": "trigonometric-graphs-and-equations",
-        "level": 2
-      },
-      {
-        "id": "solve-trig",
-        "unit": "trigonometric-graphs-and-equations",
-        "level": 2
-      },
-      {
-        "id": "count-solutions",
-        "unit": "trigonometric-graphs-and-equations",
-        "level": 3
-      },
-      {
-        "id": "circle-equation",
-        "unit": "conic-sections",
-        "level": 1
-      },
-      {
-        "id": "ellipse-axes",
-        "unit": "conic-sections",
-        "level": 1
-      },
-      {
-        "id": "complete-square-circle",
-        "unit": "conic-sections",
-        "level": 2
-      },
-      {
-        "id": "parabola-vertex-conic",
-        "unit": "conic-sections",
-        "level": 2
-      },
-      {
-        "id": "ellipse-foci",
-        "unit": "conic-sections",
-        "level": 3
-      },
-      {
-        "id": "hyperbola-asymptotes",
-        "unit": "conic-sections",
-        "level": 3
-      },
-      {
-        "id": "pc-composition",
+        "id": "pcl-fn-G",
         "unit": "functions-and-their-graphs",
         "level": 2
       },
       {
-        "id": "pc-log-evaluate",
+        "id": "pcl-fn-H",
+        "unit": "functions-and-their-graphs",
+        "level": 3
+      },
+      {
+        "id": "pcl-fn-Challenge",
+        "unit": "functions-and-their-graphs",
+        "level": 3
+      },
+      {
+        "id": "pcl-tr-A",
+        "unit": "transformations-of-graphs",
+        "level": 1
+      },
+      {
+        "id": "pcl-tr-B",
+        "unit": "transformations-of-graphs",
+        "level": 1
+      },
+      {
+        "id": "pcl-tr-C",
+        "unit": "transformations-of-graphs",
+        "level": 2
+      },
+      {
+        "id": "pcl-tr-D",
+        "unit": "transformations-of-graphs",
+        "level": 2
+      },
+      {
+        "id": "pcl-tr-E",
+        "unit": "transformations-of-graphs",
+        "level": 2
+      },
+      {
+        "id": "pcl-tr-F",
+        "unit": "transformations-of-graphs",
+        "level": 2
+      },
+      {
+        "id": "pcl-tr-G",
+        "unit": "transformations-of-graphs",
+        "level": 2
+      },
+      {
+        "id": "pcl-tr-H",
+        "unit": "transformations-of-graphs",
+        "level": 2
+      },
+      {
+        "id": "pcl-tr-Challenge",
+        "unit": "transformations-of-graphs",
+        "level": 3
+      },
+      {
+        "id": "pcl-po-A",
+        "unit": "polynomial-functions",
+        "level": 1
+      },
+      {
+        "id": "pcl-po-B",
+        "unit": "polynomial-functions",
+        "level": 1
+      },
+      {
+        "id": "pcl-po-C",
+        "unit": "polynomial-functions",
+        "level": 2
+      },
+      {
+        "id": "pcl-po-D",
+        "unit": "polynomial-functions",
+        "level": 2
+      },
+      {
+        "id": "pcl-po-E",
+        "unit": "polynomial-functions",
+        "level": 2
+      },
+      {
+        "id": "pcl-po-F",
+        "unit": "polynomial-functions",
+        "level": 3
+      },
+      {
+        "id": "pcl-po-G",
+        "unit": "polynomial-functions",
+        "level": 2
+      },
+      {
+        "id": "pcl-po-H",
+        "unit": "polynomial-functions",
+        "level": 3
+      },
+      {
+        "id": "pcl-po-Challenge",
+        "unit": "polynomial-functions",
+        "level": 3
+      },
+      {
+        "id": "pcl-ra-A",
+        "unit": "rational-functions",
+        "level": 1
+      },
+      {
+        "id": "pcl-ra-B",
+        "unit": "rational-functions",
+        "level": 1
+      },
+      {
+        "id": "pcl-ra-C",
+        "unit": "rational-functions",
+        "level": 2
+      },
+      {
+        "id": "pcl-ra-D",
+        "unit": "rational-functions",
+        "level": 2
+      },
+      {
+        "id": "pcl-ra-E",
+        "unit": "rational-functions",
+        "level": 2
+      },
+      {
+        "id": "pcl-ra-F",
+        "unit": "rational-functions",
+        "level": 2
+      },
+      {
+        "id": "pcl-ra-G",
+        "unit": "rational-functions",
+        "level": 3
+      },
+      {
+        "id": "pcl-ra-H",
+        "unit": "rational-functions",
+        "level": 3
+      },
+      {
+        "id": "pcl-ra-Challenge",
+        "unit": "rational-functions",
+        "level": 3
+      },
+      {
+        "id": "pcl-el-A",
         "unit": "exponentials-and-logarithms",
         "level": 1
       },
       {
-        "id": "pc-exp-equation",
+        "id": "pcl-el-B",
+        "unit": "exponentials-and-logarithms",
+        "level": 1
+      },
+      {
+        "id": "pcl-el-C",
         "unit": "exponentials-and-logarithms",
         "level": 2
       },
       {
-        "id": "pc-unit-circle",
+        "id": "pcl-el-D",
+        "unit": "exponentials-and-logarithms",
+        "level": 2
+      },
+      {
+        "id": "pcl-el-E",
+        "unit": "exponentials-and-logarithms",
+        "level": 2
+      },
+      {
+        "id": "pcl-el-F",
+        "unit": "exponentials-and-logarithms",
+        "level": 2
+      },
+      {
+        "id": "pcl-el-G",
+        "unit": "exponentials-and-logarithms",
+        "level": 2
+      },
+      {
+        "id": "pcl-el-H",
+        "unit": "exponentials-and-logarithms",
+        "level": 3
+      },
+      {
+        "id": "pcl-el-Challenge",
+        "unit": "exponentials-and-logarithms",
+        "level": 3
+      },
+      {
+        "id": "pcl-uc-A",
         "unit": "the-unit-circle",
         "level": 1
+      },
+      {
+        "id": "pcl-uc-B",
+        "unit": "the-unit-circle",
+        "level": 1
+      },
+      {
+        "id": "pcl-uc-C",
+        "unit": "the-unit-circle",
+        "level": 1
+      },
+      {
+        "id": "pcl-uc-D",
+        "unit": "the-unit-circle",
+        "level": 2
+      },
+      {
+        "id": "pcl-uc-E",
+        "unit": "the-unit-circle",
+        "level": 2
+      },
+      {
+        "id": "pcl-uc-F",
+        "unit": "the-unit-circle",
+        "level": 2
+      },
+      {
+        "id": "pcl-uc-G",
+        "unit": "the-unit-circle",
+        "level": 3
+      },
+      {
+        "id": "pcl-uc-H",
+        "unit": "the-unit-circle",
+        "level": 3
+      },
+      {
+        "id": "pcl-uc-Challenge",
+        "unit": "the-unit-circle",
+        "level": 3
+      },
+      {
+        "id": "pcl-tg-A",
+        "unit": "trigonometric-graphs-and-equations",
+        "level": 1
+      },
+      {
+        "id": "pcl-tg-B",
+        "unit": "trigonometric-graphs-and-equations",
+        "level": 2
+      },
+      {
+        "id": "pcl-tg-C",
+        "unit": "trigonometric-graphs-and-equations",
+        "level": 2
+      },
+      {
+        "id": "pcl-tg-D",
+        "unit": "trigonometric-graphs-and-equations",
+        "level": 2
+      },
+      {
+        "id": "pcl-tg-E",
+        "unit": "trigonometric-graphs-and-equations",
+        "level": 2
+      },
+      {
+        "id": "pcl-tg-F",
+        "unit": "trigonometric-graphs-and-equations",
+        "level": 3
+      },
+      {
+        "id": "pcl-tg-G",
+        "unit": "trigonometric-graphs-and-equations",
+        "level": 3
+      },
+      {
+        "id": "pcl-tg-H",
+        "unit": "trigonometric-graphs-and-equations",
+        "level": 3
+      },
+      {
+        "id": "pcl-tg-Challenge",
+        "unit": "trigonometric-graphs-and-equations",
+        "level": 3
+      },
+      {
+        "id": "pcl-co-A",
+        "unit": "conic-sections",
+        "level": 1
+      },
+      {
+        "id": "pcl-co-B",
+        "unit": "conic-sections",
+        "level": 2
+      },
+      {
+        "id": "pcl-co-C",
+        "unit": "conic-sections",
+        "level": 1
+      },
+      {
+        "id": "pcl-co-D",
+        "unit": "conic-sections",
+        "level": 2
+      },
+      {
+        "id": "pcl-co-E",
+        "unit": "conic-sections",
+        "level": 2
+      },
+      {
+        "id": "pcl-co-F",
+        "unit": "conic-sections",
+        "level": 2
+      },
+      {
+        "id": "pcl-co-G",
+        "unit": "conic-sections",
+        "level": 3
+      },
+      {
+        "id": "pcl-co-H",
+        "unit": "conic-sections",
+        "level": 3
+      },
+      {
+        "id": "pcl-co-Challenge",
+        "unit": "conic-sections",
+        "level": 3
       }
     ]
   },

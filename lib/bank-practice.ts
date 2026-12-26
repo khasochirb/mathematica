@@ -55,10 +55,6 @@ const REWORD: Record<string, Rule[]> = {
     [/^The terminal point of (.+) on the unit circle is which of the following\?$/, "Find the terminal point of $1 on the unit circle."],
     [/^(.+) хүрэх цэг аль нь вэ\?$/, "$1 хүрэх цэгийг олоорой."],
   ],
-  "general-solution-form": [
-    [/^Which of the following lists ALL solutions of (.+)\?$/, "Find all solutions of $1. Let $k$ be any integer."],
-    [/^Аль нь (.+) тэгшитгэлийн БҮХ шийдийг заасан бэ\?$/, "$$k$ дурын бүхэл тоо байхад $1 тэгшитгэлийн бүх шийдийг олоорой."],
-  ],
   "im2-polynomial-identity": [
     [/^Which expression is equivalent to (.+)\?$/, "Factor $1."],
     [/^Аль илэрхийлэл (.+) илэрхийлэлтэй тэнцүү вэ\?$/, "$1 илэрхийллийг үржигдэхүүн болгон задлаарай."],

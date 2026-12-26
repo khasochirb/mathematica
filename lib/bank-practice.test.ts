@@ -39,6 +39,6 @@ describe("practice is write-in", () => {
     };
     expect(get("calculus", "antiderivative")).toMatch(/^Find an antiderivative of \$f\(x\)/);
     expect(get("calculus", "antiderivative", true)).toMatch(/функцийн нэг эх функцийг олоорой\.$/);
-    expect(get("precalculus", "general-solution-form", true)).toMatch(/^\$k\$ дурын бүхэл тоо/);
+    expect(get("integrated-2", "im2-polynomial-identity", true)).toMatch(/үржигдэхүүн болгон задлаарай\.$/);
   });
 });
