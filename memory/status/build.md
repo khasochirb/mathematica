@@ -14,6 +14,12 @@ touching any of those; it is not summarised here.
 
 ---
 
+## 2026-12-26 10:00 UTC — mode: content
+**Did:** Probability and Statistics bank rebuilt by kind (12 units, 1,983 problems, MN+EN), every unit solved blind by a second checker, no wrong key; a few impossible or unclear problems replaced. Answer checker: "70%" typed for a key of 70 is shown for comparison instead of marked wrong. The bank gate allows figures made only of dots. Deployed on Khas's yes. Precalculus bank started on the branch.
+**Landed where:** production, `ae41233` (dpl_6cntgzqqfGVUVxJBfmbJ9xD2PTqg, READY; live practice page serves the new problems with no `check`, no runtime errors). Roll back to `026016a`. No migrations. Precalculus: branch `claude/grade-6-math-verify-xe1tak` only.
+**Blocked on:** nothing. A signed-in PDF download on the live site is still to be tried by Khas.
+**Others should know:** Precalculus must not be deployed without Khas's word.
+
 ## 2026-12-26 07:05 UTC — mode: content
 **Did:** Solid Geometry bank rebuilt by kind (6 units, 993 problems, MN+EN), every unit solved blind by a second checker, no wrong key; one kind had impossible sizes and was replaced before release. Answer checker reads sizes with π or a root and a Mongolian unit. A broken character in the Mongolian cylinders-and-cones lesson fixed. Deployed on Khas's "yes". Probability and Statistics bank started on the branch, with shared diagrams in `scripts/pb/chart_kit.py`.
 **Landed where:** production, `51cec16` (dpl_HBWJeJL3YR6bxTzwTkQ3kx1TG8mS, READY; live practice page serves the 165 new sphere problems with no `check`, health flags as before, no runtime errors). Roll back to `c03b837`. No migrations. Probability and Statistics: branch `claude/grade-6-math-verify-xe1tak` only.
