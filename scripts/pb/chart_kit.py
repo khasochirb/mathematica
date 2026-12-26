@@ -60,7 +60,8 @@ def venn(a="", ab="", b="", out="", names=("A", "B"), shade=(), height=190):
             "ab": _arcpts(0, 0, r, -h, h) + _arcpts(d, 0, r, 180 - h, 180 + h)}
 
     def draw(k):
-        pts = {"o0": (0, 0), "o1": (d, 0), **{f"c{i}": p for i, p in enumerate(((-3.8, -3.6), (d + 3.8, -3.6), (d + 3.8, 4.1), (-3.8, 4.1)))}}
+        w = [.42 * max(0, len(_t(v, k)) - 4) for v in names]  # a long name needs a wider frame
+        pts = {"o0": (0, 0), "o1": (d, 0), **{f"c{i}": p for i, p in enumerate(((-3.8 - w[0], -3.6), (d + 3.8 + w[1], -3.6), (d + 3.8 + w[1], 4.1), (-3.8 - w[0], 4.1)))}}
         frame, objs = [f"c{i}" for i in range(4)], []
         if "out" in shade:
             objs += [polygon(*frame, fill=True), circle("o0", r, fill="paper"), circle("o1", r, fill="paper")]
@@ -69,7 +70,7 @@ def venn(a="", ab="", b="", out="", names=("A", "B"), shade=(), height=190):
                 pts.update({f"{s}{i}": p for i, p in enumerate(part[s])})
                 objs.append(polygon(*[f"{s}{i}" for i in range(len(part[s]))], fill=True))
         objs += [polygon(*frame), circle("o0", r), circle("o1", r)]
-        for j, (x, y, v) in enumerate(((-2.6, 2.75, names[0]), (d + 2.6, 2.75, names[1]), (-1.2, 0, a), (d / 2, 0, ab), (d + 1.2, 0, b), (d + 3.1, -2.9, out))):
+        for j, (x, y, v) in enumerate(((-2.6 - w[0] / 2, 3.1 if w[0] else 2.75, names[0]), (d + 2.6 + w[1] / 2, 3.1 if w[1] else 2.75, names[1]), (-1.2, 0, a), (d / 2, 0, ab), (d + 1.2, 0, b), (d + 3.1, -2.9, out))):
             if _t(v, k):
                 pts[f"n{j}"] = (x, y)
                 objs.append(note(f"n{j}", _t(v, k)))
