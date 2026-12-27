@@ -76,11 +76,11 @@ OWNER_CORRECTIONS = [
 # «хэв маяг» reads worse than one consistently using the old word, and would
 # also hide the remaining work by making the count look almost done.
 PENDING_FORMS = [
-    r"хэв маягаар(?![а-яөүё])",
-    r"хэв маягаас(?![а-яөүё])",
-    r"хэв маяггүйгээр(?![а-яөүё])",
-    r"хэв маяггүй(?![а-яөүё])",
-    r"хэв маягт(?![а-яөүё])",
+    # Any case, any ending the pairs above do not map. The lessons were cleared
+    # by hand on 2026-12-27: зүй тогтлоор, тогтлоос, тогтолд, тогтолгүй,
+    # тогтлууд. A driving or running STYLE is «арга барил», not a pattern.
+    r"(?i:хэв маяг(?!(?:ийг)?(?![а-яөүё]))[а-яөүё]+)",
+    r"ХЭВ МАЯГ[А-ЯӨҮЁ]*",
 ]
 
 # Terms the ministry uses that a translator is likely to improvise around.
@@ -297,6 +297,8 @@ def main():
             src = where if where.startswith("Khas") else "ministry: %s" % where
             print("  %s: %r x%d -> %r (%s)"
                   % (os.path.relpath(path, ROOT), wrong, n, right, src))
+        return 1
+    if blocked:
         return 1
     print("mn_terms: %d file(s) checked, %d enforced term(s), %d glossary entries — clean"
           % (len(mn_files()), len(CORRECTIONS), len(GLOSSARY)))
