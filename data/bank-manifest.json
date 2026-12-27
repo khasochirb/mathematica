@@ -4312,485 +4312,365 @@
     "blurb": "Unit-by-unit practice for Integrated Math 3 — polynomial, rational and logarithmic functions through trigonometric functions, statistical inference and modelling.",
     "courseLadder": true,
     "unitCount": 8,
-    "problemCount": 2916,
+    "problemCount": 1323,
     "forms": [
       {
-        "id": "im3-degree-of-product",
+        "id": "im3-po-A",
         "unit": "polynomial-functions",
         "level": 1
       },
       {
-        "id": "im3-end-behavior",
+        "id": "im3-po-B",
         "unit": "polynomial-functions",
         "level": 1
       },
       {
-        "id": "im3-factored-cubic",
-        "unit": "polynomial-functions",
-        "level": 1
-      },
-      {
-        "id": "im3-remainder-theorem",
+        "id": "im3-po-C",
         "unit": "polynomial-functions",
         "level": 2
       },
       {
-        "id": "im3-zeros-multiplicity",
+        "id": "im3-po-D",
         "unit": "polynomial-functions",
         "level": 2
       },
       {
-        "id": "im3-polynomial-division",
+        "id": "im3-po-E",
+        "unit": "polynomial-functions",
+        "level": 2
+      },
+      {
+        "id": "im3-po-F",
+        "unit": "polynomial-functions",
+        "level": 2
+      },
+      {
+        "id": "im3-po-G",
         "unit": "polynomial-functions",
         "level": 3
       },
       {
-        "id": "im3-rational-intercepts",
+        "id": "im3-po-H",
+        "unit": "polynomial-functions",
+        "level": 3
+      },
+      {
+        "id": "im3-po-Challenge",
+        "unit": "polynomial-functions",
+        "level": 3
+      },
+      {
+        "id": "im3-ra-A",
         "unit": "rational-and-radical-functions",
         "level": 1
       },
       {
-        "id": "im3-rational-function-features",
+        "id": "im3-ra-B",
+        "unit": "rational-and-radical-functions",
+        "level": 1
+      },
+      {
+        "id": "im3-ra-C",
         "unit": "rational-and-radical-functions",
         "level": 2
       },
       {
-        "id": "im3-simplify-rational",
+        "id": "im3-ra-D",
         "unit": "rational-and-radical-functions",
         "level": 2
       },
       {
-        "id": "im3-solve-radical",
+        "id": "im3-ra-E",
         "unit": "rational-and-radical-functions",
         "level": 2
       },
       {
-        "id": "im3-hole-or-asymptote",
+        "id": "im3-ra-F",
+        "unit": "rational-and-radical-functions",
+        "level": 2
+      },
+      {
+        "id": "im3-ra-G",
+        "unit": "rational-and-radical-functions",
+        "level": 2
+      },
+      {
+        "id": "im3-ra-H",
         "unit": "rational-and-radical-functions",
         "level": 3
       },
       {
-        "id": "im3-exp-equation",
+        "id": "im3-ra-Challenge",
+        "unit": "rational-and-radical-functions",
+        "level": 3
+      },
+      {
+        "id": "im3-lo-A",
         "unit": "exponential-and-logarithmic-functions",
         "level": 1
       },
       {
-        "id": "im3-log-evaluate",
+        "id": "im3-lo-B",
         "unit": "exponential-and-logarithmic-functions",
         "level": 1
       },
       {
-        "id": "im3-log-add-rule",
-        "unit": "exponential-and-logarithmic-functions",
-        "level": 1
-      },
-      {
-        "id": "im3-log-equation",
+        "id": "im3-lo-C",
         "unit": "exponential-and-logarithmic-functions",
         "level": 2
       },
       {
-        "id": "im3-log-chain",
+        "id": "im3-lo-D",
         "unit": "exponential-and-logarithmic-functions",
         "level": 2
       },
       {
-        "id": "im3-exp-substitution",
+        "id": "im3-lo-E",
         "unit": "exponential-and-logarithmic-functions",
         "level": 2
       },
       {
-        "id": "im3-exp-inequality-flip",
+        "id": "im3-lo-F",
+        "unit": "exponential-and-logarithmic-functions",
+        "level": 2
+      },
+      {
+        "id": "im3-lo-G",
         "unit": "exponential-and-logarithmic-functions",
         "level": 3
       },
       {
-        "id": "im3-radian-exact",
+        "id": "im3-lo-H",
+        "unit": "exponential-and-logarithmic-functions",
+        "level": 3
+      },
+      {
+        "id": "im3-lo-Challenge",
+        "unit": "exponential-and-logarithmic-functions",
+        "level": 3
+      },
+      {
+        "id": "im3-tr-A",
         "unit": "trigonometric-functions",
         "level": 1
       },
       {
-        "id": "im3-point-on-circle",
+        "id": "im3-tr-B",
+        "unit": "trigonometric-functions",
+        "level": 1
+      },
+      {
+        "id": "im3-tr-C",
         "unit": "trigonometric-functions",
         "level": 2
       },
       {
-        "id": "im3-composition",
+        "id": "im3-tr-D",
+        "unit": "trigonometric-functions",
+        "level": 2
+      },
+      {
+        "id": "im3-tr-E",
+        "unit": "trigonometric-functions",
+        "level": 2
+      },
+      {
+        "id": "im3-tr-F",
+        "unit": "trigonometric-functions",
+        "level": 2
+      },
+      {
+        "id": "im3-tr-G",
+        "unit": "trigonometric-functions",
+        "level": 3
+      },
+      {
+        "id": "im3-tr-H",
+        "unit": "trigonometric-functions",
+        "level": 3
+      },
+      {
+        "id": "im3-tr-Challenge",
+        "unit": "trigonometric-functions",
+        "level": 3
+      },
+      {
+        "id": "im3-fa-A",
         "unit": "function-families-and-inverses",
         "level": 1
       },
       {
-        "id": "im3-describe-transform",
+        "id": "im3-fa-B",
         "unit": "function-families-and-inverses",
         "level": 1
       },
       {
-        "id": "im3-inverse-of-linear",
+        "id": "im3-fa-C",
+        "unit": "function-families-and-inverses",
+        "level": 1
+      },
+      {
+        "id": "im3-fa-D",
         "unit": "function-families-and-inverses",
         "level": 2
       },
       {
-        "id": "im3-transform-point-function",
+        "id": "im3-fa-E",
         "unit": "function-families-and-inverses",
         "level": 2
       },
       {
-        "id": "im3-inverse-value",
+        "id": "im3-fa-F",
+        "unit": "function-families-and-inverses",
+        "level": 2
+      },
+      {
+        "id": "im3-fa-G",
+        "unit": "function-families-and-inverses",
+        "level": 2
+      },
+      {
+        "id": "im3-fa-H",
         "unit": "function-families-and-inverses",
         "level": 3
       },
       {
-        "id": "im3-arith-nth",
+        "id": "im3-fa-Challenge",
+        "unit": "function-families-and-inverses",
+        "level": 3
+      },
+      {
+        "id": "im3-se-A",
         "unit": "sequences-series-and-the-binomial-theorem",
         "level": 1
       },
       {
-        "id": "im3-geo-nth",
-        "unit": "sequences-series-and-the-binomial-theorem",
-        "level": 1
-      },
-      {
-        "id": "im3-pascal-row",
-        "unit": "sequences-series-and-the-binomial-theorem",
-        "level": 1
-      },
-      {
-        "id": "im3-arith-sum",
+        "id": "im3-se-B",
         "unit": "sequences-series-and-the-binomial-theorem",
         "level": 2
       },
       {
-        "id": "im3-geo-sum",
+        "id": "im3-se-C",
         "unit": "sequences-series-and-the-binomial-theorem",
         "level": 2
       },
       {
-        "id": "im3-which-term",
+        "id": "im3-se-D",
         "unit": "sequences-series-and-the-binomial-theorem",
         "level": 2
       },
       {
-        "id": "im3-binomial-coefficient",
+        "id": "im3-se-E",
         "unit": "sequences-series-and-the-binomial-theorem",
         "level": 2
       },
       {
-        "id": "im3-geo-two-terms",
+        "id": "im3-se-F",
+        "unit": "sequences-series-and-the-binomial-theorem",
+        "level": 2
+      },
+      {
+        "id": "im3-se-G",
         "unit": "sequences-series-and-the-binomial-theorem",
         "level": 3
       },
       {
-        "id": "im3-infinite-geo",
+        "id": "im3-se-H",
         "unit": "sequences-series-and-the-binomial-theorem",
         "level": 3
       },
       {
-        "id": "im3-study-type",
+        "id": "im3-se-Challenge",
+        "unit": "sequences-series-and-the-binomial-theorem",
+        "level": 3
+      },
+      {
+        "id": "im3-in-A",
         "unit": "statistical-inference",
         "level": 1
       },
       {
-        "id": "im3-sample-vs-population",
+        "id": "im3-in-B",
         "unit": "statistical-inference",
         "level": 2
       },
       {
-        "id": "im3-scatterplot-association",
+        "id": "im3-in-C",
+        "unit": "statistical-inference",
+        "level": 1
+      },
+      {
+        "id": "im3-in-D",
+        "unit": "statistical-inference",
+        "level": 2
+      },
+      {
+        "id": "im3-in-E",
+        "unit": "statistical-inference",
+        "level": 2
+      },
+      {
+        "id": "im3-in-F",
+        "unit": "statistical-inference",
+        "level": 2
+      },
+      {
+        "id": "im3-in-G",
+        "unit": "statistical-inference",
+        "level": 3
+      },
+      {
+        "id": "im3-in-H",
+        "unit": "statistical-inference",
+        "level": 3
+      },
+      {
+        "id": "im3-in-Challenge",
+        "unit": "statistical-inference",
+        "level": 3
+      },
+      {
+        "id": "im3-mo-A",
         "unit": "modelling-with-functions",
         "level": 1
       },
       {
-        "id": "im3-line-of-fit",
-        "unit": "modelling-with-functions",
-        "level": 2
-      },
-      {
-        "id": "im3-exp-growth-value",
-        "unit": "modelling-with-functions",
-        "level": 2
-      },
-      {
-        "id": "im3-coterminal",
-        "unit": "trigonometric-functions",
-        "level": 1
-      },
-      {
-        "id": "im3-amplitude-period",
-        "unit": "trigonometric-functions",
-        "level": 2
-      },
-      {
-        "id": "im3-pythagorean-identity",
-        "unit": "trigonometric-functions",
-        "level": 3
-      },
-      {
-        "id": "im3-sinusoid-range",
-        "unit": "trigonometric-functions",
-        "level": 2
-      },
-      {
-        "id": "im3-inverse-variation",
-        "unit": "rational-and-radical-functions",
-        "level": 2
-      },
-      {
-        "id": "im3-even-odd",
-        "unit": "function-families-and-inverses",
-        "level": 2
-      },
-      {
-        "id": "im3-sample-estimate",
-        "unit": "statistical-inference",
-        "level": 1
-      },
-      {
-        "id": "im3-empirical-rule",
-        "unit": "statistical-inference",
-        "level": 2
-      },
-      {
-        "id": "im3-z-score",
-        "unit": "statistical-inference",
-        "level": 2
-      },
-      {
-        "id": "im3-simulation-verdict",
-        "unit": "statistical-inference",
-        "level": 2
-      },
-      {
-        "id": "im3-margin-of-error",
-        "unit": "statistical-inference",
-        "level": 2
-      },
-      {
-        "id": "im3-sample-size",
-        "unit": "statistical-inference",
-        "level": 3
-      },
-      {
-        "id": "im3-family-from-table",
+        "id": "im3-mo-B",
         "unit": "modelling-with-functions",
         "level": 1
       },
       {
-        "id": "im3-model-from-points",
-        "unit": "modelling-with-functions",
-        "level": 2
-      },
-      {
-        "id": "im3-residual",
-        "unit": "modelling-with-functions",
-        "level": 2
-      },
-      {
-        "id": "im3-quadratic-from-vertex",
-        "unit": "modelling-with-functions",
-        "level": 3
-      },
-      {
-        "id": "im3-poly-evaluate",
-        "unit": "polynomial-functions",
-        "level": 1
-      },
-      {
-        "id": "im3-poly-from-zeros",
-        "unit": "polynomial-functions",
-        "level": 2
-      },
-      {
-        "id": "im3-vieta-cubic",
-        "unit": "polynomial-functions",
-        "level": 2
-      },
-      {
-        "id": "im3-factor-theorem-k",
-        "unit": "polynomial-functions",
-        "level": 2
-      },
-      {
-        "id": "im3-poly-sign",
-        "unit": "polynomial-functions",
-        "level": 3
-      },
-      {
-        "id": "im3-equate-coefficients",
-        "unit": "polynomial-functions",
-        "level": 3
-      },
-      {
-        "id": "im3-rational-domain",
-        "unit": "rational-and-radical-functions",
-        "level": 1
-      },
-      {
-        "id": "im3-multiply-rational",
-        "unit": "rational-and-radical-functions",
-        "level": 1
-      },
-      {
-        "id": "im3-radical-domain",
-        "unit": "rational-and-radical-functions",
-        "level": 1
-      },
-      {
-        "id": "im3-add-rational",
-        "unit": "rational-and-radical-functions",
-        "level": 2
-      },
-      {
-        "id": "im3-rational-extraneous",
-        "unit": "rational-and-radical-functions",
-        "level": 3
-      },
-      {
-        "id": "im3-horizontal-asymptote",
-        "unit": "rational-and-radical-functions",
-        "level": 3
-      },
-      {
-        "id": "im3-log-form-convert",
-        "unit": "exponential-and-logarithmic-functions",
-        "level": 1
-      },
-      {
-        "id": "im3-log-quotient-power",
-        "unit": "exponential-and-logarithmic-functions",
-        "level": 2
-      },
-      {
-        "id": "im3-exp-solve-log",
-        "unit": "exponential-and-logarithmic-functions",
-        "level": 2
-      },
-      {
-        "id": "im3-log-domain",
-        "unit": "exponential-and-logarithmic-functions",
-        "level": 3
-      },
-      {
-        "id": "im3-doubling-time",
-        "unit": "exponential-and-logarithmic-functions",
-        "level": 3
-      },
-      {
-        "id": "im3-degree-radian",
-        "unit": "trigonometric-functions",
-        "level": 1
-      },
-      {
-        "id": "im3-quadrant-sign",
-        "unit": "trigonometric-functions",
-        "level": 1
-      },
-      {
-        "id": "im3-law-of-sines",
-        "unit": "trigonometric-functions",
-        "level": 2
-      },
-      {
-        "id": "im3-triangle-area-sine",
-        "unit": "trigonometric-functions",
-        "level": 2
-      },
-      {
-        "id": "im3-law-of-cosines-side",
-        "unit": "trigonometric-functions",
-        "level": 3
-      },
-      {
-        "id": "im3-law-of-cosines-angle",
-        "unit": "trigonometric-functions",
-        "level": 3
-      },
-      {
-        "id": "im3-piecewise-evaluate",
-        "unit": "function-families-and-inverses",
-        "level": 1
-      },
-      {
-        "id": "im3-range-after-shift",
-        "unit": "function-families-and-inverses",
-        "level": 1
-      },
-      {
-        "id": "im3-find-inverse",
-        "unit": "function-families-and-inverses",
-        "level": 2
-      },
-      {
-        "id": "im3-domain-composition",
-        "unit": "function-families-and-inverses",
-        "level": 2
-      },
-      {
-        "id": "im3-inverse-verify",
-        "unit": "function-families-and-inverses",
-        "level": 3
-      },
-      {
-        "id": "im3-transform-order",
-        "unit": "function-families-and-inverses",
-        "level": 3
-      },
-      {
-        "id": "im3-recursive-term",
-        "unit": "sequences-series-and-the-binomial-theorem",
-        "level": 1
-      },
-      {
-        "id": "im3-binomial-term",
-        "unit": "sequences-series-and-the-binomial-theorem",
-        "level": 2
-      },
-      {
-        "id": "im3-series-word",
-        "unit": "sequences-series-and-the-binomial-theorem",
-        "level": 3
-      },
-      {
-        "id": "im3-population-sample",
-        "unit": "statistical-inference",
-        "level": 1
-      },
-      {
-        "id": "im3-sample-mean",
-        "unit": "statistical-inference",
-        "level": 1
-      },
-      {
-        "id": "im3-confidence-interpret",
-        "unit": "statistical-inference",
-        "level": 3
-      },
-      {
-        "id": "im3-simulation-surprise",
-        "unit": "statistical-inference",
-        "level": 3
-      },
-      {
-        "id": "im3-read-model-value",
+        "id": "im3-mo-C",
         "unit": "modelling-with-functions",
         "level": 1
       },
       {
-        "id": "im3-choose-family",
-        "unit": "modelling-with-functions",
-        "level": 1
-      },
-      {
-        "id": "im3-interpret-slope",
+        "id": "im3-mo-D",
         "unit": "modelling-with-functions",
         "level": 2
       },
       {
-        "id": "im3-model-domain",
+        "id": "im3-mo-E",
+        "unit": "modelling-with-functions",
+        "level": 2
+      },
+      {
+        "id": "im3-mo-F",
+        "unit": "modelling-with-functions",
+        "level": 2
+      },
+      {
+        "id": "im3-mo-G",
+        "unit": "modelling-with-functions",
+        "level": 2
+      },
+      {
+        "id": "im3-mo-H",
         "unit": "modelling-with-functions",
         "level": 3
       },
       {
-        "id": "im3-compare-fit",
+        "id": "im3-mo-Challenge",
         "unit": "modelling-with-functions",
         "level": 3
       }

@@ -190,7 +190,7 @@ def _(r, R, m, a):
     def fig(j):
         return geo_fig(pts, [circle("O", R), seg("O", "A"), note("t1", f"{R} " + ("см", "cm")[j]), circle("K", r), arc("K", r, 0, a, sector=True, fill=True), note("t3", f"{a}°"),
                              note("t2", f"{r} " + ("см", "cm")[j]), note("t4", ("популяци", "population")[j]), seg("K", "B")], height=190)
-    return P(f"Зурагт санал асуулгын дүнг дугуй диаграмаар үзүүлэв. Дугуй бүрийн талбай хүний тоотой пропорционал. Жижиг дугуй нь ${m}$ хүний санамсаргүй түүвэр, түүний будсан сектор «тийм» гэсэн хүмүүс. Дугуйн радиус ${r}$ см ба ${R}$ см. Популяцид «тийм» гэх хүн ойролцоогоор хэд вэ?",
+    return P(f"Зурагт санал асуулгын дүнг дугуй диаграммаар үзүүлэв. Дугуй бүрийн талбай хүний тоотой пропорционал. Жижиг дугуй нь ${m}$ хүний санамсаргүй түүвэр, түүний будсан сектор «тийм» гэсэн хүмүүс. Дугуйн радиус ${r}$ см ба ${R}$ см. Популяцид «тийм» гэх хүн ойролцоогоор хэд вэ?",
              f"The figure shows the result of a survey with pie charts. The area of each circle is proportional to the number of people. The small circle is a random sample of ${m}$ people, and its shaded sector stands for those who said “yes”. The radii are ${r}$ cm and ${R}$ cm. About how many people in the population would say “yes”?",
              n(ans), [w(m * Q(R, r) * t, "linear-scale", "Радиусын харьцааг квадрат зэрэгт дэвшүүлээгүй байна. Талбайн харьцаа хэрэгтэй.", "The ratio of the radii has not been squared. The ratio of the areas is needed."),
                       w(N, "whole-population", "Энэ бол бүх популяцийн хэмжээ.", "That is the size of the whole population."),
@@ -964,7 +964,7 @@ def _(m, a):
     pts = {"O": (0, 0), "A": (3, 0), "B": (3 * cos(radians(a)), 3 * sin(radians(a))), "t": (1.75 * cos(radians(a / 2)), 1.75 * sin(radians(a / 2)))}
     fig = geo_fig(pts, [circle("O", 3), arc("O", 3, 0, a, sector=True, fill=True), note("t", f"{a}°")], height=170)
     f = lambda x, y: f"${nm(x)} \\le \\alpha \\le {nm(y)}$"
-    return P(f"Санамсаргүй ${m}$ өрхийн түүвэрт машинтай өрхийн хэсгийг зурагт дугуй диаграмын будсан сектороор үзүүлэв. {MOE[0]} Хотын бүх өрхөд ийм диаграм зурвал энэ секторын өнцөг $\\alpha$ градус байна. $\\alpha$ ямар утгатай байж болохыг давхар тэнцэтгэл бишээр бичээрэй.",
+    return P(f"Санамсаргүй ${m}$ өрхийн түүвэрт машинтай өрхийн хэсгийг зурагт дугуй диаграммын будсан сектороор үзүүлэв. {MOE[0]} Хотын бүх өрхөд ийм диаграмм зурвал энэ секторын өнцөг $\\alpha$ градус байна. $\\alpha$ ямар утгатай байж болохыг давхар тэнцэтгэл бишээр бичээрэй.",
              f"The shaded sector of the pie chart in the figure shows the share of homes with a car in a random sample of ${m}$ homes. {MOE[1]} In such a chart for all the homes of the city this sector has an angle of $\\alpha$ degrees. Write a double inequality for the values that $\\alpha$ can have.",
              f(lo, hi), [w(f(a - e, a + e), "points-as-degrees", "Хувийн пунктийг градус гэж үзжээ. $1\\%$ нь $3.6^\\circ$.", "Percentage points were taken for degrees. $1\\%$ is $3.6^\\circ$."), w(f(p - e, p + e), "percent-for-degrees", "Энэ бол хувиар илэрхийлсэн завсар. Градусаар асуусан.", "That is the interval in percent. It is asked in degrees."),
                          w(f(a * (1 - e / 100), a * (1 + e / 100)), "percent-of-angle", "Хязгаар нь өнцгийн хувь биш, бүтэн дугуйн хувь.", "The margin is a percent of the whole circle, not of the angle."), w(f(a, hi), "one-end", "Хазайлт хоёр тийш гарна.", "The deviation goes in both directions.")],

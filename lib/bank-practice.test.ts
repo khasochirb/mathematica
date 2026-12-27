@@ -32,12 +32,12 @@ describe("practice is write-in", () => {
   });
 
   it("reworded problems read as tasks", () => {
-    const get = (slug: string, form: string, mn = false, i = 0) => {
+    const get = (slug: string, form: string, mn = false) => {
       const p = practiceTopic(topics.find((t) => t.slug === slug)!);
       const m = getBankMirrorMn(slug);
-      return (mn ? localizeTopic(p, practiceTopic(m)) : p).forms.find((f) => f.id === form)!.variants[i].statement;
+      return (mn ? localizeTopic(p, practiceTopic(m)) : p).forms.find((f) => f.id === form)!.variants.map((v) => v.statement);
     };
-    expect(get("integrated-3", "im3-point-on-circle")).toMatch(/^Find the terminal point of .+ on the unit circle\.$/);
-    expect(get("integrated-3", "im3-point-on-circle", true)).toMatch(/хүрэх цэгийг олоорой\.$/);
+    expect(get("8", "g8-find-error")).toContainEqual(expect.stringMatching(/^Open the brackets in .+ Do not solve\.$/));
+    expect(get("8", "g8-find-error", true)).toContainEqual(expect.stringMatching(/хаалтыг нээгээрэй\. .+ шаардлагагүй\.$/));
   });
 });

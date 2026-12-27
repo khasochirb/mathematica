@@ -30,7 +30,6 @@ const TEST_ONLY_FORMS = new Set([
   "im1-association-claim",
   "im1-outlier-effect",
   "im1-sys-inequality-point",
-  "im3-confidence-interpret",
 ]);
 
 /** Single problems inside otherwise fine types: the list is in the options. */
@@ -46,10 +45,6 @@ const TEST_ONLY_STATEMENT = [
 type Rule = [RegExp, string];
 
 const REWORD: Record<string, Rule[]> = {
-  "im3-point-on-circle": [
-    [/^The terminal point of (.+) on the unit circle is which of the following\?$/, "Find the terminal point of $1 on the unit circle."],
-    [/^(.+) хүрэх цэг аль нь вэ\?$/, "$1 хүрэх цэгийг олоорой."],
-  ],
   "g8-first-move": [
     [/^Which line opens the brackets of (.+) correctly\?$/, "Open the brackets in $1. Do not solve."],
     [/^(.+) тэгшитгэлийн хаалтыг зөв нээсэн мөр аль нь вэ\?$/, "$1 тэгшитгэлийн хаалтыг нээгээрэй. Тэгшитгэлийг бодох шаардлагагүй."],
