@@ -520,7 +520,7 @@ def _(L):
     full = [tuple(sorted((a, b, 180 - a - b))) for a, b in L]
     g = len(set(full))
     raw = len({tuple(sorted(p)) for p in L})
-    T = table(["Гурвалжин", *[f"${i}$" for i in range(1, 6)]], [["Хоёр өнцөг", *[f"${a}^\\circ,\\ {b}^\\circ$" for a, b in L]]])
+    T = table(["Гурвалжин", "Хоёр өнцөг"], [[f"${i}$", f"${a}^\\circ,\\ {b}^\\circ$"] for i, (a, b) in enumerate(L, 1)])
     show = lambda a: f"${a[0]}^\\circ,\\ {a[1]}^\\circ,\\ {a[2]}^\\circ$"
     grp = lambda a: ls([i for i, f in enumerate(full, 1) if f == a])
     uniq = list(dict.fromkeys(full))
