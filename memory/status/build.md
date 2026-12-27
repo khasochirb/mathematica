@@ -14,6 +14,12 @@ touching any of those; it is not summarised here.
 
 ---
 
+## 2026-12-27 22:11 UTC — mode: content
+**Did:** Integrated Math 3 problem bank rebuilt by kind: 8 units, 1,323 problems, Mongolian and English. This was the last course on the list. Every unit solved by a second checker (0 wrong keys; the trigonometry check was not fully blind, its checker had read the module first), then set a and most replaced kinds solved again, figures, PDFs, overflow and tests checked. With it: the answer checker reads f⁻¹ and g⁻¹ as functions, so g⁻¹(f⁻¹(x)) is no longer accepted for f⁻¹(g⁻¹(x)); the old im3 practice rules are gone.
+**Landed where:** merged to main and live, commit `e4f0249`, deployment `dpl_EATueaBdfkX6g4GPBWavTyEmAyfU` READY, on Khas's yes. Verified live: the trigonometry unit serves the new problems, no `check` data in the page, health flags unchanged (008 "unknown" as before), no runtime errors. No migration. Rollback target: `5cf46b6`.
+**Blocked on:** nothing
+**Others should know:** `npm run verify:mn-terms` still fails, on 18 older lesson files in `data/genmath/` («хэв маяг» for pattern, one «диаграм»); no bank file fails it.
+
 ## 2026-12-27 08:42 UTC — mode: content
 **Did:** Integrated Math 2 problem bank rebuilt by kind: 9 units, 1,482 problems, Mongolian and English. Every unit solved blind by a second checker (0 wrong keys), then set a and every replaced kind solved again, figures, PDFs, overflow and tests checked. Integrated Math 3 (8 units), the last course, started on the branch.
 **Landed where:** merged to main and live, commit `6f362e2`, deployment `dpl_3uhTKDiWZSJz9Fb91DS5xziAz6uL` READY, on Khas's yes. Verified live: the circles unit serves the new problems, no `check` data in the page, health flags unchanged (008 "unknown" as before), no runtime errors. No migration. Rollback target: `249e61a`.
