@@ -237,7 +237,7 @@ def _(m, b, N):
               f"The line rises ${m}$ for every unit to the right. The piece of each column above the line is a right triangle with legs $1$ and ${m}$ and area ${rat(Q(m,2))}$. ${N}$ equal triangles make ${N} \\cdot {rat(Q(m,2))} = {rat(ans)}$."),
              ("Нэг баганын шулуунаас дээш гарсан хэсэг ямар дүрс вэ? Дараагийнх нь үүнтэй тэнцүү юү?", "What shape is the part of one column above the line? Is the next one equal to it?"),
              [f"Eq(Sum({m}*i + {b}, (i, 1, {N})).doit() - Rational({m}*{N}**2, 2) - {b}*{N}, {rat(ans)})".replace(rat(ans), str(ans))],
-             fig=plane(x=(0, 6), y=(0, Y), **({"yStep": 2} if Y > 11 else {}), **bars(f, 0, 4, 4, (0, 6), (0, Y), at=1)))
+             fig=plane(data=True, xLabel="x", yLabel="y", x=(0, 6), y=(0, Y), **({"yStep": 2} if Y > 11 else {}), **bars(f, 0, 4, 4, (0, 6), (0, Y), at=1)))
 
 
 @B.kind("figure", 2, [(10, 0), (9, 1), (12, 0)])
