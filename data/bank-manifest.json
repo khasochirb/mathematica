@@ -3896,546 +3896,411 @@
     "blurb": "Unit-by-unit practice for Integrated Math 2 — rational exponents and quadratics through similarity, right-triangle trigonometry, circles and probability.",
     "courseLadder": true,
     "unitCount": 9,
-    "problemCount": 3696,
+    "problemCount": 1482,
     "forms": [
       {
-        "id": "im2-exponent-laws",
+        "id": "im2-rr-A",
         "unit": "rational-exponents-and-radicals",
         "level": 1
       },
       {
-        "id": "im2-vertex-read",
-        "unit": "quadratic-functions",
-        "level": 1
-      },
-      {
-        "id": "im2-complete-square-min",
-        "unit": "quadratic-functions",
-        "level": 2
-      },
-      {
-        "id": "im2-factored-roots",
-        "unit": "solving-quadratic-equations",
-        "level": 1
-      },
-      {
-        "id": "im2-discriminant",
-        "unit": "solving-quadratic-equations",
-        "level": 2
-      },
-      {
-        "id": "im2-quadratic-inequality",
-        "unit": "solving-quadratic-equations",
-        "level": 2
-      },
-      {
-        "id": "im2-tangency-parameter",
-        "unit": "solving-quadratic-equations",
-        "level": 3
-      },
-      {
-        "id": "im2-similar-triangles",
-        "unit": "similarity-and-dilations",
-        "level": 2
-      },
-      {
-        "id": "im2-right-triangle-side",
-        "unit": "right-triangle-trigonometry",
-        "level": 1
-      },
-      {
-        "id": "im2-special-triangles",
-        "unit": "right-triangle-trigonometry",
-        "level": 2
-      },
-      {
-        "id": "im2-sin-to-cos-tan",
-        "unit": "right-triangle-trigonometry",
-        "level": 2
-      },
-      {
-        "id": "im2-circle-basics",
-        "unit": "circles",
-        "level": 1
-      },
-      {
-        "id": "im2-sector-area",
-        "unit": "circles",
-        "level": 2
-      },
-      {
-        "id": "im2-simplify-radical",
+        "id": "im2-rr-B",
         "unit": "rational-exponents-and-radicals",
         "level": 1
       },
       {
-        "id": "im2-rational-exponent",
-        "unit": "rational-exponents-and-radicals",
-        "level": 1
-      },
-      {
-        "id": "im2-radical-arithmetic",
+        "id": "im2-rr-C",
         "unit": "rational-exponents-and-radicals",
         "level": 2
       },
       {
-        "id": "im2-radical-equation",
+        "id": "im2-rr-D",
         "unit": "rational-exponents-and-radicals",
         "level": 2
       },
       {
-        "id": "im2-rational-irrational",
+        "id": "im2-rr-E",
         "unit": "rational-exponents-and-radicals",
         "level": 2
       },
       {
-        "id": "im2-multiply-binomials",
-        "unit": "polynomials-and-factoring",
-        "level": 1
-      },
-      {
-        "id": "im2-gcf-factor",
-        "unit": "polynomials-and-factoring",
-        "level": 1
-      },
-      {
-        "id": "im2-factor-trinomial",
-        "unit": "polynomials-and-factoring",
-        "level": 2
-      },
-      {
-        "id": "im2-difference-squares",
-        "unit": "polynomials-and-factoring",
-        "level": 2
-      },
-      {
-        "id": "im2-perfect-square-trinomial",
-        "unit": "polynomials-and-factoring",
-        "level": 2
-      },
-      {
-        "id": "im2-polynomial-degree",
-        "unit": "polynomials-and-factoring",
-        "level": 1
-      },
-      {
-        "id": "im2-axis-vertex",
-        "unit": "quadratic-functions",
-        "level": 2
-      },
-      {
-        "id": "im2-which-form",
-        "unit": "quadratic-functions",
-        "level": 1
-      },
-      {
-        "id": "im2-vertex-by-completing",
-        "unit": "quadratic-functions",
-        "level": 2
-      },
-      {
-        "id": "im2-quadratic-from-roots",
-        "unit": "quadratic-functions",
-        "level": 2
-      },
-      {
-        "id": "im2-quadratic-formula",
-        "unit": "solving-quadratic-equations",
-        "level": 2
-      },
-      {
-        "id": "im2-complex-roots",
-        "unit": "solving-quadratic-equations",
-        "level": 3
-      },
-      {
-        "id": "im2-dilation",
-        "unit": "similarity-and-dilations",
-        "level": 1
-      },
-      {
-        "id": "im2-scale-factor",
-        "unit": "similarity-and-dilations",
-        "level": 2
-      },
-      {
-        "id": "im2-side-splitter",
-        "unit": "similarity-and-dilations",
-        "level": 2
-      },
-      {
-        "id": "im2-similar-perimeter",
-        "unit": "similarity-and-dilations",
-        "level": 1
-      },
-      {
-        "id": "im2-similar-side",
-        "unit": "similarity-and-dilations",
-        "level": 1
-      },
-      {
-        "id": "im2-pick-ratio",
-        "unit": "right-triangle-trigonometry",
-        "level": 1
-      },
-      {
-        "id": "im2-complementary",
-        "unit": "right-triangle-trigonometry",
-        "level": 2
-      },
-      {
-        "id": "im2-trig-ratio-value",
-        "unit": "right-triangle-trigonometry",
-        "level": 1
-      },
-      {
-        "id": "im2-inscribed-angle",
-        "unit": "circles",
-        "level": 1
-      },
-      {
-        "id": "im2-arc-length",
-        "unit": "circles",
-        "level": 2
-      },
-      {
-        "id": "im2-tangent-radius",
-        "unit": "circles",
-        "level": 2
-      },
-      {
-        "id": "im2-circle-equation",
-        "unit": "circles",
-        "level": 2
-      },
-      {
-        "id": "im2-basic-probability",
-        "unit": "probability",
-        "level": 1
-      },
-      {
-        "id": "im2-union-conditional",
-        "unit": "probability",
-        "level": 2
-      },
-      {
-        "id": "im2-sample-space",
-        "unit": "probability",
-        "level": 1
-      },
-      {
-        "id": "im2-multiplication-rule",
-        "unit": "probability",
-        "level": 2
-      },
-      {
-        "id": "im2-expected-value",
-        "unit": "probability",
-        "level": 2
-      },
-      {
-        "id": "im2-perm-vs-comb",
-        "unit": "probability",
-        "level": 2
-      },
-      {
-        "id": "im2-negative-exponent",
-        "unit": "rational-exponents-and-radicals",
-        "level": 1
-      },
-      {
-        "id": "im2-radical-to-exponent",
+        "id": "im2-rr-F",
         "unit": "rational-exponents-and-radicals",
         "level": 2
       },
       {
-        "id": "im2-rationalise",
-        "unit": "rational-exponents-and-radicals",
-        "level": 2
-      },
-      {
-        "id": "im2-power-of-power",
+        "id": "im2-rr-G",
         "unit": "rational-exponents-and-radicals",
         "level": 3
       },
       {
-        "id": "im2-extraneous-root",
+        "id": "im2-rr-H",
         "unit": "rational-exponents-and-radicals",
         "level": 3
       },
       {
-        "id": "im2-irrational-combination",
+        "id": "im2-rr-Challenge",
         "unit": "rational-exponents-and-radicals",
         "level": 3
       },
       {
-        "id": "im2-add-polynomials",
-        "unit": "polynomials-and-factoring",
-        "level": 1
-      },
-      {
-        "id": "im2-factor-grouping",
-        "unit": "polynomials-and-factoring",
-        "level": 2
-      },
-      {
-        "id": "im2-factor-a-not-one",
-        "unit": "polynomials-and-factoring",
-        "level": 2
-      },
-      {
-        "id": "im2-factor-completely",
-        "unit": "polynomials-and-factoring",
-        "level": 3
-      },
-      {
-        "id": "im2-polynomial-identity",
-        "unit": "polynomials-and-factoring",
-        "level": 3
-      },
-      {
-        "id": "im2-polynomial-closure",
-        "unit": "polynomials-and-factoring",
-        "level": 3
-      },
-      {
-        "id": "im2-quad-y-intercept",
+        "id": "im2-qf-A",
         "unit": "quadratic-functions",
         "level": 1
       },
       {
-        "id": "im2-parabola-direction",
+        "id": "im2-qf-B",
         "unit": "quadratic-functions",
         "level": 1
       },
       {
-        "id": "im2-transform-parabola",
+        "id": "im2-qf-C",
+        "unit": "quadratic-functions",
+        "level": 1
+      },
+      {
+        "id": "im2-qf-D",
         "unit": "quadratic-functions",
         "level": 2
       },
       {
-        "id": "im2-max-height",
+        "id": "im2-qf-E",
+        "unit": "quadratic-functions",
+        "level": 2
+      },
+      {
+        "id": "im2-qf-F",
+        "unit": "quadratic-functions",
+        "level": 2
+      },
+      {
+        "id": "im2-qf-G",
         "unit": "quadratic-functions",
         "level": 3
       },
       {
-        "id": "im2-average-rate",
+        "id": "im2-qf-H",
         "unit": "quadratic-functions",
         "level": 3
       },
       {
-        "id": "im2-compare-growth",
+        "id": "im2-qf-Challenge",
         "unit": "quadratic-functions",
         "level": 3
       },
       {
-        "id": "im2-square-root-method",
+        "id": "im2-sq-A",
         "unit": "solving-quadratic-equations",
         "level": 1
       },
       {
-        "id": "im2-zero-product",
+        "id": "im2-sq-B",
         "unit": "solving-quadratic-equations",
         "level": 1
       },
       {
-        "id": "im2-factor-solve",
-        "unit": "solving-quadratic-equations",
-        "level": 1
-      },
-      {
-        "id": "im2-complete-square-solve",
+        "id": "im2-sq-C",
         "unit": "solving-quadratic-equations",
         "level": 2
       },
       {
-        "id": "im2-linear-quadratic",
+        "id": "im2-sq-D",
         "unit": "solving-quadratic-equations",
         "level": 2
       },
       {
-        "id": "im2-quadratic-word",
+        "id": "im2-sq-E",
+        "unit": "solving-quadratic-equations",
+        "level": 2
+      },
+      {
+        "id": "im2-sq-F",
+        "unit": "solving-quadratic-equations",
+        "level": 2
+      },
+      {
+        "id": "im2-sq-G",
         "unit": "solving-quadratic-equations",
         "level": 3
       },
       {
-        "id": "im2-scale-from-sides",
+        "id": "im2-sq-H",
+        "unit": "solving-quadratic-equations",
+        "level": 3
+      },
+      {
+        "id": "im2-sq-Challenge",
+        "unit": "solving-quadratic-equations",
+        "level": 3
+      },
+      {
+        "id": "im2-sd-A",
         "unit": "similarity-and-dilations",
         "level": 1
       },
       {
-        "id": "im2-similar-area-ratio",
+        "id": "im2-sd-B",
+        "unit": "similarity-and-dilations",
+        "level": 1
+      },
+      {
+        "id": "im2-sd-C",
+        "unit": "similarity-and-dilations",
+        "level": 1
+      },
+      {
+        "id": "im2-sd-D",
         "unit": "similarity-and-dilations",
         "level": 2
       },
       {
-        "id": "im2-aa-criterion",
+        "id": "im2-sd-E",
         "unit": "similarity-and-dilations",
         "level": 2
       },
       {
-        "id": "im2-indirect-measurement",
+        "id": "im2-sd-F",
+        "unit": "similarity-and-dilations",
+        "level": 2
+      },
+      {
+        "id": "im2-sd-G",
+        "unit": "similarity-and-dilations",
+        "level": 2
+      },
+      {
+        "id": "im2-sd-H",
         "unit": "similarity-and-dilations",
         "level": 3
       },
       {
-        "id": "im2-dilation-composition",
+        "id": "im2-sd-Challenge",
         "unit": "similarity-and-dilations",
         "level": 3
       },
       {
-        "id": "im2-similar-volume",
-        "unit": "similarity-and-dilations",
-        "level": 3
-      },
-      {
-        "id": "im2-find-angle-inverse",
+        "id": "im2-rt-A",
         "unit": "right-triangle-trigonometry",
         "level": 1
       },
       {
-        "id": "im2-missing-leg",
+        "id": "im2-rt-B",
+        "unit": "right-triangle-trigonometry",
+        "level": 1
+      },
+      {
+        "id": "im2-rt-C",
         "unit": "right-triangle-trigonometry",
         "level": 2
       },
       {
-        "id": "im2-exact-angle-side",
+        "id": "im2-rt-D",
         "unit": "right-triangle-trigonometry",
         "level": 2
       },
       {
-        "id": "im2-angle-elevation",
+        "id": "im2-rt-E",
         "unit": "right-triangle-trigonometry",
         "level": 2
       },
       {
-        "id": "im2-trig-from-one",
+        "id": "im2-rt-F",
+        "unit": "right-triangle-trigonometry",
+        "level": 2
+      },
+      {
+        "id": "im2-rt-G",
         "unit": "right-triangle-trigonometry",
         "level": 3
       },
       {
-        "id": "im2-two-step-trig",
+        "id": "im2-rt-H",
         "unit": "right-triangle-trigonometry",
         "level": 3
       },
       {
-        "id": "im2-radius-diameter",
+        "id": "im2-rt-Challenge",
+        "unit": "right-triangle-trigonometry",
+        "level": 3
+      },
+      {
+        "id": "im2-ci-A",
         "unit": "circles",
         "level": 1
       },
       {
-        "id": "im2-arc-central",
-        "unit": "circles",
-        "level": 1
-      },
-      {
-        "id": "im2-cyclic-quad",
+        "id": "im2-ci-B",
         "unit": "circles",
         "level": 2
       },
       {
-        "id": "im2-circle-complete-square",
+        "id": "im2-ci-C",
+        "unit": "circles",
+        "level": 2
+      },
+      {
+        "id": "im2-ci-D",
+        "unit": "circles",
+        "level": 2
+      },
+      {
+        "id": "im2-ci-E",
         "unit": "circles",
         "level": 3
       },
       {
-        "id": "im2-two-chords",
+        "id": "im2-ci-F",
+        "unit": "circles",
+        "level": 2
+      },
+      {
+        "id": "im2-ci-G",
+        "unit": "circles",
+        "level": 2
+      },
+      {
+        "id": "im2-ci-H",
         "unit": "circles",
         "level": 3
       },
       {
-        "id": "im2-sector-backwards",
+        "id": "im2-ci-Challenge",
         "unit": "circles",
         "level": 3
       },
       {
-        "id": "im2-prism-volume",
-        "unit": "geometric-measurement-and-modelling",
+        "id": "im2-pf-A",
+        "unit": "polynomials-and-factoring",
         "level": 1
       },
       {
-        "id": "im2-cylinder-volume",
-        "unit": "geometric-measurement-and-modelling",
+        "id": "im2-pf-B",
+        "unit": "polynomials-and-factoring",
         "level": 1
       },
       {
-        "id": "im2-cone-volume",
-        "unit": "geometric-measurement-and-modelling",
+        "id": "im2-pf-C",
+        "unit": "polynomials-and-factoring",
+        "level": 2
+      },
+      {
+        "id": "im2-pf-D",
+        "unit": "polynomials-and-factoring",
         "level": 1
       },
       {
-        "id": "im2-sphere-volume",
-        "unit": "geometric-measurement-and-modelling",
-        "level": 1
-      },
-      {
-        "id": "im2-solve-height",
-        "unit": "geometric-measurement-and-modelling",
+        "id": "im2-pf-E",
+        "unit": "polynomials-and-factoring",
         "level": 2
       },
       {
-        "id": "im2-solve-radius",
-        "unit": "geometric-measurement-and-modelling",
+        "id": "im2-pf-F",
+        "unit": "polynomials-and-factoring",
         "level": 2
       },
       {
-        "id": "im2-surface-area-cylinder",
-        "unit": "geometric-measurement-and-modelling",
+        "id": "im2-pf-G",
+        "unit": "polynomials-and-factoring",
         "level": 2
       },
       {
-        "id": "im2-capacity-units",
-        "unit": "geometric-measurement-and-modelling",
-        "level": 2
-      },
-      {
-        "id": "im2-cross-section",
-        "unit": "geometric-measurement-and-modelling",
-        "level": 2
-      },
-      {
-        "id": "im2-composite-solid",
-        "unit": "geometric-measurement-and-modelling",
+        "id": "im2-pf-H",
+        "unit": "polynomials-and-factoring",
         "level": 3
       },
       {
-        "id": "im2-density",
-        "unit": "geometric-measurement-and-modelling",
+        "id": "im2-pf-Challenge",
+        "unit": "polynomials-and-factoring",
         "level": 3
       },
       {
-        "id": "im2-scaling-design",
-        "unit": "geometric-measurement-and-modelling",
-        "level": 3
-      },
-      {
-        "id": "im2-prob-or-disjoint",
+        "id": "im2-pr-A",
         "unit": "probability",
         "level": 1
       },
       {
-        "id": "im2-two-way-read",
+        "id": "im2-pr-B",
         "unit": "probability",
         "level": 1
       },
       {
-        "id": "im2-independence-test",
+        "id": "im2-pr-C",
         "unit": "probability",
         "level": 2
       },
       {
-        "id": "im2-at-least-one",
+        "id": "im2-pr-D",
         "unit": "probability",
-        "level": 3
+        "level": 2
       },
       {
-        "id": "im2-conditional-reverse",
+        "id": "im2-pr-E",
+        "unit": "probability",
+        "level": 2
+      },
+      {
+        "id": "im2-pr-F",
+        "unit": "probability",
+        "level": 2
+      },
+      {
+        "id": "im2-pr-G",
         "unit": "probability",
         "level": 3
       },
       {
-        "id": "im2-tree-two-stage",
+        "id": "im2-pr-H",
         "unit": "probability",
+        "level": 3
+      },
+      {
+        "id": "im2-pr-Challenge",
+        "unit": "probability",
+        "level": 3
+      },
+      {
+        "id": "im2-gm-A",
+        "unit": "geometric-measurement-and-modelling",
+        "level": 1
+      },
+      {
+        "id": "im2-gm-B",
+        "unit": "geometric-measurement-and-modelling",
+        "level": 2
+      },
+      {
+        "id": "im2-gm-C",
+        "unit": "geometric-measurement-and-modelling",
+        "level": 2
+      },
+      {
+        "id": "im2-gm-D",
+        "unit": "geometric-measurement-and-modelling",
+        "level": 2
+      },
+      {
+        "id": "im2-gm-E",
+        "unit": "geometric-measurement-and-modelling",
+        "level": 2
+      },
+      {
+        "id": "im2-gm-F",
+        "unit": "geometric-measurement-and-modelling",
+        "level": 2
+      },
+      {
+        "id": "im2-gm-G",
+        "unit": "geometric-measurement-and-modelling",
+        "level": 2
+      },
+      {
+        "id": "im2-gm-H",
+        "unit": "geometric-measurement-and-modelling",
+        "level": 3
+      },
+      {
+        "id": "im2-gm-Challenge",
+        "unit": "geometric-measurement-and-modelling",
         "level": 3
       }
     ]

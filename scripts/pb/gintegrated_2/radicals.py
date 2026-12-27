@@ -677,7 +677,7 @@ def _(a, b):
     hi = {8: 9, 12: 14, 20: 21}[b]
     top = {8: 4, 12: 4, 20: 5}[b]
     fig = plane(x=(0, hi), y=(0, top), paths=curve(lambda t: math.sqrt(t), (0, hi), (0, top), 200), points=[(a, math.sqrt(a), "A"), (b, math.sqrt(b), "B")], xStep=1, yStep=1)
-    fig["plane"]["paths"].append([(a, math.sqrt(a)), (b, math.sqrt(b))])
+    fig["plane"]["paths"].append([[a, math.sqrt(a)], [b, math.sqrt(b)]])
     fig["plane"]["blue"] = [len(fig["plane"]["paths"]) - 1]
     return P("Зурагт $y = \\sqrt{x}$ функцийн график ба түүн дээрх $A$, $B$ цэгийг үзүүлэв. Хоёр цэгийн $x$ координат бүхэл тоо. $AB$ шулууны налалтыг хуваарьт язгуургүй, хураасан бутархайгаар бичээрэй.",
              "The figure shows the graph of $y = \\sqrt{x}$ and the points $A$ and $B$ on it. The $x$-coordinates of both points are whole numbers. Write the slope of the line $AB$ as a reduced fraction with no root in the denominator.",

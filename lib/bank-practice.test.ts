@@ -39,6 +39,5 @@ describe("practice is write-in", () => {
     };
     expect(get("integrated-3", "im3-point-on-circle")).toMatch(/^Find the terminal point of .+ on the unit circle\.$/);
     expect(get("integrated-3", "im3-point-on-circle", true)).toMatch(/хүрэх цэгийг олоорой\.$/);
-    expect(get("integrated-2", "im2-polynomial-identity", true, 18)).toMatch(/үржигдэхүүн болгон задлаарай\.$/);
   });
 });

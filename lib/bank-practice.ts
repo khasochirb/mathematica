@@ -30,7 +30,6 @@ const TEST_ONLY_FORMS = new Set([
   "im1-association-claim",
   "im1-outlier-effect",
   "im1-sys-inequality-point",
-  "im2-irrational-combination",
   "im3-confidence-interpret",
 ]);
 
@@ -50,10 +49,6 @@ const REWORD: Record<string, Rule[]> = {
   "im3-point-on-circle": [
     [/^The terminal point of (.+) on the unit circle is which of the following\?$/, "Find the terminal point of $1 on the unit circle."],
     [/^(.+) хүрэх цэг аль нь вэ\?$/, "$1 хүрэх цэгийг олоорой."],
-  ],
-  "im2-polynomial-identity": [
-    [/^Which expression is equivalent to (.+)\?$/, "Factor $1."],
-    [/^Аль илэрхийлэл (.+) илэрхийлэлтэй тэнцүү вэ\?$/, "$1 илэрхийллийг үржигдэхүүн болгон задлаарай."],
   ],
   "g8-first-move": [
     [/^Which line opens the brackets of (.+) correctly\?$/, "Open the brackets in $1. Do not solve."],
