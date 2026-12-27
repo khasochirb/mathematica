@@ -14,6 +14,12 @@ touching any of those; it is not summarised here.
 
 ---
 
+## 2026-12-27 08:42 UTC — mode: content
+**Did:** Integrated Math 2 problem bank rebuilt by kind: 9 units, 1,482 problems, Mongolian and English. Every unit solved blind by a second checker (0 wrong keys), then set a and every replaced kind solved again, figures, PDFs, overflow and tests checked. Integrated Math 3 (8 units), the last course, started on the branch.
+**Landed where:** merged to main and live, commit `6f362e2`, deployment `dpl_3uhTKDiWZSJz9Fb91DS5xziAz6uL` READY, on Khas's yes. Verified live: the circles unit serves the new problems, no `check` data in the page, health flags unchanged (008 "unknown" as before), no runtime errors. No migration. Rollback target: `249e61a`.
+**Blocked on:** nothing
+**Others should know:** Integrated Math 3 must not be deployed without Khas's word. A few older lessons still say «хэв маяг» where the banks say «зүй тогтол».
+
 ## 2026-12-27 02:31 UTC — mode: content
 **Did:** Integrated Math 1 problem bank rebuilt by kind: 9 units, 1,464 problems, Mongolian and English. Every unit solved blind by a second checker (0 wrong keys), then set a and every replaced kind solved again, figures, PDFs, overflow and tests checked. With it: the slope is k in the Mongolian of 254 older problems (nine courses), "trapezoid" in the English of seven older banks (IB keeps "trapezium"), and the answer checker reads lone ≤/≥ and one-line fractions. Integrated Math 2 (9 units) started on the branch.
 **Landed where:** merged to main and live, commit `119d422`, deployment `dpl_9ucWYrpdnW7513krwED1RJpjLA1W` READY, on Khas's yes. Verified live: the data unit serves the new problems, no `check` data in the page, health flags unchanged (008 "unknown" as before), no runtime errors. No migration. Rollback target: `6200760`.
