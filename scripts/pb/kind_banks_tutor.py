@@ -43,6 +43,7 @@ MODULES = {
     "vectors-matrices": ["coordinates", "arithmetic", "dot", "space", "matrices", "inverses", "transforms", "three"],
     "integrated-1": ["quantities", "equations", "functions", "linear_functions", "systems", "exponential", "transformations", "coordinate", "data"],
     "integrated-2": ["radicals", "polynomials", "quadratics", "solving", "similarity", "trigonometry", "circles", "solids", "probability"],
+    "integrated-3": ["polynomials", "rational", "logarithms", "trigonometry", "families", "sequences", "inference", "modelling"],
 }
 
 if __name__ == "__main__":
