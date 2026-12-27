@@ -42,6 +42,7 @@ MODULES = {
     "calculus": ["limits", "derivative", "techniques", "derivative_uses", "integrals", "integral_uses"],
     "vectors-matrices": ["coordinates", "arithmetic", "dot", "space", "matrices", "inverses", "transforms", "three"],
     "integrated-1": ["quantities", "equations", "functions", "linear_functions", "systems", "exponential", "transformations", "coordinate", "data"],
+    "integrated-2": ["radicals", "polynomials", "quadratics", "solving", "similarity", "trigonometry", "circles", "solids", "probability"],
 }
 
 if __name__ == "__main__":
