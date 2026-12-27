@@ -223,6 +223,10 @@ describe("an unnamed function is not a number", () => {
   });
   it("still takes the right one however it is typed", () => {
     expect(k("f(-x)", "$g(x) = f(-x)$")).toBe("correct");
+    // The order of two inverse functions counts, and a number does not slip out of the bracket.
+    expect(k("g^-1(f^-1(x))", "$f^{-1}(g^{-1}(x))$")).toBe("incorrect");
+    expect(k("f^-1(g^-1(x))", "$f^{-1}(g^{-1}(x))$")).toBe("correct");
+    expect(k("1/5 f^-1(x)", "$f^{-1}(\\frac{x}{5})$")).toBe("incorrect");
     expect(k("-3 + 2f(x-2)", "$g(x) = 2f(x - 2) - 3$")).toBe("correct");
     expect(k("f(g(x))", "$f(g(x))$")).toBe("correct");
     expect(k("x(x+1)", "$x(x + 1)$")).toBe("correct");

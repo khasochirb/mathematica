@@ -252,6 +252,12 @@ function parseExpr(src: string): Node | null {
       return { t: "pow", a: { t: "var", v: "e" }, b: { t: "mul", a: [{ t: "var", v: "i" }, a] } };
     }
     // f(-x) is the function f at -x, not f times -x: it is not -f(x).
+    // f^(-1)(x) is the inverse function, not x over f, so its order in a composition counts.
+    const back = /^([fg])\s*\^\s*(?:-\s*1|\(\s*-\s*1\s*\))\s*(?=\()/.exec(s.slice(i));
+    if (back) {
+      i += back[0].length;
+      return { t: "fn", f: `${back[1]}inv`, a: atom() };
+    }
     if (/^[fg]\(/.test(s.slice(i))) {
       const f = s[i++];
       return { t: "fn", f, a: atom() };
@@ -290,6 +296,8 @@ function parseExpr(src: string): Node | null {
 const UNKNOWN_FN: Record<string, (x: number) => number> = {
   f: (x) => Math.sin(1.3 * x + 0.7) + 0.31 * x * x + 0.9 * x + 2.17,
   g: (x) => Math.cos(0.8 * x + 0.4) + 0.23 * x * x - 1.1 * x + 3.41,
+  finv: (x) => Math.sin(0.9 * x + 1.1) + 0.17 * x * x + 1.3 * x + 1.63,
+  ginv: (x) => Math.cos(1.1 * x + 0.2) + 0.29 * x * x - 0.7 * x + 2.87,
 };
 
 function varsOf(n: Node, out = new Set<string>()): Set<string> {
@@ -298,7 +306,7 @@ function varsOf(n: Node, out = new Set<string>()): Set<string> {
   else if (n.t === "pow") { varsOf(n.a, out); varsOf(n.b, out); }
   else if (n.t === "root") { varsOf(n.n, out); varsOf(n.a, out); }
   else if (n.t !== "num") {
-    if (n.t === "fn" && UNKNOWN_FN[n.f]) out.add(n.f);
+    if (n.t === "fn" && UNKNOWN_FN[n.f]) out.add(n.f[0]);
     varsOf(n.a as Node, out);
   }
   return out;
