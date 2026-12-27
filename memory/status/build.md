@@ -14,6 +14,12 @@ touching any of those; it is not summarised here.
 
 ---
 
+## 2026-12-27 02:31 UTC — mode: content
+**Did:** Integrated Math 1 problem bank rebuilt by kind: 9 units, 1,464 problems, Mongolian and English. Every unit solved blind by a second checker (0 wrong keys), then set a and every replaced kind solved again, figures, PDFs, overflow and tests checked. With it: the slope is k in the Mongolian of 254 older problems (nine courses), "trapezoid" in the English of seven older banks (IB keeps "trapezium"), and the answer checker reads lone ≤/≥ and one-line fractions. Integrated Math 2 (9 units) started on the branch.
+**Landed where:** merged to main and live, commit `119d422`, deployment `dpl_9ucWYrpdnW7513krwED1RJpjLA1W` READY, on Khas's yes. Verified live: the data unit serves the new problems, no `check` data in the page, health flags unchanged (008 "unknown" as before), no runtime errors. No migration. Rollback target: `6200760`.
+**Blocked on:** nothing
+**Others should know:** Mongolian variants with slope k carry `"slopeK": true`; the gate in `scripts/i18n/mn_bank.py` uses it. Integrated Math 2 must not be deployed without Khas's word.
+
 ## 2026-12-26 13:50 UTC — mode: content
 **Did:** Vectors and Matrices problem bank rebuilt by kind: 8 units, 1,317 problems, Mongolian and English. Every unit solved blind by a second checker (0 answer mismatches), then a third re-solved, figures, PDFs, overflow and tests checked. With it: matrix answers typed into a grid of boxes, a named vector has a direction (CB is not BC), a unit may touch its number («2кг»), and the orange lines of figures print orange instead of brown in every course's PDFs. Integrated Math 1 (9 units) started on the branch.
 **Landed where:** merged to main and live, commit `5c93160`, deployment `dpl_491fUaTvS3HN43cJJw1zEobM3xGe` READY, on Khas's yes. Verified live: course page shows 1,317, the matrices unit serves the new problems, no `check` data in the page, health flags unchanged (008 "unknown" as before), no runtime errors. No migration. Rollback target: `3b3d430`.
