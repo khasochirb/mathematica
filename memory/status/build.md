@@ -14,6 +14,12 @@ touching any of those; it is not summarised here.
 
 ---
 
+## 2026-12-28 00:30 UTC — mode: content
+**Did:** 22 older Mongolian lessons corrected through their tables in `i18n/mn-tables/`: «хэв маяг» for pattern is «зүй тогтол» in every form, a driving or running style is «арга барил», one «диаграм» is «диаграмм». No maths changed. `verify:mn-terms` is clean for the first time; it now fails on any ending or capitals of the old word, and on a held-back file.
+**Landed where:** merged to main and live, commit `e031cf0`, deployment `dpl_FAQjhHT3BEn2cSziCtxxC79G1ma5` READY, on Khas's yes. Verified live: the Grade 8 lesson script serves «зүй тогтол» and no «хэв маяг», health flags unchanged (008 "unknown" as before), no runtime errors. No migration. Rollback target: `4b6986b`.
+**Blocked on:** nothing
+**Others should know:** lesson pages load their Mongolian from a script file, so a fetched lesson page only shows English; check the chunk instead.
+
 ## 2026-12-27 22:11 UTC — mode: content
 **Did:** Integrated Math 3 problem bank rebuilt by kind: 8 units, 1,323 problems, Mongolian and English. This was the last course on the list. Every unit solved by a second checker (0 wrong keys; the trigonometry check was not fully blind, its checker had read the module first), then set a and most replaced kinds solved again, figures, PDFs, overflow and tests checked. With it: the answer checker reads f⁻¹ and g⁻¹ as functions, so g⁻¹(f⁻¹(x)) is no longer accepted for f⁻¹(g⁻¹(x)); the old im3 practice rules are gone.
 **Landed where:** merged to main and live, commit `e4f0249`, deployment `dpl_EATueaBdfkX6g4GPBWavTyEmAyfU` READY, on Khas's yes. Verified live: the trigonometry unit serves the new problems, no `check` data in the page, health flags unchanged (008 "unknown" as before), no runtime errors. No migration. Rollback target: `5cf46b6`.
