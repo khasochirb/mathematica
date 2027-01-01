@@ -79,7 +79,7 @@ export default function PolygonAngles({ config }: { config: PolygonAnglesConfig 
       <div className="mt-2 rounded-xl p-3 text-center text-[15px]" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg-1)" }}>
         {mode === "interior" ? (
           <>
-            <div className="serif tabular">
+            <div className="title tabular">
               ({n} − 2) × 180° = <b style={{ color }}>{interiorSum}°</b>
             </div>
             <div className="mt-1 text-[12px]" style={{ color: "var(--fg-2)" }}>
@@ -92,7 +92,7 @@ export default function PolygonAngles({ config }: { config: PolygonAnglesConfig 
           </>
         ) : (
           <>
-            <div className="serif tabular">
+            <div className="title tabular">
               {n} × {eachExterior}° = <b style={{ color: GEO_BLUE }}>360°</b>
             </div>
             <div className="mt-1 text-[12px]" style={{ color: "var(--fg-2)" }}>
@@ -106,7 +106,7 @@ export default function PolygonAngles({ config }: { config: PolygonAnglesConfig 
       <div className="mt-4 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <button type="button" onClick={() => setN((v) => Math.max(minSides, v - 1))} disabled={n <= minSides} aria-label={chrome("Fewer sides", lang)} className="gm-press grid h-9 w-9 place-items-center rounded-full disabled:opacity-35" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg)" }}><Minus className="h-4 w-4" /></button>
-          <div className="serif tabular text-center" style={{ minWidth: 64, fontSize: 15, color: "var(--fg)" }}>{mn ? `${n} тал` : <>{n} sides</>}</div>
+          <div className="title tabular text-center" style={{ minWidth: 64, fontSize: 15, color: "var(--fg)" }}>{mn ? `${n} тал` : <>{n} sides</>}</div>
           <button type="button" onClick={() => setN((v) => Math.min(maxSides, v + 1))} disabled={n >= maxSides} aria-label={chrome("More sides", lang)} className="gm-press grid h-9 w-9 place-items-center rounded-full disabled:opacity-35" style={{ background: "var(--accent)", border: "1px solid var(--accent)", color: "var(--accent-ink, #fff)" }}><Plus className="h-4 w-4" /></button>
         </div>
         <div className="flex rounded-full p-0.5" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>

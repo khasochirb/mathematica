@@ -79,7 +79,7 @@ export default function CircleUnroll({ config }: { config: CircleUnrollConfig })
 
       {/* live counter */}
       <div className="mt-2 rounded-xl p-3 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
-        <div className="serif tabular text-[16px]" style={{ color: "var(--fg)" }}>
+        <div className="title tabular text-[16px]" style={{ color: "var(--fg)" }}>
           {mn ? "дэлгэсэн урт: " : "unrolled so far: "}<b style={{ color }}>{piSoFar.toFixed(2)} × d</b>
         </div>
         <div className="mt-1 text-[12px]" style={{ color: "var(--fg-2)" }}>

@@ -79,7 +79,7 @@ export default function PatternGrow({ config }: { config: PatternGrowConfig }) {
             <tr>
               <th className="px-2.5 py-1 text-[11px] uppercase tracking-wide" style={{ color: "var(--fg-3)", borderBottom: "1px solid var(--line)" }}>{mn ? "шат" : "stage"}</th>
               {Array.from({ length: n }).map((_, i) => (
-                <th key={i} className="serif tabular px-2.5 py-1 text-[13px]" style={{ color: "var(--fg-2)", borderBottom: "1px solid var(--line)" }}>{i + 1}</th>
+                <th key={i} className="title tabular px-2.5 py-1 text-[13px]" style={{ color: "var(--fg-2)", borderBottom: "1px solid var(--line)" }}>{i + 1}</th>
               ))}
             </tr>
           </thead>
@@ -87,7 +87,7 @@ export default function PatternGrow({ config }: { config: PatternGrowConfig }) {
             <tr>
               <td className="px-2.5 py-1 text-[11px] uppercase tracking-wide" style={{ color: "var(--fg-3)" }}>{pattern === "odds" ? (mn ? "шинэ цэг" : "new dots") : mn ? "цэг" : "dots"}</td>
               {Array.from({ length: n }).map((_, i) => (
-                <td key={i} className="serif tabular px-2.5 py-1 text-[14px]" style={{ color: i + 1 === n ? "var(--accent)" : "var(--fg)" }}>
+                <td key={i} className="title tabular px-2.5 py-1 text-[14px]" style={{ color: i + 1 === n ? "var(--accent)" : "var(--fg)" }}>
                   {pattern === "odds" ? 2 * (i + 1) - 1 : Math.pow(2, i)}
                 </td>
               ))}
@@ -96,7 +96,7 @@ export default function PatternGrow({ config }: { config: PatternGrowConfig }) {
               <tr>
                 <td className="px-2.5 py-1 text-[11px] uppercase tracking-wide" style={{ color: "var(--fg-3)" }}>{mn ? "нийт" : "total"}</td>
                 {Array.from({ length: n }).map((_, i) => (
-                  <td key={i} className="serif tabular px-2.5 py-1 text-[14px]" style={{ color: i + 1 === n ? "var(--accent)" : "var(--fg)" }}>
+                  <td key={i} className="title tabular px-2.5 py-1 text-[14px]" style={{ color: i + 1 === n ? "var(--accent)" : "var(--fg)" }}>
                     {(i + 1) * (i + 1)}
                   </td>
                 ))}
@@ -110,22 +110,22 @@ export default function PatternGrow({ config }: { config: PatternGrowConfig }) {
         {mn ? (
           pattern === "odds" ? (
             <>
-              Шат {n}: <b className="serif tabular" style={{ color: "var(--accent)" }}>{added}</b> цэг нэмэгдэв → нийт{" "}
-              <b className="serif tabular" style={{ color: "var(--accent)" }}>{total} = {n}²</b>
+              Шат {n}: <b className="title tabular" style={{ color: "var(--accent)" }}>{added}</b> цэг нэмэгдэв → нийт{" "}
+              <b className="title tabular" style={{ color: "var(--accent)" }}>{total} = {n}²</b>
             </>
           ) : (
             <>
-              Шат {n}: <b className="serif tabular" style={{ color: "var(--accent)" }}>{added}</b> цэг — өмнөх шатныхаас хоёр дахин их
+              Шат {n}: <b className="title tabular" style={{ color: "var(--accent)" }}>{added}</b> цэг — өмнөх шатныхаас хоёр дахин их
             </>
           )
         ) : pattern === "odds" ? (
           <>
-            Stage {n}: added <b className="serif tabular" style={{ color: "var(--accent)" }}>{added}</b> dots → total{" "}
-            <b className="serif tabular" style={{ color: "var(--accent)" }}>{total} = {n}²</b>
+            Stage {n}: added <b className="title tabular" style={{ color: "var(--accent)" }}>{added}</b> dots → total{" "}
+            <b className="title tabular" style={{ color: "var(--accent)" }}>{total} = {n}²</b>
           </>
         ) : (
           <>
-            Stage {n}: <b className="serif tabular" style={{ color: "var(--accent)" }}>{added}</b> dots — double the stage before
+            Stage {n}: <b className="title tabular" style={{ color: "var(--accent)" }}>{added}</b> dots — double the stage before
           </>
         )}
         {done && (

@@ -18,8 +18,8 @@ export default function GenMathTopicPage() {
     return (
       <div className="min-h-screen pt-20 flex items-center justify-center" style={{ background: "var(--bg)" }}>
         <div className="text-center">
-          <p className="serif" style={{ fontWeight: 400, fontSize: 22, color: "var(--fg)" }}>
-            Topic <em className="serif-italic" style={{ color: "var(--accent)" }}>not found</em>.
+          <p className="title" style={{ fontSize: 19, color: "var(--fg)" }}>
+            Topic <em className="title-em" style={{ color: "var(--accent)" }}>not found</em>.
           </p>
           <Link href="/math/2" className="btn btn-line mt-5 inline-flex items-center gap-1.5">
             <ArrowLeft className="h-3.5 w-3.5" /> Back to Grade 2
@@ -46,10 +46,9 @@ export default function GenMathTopicPage() {
 
         {/* Topic heading */}
         <h1
-          className="serif"
+          className="title"
           style={{
-            fontWeight: 400,
-            fontSize: "clamp(32px, 5vw, 56px)",
+            fontSize: "clamp(27px, 4.2vw, 44px)",
             letterSpacing: "-0.04em",
             lineHeight: 1,
             color: "var(--fg)",
@@ -80,14 +79,14 @@ export default function GenMathTopicPage() {
                 }}
               >
                 <span
-                  className="mono text-[11px] flex-shrink-0 tabular"
-                  style={{ color: "var(--fg-3)", letterSpacing: "0.04em", minWidth: 24 }}
+                  className="meta text-[12px] flex-shrink-0 tabular"
+                  style={{ color: "var(--fg-3)", minWidth: 24 }}
                 >
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span
-                  className="serif flex-1"
-                  style={{ fontWeight: 400, fontSize: 17, letterSpacing: "-0.01em", color: "var(--fg)" }}
+                  className="title flex-1"
+                  style={{ fontSize: 16.5, letterSpacing: "-0.01em", color: "var(--fg)" }}
                 >
                   {lesson.title}
                 </span>

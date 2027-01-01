@@ -123,7 +123,7 @@ export default function NormalCurve({ config }: { config: NormalCurveConfig }) {
       <div className="mt-2 rounded-xl p-3 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
         {mode === "empirical" ? (
           band > 0 ? (
-            <div className="serif tabular text-[15px]" style={{ color: "var(--fg)" }}>
+            <div className="title tabular text-[15px]" style={{ color: "var(--fg)" }}>
               {mn ? (
                 <>
                   дунджаас {band}σ дотор ({fmt(mu - band * sigma)} – {fmt(mu + band * sigma)}): бүх утгын ойролцоогоор{" "}
@@ -142,7 +142,7 @@ export default function NormalCurve({ config }: { config: NormalCurveConfig }) {
             </div>
           )
         ) : (
-          <div className="serif tabular text-[15px]" style={{ color: "var(--fg)" }}>
+          <div className="title tabular text-[15px]" style={{ color: "var(--fg)" }}>
             z = ({fmt(x)} − {fmt(mu)}) / {fmt(sigma)} = <b style={{ color: "var(--accent)" }}>{fmt(Math.round(z * 100) / 100)}</b>
             <div className="mt-0.5 text-[12px]" style={{ color: "var(--fg-2)" }}>
               {mn

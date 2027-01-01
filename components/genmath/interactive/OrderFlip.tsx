@@ -27,7 +27,7 @@ export default function OrderFlip({ config }: { config: OrderFlipConfig }) {
           { token: config.tokenB, n: countB },
         ].map((g, gi) => (
           <div key={gi} className="flex items-center gap-2">
-            {gi === 1 && <span className="serif" style={{ fontSize: 24, color: "var(--fg-3)" }}>:</span>}
+            {gi === 1 && <span className="title" style={{ fontSize: 24, color: "var(--fg-3)" }}>:</span>}
             <div
               key={g.n}
               className="gm-fade flex items-center gap-2 rounded-xl px-3 py-2"
@@ -36,7 +36,7 @@ export default function OrderFlip({ config }: { config: OrderFlipConfig }) {
               <span className="grid h-7 w-7 place-items-center rounded-lg" style={{ background: g.token.color, border: "1px solid rgba(0,0,0,0.10)" }}>
                 {g.token.glyph ?? ""}
               </span>
-              <span className="serif tabular" style={{ fontSize: 20, color: "var(--fg)" }}>{g.n}</span>
+              <span className="title tabular" style={{ fontSize: 20, color: "var(--fg)" }}>{g.n}</span>
               <span className="text-[12px]" style={{ color: "var(--fg-2)" }}>{g.token.label}</span>
             </div>
           </div>
@@ -62,7 +62,7 @@ export default function OrderFlip({ config }: { config: OrderFlipConfig }) {
           <div className="text-[11px] uppercase tracking-wide" style={{ color: "var(--fg-3)" }}>
             {config.tokenA.label} : {config.tokenB.label} = {formatRatio(countA, countB)} {mn ? "— гарах үр дүн" : "makes"}
           </div>
-          <div className="serif" style={{ fontSize: 18, color: "var(--fg)" }}>{outcome}</div>
+          <div className="title" style={{ fontSize: 18, color: "var(--fg)" }}>{outcome}</div>
         </div>
       </div>
 

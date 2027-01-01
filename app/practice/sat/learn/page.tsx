@@ -23,10 +23,10 @@ export default function SatLearnPage() {
         </div>
 
         <h1
-          className="serif"
-          style={{ fontWeight: 400, fontSize: "clamp(36px, 6vw, 56px)", letterSpacing: "-0.04em", lineHeight: 1.0, color: "var(--fg)" }}
+          className="title"
+          style={{ fontSize: "clamp(30px, 5vw, 44px)", letterSpacing: "-0.04em", lineHeight: 1.0, color: "var(--fg)" }}
         >
-          The SAT Math <em className="serif-italic" style={{ color: "var(--accent)" }}>course</em>.
+          The SAT Math <em className="title-em" style={{ color: "var(--accent)" }}>course</em>.
         </h1>
         <p className="text-[15px] mt-4 mb-10" style={{ color: "var(--fg-2)", maxWidth: "54ch" }}>
           Four courses, one per official College Board domain, weighted the way
@@ -46,18 +46,18 @@ export default function SatLearnPage() {
               <BookOpen className="h-4 w-4 mt-1.5 flex-shrink-0" style={{ color: "var(--accent)" }} />
               <span className="flex-1 min-w-0">
                 <span className="flex items-center gap-2 flex-wrap">
-                  <span className="serif" style={{ fontSize: 22, fontWeight: 400, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+                  <span className="title" style={{ fontSize: 19, letterSpacing: "-0.02em", color: "var(--fg)" }}>
                     {c.title}
                   </span>
                   <span
-                    className="mono rounded-full px-2 py-0.5 text-[10px] uppercase"
-                    style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg-2)", letterSpacing: "0.06em" }}
+                    className="meta rounded-full px-2 py-0.5 text-[12px]"
+                    style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg-2)" }}
                   >
                     {c.weight}
                   </span>
                   <span
-                    className="mono rounded-full px-2 py-0.5 text-[10px] uppercase"
-                    style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg-3)", letterSpacing: "0.06em" }}
+                    className="meta rounded-full px-2 py-0.5 text-[12px]"
+                    style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg-3)" }}
                   >
                     {c.units.length} units
                   </span>

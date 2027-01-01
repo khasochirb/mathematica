@@ -31,9 +31,9 @@ export default function IntegerCompare({ config }: { config: IntegerCompareConfi
       </div>
 
       <div className="mt-2 flex flex-wrap items-center justify-center gap-2.5">
-        <span className="serif tabular" style={{ fontSize: 22, color }}>{left}</span>
-        <span className="serif" style={{ fontSize: 22, color: "var(--fg-3)" }}>?</span>
-        <span className="serif tabular" style={{ fontSize: 22, color: "#3b82f6" }}>{right}</span>
+        <span className="title tabular" style={{ fontSize: 22, color }}>{left}</span>
+        <span className="title" style={{ fontSize: 22, color: "var(--fg-3)" }}>?</span>
+        <span className="title tabular" style={{ fontSize: 22, color: "#3b82f6" }}>{right}</span>
       </div>
 
       <div className="mt-3 flex items-center justify-center gap-2.5">
@@ -48,7 +48,7 @@ export default function IntegerCompare({ config }: { config: IntegerCompareConfi
               onClick={() => !done && setPicked(sym)}
               disabled={done}
               aria-label={`Pick ${sym}`}
-              className="gm-press grid h-12 w-14 place-items-center rounded-xl serif"
+              className="gm-press grid h-12 w-14 place-items-center rounded-xl title"
               style={{
                 fontSize: 22,
                 background: reveal ? "var(--accent-wash)" : wrongPick ? "rgba(220,80,80,0.12)" : "var(--bg-2)",
@@ -67,7 +67,7 @@ export default function IntegerCompare({ config }: { config: IntegerCompareConfi
         <div className="gm-fade mt-3 flex items-center justify-center gap-2 text-center text-[13.5px]" style={{ color: "var(--fg-1)" }}>
           {right_ ? <Check className="h-4 w-4" style={{ color: "var(--accent)" }} /> : <X className="h-4 w-4" style={{ color: "rgb(200,60,60)" }} />}
           <span>
-            <b className="serif tabular">{left} {correct} {right}</b>
+            <b className="title tabular">{left} {correct} {right}</b>
             {correct === "="
               ? mn ? " — тэнцүү." : " — they are equal."
               : mn ? ` — ${smaller} нь илүү зүүн талд байгаа тул бага.` : ` — ${smaller} is further left, so it's smaller.`}

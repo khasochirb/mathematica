@@ -1,8 +1,8 @@
 "use client";
 
 import { useCallback, useMemo } from "react";
-import MathText from "./MathText";
 import EshFigure from "./EshFigure";
+import { PartText, QuestionText, Solution } from "@/components/test/TestKit";
 import type { Section2Item, Slot } from "@/lib/esh-section2";
 import { parseSlotLabel } from "@/lib/esh-section2";
 
@@ -33,9 +33,8 @@ interface Section2CardProps {
   item: Section2Item;
   answers: Record<string, string>;
   onAnswerChange: (label: string, value: string) => void;
-  disabled?: boolean;
+  review?: boolean;
   showContext?: boolean;
-  questionLabel?: string;
 }
 
 interface LetterCell {
@@ -95,9 +94,8 @@ export default function Section2Card({
   item,
   answers,
   onAnswerChange,
-  disabled = false,
+  review = false,
   showContext = false,
-  questionLabel,
 }: Section2CardProps) {
   const transformedInstruction = useMemo(
     () => transformInstructionForRender(item.instruction),
@@ -127,97 +125,51 @@ export default function Section2Card({
   );
 
   return (
-    <div
-      className={`card-edit p-4 ${disabled ? "opacity-90" : ""}`}
-      data-source={item.source}
-    >
-      <div className="flex items-center gap-2 mb-2">
-        <span
-          className="text-xs font-medium px-2 py-0.5 rounded-full"
-          style={{
-            background: "var(--accent-wash)",
-            color: "var(--accent)",
-            border: "1px solid var(--accent-line)",
-          }}
-        >
-          {questionLabel ?? `${item.problem} (${item.subproblem})`}
-        </span>
-        <span
-          className="text-xs"
-          style={{ color: "var(--fg-3)" }}
-        >{item.points} оноо</span>
-      </div>
-
-      {/* Figure: shown once per problem group at the top, above the
-          context. Only set on subproblem === 1 by wire-figures-to-json.py;
-          gated on showContext as well for defensive belt-and-suspenders. */}
+    <div data-source={item.source}>
+      {/* Once per problem: the figure and the shared text, above part (1). */}
       {showContext && item.figure && (
         <div className="mb-3">
           <EshFigure {...item.figure} />
         </div>
       )}
+      {showContext && item.context && <QuestionText text={item.context} className="mb-4" />}
 
-      {showContext && item.context && (
-        <div
-          className="text-[14px] leading-relaxed mb-3 pl-3"
-          style={{
-            color: "var(--fg-1)",
-            borderLeft: "2px solid var(--accent-line)",
-          }}
-        >
-          <MathText text={item.context} />
-        </div>
-      )}
+      <PartText label={String(item.subproblem)} body={transformedInstruction} marks={item.points} />
 
-      {/* Formula display — variables wrapped in \boxed{} for visual emphasis */}
-      <div
-        className="text-[15px] leading-loose"
-        style={{ color: "var(--fg)" }}
-      >
-        <MathText text={transformedInstruction} />
+      {/* Answer panel: one box per variable letter, as on the answer sheet. */}
+      <div className="flex flex-wrap gap-2.5 mt-4 pl-9">
+        {letterCells.map((cell) => {
+          const value = getLetterDigit(cell, answers[cell.slotLabel] ?? "");
+          const right = item.slots.find((s) => s.label === cell.slotLabel)?.answer[cell.prefix.length + cell.letterIdxInVarPart] ?? "";
+          const ok = value === right;
+          return (
+            <label key={`${cell.slotLabel}:${cell.letterIdxInVarPart}`} className="esh-s2-letter-cell">
+              <span className="esh-s2-letter-label">{cell.letter}</span>
+              <input
+                type="text"
+                inputMode="numeric"
+                pattern="\d"
+                maxLength={1}
+                value={value}
+                onChange={(e) => handleLetterChange(cell, e.target.value.replace(/\D/g, "").slice(0, 1))}
+                readOnly={review}
+                tabIndex={review ? -1 : undefined}
+                autoComplete="off"
+                className="esh-s2-letter-input"
+                style={review ? { borderColor: ok ? "var(--accent)" : "var(--danger)" } : undefined}
+              />
+              {review && (
+                <span className="tabular text-[13px]" style={{ color: ok ? "var(--accent)" : "var(--danger)", fontWeight: 600 }}>
+                  {ok ? "✓" : right}
+                </span>
+              )}
+            </label>
+          );
+        })}
       </div>
-
-      {/* Answer panel — one input per individual variable letter */}
-      {letterCells.length > 0 && (
-        <div className="mt-6">
-          <div
-            className="text-xs uppercase tracking-wide mb-2"
-            style={{ color: "var(--fg-3)", letterSpacing: "0.06em" }}
-          >
-            Хариулт
-          </div>
-          <div className="grid grid-cols-4 sm:grid-cols-6 gap-2">
-            {letterCells.map((cell) => {
-              const cellKey = `${cell.slotLabel}:${cell.letterIdxInVarPart}`;
-              const slotAnswer = answers[cell.slotLabel] ?? "";
-              const value = getLetterDigit(cell, slotAnswer);
-              return (
-                <label
-                  key={cellKey}
-                  className="esh-s2-letter-cell"
-                  aria-label={`Letter ${cell.letter}`}
-                >
-                  <span className="esh-s2-letter-label">{cell.letter}</span>
-                  <input
-                    type="text"
-                    inputMode="numeric"
-                    pattern="\d"
-                    maxLength={1}
-                    value={value}
-                    onChange={(e) => {
-                      const filtered = e.target.value
-                        .replace(/\D/g, "")
-                        .slice(0, 1);
-                      handleLetterChange(cell, filtered);
-                    }}
-                    disabled={disabled}
-                    autoComplete="off"
-                    className="esh-s2-letter-input"
-                  />
-                </label>
-              );
-            })}
-          </div>
+      {review && (
+        <div className="pl-9">
+          <Solution text={item.solution} />
         </div>
       )}
     </div>

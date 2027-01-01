@@ -34,7 +34,7 @@ export default function StatsPanel({ overall, topicStats, onClear }: StatsPanelP
       {/* Overall */}
       <div className="card-glass p-6">
         <div className="flex items-center justify-between mb-5">
-          <h2 className="font-display text-lg font-bold text-white">Таны үзүүлэлт</h2>
+          <h2 className="text-lg font-bold text-white">Таны үзүүлэлт</h2>
           <button
             onClick={onClear}
             className="flex items-center gap-1 text-xs text-gray-500 hover:text-red-400 transition-colors"
@@ -74,7 +74,7 @@ export default function StatsPanel({ overall, topicStats, onClear }: StatsPanelP
             <div
               className={`h-full rounded-full transition-all duration-500 ${
                 overall.accuracy >= 80
-                  ? "bg-gradient-to-r from-emerald-500 to-emerald-400"
+                  ?"bg-gradient-to-r from-emerald-500 to-emerald-400"
                   : overall.accuracy >= 50
                   ? "bg-gradient-to-r from-yellow-500 to-yellow-400"
                   : "bg-gradient-to-r from-red-500 to-red-400"
@@ -87,7 +87,7 @@ export default function StatsPanel({ overall, topicStats, onClear }: StatsPanelP
 
       {/* Per-topic */}
       <div className="card-glass p-6">
-        <h3 className="font-display text-base font-bold text-white mb-4">Сэдвээр</h3>
+        <h3 className="text-base font-bold text-white mb-4">Сэдвээр</h3>
         <div className="space-y-4">
           {topicStats.map((stat) => (
             <div key={stat.topic}>
@@ -118,7 +118,7 @@ export default function StatsPanel({ overall, topicStats, onClear }: StatsPanelP
                 <div
                   className={`h-full rounded-full transition-all duration-500 ${
                     stat.accuracy >= 80
-                      ? "bg-emerald-500"
+                      ?"bg-emerald-500"
                       : stat.accuracy >= 50
                       ? "bg-yellow-500"
                       : "bg-red-500"

@@ -40,7 +40,7 @@ export default function PrimeExplorer({ config }: { config: PrimeExplorerConfig 
                 type="button"
                 onClick={() => setSel(n)}
                 aria-label={mn ? `${n} тоог харах` : `Inspect ${n}`}
-                className="gm-press grid place-items-center serif tabular"
+                className="gm-press grid place-items-center title tabular"
                 style={{
                   width: 34,
                   height: 34,
@@ -77,24 +77,24 @@ export default function PrimeExplorer({ config }: { config: PrimeExplorerConfig 
             // so the bold value moves to the front and takes an ending that
             // changes with the numeral — see lib/i18n/mn-numerals.
             <>
-              <b className="serif tabular" style={{ color: "var(--fg)" }}>{sel}</b>
+              <b className="title tabular" style={{ color: "var(--fg)" }}>{sel}</b>
               {mnGenitiveEnding(sel) ? `-${mnGenitiveEnding(sel)}` : ""} хуваагчид:
             </>
           ) : mn ? (
             // Unconfirmed ending: «тооны» is a fixed word, so no case ending
             // hangs off the numeral.
             <>
-              <b className="serif tabular" style={{ color: "var(--fg)" }}>{sel}</b> тооны хуваагчид:
+              <b className="title tabular" style={{ color: "var(--fg)" }}>{sel}</b> тооны хуваагчид:
             </>
           ) : (
-            <>Factors of <b className="serif tabular" style={{ color: "var(--fg)" }}>{sel}</b>:</>
+            <>Factors of <b className="title tabular" style={{ color: "var(--fg)" }}>{sel}</b>:</>
           )}
         </div>
         <div className="mt-2 flex flex-wrap justify-center gap-1.5">
           {factors.map((f) => (
             <span
               key={f}
-              className="serif tabular grid place-items-center"
+              className="title tabular grid place-items-center"
               style={{
                 minWidth: 30,
                 height: 30,

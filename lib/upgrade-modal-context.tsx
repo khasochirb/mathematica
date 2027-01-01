@@ -240,10 +240,9 @@ export function UpgradeModalProvider({ children }: { children: React.ReactNode }
 
                   <div className="eyebrow mb-1.5">{t("Coming soon", "Удахгүй")}</div>
                   <h2
-                    className="serif"
+                    className="title"
                     style={{
-                      fontWeight: 400,
-                      fontSize: 28,
+                      fontSize: 24,
                       letterSpacing: "-0.02em",
                       color: "var(--fg)",
                       lineHeight: 1.1,
@@ -264,7 +263,7 @@ export function UpgradeModalProvider({ children }: { children: React.ReactNode }
                         color: "var(--accent-ink)",
                       }}
                     >
-                      <p className="mono text-[10px] uppercase mb-1" style={{ letterSpacing: "0.08em" }}>
+                      <p className="text-[12px] mb-1">
                         {t("You're on the list", "Та жагсаалтад орлоо")}
                       </p>
                       <p>
@@ -306,14 +305,14 @@ export function UpgradeModalProvider({ children }: { children: React.ReactNode }
                   )}
 
                   {status === "error" && (
-                    <p className="mono text-[11px] mt-2" style={{ color: "var(--danger)" }}>
+                    <p className="text-[12px] mt-2" style={{ color: "var(--danger)" }}>
                       {errorMsg ?? t("Something went wrong. Try again.", "Алдаа гарлаа. Дахин оролдоно уу.")}
                     </p>
                   )}
 
                   <div
-                    className="mt-5 flex items-center gap-1.5 mono text-[10px]"
-                    style={{ color: "var(--fg-3)", letterSpacing: "0.06em" }}
+                    className="mt-5 flex items-center gap-1.5 text-[12px]"
+                    style={{ color: "var(--fg-3)" }}
                   >
                     <Lock className="h-3 w-3" />
                     {t(

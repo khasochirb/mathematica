@@ -40,7 +40,7 @@ export default function TopicBreakdownChart({
       {groups.map(({ domain, rows, total, correct }) => (
         <div key={domain.key}>
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-medium uppercase tracking-wide text-gray-400">
+            <span className="text-xs font-medium text-gray-400">
               {domain.titleMn}
             </span>
             <span className="text-xs text-gray-500">
@@ -66,7 +66,7 @@ function renderRow(stat: TopicStat, highlightWeak: boolean) {
             <div className="flex items-center justify-between mb-1">
               <div className="flex items-center gap-2">
                 <span
-                  className={`text-sm ${isWeak ? "text-red-300 font-medium" : "text-gray-300"}`}
+                  className={`text-sm ${isWeak ?"text-red-300 font-medium" : "text-gray-300"}`}
                 >
                   {TOPIC_LABELS[stat.topic] || stat.topic}
                 </span>
@@ -77,7 +77,7 @@ function renderRow(stat: TopicStat, highlightWeak: boolean) {
               <span
                 className={`text-sm font-medium ${
                   stat.accuracy >= 80
-                    ? "text-emerald-400"
+                    ?"text-emerald-400"
                     : stat.accuracy >= 50
                       ? "text-yellow-400"
                       : "text-red-400"
@@ -90,7 +90,7 @@ function renderRow(stat: TopicStat, highlightWeak: boolean) {
               <div
                 className={`h-full rounded-full transition-all duration-500 ${
                   stat.accuracy >= 80
-                    ? "bg-emerald-500"
+                    ?"bg-emerald-500"
                     : stat.accuracy >= 50
                       ? "bg-yellow-500"
                       : "bg-red-500"

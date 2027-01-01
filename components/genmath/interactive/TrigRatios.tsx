@@ -61,9 +61,9 @@ export default function TrigRatios({ config }: { config: TrigRatiosConfig }) {
           ? [["sin θ", "эсрэг/гипотенуз", r.sin], ["cos θ", "налсан/гипотенуз", r.cos], ["tg θ", "эсрэг/налсан", r.tan]]
           : [["sin θ", "opp/hyp", r.sin], ["cos θ", "adj/hyp", r.cos], ["tan θ", "opp/adj", r.tan]]).map(([name, form, val]: any) => (
           <div key={name} className="rounded-xl p-2" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
-            <div className="serif" style={{ color, fontWeight: 700 }}>{name}</div>
+            <div className="title" style={{ color, fontWeight: 700 }}>{name}</div>
             <div className="text-[10px]" style={{ color: "var(--fg-3)" }}>{form}</div>
-            <div className="serif tabular" style={{ color: "var(--fg)", fontSize: 15 }}>{fmt(val)}</div>
+            <div className="title tabular" style={{ color: "var(--fg)", fontSize: 15 }}>{fmt(val)}</div>
           </div>
         ))}
       </div>
@@ -71,7 +71,7 @@ export default function TrigRatios({ config }: { config: TrigRatiosConfig }) {
       <div className="mt-4 flex items-center justify-center gap-3">
         <span className="text-[11px] uppercase tracking-wide" style={{ color: "var(--fg-3)" }}>{mn ? "өнцөг θ" : "angle θ"}</span>
         <button type="button" onClick={() => setTheta((v) => Math.max(15, v - 5))} disabled={theta <= 15} aria-label={chrome("Smaller angle", lang)} className="gm-press grid h-9 w-9 place-items-center rounded-full disabled:opacity-35" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg)" }}><Minus className="h-4 w-4" /></button>
-        <div className="serif tabular text-center" style={{ minWidth: 40, fontSize: 17, color: "var(--fg)" }}>{theta}°</div>
+        <div className="title tabular text-center" style={{ minWidth: 40, fontSize: 17, color: "var(--fg)" }}>{theta}°</div>
         <button type="button" onClick={() => setTheta((v) => Math.min(75, v + 5))} disabled={theta >= 75} aria-label={chrome("Larger angle", lang)} className="gm-press grid h-9 w-9 place-items-center rounded-full disabled:opacity-35" style={{ background: "var(--accent)", border: "1px solid var(--accent)", color: "var(--accent-ink, #fff)" }}><Plus className="h-4 w-4" /></button>
       </div>
     </div>

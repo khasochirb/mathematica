@@ -109,7 +109,7 @@ export default function ProgressStrip({ summary }: { summary: GamificationSummar
             <Flame className="h-6 w-6" />
           </span>
           <div className="min-w-0">
-            <div className="serif tabular" style={{ fontSize: 26, lineHeight: 1.1, color: "var(--fg)" }}>
+            <div className="title tabular" style={{ fontSize: 22, lineHeight: 1.1, color: "var(--fg)" }}>
               {streak.current}
               <span className="ml-1.5" style={{ fontSize: 13, color: "var(--fg-2)" }}>
                 {streak.current === 1 ? i18n.streak_one[L] : i18n.streak_many[L]}
@@ -119,7 +119,7 @@ export default function ProgressStrip({ summary }: { summary: GamificationSummar
               {streakLine}
             </div>
             {streak.longest > streak.current && (
-              <div className="mono text-[10px] uppercase mt-1" style={{ color: "var(--fg-3)", letterSpacing: "0.08em" }}>
+              <div className="meta text-[12px] mt-1" style={{ color: "var(--fg-3)" }}>
                 {i18n.best[L]} {streak.longest}
               </div>
             )}
@@ -132,7 +132,7 @@ export default function ProgressStrip({ summary }: { summary: GamificationSummar
             <Star className="h-5 w-5" style={{ color: "var(--accent)" }} />
           </Ring>
           <div className="min-w-0">
-            <div className="serif tabular" style={{ fontSize: 26, lineHeight: 1.1, color: "var(--fg)" }}>
+            <div className="title tabular" style={{ fontSize: 22, lineHeight: 1.1, color: "var(--fg)" }}>
               {level.level}
               <span className="ml-1.5" style={{ fontSize: 13, color: "var(--fg-2)" }}>
                 {i18n.level[L]}
@@ -147,12 +147,12 @@ export default function ProgressStrip({ summary }: { summary: GamificationSummar
         {/* Daily goal */}
         <div className="flex items-center gap-3">
           <Ring progress={daily.progress} color={daily.met ? "var(--ok, var(--accent))" : "var(--accent)"}>
-            <span className="serif tabular text-[13px]" style={{ color: "var(--fg)" }}>
+            <span className="title tabular text-[13px]" style={{ color: "var(--fg)" }}>
               {daily.done}
             </span>
           </Ring>
           <div className="min-w-0">
-            <div className="serif" style={{ fontSize: 15, lineHeight: 1.2, color: "var(--fg)" }}>
+            <div className="title" style={{ fontSize: 15, lineHeight: 1.2, color: "var(--fg)" }}>
               {i18n.today[L]}
             </div>
             <div className="text-[12px] mt-0.5 tabular" style={{ color: "var(--fg-2)" }}>
@@ -167,7 +167,7 @@ export default function ProgressStrip({ summary }: { summary: GamificationSummar
             {daily.done > 0 && (
               <div className="flex items-center gap-1.5 mt-1">
                 <Target className="h-3 w-3 flex-shrink-0" style={{ color: "var(--fg-3)" }} />
-                <span className="mono text-[10px] uppercase" style={{ color: "var(--fg-3)", letterSpacing: "0.08em" }}>
+                <span className="meta text-[12px]" style={{ color: "var(--fg-3)" }}>
                   {daily.correct}/{daily.done}
                 </span>
               </div>
@@ -180,7 +180,7 @@ export default function ProgressStrip({ summary }: { summary: GamificationSummar
         <div className="mt-5 pt-4" style={{ borderTop: "1px solid var(--line)" }}>
           <div className="flex items-center justify-between gap-4 flex-wrap">
             <div className="min-w-0">
-              <span className="mono text-[10px] uppercase" style={{ color: "var(--fg-3)", letterSpacing: "0.08em" }}>
+              <span className="meta text-[12px]" style={{ color: "var(--fg-3)" }}>
                 {i18n.next_up[L]}
               </span>
               <span className="ml-2 text-[13px]" style={{ color: "var(--fg-1)" }}>
@@ -188,7 +188,7 @@ export default function ProgressStrip({ summary }: { summary: GamificationSummar
                 <span style={{ color: "var(--fg-3)" }}> — {L === "mn" ? nextBadge.descMn : nextBadge.descEn}</span>
               </span>
             </div>
-            <span className="mono tabular text-[11px] flex-shrink-0" style={{ color: "var(--fg-2)" }}>
+            <span className="meta tabular text-[12px] flex-shrink-0" style={{ color: "var(--fg-2)" }}>
               {nextBadge.current}/{nextBadge.threshold}
             </span>
           </div>

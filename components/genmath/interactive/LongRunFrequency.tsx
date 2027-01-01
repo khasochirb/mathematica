@@ -126,7 +126,7 @@ export default function LongRunFrequency({ config }: { config: LongRunFrequencyC
           </div>
         ) : (
           <>
-            <div className="serif tabular text-[15px]" style={{ color: "var(--fg)" }}>
+            <div className="title tabular text-[15px]" style={{ color: "var(--fg)" }}>
               {hits} / {total} = <b style={{ color: settled ? "var(--accent)" : GEO_BLUE }}>{(current).toFixed(3)}</b>
               <span className="ml-2 text-[12px]" style={{ color: "var(--fg-2)" }}>
                 {mn ? "онолын" : "vs true"} p = {pLabel} ≈ {(Math.round(p * 1000) / 1000).toString()}

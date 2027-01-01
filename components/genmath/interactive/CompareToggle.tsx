@@ -41,7 +41,7 @@ export default function CompareToggle({ config }: { config: CompareToggleConfig 
 
       {/* Readout */}
       <div className="mt-4 text-center">
-        <span className="serif tabular" style={{ fontSize: 28, color: "var(--fg)" }}>{ratio}</span>
+        <span className="title tabular" style={{ fontSize: 28, color: "var(--fg)" }}>{ratio}</span>
         <div className="mt-1 text-[13px]" style={{ color: "var(--fg-2)" }}>{caption}</div>
       </div>
 

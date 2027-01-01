@@ -40,15 +40,15 @@ export default function BankWorkCard({ work }: { work: BankWork }) {
           <div className="eyebrow mb-2">{t("eyebrow")}</div>
           <div className="flex items-baseline gap-2">
             <span
-              className="serif tabular"
-              style={{ fontSize: 34, lineHeight: 1, letterSpacing: "-0.03em", color: "var(--fg)" }}
+              className="title tabular"
+              style={{ fontSize: 29, lineHeight: 1, letterSpacing: "-0.03em", color: "var(--fg)" }}
             >
               {work.solvedProblems}
             </span>
             <span style={{ color: "var(--fg-1)", fontSize: 15 }}>{t("solved")}</span>
           </div>
 
-          <div className="mt-2.5 flex items-center gap-2 flex-wrap text-[11px] mono" style={{ color: "var(--fg-3)" }}>
+          <div className="mt-2.5 flex items-center gap-2 flex-wrap text-[12px] meta" style={{ color: "var(--fg-3)" }}>
             <span
               className="inline-flex items-center gap-1 rounded-full px-2 py-0.5"
               style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}

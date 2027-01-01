@@ -72,7 +72,7 @@ export default function BarChartView({ spec }: { spec: NonNullable<FigureSpec["b
                 fill={color}
                 stroke="rgba(0,0,0,0.15)"
               />
-              <text x={cx} y={y(c.value) - 5} textAnchor="middle" fontSize="12.5" fontFamily="Georgia, serif" fill="var(--fg)">
+              <text x={cx} y={y(c.value) - 5} textAnchor="middle" fontSize="12.5" fontFamily="var(--font-book), serif" fill="var(--fg)">
                 {c.value}
               </text>
               <text x={cx} y={bottom + 15} textAnchor="middle" fontSize="12" fill="var(--fg-2)">

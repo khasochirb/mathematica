@@ -31,7 +31,7 @@ export function MethodCard({ method, mn }: { method?: string[]; mn: boolean }) {
         <ol className="mt-2 rounded-xl p-3.5 space-y-1.5" style={{ background: "var(--bg-1)", border: "1px solid var(--line)" }}>
           {method.map((m, i) => (
             <li key={i} className="flex gap-2.5 text-[14px] leading-relaxed" style={{ color: "var(--fg-1)" }}>
-              <span className="mono text-[12px] mt-0.5" style={{ color: "var(--accent)", minWidth: 14 }}>{i + 1}</span>
+              <span className="meta text-[12px] mt-0.5" style={{ color: "var(--accent)", minWidth: 14 }}>{i + 1}</span>
               <span><MathText text={m} /></span>
             </li>
           ))}
@@ -51,7 +51,7 @@ export function HintPanel({ hints, mn, disabled, onShow }: { hints?: string[]; m
         <div key={i} className="flex gap-2.5 rounded-xl p-3" style={{ background: "rgba(216,150,32,0.08)", border: "1px solid rgba(216,150,32,0.35)" }}>
           <Lightbulb className="mt-0.5 h-4 w-4 flex-shrink-0" style={{ color: "var(--warn, #d89620)" }} />
           <p className="text-[14px] leading-relaxed" style={{ color: "var(--fg-1)" }}>
-            <span className="mono text-[11px] mr-1.5" style={{ color: "var(--fg-3)" }}>
+            <span className="meta text-[12px] mr-1.5" style={{ color: "var(--fg-3)" }}>
               {mn ? `Сануулга ${i + 1}` : `Hint ${i + 1}`}
             </span>
             <MathText text={h} />
@@ -110,7 +110,7 @@ export function StepSolution({ steps, answer, mn }: { steps: BankStep[]; answer:
         {steps.slice(0, shown).map((s, i) => (
           <li key={i} className="gm-fade flex gap-3">
             <span
-              className="mono grid h-6 w-6 flex-shrink-0 place-items-center rounded-full text-[11px]"
+              className="meta grid h-6 w-6 flex-shrink-0 place-items-center rounded-full text-[12px]"
               style={{ background: "var(--accent-wash)", border: "1px solid var(--accent-line)", color: "var(--accent)" }}
             >
               {i + 1}

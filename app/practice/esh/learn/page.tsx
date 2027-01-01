@@ -50,17 +50,16 @@ export default function LearnPage() {
             </div>
             <div className="eyebrow mb-2">БҮРТГҮҮЛСЭН ХЭРЭГЛЭГЧДЭД</div>
             <h1
-              className="serif"
+              className="title"
               style={{
-                fontWeight: 400,
-                fontSize: 28,
+                fontSize: 24,
                 letterSpacing: "-0.02em",
                 color: "var(--fg)",
                 lineHeight: 1.1,
               }}
             >
               Сэдвээр{" "}
-              <em className="serif-italic" style={{ color: "var(--accent)" }}>
+              <em className="title-em" style={{ color: "var(--accent)" }}>
                 суралцах
               </em>
             </h1>
@@ -104,18 +103,17 @@ export default function LearnPage() {
         </div>
 
         <h1
-          className="serif"
+          className="title"
           style={{
-            fontWeight: 400,
-            fontSize: "clamp(40px, 6vw, 64px)",
+            fontSize: "clamp(34px, 5vw, 50px)",
             letterSpacing: "-0.04em",
             lineHeight: 0.98,
             color: "var(--fg)",
           }}
         >
-          Сэдвээр <em className="serif-italic" style={{ color: "var(--accent)" }}>суралцах</em>.
+          Сэдвээр <em className="title-em" style={{ color: "var(--accent)" }}>суралцах</em>.
         </h1>
-        <p className="serif mt-4 max-w-2xl" style={{ fontSize: 17, lineHeight: 1.55, color: "var(--fg-1)" }}>
+        <p className="mt-4 max-w-2xl" style={{ fontSize: 17, lineHeight: 1.55, color: "var(--fg-1)" }}>
           Сэдэв бүр өөрийн курстэй: хичээл, дадлага, өөрийгөө шалгах тест, дээр
           нь гол томьёоны хураангуй.
         </p>
@@ -151,8 +149,8 @@ export default function LearnPage() {
             <span className="flex items-center gap-2">
               <ComingSoonBadge variant="inline" />
               <span
-                className="mono text-[10px] uppercase"
-                style={{ color: "var(--fg-3)", letterSpacing: "0.06em" }}
+                className="meta text-[12px]"
+                style={{ color: "var(--fg-3)" }}
               >
                 Видео хичээл
               </span>
@@ -162,8 +160,8 @@ export default function LearnPage() {
             </span>
           </span>
           <span
-            className="mono text-[10px] uppercase shrink-0"
-            style={{ color: "var(--accent)", letterSpacing: "0.08em" }}
+            className="meta text-[12px] shrink-0"
+            style={{ color: "var(--accent)" }}
           >
             Мэдэгдэх →
           </span>
@@ -182,14 +180,14 @@ export default function LearnPage() {
             <section key={domain.key} className="mt-12">
               <div className="flex items-baseline justify-between gap-4 flex-wrap">
                 <div>
-                  <div className="mono text-[10px] uppercase" style={{ color: "var(--fg-3)", letterSpacing: "0.08em" }}>
+                  <div className="meta text-[12px]" style={{ color: "var(--fg-3)" }}>
                     {String(di + 1).padStart(2, "0")} · ҮНДСЭН СЭДЭВ
                   </div>
-                  <h2 className="serif mt-1" style={{ fontWeight: 400, fontSize: 28, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+                  <h2 className="title mt-1" style={{ fontSize: 24, letterSpacing: "-0.02em", color: "var(--fg)" }}>
                     {domain.titleMn}
                   </h2>
                 </div>
-                <span className="mono text-[10px] uppercase" style={{ color: "var(--fg-3)", letterSpacing: "0.06em" }}>
+                <span className="meta text-[12px]" style={{ color: "var(--fg-3)" }}>
                   {courses.length} дэд сэдэв
                 </span>
               </div>
@@ -210,15 +208,15 @@ export default function LearnPage() {
                       className="card-edit p-5 group"
                     >
                       <div className="flex items-start justify-between mb-3">
-                        <div className="mono text-[10px]" style={{ color: "var(--fg-3)", letterSpacing: "0.08em" }}>
+                        <div className="meta text-[12px]" style={{ color: "var(--fg-3)" }}>
                           {String(di + 1)}.{String(i + 1)} · ДЭД СЭДЭВ
                         </div>
                         <ArrowRight className="w-4 h-4" style={{ color: "var(--fg-3)" }} />
                       </div>
-                <h3 className="serif" style={{ fontWeight: 400, fontSize: 22, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+                <h3 className="title" style={{ fontSize: 19, letterSpacing: "-0.02em", color: "var(--fg)" }}>
                   {title}
                 </h3>
-                <p className="mono text-[10px] uppercase mt-1" style={{ color: "var(--fg-3)", letterSpacing: "0.06em" }}>
+                <p className="meta text-[12px] mt-1" style={{ color: "var(--fg-3)" }}>
                   {course.titleMn}
                 </p>
                 <p className="text-[13px] mt-2 line-clamp-2" style={{ color: "var(--fg-2)" }}>
@@ -228,26 +226,26 @@ export default function LearnPage() {
                   {total > 0 && (
                     <div className="flex items-baseline gap-1">
                       <span
-                        className="serif tabular"
+                        className="title tabular"
                         style={{
-                          fontSize: 18,
+                          fontSize: 17,
                           color: live > 0 ? "var(--accent)" : "var(--fg-3)",
                           letterSpacing: "-0.02em",
                         }}
                       >
                         {live}/{total}
                       </span>
-                      <span className="mono text-[10px] uppercase" style={{ color: "var(--fg-3)", letterSpacing: "0.06em" }}>
+                      <span className="meta text-[12px]" style={{ color: "var(--fg-3)" }}>
                         нэгж бэлэн
                       </span>
                     </div>
                   )}
                         {data && (
                           <div className="flex items-baseline gap-1">
-                            <span className="serif tabular" style={{ fontSize: 18, color: "var(--accent)", letterSpacing: "-0.02em" }}>
+                            <span className="title tabular" style={{ fontSize: 17, color: "var(--accent)", letterSpacing: "-0.02em" }}>
                               {data.formulas.length}
                             </span>
-                            <span className="mono text-[10px] uppercase" style={{ color: "var(--fg-3)", letterSpacing: "0.06em" }}>
+                            <span className="meta text-[12px]" style={{ color: "var(--fg-3)" }}>
                               томьёо
                             </span>
                           </div>

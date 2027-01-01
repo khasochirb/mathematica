@@ -11,6 +11,7 @@ import type { CourseUnit, GenMathLesson } from "@/lib/genmath-types";
 import type { GeometrySpineEntry } from "@/lib/genmath-spines";
 import LessonPlayer from "@/components/genmath/interactive/LessonPlayer";
 import GradedProblemList from "@/components/lesson/GradedProblemList";
+import UnitTest from "@/components/test/UnitTest";
 import ContentGate from "@/components/genmath/ContentGate";
 import TopicLink from "@/components/genmath/TopicLink";
 import CoursePersonalization from "@/components/course/CoursePersonalization";
@@ -256,9 +257,9 @@ function NotFound({
   return (
     <div className="min-h-screen pt-20 flex items-center justify-center" style={{ background: "var(--bg)" }}>
       <div className="text-center">
-        <p className="serif" style={{ fontWeight: 400, fontSize: 22, color: "var(--fg)" }}>
+        <p className="title" style={{ fontSize: 19, color: "var(--fg)" }}>
           {lead}{" "}
-          <em className="serif-italic" style={{ color: "var(--accent)" }}>
+          <em className="title-em" style={{ color: "var(--accent)" }}>
             {missing}
           </em>
           .
@@ -304,8 +305,8 @@ export function CourseSpineList({ course }: { course: CourseDef }) {
       {spine.map((u) => {
           const number = (
             <span
-              className="mono text-[11px] flex-shrink-0 tabular mt-1"
-              style={{ color: u.live ? "var(--accent)" : "var(--fg-3)", letterSpacing: "0.04em", minWidth: 24 }}
+              className="meta text-[12px] flex-shrink-0 tabular mt-1"
+              style={{ color: u.live ? "var(--accent)" : "var(--fg-3)", minWidth: 24 }}
             >
               {String(u.unit).padStart(2, "0")}
             </span>
@@ -313,8 +314,8 @@ export function CourseSpineList({ course }: { course: CourseDef }) {
           const body = (
             <span className="flex-1 min-w-0">
               <span
-                className="serif block"
-                style={{ fontWeight: 400, fontSize: 18, letterSpacing: "-0.01em", color: "var(--fg)" }}
+                className="title block"
+                style={{ fontSize: 17, letterSpacing: "-0.01em", color: "var(--fg)" }}
               >
                 {u.title}
               </span>
@@ -337,8 +338,8 @@ export function CourseSpineList({ course }: { course: CourseDef }) {
                   {number}
                   {body}
                   <span
-                    className="mono text-[10px] uppercase mt-1 flex-shrink-0"
-                    style={{ color: "var(--accent)", letterSpacing: "0.08em" }}
+                    className="meta text-[12px] mt-1 flex-shrink-0"
+                    style={{ color: "var(--accent)" }}
                   >
                     {L.start}
                   </span>
@@ -348,8 +349,8 @@ export function CourseSpineList({ course }: { course: CourseDef }) {
                   {number}
                   {body}
                   <span
-                    className="mono text-[10px] uppercase mt-1 flex-shrink-0"
-                    style={{ color: "var(--fg-3)", letterSpacing: "0.08em" }}
+                    className="meta text-[12px] mt-1 flex-shrink-0"
+                    style={{ color: "var(--fg-3)" }}
                   >
                     {L.soon}
                   </span>
@@ -379,8 +380,8 @@ function CourseExamsCard({ course }: { course: CourseDef }) {
       >
         <span className="flex-1 min-w-0">
           <span
-            className="serif block"
-            style={{ fontWeight: 400, fontSize: 18, letterSpacing: "-0.01em", color: "var(--fg)" }}
+            className="title block"
+            style={{ fontSize: 17, letterSpacing: "-0.01em", color: "var(--fg)" }}
           >
             {L.examsTitle}
           </span>
@@ -389,8 +390,8 @@ function CourseExamsCard({ course }: { course: CourseDef }) {
           </span>
         </span>
         <span
-          className="mono text-[10px] uppercase mt-1 flex-shrink-0"
-          style={{ color: "var(--accent)", letterSpacing: "0.08em" }}
+          className="meta text-[12px] mt-1 flex-shrink-0"
+          style={{ color: "var(--accent)" }}
         >
           {L.open}
         </span>
@@ -411,10 +412,9 @@ export function CourseHubPage({ course }: { course: CourseDef }) {
       <Crumb href={course.rootHref ?? "/math"} label={L.root} />
 
       <h1
-        className="serif"
+        className="title"
         style={{
-          fontWeight: 400,
-          fontSize: "clamp(32px, 5vw, 54px)",
+          fontSize: "clamp(27px, 4.2vw, 42px)",
           letterSpacing: "-0.04em",
           lineHeight: 1.05,
           color: "var(--fg)",
@@ -467,10 +467,9 @@ export function CourseUnitPage({ course }: { course: CourseDef }) {
       <Crumb href={root} label={`${titleOf(course, lang)} · ${L.unitWord} ${unit.unit}`} />
 
       <h1
-        className="serif"
+        className="title"
         style={{
-          fontWeight: 400,
-          fontSize: "clamp(30px, 5vw, 52px)",
+          fontSize: "clamp(25px, 4.2vw, 41px)",
           letterSpacing: "-0.04em",
           lineHeight: 1.02,
           color: "var(--fg)",
@@ -508,14 +507,14 @@ export function CourseUnitPage({ course }: { course: CourseDef }) {
               onMouseLeave={hoverAccent(false)}
             >
               <span
-                className="mono text-[11px] flex-shrink-0 tabular"
-                style={{ color: "var(--fg-3)", letterSpacing: "0.04em", minWidth: 24 }}
+                className="meta text-[12px] flex-shrink-0 tabular"
+                style={{ color: "var(--fg-3)", minWidth: 24 }}
               >
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span
-                className="serif flex-1"
-                style={{ fontWeight: 400, fontSize: 17, letterSpacing: "-0.01em", color: "var(--fg)" }}
+                className="title flex-1"
+                style={{ fontSize: 16.5, letterSpacing: "-0.01em", color: "var(--fg)" }}
               >
                 {lesson.title}
               </span>
@@ -592,8 +591,8 @@ export function CourseLessonPage({ course }: { course: CourseDef }) {
   );
 }
 
-// --- Practice + Test yourself ---------------------------------------------
-function ProblemsInner({ course, kind }: { course: CourseDef; kind: "practice" | "test" }) {
+// --- Practice ---------------------------------------------
+function PracticeInner({ course }: { course: CourseDef }) {
   const { lang } = useLang();
   const params = useParams();
   const unitSlug = params.unit as string;
@@ -605,8 +604,7 @@ function ProblemsInner({ course, kind }: { course: CourseDef; kind: "practice" |
     return <NotFound lead={L.unitLead} missing={L.notFound} href={root} label={L.backToCourse} />;
   }
 
-  const problems = kind === "practice" ? unit.practice : unit.testYourself;
-
+  
   return (
     <Shell>
       <Crumb
@@ -615,35 +613,23 @@ function ProblemsInner({ course, kind }: { course: CourseDef; kind: "practice" |
       />
 
       <h1
-        className="serif"
+        className="title"
         style={{
-          fontWeight: 400,
-          fontSize: "clamp(28px, 4vw, 48px)",
+          fontSize: "clamp(24px, 3.4vw, 37px)",
           letterSpacing: "-0.04em",
           lineHeight: 1,
           color: "var(--fg)",
         }}
       >
-        {kind === "practice" ? L.practiceTitle : L.testTitle} — {unit.title}
+        {L.practiceTitle}: {unit.title}
       </h1>
 
-      {kind === "practice" ? (
-        <p className="mt-3 mb-8" style={{ color: "var(--fg-2)", fontSize: 14 }}>
-          {L.practiceIntro}
-        </p>
-      ) : (
-        <div className="card-edit p-4 mt-4 mb-8" style={{ background: "var(--bg-1)" }}>
-          <p className="mono text-[11px] uppercase mb-1" style={{ color: "var(--fg-3)", letterSpacing: "0.08em" }}>
-            {L.selfGraded}
-          </p>
-          <p className="text-[13px]" style={{ color: "var(--fg-2)" }}>
-            {L.selfGradedBody}
-          </p>
-        </div>
-      )}
+      <p className="mt-3 mb-8" style={{ color: "var(--fg-2)", fontSize: 14 }}>
+        {L.practiceIntro}
+      </p>
 
       <div className="space-y-4">
-        <GradedProblemList problems={problems} labels={L.reveal} kind={kind} />
+        <GradedProblemList problems={unit.practice} labels={L.reveal} kind="practice" />
       </div>
     </Shell>
   );
@@ -656,19 +642,23 @@ export function CoursePracticePage({ course }: { course: CourseDef }) {
   const L = labelsOf(course, lang);
   return (
     <ContentGate courseKey={course.slug} topicSlug={unitSlug} backHref={`${base(course)}/${unitSlug}`} backLabel={L.backToUnit}>
-      <ProblemsInner course={course} kind="practice" />
+      <PracticeInner course={course} />
     </ContentGate>
   );
 }
 
 export function CourseTestPage({ course }: { course: CourseDef }) {
   const { lang } = useLang();
-  const params = useParams();
-  const unitSlug = params.unit as string;
-  const L = labelsOf(course, lang);
+  const unitSlug = useParams().unit as string;
+  const unit = course.unit(unitSlug, lang);
   return (
-    <ContentGate courseKey={course.slug} topicSlug={unitSlug} backHref={`${base(course)}/${unitSlug}`} backLabel={L.backToUnit}>
-      <ProblemsInner course={course} kind="test" />
-    </ContentGate>
+    <UnitTest
+      home={`${base(course)}/${unitSlug}`}
+      course={{ en: titleOf(course, "en"), mn: titleOf(course, "mn") }}
+      courseKey={course.slug}
+      slug={unitSlug}
+      title={unit?.title}
+      problems={unit?.testYourself}
+    />
   );
 }

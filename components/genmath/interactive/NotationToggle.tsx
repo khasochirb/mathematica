@@ -22,7 +22,7 @@ export default function NotationToggle({ config }: { config: NotationToggleConfi
           <span key={`a${i}`} className="h-6 w-6 rounded-lg" style={{ background: tokenA.color, border: "1px solid rgba(0,0,0,0.10)" }} />
         ))}
         <span className="mx-1 text-[12px]" style={{ color: "var(--fg-3)" }}>{tokenA.label}</span>
-        <span className="serif" style={{ fontSize: 22, color: "var(--fg-3)" }}>·</span>
+        <span className="title" style={{ fontSize: 22, color: "var(--fg-3)" }}>·</span>
         {Array.from({ length: b }).map((_, i) => (
           <span key={`b${i}`} className="h-6 w-6 rounded-lg" style={{ background: tokenB.color, border: "1px solid rgba(0,0,0,0.10)" }} />
         ))}

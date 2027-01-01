@@ -35,7 +35,7 @@ export default function SolidNet({ config }: { config: SolidNetConfig }) {
           <text x={cx} y={rectY + rectH + circR + 24} fontSize="11" textAnchor="middle" fill={color} fontWeight={700}>πr²</text>
         </svg>
         <div className="mt-2 rounded-xl p-3 text-center text-[14px]" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg-1)" }}>
-          <span className="serif tabular">{mn ? "S" : "SA"} = 2πr² + 2πrh = <b style={{ color }}>{2 * r * r + 2 * r * h}π</b> ≈ {(cylinderSurface(r, h)).toFixed(1)}</span>
+          <span className="title tabular">{mn ? "S" : "SA"} = 2πr² + 2πrh = <b style={{ color }}>{2 * r * r + 2 * r * h}π</b> ≈ {(cylinderSurface(r, h)).toFixed(1)}</span>
           <div className="mt-1 text-[12px]" style={{ color: "var(--fg-2)" }}>{mn ? <>хоёр дугуй (тус бүр {r * r}π) + ороосон тэгш өнцөгт ({2 * r * h}π).</> : <>two circles ({r * r}π each) + a wrapped rectangle ({2 * r * h}π).</>}</div>
         </div>
       </div>
@@ -65,7 +65,7 @@ export default function SolidNet({ config }: { config: SolidNetConfig }) {
         {box(frontX, frontY + h * s, l * s, w * s, `${color}14`, mn ? `доод ${l}×${w}` : `bottom ${l}×${w}`)}
       </svg>
       <div className="mt-2 rounded-xl p-3 text-center text-[14px]" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg-1)" }}>
-        <span className="serif tabular">{mn ? "S" : "SA"} = 2(lw + lh + wh) = 2({l * w} + {l * h} + {w * h}) = <b style={{ color }}>{rectPrismSurface(l, w, h)}</b></span>
+        <span className="title tabular">{mn ? "S" : "SA"} = 2(lw + lh + wh) = 2({l * w} + {l * h} + {w * h}) = <b style={{ color }}>{rectPrismSurface(l, w, h)}</b></span>
         <div className="mt-1 text-[12px]" style={{ color: "var(--fg-2)" }}>{mn ? "6 тал 3 тохирох хос үүсгэнэ." : "the 6 faces come in 3 matching pairs."}</div>
       </div>
     </div>

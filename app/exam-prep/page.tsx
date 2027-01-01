@@ -29,10 +29,9 @@ export default function ExamPrepPage() {
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-14">
         <div className="eyebrow mb-3">{t("ЭШ Exam Prep · Overview", "ЭШ Шалгалтын бэлтгэл · Тойм")}</div>
         <h1
-          className="serif"
+          className="title"
           style={{
-            fontWeight: 400,
-            fontSize: "clamp(40px, 6vw, 72px)",
+            fontSize: "clamp(34px, 5vw, 56px)",
             letterSpacing: "-0.04em",
             lineHeight: 1.02,
             color: "var(--fg)",
@@ -71,11 +70,10 @@ export default function ExamPrepPage() {
               }}
             >
               <span
-                className="mono uppercase"
+                className="meta"
                 style={{
                   color: "var(--accent)",
-                  fontSize: 11,
-                  letterSpacing: "0.1em",
+                  fontSize: 12,
                   paddingTop: 3,
                 }}
               >
@@ -98,16 +96,15 @@ export default function ExamPrepPage() {
         >
           <div className="eyebrow mb-3">{t("Begin", "Эхлэх")}</div>
           <h2
-            className="serif"
+            className="title"
             style={{
-              fontWeight: 400,
-              fontSize: "clamp(32px, 4.5vw, 52px)",
+              fontSize: "clamp(27px, 3.8vw, 41px)",
               letterSpacing: "-0.03em",
               color: "var(--fg)",
             }}
           >
             {t("Start your ЭШ prep ", "ЭШ бэлтгэлээ ")}
-            <em className="serif-italic" style={{ color: "var(--accent)" }}>
+            <em className="title-em" style={{ color: "var(--accent)" }}>
               {t("today", "өнөөдөр")}
             </em>
             {t(".", " эхэл.")}

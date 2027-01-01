@@ -80,7 +80,7 @@ export default function TangentGraph({ config }: { config: TangentGraphConfig })
       <div className="text-[11px] uppercase tracking-wide" style={{ color: "var(--fg-3)" }}>{label}</div>
       <div className="mt-1 flex items-center gap-2">
         <button type="button" onClick={dec} disabled={!canDec} aria-label={mn ? `${label} багасгах` : `Decrease ${label}`} className="gm-press grid h-9 w-9 place-items-center rounded-full disabled:opacity-35" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg)" }}><Minus className="h-4 w-4" /></button>
-        <div className="serif tabular text-center" style={{ minWidth: 44, fontSize: 16, color }}>{valText}</div>
+        <div className="title tabular text-center" style={{ minWidth: 44, fontSize: 16, color }}>{valText}</div>
         <button type="button" onClick={inc} disabled={!canInc} aria-label={mn ? `${label} нэмэгдүүлэх` : `Increase ${label}`} className="gm-press grid h-9 w-9 place-items-center rounded-full disabled:opacity-35" style={{ background: "var(--accent)", border: "1px solid var(--accent)", color: "var(--accent-ink, #fff)" }}><Plus className="h-4 w-4" /></button>
       </div>
     </div>
@@ -147,7 +147,7 @@ export default function TangentGraph({ config }: { config: TangentGraphConfig })
       </div>
 
       <div className="mt-2 flex justify-center text-[14px]">
-        <span className="serif tabular" style={{ color: GEO_ACCENT }}>{eqnText}</span>
+        <span className="title tabular" style={{ color: GEO_ACCENT }}>{eqnText}</span>
       </div>
 
       {/* readout row */}
@@ -155,13 +155,13 @@ export default function TangentGraph({ config }: { config: TangentGraphConfig })
         <div className="mt-2 grid grid-cols-2 gap-2">
           <div className="rounded-xl p-2.5 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
             <div className="text-[10px] uppercase tracking-wide" style={{ color: RED }}>{mn ? "огтлогчийн налалт" : "secant slope"}</div>
-            <div className="serif tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>
+            <div className="title tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>
               (f(1+h) − f(1))/h = {fmt(secSlope, 3)}
             </div>
           </div>
           <div className="rounded-xl p-2.5 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
             <div className="text-[10px] uppercase tracking-wide" style={{ color: GEO_BLUE }}>{mn ? "шүргэгчийн налалт (зорилт)" : "tangent slope (target)"}</div>
-            <div className="serif tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>f′(1) = 1</div>
+            <div className="title tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>f′(1) = 1</div>
           </div>
         </div>
       )}
@@ -169,11 +169,11 @@ export default function TangentGraph({ config }: { config: TangentGraphConfig })
         <div className="mt-2 grid grid-cols-2 gap-2">
           <div className="rounded-xl p-2.5 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
             <div className="text-[10px] uppercase tracking-wide" style={{ color: GEO_ACCENT }}>{mn ? "f дээрх цэг" : "point on f"}</div>
-            <div className="serif tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>({fmt(a)}, {fmt(f(a), 2)})</div>
+            <div className="title tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>({fmt(a)}, {fmt(f(a), 2)})</div>
           </div>
           <div className="rounded-xl p-2.5 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
             <div className="text-[10px] uppercase tracking-wide" style={{ color: GEO_BLUE }}>{mode === "tangent" ? (mn ? "шүргэгчийн налалт" : "tangent slope") : (mn ? "уламжлалын утга" : "f′ reports")}</div>
-            <div className="serif tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>f′({fmt(a)}) = {fmt(a)}</div>
+            <div className="title tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>f′({fmt(a)}) = {fmt(a)}</div>
           </div>
         </div>
       )}
@@ -182,7 +182,7 @@ export default function TangentGraph({ config }: { config: TangentGraphConfig })
       <div className="mt-2 rounded-xl p-3 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
         {mode === "secant" && (
           <>
-            <div className="serif text-[15px]" style={{ color: "var(--fg)" }}>
+            <div className="title text-[15px]" style={{ color: "var(--fg)" }}>
               {mn ? <>Налалт {fmt(secSlope, 3)} — h багасах тусам <b style={{ color: RED }}>огтлогч</b> <b style={{ color: GEO_BLUE }}>шүргэгчтэй</b> давхцана</> : <>Slope {fmt(secSlope, 3)} — shrink h and the <b style={{ color: RED }}>secant</b> collapses onto the <b style={{ color: GEO_BLUE }}>tangent</b></>}
             </div>
             <div className="mt-0.5 text-[12px]" style={{ color: "var(--fg-2)" }}>
@@ -192,7 +192,7 @@ export default function TangentGraph({ config }: { config: TangentGraphConfig })
         )}
         {mode === "tangent" && (
           <>
-            <div className="serif text-[15px]" style={{ color: "var(--fg)" }}>
+            <div className="title text-[15px]" style={{ color: "var(--fg)" }}>
               {mn ? (a < 0 ? <>Налалт {fmt(a)}: <b style={{ color: RED }}>уруу</b> — муруй энд буурч байна</> :
                a === 0 ? <>Налалт 0: <b style={{ color: RED }}>хэвтээ</b> — орой, буурч байснаа өсөж эхлэх цэг</> :
                <>Налалт {fmt(a)}: <b style={{ color: GEO_BLUE }}>өгсүүр</b> — муруй энд өсөж байна</>) :
@@ -207,7 +207,7 @@ export default function TangentGraph({ config }: { config: TangentGraphConfig })
         )}
         {mode === "slopeCurve" && (
           <>
-            <div className="serif text-[15px]" style={{ color: "var(--fg)" }}>
+            <div className="title text-[15px]" style={{ color: "var(--fg)" }}>
               {mn ? <>x = {fmt(a)} үед: <b style={{ color: GEO_BLUE }}>цэнхэр өндөр</b> ({fmt(a)}) нь <b style={{ color: GEO_ACCENT }}>улбар шар налалтыг</b> заана</> : <>At x = {fmt(a)}: the <b style={{ color: GEO_BLUE }}>blue height</b> ({fmt(a)}) reports the <b style={{ color: GEO_ACCENT }}>orange slope</b></>}
             </div>
             <div className="mt-0.5 text-[12px]" style={{ color: "var(--fg-2)" }}>

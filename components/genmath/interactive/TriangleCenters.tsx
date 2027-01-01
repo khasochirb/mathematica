@@ -234,7 +234,7 @@ export default function TriangleCenters({ config }: { config: TriangleCentersCon
         {([["A", A], ["B", B], ["C", C]] as [string, XY][]).map(([n, p]) => (
           <g key={n}>
             <circle cx={sx(p.x)} cy={sy(p.y)} r={3.2} fill="var(--fg)" />
-            <text x={sx(p.x) + (p.x < (A.x + B.x + C.x) / 3 ? -14 : 8)} y={sy(p.y) + (p.y < (A.y + B.y + C.y) / 3 ? 16 : -6)} fontSize="13" fontStyle="italic" fontFamily="serif" fill="var(--fg)">{n}</text>
+            <text x={sx(p.x) + (p.x < (A.x + B.x + C.x) / 3 ? -14 : 8)} y={sy(p.y) + (p.y < (A.y + B.y + C.y) / 3 ? 16 : -6)} fontSize="13" fontStyle="italic" fontFamily="var(--font-book), serif" fill="var(--fg)">{n}</text>
           </g>
         ))}
       </svg>

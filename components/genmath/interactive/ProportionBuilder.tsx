@@ -80,7 +80,7 @@ export default function ProportionBuilder({ config }: { config: ProportionBuilde
         style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg-2)" }}
       >
         {mn ? "Үндсэн харьцаа:" : "Base ratio:"}{" "}
-        <span className="serif tabular" style={{ fontSize: 15, color: "var(--fg)" }}>
+        <span className="title tabular" style={{ fontSize: 15, color: "var(--fg)" }}>
           {a} {aLabel} : {b} {bLabel}
         </span>
       </div>
@@ -100,7 +100,7 @@ export default function ProportionBuilder({ config }: { config: ProportionBuilde
         >
           <div className="flex items-baseline gap-2">
             <span
-              className="serif tabular"
+              className="title tabular"
               style={{
                 fontSize: 30,
                 lineHeight: 1,
@@ -136,7 +136,7 @@ export default function ProportionBuilder({ config }: { config: ProportionBuilde
         >
           <div className="flex items-baseline gap-2">
             <span
-              className="serif tabular"
+              className="title tabular"
               style={{
                 fontSize: 30,
                 lineHeight: 1,
@@ -174,7 +174,7 @@ export default function ProportionBuilder({ config }: { config: ProportionBuilde
         </button>
 
         <div className="text-center" style={{ minWidth: 96 }}>
-          <div className="serif tabular" style={{ fontSize: 26, lineHeight: 1, color: "var(--fg)" }}>
+          <div className="title tabular" style={{ fontSize: 26, lineHeight: 1, color: "var(--fg)" }}>
             ×{k}
           </div>
           <div className="text-[11px] uppercase tracking-wide" style={{ color: "var(--fg-3)" }}>
@@ -212,7 +212,7 @@ export default function ProportionBuilder({ config }: { config: ProportionBuilde
           <span className="inline-flex items-center justify-center gap-2 font-medium">
             <Check className="h-4 w-4" />
             {knownLabel} = {knownValue} — {mn ? "тэгэхээр" : "so you need"}{" "}
-            <strong className="serif tabular" style={{ fontSize: 16, color: "#2f9e6e" }}>
+            <strong className="title tabular" style={{ fontSize: 16, color: "#2f9e6e" }}>
               {answer} {missingToken.plural}
             </strong>
             {mn ? " хэрэгтэй" : ""}
@@ -221,12 +221,12 @@ export default function ProportionBuilder({ config }: { config: ProportionBuilde
           <>
             <span style={{ color: "var(--fg)" }}>
               {knownLabel} {mn ? "одоо" : "is now"}{" "}
-              <span className="serif tabular" style={{ fontSize: 15, color: "var(--fg)" }}>
+              <span className="title tabular" style={{ fontSize: 15, color: "var(--fg)" }}>
                 {knownScaled}
               </span>
             </span>
             {" — "}{mn ? "зорилго:" : "aim for"}{" "}
-            <span className="serif tabular" style={{ fontSize: 15, color: "var(--accent)" }}>
+            <span className="title tabular" style={{ fontSize: 15, color: "var(--accent)" }}>
               {knownValue}
             </span>
           </>

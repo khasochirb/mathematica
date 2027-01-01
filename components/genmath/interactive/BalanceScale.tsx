@@ -26,7 +26,7 @@ export default function BalanceScale({ config }: { config: BalanceScaleConfig })
     : `${coef === 1 ? "" : coef}x = ${rhs}`;
 
   const XBox = () => (
-    <span className="serif grid place-items-center" style={{ width: 40, height: 30, borderRadius: 6, background: color, color: "#fff", fontStyle: "italic", fontSize: 15 }}>x</span>
+    <span className="title grid place-items-center" style={{ width: 40, height: 30, borderRadius: 6, background: color, color: "#fff", fontStyle: "italic", fontSize: 15 }}>x</span>
   );
   const Weight = () => (
     <span style={{ width: 18, height: 18, borderRadius: "50%", background: "var(--fg-2)", display: "inline-block" }} />
@@ -52,13 +52,13 @@ export default function BalanceScale({ config }: { config: BalanceScaleConfig })
 
   return (
     <div className="rounded-2xl p-4 sm:p-5" style={{ background: "var(--bg-1)", border: "1px solid var(--line)" }}>
-      <div className="text-center serif tabular" style={{ fontSize: 20, color: "var(--fg)" }}>{equation}</div>
+      <div className="text-center title tabular" style={{ fontSize: 20, color: "var(--fg)" }}>{equation}</div>
 
       {/* Beam + pans */}
       <div className="mt-4 flex items-stretch gap-3">
         <Pan xs={leftXs} weights={leftWeights} />
         <div className="grid place-items-center px-1">
-          <span className="serif" style={{ fontSize: 22, color: "var(--fg-3)" }}>=</span>
+          <span className="title" style={{ fontSize: 22, color: "var(--fg-3)" }}>=</span>
         </div>
         <Pan xs={0} weights={rightWeights} />
       </div>
@@ -95,7 +95,7 @@ export default function BalanceScale({ config }: { config: BalanceScaleConfig })
 
       {solved && (
         <div className="mt-4 rounded-xl p-3 text-center text-[15px]" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg-1)" }}>
-          <b className="serif tabular" style={{ color: "var(--accent)" }}>x = {answer}</b>
+          <b className="title tabular" style={{ color: "var(--accent)" }}>x = {answer}</b>
         </div>
       )}
 

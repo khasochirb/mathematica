@@ -148,7 +148,7 @@ export default function Solid3D({ config }: { config: Solid3DConfig }) {
       <div className="text-[11px] uppercase tracking-wide" style={{ color: "var(--fg-3)" }}>{label}</div>
       <div className="mt-1 flex items-center gap-1.5">
         <button type="button" onClick={() => set(Math.max(min, val - 1))} disabled={val <= min} aria-label={mn ? `${label}: багасгах` : `Decrease ${label}`} className="gm-press grid h-8 w-8 place-items-center rounded-full disabled:opacity-35" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg)" }}><Minus className="h-3.5 w-3.5" /></button>
-        <div className="serif tabular text-center" style={{ minWidth: 20, fontSize: 15, color: col }}>{val}</div>
+        <div className="title tabular text-center" style={{ minWidth: 20, fontSize: 15, color: col }}>{val}</div>
         <button type="button" onClick={() => set(Math.min(max, val + 1))} disabled={val >= max} aria-label={mn ? `${label}: ихэсгэх` : `Increase ${label}`} className="gm-press grid h-8 w-8 place-items-center rounded-full disabled:opacity-35" style={{ background: "var(--accent)", border: "1px solid var(--accent)", color: "var(--accent-ink, #fff)" }}><Plus className="h-3.5 w-3.5" /></button>
       </div>
     </div>
@@ -159,8 +159,8 @@ export default function Solid3D({ config }: { config: Solid3DConfig }) {
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" style={{ maxWidth: 340, display: "block", margin: "0 auto" }}>{draw}</svg>
 
       <div className="mt-2 rounded-xl p-3 text-center text-[13px]" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg-1)" }}>
-        <div className="serif tabular" style={{ color }}>{volLine}</div>
-        <div className="serif tabular mt-1" style={{ color: GEO_BLUE }}>{saLine}</div>
+        <div className="title tabular" style={{ color }}>{volLine}</div>
+        <div className="title tabular mt-1" style={{ color: GEO_BLUE }}>{saLine}</div>
       </div>
 
       <div className="mt-4 flex items-center justify-center gap-4">

@@ -95,32 +95,30 @@ function QuestionHeader({
         </span>
         {eshDomainOf(topic) && (
           <span
-            className="mono text-[10px] uppercase px-2 py-1 rounded-full"
+            className="meta text-[12px] px-2 py-1 rounded-full"
             style={{
               background: "var(--accent-wash)",
               border: "1px solid var(--accent-line)",
               color: "var(--accent)",
-              letterSpacing: "0.06em",
             }}
           >
             {eshDomainOf(topic)!.titleMn}
           </span>
         )}
         <span
-          className="mono text-[10px] uppercase px-2 py-1 rounded-full"
+          className="meta text-[12px] px-2 py-1 rounded-full"
           style={{
             background: "var(--bg-2)",
             border: "1px solid var(--line)",
             color: "var(--fg-2)",
-            letterSpacing: "0.06em",
           }}
         >
           {TOPIC_LABELS[topic] || topic}
         </span>
         {subtopic && (
           <span
-            className="mono text-[10px]"
-            style={{ color: "var(--fg-3)", letterSpacing: "0.04em" }}
+            className="meta text-[12px]"
+            style={{ color: "var(--fg-3)" }}
           >
             {subtopic}
           </span>
@@ -129,8 +127,8 @@ function QuestionHeader({
       <div className="flex items-center gap-2 shrink-0">
         {diff && (
           <span
-            className="mono text-[10px] uppercase px-2 py-1 rounded-full border"
-            style={{ ...diffStyle(diff.token), letterSpacing: "0.06em" }}
+            className="meta text-[12px] px-2 py-1 rounded-full border"
+            style={{ ...diffStyle(diff.token) }}
           >
             {diff.label}
           </span>
@@ -375,20 +373,20 @@ export default function QuestionCard(props: QuestionCardProps) {
         >
           <div className="flex items-center gap-2">
             {!wasAnswered ? (
-              <span className="mono text-[11px] uppercase" style={{ color: "var(--fg-2)", letterSpacing: "0.06em" }}>
+              <span className="meta text-[12px]" style={{ color: "var(--fg-2)" }}>
                 Хариулаагүй
               </span>
             ) : isCorrect ? (
               <>
                 <CheckCircle2 className="w-4 h-4" style={{ color: "var(--accent)" }} />
-                <span className="mono text-[11px] uppercase" style={{ color: "var(--accent)", letterSpacing: "0.06em" }}>
+                <span className="meta text-[12px]" style={{ color: "var(--accent)" }}>
                   Зөв
                 </span>
               </>
             ) : (
               <>
                 <XCircle className="w-4 h-4" style={{ color: "var(--danger)" }} />
-                <span className="mono text-[11px] uppercase" style={{ color: "var(--danger)", letterSpacing: "0.06em" }}>
+                <span className="meta text-[12px]" style={{ color: "var(--danger)" }}>
                   Буруу — Зөв хариу: {question.answer}
                 </span>
               </>
@@ -401,8 +399,8 @@ export default function QuestionCard(props: QuestionCardProps) {
             <div className="mt-3">
               <button
                 onClick={() => setShowSolution(!showSolution)}
-                className="mono text-[11px] uppercase inline-flex items-center gap-1 transition-colors"
-                style={{ color: "var(--accent)", letterSpacing: "0.06em" }}
+                className="meta text-[12px] inline-flex items-center gap-1 transition-colors"
+                style={{ color: "var(--accent)" }}
               >
                 {showSolution ? (
                   <>
@@ -461,12 +459,11 @@ export default function QuestionCard(props: QuestionCardProps) {
       {highlight && (
         <div className="mb-3">
           <span
-            className="mono text-[10px] uppercase px-2 py-1 rounded-full border"
+            className="meta text-[12px] px-2 py-1 rounded-full border"
             style={{
               background: "color-mix(in oklch, var(--warn) 12%, transparent)",
               borderColor: "color-mix(in oklch, var(--warn) 30%, transparent)",
               color: "var(--warn)",
-              letterSpacing: "0.06em",
             }}
           >
             Сайжруулах сэдэв
@@ -553,10 +550,9 @@ export default function QuestionCard(props: QuestionCardProps) {
               <XCircle className="w-5 h-5" style={{ color: "var(--danger)" }} />
             )}
             <p
-              className="mono text-[11px] uppercase"
+              className="meta text-[12px]"
               style={{
                 color: isCorrect ? "var(--accent)" : "var(--danger)",
-                letterSpacing: "0.06em",
               }}
             >
               {isCorrect ? "Зөв байна!" : `Буруу. Зөв хариу: ${question.answer}`}
@@ -568,8 +564,8 @@ export default function QuestionCard(props: QuestionCardProps) {
               <div className="mt-3">
                 <button
                   onClick={() => setShowSolution(!showSolution)}
-                  className="mono text-[11px] uppercase inline-flex items-center gap-1"
-                  style={{ color: "var(--accent)", letterSpacing: "0.06em" }}
+                  className="meta text-[12px] inline-flex items-center gap-1"
+                  style={{ color: "var(--accent)" }}
                 >
                   {showSolution ? (
                     <>
@@ -600,8 +596,8 @@ export default function QuestionCard(props: QuestionCardProps) {
             setLocalSelected(null);
             setShowSolution(false);
           }}
-          className="mt-3 mono text-[11px] uppercase inline-flex items-center gap-1.5 transition-colors"
-          style={{ color: "var(--fg-3)", letterSpacing: "0.06em" }}
+          className="mt-3 meta text-[12px] inline-flex items-center gap-1.5 transition-colors"
+          style={{ color: "var(--fg-3)" }}
         >
           <RotateCcw className="w-3 h-3" /> Дахин бодох
         </button>

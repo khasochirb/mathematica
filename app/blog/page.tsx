@@ -13,16 +13,15 @@ export default function BlogPage() {
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="eyebrow mb-2">Editorial · Journal</div>
         <h1
-          className="serif"
+          className="title"
           style={{
-            fontWeight: 400,
-            fontSize: "clamp(40px, 6vw, 64px)",
+            fontSize: "clamp(34px, 5vw, 50px)",
             letterSpacing: "-0.04em",
             lineHeight: 0.98,
             color: "var(--fg)",
           }}
         >
-          Math <em className="serif-italic" style={{ color: "var(--accent)" }}>insights</em> &amp; study tips
+          Math <em className="title-em" style={{ color: "var(--accent)" }}>insights</em> &amp; study tips
         </h1>
         <p className="mt-5 text-[16px] leading-relaxed max-w-2xl" style={{ color: "var(--fg-2)" }}>
           Articles for Mongolian students and families navigating math education in the US and beyond.
@@ -44,8 +43,8 @@ export default function BlogPage() {
           </div>
           <div className="eyebrow mb-2">Status</div>
           <h2
-            className="serif"
-            style={{ fontWeight: 400, fontSize: 32, letterSpacing: "-0.02em", color: "var(--fg)" }}
+            className="title"
+            style={{ fontSize: 28, letterSpacing: "-0.02em", color: "var(--fg)" }}
           >
             Coming soon.
           </h2>

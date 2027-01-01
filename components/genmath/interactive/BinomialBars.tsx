@@ -108,7 +108,7 @@ export default function BinomialBars({ config }: { config: BinomialBarsConfig })
       {/* readout */}
       <div className="mt-2 rounded-xl p-3 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
         {pick !== null && pick <= n ? (
-          <div className="serif tabular text-[15px]" style={{ color: "var(--fg)" }}>
+          <div className="title tabular text-[15px]" style={{ color: "var(--fg)" }}>
             P(X = {pick}) = {mn ? <>C<sub>{n}</sub><sup>{pick}</sup></> : <>C({n},{pick})</>} · {fmt(p, 2)}
             <sup>{pick}</sup> · {fmt(1 - p, 2)}
             <sup>{n - pick}</sup> = <b style={{ color: "var(--accent)" }}>{pmf[pick].toFixed(4)}</b>
@@ -117,7 +117,7 @@ export default function BinomialBars({ config }: { config: BinomialBarsConfig })
             </span>
           </div>
         ) : showMuSigma ? (
-          <div className="serif tabular text-[15px]" style={{ color: "var(--fg)" }}>
+          <div className="title tabular text-[15px]" style={{ color: "var(--fg)" }}>
             μ = np = <b style={{ color: "var(--accent)" }}>{fmt(mu, 2)}</b>, σ = √(np(1−p)) ={" "}
             <b style={{ color: "var(--accent)" }}>{fmt(sd, 2)}</b>
             <div className="mt-0.5 text-[12px]" style={{ color: "var(--fg-2)" }}>

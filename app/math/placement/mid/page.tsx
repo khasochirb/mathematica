@@ -20,7 +20,7 @@ export default function MidBandPlacementPage() {
           homeLabel: "grades",
           homeLabelMn: "Ангиуд руугаа очих",
           subjectNoun: "grade of Mid school (6–9)",
-          subjectNounMn: "дунд анги (6–9)",
+          subjectNounMn: "анги (6-9)",
           topicHref: (slug) => bandTopicHref("mid", slug),
           title: "Find your Mid school grade",
           titleMn: "Дунд ангид аль ангиас эхлэхээ олоорой",

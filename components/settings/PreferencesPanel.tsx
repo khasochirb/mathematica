@@ -51,8 +51,8 @@ export default function PreferencesPanel() {
     <div className="card-edit p-6 mt-8" style={{ scrollMarginTop: 80 }} id="preferences">
       <div className="eyebrow">{mn ? "Тохиргоо" : "Preferences"}</div>
       <h2
-        className="serif mt-1"
-        style={{ fontWeight: 400, fontSize: 22, letterSpacing: "-0.02em", lineHeight: 1.1 }}
+        className="title mt-1"
+        style={{ fontSize: 19, letterSpacing: "-0.02em", lineHeight: 1.1 }}
       >
         {mn ? "Харагдах байдал" : "Appearance"}
       </h2>

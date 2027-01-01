@@ -44,7 +44,7 @@ export default function PercentChangeFinderView({
         {amount === original && !isIncrease && (
           <div className="absolute top-0 h-full" style={{ left: `${(final / max) * 100}%`, width: `${(change / max) * 100}%`, background: "var(--bg-2)", border: "1px dashed var(--fg-3)" }} />
         )}
-        <span className="absolute right-2 top-1/2 -translate-y-1/2 serif tabular text-[13px]" style={{ color: amount === Math.max(original, final) ? "#fff" : "var(--fg)" }}>
+        <span className="absolute right-2 top-1/2 -translate-y-1/2 title tabular text-[13px]" style={{ color: amount === Math.max(original, final) ? "#fff" : "var(--fg)" }}>
           {money(amount, currency)}
         </span>
       </div>
@@ -58,12 +58,12 @@ export default function PercentChangeFinderView({
         <Row label={mn ? "дараа" : "after"} amount={final} />
       </div>
       <div className="mt-3 flex items-center justify-center gap-2 text-[13px]" style={{ color: "var(--fg-2)" }}>
-        {mn ? <>өөрчлөлт: <b className="serif tabular" style={{ color: "var(--fg)" }}>{money(change, currency)}</b>, анхны дүн: {money(original, currency)}</> : <>change of <b className="serif tabular" style={{ color: "var(--fg)" }}>{money(change, currency)}</b> on {money(original, currency)}</>}
+        {mn ? <>өөрчлөлт: <b className="title tabular" style={{ color: "var(--fg)" }}>{money(change, currency)}</b>, анхны дүн: {money(original, currency)}</> : <>change of <b className="title tabular" style={{ color: "var(--fg)" }}>{money(change, currency)}</b> on {money(original, currency)}</>}
       </div>
       {showAnswer && (
         <div className="gm-fade mt-2 flex justify-center">
           <span
-            className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1 serif tabular"
+            className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1 title tabular"
             style={{ fontSize: 18, background: "var(--accent-wash)", color: "var(--accent)", border: "1px solid var(--accent-line)" }}
           >
             {isIncrease ? <ArrowUp className="h-4 w-4" /> : <ArrowDown className="h-4 w-4" />}

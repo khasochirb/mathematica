@@ -22,12 +22,10 @@ const inputStyle: React.CSSProperties = {
 
 const labelStyle: React.CSSProperties = {
   display: "block",
-  fontSize: 11,
+  fontSize: 12,
   color: "var(--fg-3)",
-  letterSpacing: "0.08em",
-  textTransform: "uppercase",
   marginBottom: 6,
-  fontFamily: "var(--font-mono), ui-monospace, monospace",
+  fontFamily: "inherit",
 };
 
 function SignUpInner() {
@@ -89,10 +87,10 @@ function SignUpInner() {
           <div className="mb-6">
             <span className="badge-edit badge-accent mb-3 inline-flex">Free to join</span>
             <h1
-              className="serif mt-3"
-              style={{ fontWeight: 400, fontSize: 32, letterSpacing: "-0.02em", color: "var(--fg)" }}
+              className="title mt-3"
+              style={{ fontSize: 28, letterSpacing: "-0.02em", color: "var(--fg)" }}
             >
-              Create your <em className="serif-italic" style={{ color: "var(--accent)" }}>account</em>.
+              Create your <em className="title-em" style={{ color: "var(--accent)" }}>account</em>.
             </h1>
             <p className="mt-1.5 text-[13px]" style={{ color: "var(--fg-2)" }}>
               Start practicing math for free today.
@@ -190,7 +188,7 @@ function SignUpInner() {
           </p>
         </div>
 
-        <p className="mt-4 text-center mono text-[11px]" style={{ color: "var(--fg-3)", letterSpacing: "0.04em" }}>
+        <p className="mt-4 text-center meta text-[12px]" style={{ color: "var(--fg-3)" }}>
           By signing up, you agree to our{" "}
           <Link href="/terms" className="underline" style={{ color: "var(--fg-2)" }}>
             Terms

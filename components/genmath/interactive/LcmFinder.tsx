@@ -21,7 +21,7 @@ function gcd(a: number, b: number): number {
 // hangs the genitive off it, so the bold value moves to the front and takes
 // an ending that changes with the numeral — see lib/i18n/mn-numerals.
 function CountOf({ n, mn, noun, en, color }: { n: number; mn: boolean; noun: string; en: string; color: string }) {
-  const value = <b className="serif tabular" style={{ color }}>{n}</b>;
+  const value = <b className="title tabular" style={{ color }}>{n}</b>;
   if (!mn) return <>{en} {value}</>;
   // Ending not yet confirmed (see mnGenitiveApproved): let «тооны» carry the
   // genitive so nothing is glued onto the numeral.
@@ -49,7 +49,7 @@ export default function LcmFinder({ config }: { config: LcmFinderConfig }) {
         return (
           <span
             key={m}
-            className="serif tabular grid place-items-center"
+            className="title tabular grid place-items-center"
             style={{
               minWidth: 34,
               height: 30,
@@ -80,7 +80,7 @@ export default function LcmFinder({ config }: { config: LcmFinderConfig }) {
       >
         <Minus className="h-4 w-4" />
       </button>
-      <div className="serif tabular text-center" style={{ minWidth: 48, fontSize: 20, color: "var(--fg)" }}>
+      <div className="title tabular text-center" style={{ minWidth: 48, fontSize: 20, color: "var(--fg)" }}>
         {val}
       </div>
       <button
@@ -120,22 +120,22 @@ export default function LcmFinder({ config }: { config: LcmFinderConfig }) {
           mn ? (
             <>
               {a} ба {b} тооны хамгийн бага ерөнхий хуваагдагч:{" "}
-              <b className="serif tabular" style={{ color: "var(--accent)" }}>ХБЕХ = {lcm}</b>
+              <b className="title tabular" style={{ color: "var(--accent)" }}>ХБЕХ = {lcm}</b>
             </>
           ) : (
           <>
             Least common multiple of {a} and {b}:{" "}
-            <b className="serif tabular" style={{ color: "var(--accent)" }}>LCM = {lcm}</b>
+            <b className="title tabular" style={{ color: "var(--accent)" }}>LCM = {lcm}</b>
           </>
           )
         ) : (
           mn ? (
             <>
-              {a} ба {b} тооны ХБЕХ нь <b className="serif tabular" style={{ color: "var(--accent)" }}>{lcm}</b>. Түүнд хүрэхийн тулд алгасаж тоолсоор байгаарай.
+              {a} ба {b} тооны ХБЕХ нь <b className="title tabular" style={{ color: "var(--accent)" }}>{lcm}</b>. Түүнд хүрэхийн тулд алгасаж тоолсоор байгаарай.
             </>
           ) : (
           <>
-            LCM of {a} and {b} is <b className="serif tabular" style={{ color: "var(--accent)" }}>{lcm}</b> — keep skip-counting to reach it.
+            LCM of {a} and {b} is <b className="title tabular" style={{ color: "var(--accent)" }}>{lcm}</b> — keep skip-counting to reach it.
           </>
           )
         )}

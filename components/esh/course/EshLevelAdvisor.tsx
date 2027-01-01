@@ -55,7 +55,7 @@ export default function EshLevelAdvisor() {
 
   if (projected >= ESH_COURSE_READY_SCORE) {
     return (
-      <p className="mono text-[11px] mt-6" style={{ color: "var(--fg-3)", letterSpacing: "0.04em" }}>
+      <p className="meta text-[12px] mt-6" style={{ color: "var(--fg-3)" }}>
         Таны сүүлийн тестүүд ≈{projected}/800 — эдгээр курс яг таны түвшинд.
       </p>
     );
@@ -106,8 +106,8 @@ export default function EshLevelAdvisor() {
           )}
           <Link
             href="/math"
-            className="mono text-[11px] uppercase mt-3 inline-flex items-center gap-1"
-            style={{ color: "var(--accent)", letterSpacing: "0.06em" }}
+            className="meta text-[12px] mt-3 inline-flex items-center gap-1"
+            style={{ color: "var(--accent)" }}
           >
             Ерөнхий математикийн курсууд
             <ArrowRight className="w-3 h-3" />

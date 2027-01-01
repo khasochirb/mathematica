@@ -65,13 +65,13 @@ export default function SideSplitter({ config }: { config: SideSplitterConfig })
         {[["A", A], ["B", B], ["C", C], ["D", D], ["E", E]].map(([n, p]: any) => (
           <g key={n}>
             <circle cx={sx(p.x)} cy={sy(p.y)} r={3} fill={n === "D" || n === "E" ? color : "var(--fg)"} />
-            <text x={sx(p.x) + (p.x < 4 ? -11 : 9)} y={sy(p.y) + (p.y > 3.5 ? -6 : 14)} fontSize="12" fontStyle="italic" fontFamily="serif" fill="var(--fg)">{n}</text>
+            <text x={sx(p.x) + (p.x < 4 ? -11 : 9)} y={sy(p.y) + (p.y > 3.5 ? -6 : 14)} fontSize="12" fontStyle="italic" fontFamily="var(--font-book), serif" fill="var(--fg)">{n}</text>
           </g>
         ))}
       </svg>
 
       <div className="mt-2 rounded-xl p-3 text-center text-[14px]" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg-1)" }}>
-        <span className="serif tabular">
+        <span className="title tabular">
           <span style={{ color }}>AD/DB = {ratio(ad, db)}</span> = <span style={{ color: GEO_BLUE }}>AE/EC = {ratio(ae, ec)}</span> <b style={{ color: "#3fa06a" }}>✓</b>
         </span>
         <div className="mt-1 text-[12px]" style={{ color: "var(--fg-2)" }}>{mn ? "DE ∥ BC тул шулуун хаана ч байсан хоёр тал ижил харьцаагаар хуваагдана." : "DE ∥ BC, so the two sides split in the same ratio — wherever the line sits."}</div>

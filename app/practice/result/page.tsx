@@ -18,12 +18,11 @@ function ResultContent() {
       <div className="max-w-md w-full text-center">
         {leveledUp && (
           <div
-            className="mb-6 inline-flex items-center gap-2 px-3 py-1.5 rounded-full mono text-[11px]"
+            className="mb-6 inline-flex items-center gap-2 px-3 py-1.5 rounded-full meta text-[12px]"
             style={{
               background: "var(--accent-wash)",
               border: "1px solid var(--accent-line)",
               color: "var(--accent)",
-              letterSpacing: "0.06em",
             }}
           >
             ↑ LEVEL UP
@@ -38,8 +37,8 @@ function ResultContent() {
         </div>
 
         <div className="eyebrow mb-2">Session · Complete</div>
-        <h1 className="serif" style={{ fontWeight: 400, fontSize: 40, letterSpacing: "-0.03em", color: "var(--fg)" }}>
-          Nicely <em className="serif-italic" style={{ color: "var(--accent)" }}>done</em>.
+        <h1 className="title" style={{ fontSize: 34, letterSpacing: "-0.03em", color: "var(--fg)" }}>
+          Nicely <em className="title-em" style={{ color: "var(--accent)" }}>done</em>.
         </h1>
         <p className="text-[14px] mt-3 mb-8" style={{ color: "var(--fg-2)" }}>
           Great work — keep building that streak.
@@ -52,10 +51,10 @@ function ResultContent() {
             { value: `+${xp}`, label: "XP earned" },
           ].map((s) => (
             <div key={s.label} className="card-edit p-4">
-              <p className="serif tabular" style={{ fontSize: 26, letterSpacing: "-0.02em", color: "var(--accent)" }}>
+              <p className="title tabular" style={{ fontSize: 22, letterSpacing: "-0.02em", color: "var(--accent)" }}>
                 {s.value}
               </p>
-              <p className="mono text-[10px] mt-1 uppercase" style={{ color: "var(--fg-3)", letterSpacing: "0.08em" }}>
+              <p className="meta text-[12px] mt-1" style={{ color: "var(--fg-3)" }}>
                 {s.label}
               </p>
             </div>

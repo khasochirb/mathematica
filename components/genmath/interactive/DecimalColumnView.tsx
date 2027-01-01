@@ -43,7 +43,7 @@ export default function DecimalColumnView({
   const [aMain, aFade] = split(a, aStr);
   const [bMain, bFade] = split(b, bStr);
 
-  const cell = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: 26, lineHeight: 1.5 } as const;
+  const cell = { fontVariantNumeric: "tabular-nums", fontSize: 26, lineHeight: 1.5 } as const;
 
   const Row = ({ main, fade, lead, accent }: { main: string; fade?: string; lead?: string; accent?: boolean }) => (
     <div className="flex justify-end" style={cell}>

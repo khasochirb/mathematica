@@ -232,7 +232,7 @@ export default function Transversal({ config }: { config: TransversalConfig }) {
               <span style={{ color: "var(--fg-3)" }}>{mn ? " · хос солихын тулд дугаартай өнцөг дээр дар" : " · tap any numbered angle to switch pairs"}</span>
             )}
           </div>
-          <div className="mt-0.5 serif tabular text-[15px]" style={{ color: "var(--fg)" }}>
+          <div className="mt-0.5 title tabular text-[15px]" style={{ color: "var(--fg)" }}>
             {relHolds ? (
               meta.rel === "congruent" ? (
                 <>∠{activePair[0]} ≅ ∠{activePair[1]} <span style={{ color: "var(--accent)" }}>({num[activePair[0]].reg.measure}° = {num[activePair[1]].reg.measure}°)</span></>

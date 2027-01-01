@@ -117,8 +117,8 @@ export default function DeleteAccountPanel() {
         {i18n.eyebrow[lang]}
       </div>
       <h3
-        className="serif"
-        style={{ fontWeight: 400, fontSize: 22, letterSpacing: "-0.02em", color: "var(--fg)" }}
+        className="title"
+        style={{ fontSize: 19, letterSpacing: "-0.02em", color: "var(--fg)" }}
       >
         {i18n.title[lang]}
       </h3>

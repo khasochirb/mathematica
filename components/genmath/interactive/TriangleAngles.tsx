@@ -181,11 +181,11 @@ export default function TriangleAngles({ config }: { config: TriangleAnglesConfi
       <div className="mt-2 rounded-xl p-3 text-center text-[15px]" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg-1)" }}>
         {exterior ? (
           <>
-            {mn ? "Гадаад өнцөг" : "Exterior angle"} <span className="serif tabular" style={{ color: GEO_BLUE }}>{exteriorAngle(alpha, beta)}°</span> ={" "}
-            <span className="serif tabular" style={{ color }}>{alpha}° + {beta}°</span> — {mn ? "хоёр хамар бус дотоод өнцөг" : "the two remote interior angles"}
+            {mn ? "Гадаад өнцөг" : "Exterior angle"} <span className="title tabular" style={{ color: GEO_BLUE }}>{exteriorAngle(alpha, beta)}°</span> ={" "}
+            <span className="title tabular" style={{ color }}>{alpha}° + {beta}°</span> — {mn ? "хоёр хамар бус дотоод өнцөг" : "the two remote interior angles"}
           </>
         ) : (
-          <span className="serif tabular">
+          <span className="title tabular">
             <span style={{ color }}>{alpha}°</span> + <span style={{ color: GEO_BLUE }}>{beta}°</span> + <span style={{ color: GREEN }}>{gamma}°</span> = <b>180°</b>
           </span>
         )}
@@ -198,7 +198,7 @@ export default function TriangleAngles({ config }: { config: TriangleAnglesConfi
             <div className="text-[11px] uppercase tracking-wide" style={{ color: "var(--fg-3)" }}>{label as string}</div>
             <div className="mt-1 flex items-center gap-2">
               <button type="button" onClick={() => (set as (f: (v: number) => number) => void)((v) => Math.max(25, v - 5))} disabled={(val as number) <= 25} aria-label={`Decrease ${label}`} className="gm-press grid h-9 w-9 place-items-center rounded-full disabled:opacity-35" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg)" }}><Minus className="h-4 w-4" /></button>
-              <div className="serif tabular text-center" style={{ minWidth: 40, fontSize: 17, color: "var(--fg)" }}>{val as number}°</div>
+              <div className="title tabular text-center" style={{ minWidth: 40, fontSize: 17, color: "var(--fg)" }}>{val as number}°</div>
               <button type="button" onClick={() => (set as (f: (v: number) => number) => void)((v) => { const other = label === "∠B" ? gamma : beta; return Math.min(180 - other - 25, v + 5); })} aria-label={`Increase ${label}`} className="gm-press grid h-9 w-9 place-items-center rounded-full disabled:opacity-35" style={{ background: "var(--accent)", border: "1px solid var(--accent)", color: "var(--accent-ink, #fff)" }}><Plus className="h-4 w-4" /></button>
             </div>
           </div>

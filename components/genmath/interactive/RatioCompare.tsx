@@ -104,7 +104,7 @@ function MixColumn({
 
       {/* ratio readout */}
       <div className="mt-2 text-center">
-        <span className="serif tabular" style={{ fontSize: 20, color: "var(--fg)" }}>
+        <span className="title tabular" style={{ fontSize: 20, color: "var(--fg)" }}>
           {fair ? `${juice} : ${water}` : `${baseA} : ${baseB}`}
         </span>
         {fair && scale > 1 && (

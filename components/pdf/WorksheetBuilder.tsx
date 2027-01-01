@@ -287,7 +287,7 @@ export default function WorksheetBuilder({
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between px-5 pb-3 pt-5 sm:px-6">
-              <h2 className="serif" style={{ fontSize: 24, fontWeight: 400, margin: 0, color: "var(--fg)" }}>{t.title}</h2>
+              <h2 className="title" style={{ fontSize: 20, margin: 0, color: "var(--fg)" }}>{t.title}</h2>
               <button type="button" onClick={close} aria-label={t.close} className="grid h-9 w-9 place-items-center" style={{ color: "var(--fg-2)" }}>
                 <X className="h-5 w-5" />
               </button>

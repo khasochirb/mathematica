@@ -118,7 +118,7 @@ export default function CircleFigure({ config }: { config: CircleFigureConfig })
           );
         })()}
         {/* centre */}
-        {showCenter && <><circle cx={sx(0)} cy={sy(0)} r={3} fill="var(--fg)" /><text x={sx(0) - 6} y={sy(0) + 15} fontSize="12" fontStyle="italic" fontFamily="serif" fill="var(--fg)">O</text></>}
+        {showCenter && <><circle cx={sx(0)} cy={sy(0)} r={3} fill="var(--fg)" /><text x={sx(0) - 6} y={sy(0) + 15} fontSize="12" fontStyle="italic" fontFamily="var(--font-book), serif" fill="var(--fg)">O</text></>}
         {/* points */}
         {points.map((p) => {
           const pt = get(p.id);
@@ -126,14 +126,14 @@ export default function CircleFigure({ config }: { config: CircleFigureConfig })
           return (
             <g key={p.id}>
               <circle cx={sx(pt.x)} cy={sy(pt.y)} r={3.2} fill="var(--fg)" />
-              {(p.label ?? p.id) !== "" && <text x={sx(out.x)} y={sy(out.y) + 4} fontSize="12" textAnchor="middle" fontStyle="italic" fontFamily="serif" fill="var(--fg)">{p.label ?? p.id}</text>}
+              {(p.label ?? p.id) !== "" && <text x={sx(out.x)} y={sy(out.y) + 4} fontSize="12" textAnchor="middle" fontStyle="italic" fontFamily="var(--font-book), serif" fill="var(--fg)">{p.label ?? p.id}</text>}
             </g>
           );
         })}
         {ext && external && (
           <g>
             <circle cx={sx(ext.x)} cy={sy(ext.y)} r={3.2} fill="var(--fg)" />
-            <text x={sx(ext.x) + 8} y={sy(ext.y) + 4} fontSize="12" fontStyle="italic" fontFamily="serif" fill="var(--fg)">{external.label ?? external.id}</text>
+            <text x={sx(ext.x) + 8} y={sy(ext.y) + 4} fontSize="12" fontStyle="italic" fontFamily="var(--font-book), serif" fill="var(--fg)">{external.label ?? external.id}</text>
           </g>
         )}
       </svg>

@@ -71,12 +71,12 @@ export const HUB_ROLE_ICON: Record<HubCardRole, LucideIcon> = {
 export function HubShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen pt-20" style={{ background: "var(--bg)" }}>
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">{children}</div>
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16">{children}</div>
     </div>
   );
 }
 
-// Bordered header: eyebrow · big serif title · mono stats line, with an
+// Bordered header: eyebrow · title · stats line, with an
 // optional right-side block (the ЭШ hub puts the live average there).
 export function HubHeader({
   eyebrow,
@@ -106,10 +106,9 @@ export function HubHeader({
           <div className="eyebrow mb-1.5"><Ht text={eyebrow} /></div>
         )}
         <h1
-          className="serif"
+          className="title"
           style={{
-            fontWeight: 400,
-            fontSize: "clamp(32px, 4vw, 44px)",
+            fontSize: "clamp(27px, 3.4vw, 34px)",
             letterSpacing: "-0.03em",
             lineHeight: 1,
             color: "var(--fg)",
@@ -118,7 +117,7 @@ export function HubHeader({
           <Ht text={title} />
         </h1>
         {statsLine && (
-          <p className="mono mt-2 text-[12px]" style={{ color: "var(--fg-2)" }}>
+          <p className="meta mt-2 text-[12px]" style={{ color: "var(--fg-2)" }}>
             {statsLine}
           </p>
         )}
@@ -174,8 +173,8 @@ export function HubProgressBanner({
             <Ht text={eyebrow} />
           </div>
           <h2
-            className="serif mt-1"
-            style={{ fontWeight: 400, fontSize: 22, letterSpacing: "-0.02em", color: "var(--fg)", lineHeight: 1.1 }}
+            className="title mt-1"
+            style={{ fontSize: 19, letterSpacing: "-0.02em", color: "var(--fg)", lineHeight: 1.1 }}
           >
             <Ht text={title} />
           </h2>
@@ -184,8 +183,8 @@ export function HubProgressBanner({
           </p>
         </div>
         <span
-          className="mono text-[11px] uppercase shrink-0 hidden sm:inline-flex items-center gap-1"
-          style={{ color: "var(--accent)", letterSpacing: "0.06em" }}
+          className="meta text-[12px] shrink-0 hidden sm:inline-flex items-center gap-1"
+          style={{ color: "var(--accent)" }}
         >
           <Ht text={cta} />
           <ChevronRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
@@ -230,26 +229,24 @@ export function HubActionGrid({ cards }: { cards: HubActionCardDef[] }) {
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 mb-1.5 flex-wrap">
                 <h2
-                  className="serif"
-                  style={{ fontWeight: 400, fontSize: 22, letterSpacing: "-0.02em", color: "var(--fg)", lineHeight: 1.1 }}
+                  className="title"
+                  style={{ fontSize: 19, letterSpacing: "-0.02em", color: "var(--fg)", lineHeight: 1.1 }}
                 >
                   <Ht text={c.title} />
                 </h2>
                 {c.badge && (
                   <span
-                    className="mono text-[10px] uppercase px-2 py-0.5 rounded-full"
+                    className="meta text-[12px] px-2 py-0.5 rounded-full"
                     style={
                       c.badge.tone === "accent"
                         ? {
                             background: "color-mix(in oklch, var(--accent) 14%, transparent)",
                             color: "var(--accent)",
-                            letterSpacing: "0.08em",
                           }
                         : {
                             background: "var(--bg-2)",
                             border: "1px solid var(--line)",
                             color: "var(--fg-3)",
-                            letterSpacing: "0.08em",
                           }
                     }
                   >
@@ -313,7 +310,7 @@ export function HubSection({
   return (
     <section id={id} className="mt-12" style={{ scrollMarginTop: 120 }}>
       <div className="flex items-baseline justify-between gap-4 mb-1">
-        <h2 className="serif" style={{ fontWeight: 400, fontSize: 26, letterSpacing: "-0.02em", color: "var(--fg)", lineHeight: 1.15 }}>
+        <h2 className="title" style={{ fontSize: 22, letterSpacing: "-0.02em", color: "var(--fg)", lineHeight: 1.15 }}>
           <Ht text={title} />
         </h2>
         {link && (
@@ -375,7 +372,7 @@ export function HubTestRows({ rows }: { rows: HubTestRow[] }) {
                   key={a.href}
                   href={a.href}
                   aria-label={a.aria}
-                  className={`btn btn-line text-[13px] ${single ? "after:absolute after:inset-0 after:content-['']" : ""}`}
+                  className={`btn btn-line text-[13px] ${single ?"after:absolute after:inset-0 after:content-['']" : ""}`}
                   style={{
                     padding: "7px 12px",
                     minWidth: 40,

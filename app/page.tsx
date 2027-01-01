@@ -222,10 +222,9 @@ export default function HomePage() {
         <div>
           <div className="eyebrow mb-6">{t("hero_eyebrow")}</div>
           <h1
-            className="serif"
+            className="title"
             style={{
-              fontSize: "clamp(56px, 6vw, 104px)",
-              fontWeight: 400,
+              fontSize: "clamp(47px, 5vw, 81px)",
               letterSpacing: "-0.04em",
               lineHeight: 0.96,
               margin: 0,
@@ -248,8 +247,8 @@ export default function HomePage() {
             </Link>
           </div>
           <div
-            className="mono mt-5"
-            style={{ fontSize: 12, color: "var(--fg-3)", maxWidth: "40ch", letterSpacing: "0.02em" }}
+            className="meta mt-5"
+            style={{ fontSize: 12, color: "var(--fg-3)", maxWidth: "40ch" }}
           >
             {lang === "mn"
               ? "Аль ч хөтөлбөр · SAT · AP Calculus · IB · ЭШ"
@@ -260,7 +259,7 @@ export default function HomePage() {
         <aside className="flex flex-col justify-end gap-3.5 self-stretch">
           {/* Sample report card */}
           <div
-            className="mono"
+            className="meta"
             style={{
               background: "var(--bg-1)",
               border: "1px solid var(--line)",
@@ -270,8 +269,8 @@ export default function HomePage() {
             }}
           >
             <div
-              className="flex items-center justify-between mb-4 uppercase"
-              style={{ color: "var(--fg-2)", letterSpacing: "0.1em", fontSize: 10 }}
+              className="flex items-center justify-between mb-4"
+              style={{ color: "var(--fg-2)", fontSize: 12 }}
             >
               <span>{lang === "mn" ? "Жишээ тайлан · Б. Эрдэнэ" : "Sample report · Erdene B."}</span>
               <span>{lang === "mn" ? "· Математик" : "· Math"}</span>
@@ -279,9 +278,9 @@ export default function HomePage() {
             <div className="flex items-end justify-between gap-5">
               <div>
                 <p
-                  className="serif"
+                  className="title"
                   style={{
-                    fontSize: 72,
+                    fontSize: 62,
                     letterSpacing: "-0.03em",
                     lineHeight: 1,
                     color: "var(--fg)",
@@ -290,15 +289,15 @@ export default function HomePage() {
                 >
                   742
                   <sup
-                    className="mono"
+                    className="meta"
                     style={{ fontSize: 20, color: "var(--fg-3)", marginLeft: 4, verticalAlign: "top", top: 6, lineHeight: 1 }}
                   >
                     /800
                   </sup>
                 </p>
                 <div
-                  className="uppercase mt-1.5"
-                  style={{ color: "var(--fg-2)", fontSize: 11, letterSpacing: "0.1em" }}
+                  className="mt-1.5"
+                  style={{ color: "var(--fg-2)", fontSize: 12 }}
                 >
                   {lang === "mn" ? "Таамагласан оноо · ±18" : "Projected score · ±18"}
                 </div>
@@ -332,7 +331,7 @@ export default function HomePage() {
                 <text
                   x="158"
                   y={yFor(PROJECTION_TARGET, SPARK) - 1.7}
-                  className="mono"
+                  className="meta"
                   fontSize="7.5"
                   fill="var(--accent)"
                   textAnchor="end"
@@ -380,7 +379,7 @@ export default function HomePage() {
                     type="button"
                     onClick={() => setSkill(i)}
                     aria-pressed={on}
-                    className="grid items-center gap-3 py-2.5 w-full text-left mono transition-colors"
+                    className="grid items-center gap-3 py-2.5 w-full text-left meta transition-colors"
                     style={{
                       gridTemplateColumns: "1fr 80px 40px",
                       fontSize: 12,
@@ -444,7 +443,7 @@ export default function HomePage() {
           </div>
 
           <div
-            className="flex items-center justify-between mono"
+            className="flex items-center justify-between meta"
             style={{
               background: "var(--bg-1)",
               border: "1px solid var(--line)",
@@ -464,19 +463,19 @@ export default function HomePage() {
                 the human teacher's pass if a nicer phrasing is wanted. */}
             <div style={{ minWidth: 0 }}>
               <div
-                className="uppercase"
-                style={{ color: "var(--fg-2)", fontSize: 11, letterSpacing: "0.1em" }}
+                className=""
+                style={{ color: "var(--fg-2)", fontSize: 12 }}
               >
                 {lang === "mn" ? "Дараагийнх" : "Next up"}
               </div>
               <div aria-live="polite">
                 <div
-                  className="serif mt-1"
-                  style={{ fontSize: 22, color: "var(--fg)", letterSpacing: "-0.01em" }}
+                  className="title mt-1"
+                  style={{ fontSize: 19, color: "var(--fg)", letterSpacing: "-0.01em" }}
                 >
                   {L(SKILLS[skill].name)}
                 </div>
-                <div className="tabular mt-0.5" style={{ color: "var(--fg-2)", fontSize: 11 }}>
+                <div className="tabular mt-0.5" style={{ color: "var(--fg-2)", fontSize: 12 }}>
                   {queueSize(SKILLS[skill].pct)} {lang === "mn" ? "бодлого" : "problems"}
                 </div>
               </div>
@@ -490,14 +489,13 @@ export default function HomePage() {
 
       {/* EXAM STRIP */}
       <div
-        className="flex items-center justify-center flex-wrap gap-4 mono uppercase"
+        className="flex items-center justify-center flex-wrap gap-4 meta"
         style={{
           padding: "24px 40px",
           borderTop: "1px solid var(--line)",
           borderBottom: "1px solid var(--line)",
           color: "var(--fg-3)",
           fontSize: 12,
-          letterSpacing: "0.12em",
           background: "var(--bg-1)",
         }}
       >
@@ -533,26 +531,25 @@ export default function HomePage() {
             className="px-6 py-12 sm:px-10 sm:py-16 border-[color:var(--line)] border-b last:border-b-0 sm:border-b-0 sm:border-r sm:last:border-r-0"
           >
             <div
-              className="serif tabular"
+              className="title tabular"
               style={{
-                fontSize: 88,
+                fontSize: 76,
                 letterSpacing: "-0.04em",
                 lineHeight: 0.95,
-                fontWeight: 400,
                 color: "var(--fg)",
               }}
             >
               {s.big}
               <span
-                className="mono"
+                className="meta"
                 style={{ fontSize: 28, color: "var(--fg-3)", marginLeft: 6, verticalAlign: "top" }}
               >
                 {s.unit}
               </span>
             </div>
             <div
-              className="mono uppercase mt-4"
-              style={{ color: "var(--fg-2)", fontSize: 13, letterSpacing: "0.1em" }}
+              className="meta mt-4"
+              style={{ color: "var(--fg-2)", fontSize: 13 }}
             >
               {s.lbl}
             </div>
@@ -565,10 +562,9 @@ export default function HomePage() {
         <div className="max-w-5xl mx-auto">
           <div className="eyebrow text-center">{t("ways_eye")}</div>
           <h3
-            className="serif text-center mt-3"
+            className="title text-center mt-3"
             style={{
-              fontWeight: 400,
-              fontSize: "clamp(32px, 4vw, 48px)",
+              fontSize: "clamp(27px, 3.4vw, 37px)",
               letterSpacing: "-0.03em",
               margin: "0 auto",
               maxWidth: "18ch",
@@ -583,7 +579,7 @@ export default function HomePage() {
                 <div className="eyebrow">{t("way1_eye")}</div>
                 <span className="badge-edit badge-accent">{t("free_badge")}</span>
               </div>
-              <h4 className="serif mt-3" style={{ fontWeight: 400, fontSize: 28, letterSpacing: "-0.02em" }}>
+              <h4 className="title mt-3" style={{ fontSize: 24, letterSpacing: "-0.02em" }}>
                 {t("way1_t")}
               </h4>
               <p className="mt-3" style={{ color: "var(--fg-1)", fontSize: 15, lineHeight: 1.6, flex: 1 }}>
@@ -596,7 +592,7 @@ export default function HomePage() {
             {/* 1-on-1 tutoring */}
             <div className="card-edit p-8 flex flex-col">
               <div className="eyebrow">{t("way2_eye")}</div>
-              <h4 className="serif mt-3" style={{ fontWeight: 400, fontSize: 28, letterSpacing: "-0.02em" }}>
+              <h4 className="title mt-3" style={{ fontSize: 24, letterSpacing: "-0.02em" }}>
                 {t("way2_t")}
               </h4>
               <p className="mt-3" style={{ color: "var(--fg-1)", fontSize: 15, lineHeight: 1.6, flex: 1 }}>
@@ -627,7 +623,7 @@ export default function HomePage() {
         viz={
           <>
             <div className="flex justify-between items-baseline">
-              <div className="serif" style={{ fontSize: 24, letterSpacing: "-0.02em" }}>
+              <div className="title" style={{ fontSize: 21, letterSpacing: "-0.02em" }}>
                 {lang === "mn" ? "Таамагласан оноо · 8 долоо хоног" : "Projected score · 8 weeks"}
               </div>
               <span className="badge-edit badge-accent live-dot">
@@ -666,7 +662,7 @@ export default function HomePage() {
                   <line key={s} x1={PROJ.x0 - 16} y1={yFor(s, PROJ)} x2="544" y2={yFor(s, PROJ)} />
                 ))}
               </g>
-              <g fontFamily="var(--font-mono)" fontSize="10" fill="var(--fg-3)" textAnchor="end">
+              <g fontSize="10" fill="var(--fg-3)" textAnchor="end">
                 {[800, 720, 640, 560].map((s) => (
                   <text key={s} x={PROJ.x0 - 24} y={yFor(s, PROJ) + 3}>
                     {s}
@@ -686,7 +682,7 @@ export default function HomePage() {
               <text
                 x="542"
                 y={yFor(PROJECTION_TARGET, PROJ) - 5}
-                fontFamily="var(--font-mono)"
+               
                 fontSize="10"
                 fill="var(--accent)"
                 textAnchor="end"
@@ -729,7 +725,7 @@ export default function HomePage() {
                 r="4"
                 fill="var(--accent)"
               />
-              <g fontFamily="var(--font-mono)" fontSize="10" textAnchor="middle">
+              <g fontSize="10" textAnchor="middle">
                 {PROJ_WEEK_LABELS.map((w, i) => (
                   <text
                     key={w}
@@ -783,7 +779,7 @@ export default function HomePage() {
                         <text
                           x={x + w / 2}
                           y={y + 19}
-                          fontFamily="var(--font-mono)"
+                         
                           fontSize="12"
                           textAnchor="middle"
                           fill="var(--fg)"
@@ -797,9 +793,9 @@ export default function HomePage() {
               )}
             </svg>
             <div
-              className="mono"
+              className="meta"
               aria-live="polite"
-              style={{ fontSize: 11, color: "var(--fg-3)", letterSpacing: "0.04em", marginTop: 2 }}
+              style={{ fontSize: 12, color: "var(--fg-3)", marginTop: 2 }}
             >
               {/* No instruction line here on purpose: writing one means
                   writing a Mongolian sentence, and translation is the
@@ -835,7 +831,7 @@ export default function HomePage() {
               className="flex justify-between items-center"
               style={{ padding: "24px 28px", borderBottom: "1px solid var(--line)" }}
             >
-              <div className="serif" style={{ fontSize: 22, letterSpacing: "-0.02em" }}>
+              <div className="title" style={{ fontSize: 19, letterSpacing: "-0.02em" }}>
                 {lang === "mn" ? "Квадрат тэгшитгэл" : "Quadratic equations"}
               </div>
               <span className="badge-edit badge-accent live-dot">LIVE</span>
@@ -848,8 +844,8 @@ export default function HomePage() {
                 on the result. */}
             <div className="flex items-center gap-3 flex-wrap" style={{ padding: "16px 28px 0" }}>
               <span
-                className="mono uppercase"
-                style={{ color: "var(--fg-2)", fontSize: 11, letterSpacing: "0.08em" }}
+                className="meta"
+                style={{ color: "var(--fg-2)", fontSize: 12 }}
               >
                 {lang === "mn" ? "БОДЛОГО 02 / 05" : "PROBLEM 02 / 05"}
               </span>
@@ -868,14 +864,14 @@ export default function HomePage() {
               </span>
             </div>
             <div
-              className="serif text-center"
+              className="title text-center"
               style={{
                 margin: "14px 28px 0",
                 padding: "26px 20px",
                 border: "1px solid var(--line)",
                 borderRadius: 12,
                 background: "var(--bg-2)",
-                fontSize: "clamp(21px, 2.4vw, 26px)",
+                fontSize: "clamp(18px, 2vw, 20px)",
                 letterSpacing: "-0.01em",
               }}
             >
@@ -889,12 +885,11 @@ export default function HomePage() {
             </div>
             <div style={{ padding: "8px 28px 6px", fontSize: 14 }}>
               <div
-                className="mono uppercase flex items-center justify-between gap-3"
+                className="meta flex items-center justify-between gap-3"
                 style={{
                   padding: "14px 0 4px",
-                  fontSize: 11,
+                  fontSize: 12,
                   color: "var(--fg-2)",
-                  letterSpacing: "0.08em",
                 }}
               >
                 <span>{lang === "mn" ? "Алхам алхмаар" : "Step-by-step"}</span>
@@ -946,7 +941,7 @@ export default function HomePage() {
                       fontSize: 14.5,
                     }}
                   >
-                    <div className="mono" style={{ color: "var(--accent)", fontSize: 10, paddingTop: 3 }}>
+                    <div className="meta" style={{ color: "var(--accent)", fontSize: 12, paddingTop: 3 }}>
                       {s.n}
                     </div>
                     <div
@@ -1011,10 +1006,9 @@ export default function HomePage() {
       >
         <div className="eyebrow">{t("diaspora_eye")}</div>
         <h3
-          className="serif mt-3"
+          className="title mt-3"
           style={{
-            fontWeight: 400,
-            fontSize: "clamp(40px, 5vw, 56px)",
+            fontSize: "clamp(34px, 4.2vw, 44px)",
             letterSpacing: "-0.03em",
             margin: "12px auto 0",
             maxWidth: "20ch",
@@ -1068,10 +1062,9 @@ export default function HomePage() {
         }}
       >
         <h2
-          className="serif"
+          className="title"
           style={{
-            fontWeight: 400,
-            fontSize: "clamp(48px, 5vw, 88px)",
+            fontSize: "clamp(40px, 4.2vw, 69px)",
             letterSpacing: "-0.04em",
             lineHeight: 0.98,
             margin: "0 auto",
@@ -1121,13 +1114,12 @@ function FeatSection({
       <div className={reverse ? "lg:order-2" : "lg:order-1"}>
         <div className="eyebrow">{eyebrow}</div>
         <h3
-          className="serif"
+          className="title"
           style={{
-            fontSize: 44,
+            fontSize: 38,
             letterSpacing: "-0.03em",
             margin: "14px 0 18px",
-            fontWeight: 400,
-          }}
+            }}
         >
           {title}
         </h3>
@@ -1153,11 +1145,10 @@ function FeatSection({
               }}
             >
               <span
-                className="mono uppercase"
+                className="meta"
                 style={{
                   color: "var(--accent)",
-                  fontSize: 10,
-                  letterSpacing: "0.1em",
+                  fontSize: 12,
                   paddingTop: 2,
                 }}
               >
@@ -1170,7 +1161,7 @@ function FeatSection({
       </div>
 
       <div
-        className={`flex flex-col gap-4 ${reverse ? "lg:order-1" : "lg:order-2"}`}
+        className={`flex flex-col gap-4 ${reverse ?"lg:order-1" : "lg:order-2"}`}
         style={{
           position: "relative",
           padding: vizPadding ? 32 : 0,

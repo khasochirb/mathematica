@@ -252,3 +252,16 @@ export function gradeSection2(
   }
   return { totalEarned, totalMax, perSubproblem };
 }
+
+/** Section 2 as the student meets it: one problem ("2.1") with its parts. */
+export function section2Problems(items: Section2Item[]): { id: string; items: Section2Item[] }[] {
+  const byId = new Map<string, Section2Item[]>();
+  for (const item of items) byId.set(item.problem, [...(byId.get(item.problem) ?? []), item]);
+  return Array.from(byId, ([id, list]) => ({ id, items: list.sort((a, b) => a.subproblem - b.subproblem) }));
+}
+
+/**
+ * A session flags questions by number. Section 2 problems have none, so they
+ * take numbers no Section 1 question can have.
+ */
+export const section2FlagNumber = (index: number) => 101 + index;

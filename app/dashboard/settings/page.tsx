@@ -44,7 +44,7 @@ export default function SettingsPage() {
     return (
       <div className="min-h-screen pt-20" style={{ background: "var(--bg)" }}>
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <p className="mono text-[12px]" style={{ color: "var(--fg-3)" }}>
+          <p className="meta text-[12px]" style={{ color: "var(--fg-3)" }}>
             {mn ? "Ачааллаж байна…" : "Loading…"}
           </p>
         </div>
@@ -58,10 +58,9 @@ export default function SettingsPage() {
         <div className="mb-8 pb-6" style={{ borderBottom: "1px solid var(--line)" }}>
           <div className="eyebrow mb-1.5">{mn ? "Бүртгэл" : "Account"}</div>
           <h1
-            className="serif"
+            className="title"
             style={{
-              fontWeight: 400,
-              fontSize: "clamp(32px, 4vw, 44px)",
+              fontSize: "clamp(27px, 3.4vw, 34px)",
               letterSpacing: "-0.03em",
               lineHeight: 1,
               color: "var(--fg)",
@@ -69,7 +68,7 @@ export default function SettingsPage() {
           >
             {mn ? "Тохиргоо" : "Settings"}
           </h1>
-          <p className="mono mt-2 text-[12px]" style={{ color: "var(--fg-2)" }}>
+          <p className="meta mt-2 text-[12px]" style={{ color: "var(--fg-2)" }}>
             {user.displayName || user.username} · {user.email}
           </p>
         </div>
@@ -83,8 +82,8 @@ export default function SettingsPage() {
         <div className="card-edit p-6">
           <div className="eyebrow">{mn ? "Таны бүртгэл" : "Your account"}</div>
           <h2
-            className="serif mt-1"
-            style={{ fontWeight: 400, fontSize: 22, letterSpacing: "-0.02em", lineHeight: 1.1 }}
+            className="title mt-1"
+            style={{ fontSize: 19, letterSpacing: "-0.02em", lineHeight: 1.1 }}
           >
             {user.displayName || user.username}
           </h2>
@@ -96,7 +95,7 @@ export default function SettingsPage() {
             ].map(([k, v]) => (
               <div key={k} className="flex justify-between gap-4 py-1.5">
                 <dt style={{ color: "var(--fg-3)" }}>{k}</dt>
-                <dd className="mono" style={{ color: "var(--fg-1)" }}>
+                <dd className="meta" style={{ color: "var(--fg-1)" }}>
                   {v}
                 </dd>
               </div>

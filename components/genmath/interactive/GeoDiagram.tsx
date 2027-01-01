@@ -35,7 +35,7 @@ export function PointDot({ x, y, label, dx = 0, dy = 0 }: { x: number; y: number
     <g>
       <circle cx={x} cy={y} r={3.4} fill="var(--fg)" />
       {label && (
-        <text x={x + 7 + dx} y={y - 7 + dy} fontSize="13" fontStyle="italic" fontFamily="serif" fill="var(--fg)">
+        <text x={x + 7 + dx} y={y - 7 + dy} fontSize="13" fontStyle="italic" fontFamily="var(--font-book), serif" fill="var(--fg)">
           {label}
         </text>
       )}
@@ -218,7 +218,7 @@ export default function GeoDiagram({ spec }: { spec: GeoDiagramSpec }) {
         y={at.y}
         fontSize="12.5"
         textAnchor="middle"
-        fontFamily="serif"
+        fontFamily="var(--font-book), serif"
         fill={color}
       >
         {label}
@@ -401,7 +401,7 @@ export default function GeoDiagram({ spec }: { spec: GeoDiagramSpec }) {
   const renderObject = (o: GeoObjectSpec, i: number) => {
     if (o.kind === "text") {
       return (
-        <text key={i} className="gm-fade" style={delay(i, 0.3)} x={px(get(o.at).x)} y={py(get(o.at).y) + 4} fontSize="12.5" textAnchor="middle" fontFamily="serif" fill={resolveColor(o.color, "var(--fg)")}>
+        <text key={i} className="gm-fade" style={delay(i, 0.3)} x={px(get(o.at).x)} y={py(get(o.at).y) + 4} fontSize="12.5" textAnchor="middle" fontFamily="var(--font-book), serif" fill={resolveColor(o.color, "var(--fg)")}>
           {o.label}
         </text>
       );
@@ -530,7 +530,7 @@ export default function GeoDiagram({ spec }: { spec: GeoDiagramSpec }) {
           return (
             <g key={p.id} className="gm-fade" style={{ animationDelay: `${dotDelay.toFixed(2)}s` }}>
               <PointDot x={px(p.x)} y={py(p.y)} />
-              <text x={l.x} y={l.y} textAnchor="middle" fontSize="13" fontStyle="italic" fontFamily="serif" fill="var(--fg)">
+              <text x={l.x} y={l.y} textAnchor="middle" fontSize="13" fontStyle="italic" fontFamily="var(--font-book), serif" fill="var(--fg)">
                 {p.label ?? p.id}
               </text>
             </g>

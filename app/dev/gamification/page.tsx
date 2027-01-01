@@ -92,12 +92,12 @@ export default function GamificationPreviewPage() {
     <div className="min-h-screen pt-20" style={{ background: "var(--bg)" }}>
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16">
         <div className="eyebrow mb-2">Dev preview</div>
-        <h1 className="serif mb-2" style={{ fontWeight: 400, fontSize: 34, color: "var(--fg)" }}>
+        <h1 className="title mb-2" style={{ fontSize: 29, color: "var(--fg)" }}>
           Gamification surfaces
         </h1>
         <p className="mb-10 text-[14px]" style={{ color: "var(--fg-2)", maxWidth: "60ch" }}>
           Six synthetic attempt logs run through the real{" "}
-          <code className="mono text-[12px]">summarize()</code>. Clock pinned to 10 June 2026, 20:00.
+          <code className="meta text-[12px]">summarize()</code>. Clock pinned to 10 June 2026, 20:00.
         </p>
 
         <div className="space-y-12">
@@ -106,11 +106,11 @@ export default function GamificationPreviewPage() {
             return (
               <section key={p.name}>
                 <div className="mb-3">
-                  <h2 className="serif" style={{ fontWeight: 400, fontSize: 20, color: "var(--fg)" }}>
+                  <h2 className="title" style={{ fontSize: 17, color: "var(--fg)" }}>
                     {p.name}
                   </h2>
                   <p className="text-[13px]" style={{ color: "var(--fg-3)" }}>
-                    {p.note} · <span className="mono tabular">L{summary.level.level} · {summary.level.xp} xp</span>
+                    {p.note} · <span className="meta tabular">L{summary.level.level} · {summary.level.xp} xp</span>
                   </p>
                 </div>
                 <div className="space-y-4">

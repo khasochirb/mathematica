@@ -158,7 +158,7 @@ export default function DotPlot({ config }: { config: DotPlotConfig }) {
       >
         {mode === "meanMedian" ? (
           <>
-            <div className="serif tabular text-[15px]" style={{ color: "var(--fg)" }}>
+            <div className="title tabular text-[15px]" style={{ color: "var(--fg)" }}>
               {mn ? "дундаж" : "mean"} = <b style={{ color: "var(--accent)" }}>{fmt(mu)}</b> · {mn ? "медиан" : "median"} ={" "}
               <b style={{ color: GEO_BLUE }}>{fmt(med)}</b>
             </div>
@@ -173,12 +173,12 @@ export default function DotPlot({ config }: { config: DotPlotConfig }) {
             </div>
           </>
         ) : pick !== null ? (
-          <div className="serif tabular text-[15px]" style={{ color: "var(--fg)" }}>
+          <div className="title tabular text-[15px]" style={{ color: "var(--fg)" }}>
             {mn ? "хазайлт" : "deviation"}: {data[pick]} − {fmt(mu)} ={" "}
             <b style={{ color: data[pick] >= mu ? GREEN : RED }}>{fmt(data[pick] - mu)}</b>
           </div>
         ) : (
-          <div className="serif tabular text-[15px]" style={{ color: "var(--fg)" }}>
+          <div className="title tabular text-[15px]" style={{ color: "var(--fg)" }}>
             σ = <b style={{ color: "var(--accent)" }}>{fmt(sd)}</b>
             <span className="ml-2 text-[12px]" style={{ color: "var(--fg-2)" }}>
               {mn ? "— савхны ердийн урт; цэг дээр дарж хазайлтыг нь хар" : "— the typical stick length; tap a dot for its deviation"}

@@ -1,30 +1,20 @@
-import { HubShell, HubHeader } from "@/components/hub/HubKit";
-import IbPracticeSets from "@/components/ib/IbPracticeSets";
+import { HubHeader, HubShell, Ht } from "@/components/hub/HubKit";
+import IbTestList from "@/components/ib/IbTestList";
+import { listIbPapers } from "@/lib/ib-test";
 
-export const metadata = { title: "IB Math — Practice sets" };
+export const metadata = { title: "IB Math papers" };
 
-// The Tests tab's landing.
-//
-// Like SAT's, this route held only test/[testId]/[paper], so the tab had
-// nowhere to point. The practice sets already existed as a component on
-// the hub page; this gives them their own destination under the tab that
-// names them, rather than making the hub page the only way in.
 export default function IbTestsPage() {
+  const n = (level: string) => listIbPapers().filter((p) => p.level === level).length;
   return (
     <HubShell>
       <HubHeader
-        eyebrow="IB Mathematics · Analysis & Approaches"
-        title="Practice sets"
-        statsLine={<>AA SL and AA HL · marked to markscheme standard</>}
+        back="/practice/ib"
+        eyebrow={{ en: "IB Math AA", mn: "IB Math AA" }}
+        title={{ en: "Tests", mn: "Тестүүд" }}
+        statsLine={<Ht text={{ en: `AA SL: ${n("sl")} papers · AA HL: ${n("hl")} papers`, mn: `AA SL: ${n("sl")} тест · AA HL: ${n("hl")} тест` }} />}
       />
-      <div>
-        <div className="eyebrow mb-4">Practice sets — AA SL</div>
-        <IbPracticeSets level="sl" />
-      </div>
-      <div className="mt-10">
-        <div className="eyebrow mb-4">Practice sets — AA HL</div>
-        <IbPracticeSets level="hl" />
-      </div>
+      <IbTestList />
     </HubShell>
   );
 }

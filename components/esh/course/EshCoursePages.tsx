@@ -23,9 +23,9 @@ function TopicMissing() {
       style={{ background: "var(--bg)" }}
     >
       <div className="text-center">
-        <p className="serif" style={{ fontWeight: 400, fontSize: 22, color: "var(--fg)" }}>
+        <p className="title" style={{ fontSize: 19, color: "var(--fg)" }}>
           Сэдэв{" "}
-          <em className="serif-italic" style={{ color: "var(--accent)" }}>
+          <em className="title-em" style={{ color: "var(--accent)" }}>
             олдсонгүй
           </em>
           .

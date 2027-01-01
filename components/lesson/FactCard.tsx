@@ -5,7 +5,7 @@ import type { LessonFact } from "@/lib/lesson-types";
 export default function FactCard({ fact }: { fact: LessonFact }) {
   return (
     <div className="card-edit p-5">
-      <p className="serif mb-2" style={{ fontWeight: 400, fontSize: 14, color: "var(--accent)" }}>
+      <p className="title mb-2" style={{ fontSize: 14, color: "var(--accent)" }}>
         {fact.title}
       </p>
       <div className="q-math text-[15px] mb-2" style={{ color: "var(--fg)" }}>

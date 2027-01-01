@@ -40,7 +40,7 @@ export default function GeometryCoursePage() {
           <div className="eyebrow">{mn ? "Курсууд" : "Courses"}</div>
         </div>
 
-        <h1 className="serif" style={{ fontWeight: 400, fontSize: "clamp(36px, 5vw, 60px)", letterSpacing: "-0.04em", lineHeight: 1, color: "var(--fg)" }}>
+        <h1 className="title" style={{ fontSize: "clamp(30px, 4.2vw, 47px)", letterSpacing: "-0.04em", lineHeight: 1, color: "var(--fg)" }}>
           {mn ? "Геометр" : "Geometry"}
         </h1>
         <p className="mt-4 mb-8" style={{ color: "var(--fg-1)", fontSize: 17, maxWidth: "56ch" }}>
@@ -56,7 +56,7 @@ export default function GeometryCoursePage() {
               <Sparkles className="h-4.5 w-4.5" />
             </span>
             <div className="flex-1 min-w-0">
-              <p className="serif" style={{ fontSize: 16, color: "var(--fg)" }}>
+              <p className="title" style={{ fontSize: 16, color: "var(--fg)" }}>
                 {mn ? <>Таны түвшин: <b style={{ color: "var(--accent)" }}>{placement.level}</b></> : <>You&apos;re at the <b style={{ color: "var(--accent)" }}>{placement.level}</b> level</>}
               </p>
               <p className="text-[13px] mt-0.5" style={{ color: "var(--fg-2)" }}>
@@ -65,7 +65,7 @@ export default function GeometryCoursePage() {
                   : (mn ? <>Та бүх сэдэвт хүчтэй байна. Хүссэн үедээ дахин өгөөрэй.</> : <>You&apos;re strong across the board. Retake anytime.</>)}
               </p>
             </div>
-            <span className="mono text-[11px] flex-shrink-0" style={{ color: "var(--accent)" }}>{mn ? "Дахин өгөх →" : "Retake →"}</span>
+            <span className="meta text-[12px] flex-shrink-0" style={{ color: "var(--accent)" }}>{mn ? "Дахин өгөх →" : "Retake →"}</span>
           </Link>
         ) : (
           <Link href="/math/geometry/placement" className="card-edit p-4 mb-8 flex items-center gap-4" style={{ textDecoration: "none", borderColor: "var(--accent-line)", background: "var(--accent-wash)" }}>
@@ -73,7 +73,7 @@ export default function GeometryCoursePage() {
               <Sparkles className="h-4.5 w-4.5" />
             </span>
             <div className="flex-1 min-w-0">
-              <p className="serif" style={{ fontSize: 16, color: "var(--fg)" }}>{mn ? "Түвшин тогтоох тест өгөх" : "Take the placement test"}</p>
+              <p className="title" style={{ fontSize: 16, color: "var(--fg)" }}>{mn ? "Түвшин тогтоох тест өгөх" : "Take the placement test"}</p>
               <p className="text-[13px] mt-0.5" style={{ color: "var(--fg-2)" }}>
                 {mn ? "Богино дасан зохицдог тест таны түвшинг тогтоож, танд хамгийн чухал бүлгүүдийг тэмдэглэнэ." : "A quick adaptive test finds your level and marks the units most important for you."}
               </p>
@@ -106,12 +106,12 @@ export default function GeometryCoursePage() {
                     (e.currentTarget as HTMLAnchorElement).style.background = "";
                   }}
                 >
-                  <span className="mono text-[11px] flex-shrink-0 tabular mt-1" style={{ color: "var(--accent)", letterSpacing: "0.04em", minWidth: 24 }}>
+                  <span className="meta text-[12px] flex-shrink-0 tabular mt-1" style={{ color: "var(--accent)", minWidth: 24 }}>
                     {String(u.unit).padStart(2, "0")}
                   </span>
                   <span className="flex-1 min-w-0">
                     <span className="flex items-center gap-2 flex-wrap">
-                      <span className="serif" style={{ fontWeight: 400, fontSize: 18, letterSpacing: "-0.01em", color: "var(--fg)" }}>
+                      <span className="title" style={{ fontSize: 17, letterSpacing: "-0.01em", color: "var(--fg)" }}>
                         {cardTitle}
                       </span>
                       {important && (
@@ -124,7 +124,7 @@ export default function GeometryCoursePage() {
                       <MathText text={cardBlurb} />
                     </span>
                   </span>
-                  <span className="mono text-[10px] uppercase mt-1 flex-shrink-0" style={{ color: "var(--accent)", letterSpacing: "0.08em" }}>
+                  <span className="meta text-[12px] mt-1 flex-shrink-0" style={{ color: "var(--accent)" }}>
                     {mn ? "Эхлэх" : "Start"}
                   </span>
                 </TopicLink>
@@ -132,18 +132,18 @@ export default function GeometryCoursePage() {
             ) : (
               <li key={u.slug}>
                 <div className="card-edit p-5 flex items-start gap-4" style={{ opacity: 0.45, cursor: "default" }}>
-                  <span className="mono text-[11px] flex-shrink-0 tabular mt-1" style={{ color: "var(--fg-3)", letterSpacing: "0.04em", minWidth: 24 }}>
+                  <span className="meta text-[12px] flex-shrink-0 tabular mt-1" style={{ color: "var(--fg-3)", minWidth: 24 }}>
                     {String(u.unit).padStart(2, "0")}
                   </span>
                   <span className="flex-1 min-w-0">
-                    <span className="serif block" style={{ fontWeight: 400, fontSize: 18, letterSpacing: "-0.01em", color: "var(--fg)" }}>
+                    <span className="title block" style={{ fontSize: 17, letterSpacing: "-0.01em", color: "var(--fg)" }}>
                       {u.title}
                     </span>
                     <span className="block mt-1 text-[13px]" style={{ color: "var(--fg-2)" }}>
                       <MathText text={u.blurb} />
                     </span>
                   </span>
-                  <span className="mono text-[10px] uppercase mt-1 flex-shrink-0" style={{ color: "var(--fg-3)", letterSpacing: "0.08em" }}>
+                  <span className="meta text-[12px] mt-1 flex-shrink-0" style={{ color: "var(--fg-3)" }}>
                     {mn ? "Удахгүй" : "Soon"}
                   </span>
                 </div>

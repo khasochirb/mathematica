@@ -32,12 +32,12 @@ export default function FractionScaler({ config }: { config: FractionScalerConfi
 
       {/* equivalence readout */}
       <div className="mt-3 flex items-center justify-center gap-3">
-        <span className="serif tabular" style={{ fontSize: 22, color: "var(--fg)" }}>
+        <span className="title tabular" style={{ fontSize: 22, color: "var(--fg)" }}>
           {num}/{den}
         </span>
         <span style={{ color: "var(--fg-3)" }}>=</span>
         <span
-          className="serif tabular rounded-lg px-3 py-1"
+          className="title tabular rounded-lg px-3 py-1"
           style={{ fontSize: 22, background: "var(--accent-wash)", color: "var(--accent)", border: "1px solid var(--accent-line)" }}
         >
           {sNum}/{sDen}
@@ -57,7 +57,7 @@ export default function FractionScaler({ config }: { config: FractionScalerConfi
           <Minus className="h-5 w-5" />
         </button>
         <div className="text-center" style={{ minWidth: 110 }}>
-          <div className="serif tabular" style={{ fontSize: 22, color: "var(--fg)" }}>
+          <div className="title tabular" style={{ fontSize: 22, color: "var(--fg)" }}>
             × {n}
           </div>
           <div className="text-[11px] uppercase tracking-wide" style={{ color: "var(--fg-3)" }}>

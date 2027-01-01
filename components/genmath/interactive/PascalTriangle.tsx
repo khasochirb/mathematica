@@ -173,7 +173,7 @@ export default function PascalTriangle({ config }: { config: PascalTriangleConfi
       <div className="mt-2 rounded-xl p-3 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
         {mode === "build" &&
           (pick && pick[0] > 0 ? (
-            <div className="serif tabular text-[15px]" style={{ color: "var(--fg)" }}>
+            <div className="title tabular text-[15px]" style={{ color: "var(--fg)" }}>
               <b style={{ color: "var(--accent)" }}>{allRows[pick[0]][pick[1]]}</b> ={" "}
               {parents.map(([n, k]) => allRows[n][k]).join(" + ") || (mn ? "1 (ирмэг — дээр нь юу ч алга)" : "1 (an edge — nothing above)")}
             </div>
@@ -207,7 +207,7 @@ export default function PascalTriangle({ config }: { config: PascalTriangleConfi
         )}
         {mode === "combinations" &&
           (pick ? (
-            <div className="serif tabular text-[15px]" style={{ color: "var(--fg)" }}>
+            <div className="title tabular text-[15px]" style={{ color: "var(--fg)" }}>
               {mn ? (
                 // Khas's ruling 6t (5 Oct 2026): Mongolian writes C with n below, k above.
                 <>
@@ -241,7 +241,7 @@ export default function PascalTriangle({ config }: { config: PascalTriangleConfi
             </div>
           ))}
         {mode === "expansion" && (
-          <div className="serif tabular text-[15px]" style={{ color: "var(--fg)" }}>
+          <div className="title tabular text-[15px]" style={{ color: "var(--fg)" }}>
             (a + b)<sup>{expN}</sup> = {allRows[expN].map((c, k) => term(expN, k, c))}
           </div>
         )}

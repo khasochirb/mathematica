@@ -40,14 +40,14 @@ export default function BankTiles({
   }, [user?.id, slugs.join()]);
 
   return (
-    <div className={`grid grid-cols-2 ${columns === 4 ? "md:grid-cols-4" : "md:grid-cols-3"} gap-2.5`}>
+    <div className={`grid grid-cols-2 ${columns === 4 ?"md:grid-cols-4" : "md:grid-cols-3"} gap-2.5`}>
       {topics.map((t) => (
         <Link
           key={t.slug}
           href={hrefs?.[t.slug] ?? `/math/problem-bank/${t.slug}`}
           className="card-edit flex flex-col px-4 py-3.5 sm:px-5 sm:py-4"
         >
-          <span className="serif" style={{ fontWeight: 400, fontSize: 19, letterSpacing: "-0.01em", lineHeight: 1.2, color: "var(--fg)" }}>
+          <span className="title" style={{ fontSize: 17, letterSpacing: "-0.01em", lineHeight: 1.2, color: "var(--fg)" }}>
             {mn ? t.titleMn : t.title}
           </span>
           <span className="mt-auto pt-1.5 text-[13px] tabular" style={{ color: "var(--fg-2)" }}>

@@ -78,7 +78,7 @@ export default function ConsentPanel() {
             </p>
           ))}
         </div>
-        <p className="mono mt-4 text-[12px]" style={{ color: "var(--fg-2)" }}>
+        <p className="meta mt-4 text-[12px]" style={{ color: "var(--fg-2)" }}>
           {t.current}: <b style={{ color: "var(--fg)" }}>{status}</b>
           {date ? ` · ${date}` : ""}
         </p>
@@ -90,7 +90,7 @@ export default function ConsentPanel() {
             {t.decline}
           </button>
           {saving && (
-            <span className="mono self-center text-[12px]" style={{ color: "var(--fg-3)" }}>
+            <span className="meta self-center text-[12px]" style={{ color: "var(--fg-3)" }}>
               {t.saving}
             </span>
           )}

@@ -23,7 +23,7 @@ export default function Evaluator({ config }: { config: EvaluatorConfig }) {
 
   return (
     <div className="rounded-2xl p-4 sm:p-5" style={{ background: "var(--bg-1)", border: "1px solid var(--line)" }}>
-      <div className="text-center serif tabular" style={{ fontSize: 26, color: "var(--fg)" }}>
+      <div className="text-center title tabular" style={{ fontSize: 26, color: "var(--fg)" }}>
         {fmtExpr(a, b, varName)}
       </div>
 
@@ -32,17 +32,17 @@ export default function Evaluator({ config }: { config: EvaluatorConfig }) {
         <div className="text-[13px]" style={{ color: "var(--fg-2)" }}>
           {mn ? (
             <>
-              <span className="serif" style={{ fontStyle: "italic", color: "var(--accent)" }}>{varName}</span> ={" "}
-              <b className="serif tabular" style={{ color: "var(--accent)" }}>{v}</b> үед
+              <span className="title" style={{ fontStyle: "italic", color: "var(--accent)" }}>{varName}</span> ={" "}
+              <b className="title tabular" style={{ color: "var(--accent)" }}>{v}</b> үед
             </>
           ) : (
             <>
-              when <span className="serif" style={{ fontStyle: "italic", color: "var(--accent)" }}>{varName}</span> ={" "}
-              <b className="serif tabular" style={{ color: "var(--accent)" }}>{v}</b>
+              when <span className="title" style={{ fontStyle: "italic", color: "var(--accent)" }}>{varName}</span> ={" "}
+              <b className="title tabular" style={{ color: "var(--accent)" }}>{v}</b>
             </>
           )}
         </div>
-        <div className="mt-2 serif tabular" style={{ fontSize: 18, color: "var(--fg)" }}>
+        <div className="mt-2 title tabular" style={{ fontSize: 18, color: "var(--fg)" }}>
           {a === 1 ? "" : `${a} × `}
           <span style={{ color: "var(--accent)" }}>{v}</span>
           {b === 0 ? "" : b < 0 ? ` − ${Math.abs(b)}` : ` + ${b}`}

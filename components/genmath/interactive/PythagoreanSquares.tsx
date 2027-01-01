@@ -62,7 +62,7 @@ export default function PythagoreanSquares({ config }: { config: PythagoreanSqua
       </svg>
 
       <div className="mt-2 rounded-xl p-3 text-center text-[15px]" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg-1)" }}>
-        <span className="serif tabular">
+        <span className="title tabular">
           <span style={{ color }}>{a * a}</span> + <span style={{ color: GEO_BLUE }}>{b * b}</span> = <b style={{ color: "#3fa06a" }}>{a * a + b * b}</b>
         </span>
         <div className="mt-1 text-[12px]" style={{ color: "var(--fg-2)" }}>c = √{a * a + b * b} = {fmt(c)}{Number.isInteger(c) ? (mn ? " (бүхэл тоо: Пифагорын гурвал!)" : " (a whole number — a Pythagorean triple!)") : ""}</div>
@@ -74,7 +74,7 @@ export default function PythagoreanSquares({ config }: { config: PythagoreanSqua
             <div className="text-[11px] uppercase tracking-wide" style={{ color: "var(--fg-3)" }}>{mn ? "катет" : "leg"} {label}</div>
             <div className="mt-1 flex items-center gap-2">
               <button type="button" onClick={() => set((v: number) => Math.max(2, v - 1))} disabled={val <= 2} aria-label={`Decrease ${label}`} className="gm-press grid h-9 w-9 place-items-center rounded-full disabled:opacity-35" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg)" }}><Minus className="h-4 w-4" /></button>
-              <div className="serif tabular text-center" style={{ minWidth: 28, fontSize: 17, color: col }}>{val}</div>
+              <div className="title tabular text-center" style={{ minWidth: 28, fontSize: 17, color: col }}>{val}</div>
               <button type="button" onClick={() => set((v: number) => Math.min(8, v + 1))} disabled={val >= 8} aria-label={`Increase ${label}`} className="gm-press grid h-9 w-9 place-items-center rounded-full disabled:opacity-35" style={{ background: "var(--accent)", border: "1px solid var(--accent)", color: "var(--accent-ink, #fff)" }}><Plus className="h-4 w-4" /></button>
             </div>
           </div>

@@ -81,7 +81,7 @@ export default function DealCompare({ config }: { config: DealCompareConfig }) {
               {/* Headline price */}
               <div className="mt-2 flex items-baseline gap-1.5">
                 <span
-                  className="serif tabular"
+                  className="title tabular"
                   style={{ fontSize: 32, lineHeight: 1, color: "var(--fg)" }}
                 >
                   {formatMoney(deal.price, currency ?? "$")}
@@ -107,7 +107,7 @@ export default function DealCompare({ config }: { config: DealCompareConfig }) {
                     style={{ color: isBest ? "#2f9e6e" : "var(--fg-3)" }}
                   />
                   <span
-                    className="serif tabular text-[14px] font-medium"
+                    className="title tabular text-[14px] font-medium"
                     style={{ color: isBest ? "#2f9e6e" : "var(--fg)" }}
                   >
                     {mn ? `1 ${unit}: ${formatMoney(Number(unitPrices[i].toFixed(2)), currency ?? "$")}` : `${formatMoney(Number(unitPrices[i].toFixed(2)), currency ?? "$")} per ${unit}`}

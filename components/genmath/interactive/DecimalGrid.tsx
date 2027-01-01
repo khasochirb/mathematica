@@ -45,7 +45,7 @@ export default function DecimalGrid({ config }: { config: DecimalGridConfig }) {
         <Minus className="h-5 w-5" />
       </button>
       <div className="text-center" style={{ minWidth: 78 }}>
-        <div className="serif tabular" style={{ fontSize: 18, color: "var(--fg)" }}>
+        <div className="title tabular" style={{ fontSize: 18, color: "var(--fg)" }}>
           {label}
         </div>
         <div className="text-[11px] uppercase tracking-wide" style={{ color: "var(--fg-3)" }}>
@@ -78,12 +78,12 @@ export default function DecimalGrid({ config }: { config: DecimalGridConfig }) {
 
       {/* readout: decimal = fraction, with the place-value split */}
       <div className="mt-3 flex flex-wrap items-center justify-center gap-3">
-        <span className="serif tabular" style={{ fontSize: 26, color: "var(--fg)" }}>
+        <span className="title tabular" style={{ fontSize: 26, color: "var(--fg)" }}>
           {value}
         </span>
         <span style={{ color: "var(--fg-3)" }}>=</span>
         <span
-          className="serif tabular rounded-lg px-3 py-1"
+          className="title tabular rounded-lg px-3 py-1"
           style={{ fontSize: 22, background: "var(--accent-wash)", color: "var(--accent)", border: "1px solid var(--accent-line)" }}
         >
           {h}/100

@@ -74,7 +74,7 @@ export default function VectorGraph({ config }: { config: VectorGraphConfig }) {
       <div className="text-[11px] uppercase tracking-wide" style={{ color: "var(--fg-3)" }}>{label}</div>
       <div className="mt-1 flex items-center gap-2">
         <button type="button" onClick={() => set((v) => Math.max(-4, v - 1))} disabled={val <= -4} aria-label={mn ? `${label}: багасгах` : `Decrease ${label}`} className="gm-press grid h-9 w-9 place-items-center rounded-full disabled:opacity-35" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg)" }}><Minus className="h-4 w-4" /></button>
-        <div className="serif tabular text-center" style={{ minWidth: 34, fontSize: 16, color }}>{val}</div>
+        <div className="title tabular text-center" style={{ minWidth: 34, fontSize: 16, color }}>{val}</div>
         <button type="button" onClick={() => set((v) => Math.min(4, v + 1))} disabled={val >= 4} aria-label={mn ? `${label}: ихэсгэх` : `Increase ${label}`} className="gm-press grid h-9 w-9 place-items-center rounded-full disabled:opacity-35" style={{ background: "var(--accent)", border: "1px solid var(--accent)", color: "var(--accent-ink, #fff)" }}><Plus className="h-4 w-4" /></button>
       </div>
     </div>
@@ -140,7 +140,7 @@ export default function VectorGraph({ config }: { config: VectorGraphConfig }) {
       </div>
 
       <div className="mt-2 flex justify-center text-[14px]">
-        <span className="serif tabular" style={{ color: GEO_ACCENT }}>{eqnText}</span>
+        <span className="title tabular" style={{ color: GEO_ACCENT }}>{eqnText}</span>
       </div>
 
       {/* readouts */}
@@ -149,11 +149,11 @@ export default function VectorGraph({ config }: { config: VectorGraphConfig }) {
           <>
             <div className="rounded-xl p-2.5 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
               <div className="text-[10px] uppercase tracking-wide" style={{ color: GEO_BLUE }}>{mn ? "алхалт" : "the walk"}</div>
-              <div className="serif tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>{mn ? <>зүүн тийш {vx}, хойд зүг {vy}</> : <>{vx} east, {vy} north</>}</div>
+              <div className="title tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>{mn ? <>зүүн тийш {vx}, хойд зүг {vy}</> : <>{vx} east, {vy} north</>}</div>
             </div>
             <div className="rounded-xl p-2.5 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
               <div className="text-[10px] uppercase tracking-wide" style={{ color: GEO_ACCENT }}>{mn ? "урт |v|" : "magnitude |v|"}</div>
-              <div className="serif tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>√({vx}² + {vy}²) = {fmt(mag)}</div>
+              <div className="title tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>√({vx}² + {vy}²) = {fmt(mag)}</div>
             </div>
           </>
         )}
@@ -161,11 +161,11 @@ export default function VectorGraph({ config }: { config: VectorGraphConfig }) {
           <>
             <div className="rounded-xl p-2.5 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
               <div className="text-[10px] uppercase tracking-wide" style={{ color: RED }}>{mn ? "нийлбэр u + v" : "resultant u + v"}</div>
-              <div className="serif tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>⟨{sum.x}, {sum.y}⟩</div>
+              <div className="title tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>⟨{sum.x}, {sum.y}⟩</div>
             </div>
             <div className="rounded-xl p-2.5 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
               <div className="text-[10px] uppercase tracking-wide" style={{ color: "var(--fg-3)" }}>{mn ? "координатаар" : "component recipe"}</div>
-              <div className="serif tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>⟨3+{vx}, 1+{vy}⟩</div>
+              <div className="title tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>⟨3+{vx}, 1+{vy}⟩</div>
             </div>
           </>
         )}
@@ -173,11 +173,11 @@ export default function VectorGraph({ config }: { config: VectorGraphConfig }) {
           <>
             <div className="rounded-xl p-2.5 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
               <div className="text-[10px] uppercase tracking-wide" style={{ color: "var(--fg-3)" }}>{mn ? "гишүүнээр нь" : "term by term"}</div>
-              <div className="serif tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>2·{vx} + 3·{vy}</div>
+              <div className="title tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>2·{vx} + 3·{vy}</div>
             </div>
             <div className="rounded-xl p-2.5 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
               <div className="text-[10px] uppercase tracking-wide" style={{ color: GEO_ACCENT }}>u · v</div>
-              <div className="serif tabular mt-0.5 text-[14px]" style={{ color: dot === 0 ? RED : "var(--fg)" }}>{dot}</div>
+              <div className="title tabular mt-0.5 text-[14px]" style={{ color: dot === 0 ? RED : "var(--fg)" }}>{dot}</div>
             </div>
           </>
         )}
@@ -187,7 +187,7 @@ export default function VectorGraph({ config }: { config: VectorGraphConfig }) {
       <div className="mt-2 rounded-xl p-3 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
         {mode === "components" && (
           <>
-            <div className="serif text-[15px]" style={{ color: "var(--fg)" }}>
+            <div className="title text-[15px]" style={{ color: "var(--fg)" }}>
               {mn ? (
                 <>Нэг сум, хоёр тоо: <b style={{ color: GEO_ACCENT }}>⟨{vx}, {vy}⟩</b>, урт нь <b style={{ color: GEO_BLUE }}>{fmt(mag)}</b></>
               ) : (
@@ -201,7 +201,7 @@ export default function VectorGraph({ config }: { config: VectorGraphConfig }) {
         )}
         {mode === "add" && (
           <>
-            <div className="serif text-[15px]" style={{ color: "var(--fg)" }}>
+            <div className="title text-[15px]" style={{ color: "var(--fg)" }}>
               {mn ? (
                 <>Эхлээд <b style={{ color: GEO_BLUE }}>u</b>, дараа нь <b style={{ color: GEO_ACCENT }}>v</b>. Шулуун зам: <b style={{ color: RED }}>u + v = ⟨{sum.x}, {sum.y}⟩</b></>
               ) : (
@@ -215,7 +215,7 @@ export default function VectorGraph({ config }: { config: VectorGraphConfig }) {
         )}
         {mode === "dot" && (
           <>
-            <div className="serif text-[15px]" style={{ color: "var(--fg)" }}>
+            <div className="title text-[15px]" style={{ color: "var(--fg)" }}>
               u · v = <b style={{ color: dot === 0 ? RED : dot > 0 ? GEO_BLUE : RED }}>{dot}</b>{mn ? ": өнцөг нь " : " — the angle is "}
               <b style={{ color: dot === 0 ? RED : dot > 0 ? GEO_BLUE : RED }}>
                 {mn ? (dot > 0 ? "хурц" : dot === 0 ? "тэгш" : "мохоо") : dot > 0 ? "acute" : dot === 0 ? "a right angle" : "obtuse"}

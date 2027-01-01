@@ -143,9 +143,9 @@ function Crossing({ initial, color }: { initial: number; color: string }) {
       <div className="mt-3 rounded-xl p-3 text-center text-[15px]" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg-1)" }}>
         {view === "vertical" ? (
           <>
-            <span className="serif tabular" style={{ color }}>∠1 = ∠3 = {measures[1]}°</span>
+            <span className="title tabular" style={{ color }}>∠1 = ∠3 = {measures[1]}°</span>
             <span className="mx-2" style={{ color: "var(--fg-3)" }}>·</span>
-            <span className="serif tabular" style={{ color: GEO_BLUE }}>∠2 = ∠4 = {measures[2]}°</span>
+            <span className="title tabular" style={{ color: GEO_BLUE }}>∠2 = ∠4 = {measures[2]}°</span>
             <div className="mt-1 text-[13px]" style={{ color: "var(--fg-2)" }}>
               {mn ? (
                 <>Босоо өнцгүүд үргэлж <b style={{ color: "var(--fg-1)" }}>тэнцүү</b>.</>
@@ -156,7 +156,7 @@ function Crossing({ initial, color }: { initial: number; color: string }) {
           </>
         ) : (
           <>
-            <span className="serif tabular">
+            <span className="title tabular">
               ∠1 + ∠2 = {measures[1]}° + {measures[2]}° = <b style={{ color: "var(--accent)" }}>180°</b>
             </span>
             <div className="mt-1 text-[13px]" style={{ color: "var(--fg-2)" }}>
@@ -269,7 +269,7 @@ function Corner({ initial, color }: { initial: number; color: string }) {
       </svg>
 
       <div className="mt-2 rounded-xl p-3 text-center text-[15px]" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg-1)" }}>
-        <span className="serif tabular">
+        <span className="title tabular">
           <span style={{ color }}>{deg}°</span> + <span style={{ color: GEO_BLUE }}>{other}°</span> ={" "}
           <b style={{ color: "var(--accent)" }}>90°</b>
         </span>

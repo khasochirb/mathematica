@@ -22,11 +22,11 @@ export default function IntegerAdd({ config }: { config: IntegerAddConfig }) {
       </div>
 
       <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
-        <span className="serif tabular" style={{ fontSize: 22, color: "var(--fg)" }}>{a} {bStr}</span>
+        <span className="title tabular" style={{ fontSize: 22, color: "var(--fg)" }}>{a} {bStr}</span>
         {jumped && (
           <span className="gm-fade">
             <span style={{ color: "var(--fg-3)" }}> = </span>
-            <span className="serif tabular rounded-lg px-3 py-1" style={{ fontSize: 22, background: "var(--accent-wash)", color: "var(--accent)", border: "1px solid var(--accent-line)" }}>{sum}</span>
+            <span className="title tabular rounded-lg px-3 py-1" style={{ fontSize: 22, background: "var(--accent-wash)", color: "var(--accent)", border: "1px solid var(--accent-line)" }}>{sum}</span>
           </span>
         )}
       </div>

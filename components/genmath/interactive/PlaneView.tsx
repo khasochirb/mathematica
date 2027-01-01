@@ -27,7 +27,7 @@ function BoxRows({ spec, boxes }: { spec: PlaneSpec; boxes: NonNullable<PlaneSpe
   const axis = 6 + ROW * boxes.length;
   const xt = ticks(x0, x1, spec.xStep ?? 1);
   const every = xt.length > 12 ? 2 : 1;
-  const num = { fontSize: 11.5, fill: "var(--fg-2)", fontFamily: "serif" } as const;
+  const num = { fontSize: 11.5, fill: "var(--fg-2)", fontFamily: "var(--font-book), serif" } as const;
   const ink = { stroke: "var(--fg)", strokeWidth: 1.5 } as const;
   return (
     <svg viewBox={`0 0 ${left + W + 16} ${axis + (spec.xLabel ? 36 : 20)}`} role="img" preserveAspectRatio="xMinYMid" style={{ width: "100%", maxWidth: 300 }}>
@@ -39,7 +39,7 @@ function BoxRows({ spec, boxes }: { spec: PlaneSpec; boxes: NonNullable<PlaneSpe
         const y = 6 + ROW * i + ROW / 2 - 2;
         return (
           <g key={i}>
-            {b.label && <text fontSize={12.5} fontFamily="serif" fill="var(--fg)" x={2} y={y + 4}>{b.label}</text>}
+            {b.label && <text fontSize={12.5} fontFamily="var(--font-book), serif" fill="var(--fg)" x={2} y={y + 4}>{b.label}</text>}
             <line {...ink} x1={px(b.min)} x2={px(b.q1)} y1={y} y2={y} />
             <line {...ink} x1={px(b.q3)} x2={px(b.max)} y1={y} y2={y} />
             {[b.min, b.max].map((v, k) => <line key={k} {...ink} x1={px(v)} x2={px(v)} y1={y - 5} y2={y + 5} />)}
@@ -93,7 +93,7 @@ function Grid({ spec }: { spec: PlaneSpec }) {
     inside.sort((a, c) => a[0] - c[0]);
     return inside.length >= 2 ? [inside[0], inside[inside.length - 1]] : null;
   };
-  const num = { fontSize: 11.5, fill: "var(--fg-2)", fontFamily: "serif" } as const;
+  const num = { fontSize: 11.5, fill: "var(--fg-2)", fontFamily: "var(--font-book), serif" } as const;
 
   // Where each line's name goes: past the edge its right-hand end leaves by.
   // Clear of the axis letters, and names on the right edge never touch.
@@ -202,12 +202,12 @@ function Grid({ spec }: { spec: PlaneSpec }) {
         );
       })}
       {names.map((n, i) => (
-        <text key={`n${i}`} fontSize={14} fontStyle="italic" fontFamily="serif" fill="var(--fg)" x={n.x} y={n.y}>{n.text}</text>
+        <text key={`n${i}`} fontSize={14} fontStyle="italic" fontFamily="var(--font-book), serif" fill="var(--fg)" x={n.x} y={n.y}>{n.text}</text>
       ))}
       {(spec.verticals ?? []).map((v, i) => (
         <g key={`v${i}`}>
           <line x1={px(v.x)} x2={px(v.x)} y1={py(y0)} y2={py(y1)} stroke={ACCENT} strokeWidth={2} strokeDasharray={v.dashed ? "5 4" : undefined} />
-          {v.label && <text fontSize={14} fontStyle="italic" fontFamily="serif" fill="var(--fg)" x={px(v.x) + 4} y={pad.t + 11}>{v.label}</text>}
+          {v.label && <text fontSize={14} fontStyle="italic" fontFamily="var(--font-book), serif" fill="var(--fg)" x={px(v.x) + 4} y={pad.t + 11}>{v.label}</text>}
         </g>
       ))}
       {(spec.open ?? []).map(([x, y], i) => (
@@ -217,7 +217,7 @@ function Grid({ spec }: { spec: PlaneSpec }) {
       {(spec.points ?? []).map((p, i) => (
         <g key={`d${i}`}>
           <circle cx={px(p[0])} cy={py(p[1])} r={data ? 2.8 : 3.4} fill="var(--fg)" />
-          {p[2] && <text fontSize={14} fontStyle="italic" fontFamily="serif" fill="var(--fg)" {...corner(px(p[0]), py(p[1]), p[2])}>{p[2]}</text>}
+          {p[2] && <text fontSize={14} fontStyle="italic" fontFamily="var(--font-book), serif" fill="var(--fg)" {...corner(px(p[0]), py(p[1]), p[2])}>{p[2]}</text>}
         </g>
       ))}
     </svg>

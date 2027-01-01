@@ -120,10 +120,9 @@ function GateCard({
           <Lock className="h-5 w-5" style={{ color: "var(--accent)" }} />
         </span>
         <h1
-          className="serif mt-4"
+          className="title mt-4"
           style={{
-            fontWeight: 400,
-            fontSize: 26,
+            fontSize: 22,
             letterSpacing: "-0.02em",
             color: "var(--fg)",
           }}

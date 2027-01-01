@@ -54,7 +54,7 @@ function RatioColumn({
         }}
       >
         <span
-          className="serif tabular"
+          className="title tabular"
           style={{ fontSize: 26, lineHeight: 1, color: "var(--fg)" }}
         >
           {a}
@@ -74,7 +74,7 @@ function RatioColumn({
         }}
       >
         <span
-          className="serif tabular"
+          className="title tabular"
           style={{ fontSize: 26, lineHeight: 1, color: "var(--fg)" }}
         >
           {b}
@@ -233,7 +233,7 @@ export default function RatioTable({ config }: { config: RatioTableConfig }) {
           {mn ? "Багана бүр ижил харьцааг харуулна" : "Every column shows the same ratio"}
         </span>
         <span
-          className="serif tabular"
+          className="title tabular"
           style={{ fontSize: 20, color: "var(--fg)", letterSpacing: "-0.01em" }}
         >
           {formatRatio(a, b)}

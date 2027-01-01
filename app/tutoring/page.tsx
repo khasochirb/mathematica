@@ -202,8 +202,8 @@ export default function TutoringPage() {
         <div className="max-w-4xl mx-auto text-center">
           <div className="eyebrow mb-6">{L(i18n.eyebrow)}</div>
           <h1
-            className="serif"
-            style={{ fontSize: "clamp(40px, 6vw, 84px)", fontWeight: 400, letterSpacing: "-0.04em", lineHeight: 1.02, margin: 0 }}
+            className="title"
+            style={{ fontSize: "clamp(34px, 5vw, 66px)", letterSpacing: "-0.04em", lineHeight: 1.02, margin: 0 }}
           >
             {L(i18n.heroH)}
           </h1>
@@ -245,7 +245,7 @@ export default function TutoringPage() {
             key={v.title.en}
             className="px-8 py-12 sm:px-10 sm:py-14 border-[color:var(--line)] border-b last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0"
           >
-            <h3 className="serif" style={{ fontSize: 26, letterSpacing: "-0.02em", fontWeight: 400, margin: 0 }}>
+            <h3 className="title" style={{ fontSize: 22, letterSpacing: "-0.02em", margin: 0 }}>
               {L(v.title)}
             </h3>
             <p className="mt-3" style={{ color: "var(--fg-1)", fontSize: 15, lineHeight: 1.6 }}>
@@ -262,8 +262,8 @@ export default function TutoringPage() {
           <div className="grid gap-8 grid-cols-1 sm:grid-cols-3">
             {STEPS.map((s) => (
               <div key={s.n}>
-                <div className="mono" style={{ color: "var(--accent)", fontSize: 13, letterSpacing: "0.1em" }}>{s.n}</div>
-                <h4 className="serif mt-2" style={{ fontSize: 22, fontWeight: 400, letterSpacing: "-0.01em" }}>
+                <div className="meta" style={{ color: "var(--accent)", fontSize: 13 }}>{s.n}</div>
+                <h4 className="title mt-2" style={{ fontSize: 19, letterSpacing: "-0.01em" }}>
                   {L(s.title)}
                 </h4>
                 <p className="mt-2" style={{ color: "var(--fg-1)", fontSize: 15, lineHeight: 1.6 }}>
@@ -284,10 +284,10 @@ export default function TutoringPage() {
             <div className="grid gap-6" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))" }}>
               {TESTIMONIALS.map((t, i) => (
                 <figure key={i} className="m-0 p-6 rounded-2xl" style={{ background: "var(--bg)", border: "1px solid var(--line)" }}>
-                  <blockquote className="serif" style={{ fontSize: 18, lineHeight: 1.5, margin: 0, color: "var(--fg)" }}>
+                  <blockquote className="" style={{ fontSize: 18, lineHeight: 1.5, margin: 0, color: "var(--fg)" }}>
                     &ldquo;{L(t.quote)}&rdquo;
                   </blockquote>
-                  <figcaption className="mono mt-4" style={{ fontSize: 12, color: "var(--fg-2)", letterSpacing: "0.04em" }}>
+                  <figcaption className="meta mt-4" style={{ fontSize: 12, color: "var(--fg-2)" }}>
                     — {L(t.attribution)}
                   </figcaption>
                 </figure>
@@ -299,7 +299,7 @@ export default function TutoringPage() {
 
       {/* TRUST LINE */}
       <section className="px-6 sm:px-10 py-16 text-center" style={{ borderBottom: "1px solid var(--line)" }}>
-        <p className="serif mx-auto" style={{ fontSize: "clamp(22px, 3vw, 30px)", fontWeight: 400, letterSpacing: "-0.02em", maxWidth: "34ch", lineHeight: 1.3 }}>
+        <p className="title mx-auto" style={{ fontSize: "clamp(18px, 2.5vw, 23px)", letterSpacing: "-0.02em", maxWidth: "34ch", lineHeight: 1.3 }}>
           {L(i18n.trustLine)}
         </p>
         <ul className="flex gap-6 justify-center flex-wrap mt-7 list-none p-0" style={{ color: "var(--fg-1)", fontSize: 14 }}>
@@ -317,7 +317,7 @@ export default function TutoringPage() {
         className="px-6 sm:px-10 py-24 text-center"
         style={{ background: "radial-gradient(ellipse 900px 400px at 50% 100%, var(--accent-wash), transparent 70%), var(--bg)" }}
       >
-        <h2 className="serif" style={{ fontSize: "clamp(32px, 5vw, 60px)", fontWeight: 400, letterSpacing: "-0.03em", margin: 0 }}>
+        <h2 className="title" style={{ fontSize: "clamp(27px, 4.2vw, 47px)", letterSpacing: "-0.03em", margin: 0 }}>
           {L(i18n.contactH)}
         </h2>
         <p className="mt-4" style={{ color: "var(--fg-2)", fontSize: 16 }}>{L(i18n.contactSub)}</p>

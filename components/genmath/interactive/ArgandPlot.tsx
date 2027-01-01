@@ -53,7 +53,7 @@ function Stepper({
       <button type="button" onClick={onDec} aria-label={`decrease ${label}`} className="gm-press rounded-full p-1.5" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg)" }}>
         <Minus className="h-3.5 w-3.5" />
       </button>
-      <span className="mono tabular text-[13px] text-center" style={{ color: "var(--fg)", minWidth: 42 }}>{value}</span>
+      <span className="meta tabular text-[13px] text-center" style={{ color: "var(--fg)", minWidth: 42 }}>{value}</span>
       <button type="button" onClick={onInc} aria-label={`increase ${label}`} className="gm-press rounded-full p-1.5" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg)" }}>
         <Plus className="h-3.5 w-3.5" />
       </button>
@@ -154,7 +154,7 @@ export default function ArgandPlot({ config }: { config: ArgandPlotConfig }) {
         </svg>
 
         <div className="mt-2 rounded-xl p-3 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
-          <div className="serif tabular text-[15px]" style={{ color: "var(--fg)" }}>
+          <div className="title tabular text-[15px]" style={{ color: "var(--fg)" }}>
             z = <b style={{ color: GEO_ACCENT }}>{zLabel(a, b)}</b> · |z| = <b>{fmt2(mod)}</b> · arg z = <b>{fmt2(arg)}</b> {mn ? "рад" : "rad"} ({Math.round(argDeg)}°)
           </div>
           <div className="mt-0.5 text-[12px]" style={{ color: "var(--fg-2)" }}>
@@ -216,7 +216,7 @@ export default function ArgandPlot({ config }: { config: ArgandPlotConfig }) {
         </svg>
 
         <div className="mt-2 rounded-xl p-3 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
-          <div className="serif tabular text-[15px]" style={{ color: "var(--fg)" }}>
+          <div className="title tabular text-[15px]" style={{ color: "var(--fg)" }}>
             |z| = <b>{fmt2(rBase)}</b>, arg z = <b>{thetaDeg}°</b> → |z<sup style={{ fontSize: 11 }}>{nPow}</sup>| = <b style={{ color: GEO_ACCENT }}>{fmt2(modN)}</b>, arg = <b style={{ color: GEO_ACCENT }}>{argNdeg}°</b>
           </div>
           <div className="mt-0.5 text-[12px]" style={{ color: "var(--fg-2)" }}>
@@ -271,7 +271,7 @@ export default function ArgandPlot({ config }: { config: ArgandPlotConfig }) {
       </svg>
 
       <div className="mt-2 rounded-xl p-3 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
-        <div className="serif tabular text-[15px]" style={{ color: "var(--fg)" }}>
+        <div className="title tabular text-[15px]" style={{ color: "var(--fg)" }}>
           z<sup style={{ fontSize: 11 }}>n</sup> = w, arg w = <b style={{ color: RED }}>{phi}°</b> → {mn ? (
             <><b style={{ color: GEO_BLUE }}>{nRoots} язгуур</b>, хоорондоо <b>{Math.round(3600 / nRoots) / 10}°</b> зайтай</>
           ) : (

@@ -26,7 +26,7 @@ function gcd(a: number, b: number): number {
 // hangs the genitive off it, so the bold value moves to the front and takes
 // an ending that changes with the numeral — see lib/i18n/mn-numerals.
 function CountOf({ n, mn, noun, en, color }: { n: number; mn: boolean; noun: string; en: string; color: string }) {
-  const value = <b className="serif tabular" style={{ color }}>{n}</b>;
+  const value = <b className="title tabular" style={{ color }}>{n}</b>;
   if (!mn) return <>{en} {value}</>;
   // Ending not yet confirmed (see mnGenitiveApproved): let «тооны» carry the
   // case so the numeral itself takes no ending.
@@ -53,7 +53,7 @@ export default function GcfFinder({ config }: { config: GcfFinderConfig }) {
         return (
           <span
             key={f}
-            className="serif tabular grid place-items-center"
+            className="title tabular grid place-items-center"
             style={{
               minWidth: 30,
               height: 30,
@@ -84,7 +84,7 @@ export default function GcfFinder({ config }: { config: GcfFinderConfig }) {
       >
         <Minus className="h-4 w-4" />
       </button>
-      <div className="serif tabular text-center" style={{ minWidth: 56, fontSize: 20, color: "var(--fg)" }}>
+      <div className="title tabular text-center" style={{ minWidth: 56, fontSize: 20, color: "var(--fg)" }}>
         {val}
       </div>
       <button
@@ -121,7 +121,7 @@ export default function GcfFinder({ config }: { config: GcfFinderConfig }) {
 
       <div className="mt-4 rounded-xl p-3 text-center text-[15px]" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg-1)" }}>
         {mn ? <>{a} ба {b} тооны хамгийн их ерөнхий хуваагч:</> : <>Greatest common factor of {a} and {b}:</>}{" "}
-        <b className="serif tabular" style={{ color: "var(--accent)" }}>{mn ? "ХИЕХ" : "GCF"} = {g}</b>
+        <b className="title tabular" style={{ color: "var(--accent)" }}>{mn ? "ХИЕХ" : "GCF"} = {g}</b>
       </div>
 
       <div className="mt-3 text-center text-[13px]" style={{ color: "var(--fg-2)" }}>

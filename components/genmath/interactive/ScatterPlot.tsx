@@ -112,7 +112,7 @@ export default function ScatterPlot({ config }: { config: ScatterPlotConfig }) {
       <div className="text-[11px] uppercase tracking-wide" style={{ color: "var(--fg-3)" }}>{label}</div>
       <div className="mt-1 flex items-center gap-2">
         <button type="button" onClick={() => set((v) => Math.max(lo, Math.round((v - delta) * 100) / 100))} disabled={val <= lo} aria-label={mn ? `${label}: багасгах` : `Decrease ${label}`} className="gm-press grid h-9 w-9 place-items-center rounded-full disabled:opacity-35" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg)" }}><Minus className="h-4 w-4" /></button>
-        <div className="serif tabular text-center" style={{ minWidth: 40, fontSize: 16, color: GEO_BLUE }}>{fmt(val)}</div>
+        <div className="title tabular text-center" style={{ minWidth: 40, fontSize: 16, color: GEO_BLUE }}>{fmt(val)}</div>
         <button type="button" onClick={() => set((v) => Math.min(hi, Math.round((v + delta) * 100) / 100))} disabled={val >= hi} aria-label={mn ? `${label}: нэмэх` : `Increase ${label}`} className="gm-press grid h-9 w-9 place-items-center rounded-full disabled:opacity-35" style={{ background: "var(--accent)", border: "1px solid var(--accent)", color: "var(--accent-ink, #fff)" }}><Plus className="h-4 w-4" /></button>
       </div>
     </div>
@@ -199,7 +199,7 @@ export default function ScatterPlot({ config }: { config: ScatterPlotConfig }) {
       {mode === "correlation" && (
         <>
           <div className="mt-2 rounded-xl p-3 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", transition: "border-color 0.35s ease" }}>
-            <div className="serif text-[15px]" style={{ color: corr.color, fontWeight: 700 }}>{mn ? corr.nameMn : corr.name}</div>
+            <div className="title text-[15px]" style={{ color: corr.color, fontWeight: 700 }}>{mn ? corr.nameMn : corr.name}</div>
             <div className="mt-0.5 text-[12px]" style={{ color: "var(--fg-2)" }}>{mn ? corr.blurbMn : corr.blurb}</div>
           </div>
           <div className="mt-3 flex flex-wrap justify-center gap-1.5">
@@ -225,7 +225,7 @@ export default function ScatterPlot({ config }: { config: ScatterPlotConfig }) {
 
       {mode === "outlier" && (
         <div className="mt-2 rounded-xl p-3 text-center" style={{ background: "rgba(200,60,60,0.08)", border: "1px solid rgb(200,60,60)" }}>
-          <div className="serif text-[15px]" style={{ color: "var(--fg)" }}>
+          <div className="title text-[15px]" style={{ color: "var(--fg)" }}>
             {mn ? <>Улаан цэг бол <b style={{ color: RED }}>онцгой утга</b></> : <>The red point is an <b style={{ color: RED }}>outlier</b></>}
           </div>
           <div className="mt-0.5 text-[12px]" style={{ color: "var(--fg-2)" }}>
@@ -255,7 +255,7 @@ export default function ScatterPlot({ config }: { config: ScatterPlotConfig }) {
                 : { background: "var(--bg-2)", border: "1px solid var(--line)" }),
             }}
           >
-            <div className="serif tabular text-[15px]" style={{ color: "var(--fg)" }}>
+            <div className="title tabular text-[15px]" style={{ color: "var(--fg)" }}>
               y = {fmt(m)}x {b >= 0 ? "+" : "−"} {fmt(Math.abs(b))} · {mn ? "дундаж зөрөө:" : "average miss:"} <b style={{ color: nearBest ? "var(--accent)" : "var(--fg)" }}>{avgMiss.toFixed(2)}</b>
             </div>
             <div className="mt-0.5 text-[12px]" style={{ color: "var(--fg-2)" }}>

@@ -16,7 +16,7 @@ export default function ComingSoonBadge({
   className = "",
 }: Props) {
   const base =
-    "inline-flex items-center gap-1 mono uppercase rounded-full font-semibold";
+    "inline-flex items-center gap-1 rounded-full font-semibold";
   const size =
     variant === "inline"
       ? "text-[9px] px-1.5 py-[2px]"
@@ -31,7 +31,6 @@ export default function ComingSoonBadge({
         background: "var(--bg-2)",
         border: "1px solid var(--line-strong)",
         color: "var(--fg-2)",
-        letterSpacing: "0.08em",
       }}
     >
       <Clock className="h-[10px] w-[10px]" />

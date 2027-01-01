@@ -37,14 +37,14 @@ export default function FractionCombine({ config }: { config: FractionCombineCon
       <div className="space-y-2.5">
         <div>
           <div className="mb-1 text-[12px]" style={{ color: "var(--fg-2)" }}>
-            <span className="serif tabular" style={{ fontSize: 15, color: "var(--fg)" }}>{numL}/{denL}</span>
+            <span className="title tabular" style={{ fontSize: 15, color: "var(--fg)" }}>{numL}/{denL}</span>
           </div>
           <FractionBar num={numL} den={denL} color={aColor} height={34} />
         </div>
         <div className="text-center text-[18px]" style={{ color: "var(--fg-3)" }}>{opSym}</div>
         <div>
           <div className="mb-1 text-[12px]" style={{ color: "var(--fg-2)" }}>
-            <span className="serif tabular" style={{ fontSize: 15, color: "var(--fg)" }}>{numR}/{denR}</span>
+            <span className="title tabular" style={{ fontSize: 15, color: "var(--fg)" }}>{numR}/{denR}</span>
           </div>
           <FractionBar num={numR} den={denR} color={B_COLOR} height={34} />
         </div>
@@ -53,8 +53,8 @@ export default function FractionCombine({ config }: { config: FractionCombineCon
       {matched && (
         <div className="gm-fade mt-3 border-t pt-3" style={{ borderColor: "var(--line)" }}>
           <div className="mb-1 text-[12px]" style={{ color: "var(--accent)" }}>
-            = <span className="serif tabular" style={{ fontSize: 16 }}>{resultNum}/{lcd}</span>
-            {simplified && <> = <span className="serif tabular" style={{ fontSize: 16 }}>{simpNum}/{simpDen}</span></>}
+            = <span className="title tabular" style={{ fontSize: 16 }}>{resultNum}/{lcd}</span>
+            {simplified && <> = <span className="title tabular" style={{ fontSize: 16 }}>{simpNum}/{simpDen}</span></>}
           </div>
           <FractionBar num={Math.max(resultNum, 0)} den={lcd} color="#2f9e6e" height={34} />
         </div>

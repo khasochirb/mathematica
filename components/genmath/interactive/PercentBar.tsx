@@ -53,19 +53,19 @@ export default function PercentBar({ config }: { config: PercentBarConfig }) {
       <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
         {mn ? (
           <>
-            <span className="serif tabular" style={{ fontSize: 20, color: "var(--fg)" }}>{fmt(whole)}</span>
+            <span className="title tabular" style={{ fontSize: 20, color: "var(--fg)" }}>{fmt(whole)}</span>
             <span className="text-[15px]" style={{ color: "var(--fg-2)" }}>тооны</span>
-            <span className="serif tabular rounded-lg px-3 py-1" style={{ fontSize: 20, background: "var(--accent-wash)", color: "var(--accent)", border: "1px solid var(--accent-line)" }}>{p}%</span>
+            <span className="title tabular rounded-lg px-3 py-1" style={{ fontSize: 20, background: "var(--accent-wash)", color: "var(--accent)", border: "1px solid var(--accent-line)" }}>{p}%</span>
           </>
         ) : (
           <>
-        <span className="serif tabular rounded-lg px-3 py-1" style={{ fontSize: 20, background: "var(--accent-wash)", color: "var(--accent)", border: "1px solid var(--accent-line)" }}>{p}%</span>
+        <span className="title tabular rounded-lg px-3 py-1" style={{ fontSize: 20, background: "var(--accent-wash)", color: "var(--accent)", border: "1px solid var(--accent-line)" }}>{p}%</span>
         <span className="text-[15px]" style={{ color: "var(--fg-2)" }}>of</span>
-        <span className="serif tabular" style={{ fontSize: 20, color: "var(--fg)" }}>{fmt(whole)}</span>
+        <span className="title tabular" style={{ fontSize: 20, color: "var(--fg)" }}>{fmt(whole)}</span>
           </>
         )}
         <span style={{ color: "var(--fg-3)" }}>=</span>
-        <span className="serif tabular" style={{ fontSize: 22, color: "var(--fg)" }}>{fmt(value)}</span>
+        <span className="title tabular" style={{ fontSize: 22, color: "var(--fg)" }}>{fmt(value)}</span>
       </div>
 
       <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">

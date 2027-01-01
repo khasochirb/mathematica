@@ -39,9 +39,9 @@ export default function DecimalRounder({ config }: { config: DecimalRounderConfi
     <div className="rounded-2xl p-4 sm:p-5" style={{ background: "var(--bg-1)", border: "1px solid var(--line)" }}>
       <div className="text-center text-[13px]" style={{ color: "var(--fg-2)" }}>
         {mn ? (
-          <><b className="serif tabular" style={{ color: "var(--fg)" }}>{fmtV(value)}</b> тоог {PLACE_LABEL_MN[place]} тоймло</>
+          <><b className="title tabular" style={{ color: "var(--fg)" }}>{fmtV(value)}</b> тоог {PLACE_LABEL_MN[place]} тоймло</>
         ) : (
-          <>Round <b className="serif tabular" style={{ color: "var(--fg)" }}>{fmtV(value)}</b> to the nearest {PLACE_LABEL[place]}</>
+          <>Round <b className="title tabular" style={{ color: "var(--fg)" }}>{fmtV(value)}</b> to the nearest {PLACE_LABEL[place]}</>
         )}
       </div>
 
@@ -53,7 +53,7 @@ export default function DecimalRounder({ config }: { config: DecimalRounderConfi
           {[lower, upper].map((t, i) => (
             <g key={i}>
               <line x1={px(t)} y1={yb - 6} x2={px(t)} y2={yb + 6} stroke="var(--fg-2)" strokeWidth="1.5" />
-              <text x={px(t)} y={yb + 22} textAnchor="middle" fontSize="13" fill="var(--fg-1)" fontFamily="Georgia, serif">{fmtP(t)}</text>
+              <text x={px(t)} y={yb + 22} textAnchor="middle" fontSize="13" fill="var(--fg-1)" fontFamily="var(--font-book), serif">{fmtP(t)}</text>
             </g>
           ))}
           {/* midpoint (halfway) */}
@@ -62,7 +62,7 @@ export default function DecimalRounder({ config }: { config: DecimalRounderConfi
           {/* the value */}
           <line x1={px(value)} y1={yb - 16} x2={px(value)} y2={yb} stroke={color} strokeWidth="2.5" />
           <circle cx={px(value)} cy={yb} r="5" fill={color} stroke="var(--bg)" strokeWidth="1.5" />
-          <text x={px(value)} y={yb - 21} textAnchor="middle" fontSize="12" fill={color} fontFamily="Georgia, serif">{fmtV(value)}</text>
+          <text x={px(value)} y={yb - 21} textAnchor="middle" fontSize="12" fill={color} fontFamily="var(--font-book), serif">{fmtV(value)}</text>
         </svg>
       </div>
 
@@ -78,7 +78,7 @@ export default function DecimalRounder({ config }: { config: DecimalRounderConfi
               type="button"
               onClick={() => !done && setPicked(t)}
               disabled={done}
-              className="gm-press rounded-xl px-5 py-2.5 serif tabular"
+              className="gm-press rounded-xl px-5 py-2.5 title tabular"
               style={{
                 fontSize: 18,
                 background: reveal ? "var(--accent-wash)" : wrongPick ? "rgba(220,80,80,0.12)" : "var(--bg-2)",
@@ -97,7 +97,7 @@ export default function DecimalRounder({ config }: { config: DecimalRounderConfi
         <div className="gm-fade mt-3 flex items-center justify-center gap-2 text-center text-[13.5px]" style={{ color: "var(--fg-1)" }}>
           {correct ? <Check className="h-4 w-4" style={{ color: "var(--accent)" }} /> : <X className="h-4 w-4" style={{ color: "rgb(200,60,60)" }} />}
           <span>
-            <b className="serif tabular">{fmtV(value)} → {fmtP(answer)}</b>
+            <b className="title tabular">{fmtV(value)} → {fmtP(answer)}</b>
             {" — "}
             {mn
               ? roundsUp ? "дунд цэг буюу түүнээс цааш тул дээш тоймлоно." : "дунд цэгт хүрээгүй тул доош тоймлоно."

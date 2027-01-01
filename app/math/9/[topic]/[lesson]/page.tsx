@@ -32,8 +32,8 @@ function GenMathLessonPageInner() {
     return (
       <div className="min-h-screen pt-20 flex items-center justify-center" style={{ background: "var(--bg)" }}>
         <div className="text-center">
-          <p className="serif" style={{ fontWeight: 400, fontSize: 22, color: "var(--fg)" }}>
-            Lesson <em className="serif-italic" style={{ color: "var(--accent)" }}>not found</em>.
+          <p className="title" style={{ fontSize: 19, color: "var(--fg)" }}>
+            Lesson <em className="title-em" style={{ color: "var(--accent)" }}>not found</em>.
           </p>
           <Link
             href={`/math/9/${topicSlug}`}
@@ -71,10 +71,9 @@ function GenMathLessonPageInner() {
 
         {/* Lesson title */}
         <h1
-          className="serif"
+          className="title"
           style={{
-            fontWeight: 400,
-            fontSize: "clamp(32px, 5vw, 56px)",
+            fontSize: "clamp(27px, 4.2vw, 44px)",
             letterSpacing: "-0.04em",
             lineHeight: 1,
             color: "var(--fg)",
@@ -127,8 +126,8 @@ function GenMathLessonPageInner() {
               style={{ background: "var(--bg-1)" }}
             >
               <p
-                className="serif mb-2"
-                style={{ fontWeight: 400, fontSize: 16, color: "var(--accent)" }}
+                className="title mb-2"
+                style={{ fontSize: 16, color: "var(--accent)" }}
               >
                 {lesson.tryThis.title}
               </p>

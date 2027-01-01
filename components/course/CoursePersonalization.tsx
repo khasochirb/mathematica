@@ -78,10 +78,10 @@ export default function CoursePersonalization({ context }: { context: string }) 
         >
           <Pin className="h-4 w-4 flex-shrink-0" style={{ color: "var(--accent)" }} />
           <span className="flex-1 min-w-0">
-            <span className="mono text-[10px] uppercase block" style={{ color: "var(--accent)", letterSpacing: "0.08em" }}>
+            <span className="meta text-[12px] block" style={{ color: "var(--accent)" }}>
               {i18n.startHere[L]} · {String(rec.startHere.index).padStart(2, "0")}
             </span>
-            <span className="serif block mt-0.5" style={{ fontWeight: 400, fontSize: 17, color: "var(--fg)" }}>
+            <span className="title block mt-0.5" style={{ fontSize: 16.5, color: "var(--fg)" }}>
               {rec.startHere.title}
             </span>
             {rec.startHere.touched && (
@@ -90,7 +90,7 @@ export default function CoursePersonalization({ context }: { context: string }) 
               </span>
             )}
           </span>
-          <span className="mono text-[10px] uppercase flex-shrink-0 inline-flex items-center gap-1" style={{ color: "var(--accent)", letterSpacing: "0.06em" }}>
+          <span className="meta text-[12px] flex-shrink-0 inline-flex items-center gap-1" style={{ color: "var(--accent)" }}>
             {i18n.open[L]}
             <ArrowRight className="h-3 w-3" />
           </span>
@@ -99,7 +99,7 @@ export default function CoursePersonalization({ context }: { context: string }) 
 
       {/* Per-unit rating strip — number, score, band color. */}
       <div className="card-edit p-4">
-        <div className="mono text-[10px] uppercase mb-2" style={{ color: "var(--fg-3)", letterSpacing: "0.08em" }}>
+        <div className="meta text-[12px] mb-2" style={{ color: "var(--fg-3)" }}>
           {i18n.unitRatings[L]}
         </div>
         <div className="flex flex-wrap gap-1.5">
@@ -110,7 +110,7 @@ export default function CoursePersonalization({ context }: { context: string }) 
                 key={u.slug}
                 href={unitHref(u)}
                 title={u.title}
-                className="mono tabular text-[11px] rounded px-2 py-1"
+                className="meta tabular text-[12px] rounded px-2 py-1"
                 style={{
                   textDecoration: "none",
                   background: "var(--bg-2)",

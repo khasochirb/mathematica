@@ -22,7 +22,7 @@ export default function IntegerLine({ config }: { config: IntegerLineConfig }) {
       </div>
 
       <div className="mt-2 flex flex-wrap items-center justify-center gap-2.5">
-        <span className="serif tabular rounded-lg px-3 py-1" style={{ fontSize: 24, background: "var(--accent-wash)", color: "var(--accent)", border: "1px solid var(--accent-line)" }}>{v}</span>
+        <span className="title tabular rounded-lg px-3 py-1" style={{ fontSize: 24, background: "var(--accent-wash)", color: "var(--accent)", border: "1px solid var(--accent-line)" }}>{v}</span>
         <span className="text-[13px]" style={{ color: "var(--fg-2)" }}>
           {mn
             ? <>нь {sign === "zero" ? <b style={{ color: "var(--fg-1)" }}>тэг</b> : <><b style={{ color: "var(--fg-1)" }}>{sign === "positive" ? "эерэг" : "сөрөг"}</b> бүхэл тоо</>}</>

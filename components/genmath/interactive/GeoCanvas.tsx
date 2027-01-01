@@ -103,7 +103,7 @@ function LineThrough({ color }: { color: string }) {
               }}
             />
             <circle cx={p.x} cy={p.y} r={5.5} fill="var(--fg)" />
-            <text x={p.x + 9} y={p.y - 9} fontSize="14" fontStyle="italic" fontFamily="serif" fill="var(--fg)">
+            <text x={p.x + 9} y={p.y - 9} fontSize="14" fontStyle="italic" fontFamily="var(--font-book), serif" fill="var(--fg)">
               {id === "a" ? "A" : "B"}
             </text>
           </g>
@@ -274,7 +274,7 @@ function SegmentAddition({ total, start, color }: { total: number; start: number
             }}
           />
           <circle cx={xb} cy={70} r={6.5} fill={color} />
-          <text x={xb - 4} y={52} fontSize="14" fontStyle="italic" fontFamily="serif" fill={color}>
+          <text x={xb - 4} y={52} fontSize="14" fontStyle="italic" fontFamily="var(--font-book), serif" fill={color}>
             B
           </text>
         </g>
@@ -288,7 +288,7 @@ function SegmentAddition({ total, start, color }: { total: number; start: number
       </svg>
 
       <div className="mt-2 rounded-xl p-3 text-center text-[16px]" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg)" }}>
-        <span className="serif tabular">
+        <span className="title tabular">
           {ab} + {bc} = <b style={{ color: "var(--accent)" }}>{ac}</b>
         </span>
         {atMid && (

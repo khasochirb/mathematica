@@ -8,10 +8,9 @@ export default function PrivacyPage() {
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="eyebrow mb-2">Legal · 01</div>
         <h1
-          className="serif"
+          className="title"
           style={{
-            fontWeight: 400,
-            fontSize: "clamp(36px, 5vw, 56px)",
+            fontSize: "clamp(30px, 4.2vw, 44px)",
             letterSpacing: "-0.03em",
             lineHeight: 1,
             color: "var(--fg)",
@@ -19,7 +18,7 @@ export default function PrivacyPage() {
         >
           Privacy Policy
         </h1>
-        <p className="mono text-[12px] mt-3" style={{ color: "var(--fg-3)" }}>
+        <p className="meta text-[12px] mt-3" style={{ color: "var(--fg-3)" }}>
           LAST UPDATED · MARCH 2026
         </p>
 
@@ -33,7 +32,7 @@ export default function PrivacyPage() {
             our website and services.
           </p>
 
-          <h2 className="serif mt-8" style={{ fontWeight: 400, fontSize: 24, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+          <h2 className="title mt-8" style={{ fontSize: 21, letterSpacing: "-0.02em", color: "var(--fg)" }}>
             Information We Collect
           </h2>
           <p>
@@ -42,7 +41,7 @@ export default function PrivacyPage() {
             collect your username and encrypted password.
           </p>
 
-          <h2 className="serif mt-8" style={{ fontWeight: 400, fontSize: 24, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+          <h2 className="title mt-8" style={{ fontSize: 21, letterSpacing: "-0.02em", color: "var(--fg)" }}>
             How We Use Information
           </h2>
           <p>
@@ -51,7 +50,7 @@ export default function PrivacyPage() {
             to third parties.
           </p>
 
-          <h2 className="serif mt-8" style={{ fontWeight: 400, fontSize: 24, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+          <h2 className="title mt-8" style={{ fontSize: 21, letterSpacing: "-0.02em", color: "var(--fg)" }}>
             Contact
           </h2>
           <p>

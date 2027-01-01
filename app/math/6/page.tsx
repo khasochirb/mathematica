@@ -39,7 +39,7 @@ export default function Grade6TopicsPage() {
           <div className="eyebrow">{mn ? "Хичээлүүд · 6-р анги" : "Courses · Grade 6"}</div>
         </div>
 
-        <h1 className="serif" style={{ fontWeight: 400, fontSize: "clamp(32px, 5vw, 56px)", letterSpacing: "-0.04em", lineHeight: 1, color: "var(--fg)" }}>
+        <h1 className="title" style={{ fontSize: "clamp(27px, 4.2vw, 44px)", letterSpacing: "-0.04em", lineHeight: 1, color: "var(--fg)" }}>
           {mn ? "6-р ангийн сэдвүүд" : "Grade 6 Topics"}
         </h1>
         <p className="mt-3 mb-6" style={{ color: "var(--fg-1)", fontSize: 16 }}>
@@ -55,7 +55,7 @@ export default function Grade6TopicsPage() {
               <Sparkles className="h-4.5 w-4.5" />
             </span>
             <div className="flex-1 min-w-0">
-              <p className="serif" style={{ fontSize: 16, color: "var(--fg)" }}>
+              <p className="title" style={{ fontSize: 16, color: "var(--fg)" }}>
                 {mn ? <>Таны түвшин: <b style={{ color: "var(--accent)" }}>{placement.level}</b></> : <>You're at the <b style={{ color: "var(--accent)" }}>{placement.level}</b> level</>}
               </p>
               <p className="text-[13px] mt-0.5" style={{ color: "var(--fg-2)" }}>
@@ -68,7 +68,7 @@ export default function Grade6TopicsPage() {
                       : <>You're strong across the board. Retake anytime.</>)}
               </p>
             </div>
-            <span className="mono text-[11px] flex-shrink-0" style={{ color: "var(--accent)" }}>{mn ? "Дахин өгөх →" : "Retake →"}</span>
+            <span className="meta text-[12px] flex-shrink-0" style={{ color: "var(--accent)" }}>{mn ? "Дахин өгөх →" : "Retake →"}</span>
           </Link>
         ) : (
           <Link href="/math/6/placement" className="card-edit p-4 mb-8 flex items-center gap-4" style={{ textDecoration: "none", borderColor: "var(--accent-line)", background: "var(--accent-wash)" }}>
@@ -76,7 +76,7 @@ export default function Grade6TopicsPage() {
               <Sparkles className="h-4.5 w-4.5" />
             </span>
             <div className="flex-1 min-w-0">
-              <p className="serif" style={{ fontSize: 16, color: "var(--fg)" }}>{mn ? "Түвшин тогтоох тест өгөх" : "Take the placement test"}</p>
+              <p className="title" style={{ fontSize: 16, color: "var(--fg)" }}>{mn ? "Түвшин тогтоох тест өгөх" : "Take the placement test"}</p>
               <p className="text-[13px] mt-0.5" style={{ color: "var(--fg-2)" }}>
                 {mn
                   ? "Богино дасан зохицох тест таны хувийн төлөвлөгөөг гаргаж, танд хамгийн чухал сэдвүүдийг тэмдэглэнэ."
@@ -105,12 +105,12 @@ export default function Grade6TopicsPage() {
                   (e.currentTarget as HTMLAnchorElement).style.background = "";
                 }}
               >
-                <span className="mono text-[11px] flex-shrink-0 tabular" style={{ color: "var(--fg-3)", letterSpacing: "0.04em", minWidth: 24 }}>
+                <span className="meta text-[12px] flex-shrink-0 tabular" style={{ color: "var(--fg-3)", minWidth: 24 }}>
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <p className="serif" style={{ fontWeight: 400, fontSize: 18, letterSpacing: "-0.01em", color: "var(--fg)" }}>
+                    <p className="title" style={{ fontSize: 17, letterSpacing: "-0.01em", color: "var(--fg)" }}>
                       {topic.title}
                     </p>
                     {important && (
@@ -123,7 +123,7 @@ export default function Grade6TopicsPage() {
                     <MathText text={topic.blurb} />
                   </p>
                 </div>
-                <span className="mono text-[11px] flex-shrink-0" style={{ color: "var(--fg-3)" }}>
+                <span className="meta text-[12px] flex-shrink-0" style={{ color: "var(--fg-3)" }}>
                   {mn ? `${topic.lessons.length} хичээл` : `${topic.lessons.length} lesson${topic.lessons.length !== 1 ? "s" : ""}`}
                 </span>
               </TopicLink>

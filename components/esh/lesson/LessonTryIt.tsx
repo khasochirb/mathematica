@@ -32,8 +32,8 @@ export default function LessonTryIt({ lesson }: { lesson: Lesson }) {
       >
         <div className="flex-1">
           <div className="eyebrow mb-1" style={{ color: "var(--accent)" }}>Цааш нь</div>
-          <p className="serif" style={{ fontWeight: 400, fontSize: 18, color: "var(--fg)" }}>
-            Энэ сэдвээр <em className="serif-italic" style={{ color: "var(--accent)" }}>илүү дадлага</em> хийх
+          <p className="title" style={{ fontSize: 17, color: "var(--fg)" }}>
+            Энэ сэдвээр <em className="title-em" style={{ color: "var(--accent)" }}>илүү дадлага</em> хийх
           </p>
         </div>
         <ArrowRight className="w-5 h-5 flex-shrink-0" style={{ color: "var(--accent)" }} />

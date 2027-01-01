@@ -125,11 +125,11 @@ export default function ExpGraph({ config }: { config: ExpGraphConfig }) {
         </svg>
 
         <div className="mt-2 flex justify-center text-[14px]">
-          <span className="serif tabular" style={{ color: GEO_ACCENT }}>y = {a === 1 ? "" : `${fmt(a)} · `}{fmt(b)}ˣ</span>
+          <span className="title tabular" style={{ color: GEO_ACCENT }}>y = {a === 1 ? "" : `${fmt(a)} · `}{fmt(b)}ˣ</span>
         </div>
 
         <div className="mt-2 rounded-xl p-3 text-center" style={{ transition: "background 0.35s ease, border-color 0.35s ease", background: growth ? "var(--bg-2)" : "rgba(200,60,60,0.06)", border: `1px solid ${growth ? "var(--line)" : RED}` }}>
-          <div className="serif text-[15px]" style={{ color: "var(--fg)" }}>
+          <div className="title text-[15px]" style={{ color: "var(--fg)" }}>
             {mn
               ? (growth
                 ? <><b style={{ color: GEO_ACCENT }}>Өсөлт</b> — баруун тийш алхам бүрт үржүүлэгч нь <b style={{ color: GEO_BLUE }}>{fmt(b)}</b></>
@@ -151,7 +151,7 @@ export default function ExpGraph({ config }: { config: ExpGraphConfig }) {
               <div className="text-[11px] uppercase tracking-wide" style={{ color: "var(--fg-3)" }}>{mn ? "эхлэл a" : "start a"}</div>
               <div className="mt-1 flex items-center gap-2">
                 <button type="button" onClick={() => setA((v) => Math.max(1, v - 1))} disabled={a <= 1} aria-label={chrome("Decrease start a", lang)} className="gm-press grid h-9 w-9 place-items-center rounded-full disabled:opacity-35" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg)" }}><Minus className="h-4 w-4" /></button>
-                <div className="serif tabular text-center" style={{ minWidth: 36, fontSize: 16, color: GEO_BLUE }}>{fmt(a)}</div>
+                <div className="title tabular text-center" style={{ minWidth: 36, fontSize: 16, color: GEO_BLUE }}>{fmt(a)}</div>
                 <button type="button" onClick={() => setA((v) => Math.min(4, v + 1))} disabled={a >= 4} aria-label={chrome("Increase start a", lang)} className="gm-press grid h-9 w-9 place-items-center rounded-full disabled:opacity-35" style={{ background: "var(--accent)", border: "1px solid var(--accent)", color: "var(--accent-ink, #fff)" }}><Plus className="h-4 w-4" /></button>
               </div>
             </div>
@@ -159,7 +159,7 @@ export default function ExpGraph({ config }: { config: ExpGraphConfig }) {
               <div className="text-[11px] uppercase tracking-wide" style={{ color: "var(--fg-3)" }}>{mn ? "суурь b" : "base b"}</div>
               <div className="mt-1 flex items-center gap-2">
                 <button type="button" onClick={() => setBi((v) => Math.max(0, v - 1))} disabled={bi <= 0} aria-label={chrome("Decrease base b", lang)} className="gm-press grid h-9 w-9 place-items-center rounded-full disabled:opacity-35" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg)" }}><Minus className="h-4 w-4" /></button>
-                <div className="serif tabular text-center" style={{ minWidth: 40, fontSize: 16, color: GEO_ACCENT }}>{fmt(b)}</div>
+                <div className="title tabular text-center" style={{ minWidth: 40, fontSize: 16, color: GEO_ACCENT }}>{fmt(b)}</div>
                 <button type="button" onClick={() => setBi((v) => Math.min(B_STEPS.length - 1, v + 1))} disabled={bi >= B_STEPS.length - 1} aria-label={chrome("Increase base b", lang)} className="gm-press grid h-9 w-9 place-items-center rounded-full disabled:opacity-35" style={{ background: "var(--accent)", border: "1px solid var(--accent)", color: "var(--accent-ink, #fff)" }}><Plus className="h-4 w-4" /></button>
               </div>
             </div>
@@ -246,12 +246,12 @@ export default function ExpGraph({ config }: { config: ExpGraphConfig }) {
         </svg>
 
         <div className="mt-2 flex justify-center gap-4 text-[13px]">
-          <span className="serif tabular" style={{ color: GEO_ACCENT }}>y = {fmt(b0)}ˣ</span>
-          <span className="serif tabular" style={{ color: GEO_BLUE }}>y = {fmt(m)}x</span>
+          <span className="title tabular" style={{ color: GEO_ACCENT }}>y = {fmt(b0)}ˣ</span>
+          <span className="title tabular" style={{ color: GEO_BLUE }}>y = {fmt(m)}x</span>
         </div>
 
         <div className="mt-2 rounded-xl p-3 text-center" style={{ transition: "background 0.35s ease", background: passed ? "var(--accent-wash)" : "var(--bg-2)", border: `1px solid ${passed ? "var(--accent-line)" : "var(--line)"}` }}>
-          <div className="serif tabular text-[15px]" style={{ color: "var(--fg)" }}>
+          <div className="title tabular text-[15px]" style={{ color: "var(--fg)" }}>
             {mn
               ? <>x = {xNow.toFixed(1)}: шулуун <b style={{ color: GEO_BLUE }}>{lineAt(xNow).toFixed(0)}</b>, илтгэгч функц <b style={{ color: GEO_ACCENT }}>{expAt(xNow).toFixed(1)}</b></>
               : <>x = {xNow.toFixed(1)}: line at <b style={{ color: GEO_BLUE }}>{lineAt(xNow).toFixed(0)}</b>, exponential at <b style={{ color: GEO_ACCENT }}>{expAt(xNow).toFixed(1)}</b></>}
@@ -321,7 +321,7 @@ export default function ExpGraph({ config }: { config: ExpGraphConfig }) {
       </svg>
 
       <div className="mt-2 rounded-xl p-3 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
-        <div className="serif tabular text-[15px]" style={{ color: "var(--fg)" }}>
+        <div className="title tabular text-[15px]" style={{ color: "var(--fg)" }}>
           {mn ? "жил" : "year"} {yearNow}: A = {fmt(principal)} · {fmt(1 + rate)}<sup>{yearNow}</sup> = <b style={{ color: GEO_ACCENT }}>{balance.toFixed(2)}</b>
         </div>
         <div className="mt-0.5 text-[12px]" style={{ color: "var(--fg-2)" }}>

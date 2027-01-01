@@ -177,7 +177,7 @@ export default function CoordinateGrid({ config }: { config: CoordinateGridConfi
         <div className="mt-3 text-center text-[15px]" style={{ color: "var(--fg-1)" }}>
           {sel ? (
             <>
-              {mn ? "Цэг" : "Point"}: <b className="serif tabular" style={{ color: "var(--accent)" }}>({sel.x}, {sel.y})</b> — {mn ? <>хэвтээ чиглэлд {sel.x}, босоо чиглэлд {sel.y}</> : <>{sel.x} across, {sel.y} up</>}
+              {mn ? "Цэг" : "Point"}: <b className="title tabular" style={{ color: "var(--accent)" }}>({sel.x}, {sel.y})</b> — {mn ? <>хэвтээ чиглэлд {sel.x}, босоо чиглэлд {sel.y}</> : <>{sel.x} across, {sel.y} up</>}
               {showQuadrants && (
                 <div className="mt-1 text-[14px]" style={{ color: "var(--fg-1)" }}>
                   {mn ? "байршил: " : "in "}<b style={{ color: BLUE }}>{quadrantOf(sel)}</b>
@@ -192,7 +192,7 @@ export default function CoordinateGrid({ config }: { config: CoordinateGridConfi
       {mode === "distance" && points.length >= 2 && (
         <div className="mt-3 text-center text-[15px]" style={{ color: "var(--fg-1)" }}>
           {mn ? "Зай" : "Distance"} ={" "}
-          <b className="serif tabular" style={{ color: "var(--accent)" }}>
+          <b className="title tabular" style={{ color: "var(--accent)" }}>
             {points[0].x === points[1].x ? Math.abs(points[0].y - points[1].y) : Math.abs(points[0].x - points[1].x)}
           </b>{" "}{mn ? "нэгж" : "units"}
         </div>

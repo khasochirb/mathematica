@@ -77,7 +77,7 @@ function ResourcesDropdown({ label, active }: ResourcesDropdownProps) {
     <li ref={ref} className="relative" data-navactive={active || undefined} onMouseEnter={onEnter} onMouseLeave={onLeave}>
       <button
         type="button"
-        className="flex items-center gap-1 font-display text-[13px] tracking-[0.01em] whitespace-nowrap transition-colors py-2 px-3 rounded-full"
+        className="flex items-center gap-1 text-[13px] tracking-[0.01em] whitespace-nowrap transition-colors py-2 px-3 rounded-full"
         style={{
           color: active ? "var(--accent)" : "var(--fg-1)",
           fontWeight: active ? 600 : 500,
@@ -193,7 +193,7 @@ function AboutDropdown({ label, active }: AboutDropdownProps) {
     <li ref={ref} className="relative" data-navactive={active || undefined} onMouseEnter={onEnter} onMouseLeave={onLeave}>
       <Link
         href="/about"
-        className="flex items-center gap-1 font-display text-[13px] tracking-[0.01em] whitespace-nowrap transition-colors py-2 px-3 rounded-full"
+        className="flex items-center gap-1 text-[13px] tracking-[0.01em] whitespace-nowrap transition-colors py-2 px-3 rounded-full"
         style={{
           color: active ? "var(--accent)" : "var(--fg-1)",
           fontWeight: active ? 600 : 500,
@@ -251,7 +251,7 @@ function NavLink({
     <li data-navactive={active || undefined}>
       <Link
         href={href}
-        className="block font-display text-[13px] tracking-[0.01em] whitespace-nowrap px-3 py-2 rounded-full transition-colors"
+        className="block text-[13px] tracking-[0.01em] whitespace-nowrap px-3 py-2 rounded-full transition-colors"
         style={{
           color: active ? "var(--accent)" : "var(--fg-1)",
           fontWeight: active ? 600 : 500,
@@ -443,11 +443,10 @@ export default function Header() {
 
             <button
               onClick={() => setLang(lang === "en" ? "mn" : "en")}
-              className="mono uppercase text-[11px] font-semibold rounded-md px-2.5 py-1.5 transition-colors"
+              className="meta text-[12px] font-semibold rounded-md px-2.5 py-1.5 transition-colors"
               style={{
                 color: "var(--fg-2)",
                 border: "1px solid var(--line)",
-                letterSpacing: "0.08em",
               }}
               aria-label={chrome("Toggle language", lang)}
             >
@@ -676,7 +675,7 @@ export default function Header() {
               </button>
               <button
                 onClick={() => setLang(lang === "en" ? "mn" : "en")}
-                className="mono uppercase text-xs font-semibold rounded-md px-3 py-2 flex-shrink-0"
+                className="meta text-xs font-semibold rounded-md px-3 py-2 flex-shrink-0"
                 style={{ color: "var(--fg-2)", border: "1px solid var(--line)" }}
               >
                 {lang === "en" ? "MN" : "EN"}

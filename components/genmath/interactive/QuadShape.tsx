@@ -171,7 +171,7 @@ export default function QuadShape({ config }: { config: QuadShapeConfig }) {
           return (
             <g key={name}>
               <circle cx={sx(p.x)} cy={sy(p.y)} r={3} fill="var(--fg)" />
-              <text x={sx(p.x) + (p.x < gx ? -14 : 8)} y={sy(p.y) + (p.y < gy ? 16 : -6)} fontSize="13" fontStyle="italic" fontFamily="serif" fill="var(--fg)">{name}</text>
+              <text x={sx(p.x) + (p.x < gx ? -14 : 8)} y={sy(p.y) + (p.y < gy ? 16 : -6)} fontSize="13" fontStyle="italic" fontFamily="var(--font-book), serif" fill="var(--fg)">{name}</text>
             </g>
           );
         })}

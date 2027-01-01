@@ -86,23 +86,22 @@ export default function AboutPage() {
       <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16">
         <div className="eyebrow mb-3">{t("Our Story · About", "Манай түүх · Бидний тухай")}</div>
         <h1
-          className="serif"
+          className="title"
           style={{
-            fontWeight: 400,
-            fontSize: "clamp(48px, 7vw, 88px)",
+            fontSize: "clamp(40px, 5.9vw, 69px)",
             letterSpacing: "-0.04em",
             lineHeight: 0.96,
             color: "var(--fg)",
           }}
         >
           {t("About ", "Бидний ")}
-          <em className="serif-italic" style={{ color: "var(--accent)" }}>
+          <em className="title-em" style={{ color: "var(--accent)" }}>
             {t("us", "тухай")}
           </em>
           .
         </h1>
         <p
-          className="serif mt-6 max-w-2xl"
+          className="mt-6 max-w-2xl"
           style={{ fontStyle: "normal", fontSize: 19, lineHeight: 1.5, color: "var(--fg-1)" }}
         >
           {t(
@@ -120,8 +119,8 @@ export default function AboutPage() {
       >
         <div className="eyebrow mb-3">{t("Mission", "Эрхэм зорилго")}</div>
         <h2
-          className="serif"
-          style={{ fontWeight: 400, fontSize: "clamp(28px, 4vw, 40px)", letterSpacing: "-0.03em", color: "var(--fg)" }}
+          className="title"
+          style={{ fontSize: "clamp(24px, 3.4vw, 31px)", letterSpacing: "-0.03em", color: "var(--fg)" }}
         >
           {t("We help Mongolian children unlock their potential.", "Монгол хүүхдүүдийг өөрийн потенциалаа нээхэд бид тусална.")}
         </h2>
@@ -139,8 +138,8 @@ export default function AboutPage() {
       <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16" style={{ borderTop: "1px solid var(--line)" }}>
         <div className="eyebrow mb-3">{t("01 · Values", "01 · Үнэт зүйлс")}</div>
         <h2
-          className="serif mb-10"
-          style={{ fontWeight: 400, fontSize: "clamp(28px, 4vw, 40px)", letterSpacing: "-0.03em", color: "var(--fg)" }}
+          className="title mb-10"
+          style={{ fontSize: "clamp(24px, 3.4vw, 31px)", letterSpacing: "-0.03em", color: "var(--fg)" }}
         >
           {t("What we hold to.", "Бид юуг эрхэмлэдэг вэ.")}
         </h2>
@@ -157,13 +156,13 @@ export default function AboutPage() {
                   >
                     <Icon className="h-4 w-4" />
                   </div>
-                  <span className="mono tabular text-[11px]" style={{ color: "var(--fg-3)" }}>
+                  <span className="meta tabular text-[12px]" style={{ color: "var(--fg-3)" }}>
                     0{i + 1}
                   </span>
                 </div>
                 <h3
-                  className="serif"
-                  style={{ fontWeight: 400, fontSize: 22, letterSpacing: "-0.02em", color: "var(--fg)" }}
+                  className="title"
+                  style={{ fontSize: 19, letterSpacing: "-0.02em", color: "var(--fg)" }}
                 >
                   {content.title}
                 </h3>
@@ -202,11 +201,11 @@ export default function AboutPage() {
         >
           <div className="eyebrow mb-3">{t("02 · Careers", "02 · Ажлын байр")}</div>
           <h2
-            className="serif"
-            style={{ fontWeight: 400, fontSize: "clamp(28px, 4vw, 40px)", letterSpacing: "-0.03em", color: "var(--fg)" }}
+            className="title"
+            style={{ fontSize: "clamp(24px, 3.4vw, 31px)", letterSpacing: "-0.03em", color: "var(--fg)" }}
           >
             {t("Want to work ", "Бидэнтэй хамт ")}
-            <em className="serif-italic" style={{ color: "var(--accent)" }}>
+            <em className="title-em" style={{ color: "var(--accent)" }}>
               {t("with us", "ажиллах уу")}
             </em>
             ?

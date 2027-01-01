@@ -31,7 +31,7 @@ export default function AlgebraTiles({ config }: { config: AlgebraTilesConfig })
 
   const XTile = () => (
     <span
-      className="serif grid place-items-center"
+      className="title grid place-items-center"
       style={{ width: 46, height: 32, borderRadius: 7, background: color, color: "#fff", fontSize: 15, fontStyle: "italic" }}
     >
       x
@@ -61,7 +61,7 @@ export default function AlgebraTiles({ config }: { config: AlgebraTilesConfig })
         {showGrouped ? (
           <>
             {Array.from({ length: x }).map((_, i) => <XTile key={`x${i}`} />)}
-            {x > 0 && units > 0 && <span className="serif" style={{ color: "var(--fg-3)", fontSize: 18, padding: "0 4px" }}>+</span>}
+            {x > 0 && units > 0 && <span className="title" style={{ color: "var(--fg-3)", fontSize: 18, padding: "0 4px" }}>+</span>}
             <span className="flex flex-wrap items-center gap-1" style={{ maxWidth: 180 }}>
               {Array.from({ length: units }).map((_, i) => <UnitTile key={`u${i}`} />)}
             </span>
@@ -71,7 +71,7 @@ export default function AlgebraTiles({ config }: { config: AlgebraTilesConfig })
         )}
       </div>
 
-      <div className="mt-3 text-center serif tabular" style={{ fontSize: 20, color: "var(--fg)" }}>
+      <div className="mt-3 text-center title tabular" style={{ fontSize: 20, color: "var(--fg)" }}>
         {showGrouped ? (
           <span style={{ color: collected || mode === "build" ? "var(--accent)" : "var(--fg)" }}>{expr(x, units)}</span>
         ) : (
@@ -85,7 +85,7 @@ export default function AlgebraTiles({ config }: { config: AlgebraTilesConfig })
             <div className="text-[11px] uppercase tracking-wide" style={{ color: "var(--fg-3)" }}>{mn ? "x-хавтан" : "x-tiles"}</div>
             <div className="mt-1 flex items-center gap-2">
               <button type="button" onClick={() => setX((v) => Math.max(0, v - 1))} disabled={x <= 0} aria-label={chrome("Fewer x", lang)} className="gm-press grid h-10 w-10 place-items-center rounded-full disabled:opacity-35" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg)" }}><Minus className="h-4 w-4" /></button>
-              <div className="serif tabular text-center" style={{ minWidth: 28, fontSize: 18, color: "var(--fg)" }}>{x}</div>
+              <div className="title tabular text-center" style={{ minWidth: 28, fontSize: 18, color: "var(--fg)" }}>{x}</div>
               <button type="button" onClick={() => setX((v) => Math.min(maxX, v + 1))} disabled={x >= maxX} aria-label={chrome("More x", lang)} className="gm-press grid h-10 w-10 place-items-center rounded-full disabled:opacity-35" style={{ background: "var(--accent)", border: "1px solid var(--accent)", color: "var(--accent-ink, #fff)" }}><Plus className="h-4 w-4" /></button>
             </div>
           </div>
@@ -93,7 +93,7 @@ export default function AlgebraTiles({ config }: { config: AlgebraTilesConfig })
             <div className="text-[11px] uppercase tracking-wide" style={{ color: "var(--fg-3)" }}>{mn ? "нэгж" : "units"}</div>
             <div className="mt-1 flex items-center gap-2">
               <button type="button" onClick={() => setUnits((v) => Math.max(0, v - 1))} disabled={units <= 0} aria-label={chrome("Fewer units", lang)} className="gm-press grid h-10 w-10 place-items-center rounded-full disabled:opacity-35" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg)" }}><Minus className="h-4 w-4" /></button>
-              <div className="serif tabular text-center" style={{ minWidth: 28, fontSize: 18, color: "var(--fg)" }}>{units}</div>
+              <div className="title tabular text-center" style={{ minWidth: 28, fontSize: 18, color: "var(--fg)" }}>{units}</div>
               <button type="button" onClick={() => setUnits((v) => Math.min(maxUnits, v + 1))} disabled={units >= maxUnits} aria-label={chrome("More units", lang)} className="gm-press grid h-10 w-10 place-items-center rounded-full disabled:opacity-35" style={{ background: "var(--accent)", border: "1px solid var(--accent)", color: "var(--accent-ink, #fff)" }}><Plus className="h-4 w-4" /></button>
             </div>
           </div>

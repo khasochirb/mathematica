@@ -92,14 +92,14 @@ export default function RatingsPanel({ profile }: { profile: RatingsProfile }) {
           style={{ background: "var(--accent-wash)", border: "1px solid var(--accent-line)" }}
         >
           <span
-            className="serif tabular"
-            style={{ fontWeight: 400, fontSize: 40, lineHeight: 1, color: "var(--accent)" }}
+            className="title tabular"
+            style={{ fontSize: 34, lineHeight: 1, color: "var(--accent)" }}
           >
             {profile.overall}
           </span>
           <span
-            className="mono text-[10px] uppercase mt-1"
-            style={{ color: "var(--fg-2)", letterSpacing: "0.08em" }}
+            className="meta text-[12px] mt-1"
+            style={{ color: "var(--fg-2)" }}
           >
             {t("overall")}
           </span>
@@ -131,7 +131,7 @@ export default function RatingsPanel({ profile }: { profile: RatingsProfile }) {
                       />
                     )}
                   </span>
-                  <span className="mono tabular text-[13px]" style={{ color }}>
+                  <span className="meta tabular text-[13px]" style={{ color }}>
                     {a.rated ? a.score : "—"}
                     {a.rated && a.provisional && (
                       <span className="ml-1 text-[10px]" style={{ color: "var(--fg-3)" }}>
@@ -152,10 +152,10 @@ export default function RatingsPanel({ profile }: { profile: RatingsProfile }) {
                   )}
                 </div>
                 <div className="flex items-center justify-between mt-0.5">
-                  <span className="mono text-[10px] uppercase" style={{ color: "var(--fg-3)", letterSpacing: "0.06em" }}>
+                  <span className="meta text-[12px]" style={{ color: "var(--fg-3)" }}>
                     {a.rated ? BAND_LABELS[a.band][L] : UNRATED_LABEL[L]}
                   </span>
-                  <span className="mono tabular text-[10px]" style={{ color: "var(--fg-3)" }}>
+                  <span className="meta tabular text-[12px]" style={{ color: "var(--fg-3)" }}>
                     {a.unitsTouched}/{a.unitsTotal} {t("units")}
                   </span>
                 </div>
@@ -197,7 +197,7 @@ function AttributeExplainer({ a, L }: { a: AttributeRating; L: "en" | "mn" }) {
       className="mt-2 rounded-md p-3"
       style={{ background: "var(--bg-1)", border: "1px solid var(--line)" }}
     >
-      <div className="mono text-[10px] uppercase mb-2" style={{ color: "var(--fg-2)", letterSpacing: "0.08em" }}>
+      <div className="meta text-[12px] mb-2" style={{ color: "var(--fg-2)" }}>
         {t("whyTitle")}
       </div>
       <ul className="space-y-1.5">
@@ -212,7 +212,7 @@ function AttributeExplainer({ a, L }: { a: AttributeRating; L: "en" | "mn" }) {
                   ? `${Math.round(s.n)} ${t("questions")} · ${pct(s.acc)}% ${t("evCredit")}`
                   : `${pct(s.acc)}% ${t("accuracy")} · ~${Math.round(s.n)} ${t("questions")}`}
             </span>
-            <span className="mono tabular text-[11px] shrink-0" style={{ color: "var(--fg-3)" }}>
+            <span className="meta tabular text-[12px] shrink-0" style={{ color: "var(--fg-3)" }}>
               {t("arguesFor")} {Math.round(s.perf)}/100
             </span>
           </li>
@@ -245,7 +245,7 @@ function AttributeExplainer({ a, L }: { a: AttributeRating; L: "en" | "mn" }) {
 
       {gainSteps.length > 0 && (
         <div className="mt-3 pt-2" style={{ borderTop: "1px solid var(--line)" }}>
-          <div className="mono text-[10px] uppercase mb-1.5" style={{ color: "var(--accent)", letterSpacing: "0.08em" }}>
+          <div className="meta text-[12px] mb-1.5" style={{ color: "var(--accent)" }}>
             {t("toRaise")}
           </div>
           <ul className="space-y-1">
@@ -258,7 +258,7 @@ function AttributeExplainer({ a, L }: { a: AttributeRating; L: "en" | "mn" }) {
                 >
                   <Target className="h-3 w-3 flex-shrink-0" style={{ color: "var(--accent)" }} />
                   <span className="flex-1 min-w-0">{L === "mn" ? s.labelMn : s.labelEn}</span>
-                  <span className="mono tabular text-[11px] flex-shrink-0" style={{ color: "var(--accent)" }}>
+                  <span className="meta tabular text-[12px] flex-shrink-0" style={{ color: "var(--accent)" }}>
                     +{s.delta} {t("pts")}
                   </span>
                 </Link>

@@ -50,7 +50,7 @@ function GroupBox({ group, label }: { group: FigureGroupSpec; label?: string }) 
     <div className="rounded-xl p-3 text-center" style={{ background: "var(--bg-1)", border: "1px solid var(--line)" }}>
       <Cluster group={group} />
       <div className="mt-2 text-[12px]" style={{ color: "var(--fg-2)" }}>
-        <span className="serif tabular" style={{ fontSize: 16, color: "var(--fg)" }}>{group.count}</span> {label ?? group.label}
+        <span className="title tabular" style={{ fontSize: 16, color: "var(--fg)" }}>{group.count}</span> {label ?? group.label}
       </div>
     </div>
   );
@@ -68,7 +68,7 @@ function CrossFigure({ a, b, c, d }: { a: number; b: number; c: number; d: numbe
   const leftBigger = p1 > p2;
   const rightBigger = p2 > p1;
   const num = (x: number, y: number, val: number, color: string) => (
-    <text x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize="26" fontFamily="Georgia, serif" fill={color}>
+    <text x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize="26" fontFamily="var(--font-book), serif" fill={color}>
       {val}
     </text>
   );
@@ -124,7 +124,7 @@ function CompareMixFigure({ mixes }: { mixes: { a: number; b: number; label?: st
           <span key={`w${i}`} className="rounded" style={{ width: 16, height: 16, background: WATER, border: "1px solid rgba(0,0,0,0.1)" }} />
         ))}
       </div>
-      <span className="serif tabular" style={{ fontSize: 17, color: "var(--fg)" }}>
+      <span className="title tabular" style={{ fontSize: 17, color: "var(--fg)" }}>
         {m.a} : {m.b}
       </span>
       {m.label && <span className="text-[11px]" style={{ color: "var(--fg-3)" }}>{m.label}</span>}
@@ -182,7 +182,7 @@ export default function RatioFigure({ figure }: { figure: FigureSpec }) {
       <div className="gm-fade w-full max-w-[320px] rounded-xl p-4" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
         <FractionBar num={num} den={den} />
         <div className="mt-2 text-center text-[13px]" style={{ color: "var(--fg-2)" }}>
-          <span className="serif tabular" style={{ fontSize: 17, color: "var(--fg)" }}>{num}/{den}</span>
+          <span className="title tabular" style={{ fontSize: 17, color: "var(--fg)" }}>{num}/{den}</span>
           {label ? ` — ${label}` : ""}
         </div>
       </div>
@@ -198,9 +198,9 @@ export default function RatioFigure({ figure }: { figure: FigureSpec }) {
           <DecimalGridView hundredths={hundredths} size={180} />
         </div>
         <div className="mt-2 text-center text-[13px]" style={{ color: "var(--fg-2)" }}>
-          <span className="serif tabular" style={{ fontSize: 17, color: "var(--fg)" }}>{value.toFixed(2)}</span>
+          <span className="title tabular" style={{ fontSize: 17, color: "var(--fg)" }}>{value.toFixed(2)}</span>
           {" = "}
-          <span className="serif tabular" style={{ color: "var(--fg)" }}>{hundredths}/100</span>
+          <span className="title tabular" style={{ color: "var(--fg)" }}>{hundredths}/100</span>
           {label ? ` — ${label}` : ""}
         </div>
       </div>
@@ -237,7 +237,7 @@ export default function RatioFigure({ figure }: { figure: FigureSpec }) {
           <DecimalAreaView aTenths={aT} bTenths={bT} size={180} />
         </div>
         <div className="mt-2 text-center text-[13px]" style={{ color: "var(--fg-2)" }}>
-          <span className="serif tabular" style={{ fontSize: 17, color: "var(--fg)" }}>{a.toFixed(1)} × {b.toFixed(1)} = {(a * b).toFixed(2)}</span>
+          <span className="title tabular" style={{ fontSize: 17, color: "var(--fg)" }}>{a.toFixed(1)} × {b.toFixed(1)} = {(a * b).toFixed(2)}</span>
           {" — "}{mn ? `100 нүднээс ${aT * bT}` : `${aT * bT} of 100 squares`}
         </div>
       </div>
@@ -250,7 +250,7 @@ export default function RatioFigure({ figure }: { figure: FigureSpec }) {
     const f = (x: number) => x.toFixed(6).replace(/0+$/, "").replace(/\.$/, "");
     return (
       <div className="gm-fade flex flex-col items-center gap-1.5 rounded-xl px-6 py-4" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
-        <div className="flex flex-wrap items-center justify-center gap-2.5 serif tabular" style={{ fontSize: 22, color: "var(--fg)" }}>
+        <div className="flex flex-wrap items-center justify-center gap-2.5 title tabular" style={{ fontSize: 22, color: "var(--fg)" }}>
           <span>{f(dividend)} ÷ {f(divisor)}</span>
           {shifts > 0 && (
             <>
@@ -280,7 +280,7 @@ export default function RatioFigure({ figure }: { figure: FigureSpec }) {
       <div className="gm-fade flex flex-col items-center gap-2 rounded-xl px-6 py-4" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
         <PercentBarView whole={whole} percent={percent} />
         <div className="text-[13px]" style={{ color: "var(--fg-2)" }}>
-          <span className="serif tabular" style={{ fontSize: 16, color: "var(--fg)" }}>{mn ? `${fmt(whole)} × ${percent}% = ${fmt(value)}` : `${percent}% of ${fmt(whole)} = ${fmt(value)}`}</span>
+          <span className="title tabular" style={{ fontSize: 16, color: "var(--fg)" }}>{mn ? `${fmt(whole)} × ${percent}% = ${fmt(value)}` : `${percent}% of ${fmt(whole)} = ${fmt(value)}`}</span>
         </div>
       </div>
     );
@@ -318,7 +318,7 @@ export default function RatioFigure({ figure }: { figure: FigureSpec }) {
     return (
       <div className="gm-fade flex flex-col items-center gap-1.5 rounded-xl px-4 py-4" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
         <IntegerAddView a={a} b={b} min={min} max={max} showJump />
-        <div className="serif tabular text-[14px]" style={{ color: "var(--fg)" }}>
+        <div className="title tabular text-[14px]" style={{ color: "var(--fg)" }}>
           {a} {b >= 0 ? `+ ${b}` : `+ (${b})`} = {a + b}
         </div>
       </div>
@@ -333,7 +333,7 @@ export default function RatioFigure({ figure }: { figure: FigureSpec }) {
           <div key={i} className="text-center">
             <Cluster group={g} />
             <div className="mt-2 text-[12px]" style={{ color: "var(--fg-2)" }}>
-              <span className="serif tabular" style={{ fontSize: 16, color: "var(--fg)" }}>{g.count}</span> {g.label}
+              <span className="title tabular" style={{ fontSize: 16, color: "var(--fg)" }}>{g.count}</span> {g.label}
             </div>
           </div>
         ))}
@@ -350,7 +350,7 @@ export default function RatioFigure({ figure }: { figure: FigureSpec }) {
         </span>
         <div className="flex items-center justify-center gap-2">
           <GroupBox group={groups[0]} />
-          <span className="serif" style={{ fontSize: 30, color: "var(--fg-3)" }}>:</span>
+          <span className="title" style={{ fontSize: 30, color: "var(--fg-3)" }}>:</span>
           <GroupBox group={groups[1]} />
         </div>
       </div>
@@ -377,7 +377,7 @@ export default function RatioFigure({ figure }: { figure: FigureSpec }) {
           <div className="rounded-xl p-2 text-center" style={{ background: "var(--accent-wash)", border: "2px solid var(--accent)" }}>
             <Cluster group={part} />
             <div className="mt-1 text-[11px]" style={{ color: "var(--accent)" }}>
-              <span className="serif tabular" style={{ fontSize: 15 }}>{part.count}</span> {part.label}
+              <span className="title tabular" style={{ fontSize: 15 }}>{part.count}</span> {part.label}
             </div>
           </div>
           {/* the rest of the whole */}
@@ -385,7 +385,7 @@ export default function RatioFigure({ figure }: { figure: FigureSpec }) {
             <div key={i} className="text-center">
               <Cluster group={g} />
               <div className="mt-1 text-[11px]" style={{ color: "var(--fg-3)" }}>
-                <span className="serif tabular" style={{ fontSize: 15 }}>{g.count}</span> {g.label}
+                <span className="title tabular" style={{ fontSize: 15 }}>{g.count}</span> {g.label}
               </div>
             </div>
           ))}
@@ -393,14 +393,14 @@ export default function RatioFigure({ figure }: { figure: FigureSpec }) {
       </div>
       {mn ? (
         <div className="text-[12px]" style={{ color: "var(--fg-2)" }}>
-          нийт <span className="serif tabular" style={{ fontSize: 16, color: "var(--fg)" }}>{total}</span>, үүнээс{" "}
-          <span className="serif tabular" style={{ fontSize: 16, color: "var(--accent)" }}>{part.count}</span> {part.label}
+          нийт <span className="title tabular" style={{ fontSize: 16, color: "var(--fg)" }}>{total}</span>, үүнээс{" "}
+          <span className="title tabular" style={{ fontSize: 16, color: "var(--accent)" }}>{part.count}</span> {part.label}
         </div>
       ) : (
         <div className="text-[12px]" style={{ color: "var(--fg-2)" }}>
-          <span className="serif tabular" style={{ fontSize: 16, color: "var(--accent)" }}>{part.count}</span> {part.label}
+          <span className="title tabular" style={{ fontSize: 16, color: "var(--accent)" }}>{part.count}</span> {part.label}
           {" "}out of{" "}
-          <span className="serif tabular" style={{ fontSize: 16, color: "var(--fg)" }}>{total}</span> total
+          <span className="title tabular" style={{ fontSize: 16, color: "var(--fg)" }}>{total}</span> total
         </div>
       )}
     </div>

@@ -39,9 +39,8 @@ export default function AttemptsSyncIndicator() {
         color: "white",
         padding: "4px 10px",
         borderRadius: 8,
-        fontSize: 11,
-        fontFamily: "var(--font-mono), ui-monospace, monospace",
-        letterSpacing: "0.04em",
+        fontSize: 12,
+        fontFamily: "inherit",
         pointerEvents: "none",
         boxShadow: "0 2px 8px rgba(0,0,0,0.15)",
       }}

@@ -30,7 +30,7 @@ function Stepper({
       <button type="button" onClick={onDec} disabled={value <= 1} aria-label={mn ? `${label} багасгах` : `fewer ${label}`} className="gm-press grid h-9 w-9 place-items-center rounded-full disabled:opacity-35" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg)" }}>
         <Minus className="h-4 w-4" />
       </button>
-      <span className="serif tabular text-center" style={{ minWidth: 54, fontSize: 16, color }}>{value}/{max}</span>
+      <span className="title tabular text-center" style={{ minWidth: 54, fontSize: 16, color }}>{value}/{max}</span>
       <button type="button" onClick={onInc} disabled={value >= max} aria-label={mn ? `${label} нэмэх` : `more ${label}`} className="gm-press grid h-9 w-9 place-items-center rounded-full disabled:opacity-35" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg)" }}>
         <Plus className="h-4 w-4" />
       </button>
@@ -77,7 +77,7 @@ export default function AreaModel({ config }: { config: AreaModelConfig }) {
           <div className="mb-1 text-[11px] uppercase tracking-wide" style={{ color: A_COLOR }}>{mn ? "багана" : "columns"}</div>
           <Stepper mn={mn} label={mn ? "багана" : "columns"} value={aNum} max={aDen} onDec={() => setANum((v) => Math.max(1, v - 1))} onInc={() => setANum((v) => Math.min(aDen, v + 1))} color={A_COLOR} />
         </div>
-        <span className="serif" style={{ fontSize: 20, color: "var(--fg-3)" }}>×</span>
+        <span className="title" style={{ fontSize: 20, color: "var(--fg-3)" }}>×</span>
         <div className="text-center">
           <div className="mb-1 text-[11px] uppercase tracking-wide" style={{ color: B_COLOR }}>{mn ? "мөр" : "rows"}</div>
           <Stepper mn={mn} label={mn ? "мөр" : "rows"} value={bNum} max={bDen} onDec={() => setBNum((v) => Math.max(1, v - 1))} onInc={() => setBNum((v) => Math.min(bDen, v + 1))} color={B_COLOR} />
@@ -86,8 +86,8 @@ export default function AreaModel({ config }: { config: AreaModelConfig }) {
 
       {/* result */}
       <div className="mt-4 rounded-xl px-4 py-3 text-center text-[14px]" style={{ background: "var(--accent-wash)", border: "1px solid var(--accent-line)", color: "var(--fg-1)" }}>
-        <span className="serif tabular">{aNum}/{aDen} × {bNum}/{bDen} = {prodNum}/{prodDen}</span>
-        {simplified && <span className="serif tabular"> = <b style={{ color: "var(--accent)" }}>{simpNum}/{simpDen}</b></span>}
+        <span className="title tabular">{aNum}/{aDen} × {bNum}/{bDen} = {prodNum}/{prodDen}</span>
+        {simplified && <span className="title tabular"> = <b style={{ color: "var(--accent)" }}>{simpNum}/{simpDen}</b></span>}
         <div className="mt-1 text-[12px]" style={{ color: "var(--fg-2)" }}>
           {mn
             ? <>бараан давхцал: <b>{prodDen}</b> жижиг нүднээс <b>{prodNum}</b> нь</>

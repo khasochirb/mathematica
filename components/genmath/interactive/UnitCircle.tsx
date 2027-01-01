@@ -121,7 +121,7 @@ export default function UnitCircle({ config }: { config: UnitCircleConfig }) {
         </svg>
 
         <div className="mt-2 rounded-xl p-3 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
-          <div className="serif tabular text-[15px]" style={{ color: "var(--fg)" }}>
+          <div className="title tabular text-[15px]" style={{ color: "var(--fg)" }}>
             {mn
               ? <><b style={{ color: GEO_ACCENT }}>{nRad}</b> радиан = радиусын урттай {nRad} нум ≈ <b style={{ color: GEO_BLUE }}>{fmt2(degEq)}°</b></>
               : <><b style={{ color: GEO_ACCENT }}>{nRad}</b> radian{nRad !== 1 ? "s" : ""} = {nRad} radius-length{nRad !== 1 ? "s" : ""} of arc ≈ <b style={{ color: GEO_BLUE }}>{fmt2(degEq)}°</b></>}
@@ -139,7 +139,7 @@ export default function UnitCircle({ config }: { config: UnitCircleConfig }) {
 
         <div className="mt-4 flex items-center justify-center gap-2">
           <button type="button" onClick={() => setNRad((v) => Math.max(0, v - 1))} disabled={nRad <= 0} aria-label={chrome("Unwrap one radian", lang)} className="gm-press grid h-9 w-9 place-items-center rounded-full disabled:opacity-35" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg)" }}><Minus className="h-4 w-4" /></button>
-          <div className="serif tabular text-center" style={{ minWidth: 36, fontSize: 16, color: GEO_ACCENT }}>{nRad}</div>
+          <div className="title tabular text-center" style={{ minWidth: 36, fontSize: 16, color: GEO_ACCENT }}>{nRad}</div>
           <button type="button" onClick={() => setNRad((v) => Math.min(6, v + 1))} disabled={nRad >= 6} aria-label={chrome("Wrap one radian", lang)} className="gm-press grid h-9 w-9 place-items-center rounded-full disabled:opacity-35" style={{ background: "var(--accent)", border: "1px solid var(--accent)", color: "var(--accent-ink, #fff)" }}><Plus className="h-4 w-4" /></button>
         </div>
         <div className="mt-2 text-center text-[12px]" style={{ color: "var(--fg-3)" }}>
@@ -200,7 +200,7 @@ export default function UnitCircle({ config }: { config: UnitCircleConfig }) {
         </svg>
 
         <div className="mt-2 rounded-xl p-3 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
-          <div className="serif tabular text-[15px]" style={{ color: "var(--fg)" }}>
+          <div className="title tabular text-[15px]" style={{ color: "var(--fg)" }}>
             θ = <b style={{ color: GEO_ACCENT }}>{Math.round(a)}°</b> · sin θ = <b style={{ color: GEO_BLUE }}>{fmt2(sinNow)}</b>
           </div>
           <div className="mt-0.5 text-[12px]" style={{ color: "var(--fg-2)" }}>
@@ -263,7 +263,7 @@ export default function UnitCircle({ config }: { config: UnitCircleConfig }) {
       </svg>
 
       <div className="mt-2 rounded-xl p-3 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
-        <div className="serif tabular text-[15px]" style={{ color: "var(--fg)" }}>
+        <div className="title tabular text-[15px]" style={{ color: "var(--fg)" }}>
           θ = <b style={{ color: GEO_ACCENT }}>{deg}°</b> = {radLabel(deg)} {mn ? "рад" : "rad"} · cos θ = <b style={{ color: GEO_ACCENT }}>{fmt2(cosV)}</b> · sin θ = <b style={{ color: GEO_BLUE }}>{fmt2(sinV)}</b>
         </div>
         <div className="mt-0.5 text-[12px]" style={{ color: "var(--fg-2)" }}>
@@ -279,7 +279,7 @@ export default function UnitCircle({ config }: { config: UnitCircleConfig }) {
 
       <div className="mt-4 flex items-center justify-center gap-2">
         <button type="button" onClick={() => setDeg((v) => Math.max(0, v - 15))} disabled={deg <= 0} aria-label={chrome("Decrease angle", lang)} className="gm-press grid h-9 w-9 place-items-center rounded-full disabled:opacity-35" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg)" }}><Minus className="h-4 w-4" /></button>
-        <div className="serif tabular text-center" style={{ minWidth: 48, fontSize: 16, color: GEO_ACCENT }}>{deg}°</div>
+        <div className="title tabular text-center" style={{ minWidth: 48, fontSize: 16, color: GEO_ACCENT }}>{deg}°</div>
         <button type="button" onClick={() => setDeg((v) => Math.min(360, v + 15))} disabled={deg >= 360} aria-label={chrome("Increase angle", lang)} className="gm-press grid h-9 w-9 place-items-center rounded-full disabled:opacity-35" style={{ background: "var(--accent)", border: "1px solid var(--accent)", color: "var(--accent-ink, #fff)" }}><Plus className="h-4 w-4" /></button>
       </div>
       <div className="mt-2 text-center text-[12px]" style={{ color: "var(--fg-3)" }}>

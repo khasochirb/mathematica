@@ -189,7 +189,7 @@ export default function DashboardHome({ lessonTotals }: { lessonTotals: Record<s
     lang === "mn" ? (
       <>
         Сайн уу,{" "}
-        <em className="serif-italic" style={{ color: "var(--accent)" }}>
+        <em className="title-em" style={{ color: "var(--accent)" }}>
           {userName || t("greeting_friend")}
         </em>
         .
@@ -197,7 +197,7 @@ export default function DashboardHome({ lessonTotals }: { lessonTotals: Record<s
     ) : (
       <>
         Hello,{" "}
-        <em className="serif-italic" style={{ color: "var(--accent)" }}>
+        <em className="title-em" style={{ color: "var(--accent)" }}>
           {userName || t("greeting_friend")}
         </em>
         .
@@ -207,7 +207,7 @@ export default function DashboardHome({ lessonTotals }: { lessonTotals: Record<s
   const emptyHeading =
     lang === "mn" ? (
       <>
-        <em className="serif-italic" style={{ color: "var(--accent)" }}>
+        <em className="title-em" style={{ color: "var(--accent)" }}>
           Судалж
         </em>{" "}
         эхэлцгээе.
@@ -215,7 +215,7 @@ export default function DashboardHome({ lessonTotals }: { lessonTotals: Record<s
     ) : (
       <>
         Start{" "}
-        <em className="serif-italic" style={{ color: "var(--accent)" }}>
+        <em className="title-em" style={{ color: "var(--accent)" }}>
           exploring
         </em>
         .
@@ -232,10 +232,9 @@ export default function DashboardHome({ lessonTotals }: { lessonTotals: Record<s
             {userName && ` · ${userName}`}
           </div>
           <h1
-            className="serif"
+            className="title"
             style={{
-              fontWeight: 400,
-              fontSize: "clamp(40px, 5.5vw, 64px)",
+              fontSize: "clamp(34px, 4.6vw, 50px)",
               letterSpacing: "-0.04em",
               lineHeight: 0.98,
               margin: "8px 0 0",
@@ -339,10 +338,9 @@ export default function DashboardHome({ lessonTotals }: { lessonTotals: Record<s
               <Calculator className="h-6 w-6" />
             </div>
             <h2
-              className="serif"
+              className="title"
               style={{
-                fontWeight: 400,
-                fontSize: 28,
+                fontSize: 24,
                 letterSpacing: "-0.02em",
                 color: "var(--fg)",
               }}
@@ -374,8 +372,8 @@ export default function DashboardHome({ lessonTotals }: { lessonTotals: Record<s
                     {t("continue_p")}
                   </div>
                   <p
-                    className="serif mt-1"
-                    style={{ fontWeight: 400, fontSize: 24, letterSpacing: "-0.02em", color: "var(--fg)" }}
+                    className="title mt-1"
+                    style={{ fontSize: 21, letterSpacing: "-0.02em", color: "var(--fg)" }}
                   >
                     {contextLabel(contextSummaries[0].context)}
                   </p>
@@ -429,14 +427,14 @@ export default function DashboardHome({ lessonTotals }: { lessonTotals: Record<s
                     <div key={s.context} className="card-edit p-5 flex flex-col gap-2">
                       <div className="eyebrow">{isCourse ? t("tag_course") : t("tag_exam")}</div>
                       <h3
-                        className="serif"
-                        style={{ fontWeight: 400, fontSize: 20, letterSpacing: "-0.02em", color: "var(--fg)" }}
+                        className="title"
+                        style={{ fontSize: 17, letterSpacing: "-0.02em", color: "var(--fg)" }}
                       >
                         {contextLabel(s.context)}
                       </h3>
                       {isCourse && lessonsTotal !== null && lessonsTotal > 0 && (
                         <div>
-                          <p className="mono tabular text-[12px]" style={{ color: "var(--fg-2)" }}>
+                          <p className="meta tabular text-[12px]" style={{ color: "var(--fg-2)" }}>
                             {lessonsWorked} / {lessonsTotal} {t("courses_lessons")} · {progressPct}%
                           </p>
                           <div
@@ -450,7 +448,7 @@ export default function DashboardHome({ lessonTotals }: { lessonTotals: Record<s
                           </div>
                         </div>
                       )}
-                      <p className="mono tabular text-[12px] mt-0.5" style={{ color: "var(--fg-3)" }}>
+                      <p className="meta tabular text-[12px] mt-0.5" style={{ color: "var(--fg-3)" }}>
                         {metric}
                       </p>
                       <div className="h-[3px] rounded-full overflow-hidden" style={{ background: "var(--bg-2)" }}>
@@ -477,7 +475,7 @@ export default function DashboardHome({ lessonTotals }: { lessonTotals: Record<s
                           >
                             {humanizeSlug(weakestUnit.topic)}
                           </Link>{" "}
-                          <span className="mono tabular" style={{ color: "var(--fg-3)" }}>
+                          <span className="meta tabular" style={{ color: "var(--fg-3)" }}>
                             ({weakestUnit.accuracy}%)
                           </span>
                         </p>
@@ -492,7 +490,7 @@ export default function DashboardHome({ lessonTotals }: { lessonTotals: Record<s
                           >
                             {weakest.label}
                           </Link>{" "}
-                          <span className="mono tabular" style={{ color: "var(--fg-3)" }}>
+                          <span className="meta tabular" style={{ color: "var(--fg-3)" }}>
                             ({weakest.accuracy}%)
                           </span>
                         </p>
@@ -500,16 +498,16 @@ export default function DashboardHome({ lessonTotals }: { lessonTotals: Record<s
                       <div className="mt-auto pt-1 flex flex-wrap items-center gap-x-4 gap-y-1.5">
                         <Link
                           href={openHref}
-                          className="mono text-[11px] uppercase inline-flex items-center gap-1"
-                          style={{ color: "var(--accent)", letterSpacing: "0.06em" }}
+                          className="meta text-[12px] inline-flex items-center gap-1"
+                          style={{ color: "var(--accent)" }}
                         >
                           {t("open")}
                           <ArrowRight className="h-3 w-3" />
                         </Link>
                         <Link
                           href={detailsHref}
-                          className="mono text-[11px] uppercase inline-flex items-center gap-1"
-                          style={{ color: "var(--fg-2)", letterSpacing: "0.06em" }}
+                          className="meta text-[12px] inline-flex items-center gap-1"
+                          style={{ color: "var(--fg-2)" }}
                         >
                           <BarChart3 className="h-3 w-3" />
                           {t("details")}
@@ -518,8 +516,8 @@ export default function DashboardHome({ lessonTotals }: { lessonTotals: Record<s
                           <button
                             type="button"
                             onClick={() => startTopicLoop(weakest.topic)}
-                            className="mono text-[11px] uppercase inline-flex items-center gap-1"
-                            style={{ color: "var(--fg-3)", letterSpacing: "0.06em" }}
+                            className="meta text-[12px] inline-flex items-center gap-1"
+                            style={{ color: "var(--fg-3)" }}
                           >
                             <Target className="h-3 w-3" />
                             {t("focus_btn_master")}
@@ -554,19 +552,19 @@ export default function DashboardHome({ lessonTotals }: { lessonTotals: Record<s
             >
               {placements.map((p) => (
                 <div key={p.namespace} className="card-edit p-5 flex flex-col gap-1.5">
-                  <h3 className="serif" style={{ fontWeight: 400, fontSize: 18, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+                  <h3 className="title" style={{ fontSize: 17, letterSpacing: "-0.02em", color: "var(--fg)" }}>
                     {lang === "mn" ? p.mn : p.en}
                   </h3>
                   <p className="text-[13px]" style={{ color: "var(--fg-1)" }}>
                     {t("placement_level")}: <span style={{ color: "var(--accent)" }}>{p.data.level}</span>
-                    <span className="mono tabular ml-2 text-[12px]" style={{ color: "var(--fg-3)" }}>
+                    <span className="meta tabular ml-2 text-[12px]" style={{ color: "var(--fg-3)" }}>
                       {p.data.overallAccuracy}%
                     </span>
                   </p>
                   <Link
                     href={p.href}
-                    className="mono text-[11px] uppercase mt-1 inline-flex items-center gap-1"
-                    style={{ color: "var(--accent)", letterSpacing: "0.06em" }}
+                    className="meta text-[12px] mt-1 inline-flex items-center gap-1"
+                    style={{ color: "var(--accent)" }}
                   >
                     {t("placement_open")}
                     <ArrowRight className="h-3 w-3" />

@@ -51,7 +51,7 @@ export default function CoordGeo({ config }: { config: CoordGeoConfig }) {
   const Dot = ({ p, label, c, below = false }: { p: { x: number; y: number }; label: string; c: string; below?: boolean }) => (
     <g>
       <circle cx={px(p.x)} cy={py(p.y)} r={3.4} fill={c} />
-      <text x={px(p.x) + 6} y={py(p.y) + (below ? 15 : -7)} fontSize="12" fontStyle="italic" fontFamily="serif" fill={c}>{label}</text>
+      <text x={px(p.x) + 6} y={py(p.y) + (below ? 15 : -7)} fontSize="12" fontStyle="italic" fontFamily="var(--font-book), serif" fill={c}>{label}</text>
     </g>
   );
 
@@ -85,8 +85,8 @@ export default function CoordGeo({ config }: { config: CoordGeoConfig }) {
       readoutTitle = mn ? "A, B хоорондох зай" : "Distance AB";
       readout = (
         <>
-          <div className="serif tabular" style={{ color: "var(--fg-2)" }}>{mn ? "d = √(гүйлт² + өсөлт²)" : "d = √(run² + rise²)"}</div>
-          <div className="serif tabular mt-0.5">{`d = √(${Math.abs(run)}² + ${Math.abs(rise)}²) = √${run * run + rise * rise} = `}<b style={{ color }}>{fmt(d)}</b></div>
+          <div className="title tabular" style={{ color: "var(--fg-2)" }}>{mn ? "d = √(гүйлт² + өсөлт²)" : "d = √(run² + rise²)"}</div>
+          <div className="title tabular mt-0.5">{`d = √(${Math.abs(run)}² + ${Math.abs(rise)}²) = √${run * run + rise * rise} = `}<b style={{ color }}>{fmt(d)}</b></div>
         </>
       );
       buttonLabel = mn ? "Зайг харуулах" : "Show the distance";
@@ -94,7 +94,7 @@ export default function CoordGeo({ config }: { config: CoordGeoConfig }) {
       readoutTitle = mn ? "AB хэрчмийн налалт" : "Slope of AB";
       readout = (
         <>
-          <div className="serif tabular">{`m = ${mn ? "өсөлт / гүйлт" : "rise / run"} = ${rise} / ${run} = `}<b style={{ color }}>{frac(rise, run, mn)}</b></div>
+          <div className="title tabular">{`m = ${mn ? "өсөлт / гүйлт" : "rise / run"} = ${rise} / ${run} = `}<b style={{ color }}>{frac(rise, run, mn)}</b></div>
           <div className="mt-1 text-[12px]" style={{ color: "var(--fg-3)" }}>{mn
             ? (run === 0 ? "гүйлт = 0 → шулуун босоо, налалт тодорхойгүй" : rise === 0 ? "өсөлт = 0 → хэвтээ шулуун, налалт 0" : rise * run > 0 ? "өсөлт, гүйлт ижил тэмдэгтэй → эерэг налалт (өгсөх)" : "эсрэг тэмдэгтэй → сөрөг налалт (уруудах)")
             : (run === 0 ? "run = 0 → the line is vertical, slope undefined" : rise === 0 ? "rise = 0 → horizontal line, slope 0" : rise * run > 0 ? "rise and run agree in sign → positive slope (uphill)" : "opposite signs → negative slope (downhill)")}</div>
@@ -112,15 +112,15 @@ export default function CoordGeo({ config }: { config: CoordGeoConfig }) {
         {shown && <>
           <circle cx={px(M.x)} cy={py(M.y)} r={5} fill="none" stroke={color} strokeWidth={2} />
           <circle cx={px(M.x)} cy={py(M.y)} r={3.2} fill={color} />
-          <text x={px(M.x) + 8} y={py(M.y) - 6} fontSize="12" fontStyle="italic" fontFamily="serif" fill={color}>M</text>
+          <text x={px(M.x) + 8} y={py(M.y) - 6} fontSize="12" fontStyle="italic" fontFamily="var(--font-book), serif" fill={color}>M</text>
         </>}
       </>
     );
     readoutTitle = mn ? "AB хэрчмийн дундаж цэг" : "Midpoint of AB";
     readout = (
       <>
-        <div className="serif tabular" style={{ color: "var(--fg-2)" }}>M = ( (x₁+x₂)/2, (y₁+y₂)/2 )</div>
-        <div className="serif tabular mt-0.5">{`M = ((${a.x}+${b.x})/2, (${a.y}+${b.y})/2) = `}<b style={{ color }}>{`(${fmt(M.x)}, ${fmt(M.y)})`}</b></div>
+        <div className="title tabular" style={{ color: "var(--fg-2)" }}>M = ( (x₁+x₂)/2, (y₁+y₂)/2 )</div>
+        <div className="title tabular mt-0.5">{`M = ((${a.x}+${b.x})/2, (${a.y}+${b.y})/2) = `}<b style={{ color }}>{`(${fmt(M.x)}, ${fmt(M.y)})`}</b></div>
       </>
     );
     buttonLabel = mn ? "Дундаж цэгийг харуулах" : "Show the midpoint";
@@ -147,7 +147,7 @@ export default function CoordGeo({ config }: { config: CoordGeoConfig }) {
     readoutTitle = mn ? "Шулууны тэгшитгэл" : "Equation of the line";
     readout = (
       <>
-        <div className="serif tabular text-[15px]">{`y = ${fmt(m)}x ${bInt >= 0 ? "+ " + fmt(bInt) : "− " + fmt(-bInt)}`}</div>
+        <div className="title tabular text-[15px]">{`y = ${fmt(m)}x ${bInt >= 0 ? "+ " + fmt(bInt) : "− " + fmt(-bInt)}`}</div>
         <div className="mt-1 text-[12px]" style={{ color: "var(--fg-3)" }}>{mn ? "налалт" : "slope"} <b style={{ color: GEO_BLUE }}>m = {fmt(m)}</b> {mn ? "(өсөлт / гүйлт), y огтлолцол" : "(rise over run), y-intercept"} <b style={{ color }}>b = {fmt(bInt)}</b></div>
       </>
     );
@@ -171,7 +171,7 @@ export default function CoordGeo({ config }: { config: CoordGeoConfig }) {
     const h = c.x, k = c.y;
     readout = (
       <>
-        <div className="serif tabular text-[15px]">{`(x ${h >= 0 ? "− " + h : "+ " + -h})² + (y ${k >= 0 ? "− " + k : "+ " + -k})² = ${r * r}`}</div>
+        <div className="title tabular text-[15px]">{`(x ${h >= 0 ? "− " + h : "+ " + -h})² + (y ${k >= 0 ? "− " + k : "+ " + -k})² = ${r * r}`}</div>
         <div className="mt-1 text-[12px]" style={{ color: "var(--fg-3)" }}>{mn ? "төв" : "center"} <b style={{ color: GEO_BLUE }}>({h}, {k})</b>, {mn ? "радиус" : "radius"} <b style={{ color }}>{r}</b> ({mn ? "тэгэхээр" : "so"} r² = {r * r})</div>
       </>
     );

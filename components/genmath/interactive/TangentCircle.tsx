@@ -57,11 +57,11 @@ export default function TangentCircle({ config }: { config: TangentCircleConfig 
           </g>
         )}
         {/* points */}
-        <circle cx={cx} cy={cy} r={3} fill="var(--fg)" /><text x={cx - 6} y={cy + 16} fontSize="12" fontStyle="italic" fontFamily="serif" fill="var(--fg)">O</text>
-        <circle cx={P.x} cy={P.y} r={3.2} fill="var(--fg)" /><text x={P.x + 7} y={P.y + 4} fontSize="12" fontStyle="italic" fontFamily="serif" fill="var(--fg)">P</text>
+        <circle cx={cx} cy={cy} r={3} fill="var(--fg)" /><text x={cx - 6} y={cy + 16} fontSize="12" fontStyle="italic" fontFamily="var(--font-book), serif" fill="var(--fg)">O</text>
+        <circle cx={P.x} cy={P.y} r={3.2} fill="var(--fg)" /><text x={P.x + 7} y={P.y + 4} fontSize="12" fontStyle="italic" fontFamily="var(--font-book), serif" fill="var(--fg)">P</text>
         {shown && (["A", "B"] as const).map((n, i) => {
           const p = i === 0 ? A : B;
-          return <g key={n}><circle cx={p.x} cy={p.y} r={3.2} fill="var(--fg)" /><text x={p.x - 12} y={p.y + (i === 0 ? -6 : 14)} fontSize="12" fontStyle="italic" fontFamily="serif" fill="var(--fg)">{n}</text></g>;
+          return <g key={n}><circle cx={p.x} cy={p.y} r={3.2} fill="var(--fg)" /><text x={p.x - 12} y={p.y + (i === 0 ? -6 : 14)} fontSize="12" fontStyle="italic" fontFamily="var(--font-book), serif" fill="var(--fg)">{n}</text></g>;
         })}
       </svg>
 

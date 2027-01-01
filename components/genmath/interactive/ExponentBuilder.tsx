@@ -28,7 +28,7 @@ export default function ExponentBuilder({ config }: { config: ExponentBuilderCon
       >
         <Minus className="h-4 w-4" />
       </button>
-      <div className="serif tabular text-center" style={{ minWidth: 36, fontSize: 20, color: "var(--fg)" }}>{val}</div>
+      <div className="title tabular text-center" style={{ minWidth: 36, fontSize: 20, color: "var(--fg)" }}>{val}</div>
       <button
         type="button"
         onClick={() => set((v) => Math.min(hi, v + 1))}
@@ -46,8 +46,8 @@ export default function ExponentBuilder({ config }: { config: ExponentBuilderCon
     <div className="rounded-2xl p-4 sm:p-5" style={{ background: "var(--bg-1)", border: "1px solid var(--line)" }}>
       {/* Power notation */}
       <div className="flex items-end justify-center gap-1">
-        <span className="serif tabular" style={{ fontSize: 40, color: "var(--fg)", lineHeight: 1 }}>{base}</span>
-        <span className="serif tabular" style={{ fontSize: 24, color: "var(--accent)", lineHeight: 1, position: "relative", top: -14 }}>{exp}</span>
+        <span className="title tabular" style={{ fontSize: 40, color: "var(--fg)", lineHeight: 1 }}>{base}</span>
+        <span className="title tabular" style={{ fontSize: 24, color: "var(--accent)", lineHeight: 1, position: "relative", top: -14 }}>{exp}</span>
       </div>
       <div className="mt-1 text-center text-[12px]" style={{ color: "var(--fg-3)" }}>
         {mn ? "суурь" : "base"} <b style={{ color: "var(--fg-2)" }}>{base}</b>, {mn ? "илтгэгч" : "exponent"} <b style={{ color: "var(--accent)" }}>{exp}</b>
@@ -58,7 +58,7 @@ export default function ExponentBuilder({ config }: { config: ExponentBuilderCon
         {Array.from({ length: exp }).map((_, i) => (
           <span key={i} className="flex items-center gap-1.5">
             <span
-              className="serif tabular grid place-items-center"
+              className="title tabular grid place-items-center"
               style={{ width: 38, height: 38, borderRadius: 8, background: color, color: "#fff", fontSize: 16 }}
             >
               {base}
@@ -69,12 +69,12 @@ export default function ExponentBuilder({ config }: { config: ExponentBuilderCon
       </div>
 
       <div className="mt-4 rounded-xl p-3 text-center text-[15px]" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg-1)" }}>
-        <span className="serif tabular">{base}</span>
-        <sup className="serif tabular" style={{ fontSize: "0.7em", color: "var(--accent)" }}>{exp}</sup>
+        <span className="title tabular">{base}</span>
+        <sup className="title tabular" style={{ fontSize: "0.7em", color: "var(--accent)" }}>{exp}</sup>
         {" = "}
-        <span className="serif tabular">{Array.from({ length: exp }).map(() => base).join(" × ")}</span>
+        <span className="title tabular">{Array.from({ length: exp }).map(() => base).join(" × ")}</span>
         {" = "}
-        <b className="serif tabular" style={{ color: "var(--accent)" }}>{value.toLocaleString("en-US")}</b>
+        <b className="title tabular" style={{ color: "var(--accent)" }}>{value.toLocaleString("en-US")}</b>
       </div>
 
       <div className="mt-4 flex items-center justify-around gap-3">

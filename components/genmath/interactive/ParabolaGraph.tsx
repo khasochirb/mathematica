@@ -159,7 +159,7 @@ export default function ParabolaGraph({ config }: { config: ParabolaGraphConfig 
       <div className="text-[11px] uppercase tracking-wide" style={{ color: "var(--fg-3)" }}>{label}</div>
       <div className="mt-1 flex items-center gap-2">
         <button type="button" onClick={() => set((v) => Math.max(lo, Math.round((v - delta) * 100) / 100))} disabled={val <= lo} aria-label={`${mn ? "Багасгах" : "Decrease"} ${label}`} className="gm-press grid h-9 w-9 place-items-center rounded-full disabled:opacity-35" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg)" }}><Minus className="h-4 w-4" /></button>
-        <div className="serif tabular text-center" style={{ minWidth: 40, fontSize: 16, color }}>{fmt(val)}</div>
+        <div className="title tabular text-center" style={{ minWidth: 40, fontSize: 16, color }}>{fmt(val)}</div>
         <button type="button" onClick={() => set((v) => Math.min(hi, Math.round((v + delta) * 100) / 100))} disabled={val >= hi} aria-label={`${mn ? "Ихэсгэх" : "Increase"} ${label}`} className="gm-press grid h-9 w-9 place-items-center rounded-full disabled:opacity-35" style={{ background: "var(--accent)", border: "1px solid var(--accent)", color: "var(--accent-ink, #fff)" }}><Plus className="h-4 w-4" /></button>
       </div>
     </div>
@@ -220,7 +220,7 @@ export default function ParabolaGraph({ config }: { config: ParabolaGraphConfig 
         </svg>
 
         <div className="mt-2 rounded-xl p-3 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
-          <div className="serif tabular text-[15px]" style={{ color: "var(--fg)" }}>
+          <div className="title tabular text-[15px]" style={{ color: "var(--fg)" }}>
             h = {fmt(v0)}t − 5t²  ·  t = <b style={{ color: GEO_ACCENT }}>{tNow.toFixed(1)}</b> {mn ? "с" : "s"}, h = <b style={{ color: GEO_ACCENT }}>{Math.max(0, hNow).toFixed(1)}</b> {mn ? "м" : "m"}
           </div>
           <div className="mt-1 text-[12px]" style={{ color: "var(--fg-2)" }}>
@@ -335,7 +335,7 @@ export default function ParabolaGraph({ config }: { config: ParabolaGraphConfig 
 
       {/* equation legend */}
       <div className="mt-2 flex justify-center text-[14px]">
-        <span className="serif tabular" style={{ color: GEO_ACCENT }}>{eqnText}</span>
+        <span className="title tabular" style={{ color: GEO_ACCENT }}>{eqnText}</span>
       </div>
 
       {/* verdict / readout */}
@@ -343,11 +343,11 @@ export default function ParabolaGraph({ config }: { config: ParabolaGraphConfig 
         {mode === "shape" && (
           <>
             {mn ? (
-            <div className="serif text-[15px]" style={{ color: "var(--fg)" }}>
+            <div className="title text-[15px]" style={{ color: "var(--fg)" }}>
               <b style={{ color: GEO_ACCENT }}>{a > 0 ? "Дээшээ" : "Доошоо"}</b> нээгддэг{Math.abs(a) !== 1 && <> · y = x² параболоос {Math.abs(a) > 1 ? <b style={{ color: GEO_BLUE }}>нарийн</b> : <b style={{ color: GEO_BLUE }}>өргөн</b>}</>}
             </div>
             ) : (
-            <div className="serif text-[15px]" style={{ color: "var(--fg)" }}>
+            <div className="title text-[15px]" style={{ color: "var(--fg)" }}>
               Opens <b style={{ color: GEO_ACCENT }}>{a > 0 ? "up" : "down"}</b>{Math.abs(a) !== 1 && <> · {Math.abs(a) > 1 ? <b style={{ color: GEO_BLUE }}>narrower</b> : <b style={{ color: GEO_BLUE }}>wider</b>} than y = x²</>}
             </div>
             )}
@@ -360,7 +360,7 @@ export default function ParabolaGraph({ config }: { config: ParabolaGraphConfig 
         )}
         {mode === "vertex" && (
           <>
-            <div className="serif tabular text-[15px]" style={{ color: "var(--fg)" }}>
+            <div className="title tabular text-[15px]" style={{ color: "var(--fg)" }}>
               {mn ? "Орой" : "Vertex"} <b style={{ color: "var(--accent)" }}>({fmt(h)}, {fmt(k)})</b> · {mn ? "тэнхлэг" : "axis"} <b style={{ color: GEO_BLUE }}>x = {fmt(h)}</b>
             </div>
             <div className="mt-0.5 text-[12px]" style={{ color: "var(--fg-2)" }}>
@@ -372,10 +372,10 @@ export default function ParabolaGraph({ config }: { config: ParabolaGraphConfig 
         )}
         {mode === "standard" && (
           <>
-            <div className="serif tabular text-[15px]" style={{ color: "var(--fg)" }}>
+            <div className="title tabular text-[15px]" style={{ color: "var(--fg)" }}>
               {mn ? "тэнхлэг" : "axis"} x = −b/2a = <b style={{ color: GEO_BLUE }}>{fmt(vx)}</b> · {mn ? "орой" : "vertex"} <b style={{ color: "var(--accent)" }}>({fmt(vx)}, {fmt(vy)})</b>
             </div>
-            <div className="mt-0.5 text-[12px] serif tabular" style={{ color: "var(--fg-2)" }}>
+            <div className="mt-0.5 text-[12px] title tabular" style={{ color: "var(--fg-2)" }}>
               x = −({fmt(b)})/(2·{fmt(a)}) = {fmt(vx)} · {mn
                 ? <>y тэнхлэгтэй огтлолцох цэг (0, {fmt(c)}): муруй y тэнхлэгийг огтолдог газар, утга нь c</>
                 : <>y-intercept (0, {fmt(c)}) = c, where the curve meets the y-axis</>}
@@ -384,7 +384,7 @@ export default function ParabolaGraph({ config }: { config: ParabolaGraphConfig 
         )}
         {mode === "roots" && (
           <>
-            <div className="serif text-[15px]" style={{ color: "var(--fg)" }}>
+            <div className="title text-[15px]" style={{ color: "var(--fg)" }}>
               {mn && rootCount === 2 && <><b style={{ color: GEO_BLUE }}>Хоёр</b> огтлолцох цэг — тэгшитгэл хоёр бодит шийдтэй</>}
               {mn && rootCount === 1 && <>Тэнхлэгийг <b style={{ color: GEO_BLUE }}>шүргэнэ</b> — яг нэг шийд (давхар язгуур)</>}
               {mn && rootCount === 0 && <>Огтлолцолгүй — <b style={{ color: RED }}>бодит шийдгүй</b></>}
@@ -392,7 +392,7 @@ export default function ParabolaGraph({ config }: { config: ParabolaGraphConfig 
               {!mn && rootCount === 1 && <>It <b style={{ color: GEO_BLUE }}>kisses</b> the axis — exactly one solution (double root)</>}
               {!mn && rootCount === 0 && <>No crossing — <b style={{ color: RED }}>no real solutions</b></>}
             </div>
-            <div className="mt-0.5 text-[12px] serif tabular" style={{ color: "var(--fg-2)" }}>
+            <div className="mt-0.5 text-[12px] title tabular" style={{ color: "var(--fg-2)" }}>
               {rootCount === 2 && <>x = {fmt(h)} ± {fmt(Math.round(Math.sqrt(under) * 100) / 100)} — {mn ? "энд y = 0" : "where y = 0"}</>}
               {rootCount === 1 && (mn ? <>орой яг x тэнхлэг ДЭЭР байна: y = 0 ганцхан удаа</> : <>the vertex sits ON the x-axis: y = 0 exactly once</>)}
               {rootCount === 0 && (mn ? <>муруй бүхэлдээ тэнхлэгээс {a > 0 ? "дээш" : "доош"} байрлана — y хэзээ ч 0 болохгүй</> : <>the whole curve floats {a > 0 ? "above" : "below"} the axis — y never reaches 0</>)}

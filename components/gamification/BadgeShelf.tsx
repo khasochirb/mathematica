@@ -61,7 +61,7 @@ export default function BadgeShelf({ badges }: { badges: Badge[] }) {
     <section className="card-edit p-5">
       <div className="flex items-baseline justify-between gap-3 mb-4">
         <div className="eyebrow">{i18n.eyebrow[L]}</div>
-        <span className="mono tabular text-[11px]" style={{ color: "var(--fg-3)" }}>
+        <span className="meta tabular text-[12px]" style={{ color: "var(--fg-3)" }}>
           {earned}/{badges.length} {i18n.earned[L]}
         </span>
       </div>
@@ -91,7 +91,7 @@ export default function BadgeShelf({ badges }: { badges: Badge[] }) {
               </span>
               <span className="min-w-0 flex-1">
                 <span
-                  className="serif block text-[13px] leading-tight"
+                  className="title block text-[13px] leading-tight"
                   style={{ color: b.earned ? "var(--fg)" : "var(--fg-1)" }}
                 >
                   {L === "mn" ? b.mn : b.en}
@@ -110,7 +110,7 @@ export default function BadgeShelf({ badges }: { badges: Badge[] }) {
                         style={{ width: `${Math.round(b.progress * 100)}%`, background: "var(--accent)" }}
                       />
                     </span>
-                    <span className="mono tabular text-[10px] mt-1 block" style={{ color: "var(--fg-3)" }}>
+                    <span className="meta tabular text-[12px] mt-1 block" style={{ color: "var(--fg-3)" }}>
                       {b.current}/{b.threshold}
                     </span>
                   </>

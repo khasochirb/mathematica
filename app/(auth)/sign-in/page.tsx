@@ -153,10 +153,10 @@ function SignInInner() {
           <div className="mb-6">
             <div className="eyebrow mb-2">Account · Sign In</div>
             <h1
-              className="serif"
-              style={{ fontWeight: 400, fontSize: 32, letterSpacing: "-0.02em", color: "var(--fg)" }}
+              className="title"
+              style={{ fontSize: 28, letterSpacing: "-0.02em", color: "var(--fg)" }}
             >
-              Welcome <em className="serif-italic" style={{ color: "var(--accent)" }}>back</em>.
+              Welcome <em className="title-em" style={{ color: "var(--accent)" }}>back</em>.
             </h1>
             <p className="mt-1.5 text-[13px]" style={{ color: "var(--fg-2)" }}>
               Log in to your account to continue practicing.
@@ -282,8 +282,8 @@ function SignInInner() {
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <label
-                className="block mono text-[11px] mb-1.5"
-                style={{ color: "var(--fg-3)", letterSpacing: "0.08em", textTransform: "uppercase" }}
+                className="block meta text-[12px] mb-1.5"
+                style={{ color: "var(--fg-3)" }}
               >
                 Username or email
               </label>
@@ -300,8 +300,8 @@ function SignInInner() {
             </div>
             <div>
               <label
-                className="block mono text-[11px] mb-1.5"
-                style={{ color: "var(--fg-3)", letterSpacing: "0.08em", textTransform: "uppercase" }}
+                className="block meta text-[12px] mb-1.5"
+                style={{ color: "var(--fg-3)" }}
               >
                 Password
               </label>

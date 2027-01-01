@@ -55,7 +55,7 @@ describe("the score series", () => {
   });
 
   it("the card's headline number is the series' last value", () => {
-    // The card prints 742 in the serif. If the series moves and the
+    // The card prints 742 as its headline. If the series moves and the
     // literal does not, the number and the chart tell different stories.
     const last = PROJECTION[PROJECTION.length - 1];
     expect(SRC).toContain(`${last}`);
@@ -204,7 +204,7 @@ describe("no hand-typed chart geometry survives on the home page", () => {
 
   it("the hero headline highlights with colour only, not colour plus italic", () => {
     const hero = SRC.slice(SRC.indexOf("const heroHeadline"), SRC.indexOf("return ("));
-    expect(hero).not.toContain("serif-italic");
+    expect(hero).not.toContain("title-em");
     expect(hero).toContain("var(--accent)");
   });
 });

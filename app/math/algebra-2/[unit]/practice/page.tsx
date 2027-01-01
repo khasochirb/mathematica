@@ -26,8 +26,8 @@ function Alg2PracticePageInner() {
     return (
       <div className="min-h-screen pt-20 flex items-center justify-center" style={{ background: "var(--bg)" }}>
         <div className="text-center">
-          <p className="serif" style={{ fontWeight: 400, fontSize: 22, color: "var(--fg)" }}>
-            Unit <em className="serif-italic" style={{ color: "var(--accent)" }}>not found</em>.
+          <p className="title" style={{ fontSize: 19, color: "var(--fg)" }}>
+            Unit <em className="title-em" style={{ color: "var(--accent)" }}>not found</em>.
           </p>
           <Link href="/math/algebra-2" className="btn btn-line mt-5 inline-flex items-center gap-1.5">
             <ArrowLeft className="h-3.5 w-3.5" /> Back to the course
@@ -53,10 +53,9 @@ function Alg2PracticePageInner() {
         </div>
 
         <h1
-          className="serif"
+          className="title"
           style={{
-            fontWeight: 400,
-            fontSize: "clamp(28px, 4vw, 48px)",
+            fontSize: "clamp(24px, 3.4vw, 37px)",
             letterSpacing: "-0.04em",
             lineHeight: 1,
             color: "var(--fg)",

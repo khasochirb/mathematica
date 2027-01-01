@@ -124,7 +124,7 @@ export default function PathGrid({ config }: { config: PathGridConfig }) {
       {/* readout */}
       <div className="mt-2 rounded-xl p-3 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
         {pick && pick[0] + pick[1] > 0 ? (
-          <div className="serif tabular text-[15px]" style={{ color: "var(--fg)" }}>
+          <div className="title tabular text-[15px]" style={{ color: "var(--fg)" }}>
             <b style={{ color: "var(--accent)" }}>{value[pick[0]][pick[1]]}</b> ={" "}
             {feeders.map(([i, j]) => value[i][j]).join(" + ")}
             <span className="ml-2 text-[12px]" style={{ color: "var(--fg-2)" }}>
@@ -132,7 +132,7 @@ export default function PathGrid({ config }: { config: PathGridConfig }) {
             </span>
           </div>
         ) : shownAll ? (
-          <div className="serif tabular text-[15px]" style={{ color: "var(--fg)" }}>
+          <div className="title tabular text-[15px]" style={{ color: "var(--fg)" }}>
             {mn ? "Төгсгөл хүрэх зам:" : "paths to Finish:"} C({cols + rows}, {cols}) = <b style={{ color: "var(--accent)" }}>{total}</b>
             <span className="ml-2 text-[12px]" style={{ color: "var(--fg-2)" }}>
               {mn

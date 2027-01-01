@@ -100,7 +100,7 @@ export default function ConicGraph({ config }: { config: ConicGraphConfig }) {
       <div className="text-[11px] uppercase tracking-wide" style={{ color: "var(--fg-3)" }}>{label}</div>
       <div className="mt-1 flex items-center gap-2">
         <button type="button" onClick={() => set((v) => Math.max(lo, v - 1))} disabled={val <= lo} aria-label={mn ? `${label} багасгах` : `Decrease ${label}`} className="gm-press grid h-9 w-9 place-items-center rounded-full disabled:opacity-35" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg)" }}><Minus className="h-4 w-4" /></button>
-        <div className="serif tabular text-center" style={{ minWidth: 34, fontSize: 16, color }}>{val}</div>
+        <div className="title tabular text-center" style={{ minWidth: 34, fontSize: 16, color }}>{val}</div>
         <button type="button" onClick={() => set((v) => Math.min(hi, v + 1))} disabled={val >= hi} aria-label={mn ? `${label} нэмэгдүүлэх` : `Increase ${label}`} className="gm-press grid h-9 w-9 place-items-center rounded-full disabled:opacity-35" style={{ background: "var(--accent)", border: "1px solid var(--accent)", color: "var(--accent-ink, #fff)" }}><Plus className="h-4 w-4" /></button>
       </div>
     </div>
@@ -172,7 +172,7 @@ export default function ConicGraph({ config }: { config: ConicGraphConfig }) {
       </div>
 
       <div className="mt-2 flex justify-center text-[14px]">
-        <span className="serif tabular" style={{ color: GEO_ACCENT }}>{eqnText}</span>
+        <span className="title tabular" style={{ color: GEO_ACCENT }}>{eqnText}</span>
       </div>
 
       {/* readouts */}
@@ -181,11 +181,11 @@ export default function ConicGraph({ config }: { config: ConicGraphConfig }) {
           <>
             <div className="rounded-xl p-2.5 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
               <div className="text-[10px] uppercase tracking-wide" style={{ color: GEO_BLUE }}>{mn ? "төв" : "center"}</div>
-              <div className="serif tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>({p1}, 0)</div>
+              <div className="title tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>({p1}, 0)</div>
             </div>
             <div className="rounded-xl p-2.5 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
               <div className="text-[10px] uppercase tracking-wide" style={{ color: GEO_ACCENT }}>{mn ? "радиус" : "radius"}</div>
-              <div className="serif tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>√{p2 * p2} = {p2}</div>
+              <div className="title tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>√{p2 * p2} = {p2}</div>
             </div>
           </>
         )}
@@ -193,11 +193,11 @@ export default function ConicGraph({ config }: { config: ConicGraphConfig }) {
           <>
             <div className="rounded-xl p-2.5 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
               <div className="text-[10px] uppercase tracking-wide" style={{ color: GEO_BLUE }}>{mn ? "фокусууд: c = √|a² − b²|" : "foci at c = √|a² − b²|"}</div>
-              <div className="serif tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>c = {fmt(cEll)}</div>
+              <div className="title tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>c = {fmt(cEll)}</div>
             </div>
             <div className="rounded-xl p-2.5 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
               <div className="text-[10px] uppercase tracking-wide" style={{ color: GEO_ACCENT }}>{mn ? "эксцентриситет c/a" : "eccentricity c/a"}</div>
-              <div className="serif tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>{fmt(ecc)}</div>
+              <div className="title tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>{fmt(ecc)}</div>
             </div>
           </>
         )}
@@ -205,11 +205,11 @@ export default function ConicGraph({ config }: { config: ConicGraphConfig }) {
           <>
             <div className="rounded-xl p-2.5 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
               <div className="text-[10px] uppercase tracking-wide" style={{ color: GEO_BLUE }}>{mn ? "фокус" : "focus"}</div>
-              <div className="serif tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>(0, {p1})</div>
+              <div className="title tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>(0, {p1})</div>
             </div>
             <div className="rounded-xl p-2.5 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
               <div className="text-[10px] uppercase tracking-wide" style={{ color: RED }}>{mn ? "директрис" : "directrix"}</div>
-              <div className="serif tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>y = −{p1}</div>
+              <div className="title tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>y = −{p1}</div>
             </div>
           </>
         )}
@@ -217,11 +217,11 @@ export default function ConicGraph({ config }: { config: ConicGraphConfig }) {
           <>
             <div className="rounded-xl p-2.5 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
               <div className="text-[10px] uppercase tracking-wide" style={{ color: "var(--fg-3)" }}>{mn ? "асимптотууд" : "asymptotes"}</div>
-              <div className="serif tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>y = ±({p2}/{p1})x</div>
+              <div className="title tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>y = ±({p2}/{p1})x</div>
             </div>
             <div className="rounded-xl p-2.5 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
               <div className="text-[10px] uppercase tracking-wide" style={{ color: GEO_BLUE }}>{mn ? "фокусууд: c² = a² + b²" : "foci at c² = a² + b²"}</div>
-              <div className="serif tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>c = {fmt(cHyp)}</div>
+              <div className="title tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>c = {fmt(cHyp)}</div>
             </div>
           </>
         )}
@@ -231,7 +231,7 @@ export default function ConicGraph({ config }: { config: ConicGraphConfig }) {
       <div className="mt-2 rounded-xl p-3 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
         {mode === "circle" && (
           <>
-            <div className="serif text-[15px]" style={{ color: "var(--fg)" }}>
+            <div className="title text-[15px]" style={{ color: "var(--fg)" }}>
               {mn ? <>Бүх цэг <b style={{ color: GEO_BLUE }}>({p1}, 0)</b> цэгээс яг <b style={{ color: GEO_ACCENT }}>{p2}</b> зайтай</> : <>Every point exactly <b style={{ color: GEO_ACCENT }}>{p2}</b> from <b style={{ color: GEO_BLUE }}>({p1}, 0)</b></>}
             </div>
             <div className="mt-0.5 text-[12px]" style={{ color: "var(--fg-2)" }}>
@@ -241,7 +241,7 @@ export default function ConicGraph({ config }: { config: ConicGraphConfig }) {
         )}
         {mode === "ellipse" && (
           <>
-            <div className="serif text-[15px]" style={{ color: "var(--fg)" }}>
+            <div className="title text-[15px]" style={{ color: "var(--fg)" }}>
               {mn ? (p1 === p2
                 ? <>a = b: фокусууд нийлнэ — <b style={{ color: GEO_BLUE }}>тойрог</b>, эксцентриситет 0</>
                 : <>Бүх цэгээс хоёр <b style={{ color: GEO_BLUE }}>фокус</b> хүртэлх зайн нийлбэр <b style={{ color: GEO_ACCENT }}>{2 * Math.max(p1, p2)}</b> байна</>)
@@ -258,7 +258,7 @@ export default function ConicGraph({ config }: { config: ConicGraphConfig }) {
         )}
         {mode === "parabola" && (
           <>
-            <div className="serif text-[15px]" style={{ color: "var(--fg)" }}>
+            <div className="title text-[15px]" style={{ color: "var(--fg)" }}>
               {mn ? <>Бүх цэг <b style={{ color: GEO_BLUE }}>фокус</b> болон <b style={{ color: RED }}>директрисээс</b> тэнцүү зайтай</> : <>Every point equidistant from the <b style={{ color: GEO_BLUE }}>focus</b> and the <b style={{ color: RED }}>directrix</b></>}
             </div>
             <div className="mt-0.5 text-[12px]" style={{ color: "var(--fg-2)" }}>
@@ -268,7 +268,7 @@ export default function ConicGraph({ config }: { config: ConicGraphConfig }) {
         )}
         {mode === "hyperbola" && (
           <>
-            <div className="serif text-[15px]" style={{ color: "var(--fg)" }}>
+            <div className="title text-[15px]" style={{ color: "var(--fg)" }}>
               {mn ? <>Хоёр салаа <b style={{ color: "var(--fg-2)" }}>y = ±({p2}/{p1})x</b> шулуунд улам ойртох боловч хэзээ ч хүрэхгүй</> : <>Two branches hugging <b style={{ color: "var(--fg-2)" }}>y = ±({p2}/{p1})x</b> ever tighter, never touching</>}
             </div>
             <div className="mt-0.5 text-[12px]" style={{ color: "var(--fg-2)" }}>

@@ -49,7 +49,7 @@ export default function BankUnitList({ topic, catalog, chrome }: { topic: BankOu
           <div className="eyebrow">{mn && c.eyebrowMn ? c.eyebrowMn : c.eyebrow} · {title}</div>
         </div>
 
-        <h1 className="serif" style={{ fontWeight: 400, fontSize: "clamp(30px, 5vw, 48px)", letterSpacing: "-0.04em", lineHeight: 1.02, color: "var(--fg)" }}>
+        <h1 className="title" style={{ fontSize: "clamp(25px, 4.2vw, 37px)", letterSpacing: "-0.04em", lineHeight: 1.02, color: "var(--fg)" }}>
           {title}
         </h1>
         <p className="mt-3 mb-5" style={{ color: "var(--fg-1)", fontSize: 16, maxWidth: "58ch" }}>
@@ -125,17 +125,17 @@ export default function BankUnitList({ topic, catalog, chrome }: { topic: BankOu
                   (e.currentTarget as HTMLAnchorElement).style.background = "";
                 }}
               >
-                <span className="mono text-[12px] tabular mt-1.5 flex-shrink-0" style={{ color: "var(--fg-3)" }}>
+                <span className="meta text-[12px] tabular mt-1.5 flex-shrink-0" style={{ color: "var(--fg-3)" }}>
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <div className="flex-1 min-w-0">
-                  <span className="serif" style={{ fontWeight: 400, fontSize: 19, letterSpacing: "-0.01em", color: "var(--fg)" }}>
+                  <span className="title" style={{ fontSize: 17, letterSpacing: "-0.01em", color: "var(--fg)" }}>
                     {(mn && u.titleMn) || u.title}
                   </span>
                   {blurb && (
                     <p className="mt-1 text-[13px]" style={{ color: "var(--fg-2)" }}><MathText text={blurb} /></p>
                   )}
-                  <div className="mt-2 flex items-center gap-2 flex-wrap text-[11px] mono" style={{ color: "var(--fg-3)" }}>
+                  <div className="mt-2 flex items-center gap-2 flex-wrap text-[12px] meta" style={{ color: "var(--fg-3)" }}>
                     <span className="rounded-full px-2 py-0.5" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
                       {mn ? `${problems} бодлого` : `${problems} problems`}
                     </span>
@@ -148,7 +148,7 @@ export default function BankUnitList({ topic, catalog, chrome }: { topic: BankOu
                       <div className="h-1.5 flex-1 max-w-[220px] overflow-hidden rounded-full" style={{ background: "var(--bg-2)" }}>
                         <div className="h-full rounded-full" style={{ width: `${pct}%`, background: "#3fb27f" }} />
                       </div>
-                      <span className="mono text-[11px] tabular" style={{ color: "var(--fg-3)" }}>
+                      <span className="meta text-[12px] tabular" style={{ color: "var(--fg-3)" }}>
                         {mn ? `Эзэмшсэн хэлбэр: ${m.mastered}/${m.total}` : `${m.mastered}/${m.total} forms mastered`}
                       </span>
                     </div>

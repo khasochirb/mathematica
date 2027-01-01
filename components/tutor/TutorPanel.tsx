@@ -135,7 +135,7 @@ export default function TutorPanel({ context }: { context: TutorContext }) {
         style={{ borderBottom: "1px solid var(--line)", background: "var(--bg-2)" }}
       >
         <Sparkles className="h-4 w-4" style={{ color: "var(--accent)" }} />
-        <span className="serif" style={{ fontSize: 16, color: "var(--fg)" }}>
+        <span className="title" style={{ fontSize: 16, color: "var(--fg)" }}>
           {L("title")}
         </span>
         <button

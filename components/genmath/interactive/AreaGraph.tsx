@@ -160,7 +160,7 @@ export default function AreaGraph({ config }: { config: AreaGraphConfig }) {
       </div>
 
       <div className="mt-2 flex justify-center text-[14px]">
-        <span className="serif tabular" style={{ color: GEO_ACCENT }}>{eqnText}</span>
+        <span className="title tabular" style={{ color: GEO_ACCENT }}>{eqnText}</span>
       </div>
 
       {/* readouts */}
@@ -169,11 +169,11 @@ export default function AreaGraph({ config }: { config: AreaGraphConfig }) {
           <>
             <div className="rounded-xl p-2.5 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
               <div className="text-[10px] uppercase tracking-wide" style={{ color: GEO_BLUE }}>{mn ? <>тэгш өнцөгтүүдийн нийлбэр ({n} хэсэг)</> : <>rectangle sum ({n} slices)</>}</div>
-              <div className="serif tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>{fmt(riemannSum)}</div>
+              <div className="title tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>{fmt(riemannSum)}</div>
             </div>
             <div className="rounded-xl p-2.5 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
               <div className="text-[10px] uppercase tracking-wide" style={{ color: GEO_ACCENT }}>{mn ? "жинхэнэ талбай (зорилт)" : "true area (target)"}</div>
-              <div className="serif tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>8/3 ≈ 2.667</div>
+              <div className="title tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>8/3 ≈ 2.667</div>
             </div>
           </>
         )}
@@ -181,11 +181,11 @@ export default function AreaGraph({ config }: { config: AreaGraphConfig }) {
           <>
             <div className="rounded-xl p-2.5 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
               <div className="text-[10px] uppercase tracking-wide" style={{ color: RED }}>{mn ? "гүйгч шугам x" : "sweep edge x"}</div>
-              <div className="serif tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>{fmt(xEdge, 2)}</div>
+              <div className="title tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>{fmt(xEdge, 2)}</div>
             </div>
             <div className="rounded-xl p-2.5 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
               <div className="text-[10px] uppercase tracking-wide" style={{ color: GEO_BLUE }}>{mn ? "одоогийн талбай = x³/3" : "area so far = x³/3"}</div>
-              <div className="serif tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>{fmt(xEdge ** 3 / 3)}</div>
+              <div className="title tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>{fmt(xEdge ** 3 / 3)}</div>
             </div>
           </>
         )}
@@ -193,11 +193,11 @@ export default function AreaGraph({ config }: { config: AreaGraphConfig }) {
           <>
             <div className="rounded-xl p-2.5 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
               <div className="text-[10px] uppercase tracking-wide" style={{ color: GEO_BLUE }}>{mn ? "геометр: ½ · b · b" : "geometry: ½ · b · b"}</div>
-              <div className="serif tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>{fmt(b * b / 2, 2)}</div>
+              <div className="title tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>{fmt(b * b / 2, 2)}</div>
             </div>
             <div className="rounded-xl p-2.5 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
               <div className="text-[10px] uppercase tracking-wide" style={{ color: GEO_ACCENT }}>{mn ? "эх функц: b²/2" : "antiderivative: b²/2"}</div>
-              <div className="serif tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>{fmt(b * b / 2, 2)}</div>
+              <div className="title tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>{fmt(b * b / 2, 2)}</div>
             </div>
           </>
         )}
@@ -207,7 +207,7 @@ export default function AreaGraph({ config }: { config: AreaGraphConfig }) {
       <div className="mt-2 rounded-xl p-3 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
         {mode === "riemann" && (
           <>
-            <div className="serif text-[15px]" style={{ color: "var(--fg)" }}>
+            <div className="title text-[15px]" style={{ color: "var(--fg)" }}>
               {mn ? <>{n} хэсэг: нийлбэр <b style={{ color: GEO_BLUE }}>{fmt(riemannSum)}</b> — зөрүү {fmt(8 / 3 - riemannSum)}</> : <>{n} slices: sum <b style={{ color: GEO_BLUE }}>{fmt(riemannSum)}</b> — off by {fmt(8 / 3 - riemannSum)}</>}
             </div>
             <div className="mt-0.5 text-[12px]" style={{ color: "var(--fg-2)" }}>
@@ -217,7 +217,7 @@ export default function AreaGraph({ config }: { config: AreaGraphConfig }) {
         )}
         {mode === "accumulate" && (
           <>
-            <div className="serif text-[15px]" style={{ color: "var(--fg)" }}>
+            <div className="title text-[15px]" style={{ color: "var(--fg)" }}>
               {mn ? <>Одоогийн талбай бол <b style={{ color: GEO_BLUE }}>функц</b>: A(x) = x³/3 — мөн A′(x) = x² = f(x)</> : <>Area-so-far is a <b style={{ color: GEO_BLUE }}>function</b>: A(x) = x³/3 — and A′(x) = x² = f(x)</>}
             </div>
             <div className="mt-0.5 text-[12px]" style={{ color: "var(--fg-2)" }}>
@@ -227,7 +227,7 @@ export default function AreaGraph({ config }: { config: AreaGraphConfig }) {
         )}
         {mode === "ftc" && (
           <>
-            <div className="serif text-[15px]" style={{ color: "var(--fg)" }}>
+            <div className="title text-[15px]" style={{ color: "var(--fg)" }}>
               {mn ? <>Гурвалжнаар <b style={{ color: GEO_BLUE }}>{fmt(b * b / 2, 2)}</b>; x²/2 эх функцээр (x = {b}) <b style={{ color: GEO_ACCENT }}>{fmt(b * b / 2, 2)}</b></> : <>Triangle says <b style={{ color: GEO_BLUE }}>{fmt(b * b / 2, 2)}</b>; the antiderivative x²/2 at {b} says <b style={{ color: GEO_ACCENT }}>{fmt(b * b / 2, 2)}</b></>}
             </div>
             <div className="mt-0.5 text-[12px]" style={{ color: "var(--fg-2)" }}>
@@ -244,7 +244,7 @@ export default function AreaGraph({ config }: { config: AreaGraphConfig }) {
             <div className="text-[11px] uppercase tracking-wide" style={{ color: "var(--fg-3)" }}>{mn ? "хэсгийн тоо n" : "slices n"}</div>
             <div className="mt-1 flex items-center gap-2">
               {stepBtn(() => setNi((i) => Math.max(0, i - 1)), ni <= 0, "minus")}
-              <div className="serif tabular text-center" style={{ minWidth: 44, fontSize: 16, color: GEO_BLUE }}>{n}</div>
+              <div className="title tabular text-center" style={{ minWidth: 44, fontSize: 16, color: GEO_BLUE }}>{n}</div>
               {stepBtn(() => setNi((i) => Math.min(NS.length - 1, i + 1)), ni >= NS.length - 1, "plus")}
             </div>
           </div>
@@ -254,7 +254,7 @@ export default function AreaGraph({ config }: { config: AreaGraphConfig }) {
             <div className="text-[11px] uppercase tracking-wide" style={{ color: "var(--fg-3)" }}>{mn ? "дээд хязгаар b" : "right edge b"}</div>
             <div className="mt-1 flex items-center gap-2">
               {stepBtn(() => setB((v) => Math.max(1, v - 1)), b <= 1, "minus")}
-              <div className="serif tabular text-center" style={{ minWidth: 44, fontSize: 16, color: RED }}>{b}</div>
+              <div className="title tabular text-center" style={{ minWidth: 44, fontSize: 16, color: RED }}>{b}</div>
               {stepBtn(() => setB((v) => Math.min(3, v + 1)), b >= 3, "plus")}
             </div>
           </div>

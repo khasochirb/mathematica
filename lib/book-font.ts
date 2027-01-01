@@ -10,6 +10,7 @@ export const bookFont = localFont({
     { path: "../assets/fonts/nimbus/NimbusRoman-Italic.otf", weight: "400", style: "italic" },
     { path: "../assets/fonts/nimbus/NimbusRoman-Bold.otf", weight: "700", style: "normal" },
   ],
+  variable: "--font-book",
   display: "swap",
   preload: false,
   fallback: ["Times New Roman", "Times", "serif"],

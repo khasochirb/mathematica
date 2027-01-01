@@ -5,7 +5,8 @@ import { Clock } from "lucide-react";
 
 interface TestTimerProps {
   startTime: number;
-  durationMs?: number; // default 100 minutes (EYSH allotment)
+  /** The time allowed; null for a test without a limit, which counts up. */
+  durationMs: number | null;
   // Fires exactly once when the remaining time hits 0. Used by the test
   // runner to trigger auto-submit on expiry. The callback receives no
   // args; consumers use refs for the latest submit handler.
@@ -26,7 +27,7 @@ function formatTime(ms: number): string {
 
 export default function TestTimer({
   startTime,
-  durationMs = 100 * 60 * 1000,
+  durationMs,
   onExpiry,
 }: TestTimerProps) {
   const [elapsed, setElapsed] = useState(0);
@@ -41,7 +42,7 @@ export default function TestTimer({
     const interval = setInterval(() => {
       const next = Date.now() - startTime;
       setElapsed(next);
-      if (!expiredRef.current && next >= durationMs) {
+      if (durationMs !== null && !expiredRef.current && next >= durationMs) {
         expiredRef.current = true;
         onExpiryRef.current?.();
       }
@@ -49,20 +50,20 @@ export default function TestTimer({
     return () => clearInterval(interval);
   }, [startTime, durationMs]);
 
-  const remaining = Math.max(0, durationMs - elapsed);
-  const isLow = remaining < 10 * 60 * 1000; // < 10 minutes
+  const shown = durationMs === null ? elapsed : Math.max(0, durationMs - elapsed);
+  const isLow = durationMs !== null && shown < 5 * 60 * 1000;
 
   // COUNTDOWN display: a test clock shows what is left, not what is spent —
   // count-up hides the deadline and lets a sitting run forever. Zero is the
   // moment onExpiry auto-submits, so the display never goes negative.
   return (
     <div
-      className={`flex items-center gap-1.5 text-sm font-mono font-medium ${
-        isLow ? "text-red-400" : "text-gray-400"
-      }`}
+      role="timer"
+      className="flex items-center gap-1.5 text-[15px] tabular shrink-0"
+      style={{ color: isLow ? "var(--danger)" : "var(--fg-1)", fontWeight: 600 }}
     >
       <Clock className="w-4 h-4" />
-      <span>{formatTime(remaining)}</span>
+      <span>{formatTime(shown)}</span>
     </div>
   );
 }

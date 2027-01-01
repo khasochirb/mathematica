@@ -24,8 +24,8 @@ function PrecalcLessonPageInner() {
     return (
       <div className="min-h-screen pt-20 flex items-center justify-center" style={{ background: "var(--bg)" }}>
         <div className="text-center">
-          <p className="serif" style={{ fontWeight: 400, fontSize: 22, color: "var(--fg)" }}>
-            Lesson <em className="serif-italic" style={{ color: "var(--accent)" }}>not found</em>.
+          <p className="title" style={{ fontSize: 19, color: "var(--fg)" }}>
+            Lesson <em className="title-em" style={{ color: "var(--accent)" }}>not found</em>.
           </p>
           <Link href={`/math/precalculus/${unitSlug}`} className="btn btn-line mt-5 inline-flex items-center gap-1.5">
             <ArrowLeft className="h-3.5 w-3.5" /> {chrome("Back to unit", lang)}

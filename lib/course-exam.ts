@@ -180,3 +180,6 @@ export function loadExamResult(userId: string, examId: string): ExamResult | nul
     return null;
   }
 }
+
+/** Where an open or finished sitting is kept (lib/use-test-run.ts). */
+export const examRunKey = (examId: string, userId?: string) => `mp-exam-run:${examId}:${userId ?? "anon"}`;

@@ -207,9 +207,9 @@ describe("every exam hub wears the five-tab bar", () => {
 describe("the hubs agree on the small things too", () => {
   it("no hub reintroduces the italic-plus-colour double highlight", () => {
     for (const [name, src] of Object.entries(HUBS)) {
-      expect(src, `${name} uses serif-italic`).not.toContain("serif-italic");
+      expect(src, `${name} uses title-em`).not.toContain("title-em");
     }
-    expect(MATH).not.toContain("serif-italic");
+    expect(MATH).not.toContain("title-em");
   });
 
   it("the kit still declares the ЭШ hub as the reference design", () => {

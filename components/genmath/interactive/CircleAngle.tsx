@@ -62,21 +62,21 @@ export default function CircleAngle({ config }: { config: CircleAngleConfig }) {
         )}
         {/* labels */}
         {[["A", A, -1], ["B", B, 1]].map(([n, p, s]: any) => (
-          <g key={n}><circle cx={p.x} cy={p.y} r={3.2} fill="var(--fg)" /><text x={p.x + s * 10} y={p.y - 6} fontSize="12" fontStyle="italic" fontFamily="serif" fill="var(--fg)">{n}</text></g>
+          <g key={n}><circle cx={p.x} cy={p.y} r={3.2} fill="var(--fg)" /><text x={p.x + s * 10} y={p.y - 6} fontSize="12" fontStyle="italic" fontFamily="var(--font-book), serif" fill="var(--fg)">{n}</text></g>
         ))}
-        {mode === "inscribed" && <g><circle cx={C.x} cy={C.y} r={3.2} fill="var(--fg)" /><text x={C.x} y={C.y + 18} fontSize="12" fontStyle="italic" fontFamily="serif" fill="var(--fg)">C</text></g>}
-        <circle cx={cx} cy={cy} r={3} fill="var(--fg)" /><text x={cx + 7} y={cy + 14} fontSize="12" fontStyle="italic" fontFamily="serif" fill="var(--fg)">O</text>
+        {mode === "inscribed" && <g><circle cx={C.x} cy={C.y} r={3.2} fill="var(--fg)" /><text x={C.x} y={C.y + 18} fontSize="12" fontStyle="italic" fontFamily="var(--font-book), serif" fill="var(--fg)">C</text></g>}
+        <circle cx={cx} cy={cy} r={3} fill="var(--fg)" /><text x={cx + 7} y={cy + 14} fontSize="12" fontStyle="italic" fontFamily="var(--font-book), serif" fill="var(--fg)">O</text>
       </svg>
 
       <div className="mt-2 rounded-xl p-3 text-center text-[14px]" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg-1)" }}>
         {mode === "central" ? (
           <>
-            <div className="serif tabular">{mn ? "төв өнцөг" : "central angle"} <b style={{ color: GEO_BLUE }}>{theta}°</b> = {mn ? "нум" : "arc"} <b style={{ color }}>{theta}°</b></div>
+            <div className="title tabular">{mn ? "төв өнцөг" : "central angle"} <b style={{ color: GEO_BLUE }}>{theta}°</b> = {mn ? "нум" : "arc"} <b style={{ color }}>{theta}°</b></div>
             <div className="mt-1 text-[12px]" style={{ color: "var(--fg-2)" }}>{mn ? "Төв өнцөг тулсан нумынхаа хэмжээтэй тэнцүү." : "A central angle equals the measure of the arc it cuts off."}</div>
           </>
         ) : (
           <>
-            <div className="serif tabular">{mn ? "багтсан өнцөг" : "inscribed"} <b style={{ color: GEO_ACCENT }}>{inscribedAngle(theta)}°</b> = {mn ? "½ · төв өнцөг" : "½ of central"} <b style={{ color: GEO_BLUE }}>{theta}°</b></div>
+            <div className="title tabular">{mn ? "багтсан өнцөг" : "inscribed"} <b style={{ color: GEO_ACCENT }}>{inscribedAngle(theta)}°</b> = {mn ? "½ · төв өнцөг" : "½ of central"} <b style={{ color: GEO_BLUE }}>{theta}°</b></div>
             <div className="mt-1 text-[12px]" style={{ color: "var(--fg-2)" }}>{mn ? "Ижил нумд тулсан багтсан өнцөг төв өнцгийн хагастай тэнцүү." : "An inscribed angle is half the central angle on the same arc."}</div>
           </>
         )}
@@ -85,7 +85,7 @@ export default function CircleAngle({ config }: { config: CircleAngleConfig }) {
       <div className="mt-4 flex items-center justify-center gap-3">
         <span className="text-[11px] uppercase tracking-wide" style={{ color: "var(--fg-3)" }}>{mn ? "төв өнцөг" : "central angle"}</span>
         <button type="button" onClick={() => setTi((v) => Math.max(0, v - 1))} disabled={ti <= 0} aria-label={chrome("Smaller", lang)} className="gm-press grid h-9 w-9 place-items-center rounded-full disabled:opacity-35" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg)" }}><Minus className="h-4 w-4" /></button>
-        <div className="serif tabular text-center" style={{ minWidth: 44, fontSize: 17, color: "var(--fg)" }}>{theta}°</div>
+        <div className="title tabular text-center" style={{ minWidth: 44, fontSize: 17, color: "var(--fg)" }}>{theta}°</div>
         <button type="button" onClick={() => setTi((v) => Math.min(STEPS.length - 1, v + 1))} disabled={ti >= STEPS.length - 1} aria-label={chrome("Larger", lang)} className="gm-press grid h-9 w-9 place-items-center rounded-full disabled:opacity-35" style={{ background: "var(--accent)", border: "1px solid var(--accent)", color: "var(--accent-ink, #fff)" }}><Plus className="h-4 w-4" /></button>
       </div>
     </div>

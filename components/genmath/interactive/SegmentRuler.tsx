@@ -62,7 +62,7 @@ export default function SegmentRuler({ config }: { config: SegmentRulerConfig })
       </svg>
 
       <div className="mt-2 rounded-xl p-3 text-center text-[15px]" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg-1)" }}>
-        <span className="serif tabular">
+        <span className="title tabular">
           AB = |{b} − {a}| = <b style={{ color: "var(--accent)" }}>{len}</b>
         </span>
       </div>
@@ -80,7 +80,7 @@ export default function SegmentRuler({ config }: { config: SegmentRulerConfig })
         </button>
         <div className="text-center" style={{ minWidth: 110 }}>
           <div className="text-[11px] uppercase tracking-wide" style={{ color: "var(--fg-3)" }}>{mn ? "шугамыг гулсуул" : "slide the ruler"}</div>
-          <div className="serif tabular" style={{ fontSize: 15, color: "var(--fg)" }}>{mn ? `A: ${a}` : `A reads ${a}`}</div>
+          <div className="title tabular" style={{ fontSize: 15, color: "var(--fg)" }}>{mn ? `A: ${a}` : `A reads ${a}`}</div>
         </div>
         <button
           type="button"

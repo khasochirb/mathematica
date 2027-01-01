@@ -67,12 +67,12 @@ export default function SimilarFigures({ config }: { config: SimilarFiguresConfi
       <div className="mt-2 rounded-xl p-3 text-center text-[14px]" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg-1)" }}>
         {show === "sides" ? (
           <>
-            <div className="serif tabular">{mn ? "масштабын коэффициент" : "scale factor"} <b style={{ color }}>k = {fmt(k)}</b></div>
+            <div className="title tabular">{mn ? "масштабын коэффициент" : "scale factor"} <b style={{ color }}>k = {fmt(k)}</b></div>
             <div className="mt-1 text-[12px]" style={{ color: "var(--fg-2)" }}>{mn ? <>Дүрсийн тал бүр = харгалзах тал × {fmt(k)}:</> : <>Every image side is {fmt(k)} × its match:</>} {baseLegs.a}→{fmt(baseLegs.a * k)}, {baseLegs.b}→{fmt(baseLegs.b * k)}, {baseLegs.hyp}→{fmt(baseLegs.hyp * k)}. {mn ? "Өнцгүүд өөрчлөгдөхгүй." : "Angles are unchanged."}</div>
           </>
         ) : (
           <>
-            <div className="serif tabular">{mn ? "периметр" : "perimeter"} ×<b style={{ color }}>{fmt(perimeterScale(k))}</b> · {mn ? "талбай" : "area"} ×<b style={{ color: GEO_BLUE }}>{fmt(areaScale(k))}</b></div>
+            <div className="title tabular">{mn ? "периметр" : "perimeter"} ×<b style={{ color }}>{fmt(perimeterScale(k))}</b> · {mn ? "талбай" : "area"} ×<b style={{ color: GEO_BLUE }}>{fmt(areaScale(k))}</b></div>
             <div className="mt-1 text-[12px]" style={{ color: "var(--fg-2)" }}>{mn ? "Периметр" : "Perimeter"} {perim} → {fmt(perim * k)} (×k). {mn ? "Талбай" : "Area"} {area} → {fmt(area * k * k)} (×k²).</div>
           </>
         )}
@@ -81,7 +81,7 @@ export default function SimilarFigures({ config }: { config: SimilarFiguresConfi
       <div className="mt-4 flex items-center justify-center gap-3">
         <span className="text-[11px] uppercase tracking-wide" style={{ color: "var(--fg-3)" }}>{mn ? "масштабын коэффициент" : "scale factor"}</span>
         <button type="button" onClick={() => setKi((v) => Math.max(0, v - 1))} disabled={ki <= 0} aria-label={chrome("Smaller", lang)} className="gm-press grid h-9 w-9 place-items-center rounded-full disabled:opacity-35" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg)" }}><Minus className="h-4 w-4" /></button>
-        <div className="serif tabular text-center" style={{ minWidth: 44, fontSize: 17, color: "var(--fg)" }}>{fmt(k)}</div>
+        <div className="title tabular text-center" style={{ minWidth: 44, fontSize: 17, color: "var(--fg)" }}>{fmt(k)}</div>
         <button type="button" onClick={() => setKi((v) => Math.min(KS.length - 1, v + 1))} disabled={ki >= KS.length - 1} aria-label={chrome("Larger", lang)} className="gm-press grid h-9 w-9 place-items-center rounded-full disabled:opacity-35" style={{ background: "var(--accent)", border: "1px solid var(--accent)", color: "var(--accent-ink, #fff)" }}><Plus className="h-4 w-4" /></button>
       </div>
     </div>

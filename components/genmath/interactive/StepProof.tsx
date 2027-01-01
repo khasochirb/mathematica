@@ -104,7 +104,7 @@ export default function StepProof({ config }: { config: StepProofConfig }) {
 
       {done && (
         <div className="mt-3 flex items-center justify-center gap-1.5 text-[14px]" style={{ color: "var(--accent)" }}>
-          <Check className="h-4 w-4" /> {mn ? "Баталгаа дууслаа" : "Proof complete"} <span className="serif">∎</span>
+          <Check className="h-4 w-4" /> {mn ? "Баталгаа дууслаа" : "Proof complete"} <span className="title">∎</span>
         </div>
       )}
     </div>

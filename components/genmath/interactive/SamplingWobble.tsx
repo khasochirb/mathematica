@@ -165,7 +165,7 @@ export default function SamplingWobble({ config }: { config: SamplingWobbleConfi
           </div>
         ) : (
           <>
-            <div className="serif tabular text-[15px]" style={{ color: "var(--fg)" }}>
+            <div className="title tabular text-[15px]" style={{ color: "var(--fg)" }}>
               {mn ? <>түүвэр: {samples.length} (n = {n}) · сүүлийн p̂ = </> : <>{samples.length} samples of n = {n} · latest p̂ = </>}<b style={{ color: "var(--accent)" }}>{fmt(last)}</b>
               {showMoe && (
                 <span className="ml-2 text-[12px]" style={{ color: "var(--fg-2)" }}>

@@ -32,7 +32,7 @@ export default function PercentChange({ config }: { config: PercentChangeConfig 
           <Minus className="h-4 w-4" />
         </button>
         <div className="text-center" style={{ minWidth: 96 }}>
-          <div className="serif tabular" style={{ fontSize: 20, color: "var(--fg)" }}>{p}%</div>
+          <div className="title tabular" style={{ fontSize: 20, color: "var(--fg)" }}>{p}%</div>
           <div className="text-[11px] uppercase tracking-wide" style={{ color: "var(--fg-3)" }}>
             {lang === "mn" ? (mode === "discount" ? "хямдрал" : "татвар / цайны мөнгө") : mode === "discount" ? "discount" : "tax / tip"}
           </div>

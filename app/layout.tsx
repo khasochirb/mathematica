@@ -1,6 +1,7 @@
 import ActivityTracker from "@/components/ActivityTracker";
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import { Inter } from "next/font/google";
+import { bookFont } from "@/lib/book-font";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -10,29 +11,11 @@ import { ThemeProvider } from "@/lib/theme-context";
 import { UpgradeModalProvider } from "@/lib/upgrade-modal-context";
 import AttemptsSyncIndicator from "@/components/AttemptsSyncIndicator";
 
+// The site's two fonts: Inter for everything it says, the book face (bookFont)
+// for maths problems. Ө and ү are in cyrillic-ext, so Mongolian needs both.
 const inter = Inter({
-  subsets: ["latin"],
+  subsets: ["latin", "cyrillic", "cyrillic-ext"],
   variable: "--font-inter",
-  display: "swap",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-space-grotesk",
-  display: "swap",
-});
-
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-serif",
-  display: "swap",
-});
-
-const jetBrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
   display: "swap",
 });
 
@@ -91,7 +74,7 @@ export default function RootLayout({
       lang="en"
       data-theme="light"
       suppressHydrationWarning
-      className={`${inter.variable} ${spaceGrotesk.variable} ${instrumentSerif.variable} ${jetBrainsMono.variable}`}
+      className={`${inter.variable} ${bookFont.variable}`}
     >
       <head>
         <script

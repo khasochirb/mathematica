@@ -66,7 +66,7 @@ export default function PercentChangeView({
       </div>
 
       {/* the equation */}
-      <div className="mt-3 flex flex-wrap items-center justify-center gap-2 serif tabular" style={{ fontSize: 19, color: "var(--fg)" }}>
+      <div className="mt-3 flex flex-wrap items-center justify-center gap-2 title tabular" style={{ fontSize: 19, color: "var(--fg)" }}>
         {mode === "discount" ? (
           <>
             <span style={{ color: "var(--fg-3)", textDecoration: "line-through" }}>{money(original, currency)}</span>

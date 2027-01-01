@@ -25,7 +25,7 @@ export default function OrderOfOps({ config }: { config: OrderOfOpsConfig }) {
           return (
             <div key={i}>
               <div
-                className="serif tabular rounded-xl px-4 py-3 text-center"
+                className="title tabular rounded-xl px-4 py-3 text-center"
                 style={{
                   fontSize: 20,
                   background: isCurrent ? "var(--bg-2)" : "transparent",

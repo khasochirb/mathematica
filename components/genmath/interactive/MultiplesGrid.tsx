@@ -29,7 +29,7 @@ export default function MultiplesGrid({ config }: { config: MultiplesGridConfig 
             return (
               <div
                 key={n}
-                className="grid place-items-center serif tabular"
+                className="grid place-items-center title tabular"
                 style={{
                   width: 30,
                   height: 30,
@@ -51,18 +51,18 @@ export default function MultiplesGrid({ config }: { config: MultiplesGridConfig 
       <div className="mt-3 text-center text-[14px]" style={{ color: "var(--fg-1)" }}>
         {mn && mnGenitiveApproved(k) ? (
           <>
-            <b className="serif tabular" style={{ color: "var(--accent)" }}>{k}</b>
+            <b className="title tabular" style={{ color: "var(--accent)" }}>{k}</b>
             {mnGenitiveEnding(k) ? `-${mnGenitiveEnding(k)}` : ""} хуваагдагчид:{" "}
           </>
         ) : mn ? (
           // Unconfirmed ending: «тооны» is a fixed word, so the numeral takes none.
           <>
-            <b className="serif tabular" style={{ color: "var(--accent)" }}>{k}</b> тооны хуваагдагчид:{" "}
+            <b className="title tabular" style={{ color: "var(--accent)" }}>{k}</b> тооны хуваагдагчид:{" "}
           </>
         ) : (
-          <>Multiples of <b className="serif tabular" style={{ color: "var(--accent)" }}>{k}</b>:{" "}</>
+          <>Multiples of <b className="title tabular" style={{ color: "var(--accent)" }}>{k}</b>:{" "}</>
         )}
-        <span className="serif tabular">{list.join(", ")}, …</span>
+        <span className="title tabular">{list.join(", ")}, …</span>
       </div>
 
       <div className="mt-4 flex items-center justify-center gap-3">
@@ -77,7 +77,7 @@ export default function MultiplesGrid({ config }: { config: MultiplesGridConfig 
           <Minus className="h-4 w-4" />
         </button>
         <div className="text-center" style={{ minWidth: 84 }}>
-          <div className="serif tabular" style={{ fontSize: 18, color: "var(--fg)" }}>{mn ? `${k} алхмаар` : `count by ${k}`}</div>
+          <div className="title tabular" style={{ fontSize: 18, color: "var(--fg)" }}>{mn ? `${k} алхмаар` : `count by ${k}`}</div>
         </div>
         <button
           type="button"

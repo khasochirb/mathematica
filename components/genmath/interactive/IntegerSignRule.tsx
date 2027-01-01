@@ -28,7 +28,7 @@ export default function IntegerSignRule({ config }: { config: IntegerSignRuleCon
     <button
       type="button"
       onClick={() => set((s) => -s)}
-      className="gm-press serif tabular rounded-xl px-4 py-2"
+      className="gm-press title tabular rounded-xl px-4 py-2"
       style={{ fontSize: 24, background: "var(--bg-2)", border: "1px solid var(--line)", color: sign < 0 ? "#3b82f6" : "var(--fg)" }}
       aria-label={chrome("Flip sign", lang)}
     >
@@ -40,10 +40,10 @@ export default function IntegerSignRule({ config }: { config: IntegerSignRuleCon
     <div className="rounded-2xl p-4 sm:p-6" style={{ background: "var(--bg-1)", border: "1px solid var(--line)" }}>
       <div className="flex flex-wrap items-center justify-center gap-3">
         <Toggle sign={sa} set={setSa} mag={ma} />
-        <span className="serif" style={{ fontSize: 22, color: "var(--fg-3)" }}>{opSym}</span>
+        <span className="title" style={{ fontSize: 22, color: "var(--fg-3)" }}>{opSym}</span>
         <Toggle sign={sb} set={setSb} mag={mb} />
-        <span className="serif" style={{ fontSize: 22, color: "var(--fg-3)" }}>=</span>
-        <span className="serif tabular rounded-lg px-3 py-1.5" style={{ fontSize: 24, background: "var(--accent-wash)", color: "var(--accent)", border: "1px solid var(--accent-line)" }}>
+        <span className="title" style={{ fontSize: 22, color: "var(--fg-3)" }}>=</span>
+        <span className="title tabular rounded-lg px-3 py-1.5" style={{ fontSize: 24, background: "var(--accent-wash)", color: "var(--accent)", border: "1px solid var(--accent-line)" }}>
           {result}
         </span>
       </div>

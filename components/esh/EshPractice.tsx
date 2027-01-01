@@ -225,7 +225,7 @@ export default function EshPractice({ sizes, catalog }: { sizes: Record<string, 
   if (!mounted) {
     return (
       <div className="min-h-screen pt-20 flex items-center justify-center" style={{ background: "var(--bg)" }}>
-        <p className="mono text-[12px]" style={{ color: "var(--fg-3)", letterSpacing: "0.06em" }}>
+        <p className="meta text-[12px]" style={{ color: "var(--fg-3)" }}>
           АЧААЛЛАЖ БАЙНА...
         </p>
       </div>
@@ -242,12 +242,12 @@ export default function EshPractice({ sizes, catalog }: { sizes: Record<string, 
           <div className="text-center mb-10">
             <div className="eyebrow mb-3">Дадлага · Үр дүн</div>
             <div
-              className="serif tabular"
-              style={{ fontSize: "clamp(64px, 10vw, 110px)", color: pctColor, letterSpacing: "-0.04em", lineHeight: 1 }}
+              className="title tabular"
+              style={{ fontSize: "clamp(54px, 8.4vw, 86px)", color: pctColor, letterSpacing: "-0.04em", lineHeight: 1 }}
             >
               {correctCount}<span style={{ color: "var(--fg-3)" }}>/{practiceQuestions.length}</span>
             </div>
-            <p className="mono text-[12px] mt-3 uppercase" style={{ color: "var(--fg-3)", letterSpacing: "0.08em" }}>
+            <p className="meta text-[12px] mt-3" style={{ color: "var(--fg-3)" }}>
               {pct}% зөв
             </p>
           </div>
@@ -279,7 +279,7 @@ export default function EshPractice({ sizes, catalog }: { sizes: Record<string, 
                     className="flex items-center gap-3 px-4 py-2.5"
                     style={rowStyle}
                   >
-                    <span className="mono tabular text-[11px] w-6" style={{ color: "var(--fg-3)" }}>
+                    <span className="meta tabular text-[12px] w-6" style={{ color: "var(--fg-3)" }}>
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <span className="text-[13px] flex-1 truncate" style={{ color: "var(--fg-2)" }}>
@@ -288,7 +288,7 @@ export default function EshPractice({ sizes, catalog }: { sizes: Record<string, 
                     {r?.isCorrect ? (
                       <CheckCircle2 className="w-4 h-4" style={{ color: "var(--accent)" }} />
                     ) : (
-                      <span className="mono text-[11px]" style={{ color: "var(--fg-3)" }}>—</span>
+                      <span className="meta text-[12px]" style={{ color: "var(--fg-3)" }}>—</span>
                     )}
                   </div>
                 );
@@ -300,7 +300,7 @@ export default function EshPractice({ sizes, catalog }: { sizes: Record<string, 
                     onClick={() => toggleExpandSource(q.source)}
                     className="w-full flex items-center gap-3 px-4 py-2.5 text-left transition-colors"
                   >
-                    <span className="mono tabular text-[11px] w-6" style={{ color: "var(--fg-3)" }}>
+                    <span className="meta tabular text-[12px] w-6" style={{ color: "var(--fg-3)" }}>
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <span className="text-[13px] flex-1 truncate" style={{ color: "var(--fg-2)" }}>
@@ -364,10 +364,10 @@ export default function EshPractice({ sizes, catalog }: { sizes: Record<string, 
       <div className="min-h-screen pt-20" style={{ background: "var(--bg)" }}>
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12">
           <div className="flex items-center justify-between mb-3">
-            <span className="mono text-[11px] uppercase" style={{ color: "var(--fg-3)", letterSpacing: "0.06em" }}>
+            <span className="meta text-[12px]" style={{ color: "var(--fg-3)" }}>
               {String(currentIndex + 1).padStart(2, "0")} / {String(practiceQuestions.length).padStart(2, "0")}
             </span>
-            <span className="mono text-[11px] uppercase" style={{ color: "var(--accent)", letterSpacing: "0.06em" }}>
+            <span className="meta text-[12px]" style={{ color: "var(--accent)" }}>
               {correctCount} зөв
             </span>
           </div>
@@ -403,10 +403,9 @@ export default function EshPractice({ sizes, catalog }: { sizes: Record<string, 
                 ҮНЭГҮЙ ХЯЗГААР · {ANON_PRACTICE_LIMIT}/{ANON_PRACTICE_LIMIT}
               </div>
               <h3
-                className="serif"
+                className="title"
                 style={{
-                  fontWeight: 400,
-                  fontSize: 24,
+                  fontSize: 21,
                   letterSpacing: "-0.02em",
                   color: "var(--fg)",
                   lineHeight: 1.15,
@@ -414,7 +413,7 @@ export default function EshPractice({ sizes, catalog }: { sizes: Record<string, 
               >
                 Бүртгүүлбэл{" "}
                 <em
-                  className="serif-italic"
+                  className="title-em"
                   style={{ color: "var(--accent)" }}
                 >
                   хязгааргүй
@@ -458,16 +457,16 @@ export default function EshPractice({ sizes, catalog }: { sizes: Record<string, 
                 if (currentIndex > 0) setCurrentIndex((i) => i - 1);
               }}
               disabled={currentIndex === 0}
-              className="mono text-[11px] uppercase px-4 py-2 transition-colors disabled:opacity-30"
-              style={{ color: "var(--fg-2)", letterSpacing: "0.06em" }}
+              className="meta text-[12px] px-4 py-2 transition-colors disabled:opacity-30"
+              style={{ color: "var(--fg-2)" }}
             >
               ← Өмнөх
             </button>
             {answered && !isLast && (
               <button
                 onClick={() => setCurrentIndex((i) => i + 1)}
-                className="mono text-[11px] uppercase px-4 py-2 flex items-center gap-1"
-                style={{ color: "var(--accent)", letterSpacing: "0.06em" }}
+                className="meta text-[12px] px-4 py-2 flex items-center gap-1"
+                style={{ color: "var(--accent)" }}
               >
                 Дараах <ChevronRight className="w-3.5 h-3.5" />
               </button>
@@ -546,7 +545,7 @@ export default function EshPractice({ sizes, catalog }: { sizes: Record<string, 
                   <Icon className="w-4 h-4" />
                 </div>
                 <div className="flex-1">
-                  <p className="serif" style={{ fontWeight: 400, fontSize: 16, color: "var(--fg)" }}>{m.label}</p>
+                  <p className="title" style={{ fontSize: 16, color: "var(--fg)" }}>{m.label}</p>
                   <p className="text-[12px]" style={{ color: "var(--fg-3)" }}>{m.desc}</p>
                 </div>
                 {isSelected && (
@@ -564,7 +563,7 @@ export default function EshPractice({ sizes, catalog }: { sizes: Record<string, 
             <div className="space-y-3">
               {ESH_DOMAINS.map((domain) => (
                 <div key={domain.key}>
-                  <div className="mono text-[10px] uppercase mb-1.5" style={{ color: "var(--fg-3)", letterSpacing: "0.08em" }}>
+                  <div className="meta text-[12px] mb-1.5" style={{ color: "var(--fg-3)" }}>
                     {domain.titleMn}
                   </div>
                   <div className="flex flex-wrap gap-1.5">

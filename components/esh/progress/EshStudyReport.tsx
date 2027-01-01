@@ -76,12 +76,11 @@ export default function EshStudyReport() {
                     style={{ cursor: hasDetail ? "pointer" : "default" }}
                   >
                     <span
-                      className="mono tabular w-9 h-7 rounded flex items-center justify-center text-[11px] shrink-0"
+                      className="meta tabular w-9 h-7 rounded flex items-center justify-center text-[12px] shrink-0"
                       style={{
                         background: "var(--bg-1)",
                         border: "1px solid var(--line)",
                         color: "var(--fg)",
-                        letterSpacing: "0.04em",
                       }}
                     >
                       {entry.testKey}
@@ -94,10 +93,10 @@ export default function EshStudyReport() {
                         />
                       </div>
                     </div>
-                    <span className="serif tabular w-12 text-right" style={{ fontSize: 16, color }}>
+                    <span className="title tabular w-12 text-right" style={{ fontSize: 16, color }}>
                       {entry.accuracy}%
                     </span>
-                    <span className="mono text-[10px] w-16 text-right" style={{ color: "var(--fg-3)" }}>
+                    <span className="meta text-[12px] w-16 text-right" style={{ color: "var(--fg-3)" }}>
                       {new Date(entry.date).toLocaleDateString("mn-MN", { month: "short", day: "numeric" })}
                     </span>
                     {hasDetail && (
@@ -123,10 +122,10 @@ export default function EshStudyReport() {
                             ) : (
                               <X className="h-3 w-3 shrink-0" style={{ color: "var(--danger)" }} />
                             )}
-                            <span className="mono w-10 shrink-0" style={{ color: "var(--fg-2)" }}>
+                            <span className="meta w-10 shrink-0" style={{ color: "var(--fg-2)" }}>
                               {q.label}
                             </span>
-                            <span className="mono truncate" style={{ color: "var(--fg-3)" }}>
+                            <span className="meta truncate" style={{ color: "var(--fg-3)" }}>
                               {q.selected === "" ? "—" : q.selected}
                               {!q.isCorrect && q.correctAnswer ? ` → ${q.correctAnswer}` : ""}
                             </span>
@@ -183,7 +182,7 @@ export default function EshStudyReport() {
                       <span style={{ color: "var(--fg-1)" }}>{TOPIC_LABELS[t] || t}</span>
                       {sev && (
                         <span
-                          className="mono ml-1.5 rounded-full px-1.5 py-0.5 text-[10px]"
+                          className="meta ml-1.5 rounded-full px-1.5 py-0.5 text-[12px]"
                           style={{ border: "1px solid var(--line)", color: BAND_COLOR[sev] }}
                         >
                           {BAND_LABELS[sev].mn}
@@ -245,8 +244,8 @@ export default function EshStudyReport() {
               </div>
               <Link
                 href="/practice/esh/practice"
-                className="mono text-[11px] uppercase mt-3 inline-flex items-center gap-1"
-                style={{ color: "var(--accent)", letterSpacing: "0.06em" }}
+                className="meta text-[12px] mt-3 inline-flex items-center gap-1"
+                style={{ color: "var(--accent)" }}
               >
                 <Target className="w-3 h-3" />
                 Дадлага хийх
@@ -270,7 +269,7 @@ export default function EshStudyReport() {
                     <span className="text-[13px]" style={{ color: "var(--fg)" }}>
                       {s.label}
                     </span>
-                    <span className="mono text-[11px] tabular" style={{ color: "var(--warn)" }}>
+                    <span className="meta text-[12px] tabular" style={{ color: "var(--warn)" }}>
                       {s.correct}/{s.total}
                     </span>
                   </div>
@@ -305,8 +304,8 @@ export default function EshStudyReport() {
               </p>
               <Link
                 href="/practice/esh/practice"
-                className="mono text-[11px] uppercase mt-3 inline-flex items-center gap-1"
-                style={{ color: "var(--accent)", letterSpacing: "0.06em" }}
+                className="meta text-[12px] mt-3 inline-flex items-center gap-1"
+                style={{ color: "var(--accent)" }}
               >
                 <Flag className="w-3 h-3" />
                 Тэмдэглэсэн бодлого бодох
@@ -321,14 +320,14 @@ export default function EshStudyReport() {
         <div className="eyebrow mb-2" style={{ color: "var(--accent)" }}>
           Зөвлөгөө
         </div>
-        <p className="serif" style={{ fontSize: 16, lineHeight: 1.5, color: "var(--fg)" }}>
+        <p className="" style={{ fontSize: 16, lineHeight: 1.5, color: "var(--fg)" }}>
           {progress.practiceRecommendation}
         </p>
         {progress.suggestedNextTest && (
           <Link
             href={`/practice/esh/test?type=${getTestInfo(progress.suggestedNextTest)?.isPracticeSet ? "practice" : "previous"}`}
-            className="mono text-[11px] uppercase mt-3 inline-flex items-center gap-1"
-            style={{ color: "var(--accent)", letterSpacing: "0.06em" }}
+            className="meta text-[12px] mt-3 inline-flex items-center gap-1"
+            style={{ color: "var(--accent)" }}
           >
             Тест {progress.suggestedNextTest} бодох →
           </Link>

@@ -130,7 +130,7 @@ export default function RefinementLoop() {
   if (!session) {
     return (
       <Shell>
-        <p className="serif" style={{ fontSize: 22 }}>{L(T.noActive)}</p>
+        <p className="title" style={{ fontSize: 19 }}>{L(T.noActive)}</p>
         <p style={{ color: "var(--fg-2)", marginTop: 8 }}>{L(T.noActiveBody)}</p>
         <Link href="/practice/esh" className="btn btn-line mt-6">{L(T.back)}</Link>
       </Shell>
@@ -175,7 +175,7 @@ export default function RefinementLoop() {
     return (
       <Shell title={L(T.stepTitle)}>
         <div className="p-5 rounded-xl" style={{ background: "var(--bg-1)", border: "1px solid var(--line)" }}>
-          <div className="serif" style={{ fontSize: 18, marginBottom: 12 }}><MathText text={trigger.body} /></div>
+          <div className="title" style={{ fontSize: 17, marginBottom: 12 }}><MathText text={trigger.body} /></div>
           <MathText text={trigger.solution} />
         </div>
         <button className="btn btn-primary mt-6" onClick={() => dispatch({ type: "stepDone" })}>{L(T.continue)}</button>
@@ -309,7 +309,7 @@ export default function RefinementLoop() {
         ) : (
           <Sparkles className="mx-auto mb-4" style={{ width: 48, height: 48, color: "var(--fg-3)" }} />
         )}
-        <h2 className="serif" style={{ fontSize: 30, fontWeight: 400 }}>{mastered ? L(T.masteredTitle) : L(T.abandonedTitle)}</h2>
+        <h2 className="title" style={{ fontSize: 26, }}>{mastered ? L(T.masteredTitle) : L(T.abandonedTitle)}</h2>
         <p style={{ color: "var(--fg-2)", marginTop: 10, maxWidth: "44ch", marginInline: "auto" }}>
           {mastered ? L(T.masteredBody) : L(T.abandonedBody)}
         </p>
@@ -333,11 +333,11 @@ function ResultShell({ score, total, title, children }: { score: number; total: 
   return (
     <Shell title={title}>
       <div className="text-center py-6">
-        <div className="serif" style={{ fontSize: 64, letterSpacing: "-0.03em", lineHeight: 1 }}>
+        <div className="title" style={{ fontSize: 55, letterSpacing: "-0.03em", lineHeight: 1 }}>
           {score}
-          <span className="mono" style={{ fontSize: 22, color: "var(--fg-3)" }}>/{total}</span>
+          <span className="meta" style={{ fontSize: 22, color: "var(--fg-3)" }}>/{total}</span>
         </div>
-        <div className="mono mt-2" style={{ color: pct >= 80 ? "var(--accent)" : "var(--fg-2)", fontSize: 14 }}>{pct}%</div>
+        <div className="meta mt-2" style={{ color: pct >= 80 ? "var(--accent)" : "var(--fg-2)", fontSize: 14 }}>{pct}%</div>
       </div>
       <div className="flex gap-3 flex-wrap justify-center mt-4">{children}</div>
     </Shell>

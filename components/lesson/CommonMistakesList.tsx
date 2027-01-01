@@ -27,7 +27,7 @@ export default function CommonMistakesList({ mistakes }: { mistakes: LessonMista
             <p className="text-[14px] leading-relaxed" style={{ color: "var(--fg-1)" }}>
               <MathText text={m.text} />
               {!m.authored && (
-                <span className="mono text-[10px] ml-2" style={{ color: "var(--danger)" }}>
+                <span className="meta text-[12px] ml-2" style={{ color: "var(--danger)" }}>
                   TODO(Khas)
                 </span>
               )}

@@ -236,10 +236,9 @@ export default function HubProgress({
           <div>
             <div className="eyebrow">{title} · Analytics</div>
             <h1
-              className="serif"
+              className="title"
               style={{
-                fontWeight: 400,
-                fontSize: "clamp(40px, 5vw, 56px)",
+                fontSize: "clamp(34px, 4.2vw, 44px)",
                 letterSpacing: "-0.03em",
                 margin: "8px 0 0",
                 lineHeight: 1,
@@ -249,7 +248,7 @@ export default function HubProgress({
               {projection ? (
                 <>
                   {projection.label} {projection.value}
-                  <span className="mono" style={{ color: "var(--fg-3)", fontSize: 28, letterSpacing: 0 }}>
+                  <span className="meta" style={{ color: "var(--fg-3)", fontSize: 28, letterSpacing: 0 }}>
                     {projection.scale}
                   </span>
                 </>
@@ -279,7 +278,7 @@ export default function HubProgress({
         {!hasData ? (
           <div className="card-edit p-10 mt-7 text-center" style={{ borderStyle: "dashed" }}>
             <BarChart3 className="mx-auto h-8 w-8" style={{ color: "var(--fg-3)" }} />
-            <p className="serif mt-4" style={{ fontSize: 20, color: "var(--fg)" }}>
+            <p className="title mt-4" style={{ fontSize: 17, color: "var(--fg)" }}>
               No {title} practice data yet.
             </p>
             <p className="text-[13px] mt-2 mx-auto" style={{ color: "var(--fg-2)", maxWidth: "44ch" }}>
@@ -295,27 +294,27 @@ export default function HubProgress({
             <div className="grid gap-4 mt-7" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))" }}>
               <div className="card-edit p-5">
                 <div className="eyebrow">Questions</div>
-                <div className="serif tabular mt-2" style={{ fontSize: 36, letterSpacing: "-0.03em", color: "var(--fg)" }}>
+                <div className="title tabular mt-2" style={{ fontSize: 31, letterSpacing: "-0.03em", color: "var(--fg)" }}>
                   {overall.total}
                 </div>
               </div>
               <div className="card-edit p-5">
                 <div className="eyebrow">Accuracy</div>
-                <div className="serif tabular mt-2" style={{ fontSize: 36, letterSpacing: "-0.03em", color: "var(--accent)" }}>
+                <div className="title tabular mt-2" style={{ fontSize: 31, letterSpacing: "-0.03em", color: "var(--accent)" }}>
                   {overall.accuracy}%
                 </div>
               </div>
               <div className="card-edit p-5">
                 <div className="eyebrow">Mock sittings</div>
-                <div className="serif tabular mt-2" style={{ fontSize: 36, letterSpacing: "-0.03em", color: "var(--fg)" }}>
+                <div className="title tabular mt-2" style={{ fontSize: 31, letterSpacing: "-0.03em", color: "var(--fg)" }}>
                   {runs.length}
                 </div>
               </div>
               <div className="card-edit p-5">
                 <div className="eyebrow">Mistakes to review</div>
                 <div
-                  className="serif tabular mt-2"
-                  style={{ fontSize: 36, letterSpacing: "-0.03em", color: mistakes.length ? "var(--warn)" : "var(--fg)" }}
+                  className="title tabular mt-2"
+                  style={{ fontSize: 31, letterSpacing: "-0.03em", color: mistakes.length ? "var(--warn)" : "var(--fg)" }}
                 >
                   {mistakes.length}
                 </div>
@@ -325,14 +324,13 @@ export default function HubProgress({
             {/* Trajectory — the tendency graph, drawn from real sittings. */}
             <div id="test-history" className="card-edit overflow-hidden mt-5" style={{ scrollMarginTop: 80 }}>
               <div className="px-5 py-4 flex items-center justify-between" style={{ borderBottom: "1px solid var(--line)" }}>
-                <h3 className="serif" style={{ fontWeight: 400, fontSize: 22, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+                <h3 className="title" style={{ fontSize: 19, letterSpacing: "-0.02em", color: "var(--fg)" }}>
                   Score trajectory · {trajectory.length} test{trajectory.length === 1 ? "" : "s"}
                 </h3>
                 {trend && (
                   <span
-                    className="mono text-[10px] uppercase px-1.5 py-0.5 rounded inline-flex items-center gap-1"
+                    className="meta text-[12px] px-1.5 py-0.5 rounded inline-flex items-center gap-1"
                     style={{
-                      letterSpacing: "0.08em",
                       border: "1px solid var(--line)",
                       color:
                         trend === "improving" ? "var(--accent)" : trend === "declining" ? "var(--danger)" : "var(--fg-3)",
@@ -417,7 +415,7 @@ export default function HubProgress({
                     <div key={tt.topic}>
                       <div className="flex items-baseline justify-between mb-1.5 text-sm">
                         <span style={{ color: "var(--fg-1)" }}>{hubTopicLabel(context, tt.topic)}</span>
-                        <span className="mono tabular" style={{ color: "var(--fg-3)", fontSize: 12 }}>
+                        <span className="meta tabular" style={{ color: "var(--fg-3)", fontSize: 12 }}>
                           {tt.correct}/{tt.total} · {tt.accuracy}%
                         </span>
                       </div>
@@ -457,7 +455,7 @@ export default function HubProgress({
                             {runLabel(r)}
                             <span style={{ color: "var(--fg-3)" }}> · {fmtDate(r.finishedAt)}</span>
                           </span>
-                          <span className="mono text-xs tabular" style={{ color: "var(--fg-3)" }}>
+                          <span className="meta text-xs tabular" style={{ color: "var(--fg-3)" }}>
                             {r.correct}/{r.total}
                             {native ? ` · ${native}` : ""}
                           </span>
@@ -486,7 +484,7 @@ export default function HubProgress({
             {recentAttempts.length > 0 && (
               <div id="recent-attempts" className="card-edit overflow-hidden mt-6" style={{ scrollMarginTop: 80 }}>
                 <div className="px-5 py-4" style={{ borderBottom: "1px solid var(--line)" }}>
-                  <h3 className="serif" style={{ fontWeight: 400, fontSize: 22, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+                  <h3 className="title" style={{ fontSize: 19, letterSpacing: "-0.02em", color: "var(--fg)" }}>
                     Recent attempts
                   </h3>
                 </div>
@@ -502,13 +500,13 @@ export default function HubProgress({
                       ) : (
                         <X className="h-3.5 w-3.5 shrink-0" style={{ color: "var(--danger)" }} />
                       )}
-                      <span className="mono w-24 shrink-0" style={{ color: "var(--fg-2)" }}>
+                      <span className="meta w-24 shrink-0" style={{ color: "var(--fg-2)" }}>
                         {runQuestionLabel(a.questionSource)}
                       </span>
                       <span className="truncate flex-1" style={{ color: "var(--fg-1)" }}>
                         {hubTopicLabel(context, a.topic)}
                       </span>
-                      <span className="mono text-[11px] shrink-0" style={{ color: "var(--fg-3)" }}>
+                      <span className="meta text-[12px] shrink-0" style={{ color: "var(--fg-3)" }}>
                         {fmtDate(a.timestamp)}
                       </span>
                     </div>
@@ -522,7 +520,7 @@ export default function HubProgress({
             {mistakes.length > 0 && (
               <div id="mistakes" className="card-edit overflow-hidden mt-6" style={{ scrollMarginTop: 80 }}>
                 <div className="px-5 py-4 flex items-baseline justify-between" style={{ borderBottom: "1px solid var(--line)" }}>
-                  <h3 className="serif" style={{ fontWeight: 400, fontSize: 22, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+                  <h3 className="title" style={{ fontSize: 19, letterSpacing: "-0.02em", color: "var(--fg)" }}>
                     Mistake bank · {mistakes.length}
                   </h3>
                   <span className="text-[12px]" style={{ color: "var(--fg-3)" }}>
@@ -554,7 +552,7 @@ export default function HubProgress({
                       >
                         Previous
                       </button>
-                      <span className="mono" style={{ fontSize: 11, color: "var(--fg-3)", letterSpacing: "0.08em" }}>
+                      <span className="meta" style={{ fontSize: 12, color: "var(--fg-3)" }}>
                         Page {safeMistakePage + 1} of {mistakeTotalPages}
                       </span>
                       <button
@@ -621,10 +619,10 @@ function SittingQuestion({ context, q }: { context: "sat" | "ib"; q: RunQuestion
         ) : (
           <X className="h-3.5 w-3.5 shrink-0" style={{ color: "var(--danger)" }} />
         )}
-        <span className="mono w-20 shrink-0" style={{ color: "var(--fg-2)" }}>
+        <span className="meta w-20 shrink-0" style={{ color: "var(--fg-2)" }}>
           {q.label}
         </span>
-        <span className="mono text-[12px] truncate flex-1" style={{ color: "var(--fg-3)" }}>
+        <span className="meta text-[12px] truncate flex-1" style={{ color: "var(--fg-3)" }}>
           {summary}
         </span>
         {resolved && (
@@ -672,11 +670,11 @@ function SittingQuestion({ context, q }: { context: "sat" | "ib"; q: RunQuestion
                     </span>
                     <MathText text={text} />
                     {isKey ? (
-                      <span className="mono text-[10px] ml-2" style={{ color: "var(--accent)" }}>
+                      <span className="meta text-[12px] ml-2" style={{ color: "var(--accent)" }}>
                         ✓ correct
                       </span>
                     ) : isWrongPick ? (
-                      <span className="mono text-[10px] ml-2" style={{ color: "var(--danger)" }}>
+                      <span className="meta text-[12px] ml-2" style={{ color: "var(--danger)" }}>
                         your answer
                       </span>
                     ) : null}
@@ -689,7 +687,7 @@ function SittingQuestion({ context, q }: { context: "sat" | "ib"; q: RunQuestion
               className="mt-3 text-[13px] rounded-md px-3 py-1.5"
               style={{ border: "1px solid var(--accent-line)", background: "var(--accent-wash)", color: "var(--fg-1)" }}
             >
-              <span className="mono mr-2" style={{ color: "var(--accent)" }}>
+              <span className="meta mr-2" style={{ color: "var(--accent)" }}>
                 answer
               </span>
               {(resolved.acceptedAnswers ?? []).join(" or ")}
@@ -720,13 +718,13 @@ function SittingQuestion({ context, q }: { context: "sat" | "ib"; q: RunQuestion
             </div>
           )}
           <div className="flex items-baseline gap-2 mt-2">
-            <span className="mono text-[12px]" style={{ color: "var(--accent)" }}>
+            <span className="meta text-[12px]" style={{ color: "var(--accent)" }}>
               ({resolved.part.label})
             </span>
             <div className="text-[13px] flex-1" style={{ color: "var(--fg-1)", lineHeight: 1.7 }}>
               <MathText text={resolved.part.body} />
             </div>
-            <span className="mono text-[11px] shrink-0" style={{ color: "var(--fg-3)" }}>
+            <span className="meta text-[12px] shrink-0" style={{ color: "var(--fg-3)" }}>
               [{resolved.part.marks}]
             </span>
           </div>
@@ -740,7 +738,7 @@ function SittingQuestion({ context, q }: { context: "sat" | "ib"; q: RunQuestion
             {resolved.part.markscheme.map((m, i) => (
               <div key={i} className="flex items-start gap-2 text-[12px]">
                 <span
-                  className="mono shrink-0 rounded px-1.5 py-0.5 text-[10px] mt-0.5"
+                  className="meta shrink-0 rounded px-1.5 py-0.5 text-[12px] mt-0.5"
                   style={{ border: "1px solid var(--line)", color: "var(--accent)" }}
                 >
                   {m.mark}

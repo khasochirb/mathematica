@@ -1,11 +1,9 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
 import ExamRunner from "@/components/course/ExamRunner";
 import ExamList from "@/components/course/ExamList";
 import { getCourseExam, getCourseExams } from "@/lib/course-exam";
 import ContentGate from "@/components/genmath/ContentGate";
-import { T } from "@/components/T";
+import { HubHeader, HubShell, Ht } from "@/components/hub/HubKit";
 import { EXAMS_MN } from "@/lib/course-exam-mn";
 
 // Server components for the two exam routes. The runner itself is a client
@@ -22,47 +20,32 @@ export function CourseExamListPage({ course }: { course: string }) {
   const title = exams[0].meta.courseTitle;
   // Mongolian meta exists only for papers with a full Mongolian mirror
   // (scripts/i18n/mn_exams.py); the rest stay English in both languages.
-  const first = EXAMS_MN[exams[0].meta.examId];
-  const labelsMn: Record<string, string> = {};
-  for (const e of exams) {
-    const m = EXAMS_MN[e.meta.examId];
-    if (m) labelsMn[e.meta.examId] = m.meta.label;
-  }
-
+  const mn = (e: (typeof exams)[number]) => EXAMS_MN[e.meta.examId]?.meta;
   return (
-    <div className="min-h-screen pt-20" style={{ background: "var(--bg)" }}>
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16">
-        <div className="flex items-center gap-3 mb-6">
-          <Link
-            className="p-2 rounded-md transition-colors"
-            style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg-2)" }}
-            href={`/math/${course}`}
-          >
-            <ArrowLeft className="w-4 h-4" />
-          </Link>
-          <div className="eyebrow">{first ? <T en={title} mn={first.meta.courseTitle} /> : title}</div>
-        </div>
-
-        <h1
-          className="serif"
-          style={{ fontWeight: 400, fontSize: "clamp(30px,5vw,50px)", letterSpacing: "-0.04em", lineHeight: 1.05, color: "var(--fg)" }}
-        >
-          <T en="Practice Exams" mn="Жишиг шалгалт" />
-        </h1>
-        <p className="mt-4 mb-8" style={{ color: "var(--fg-1)", fontSize: 17, maxWidth: "56ch" }}>
-          {first ? (
-            <T
-              en={`${exams[0].meta.intro} The three papers share no questions, so you can sit all of them.`}
-              mn={`${first.meta.intro} Гурван хувилбарт давхардсан бодлого байхгүй тул бүгдийг нь өгч болно.`}
-            />
-          ) : (
-            `${exams[0].meta.intro} The three papers share no questions, so you can sit all of them.`
-          )}
-        </p>
-
-        <ExamList course={course} exams={exams} labelsMn={labelsMn} />
-      </div>
-    </div>
+    <HubShell>
+      <HubHeader
+        back={`/math/${course}`}
+        eyebrow={{ en: title, mn: mn(exams[0])?.courseTitle ?? title }}
+        title={{ en: "Year-end exams", mn: "Жилийн эцсийн шалгалт" }}
+        statsLine={
+          <Ht
+            text={{
+              en: `${exams.length} versions with different questions · every unit of the course`,
+              mn: `Өөр өөр бодлоготой ${exams.length} хувилбар · курсийн бүх бүлэг`,
+            }}
+          />
+        }
+      />
+      <ExamList
+        exams={exams.map((e) => ({
+          examId: e.meta.examId,
+          course,
+          title: { en: e.meta.label, mn: mn(e)?.label ?? e.meta.label },
+          questions: e.meta.totalQuestions,
+          minutes: e.meta.minutes,
+        }))}
+      />
+    </HubShell>
   );
 }
 
@@ -76,9 +59,7 @@ export function CourseExamPage({ examId }: { examId: string }) {
       backHref={`/math/${exam.meta.course}/exam`}
       backLabel="Back to exams"
     >
-      <div className="min-h-screen pt-20" style={{ background: "var(--bg)" }}>
-        <ExamRunner exam={exam} examMn={EXAMS_MN[examId] ?? null} />
-      </div>
+      <ExamRunner exam={exam} examMn={EXAMS_MN[examId] ?? null} />
     </ContentGate>
   );
 }

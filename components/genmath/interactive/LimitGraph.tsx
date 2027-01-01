@@ -181,20 +181,20 @@ export default function LimitGraph({ config }: { config: LimitGraphConfig }) {
       </div>
 
       <div className="mt-2 flex justify-center text-[14px]">
-        <span className="serif tabular" style={{ color: GEO_ACCENT }}>{eqnText}</span>
+        <span className="title tabular" style={{ color: GEO_ACCENT }}>{eqnText}</span>
       </div>
 
       {/* readouts */}
       <div className="mt-2 grid grid-cols-2 gap-2">
         <div className="rounded-xl p-2.5 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
           <div className="text-[10px] uppercase tracking-wide" style={{ color: GEO_BLUE }}>{mn ? "зүүн талаас" : "from the left"}</div>
-          <div className="serif tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>
+          <div className="title tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>
             f({fmt(xL)}) = {mode === "infinite" ? fmt(fAt(xL), 1) : fmt(yL, 3)}
           </div>
         </div>
         <div className="rounded-xl p-2.5 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
           <div className="text-[10px] uppercase tracking-wide" style={{ color: GEO_ACCENT }}>{mn ? "баруун талаас" : "from the right"}</div>
-          <div className="serif tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>
+          <div className="title tabular mt-0.5 text-[14px]" style={{ color: "var(--fg)" }}>
             f({fmt(xR)}) = {mode === "infinite" ? fmt(yR, 1) : fmt(yR, 3)}
           </div>
         </div>
@@ -204,7 +204,7 @@ export default function LimitGraph({ config }: { config: LimitGraphConfig }) {
       <div className="mt-2 rounded-xl p-3 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
         {mode === "approach" && (
           <>
-            <div className="serif text-[15px]" style={{ color: "var(--fg)" }}>
+            <div className="title text-[15px]" style={{ color: "var(--fg)" }}>
               {mn ? <>Хоёр тал хоёулаа <b style={{ color: GEO_BLUE }}>2</b> утгад ойртоно — иймд lim f(x) = 2</> : <>Both sides squeeze toward <b style={{ color: GEO_BLUE }}>2</b> — so lim f(x) = 2</>}
             </div>
             <div className="mt-0.5 text-[12px]" style={{ color: "var(--fg-2)" }}>
@@ -214,7 +214,7 @@ export default function LimitGraph({ config }: { config: LimitGraphConfig }) {
         )}
         {mode === "hole" && (
           <>
-            <div className="serif text-[15px]" style={{ color: "var(--fg)" }}>
+            <div className="title text-[15px]" style={{ color: "var(--fg)" }}>
               {mn ? <>Утгууд <b style={{ color: GEO_BLUE }}>4</b> утга руу чиглэнэ — харин f(2) <b style={{ color: RED }}>тодорхойлогдоогүй</b></> : <>The squeeze points at <b style={{ color: GEO_BLUE }}>4</b> — but f(2) is <b style={{ color: RED }}>undefined</b></>}
             </div>
             <div className="mt-0.5 text-[12px]" style={{ color: "var(--fg-2)" }}>
@@ -224,7 +224,7 @@ export default function LimitGraph({ config }: { config: LimitGraphConfig }) {
         )}
         {mode === "jump" && (
           <>
-            <div className="serif text-[15px]" style={{ color: "var(--fg)" }}>
+            <div className="title text-[15px]" style={{ color: "var(--fg)" }}>
               {mn ? <>Зүүн тал <b style={{ color: GEO_BLUE }}>2</b>, баруун тал <b style={{ color: GEO_ACCENT }}>3</b> гэнэ — <b style={{ color: RED }}>хоёр талын хязгаар байхгүй</b></> : <>Left says <b style={{ color: GEO_BLUE }}>2</b>, right says <b style={{ color: GEO_ACCENT }}>3</b> — <b style={{ color: RED }}>no two-sided limit</b></>}
             </div>
             <div className="mt-0.5 text-[12px]" style={{ color: "var(--fg-2)" }}>
@@ -234,7 +234,7 @@ export default function LimitGraph({ config }: { config: LimitGraphConfig }) {
         )}
         {mode === "infinite" && (
           <>
-            <div className="serif text-[15px]" style={{ color: "var(--fg)" }}>
+            <div className="title text-[15px]" style={{ color: "var(--fg)" }}>
               {mn ? <>Утгууд ямар ч тооноос давж өснө — <b style={{ color: RED }}>төгсгөлөг хязгаар байхгүй</b> (→ ∞ гэж бичнэ)</> : <>Outputs pass every bound — <b style={{ color: RED }}>no finite limit</b> (we write → ∞)</>}
             </div>
             <div className="mt-0.5 text-[12px]" style={{ color: "var(--fg-2)" }}>
@@ -251,7 +251,7 @@ export default function LimitGraph({ config }: { config: LimitGraphConfig }) {
             <div className="text-[11px] uppercase tracking-wide" style={{ color: "var(--fg-3)" }}>{mn ? <>{a} хүртэлх зай δ</> : <>distance δ from {a}</>}</div>
             <div className="mt-1 flex items-center gap-2">
               {stepBtn(-1)}
-              <div className="serif tabular text-center" style={{ minWidth: 44, fontSize: 16, color: GEO_BLUE }}>{DELTAS[di]}</div>
+              <div className="title tabular text-center" style={{ minWidth: 44, fontSize: 16, color: GEO_BLUE }}>{DELTAS[di]}</div>
               {stepBtn(1)}
             </div>
           </div>

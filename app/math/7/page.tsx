@@ -41,7 +41,7 @@ export default function Grade7TopicsPage() {
           <div className="eyebrow">{mn ? "Хичээлүүд · 7-р анги" : "Courses · Grade 7"}</div>
         </div>
 
-        <h1 className="serif" style={{ fontWeight: 400, fontSize: "clamp(32px, 5vw, 56px)", letterSpacing: "-0.04em", lineHeight: 1, color: "var(--fg)" }}>
+        <h1 className="title" style={{ fontSize: "clamp(27px, 4.2vw, 44px)", letterSpacing: "-0.04em", lineHeight: 1, color: "var(--fg)" }}>
           {mn ? "7-р ангийн сэдвүүд" : "Grade 7 Topics"}
         </h1>
         <p className="mt-3 mb-8" style={{ color: "var(--fg-1)", fontSize: 16, maxWidth: "56ch" }}>
@@ -57,7 +57,7 @@ export default function Grade7TopicsPage() {
               <Sparkles className="h-4.5 w-4.5" />
             </span>
             <div className="flex-1 min-w-0">
-              <p className="serif" style={{ fontSize: 16, color: "var(--fg)" }}>
+              <p className="title" style={{ fontSize: 16, color: "var(--fg)" }}>
                 {mn ? <>Таны түвшин: <b style={{ color: "var(--accent)" }}>{placement.level}</b></> : <>You&apos;re at the <b style={{ color: "var(--accent)" }}>{placement.level}</b> level</>}
               </p>
               <p className="text-[13px] mt-0.5" style={{ color: "var(--fg-2)" }}>
@@ -66,7 +66,7 @@ export default function Grade7TopicsPage() {
                   : (mn ? <>Та бүх сэдэвт хүчтэй байна. Хүссэн үедээ дахин өгөөрэй.</> : <>You&apos;re strong across the board. Retake anytime.</>)}
               </p>
             </div>
-            <span className="mono text-[11px] flex-shrink-0" style={{ color: "var(--accent)" }}>{mn ? "Дахин өгөх →" : "Retake →"}</span>
+            <span className="meta text-[12px] flex-shrink-0" style={{ color: "var(--accent)" }}>{mn ? "Дахин өгөх →" : "Retake →"}</span>
           </Link>
         ) : (
           <Link href="/math/7/placement" className="card-edit p-4 mb-8 flex items-center gap-4" style={{ textDecoration: "none", borderColor: "var(--accent-line)", background: "var(--accent-wash)" }}>
@@ -74,7 +74,7 @@ export default function Grade7TopicsPage() {
               <Sparkles className="h-4.5 w-4.5" />
             </span>
             <div className="flex-1 min-w-0">
-              <p className="serif" style={{ fontSize: 16, color: "var(--fg)" }}>{mn ? "Түвшин тогтоох тест өгөх" : "Take the placement test"}</p>
+              <p className="title" style={{ fontSize: 16, color: "var(--fg)" }}>{mn ? "Түвшин тогтоох тест өгөх" : "Take the placement test"}</p>
               <p className="text-[13px] mt-0.5" style={{ color: "var(--fg-2)" }}>
                 {mn ? "Богино дасан зохицдог тест таны түвшинг тогтоож, танд хамгийн чухал сэдвүүдийг тэмдэглэнэ." : "A quick adaptive test finds your level and marks the topics most important for you."}
               </p>
@@ -106,12 +106,12 @@ export default function Grade7TopicsPage() {
                     (e.currentTarget as HTMLAnchorElement).style.background = "";
                   }}
                 >
-                  <span className="mono text-[11px] flex-shrink-0 tabular mt-1" style={{ color: "var(--accent)", letterSpacing: "0.04em", minWidth: 24 }}>
+                  <span className="meta text-[12px] flex-shrink-0 tabular mt-1" style={{ color: "var(--accent)", minWidth: 24 }}>
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <span className="flex-1 min-w-0">
                     <span className="flex items-center gap-2 flex-wrap">
-                      <span className="serif" style={{ fontWeight: 400, fontSize: 18, letterSpacing: "-0.01em", color: "var(--fg)" }}>
+                      <span className="title" style={{ fontSize: 17, letterSpacing: "-0.01em", color: "var(--fg)" }}>
                         {cardTitle}
                       </span>
                       {important && (
@@ -124,7 +124,7 @@ export default function Grade7TopicsPage() {
                       <MathText text={cardBlurb} />
                     </span>
                   </span>
-                  <span className="mono text-[11px] flex-shrink-0 mt-1" style={{ color: "var(--fg-3)" }}>
+                  <span className="meta text-[12px] flex-shrink-0 mt-1" style={{ color: "var(--fg-3)" }}>
                     {mn ? `${lessonCount} хичээл` : `${lessonCount} lesson${lessonCount !== 1 ? "s" : ""}`}
                   </span>
                 </TopicLink>
@@ -132,18 +132,18 @@ export default function Grade7TopicsPage() {
             ) : (
               <li key={t.slug}>
                 <div className="card-edit p-5 flex items-start gap-4" style={{ opacity: 0.45, cursor: "default" }}>
-                  <span className="mono text-[11px] flex-shrink-0 tabular mt-1" style={{ color: "var(--fg-3)", letterSpacing: "0.04em", minWidth: 24 }}>
+                  <span className="meta text-[12px] flex-shrink-0 tabular mt-1" style={{ color: "var(--fg-3)", minWidth: 24 }}>
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <span className="flex-1 min-w-0">
-                    <span className="serif block" style={{ fontWeight: 400, fontSize: 18, letterSpacing: "-0.01em", color: "var(--fg)" }}>
+                    <span className="title block" style={{ fontSize: 17, letterSpacing: "-0.01em", color: "var(--fg)" }}>
                       {t.title}
                     </span>
                     <span className="block mt-1 text-[13px]" style={{ color: "var(--fg-2)" }}>
                       <MathText text={t.blurb} />
                     </span>
                   </span>
-                  <span className="mono text-[10px] uppercase mt-1 flex-shrink-0" style={{ color: "var(--fg-3)", letterSpacing: "0.08em" }}>
+                  <span className="meta text-[12px] mt-1 flex-shrink-0" style={{ color: "var(--fg-3)" }}>
                     Soon
                   </span>
                 </div>

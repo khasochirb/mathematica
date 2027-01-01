@@ -28,7 +28,7 @@ export default function DecimalAreaModel({ config }: { config: DecimalAreaConfig
         <Minus className="h-4 w-4" />
       </button>
       <div className="text-center" style={{ minWidth: 56 }}>
-        <div className="serif tabular" style={{ fontSize: 18, color: "var(--fg)" }}>{(val / 10).toFixed(1)}</div>
+        <div className="title tabular" style={{ fontSize: 18, color: "var(--fg)" }}>{(val / 10).toFixed(1)}</div>
         <div className="text-[10px] uppercase tracking-wide" style={{ color: "var(--fg-3)" }}>{sub}</div>
       </div>
       <button
@@ -51,11 +51,11 @@ export default function DecimalAreaModel({ config }: { config: DecimalAreaConfig
       </div>
 
       <div className="mt-3 flex flex-wrap items-center justify-center gap-2.5">
-        <span className="serif tabular" style={{ fontSize: 22, color: "var(--fg)" }}>{(a / 10).toFixed(1)}</span>
+        <span className="title tabular" style={{ fontSize: 22, color: "var(--fg)" }}>{(a / 10).toFixed(1)}</span>
         <span style={{ color: "var(--fg-3)" }}>×</span>
-        <span className="serif tabular" style={{ fontSize: 22, color: "var(--fg)" }}>{(b / 10).toFixed(1)}</span>
+        <span className="title tabular" style={{ fontSize: 22, color: "var(--fg)" }}>{(b / 10).toFixed(1)}</span>
         <span style={{ color: "var(--fg-3)" }}>=</span>
-        <span className="serif tabular rounded-lg px-3 py-1" style={{ fontSize: 22, background: "var(--accent-wash)", color: "var(--accent)", border: "1px solid var(--accent-line)" }}>{product}</span>
+        <span className="title tabular rounded-lg px-3 py-1" style={{ fontSize: 22, background: "var(--accent-wash)", color: "var(--accent)", border: "1px solid var(--accent-line)" }}>{product}</span>
       </div>
 
       <div className="mt-1 text-center text-[12px]" style={{ color: "var(--fg-2)" }}>

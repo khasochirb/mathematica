@@ -18,12 +18,10 @@ const inputStyle: React.CSSProperties = {
 
 const labelStyle: React.CSSProperties = {
   display: "block",
-  fontSize: 11,
+  fontSize: 12,
   color: "var(--fg-3)",
-  letterSpacing: "0.08em",
-  textTransform: "uppercase",
   marginBottom: 6,
-  fontFamily: "var(--font-mono), ui-monospace, monospace",
+  fontFamily: "inherit",
 };
 
 export default function ContactPage() {
@@ -75,22 +73,21 @@ export default function ContactPage() {
       <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10">
         <div className="eyebrow mb-3">{t("Get in touch · Contact", "Холбоо барих")}</div>
         <h1
-          className="serif"
+          className="title"
           style={{
-            fontWeight: 400,
-            fontSize: "clamp(40px, 6vw, 72px)",
+            fontSize: "clamp(34px, 5vw, 56px)",
             letterSpacing: "-0.04em",
             lineHeight: 0.98,
             color: "var(--fg)",
           }}
         >
           {t("We'd love to ", "Таны мессежийг ")}
-          <em className="serif-italic" style={{ color: "var(--accent)" }}>
+          <em className="title-em" style={{ color: "var(--accent)" }}>
             {t("hear", "хүлээн")}
           </em>
           {t(" from you.", " авна.")}
         </h1>
-        <p className="serif mt-5 max-w-2xl" style={{ fontSize: 17, lineHeight: 1.55, color: "var(--fg-1)" }}>
+        <p className="mt-5 max-w-2xl" style={{ fontSize: 17, lineHeight: 1.55, color: "var(--fg-1)" }}>
           {t(
             "Whether you're ready to start tutoring or just have a question, reach out — we respond within 24 hours.",
             "Хичээл эхлэхэд бэлэн эсвэл зүгээр асуулт байгаа бол холбогдоорой — 24 цагийн дотор хариулна.",
@@ -122,10 +119,10 @@ export default function ContactPage() {
                   <Icon className="h-4 w-4" />
                 </div>
                 <div>
-                  <div className="mono text-[10px]" style={{ color: "var(--fg-3)", letterSpacing: "0.08em", textTransform: "uppercase" }}>
+                  <div className="meta text-[12px]" style={{ color: "var(--fg-3)" }}>
                     {label}
                   </div>
-                  <div className="mono tabular text-[13px] mt-0.5" style={{ color: "var(--fg)" }}>{value}</div>
+                  <div className="meta tabular text-[13px] mt-0.5" style={{ color: "var(--fg)" }}>{value}</div>
                 </div>
               </a>
             ))}
@@ -138,7 +135,7 @@ export default function ContactPage() {
                 <MapPin className="h-4 w-4" />
               </div>
               <div>
-                <div className="mono text-[10px]" style={{ color: "var(--fg-3)", letterSpacing: "0.08em", textTransform: "uppercase" }}>
+                <div className="meta text-[12px]" style={{ color: "var(--fg-3)" }}>
                   {t("Locations", "Байршил")}
                 </div>
                 {/* Two offices as of 13 Sep 2026, Khas's call. Ulaanbaatar
@@ -153,7 +150,7 @@ export default function ContactPage() {
                 {/* Was "Online · worldwide", which read as "we are nowhere"
                     next to a city. Online tutoring is still offered — it is
                     just no longer the thing the address line claims. */}
-                <div className="mono text-[11px] mt-0.5" style={{ color: "var(--fg-3)" }}>
+                <div className="meta text-[12px] mt-0.5" style={{ color: "var(--fg-3)" }}>
                   {t("In person · online", "Танхимаар · онлайнаар")}
                 </div>
               </div>
@@ -166,7 +163,7 @@ export default function ContactPage() {
               <div className="eyebrow mb-2" style={{ color: "var(--accent)" }}>
                 {t("Response · SLA", "Хариу · SLA")}
               </div>
-              <p className="serif text-[14px] leading-snug" style={{ color: "var(--fg)" }}>
+              <p className="title text-[14px] leading-snug" style={{ color: "var(--fg)" }}>
                 {t(
                   // "Mon–Fri, Ulaanbaatar time" rather than an offset: parents
                   // do not think in UTC, and naming the city does the timezone
@@ -192,7 +189,7 @@ export default function ContactPage() {
                   <CheckCircle className="h-6 w-6" />
                 </div>
                 <div className="eyebrow mb-2">{t("Status", "Төлөв")}</div>
-                <h3 className="serif" style={{ fontWeight: 400, fontSize: 32, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+                <h3 className="title" style={{ fontSize: 28, letterSpacing: "-0.02em", color: "var(--fg)" }}>
                   {t("Message sent.", "Мессеж илгээгдлээ.")}
                 </h3>
                 <p className="text-[14px] mt-3" style={{ color: "var(--fg-2)" }}>

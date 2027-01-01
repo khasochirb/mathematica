@@ -48,7 +48,7 @@ export default function CoursePlacementCta({
       {placement ? (
         <>
           <div className="flex-1 min-w-0">
-            <p className="serif" style={{ fontSize: 16, color: "var(--fg)" }}>
+            <p className="title" style={{ fontSize: 16, color: "var(--fg)" }}>
               {mn ? (
                 <>Таны түвшин: <b style={{ color: "var(--accent)" }}>{placement.level}</b></>
               ) : (
@@ -73,14 +73,14 @@ export default function CoursePlacementCta({
               )}
             </p>
           </div>
-          <span className="mono text-[11px] flex-shrink-0" style={{ color: "var(--accent)" }}>
+          <span className="meta text-[12px] flex-shrink-0" style={{ color: "var(--accent)" }}>
             {mn ? "Дахин өгөх →" : "Retake →"}
           </span>
         </>
       ) : (
         <>
           <div className="flex-1 min-w-0">
-            <p className="serif" style={{ fontSize: 16, color: "var(--fg)" }}>
+            <p className="title" style={{ fontSize: 16, color: "var(--fg)" }}>
               {mn ? "Түвшин тогтоох тест өгөх" : "Take the placement test"}
             </p>
             <p className="text-[13px] mt-0.5" style={{ color: "var(--fg-2)" }}>

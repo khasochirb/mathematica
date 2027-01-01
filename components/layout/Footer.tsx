@@ -83,7 +83,7 @@ export default function Footer() {
               <div className="eyebrow">{chrome("Contact", lang)}</div>
               <a
                 href="tel:+97688627927"
-                className="block mono tabular text-sm transition-colors"
+                className="block meta tabular text-sm transition-colors"
                 style={{ color: "var(--accent)" }}
               >
                 +976 8862 7927
@@ -155,10 +155,10 @@ export default function Footer() {
           className="mt-14 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4"
           style={{ borderTop: "1px solid var(--line)" }}
         >
-          <p className="mono text-xs" style={{ color: "var(--fg-3)" }}>
+          <p className="meta text-xs" style={{ color: "var(--fg-3)" }}>
             &copy; {new Date().getFullYear()} Mongol Potential. All rights reserved.
           </p>
-          <p className="serif text-xs" style={{ color: "var(--fg-3)" }}>
+          <p className="title text-xs" style={{ color: "var(--fg-3)" }}>
             ᠮᠣᠩᠭᠣᠯ ᠫᠣᠲ᠋ᠧᠨᠼᠢᠶᠠᠯ
           </p>
         </div>

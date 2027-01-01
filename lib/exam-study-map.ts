@@ -52,7 +52,7 @@ export const EXAM_STUDY_MAP: Record<string, StudyTarget> = {
   geometry: {
     primary: { label: "Геометрийн курс", href: "/math/geometry" },
     links: [
-      { label: "Түвшин тогтоох тест — аль нэгжээс эхлэхээ мэдэх", href: "/math/geometry/placement" },
+      { label: "Түвшин тогтоох тест", href: "/math/geometry/placement" },
       { label: "Огторгуйн геометр (стереометр) курс", href: "/math/solid-geometry" },
       { label: "Тэгш өнцөгт гурвалжин ба тригонометр", href: "/math/geometry/right-triangles-and-trig" },
       { label: "Тойрог", href: "/math/geometry/circles" },
@@ -114,7 +114,7 @@ export const EXAM_STUDY_MAP: Record<string, StudyTarget> = {
   set_theory: {
     primary: { label: "Хүснэгт ба Венн диаграмм", href: "/math/prob-stats/probability-models" },
     links: [
-      { label: "Тоолох зарчмууд — нэгтгэл ба огтлолцол", href: "/math/prob-stats/counting-principles" },
+      { label: "Нэгдэл ба огтлолцол", href: "/math/prob-stats/counting-principles" },
     ],
   },
   arithmetic: {

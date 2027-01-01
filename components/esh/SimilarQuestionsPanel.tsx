@@ -70,8 +70,8 @@ export default function SimilarQuestionsPanel({
         </span>
         <span className="flex-1 min-w-0">
           <span
-            className="mono text-[10px] uppercase block"
-            style={{ color: "var(--accent)", letterSpacing: "0.08em" }}
+            className="meta text-[12px] block"
+            style={{ color: "var(--accent)" }}
           >
             Сайжруулах
           </span>
@@ -80,8 +80,8 @@ export default function SimilarQuestionsPanel({
           </span>
         </span>
         <span
-          className="mono text-[10px] uppercase shrink-0"
-          style={{ color: "var(--accent)", letterSpacing: "0.08em" }}
+          className="meta text-[12px] shrink-0"
+          style={{ color: "var(--accent)" }}
         >
           Үзэх →
         </span>
@@ -99,8 +99,8 @@ export default function SimilarQuestionsPanel({
     >
       <div className="flex items-center justify-between mb-3">
         <span
-          className="mono text-[10px] uppercase"
-          style={{ color: "var(--accent)", letterSpacing: "0.08em" }}
+          className="meta text-[12px]"
+          style={{ color: "var(--accent)" }}
         >
           Ижил төрлийн бодлого · {similars.length}
         </span>
@@ -126,7 +126,7 @@ export default function SimilarQuestionsPanel({
           <span className="flex-1 min-w-0 text-[13px] font-medium">
             Энэ сэдвийг бүрэн эзэмших — алхам алхмаар давтлага
           </span>
-          <span className="mono text-[10px] uppercase shrink-0" style={{ letterSpacing: "0.08em" }}>Эхлэх →</span>
+          <span className="meta text-[12px] shrink-0">Эхлэх →</span>
         </button>
       )}
 

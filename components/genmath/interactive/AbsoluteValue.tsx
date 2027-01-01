@@ -22,15 +22,15 @@ export default function AbsoluteValue({ config }: { config: IntegerLineConfig })
       </div>
 
       <div className="mt-2 flex flex-wrap items-center justify-center gap-2.5">
-        <span className="serif tabular" style={{ fontSize: 22, color: "var(--fg)" }}>|{v}|</span>
+        <span className="title tabular" style={{ fontSize: 22, color: "var(--fg)" }}>|{v}|</span>
         <span style={{ color: "var(--fg-3)" }}>=</span>
-        <span className="serif tabular rounded-lg px-3 py-1" style={{ fontSize: 22, background: "var(--accent-wash)", color: "var(--accent)", border: "1px solid var(--accent-line)" }}>{abs}</span>
+        <span className="title tabular rounded-lg px-3 py-1" style={{ fontSize: 22, background: "var(--accent-wash)", color: "var(--accent)", border: "1px solid var(--accent-line)" }}>{abs}</span>
       </div>
       <div className="mt-1 text-center text-[12.5px]" style={{ color: "var(--fg-2)" }}>
         {mn ? (
-          <><b className="serif tabular" style={{ color: "var(--fg-1)" }}>{v}</b> ба <b className="serif tabular" style={{ color: "var(--fg-1)" }}>0</b> хоорондох зай</>
+          <><b className="title tabular" style={{ color: "var(--fg-1)" }}>{v}</b> ба <b className="title tabular" style={{ color: "var(--fg-1)" }}>0</b> хоорондох зай</>
         ) : (
-          <>the distance from <b className="serif tabular" style={{ color: "var(--fg-1)" }}>{v}</b> to <b className="serif tabular" style={{ color: "var(--fg-1)" }}>0</b></>
+          <>the distance from <b className="title tabular" style={{ color: "var(--fg-1)" }}>{v}</b> to <b className="title tabular" style={{ color: "var(--fg-1)" }}>0</b></>
         )}
       </div>
 

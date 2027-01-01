@@ -22,7 +22,7 @@ export default function DecimalCompare({ config }: { config: DecimalCompareConfi
   const Side = ({ v }: { v: number }) => (
     <div className="flex flex-col items-center gap-2">
       <DecimalGridView hundredths={Math.round(v * 100)} color={color} size={130} />
-      <span className="serif tabular" style={{ fontSize: 22, color: "var(--fg)" }}>
+      <span className="title tabular" style={{ fontSize: 22, color: "var(--fg)" }}>
         {fmt(v)}
       </span>
     </div>
@@ -32,7 +32,7 @@ export default function DecimalCompare({ config }: { config: DecimalCompareConfi
     <div className="rounded-2xl p-4 sm:p-5" style={{ background: "var(--bg-1)", border: "1px solid var(--line)" }}>
       <div className="flex items-start justify-center gap-4 sm:gap-7">
         <Side v={left} />
-        <span className="serif self-center" style={{ fontSize: 26, color: "var(--fg-3)" }}>
+        <span className="title self-center" style={{ fontSize: 26, color: "var(--fg-3)" }}>
           ?
         </span>
         <Side v={right} />
@@ -51,7 +51,7 @@ export default function DecimalCompare({ config }: { config: DecimalCompareConfi
               onClick={() => !done && setPicked(sym)}
               disabled={done}
               aria-label={mn ? `${sym} сонгох` : `Pick ${sym}`}
-              className="gm-press grid h-12 w-14 place-items-center rounded-xl serif"
+              className="gm-press grid h-12 w-14 place-items-center rounded-xl title"
               style={{
                 fontSize: 22,
                 background: reveal ? "var(--accent-wash)" : wrongPick ? "rgba(220,80,80,0.12)" : "var(--bg-2)",
@@ -75,7 +75,7 @@ export default function DecimalCompare({ config }: { config: DecimalCompareConfi
             <X className="h-4 w-4" style={{ color: "rgb(200,60,60)" }} />
           )}
           <span>
-            <b className="serif tabular">{fmt(left)} {correct} {fmt(right)}</b>
+            <b className="title tabular">{fmt(left)} {correct} {fmt(right)}</b>
             {" — "}
             {correct === "="
               ? mn ? "хоёулаа ижил хэмжээгээр будагдсан." : "same amount shaded."

@@ -39,7 +39,7 @@ export default function FractionCompare({ config }: { config: FractionCompareCon
     >
       <div className="mb-1 flex items-center justify-between text-[12px]" style={{ color: "var(--fg-2)" }}>
         <span>{label}</span>
-        <span className="serif tabular" style={{ fontSize: 16, color: "var(--fg)" }}>{n}/{d}</span>
+        <span className="title tabular" style={{ fontSize: 16, color: "var(--fg)" }}>{n}/{d}</span>
       </div>
       <FractionBar num={n} den={d} color={color} height={38} />
     </div>

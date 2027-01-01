@@ -169,7 +169,7 @@ export default function BoxPlot({ config }: { config: BoxPlotConfig }) {
       {/* readout */}
       <div className="mt-2 rounded-xl p-3 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
         {part ? (
-          <div className="serif tabular text-[15px]" style={{ color: "var(--fg)" }}>
+          <div className="title tabular text-[15px]" style={{ color: "var(--fg)" }}>
             {chips.find((c) => c.key === part)?.label} ={" "}
             <b style={{ color: "var(--accent)" }}>{fmt(chips.find((c) => c.key === part)!.value)}</b>
             {part === "iqr" && (
@@ -179,7 +179,7 @@ export default function BoxPlot({ config }: { config: BoxPlotConfig }) {
             )}
           </div>
         ) : fences ? (
-          <div className="serif tabular text-[14px]" style={{ color: "var(--fg)" }}>
+          <div className="title tabular text-[14px]" style={{ color: "var(--fg)" }}>
             {mn ? (
               <>хилүүд: Q1 − 1.5·КХД = {fmt(S.f.lower)} ба Q3 + 1.5·КХД = {fmt(S.f.upper)}</>
             ) : (

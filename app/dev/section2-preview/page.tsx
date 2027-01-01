@@ -61,7 +61,7 @@ function Section2PreviewInner() {
         <div className="mb-6 flex items-end justify-between gap-4 flex-wrap">
           <div>
             <h1
-              className="font-display text-xl font-bold"
+              className="text-xl font-bold"
               style={{ color: "var(--fg)" }}
             >
               Section 2 preview
@@ -73,7 +73,7 @@ function Section2PreviewInner() {
           </div>
           <div className="flex flex-col gap-1">
             <label
-              className="text-xs uppercase tracking-wide"
+              className="text-xs"
               style={{ color: "var(--fg-3)" }}
             >
               Test
@@ -118,7 +118,6 @@ function Section2PreviewInner() {
                     },
                   }))
                 }
-                questionLabel={`${item.problem} (${item.subproblem})`}
               />
             );
           })}

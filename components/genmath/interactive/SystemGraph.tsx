@@ -69,7 +69,7 @@ export default function SystemGraph({ config }: { config: SystemGraphConfig }) {
       <div className="text-[11px] uppercase tracking-wide" style={{ color: "var(--fg-3)" }}>{label}</div>
       <div className="mt-1 flex items-center gap-2">
         <button type="button" onClick={() => set((v) => Math.max(lo, v - delta))} disabled={val <= lo} aria-label={mn ? `${label} багасгах` : `Decrease ${label}`} className="gm-press grid h-9 w-9 place-items-center rounded-full disabled:opacity-35" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg)" }}><Minus className="h-4 w-4" /></button>
-        <div className="serif tabular text-center" style={{ minWidth: 36, fontSize: 16, color: GEO_BLUE }}>{fmt(val)}</div>
+        <div className="title tabular text-center" style={{ minWidth: 36, fontSize: 16, color: GEO_BLUE }}>{fmt(val)}</div>
         <button type="button" onClick={() => set((v) => Math.min(hi, v + delta))} disabled={val >= hi} aria-label={mn ? `${label} нэмэгдүүлэх` : `Increase ${label}`} className="gm-press grid h-9 w-9 place-items-center rounded-full disabled:opacity-35" style={{ background: "var(--accent)", border: "1px solid var(--accent)", color: "var(--accent-ink, #fff)" }}><Plus className="h-4 w-4" /></button>
       </div>
     </div>
@@ -117,8 +117,8 @@ export default function SystemGraph({ config }: { config: SystemGraphConfig }) {
 
       {/* equations legend */}
       <div className="mt-2 flex justify-center gap-4 text-[13px]">
-        <span className="serif tabular" style={{ color: GEO_ACCENT }}>{eqn(m1, b1)}</span>
-        <span className="serif tabular" style={{ color: GEO_BLUE }}>{eqn(m2, b2)}</span>
+        <span className="title tabular" style={{ color: GEO_ACCENT }}>{eqn(m1, b1)}</span>
+        <span className="title tabular" style={{ color: GEO_BLUE }}>{eqn(m2, b2)}</span>
       </div>
 
       {/* verdict */}
@@ -135,20 +135,20 @@ export default function SystemGraph({ config }: { config: SystemGraphConfig }) {
       >
         {sameLine ? (
           <>
-            <div className="serif text-[15px]" style={{ color: "var(--fg)" }}>{mn ? <>Нэг шулуун давхцсан — <b style={{ color: "var(--accent)" }}>төгсгөлгүй олон шийд</b></> : <>Same line twice — <b style={{ color: "var(--accent)" }}>infinitely many solutions</b></>}</div>
+            <div className="title text-[15px]" style={{ color: "var(--fg)" }}>{mn ? <>Нэг шулуун давхцсан — <b style={{ color: "var(--accent)" }}>төгсгөлгүй олон шийд</b></> : <>Same line twice — <b style={{ color: "var(--accent)" }}>infinitely many solutions</b></>}</div>
             <div className="mt-0.5 text-[12px]" style={{ color: "var(--fg-2)" }}>{mn ? <>Шулуун дээрх бүх цэг хоёр тэгшитгэлийг зэрэг хангана.</> : <>Every point on the line satisfies both equations.</>}</div>
           </>
         ) : parallel ? (
           <>
-            <div className="serif text-[15px]" style={{ color: "var(--fg)" }}>{mn ? <>Параллель шулуунууд — <b style={{ color: "rgb(200,60,60)" }}>шийдгүй</b></> : <>Parallel lines — <b style={{ color: "rgb(200,60,60)" }}>no solution</b></>}</div>
+            <div className="title text-[15px]" style={{ color: "var(--fg)" }}>{mn ? <>Параллель шулуунууд — <b style={{ color: "rgb(200,60,60)" }}>шийдгүй</b></> : <>Parallel lines — <b style={{ color: "rgb(200,60,60)" }}>no solution</b></>}</div>
             <div className="mt-0.5 text-[12px]" style={{ color: "var(--fg-2)" }}>{mn ? <>Налалт тэнцүү, огтлол өөр: хэзээ ч огтлолцохгүй.</> : <>Equal slopes, different intercepts: they never meet.</>}</div>
           </>
         ) : (
           <>
-            <div className="serif tabular text-[15px]" style={{ color: "var(--fg)" }}>
+            <div className="title tabular text-[15px]" style={{ color: "var(--fg)" }}>
               {mn ? "Нэг шийд" : "One solution"}: <b style={{ color: "var(--accent)" }}>({fmt(ix!)}, {fmt(iy!)})</b>{!onGrid && <span className="text-[12px]" style={{ color: "var(--fg-3)" }}>{mn ? " (энэ торноос гадна)" : " (off this grid)"}</span>}
             </div>
-            <div className="mt-0.5 text-[12px] serif tabular" style={{ color: "var(--fg-2)" }}>
+            <div className="mt-0.5 text-[12px] title tabular" style={{ color: "var(--fg-2)" }}>
               {mn ? "шалгах" : "check"}: {fmt(m1)}·{fmt(ix!)} {b1 >= 0 ? "+" : "−"} {fmt(Math.abs(b1))} = {fmt(iy!)} ✓ {mn ? "ба" : "and"} {fmt(m2)}·{fmt(ix!)} {b2 >= 0 ? "+" : "−"} {fmt(Math.abs(b2))} = {fmt(iy!)} ✓
             </div>
           </>

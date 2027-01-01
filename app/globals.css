@@ -4,9 +4,6 @@
 
 @layer base {
   :root {
-    --font-inter: "Inter", sans-serif;
-    --font-space-grotesk: "Space Grotesk", sans-serif;
-
     /* Dark (default) — Globe loader OKLCH palette */
     --bg: oklch(0.16 0.005 240);
     --bg-1: oklch(0.185 0.006 240);
@@ -73,7 +70,7 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-display font-bold tracking-tight;
+    @apply font-bold tracking-tight;
   }
 
   ::selection {
@@ -186,7 +183,7 @@
   user-select: none;
 }
 .esh-s2-letter-label {
-  font-family: KaTeX_Math, "Cambria Math", "Times New Roman", serif;
+  font-family: var(--font-book), "Times New Roman", serif;
   font-style: italic;
   font-size: 0.9em;
   color: var(--fg-2);
@@ -199,13 +196,6 @@
   border-radius: 6px;
   background: var(--bg-1);
   text-align: center;
-  font-family:
-    ui-sans-serif,
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
   font-weight: 600;
   font-size: 1.1em;
   color: var(--fg);
@@ -360,29 +350,30 @@
    Editorial design primitives — additive layer used by the new
    pages (Dashboard / Analytics / AI Tutor) and refreshed surfaces.
    ───────────────────────────────────────────────────────────── */
-.serif {
-  font-family: var(--font-serif), Georgia, serif;
-  font-weight: 400;
-  letter-spacing: -0.01em;
+/* TWO FONTS, and no third (owner, 1 Jan 2027: "we don't want to use more than
+   2 fonts"):
+     Inter      everything the site says: titles, text, labels, numbers, buttons
+     the book   every maths problem and figure label: lib/book-font.ts, the face
+     face       of the practice PDFs, beside KaTeX's formulas
+   scripts/verify-two-fonts.test.ts fails on any other. */
+.title {
+  font-weight: 650;
+  letter-spacing: -0.02em;
 }
-.serif-italic {
-  font-family: var(--font-serif), Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
+.title-em {
+  font-style: normal;
 }
-.mono {
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-feature-settings: "ss01", "ss02";
-}
+.meta,
 .tabular {
   font-variant-numeric: tabular-nums;
 }
 .eyebrow {
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--fg-3);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fg-2);
+}
+.book {
+  font-family: var(--font-book), "Times New Roman", serif;
 }
 
 /* Editorial buttons */
@@ -401,7 +392,8 @@
   transition: background .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease);
   cursor: pointer;
 }
-.btn:hover { background: var(--bg-1); border-color: var(--line-strong); }
+.btn:disabled { opacity: 0.4; cursor: default; }
+.btn:hover:where(:not(:disabled)) { background: var(--bg-1); border-color: var(--line-strong); }
 .btn-primary {
   background: var(--accent);
   border-color: var(--accent);
@@ -424,10 +416,8 @@
   align-items: center;
   gap: 4px;
   padding: 3px 8px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 500;
   border-radius: 99px;
   border: 1px solid var(--line);
   background: var(--bg-1);
@@ -463,10 +453,9 @@
   100% { box-shadow: 0 0 0 0   transparent; }
 }
 
-/* Math problem text container — body/reading text is UI sans (display serif is
-   for titles + section headings only). KaTeX keeps its own math fonts. */
+/* A maths problem: the book face, as in the practice PDFs. */
 .q-math {
-  font-family: var(--font-inter), system-ui, sans-serif;
+  font-family: var(--font-book), "Times New Roman", serif;
   font-size: 18px;
   line-height: 1.55;
   color: var(--fg);
@@ -519,6 +508,13 @@
   border-color: var(--accent);
   color: var(--accent-ink);
 }
+.opt-letter[data-wrong] {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: var(--bg);
+}
+/* A test takes the whole screen (components/test/TestKit.tsx). */
+html[data-sitting] body > :is(header, footer) { display: none; }
 .q-math .var {
   font-style: italic;
   color: var(--accent);
@@ -580,6 +576,9 @@
   .gm-press { transition: none; }
 }
 /* The problem bank's grid: formulas sized to the text, so rows stay short. */
+/* A displayed formula wider than a phone scrolls in its own line instead of
+   pushing the page sideways. Printed sheets have a fixed width. */
+.katex-display:not(.mp-print *) { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
 .problem-grid .katex { font-size: 1.1em; }
 .problem-grid .katex-display { margin: 0.35em 0; }
 /* Three narrow columns: a table's cells sit closer than in a lesson. */

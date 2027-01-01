@@ -62,23 +62,23 @@ export default function IntegerAddView({
           <g key={t}>
             <line x1={x(t)} y1={y - (zero ? 8 : 4)} x2={x(t)} y2={y + (zero ? 8 : 4)} stroke={zero ? "var(--fg-1)" : "var(--fg-3)"} strokeWidth={zero ? 1.8 : 1} />
             {showLabel && (
-              <text x={x(t)} y={y + 20} textAnchor="middle" fontSize="10.5" fill={zero ? "var(--fg-1)" : "var(--fg-3)"} fontFamily="ui-monospace, monospace">{t}</text>
+              <text x={x(t)} y={y + 20} textAnchor="middle" fontSize="10.5" fill={zero ? "var(--fg-1)" : "var(--fg-3)"} fontFamily="var(--font-book), serif">{t}</text>
             )}
           </g>
         );
       })}
       {/* start marker */}
       <circle cx={x(a)} cy={y} r="4.5" fill={showJump ? "var(--fg-3)" : color} stroke="var(--bg)" strokeWidth="1.5" />
-      <text x={x(a)} y={y + 34} textAnchor="middle" fontSize="11.5" fill="var(--fg-2)" fontFamily="Georgia, serif">{mn ? "эхлэл" : "start"} {a}</text>
+      <text x={x(a)} y={y + 34} textAnchor="middle" fontSize="11.5" fill="var(--fg-2)" fontFamily="var(--font-book), serif">{mn ? "эхлэл" : "start"} {a}</text>
       {/* the jump */}
       {showJump && (
         <g className="gm-fade">
           {b !== 0 && <path d={arc} fill="none" stroke={jumpColor} strokeWidth="2" markerEnd="url(#ia-jump)" />}
-          <text x={(x1 + x2) / 2} y={ctrlY - 5} textAnchor="middle" fontSize="12" fill={jumpColor} fontFamily="Georgia, serif">
+          <text x={(x1 + x2) / 2} y={ctrlY - 5} textAnchor="middle" fontSize="12" fill={jumpColor} fontFamily="var(--font-book), serif">
             {b >= 0 ? `+${b}` : b}
           </text>
           <circle cx={x(end)} cy={y} r="5" fill={color} stroke="var(--bg)" strokeWidth="1.5" />
-          <text x={x(end)} y={y - 12} textAnchor="middle" fontSize="13" fill={color} fontFamily="Georgia, serif">{end}</text>
+          <text x={x(end)} y={y - 12} textAnchor="middle" fontSize="13" fill={color} fontFamily="var(--font-book), serif">{end}</text>
         </g>
       )}
     </svg>

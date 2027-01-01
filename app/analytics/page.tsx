@@ -367,11 +367,11 @@ export default function AnalyticsPage() {
         <div id="overview" className="flex items-end justify-between flex-wrap gap-6 pb-7" style={{ borderBottom: "1px solid var(--line)", scrollMarginTop: 80 }}>
           <div>
             <div className="eyebrow">{t("head_eyebrow")}</div>
-            <h1 className="serif" style={{ fontWeight: 400, fontSize: "clamp(40px, 5vw, 56px)", letterSpacing: "-0.03em", margin: "8px 0 0", lineHeight: 1, color: "var(--fg)" }}>
+            <h1 className="title" style={{ fontSize: "clamp(34px, 4.2vw, 44px)", letterSpacing: "-0.03em", margin: "8px 0 0", lineHeight: 1, color: "var(--fg)" }}>
               {projected !== null ? (
                 <>
                   {t("head_projected")} {projected}
-                  <span className="mono" style={{ color: "var(--fg-3)", fontSize: 28, letterSpacing: 0 }}>/800</span>
+                  <span className="meta" style={{ color: "var(--fg-3)", fontSize: 28, letterSpacing: 0 }}>/800</span>
                 </>
               ) : (
                 <>{t("head_no_tests")}</>
@@ -393,7 +393,7 @@ export default function AnalyticsPage() {
             style={{ borderStyle: "dashed" }}
           >
             <div className="eyebrow" style={{ color: "var(--accent)" }}>{t("empty_eye")}</div>
-            <h2 className="serif mt-2" style={{ fontWeight: 400, fontSize: 28, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+            <h2 className="title mt-2" style={{ fontSize: 24, letterSpacing: "-0.02em", color: "var(--fg)" }}>
               {t("empty_t")}
             </h2>
             <p className="mt-2 mb-5 text-[14px]" style={{ color: "var(--fg-2)" }}>
@@ -418,13 +418,13 @@ export default function AnalyticsPage() {
                 style={{ borderColor: "var(--line)" }}
               >
                 <div className="eyebrow mb-2.5" style={{ wordBreak: "break-word" }}>{t("kpi_projected")}</div>
-                <div className="serif tabular" style={{ fontWeight: 400, fontSize: 72, letterSpacing: "-0.04em", lineHeight: 0.95, color: "var(--fg)" }}>
+                <div className="title tabular" style={{ fontSize: 62, letterSpacing: "-0.04em", lineHeight: 0.95, color: "var(--fg)" }}>
                   {projected ?? "—"}
                   {projected !== null && (
-                    <sup className="mono ml-1" style={{ fontSize: 20, color: "var(--fg-3)", verticalAlign: "top" }}>/800</sup>
+                    <sup className="meta ml-1" style={{ fontSize: 20, color: "var(--fg-3)", verticalAlign: "top" }}>/800</sup>
                   )}
                 </div>
-                <div className="mono mt-3" style={{ fontSize: 11, color: "var(--fg-2)", letterSpacing: "0.04em" }}>
+                <div className="meta mt-3" style={{ fontSize: 12, color: "var(--fg-2)" }}>
                   {recentAvgPct !== null
                     ? `${t("kpi_basis_pre")} ${recentN} ${recentN === 1 ? t("kpi_basis_one") : t("kpi_basis_post")} · ${t("kpi_basis_avg")} ${Math.round(recentAvgPct)}%`
                     : t("kpi_no_tests")}
@@ -481,11 +481,11 @@ export default function AnalyticsPage() {
                 return (
                   <div key={s.key} className={cls} style={{ borderColor: "var(--line)" }}>
                     <div className="eyebrow mb-2.5" style={{ wordBreak: "break-word" }}>{s.lbl}</div>
-                    <div className="serif tabular" style={{ fontSize: 44, lineHeight: 1, letterSpacing: "-0.03em", color: "var(--fg)" }}>
+                    <div className="title tabular" style={{ fontSize: 38, lineHeight: 1, letterSpacing: "-0.03em", color: "var(--fg)" }}>
                       {s.val}
-                      {s.suffix && <span className="mono ml-1" style={{ fontSize: 20, color: "var(--fg-3)" }}>{s.suffix}</span>}
+                      {s.suffix && <span className="meta ml-1" style={{ fontSize: 20, color: "var(--fg-3)" }}>{s.suffix}</span>}
                     </div>
-                    <div className="mono mt-3" style={{ fontSize: 11, color: "var(--fg-2)", letterSpacing: "0.04em", overflowWrap: "anywhere" }}>
+                    <div className="meta mt-3" style={{ fontSize: 12, color: "var(--fg-2)", overflowWrap: "anywhere" }}>
                       {s.key === "accuracy"
                         ? `${overall.correct}/${overall.total} ${t("kpi_correct")} · ${t("kpi_acc_scope")}`
                         : s.key === "tests"
@@ -508,10 +508,10 @@ export default function AnalyticsPage() {
             <div className="grid gap-5 mt-5 grid-cols-1 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
               <div id="test-history" className="card-edit overflow-hidden" style={{ scrollMarginTop: 80 }}>
                 <div className="px-5 py-4 flex items-center justify-between" style={{ borderBottom: "1px solid var(--line)" }}>
-                  <h3 className="serif" style={{ fontWeight: 400, fontSize: 22, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+                  <h3 className="title" style={{ fontSize: 19, letterSpacing: "-0.02em", color: "var(--fg)" }}>
                     {t("traj_h")} · {trajectory.length} {langKey === "mn" ? "тест" : (trajectory.length === 1 ? "test" : "tests")}
                   </h3>
-                  <div className="mono uppercase flex gap-3" style={{ fontSize: 11, color: "var(--fg-2)", letterSpacing: "0.08em" }}>
+                  <div className="meta flex gap-3" style={{ fontSize: 12, color: "var(--fg-2)" }}>
                     <span><span className="inline-block mr-1.5" style={{ width: 8, height: 8, background: "var(--accent)", borderRadius: 2 }} />{t("traj_legend")}</span>
                   </div>
                 </div>
@@ -553,7 +553,7 @@ export default function AnalyticsPage() {
                               <line key={v} x1={padL} y1={yFor(v)} x2={W - padR} y2={yFor(v)} />
                             ))}
                           </g>
-                          <g fontFamily="var(--font-mono)" fontSize="10" fill="var(--fg-3)">
+                          <g fontSize="10" fill="var(--fg-3)">
                             {[0, 25, 50, 75, 100].map((v) => (
                               <text key={v} x={padL - 8} y={yFor(v) + 3} textAnchor="end">{v}%</text>
                             ))}
@@ -565,7 +565,7 @@ export default function AnalyticsPage() {
                               <circle key={i} cx={xFor(i)} cy={yFor(p.pct)} r={3.5} />
                             ))}
                           </g>
-                          <g fontFamily="var(--font-mono)" fontSize="10" fill="var(--fg-3)">
+                          <g fontSize="10" fill="var(--fg-3)">
                             {trajectory.map((p, i) => {
                               if (n > 8 && i % Math.ceil(n / 8) !== 0 && i !== n - 1) return null;
                               const d = new Date(p.ts);
@@ -588,7 +588,7 @@ export default function AnalyticsPage() {
                   style={{ background: "var(--accent-wash)", borderColor: "var(--accent-line)" }}
                 >
                   <div className="eyebrow" style={{ color: "var(--accent)" }}>{t("rec_eye")}</div>
-                  <h4 className="serif mt-1.5" style={{ fontWeight: 400, fontSize: 22, letterSpacing: "-0.02em", color: "var(--accent)" }}>
+                  <h4 className="title mt-1.5" style={{ fontSize: 19, letterSpacing: "-0.02em", color: "var(--accent)" }}>
                     {weakTopics.length > 0
                       ? `${t("rec_focus")} ${TOPIC_LABELS[weakTopics[0].topic] || weakTopics[0].topic}.`
                       : !hasQualifyingTests
@@ -623,14 +623,14 @@ export default function AnalyticsPage() {
                               {TOPIC_LABELS[t.topic] || t.label}
                               {sev && (
                                 <span
-                                  className="mono ml-1.5 rounded-full px-1.5 py-0.5 text-[10px]"
+                                  className="meta ml-1.5 rounded-full px-1.5 py-0.5 text-[12px]"
                                   style={{ border: "1px solid var(--line)", color: SEVERITY_COLOR[sev] }}
                                 >
                                   {BAND_LABELS[sev][langKey]}
                                 </span>
                               )}
                             </div>
-                            <div className="eyebrow" style={{ fontSize: 10 }}>
+                            <div className="eyebrow" style={{ fontSize: 12 }}>
                               {t.accuracy}% · {t.total} {i18n.rec_attempt[langKey]}{langKey === "en" && t.total !== 1 ? "s" : ""}
                             </div>
                           </div>
@@ -661,10 +661,10 @@ export default function AnalyticsPage() {
             {/* Row 2: Topic mastery */}
             <div id="topic-mastery" className="card-edit overflow-hidden mt-5" style={{ scrollMarginTop: 80 }}>
               <div className="px-5 py-4 flex items-center justify-between" style={{ borderBottom: "1px solid var(--line)" }}>
-                <h3 className="serif" style={{ fontWeight: 400, fontSize: 22, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+                <h3 className="title" style={{ fontSize: 19, letterSpacing: "-0.02em", color: "var(--fg)" }}>
                   {t("tm_h")} · {displayTopics.length} {t("tm_tracked")}
                 </h3>
-                <span className="mono" style={{ fontSize: 11, color: "var(--fg-3)", letterSpacing: "0.08em" }}>
+                <span className="meta" style={{ fontSize: 12, color: "var(--fg-3)" }}>
                   {overall.total} {t("tm_attempts")}
                 </span>
               </div>
@@ -679,11 +679,10 @@ export default function AnalyticsPage() {
                       {[t("tm_col_topic"), t("tm_col_mastery"), t("tm_col_pct"), t("tm_col_attempts"), t("tm_col_trend"), ""].map((h) => (
                         <th
                           key={h}
-                          className="mono uppercase text-left"
+                          className="meta text-left"
                           style={{
                             padding: "12px 18px",
-                            fontSize: 10,
-                            letterSpacing: "0.1em",
+                            fontSize: 12,
                             color: "var(--fg-3)",
                             fontWeight: 500,
                             borderBottom: "1px solid var(--line)",
@@ -710,13 +709,13 @@ export default function AnalyticsPage() {
                             />
                           </span>
                         </td>
-                        <td className="mono tabular" style={{ padding: "12px 18px", fontSize: 13, textAlign: "right", width: 48, color: t.weak ? "var(--warn)" : "var(--fg-1)" }}>
+                        <td className="meta tabular" style={{ padding: "12px 18px", fontSize: 13, textAlign: "right", width: 48, color: t.weak ? "var(--warn)" : "var(--fg-1)" }}>
                           {t.accuracy}
                         </td>
-                        <td className="mono tabular" style={{ padding: "12px 18px", fontSize: 13, color: "var(--fg-2)" }}>
+                        <td className="meta tabular" style={{ padding: "12px 18px", fontSize: 13, color: "var(--fg-2)" }}>
                           {t.total}
                         </td>
-                        <td className="mono" style={{ padding: "12px 18px", fontSize: 11, color: t.trendColor }}>
+                        <td className="meta" style={{ padding: "12px 18px", fontSize: 12, color: t.trendColor }}>
                           {t.trend}
                         </td>
                         <td style={{ padding: "12px 18px", fontSize: 12 }}>
@@ -732,10 +731,10 @@ export default function AnalyticsPage() {
             {/* Row 3: Recent test history */}
             <div id="recent-attempts" className="card-edit overflow-hidden mt-5" style={{ scrollMarginTop: 80 }}>
               <div className="px-5 py-4 flex items-center justify-between" style={{ borderBottom: "1px solid var(--line)" }}>
-                <h3 className="serif" style={{ fontWeight: 400, fontSize: 22, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+                <h3 className="title" style={{ fontSize: 19, letterSpacing: "-0.02em", color: "var(--fg)" }}>
                   {t("recent_h")}
                 </h3>
-                <Link href="/practice/esh" className="mono" style={{ fontSize: 11, color: "var(--accent)", letterSpacing: "0.08em" }}>{t("recent_take")}</Link>
+                <Link href="/practice/esh" className="meta" style={{ fontSize: 12, color: "var(--accent)" }}>{t("recent_take")}</Link>
               </div>
               {testSessions.length === 0 ? (
                 <div className="p-8 text-[13px] text-center" style={{ color: "var(--fg-2)" }}>
@@ -762,10 +761,10 @@ export default function AnalyticsPage() {
                           borderBottom: i < Math.min(7, testSessions.length - 1) ? "1px solid var(--line)" : "none",
                         }}
                       >
-                        <span className="mono" style={{ fontSize: 11, color: "var(--fg-3)", letterSpacing: "0.05em" }}>
+                        <span className="meta" style={{ fontSize: 12, color: "var(--fg-3)" }}>
                           {formatRelative(s.completedAt, langKey)}
                           <br />
-                          <span style={{ fontSize: 10 }}>{formatTime(s.completedAt)}</span>
+                          <span style={{ fontSize: 12 }}>{formatTime(s.completedAt)}</span>
                         </span>
                         <span style={{ color: "var(--fg)" }}>
                           <span
@@ -777,14 +776,14 @@ export default function AnalyticsPage() {
                             {" · "}{s.correct}/{s.total} {t("recent_correct")}
                           </span>
                         </span>
-                        <span className="mono tabular" style={{ fontSize: 13, color: s.accuracy >= 70 ? "var(--accent)" : s.accuracy >= 50 ? "var(--fg-1)" : "var(--warn)" }}>
+                        <span className="meta tabular" style={{ fontSize: 13, color: s.accuracy >= 70 ? "var(--accent)" : s.accuracy >= 50 ? "var(--fg-1)" : "var(--warn)" }}>
                           {s.accuracy}%
                         </span>
                         {localMatch ? (
                           <Link
                             href={`/practice/esh/test/${s.testKey.toLowerCase()}/results?session=${localMatch.id}`}
-                            className="mono"
-                            style={{ fontSize: 11, color: "var(--accent)", letterSpacing: "0.05em" }}
+                            className="meta"
+                            style={{ fontSize: 12, color: "var(--accent)" }}
                           >
                             {t("recent_review")}
                           </Link>
@@ -801,21 +800,20 @@ export default function AnalyticsPage() {
             {/* Mistake library */}
             <div id="mistakes" className="card-edit overflow-hidden mt-5" style={{ scrollMarginTop: 80 }}>
               <div className="px-5 py-4 flex items-center justify-between" style={{ borderBottom: "1px solid var(--line)" }}>
-                <h3 className="serif" style={{ fontWeight: 400, fontSize: 22, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+                <h3 className="title" style={{ fontSize: 19, letterSpacing: "-0.02em", color: "var(--fg)" }}>
                   {t("mist_h")} · {incorrectAttempts.length}
                 </h3>
-                <span className="mono" style={{ fontSize: 11, color: "var(--fg-3)", letterSpacing: "0.08em" }}>
+                <span className="meta" style={{ fontSize: 12, color: "var(--fg-3)" }}>
                   {t("mist_recent")}
                 </span>
               </div>
               {perf.isOffline && (
                 <div
-                  className="mono px-5 py-2 text-[11px]"
+                  className="meta px-5 py-2 text-[12px]"
                   style={{
                     background: "color-mix(in oklch, var(--warn) 10%, transparent)",
                     borderBottom: "1px solid var(--line)",
                     color: "var(--warn)",
-                    letterSpacing: "0.04em",
                   }}
                 >
                   {t("mist_offline")}
@@ -833,11 +831,10 @@ export default function AnalyticsPage() {
                         {[t("mist_col_q"), t("mist_col_topic"), t("mist_col_yours"), t("mist_col_correct"), t("mist_col_when"), ""].map((h) => (
                           <th
                             key={h}
-                            className="mono uppercase text-left"
+                            className="meta text-left"
                             style={{
                               padding: "12px 18px",
-                              fontSize: 10,
-                              letterSpacing: "0.1em",
+                              fontSize: 12,
                               color: "var(--fg-3)",
                               fontWeight: 500,
                               borderBottom: "1px solid var(--line)",
@@ -851,11 +848,11 @@ export default function AnalyticsPage() {
                     <tbody>
                       {paginatedMistakes.map((m, i) => (
                         <tr key={`${m.questionSource}-${m.timestamp}-${i}`} style={{ borderBottom: "1px solid var(--line)" }}>
-                          <td className="mono" style={{ padding: "12px 18px", fontSize: 12, color: "var(--fg)", fontWeight: 500 }}>{m.questionSource}</td>
+                          <td className="meta" style={{ padding: "12px 18px", fontSize: 12, color: "var(--fg)", fontWeight: 500 }}>{m.questionSource}</td>
                           <td style={{ padding: "12px 18px", fontSize: 13, color: "var(--fg-2)" }}>{TOPIC_LABELS[m.topic] || m.topic}</td>
-                          <td className="mono" style={{ padding: "12px 18px", fontSize: 13, color: "var(--danger)" }}>{m.selectedAnswer || "—"}</td>
-                          <td className="mono" style={{ padding: "12px 18px", fontSize: 13, color: "var(--accent)" }}>{m.correctAnswer}</td>
-                          <td className="mono" style={{ padding: "12px 18px", fontSize: 12, color: "var(--fg-3)" }}>{formatRelative(m.timestamp, langKey)}</td>
+                          <td className="meta" style={{ padding: "12px 18px", fontSize: 13, color: "var(--danger)" }}>{m.selectedAnswer || "—"}</td>
+                          <td className="meta" style={{ padding: "12px 18px", fontSize: 13, color: "var(--accent)" }}>{m.correctAnswer}</td>
+                          <td className="meta" style={{ padding: "12px 18px", fontSize: 12, color: "var(--fg-3)" }}>{formatRelative(m.timestamp, langKey)}</td>
                           <td style={{ padding: "12px 18px", fontSize: 12 }}>
                             <Link href={`/practice/esh/learn/${m.topic}`} style={{ color: "var(--accent)" }}>{i18n.rec_practice[langKey]} →</Link>
                           </td>
@@ -877,7 +874,7 @@ export default function AnalyticsPage() {
                       >
                         {t("mist_prev")}
                       </button>
-                      <span className="mono" style={{ fontSize: 11, color: "var(--fg-3)", letterSpacing: "0.08em" }}>
+                      <span className="meta" style={{ fontSize: 12, color: "var(--fg-3)" }}>
                         {t("mist_page")} {safeMistakePage + 1} {t("mist_of")} {mistakeTotalPages}
                       </span>
                       <button

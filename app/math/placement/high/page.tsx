@@ -20,7 +20,7 @@ export default function HighBandPlacementPage() {
           homeLabel: "grades",
           homeLabelMn: "Ангиуд руугаа очих",
           subjectNoun: "grade of High school (10–12)",
-          subjectNounMn: "ахлах анги (10–12)",
+          subjectNounMn: "анги (10-12)",
           topicHref: (slug) => bandTopicHref("high", slug),
           title: "Find your High school grade",
           titleMn: "Ахлах ангид аль ангиас эхлэхээ олоорой",

@@ -73,7 +73,7 @@ export default function QuantityScaler({ config }: { config: ScalerConfig }) {
           >
             <div className="flex items-baseline gap-2">
               <span
-                className="serif tabular"
+                className="title tabular"
                 style={{ fontSize: 30, lineHeight: 1, color: "var(--fg)", transition: "color .2s" }}
               >
                 {g.count}
@@ -102,7 +102,7 @@ export default function QuantityScaler({ config }: { config: ScalerConfig }) {
           <Minus className="h-5 w-5" />
         </button>
         <div className="text-center" style={{ minWidth: 96 }}>
-          <div className="serif tabular" style={{ fontSize: 26, lineHeight: 1, color: "var(--fg)" }}>
+          <div className="title tabular" style={{ fontSize: 26, lineHeight: 1, color: "var(--fg)" }}>
             {n}
           </div>
           <div className="text-[11px] uppercase tracking-wide" style={{ color: "var(--fg-3)" }}>
@@ -123,7 +123,7 @@ export default function QuantityScaler({ config }: { config: ScalerConfig }) {
 
       {/* Live ratio readout */}
       <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-center">
-        <span className="serif tabular" style={{ fontSize: 22, color: "var(--fg)" }}>
+        <span className="title tabular" style={{ fontSize: 22, color: "var(--fg)" }}>
           {formatRatio(a, b)}
         </span>
         <span className="text-[13px]" style={{ color: "var(--fg-2)" }}>

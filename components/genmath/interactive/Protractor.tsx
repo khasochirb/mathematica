@@ -122,19 +122,19 @@ export default function Protractor({ config }: { config: ProtractorConfig }) {
 
         {/* vertex + labels */}
         <circle cx={cx} cy={cy} r={4} fill="var(--fg)" />
-        <text x={cx - 4} y={cy + 16} fontSize="13" fontStyle="italic" fontFamily="serif" fill="var(--fg)">
+        <text x={cx - 4} y={cy + 16} fontSize="13" fontStyle="italic" fontFamily="var(--font-book), serif" fill="var(--fg)">
           {lab.vertex}
         </text>
-        <text x={cx + rayLen - 6} y={cy + 16} fontSize="13" fontStyle="italic" fontFamily="serif" fill="var(--fg-1)">
+        <text x={cx + rayLen - 6} y={cy + 16} fontSize="13" fontStyle="italic" fontFamily="var(--font-book), serif" fill="var(--fg-1)">
           {lab.fixed}
         </text>
-        <text x={moving.x + 8} y={moving.y - 6} fontSize="13" fontStyle="italic" fontFamily="serif" fill={color}>
+        <text x={moving.x + 8} y={moving.y - 6} fontSize="13" fontStyle="italic" fontFamily="var(--font-book), serif" fill={color}>
           {lab.moving}
         </text>
       </svg>
 
       <div className="mt-2 rounded-xl p-3 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
-        <span className="serif tabular text-[18px]" style={{ color: "var(--fg)" }}>
+        <span className="title tabular text-[18px]" style={{ color: "var(--fg)" }}>
           m∠{lab.moving}{lab.vertex}{lab.fixed} = <b style={{ color: "var(--accent)" }}>{deg}°</b>
         </span>
         {classify && (
@@ -154,7 +154,7 @@ export default function Protractor({ config }: { config: ProtractorConfig }) {
         )}
         {bisector && deg >= 8 && (
           <div className="mt-1 text-[14px]" style={{ color: "var(--fg-1)" }}>
-            {mn ? "Биссектрис тэнцүү хоёр хуваана: " : "Bisector splits it: "}<span className="serif tabular" style={{ color: GEO_BLUE }}>{half}° + {half}° = {deg}°</span>
+            {mn ? "Биссектрис тэнцүү хоёр хуваана: " : "Bisector splits it: "}<span className="title tabular" style={{ color: GEO_BLUE }}>{half}° + {half}° = {deg}°</span>
           </div>
         )}
       </div>

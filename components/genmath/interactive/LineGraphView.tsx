@@ -92,7 +92,7 @@ export default function LineGraphView({ spec }: { spec: NonNullable<FigureSpec["
           <g key={p.label}>
             <circle cx={x(i)} cy={y(p.value)} r={4} fill={color} stroke="var(--bg-2)" strokeWidth={1.5} />
             {!multi && (
-              <text x={x(i)} y={y(p.value) - 9} textAnchor="middle" fontSize="12" fontFamily="Georgia, serif" fill="var(--fg)">
+              <text x={x(i)} y={y(p.value) - 9} textAnchor="middle" fontSize="12" fontFamily="var(--font-book), serif" fill="var(--fg)">
                 {p.value}
               </text>
             )}

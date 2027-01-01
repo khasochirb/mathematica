@@ -28,7 +28,7 @@ export default function IbAiSlCoursePage() {
           <div className="eyebrow">IB Mathematics · Applications &amp; Interpretation</div>
         </div>
 
-        <h1 className="serif" style={{ fontWeight: 400, fontSize: "clamp(32px, 5vw, 54px)", letterSpacing: "-0.04em", lineHeight: 1.05, color: "var(--fg)" }}>
+        <h1 className="title" style={{ fontSize: "clamp(27px, 4.2vw, 42px)", letterSpacing: "-0.04em", lineHeight: 1.05, color: "var(--fg)" }}>
           IB Math AI SL
         </h1>
         <p className="mt-4 mb-4" style={{ color: "var(--fg-1)", fontSize: 17, maxWidth: "56ch" }}>
@@ -64,18 +64,18 @@ export default function IbAiSlCoursePage() {
                     (e.currentTarget as HTMLAnchorElement).style.background = "";
                   }}
                 >
-                  <span className="mono text-[11px] flex-shrink-0 tabular mt-1" style={{ color: "var(--accent)", letterSpacing: "0.04em", minWidth: 24 }}>
+                  <span className="meta text-[12px] flex-shrink-0 tabular mt-1" style={{ color: "var(--accent)", minWidth: 24 }}>
                     {String(u.unit).padStart(2, "0")}
                   </span>
                   <span className="flex-1 min-w-0">
-                    <span className="serif block" style={{ fontWeight: 400, fontSize: 18, letterSpacing: "-0.01em", color: "var(--fg)" }}>
+                    <span className="title block" style={{ fontSize: 17, letterSpacing: "-0.01em", color: "var(--fg)" }}>
                       {u.title}
                     </span>
                     <span className="block mt-1 text-[13px]" style={{ color: "var(--fg-2)" }}>
                       <MathText text={u.blurb} />
                     </span>
                   </span>
-                  <span className="mono text-[10px] uppercase mt-1 flex-shrink-0" style={{ color: "var(--accent)", letterSpacing: "0.08em" }}>
+                  <span className="meta text-[12px] mt-1 flex-shrink-0" style={{ color: "var(--accent)" }}>
                     Start
                   </span>
                 </TopicLink>
@@ -83,18 +83,18 @@ export default function IbAiSlCoursePage() {
             ) : (
               <li key={u.slug}>
                 <div className="card-edit p-5 flex items-start gap-4" style={{ opacity: 0.45, cursor: "default" }}>
-                  <span className="mono text-[11px] flex-shrink-0 tabular mt-1" style={{ color: "var(--fg-3)", letterSpacing: "0.04em", minWidth: 24 }}>
+                  <span className="meta text-[12px] flex-shrink-0 tabular mt-1" style={{ color: "var(--fg-3)", minWidth: 24 }}>
                     {String(u.unit).padStart(2, "0")}
                   </span>
                   <span className="flex-1 min-w-0">
-                    <span className="serif block" style={{ fontWeight: 400, fontSize: 18, letterSpacing: "-0.01em", color: "var(--fg)" }}>
+                    <span className="title block" style={{ fontSize: 17, letterSpacing: "-0.01em", color: "var(--fg)" }}>
                       {u.title}
                     </span>
                     <span className="block mt-1 text-[13px]" style={{ color: "var(--fg-2)" }}>
                       <MathText text={u.blurb} />
                     </span>
                   </span>
-                  <span className="mono text-[10px] uppercase mt-1 flex-shrink-0" style={{ color: "var(--fg-3)", letterSpacing: "0.08em" }}>
+                  <span className="meta text-[12px] mt-1 flex-shrink-0" style={{ color: "var(--fg-3)" }}>
                     Soon
                   </span>
                 </div>

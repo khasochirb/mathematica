@@ -18,7 +18,6 @@ import {
   HubHeader,
   HubActionGrid,
   HubSection,
-  HubTestRows,
   Ht,
   type HubActionCardDef,
 } from "@/components/hub/HubKit";
@@ -44,13 +43,6 @@ const TOPIC_COUNTS: Record<number, number> = {
   12: GRADE12_SPINE.length,
 };
 
-// Transition grades (owner's structure diagram, 2026-07-31): the final grade
-// of a school band, when families switch schools or sit the entrance exam.
-const TRANSITION: Record<number, { en: string; mn: string }> = {
-  9: { en: "Entrance year", mn: "Элсэлтийн жил" },
-  12: { en: "ЭШ year", mn: "ЭШ-ын жил" },
-};
-
 type CourseCardDef = {
   href: string;
   title: string;
@@ -65,89 +57,108 @@ type CourseCardDef = {
   exams: string[];
 };
 
-// The subject ladder in the order most students take it. One course serves
-// every exam instead of per-exam duplicates; the card names the exams.
-const TOPIC_COURSES: CourseCardDef[] = [
+// The nine subject courses in three columns. Down a column is the order to
+// take them in. One course serves every exam instead of per-exam duplicates;
+// the card names the exams.
+const STRANDS: { key: string; title: { en: string; mn: string }; courses: CourseCardDef[] }[] = [
   {
-    href: "/math/algebra-1",
-    title: "Algebra 1",
-    titleMn: "Алгебр 1",
-    blurb: "Equations, inequalities, lines, systems, quadratics.",
-    blurbMn: "Тэгшитгэл, тэнцэтгэл биш, шулуун, систем, квадрат тэгшитгэл.",
-    units: ALG1_SPINE.length,
-    exams: ["ЭШ", "SAT"],
+    key: "algebra",
+    title: { en: "Algebra and data", mn: "Алгебр, өгөгдөл" },
+    courses: [
+      {
+        href: "/math/algebra-1",
+        title: "Algebra 1",
+        titleMn: "Алгебр 1",
+        blurb: "Equations, inequalities, lines, systems, quadratics.",
+        blurbMn: "Тэгшитгэл, тэнцэтгэл биш, шулуун, систем, квадрат тэгшитгэл.",
+        units: ALG1_SPINE.length,
+        exams: ["ЭШ", "SAT"],
+      },
+      {
+        href: "/math/algebra-2",
+        title: "Algebra 2",
+        titleMn: "Алгебр 2",
+        blurb: "Polynomials, radicals, exponentials and logarithms, sequences.",
+        blurbMn: "Олон гишүүнт, язгуур, илтгэгч ба логарифм функц, дараалал.",
+        units: ALG2_SPINE.length,
+        exams: ["ЭШ", "SAT", "IB"],
+      },
+      {
+        href: "/math/prob-stats",
+        title: "Probability & Statistics",
+        titleMn: "Магадлал ба статистик",
+        blurb: "Counting, probability, distributions, reading data.",
+        blurbMn: "Комбинаторик, магадлал, тархалт, өгөгдлийн шинжилгээ.",
+        units: PROBSTAT_SPINE.length,
+        exams: ["ЭШ", "SAT", "IB"],
+      },
+    ],
   },
   {
-    href: "/math/geometry",
-    title: "Geometry",
-    titleMn: "Геометр",
-    blurb: "Lines and angles, triangles, proof, circles, area.",
-    blurbMn: "Шулуун ба өнцөг, гурвалжин, баталгаа, тойрог, талбай.",
-    units: GEOMETRY_SPINE.length,
-    exams: ["ЭШ", "SAT"],
+    key: "geometry",
+    title: { en: "Geometry", mn: "Геометр" },
+    courses: [
+      {
+        href: "/math/geometry",
+        title: "Geometry",
+        titleMn: "Геометр",
+        blurb: "Lines and angles, triangles, proof, circles, area.",
+        blurbMn: "Шулуун ба өнцөг, гурвалжин, баталгаа, тойрог, талбай.",
+        units: GEOMETRY_SPINE.length,
+        exams: ["ЭШ", "SAT"],
+      },
+      {
+        href: "/math/trigonometry",
+        title: "Trigonometry",
+        titleMn: "Тригонометр",
+        blurb: "Right triangles, the unit circle, graphs, identities.",
+        blurbMn: "Тэгш өнцөгт гурвалжин, нэгж тойрог, график, адилтгал.",
+        units: TRIG_SPINE.length,
+        exams: ["ЭШ", "SAT", "IB"],
+      },
+      {
+        href: "/math/solid-geometry",
+        title: "Solid Geometry",
+        titleMn: "Огторгуйн геометр",
+        blurb: "Lines and planes in space, prisms, pyramids, spheres.",
+        blurbMn: "Огторгуй дахь шулуун ба хавтгай, призм, пирамид, бөмбөрцөг.",
+        units: SOLIDGEO_SPINE.length,
+        exams: ["ЭШ", "SAT", "IB"],
+      },
+    ],
   },
   {
-    href: "/math/algebra-2",
-    title: "Algebra 2",
-    titleMn: "Алгебр 2",
-    blurb: "Polynomials, radicals, exponentials and logarithms, sequences.",
-    blurbMn: "Олон гишүүнт, язгуур, илтгэгч ба логарифм функц, дараалал.",
-    units: ALG2_SPINE.length,
-    exams: ["ЭШ", "SAT", "IB"],
-  },
-  {
-    href: "/math/trigonometry",
-    title: "Trigonometry",
-    titleMn: "Тригонометр",
-    blurb: "Right triangles, the unit circle, graphs, identities.",
-    blurbMn: "Тэгш өнцөгт гурвалжин, нэгж тойрог, график, адилтгал.",
-    units: TRIG_SPINE.length,
-    exams: ["ЭШ", "SAT", "IB"],
-  },
-  {
-    href: "/math/solid-geometry",
-    title: "Solid Geometry",
-    titleMn: "Огторгуйн геометр",
-    blurb: "Lines and planes in space, prisms, pyramids, spheres.",
-    blurbMn: "Огторгуй дахь шулуун ба хавтгай, призм, пирамид, бөмбөрцөг.",
-    units: SOLIDGEO_SPINE.length,
-    exams: ["ЭШ", "SAT", "IB"],
-  },
-  {
-    href: "/math/prob-stats",
-    title: "Probability & Statistics",
-    titleMn: "Магадлал ба статистик",
-    blurb: "Counting, probability, distributions, reading data.",
-    blurbMn: "Комбинаторик, магадлал, тархалт, өгөгдлийн шинжилгээ.",
-    units: PROBSTAT_SPINE.length,
-    exams: ["ЭШ", "SAT", "IB"],
-  },
-  {
-    href: "/math/precalculus",
-    title: "Precalculus",
-    titleMn: "Прекалькулюс",
-    blurb: "Functions and their graphs, trigonometric functions, conics.",
-    blurbMn: "Функц ба график, тригонометр функц, конус огтлол.",
-    units: PRECALC_SPINE.length,
-    exams: ["ЭШ", "IB"],
-  },
-  {
-    href: "/math/vectors-matrices",
-    title: "Vectors & Matrices",
-    titleMn: "Вектор ба матриц",
-    blurb: "Components, dot product, determinants, inverse matrices.",
-    blurbMn: "Координат, скаляр үржвэр, тодорхойлогч, урвуу матриц.",
-    units: VECMAT_SPINE.length,
-    exams: ["ЭШ", "IB"],
-  },
-  {
-    href: "/math/calculus",
-    title: "Calculus",
-    titleMn: "Калькулюс",
-    blurb: "Limits, derivatives, integrals and their uses.",
-    blurbMn: "Хязгаар, уламжлал, интеграл ба тэдгээрийн хэрэглээ.",
-    units: CALC_SPINE.length,
-    exams: ["ЭШ", "IB"],
+    key: "advanced",
+    title: { en: "Advanced", mn: "Ахисан түвшин" },
+    courses: [
+      {
+        href: "/math/precalculus",
+        title: "Precalculus",
+        titleMn: "Прекалькулюс",
+        blurb: "Functions and their graphs, trigonometric functions, conics.",
+        blurbMn: "Функц ба график, тригонометр функц, конус огтлол.",
+        units: PRECALC_SPINE.length,
+        exams: ["ЭШ", "IB"],
+      },
+      {
+        href: "/math/vectors-matrices",
+        title: "Vectors & Matrices",
+        titleMn: "Вектор ба матриц",
+        blurb: "Components, dot product, determinants, inverse matrices.",
+        blurbMn: "Координат, скаляр үржвэр, тодорхойлогч, урвуу матриц.",
+        units: VECMAT_SPINE.length,
+        exams: ["ЭШ", "IB"],
+      },
+      {
+        href: "/math/calculus",
+        title: "Calculus",
+        titleMn: "Калькулюс",
+        blurb: "Limits, derivatives, integrals and their uses.",
+        blurbMn: "Хязгаар, уламжлал, интеграл ба тэдгээрийн хэрэглээ.",
+        units: CALC_SPINE.length,
+        exams: ["ЭШ", "IB"],
+      },
+    ],
   },
 ];
 
@@ -226,29 +237,41 @@ const DOORS: HubActionCardDef[] = [
   },
 ];
 
-const EXAMS = [
-  { slug: "9", title: { en: "Grade 9", mn: "9-р анги" } },
-  { slug: "12", title: { en: "Grade 12", mn: "12-р анги" } },
-  { slug: "integrated-1", title: { en: "Integrated Math 1", mn: "Нэгдсэн математик 1" } },
-  { slug: "integrated-2", title: { en: "Integrated Math 2", mn: "Нэгдсэн математик 2" } },
-  { slug: "integrated-3", title: { en: "Integrated Math 3", mn: "Нэгдсэн математик 3" } },
+// Year-end exams sit with the courses they close: two grades, and every
+// Integrated Math year.
+const GRADE_EXAMS = [
+  { slug: "9", label: { en: "Grade 9", mn: "9-р анги" } },
+  { slug: "12", label: { en: "Grade 12", mn: "12-р анги" } },
 ];
+const INTEGRATED_EXAMS = [1, 2, 3].map((n) => ({
+  slug: `integrated-${n}`,
+  label: { en: `Integrated Math ${n}`, mn: `Нэгдсэн математик ${n}` },
+}));
+
+function ExamLinks({ id, exams }: { id?: string; exams: { slug: string; label: { en: string; mn: string } }[] }) {
+  return (
+    <p id={id} className="flex flex-wrap items-center gap-2 mt-3 text-[14px]" style={{ color: "var(--fg-2)", scrollMarginTop: 96 }}>
+      <span className="mr-1">
+        <Ht text={{ en: "Year-end exams:", mn: "Жилийн эцсийн шалгалт:" }} />
+      </span>
+      {exams.map((e) => (
+        <Link key={e.slug} href={`/math/${e.slug}/exam`} className="btn btn-line">
+          <Ht text={e.label} />
+        </Link>
+      ))}
+    </p>
+  );
+}
 
 function GradeCard({ grade }: { grade: number }) {
   const n = TOPIC_COUNTS[grade] ?? 0;
   return (
-    <Link href={`/math/${grade}`} className="card-edit flex flex-col gap-1 px-5 py-4">
-      <span className="serif" style={{ fontSize: 26, fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 1.15, color: "var(--fg)" }}>
+    <Link href={`/math/${grade}`} className="card-edit flex flex-col items-center text-center px-2 py-4">
+      <span className="title" style={{ fontSize: 20, lineHeight: 1.2, color: "var(--fg)" }}>
         <Ht text={{ en: `Grade ${grade}`, mn: `${grade}-р анги` }} />
       </span>
-      <span className="text-[13px]" style={{ color: "var(--fg-2)" }}>
+      <span className="text-[13px] mt-1" style={{ color: "var(--fg-2)" }}>
         <Ht text={{ en: `${n} topics`, mn: `${n} сэдэв` }} />
-        {TRANSITION[grade] && (
-          <span style={{ color: "var(--accent)" }}>
-            {" · "}
-            <Ht text={TRANSITION[grade]} />
-          </span>
-        )}
       </span>
     </Link>
   );
@@ -277,7 +300,7 @@ export default function MathLandingPage() {
     const chip = courseChip(c.href);
     return (
       <Link key={c.href} href={c.href} className="card-edit flex flex-col gap-1.5 px-5 py-4">
-        <span className="serif" style={{ fontSize: 21, fontWeight: 400, letterSpacing: "-0.02em", color: "var(--fg)", lineHeight: 1.15 }}>
+        <span className="title" style={{ fontSize: 18, letterSpacing: "-0.02em", color: "var(--fg)", lineHeight: 1.15 }}>
           {mn ? c.titleMn : c.title}
         </span>
         <span className="text-[13px]" style={{ color: "var(--fg-2)" }}>
@@ -297,7 +320,7 @@ export default function MathLandingPage() {
     );
   };
 
-  const subjects = publishedOnly(TOPIC_COURSES);
+  const subjects = publishedOnly(STRANDS.flatMap((s) => s.courses));
   const integrated = publishedOnly(IM_COURSES);
 
   return (
@@ -334,13 +357,14 @@ export default function MathLandingPage() {
         title={{ en: "By grade", mn: "Ангиар" }}
         note={{ en: "The Mongolian school curriculum, year by year.", mn: "Монголын сургуулийн хөтөлбөрийн дагуу, анги ангиар." }}
       >
-        <div className="space-y-5">
+        {/* Seven equal tiles in one row on a desktop: four, then three. */}
+        <div className="grid md:grid-cols-7 gap-x-2.5 gap-y-5">
           {BANDS.map((b) => (
-            <div key={b.id} id={b.id} style={{ scrollMarginTop: 96 }}>
+            <div key={b.id} id={b.id} className={b.grades.length === 4 ? "md:col-span-4" : "md:col-span-3"} style={{ scrollMarginTop: 96 }}>
               <h3 className="text-[14px] mb-2" style={{ fontWeight: 600, color: "var(--fg-1)" }}>
                 <Ht text={b.title} />
               </h3>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5">
+              <div className={`grid gap-2.5 ${b.grades.length === 4 ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-3"}`}>
                 {b.grades.filter(isLive).map((g) => (
                   <GradeCard key={g} grade={g} />
                 ))}
@@ -348,6 +372,7 @@ export default function MathLandingPage() {
             </div>
           ))}
         </div>
+        <ExamLinks id="exams" exams={GRADE_EXAMS} />
       </HubSection>
 
       {/* `#topics` is a public deep link. */}
@@ -356,11 +381,20 @@ export default function MathLandingPage() {
           id="topics"
           title={{ en: "By subject", mn: "Сэдвийн курсууд" }}
           note={{
-            en: "Take them in this order, or start with the one you need. Each card names the exams it helps with.",
-            mn: "Дарааллаар нь үзэх эсвэл хэрэгтэй сэдвээсээ эхэлж болно. Карт бүр дээр аль шалгалтад хэрэг болохыг бичсэн.",
+            en: "Each group runs from first to last. The card names the exams the course helps with.",
+            mn: "Курсүүдийг дээрээс доош дарааллаар нь үзнэ. Карт дээр аль шалгалтад хэрэг болохыг бичсэн.",
           }}
         >
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">{subjects.map(renderCourseCard)}</div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-x-2.5 gap-y-5">
+            {STRANDS.map((s) => (
+              <div key={s.key} className="flex flex-col">
+                <h3 className="text-[14px] mb-2" style={{ fontWeight: 600, color: "var(--fg-1)" }}>
+                  <Ht text={s.title} />
+                </h3>
+                <div className="grid md:grid-rows-3 flex-1 gap-2.5">{publishedOnly(s.courses).map(renderCourseCard)}</div>
+              </div>
+            ))}
+          </div>
         </HubSection>
       )}
 
@@ -374,25 +408,9 @@ export default function MathLandingPage() {
           }}
         >
           <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">{integrated.map(renderCourseCard)}</div>
+          <ExamLinks exams={INTEGRATED_EXAMS} />
         </HubSection>
       )}
-
-      <HubSection
-        id="exams"
-        title={{ en: "Year-end exams", mn: "Жилийн эцсийн шалгалт" }}
-        note={{
-          en: "Three versions of each, covering every topic of the year.",
-          mn: "Тус бүр гурван хувилбартай, жилийн бүх сэдвийг хамарсан.",
-        }}
-      >
-        <HubTestRows
-          rows={EXAMS.map((e) => ({
-            key: e.slug,
-            title: e.title,
-            actions: [{ href: `/math/${e.slug}/exam`, label: { en: "Open", mn: "Нээх" }, aria: `${e.title.en} exam` }],
-          }))}
-        />
-      </HubSection>
     </HubShell>
   );
 }

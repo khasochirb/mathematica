@@ -6,7 +6,7 @@ import MathText from "@/components/esh/MathText";
 
 const S = { fill: "none", stroke: "#111", strokeWidth: 1.4 } as const;
 const D = { ...S, strokeDasharray: "4 3", strokeWidth: 1 } as const;
-const L = { fontFamily: "serif", fontStyle: "italic", fontSize: 13, fill: "#111" } as const;
+const L = { fontFamily: "var(--font-book), serif", fontStyle: "italic", fontSize: 13, fill: "#111" } as const;
 
 function Cell({ children, formula, caption }: { children: React.ReactNode; formula: string; caption?: string }) {
   return (

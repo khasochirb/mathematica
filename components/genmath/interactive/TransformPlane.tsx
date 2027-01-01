@@ -139,21 +139,21 @@ export default function TransformPlane({ config }: { config: TransformPlaneConfi
           {pre.map((p, i) => (
             <g key={`pl${i}`}>
               <circle cx={px(p.x)} cy={py(p.y)} r={2.8} fill="var(--fg-1)" />
-              <text x={px(p.x) - 5} y={py(p.y) - 6} fontSize="12" fontStyle="italic" fontFamily="serif" fill="var(--fg-1)">{LABELS[i]}</text>
+              <text x={px(p.x) - 5} y={py(p.y) - 6} fontSize="12" fontStyle="italic" fontFamily="var(--font-book), serif" fill="var(--fg-1)">{LABELS[i]}</text>
             </g>
           ))}
           {shown && img.map((p, i) => (
             <g key={`il${i}`}>
               <circle cx={px(p.x)} cy={py(p.y)} r={2.8} fill={color} />
-              <text x={px(p.x) + 5} y={py(p.y) - 6} fontSize="12" fontStyle="italic" fontFamily="serif" fill={color}>{LABELS[i]}′</text>
+              <text x={px(p.x) + 5} y={py(p.y) - 6} fontSize="12" fontStyle="italic" fontFamily="var(--font-book), serif" fill={color}>{LABELS[i]}′</text>
             </g>
           ))}
         </svg>
       </div>
 
       <div className="mt-2 rounded-xl p-3 text-center text-[14px]" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg-1)" }}>
-        <div className="serif" style={{ color }}>{nameText(config, mn)}</div>
-        <div className="mt-1 serif tabular text-[15px]">{ruleText(config)}</div>
+        <div className="title" style={{ color }}>{nameText(config, mn)}</div>
+        <div className="mt-1 title tabular text-[15px]">{ruleText(config)}</div>
         {shown && (
           <div className="mt-2 text-[12px] tabular" style={{ color: "var(--fg-2)" }}>
             {pre.map((p, i) => (

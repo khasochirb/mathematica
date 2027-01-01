@@ -43,7 +43,7 @@ export default function FactorPairs({ config }: { config: FactorPairsConfig }) {
         {divides ? (
           <span className="inline-flex items-center gap-1.5 text-[14px]" style={{ color: "var(--fg-1)" }}>
             <Check className="h-4 w-4" style={{ color: "var(--accent)" }} />
-            <b className="serif tabular">{cols} × {other} = {n}</b> — {mn ? "хуваагчийн хос" : "a factor pair"}
+            <b className="title tabular">{cols} × {other} = {n}</b> — {mn ? "хуваагчийн хос" : "a factor pair"}
           </span>
         ) : (
           <span className="inline-flex items-center gap-1.5 text-[14px]" style={{ color: "var(--fg-1)" }}>
@@ -65,7 +65,7 @@ export default function FactorPairs({ config }: { config: FactorPairsConfig }) {
           <Minus className="h-4 w-4" />
         </button>
         <div className="text-center" style={{ minWidth: 96 }}>
-          <div className="serif tabular" style={{ fontSize: 18, color: "var(--fg)" }}>{mn ? <>өргөн {cols}</> : <>{cols} wide</>}</div>
+          <div className="title tabular" style={{ fontSize: 18, color: "var(--fg)" }}>{mn ? <>өргөн {cols}</> : <>{cols} wide</>}</div>
           <div className="text-[11px] uppercase tracking-wide" style={{ color: "var(--fg-3)" }}>{mn ? "багана" : "columns"}</div>
         </div>
         <button

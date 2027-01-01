@@ -61,28 +61,27 @@ export default function TopicsPage() {
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10">
         <div className="eyebrow mb-3">{t("ЭШ Topics · Math", "ЭШ Сэдвүүд · Математик")}</div>
         <h1
-          className="serif"
+          className="title"
           style={{
-            fontWeight: 400,
-            fontSize: "clamp(48px, 7vw, 88px)",
+            fontSize: "clamp(40px, 5.9vw, 69px)",
             letterSpacing: "-0.04em",
             lineHeight: 0.96,
             color: "var(--fg)",
           }}
         >
           {t("Study by ", "Сэдвээр ")}
-          <em className="serif-italic" style={{ color: "var(--accent)" }}>
+          <em className="title-em" style={{ color: "var(--accent)" }}>
             {t("topic", "суралцах")}
           </em>
           .
         </h1>
-        <p className="serif mt-5 max-w-2xl" style={{ fontSize: 18, lineHeight: 1.5, color: "var(--fg-1)" }}>
+        <p className="mt-5 max-w-2xl" style={{ fontSize: 18, lineHeight: 1.5, color: "var(--fg-1)" }}>
           {t(
             "Five main topics, following the ministry curriculum's own strands, each opening into its subtopic courses. The weights are measured from every question of the real past papers on this site.",
             "Яамны сургалтын хөтөлбөрийн дагуу таван үндсэн сэдэв, тус бүр нь дэд сэдвийн курсүүдтэй. Жин тус бүрийг энд буй жинхэнэ өмнөх жилийн тестүүдийн бүх бодлогоос хэмжсэн.",
           )}
         </p>
-        <p className="mono text-[11px] uppercase mt-4" style={{ color: "var(--fg-3)", letterSpacing: "0.06em" }}>
+        <p className="meta text-[12px] mt-4" style={{ color: "var(--fg-3)" }}>
           {examWeights.basedOn.papers} {t("past papers", "тест")} · {examWeights.basedOn.questions} {t("questions measured", "бодлого хэмжив")}
         </p>
       </section>
@@ -103,21 +102,21 @@ export default function TopicsPage() {
                       {String(di + 1).padStart(2, "0")} · {t("Main topic", "Үндсэн сэдэв")}
                     </div>
                     <h2
-                      className="serif"
-                      style={{ fontWeight: 400, fontSize: "clamp(28px, 4vw, 40px)", letterSpacing: "-0.02em", color: "var(--fg)", lineHeight: 1.05 }}
+                      className="title"
+                      style={{ fontSize: "clamp(24px, 3.4vw, 31px)", letterSpacing: "-0.02em", color: "var(--fg)", lineHeight: 1.05 }}
                     >
                       {t(domain.title, domain.titleMn)}
                     </h2>
-                    <p className="mono text-[10px] uppercase mt-1.5" style={{ color: "var(--fg-3)", letterSpacing: "0.06em" }}>
+                    <p className="meta text-[12px] mt-1.5" style={{ color: "var(--fg-3)" }}>
                       {t(domain.titleMn, domain.title)}
                     </p>
                   </div>
                   {w && (
-                    <div className="serif tabular flex items-baseline gap-1 shrink-0" style={{ color: "var(--fg-3)" }}>
+                    <div className="title tabular flex items-baseline gap-1 shrink-0" style={{ color: "var(--fg-3)" }}>
                       <span style={{ fontSize: 40, color: "var(--accent)", letterSpacing: "-0.03em" }}>
                         {Math.round(w.sharePct)}
                       </span>
-                      <span className="mono text-[10px]" style={{ letterSpacing: "0.06em" }}>
+                      <span className="meta text-[12px]">
                         % {t("of exam", "шалгалтын")}
                       </span>
                     </div>
@@ -143,15 +142,15 @@ export default function TopicsPage() {
                         className="card-edit p-5 flex flex-col group"
                       >
                         <div className="flex items-start justify-between mb-2">
-                          <div className="mono text-[10px]" style={{ color: "var(--fg-3)", letterSpacing: "0.08em" }}>
+                          <div className="meta text-[12px]" style={{ color: "var(--fg-3)" }}>
                             {di + 1}.{i + 1} · {t("Subtopic", "Дэд сэдэв")}
                           </div>
                           <ArrowRight className="w-4 h-4" style={{ color: "var(--fg-3)" }} />
                         </div>
-                        <h3 className="serif" style={{ fontWeight: 400, fontSize: 21, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+                        <h3 className="title" style={{ fontSize: 18, letterSpacing: "-0.02em", color: "var(--fg)" }}>
                           {course.title}
                         </h3>
-                        <p className="mono text-[10px] uppercase mt-1" style={{ color: "var(--fg-3)", letterSpacing: "0.06em" }}>
+                        <p className="meta text-[12px] mt-1" style={{ color: "var(--fg-3)" }}>
                           {course.titleMn}
                         </p>
                         <p className="text-[13px] mt-2 line-clamp-2" style={{ color: "var(--fg-2)" }}>
@@ -160,21 +159,21 @@ export default function TopicsPage() {
                         <div className="flex items-center gap-4 mt-auto pt-4">
                           <div className="flex items-baseline gap-1">
                             <span
-                              className="serif tabular"
-                              style={{ fontSize: 17, color: live > 0 ? "var(--accent)" : "var(--fg-3)", letterSpacing: "-0.02em" }}
+                              className="title tabular"
+                              style={{ fontSize: 16.5, color: live > 0 ? "var(--accent)" : "var(--fg-3)", letterSpacing: "-0.02em" }}
                             >
                               {live}/{total}
                             </span>
-                            <span className="mono text-[10px] uppercase" style={{ color: "var(--fg-3)", letterSpacing: "0.06em" }}>
+                            <span className="meta text-[12px]" style={{ color: "var(--fg-3)" }}>
                               {t("units ready", "нэгж бэлэн")}
                             </span>
                           </div>
                           {pct !== undefined && pct > 0 && (
                             <div className="flex items-baseline gap-1">
-                              <span className="serif tabular" style={{ fontSize: 17, color: "var(--fg-1)", letterSpacing: "-0.02em" }}>
+                              <span className="title tabular" style={{ fontSize: 16.5, color: "var(--fg-1)", letterSpacing: "-0.02em" }}>
                                 {pct}%
                               </span>
-                              <span className="mono text-[10px] uppercase" style={{ color: "var(--fg-3)", letterSpacing: "0.06em" }}>
+                              <span className="meta text-[12px]" style={{ color: "var(--fg-3)" }}>
                                 {t("of exam", "шалгалтын")}
                               </span>
                             </div>
@@ -194,7 +193,7 @@ export default function TopicsPage() {
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
         <div className="card-edit p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
-            <h3 className="serif" style={{ fontWeight: 400, fontSize: 22, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+            <h3 className="title" style={{ fontSize: 19, letterSpacing: "-0.02em", color: "var(--fg)" }}>
               {t("Not sure where to start?", "Хаанаас эхлэхээ мэдэхгүй байна уу?")}
             </h3>
             <p className="text-[13px] mt-1" style={{ color: "var(--fg-2)" }}>

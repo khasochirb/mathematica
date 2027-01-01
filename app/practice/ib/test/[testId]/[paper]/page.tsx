@@ -1,17 +1,28 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
-import useScrollToTop from "@/lib/use-scroll-to-top";
-import Link from "next/link";
+import { useCallback, useMemo, useState } from "react";
 import { useParams } from "next/navigation";
-import { ArrowLeft, ArrowRight, BarChart3, Check, ChevronDown } from "lucide-react";
 import MathText from "@/components/esh/MathText";
 import EshFigure from "@/components/esh/EshFigure";
-import TestTimer from "@/components/esh/TestTimer";
+import {
+  AnswerBox,
+  PartText,
+  QuestionText,
+  SelfMark,
+  Solution,
+  TestIntro,
+  TestLoading,
+  TestMissing,
+  TestResults,
+  TestSitting,
+  useT,
+  type ReviewItem,
+  type TestNavItem,
+} from "@/components/test/TestKit";
 import usePerformance from "@/lib/use-performance";
+import useTestRun, { elapsed, toggle } from "@/lib/use-test-run";
 import {
   IB_TOPIC_LABELS,
-  IbPaper,
   IbPart,
   IbQuestion,
   clampEarned,
@@ -23,23 +34,21 @@ import {
   tallyPaper,
 } from "@/lib/ib-test";
 
-// IB paper runner: work the paper against the clock, then self-mark each
-// part against the real markscheme (M/A/R marks), then results with an
-// indicative grade band. Session state persists in localStorage so a
-// refresh resumes with the same clock. Attempts are recorded once, when
-// marking is finished, into the shared performance pipeline under
-// context "ib" — topic is the component key (aa-paper-1 / aa-paper-2)
-// per the hub-analytics tagging contract.
-
-type Phase = "intro" | "work" | "mark" | "done";
+// An IB paper: worked against the clock, then marked by the student part by
+// part with the real markscheme (M/A/R marks), then results with an indicative
+// grade. Attempts are recorded once, when marking is finished, under context
+// "ib"; topic is the component key (aa-paper-1 / aa-paper-2) per the
+// hub-analytics tagging contract.
 
 interface RunState {
-  phase: Phase;
-  index: number; // question index within the current phase
-  answers: Record<string, string>; // partKey -> student's written answer
-  earned: Record<string, number>; // partKey -> self-awarded marks
+  phase: "intro" | "work" | "mark" | "done";
+  index: number;
+  answers: Record<string, string>; // partKey -> the student's written answer
+  earned: Record<string, number>; // partKey -> marks they gave themselves
   workStart: number | null;
   recorded: boolean;
+  flagged: string[];
+  spentMs: number;
 }
 
 const FRESH: RunState = {
@@ -49,57 +58,21 @@ const FRESH: RunState = {
   earned: {},
   workStart: null,
   recorded: false,
+  flagged: [],
+  spentMs: 0,
 };
 
-function storageKey(testId: string, paper: number) {
-  return `mp-ib-run:${testId}:p${paper}`;
-}
+const HOME = { href: "/practice/ib/test" };
 
-function loadRun(testId: string, paper: number): RunState {
-  try {
-    const raw = localStorage.getItem(storageKey(testId, paper));
-    if (!raw) return FRESH;
-    const parsed = JSON.parse(raw) as RunState;
-    if (!parsed || typeof parsed !== "object" || !parsed.phase) return FRESH;
-    return { ...FRESH, ...parsed };
-  } catch {
-    return FRESH;
-  }
-}
-
-export default function IbPaperRunnerPage() {
+export default function IbPaperPage() {
   const params = useParams();
   const testId = params.testId as string;
   const paperNum = parseInt(params.paper as string, 10);
-  const paper: IbPaper | undefined = getIbPaper(testId, paperNum);
+  const paper = getIbPaper(testId, paperNum);
   const perf = usePerformance();
-
-  const [mounted, setMounted] = useState(false);
-  const [run, setRun] = useState<RunState>(FRESH);
-  // IB questions are multi-part and long; without this the student lands
-  // mid-question after every Next.
-  useScrollToTop(`${run.phase}:${run.index}`);
-  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
-
-  useEffect(() => {
-    setMounted(true);
-    setRun(loadRun(testId, paperNum));
-  }, [testId, paperNum]);
-
-  const update = useCallback(
-    (patch: Partial<RunState>) => {
-      setRun((prev) => {
-        const next = { ...prev, ...patch };
-        try {
-          localStorage.setItem(storageKey(testId, paperNum), JSON.stringify(next));
-        } catch {
-          // Private-mode storage failures degrade to in-memory only.
-        }
-        return next;
-      });
-    },
-    [testId, paperNum],
-  );
+  const { t } = useT();
+  const { run, ready, update, reset } = useTestRun<RunState>(`mp-ib-run:${testId}:p${paperNum}`, FRESH);
+  const [open, setOpen] = useState(false);
 
   const finishMarking = useCallback(() => {
     if (!paper) return;
@@ -126,472 +99,192 @@ export default function IbPaperRunnerPage() {
 
   const questions: IbQuestion[] = useMemo(() => paper?.questions ?? [], [paper]);
 
-  if (!mounted) return <div className="min-h-screen" style={{ background: "var(--bg)" }} />;
-
-  if (!paper) {
-    return (
-      <Shell>
-        <div className="card-edit p-8 mt-10 text-center">
-          <p className="serif" style={{ fontSize: 20, color: "var(--fg)" }}>
-            This practice paper does not exist.
-          </p>
-          <Link href="/practice/ib" className="btn btn-primary mt-6 inline-flex">
-            Back to the IB hub
-          </Link>
-        </div>
-      </Shell>
-    );
-  }
+  if (!ready) return <TestLoading />;
+  if (!paper) return <TestMissing home={HOME} />;
 
   const meta = paper.meta;
-  const sectionA = questions.filter((q) => q.section === "A");
-  const sectionB = questions.filter((q) => q.section === "B");
-
-  // ── intro ──────────────────────────────────────────────────────────
-  if (run.phase === "intro") {
-    return (
-      <Shell backHref="/practice/ib" eyebrow={meta.label}>
-        <h1 className="serif mt-2" style={{ fontSize: "clamp(30px, 5vw, 44px)", letterSpacing: "-0.03em", color: "var(--fg)" }}>
-          {meta.calculator ? "GDC at the ready." : "Pens down to exact values."}
-        </h1>
-        <div className="card-edit p-6 mt-6 space-y-3 text-[14px]" style={{ color: "var(--fg-1)" }}>
-          <p>
-            • <strong>{meta.timeMinutes} minutes</strong>, {meta.totalMarks} marks.
-            Section A: {sectionA.length} short questions ({sectionA.reduce((s, q) => s + q.maximumMark, 0)} marks).
-            Section B: {sectionB.length} long questions ({sectionB.reduce((s, q) => s + q.maximumMark, 0)} marks).
-          </p>
-          <p>
-            • {meta.calculator
-              ? "A graphic display calculator is REQUIRED. Unless the answer is exact, give final answers to 3 significant figures."
-              : "NO calculator. Every answer can and must be written exactly — fractions, surds, multiples of π."}
-          </p>
-          <p>
-            • Work each part on paper exactly as in the exam. You can note your
-            answers here as you go; when the clock stops you will mark your own
-            work against the full IB-style markscheme (M/A/R marks).
-          </p>
-          <p>
-            • Marks: full working earns method (M) marks even when the final
-            answer slips — award yourself honestly, the way an examiner would.
-          </p>
-        </div>
-        <button
-          className="btn btn-primary mt-6 inline-flex items-center gap-1.5"
-          onClick={() => update({ phase: "work", workStart: Date.now(), index: 0 })}
-        >
-          Start the paper <ArrowRight className="h-4 w-4" />
-        </button>
-      </Shell>
-    );
-  }
+  const kind = `IB Mathematics AA ${meta.level.toUpperCase()} · Paper ${meta.paper}`;
+  const sections = (["A", "B"] as const).map((s) => questions.filter((q) => q.section === s));
 
   // ── results ────────────────────────────────────────────────────────
   if (run.phase === "done") {
     const { earned, total } = tallyPaper(paper, run.earned);
     const pct = total ? (100 * earned) / total : 0;
-    const grade = ibGradeEstimate(pct);
-    const byTopic = tallyByTopic(paper, run.earned);
-
     return (
-      <Shell backHref="/practice/ib" eyebrow={`${meta.label} · Results`}>
-        <h1 className="serif mt-2" style={{ fontSize: "clamp(30px, 5vw, 44px)", letterSpacing: "-0.03em", color: "var(--fg)" }}>
-          {earned} of {total} marks
-        </h1>
-        <section className="card-edit p-5 mt-6" style={{ background: "var(--accent-wash)", borderColor: "var(--accent-line)" }}>
-          <div className="eyebrow mb-1" style={{ color: "var(--accent)" }}>
-            Indicative grade
-          </div>
-          <div className="serif tabular" style={{ fontSize: 40, letterSpacing: "-0.03em", color: "var(--fg)" }}>
-            {grade} <span style={{ fontSize: 16, color: "var(--fg-2)" }}>/ 7 · {Math.round(pct)}%</span>
-          </div>
-          <p className="text-[12px] mt-2" style={{ color: "var(--fg-2)" }}>
-            Estimated from typical AA {meta.level.toUpperCase()} boundaries on
-            this single paper — real IB grades combine both papers and
-            boundaries move each session.
-          </p>
-        </section>
-
-        <section className="card-edit p-6 mt-5">
-          <div className="eyebrow mb-4">By syllabus topic</div>
-          <div className="space-y-3">
-            {Object.entries(byTopic).map(([topic, s]) => {
-              const acc = s.total ? Math.round((100 * s.earned) / s.total) : 0;
-              return (
-                <div key={topic}>
-                  <div className="flex items-baseline justify-between mb-1.5 text-sm">
-                    <span style={{ color: "var(--fg-1)" }}>
-                      {IB_TOPIC_LABELS[topic as keyof typeof IB_TOPIC_LABELS] ?? topic}
-                    </span>
-                    <span className="mono tabular" style={{ color: "var(--fg-3)", fontSize: 12 }}>
-                      {s.earned}/{s.total} · {acc}%
-                    </span>
-                  </div>
-                  <div className="h-[3px] rounded-full overflow-hidden" style={{ background: "var(--bg-2)" }}>
-                    <div
-                      className="h-full rounded-full"
-                      style={{
-                        width: `${acc}%`,
-                        background: acc >= 80 ? "var(--accent)" : acc >= 50 ? "var(--warn)" : "var(--danger)",
-                      }}
-                    />
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
-        <section className="mt-6">
-          <div className="eyebrow mb-3">Review every question</div>
-          <div className="space-y-2">
-            {questions.map((q) => {
-              const qEarned = q.parts.reduce(
-                (s, p) => s + clampEarned(run.earned[ibPartKey(q, p)] ?? 0, p.marks),
-                0,
-              );
-              const isOpen = !!expanded[q.source];
-              return (
-                <div key={q.source} className="card-edit overflow-hidden">
-                  <button
-                    className="w-full flex items-center gap-3 p-4 text-left"
-                    onClick={() => setExpanded((e) => ({ ...e, [q.source]: !e[q.source] }))}
-                  >
-                    <span className="text-sm flex-1" style={{ color: "var(--fg-1)" }}>
-                      Q{q.number} · Section {q.section}
-                      <span style={{ color: "var(--fg-3)" }}> · {IB_TOPIC_LABELS[q.topic]}</span>
-                    </span>
-                    <span className="mono text-xs tabular" style={{ color: qEarned === q.maximumMark ? "var(--accent)" : "var(--fg-3)" }}>
-                      {qEarned}/{q.maximumMark}
-                    </span>
-                    <ChevronDown
-                      className="h-4 w-4 shrink-0 transition-transform"
-                      style={{ color: "var(--fg-3)", transform: isOpen ? "rotate(180deg)" : "none" }}
-                    />
-                  </button>
-                  {isOpen && (
-                    <div className="px-4 pb-4 border-t" style={{ borderColor: "var(--line)" }}>
-                      <QuestionBody q={q} />
-                      {q.parts.map((p) => (
-                        <PartMarking
-                          key={p.label}
-                          q={q}
-                          p={p}
-                          earned={clampEarned(run.earned[ibPartKey(q, p)] ?? 0, p.marks)}
-                          studentAnswer={run.answers[ibPartKey(q, p)]}
-                          readOnly
-                        />
-                      ))}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
-        <div className="flex items-center gap-3 mt-8">
-          <Link href="/ib-analytics" className="btn btn-primary inline-flex items-center gap-1.5">
-            <BarChart3 className="h-4 w-4" /> View IB progress
-          </Link>
-          <button
-            className="btn inline-flex"
-            style={{ border: "1px solid var(--line)", color: "var(--fg-1)" }}
-            onClick={() => {
-              localStorage.removeItem(storageKey(testId, paperNum));
-              setRun(FRESH);
-              setExpanded({});
-            }}
-          >
-            Retake this paper
-          </button>
-        </div>
-      </Shell>
+      <TestResults
+        home={HOME}
+        title={meta.label}
+        kind={kind}
+        score={{
+          got: earned,
+          of: total,
+          scaled: t(`Grade ≈ ${ibGradeEstimate(pct)} of 7`, `Дүн ≈ ${ibGradeEstimate(pct)} / 7`),
+          note: t(
+            `The grade is an estimate from typical AA ${meta.level.toUpperCase()} boundaries on this one paper. The real grade combines all papers.`,
+            `Дүнг AA ${meta.level.toUpperCase()}-ийн ердийн босго оноогоор, зөвхөн энэ Paper-аар ойролцоолон тооцсон. Жинхэнэ дүн бүх Paper-ын нийлбэрээс гарна.`,
+          ),
+        }}
+        durationMs={run.spentMs}
+        topics={Object.entries(tallyByTopic(paper, run.earned)).map(([key, s]) => ({
+          key,
+          label: IB_TOPIC_LABELS[key as keyof typeof IB_TOPIC_LABELS] ?? key,
+          got: s.earned,
+          of: s.total,
+        }))}
+        review={questions.map((q): ReviewItem => {
+          const got = q.parts.reduce((s, p) => s + clampEarned(run.earned[ibPartKey(q, p)] ?? 0, p.marks), 0);
+          const touched = q.parts.some((p) => run.answers[ibPartKey(q, p)]);
+          return {
+            key: q.source,
+            label: String(q.number),
+            topic: `Section ${q.section} · ${IB_TOPIC_LABELS[q.topic]}`,
+            state: got === q.maximumMark ? "right" : got > 0 ? "part" : touched ? "wrong" : "blank",
+            flagged: run.flagged.includes(q.source),
+            marks: `${got}/${q.maximumMark}`,
+            render: () => (
+              <>
+                <Context q={q} />
+                {q.parts.map((p) => (
+                  <MarkedPart key={p.label} p={p} earned={clampEarned(run.earned[ibPartKey(q, p)] ?? 0, p.marks)} given={run.answers[ibPartKey(q, p)]} />
+                ))}
+              </>
+            ),
+          };
+        })}
+        onRetake={() => {
+          reset();
+          setOpen(false);
+        }}
+        progressHref="/ib-analytics"
+      />
     );
   }
 
-  // ── work + mark phases share the question frame ────────────────────
+  // ── intro ──────────────────────────────────────────────────────────
+  if (run.phase === "intro" || !open) {
+    return (
+      <TestIntro
+        home={HOME}
+        title={meta.label}
+        kind={kind}
+        questions={questions.length}
+        minutes={meta.timeMinutes}
+        marks={meta.totalMarks}
+        rules={[
+          t(
+            `Section A has ${sections[0].length} short questions, Section B has ${sections[1].length} long ones.`,
+            `Section A-д ${sections[0].length} богино, Section B-д ${sections[1].length} урт бодлоготой.`,
+          ),
+          meta.calculator
+            ? t("You need a graphic display calculator. Round to 3 significant figures unless the answer is exact.", "График тооны машин шаардлагатай. Яг тэнцүү хариу гарахгүй бол 3 утгат цифрээр бичнэ.")
+            : t("No calculator. Give exact answers: fractions, roots, multiples of π.", "Тооны машин ашиглахгүй. Хариуг бутархай, язгуур, π-ээр яг таг бичнэ."),
+          t("Work on paper and write your final answers here.", "Бодлогоо цаасан дээр бодоод, эцсийн хариугаа энд бичнэ."),
+          t("When you finish, you mark your own work with the full markscheme.", "Дууссаны дараа оноо өгөх бүрэн зааврын дагуу өөрөө шалгаж, оноогоо тавина."),
+        ]}
+        inProgress={run.phase !== "intro"}
+        onStart={() => {
+          reset();
+          update({ phase: "work", workStart: Date.now(), index: 0 });
+          setOpen(true);
+        }}
+        onContinue={() => setOpen(true)}
+      />
+    );
+  }
+
+  // ── sitting, then marking: the same screen ─────────────────────────
   const q = questions[run.index];
-  if (!q) return null;
-  const isMarking = run.phase === "mark";
+  if (!q) return <TestLoading />;
+  const marking = run.phase === "mark";
+  const state = (x: IbQuestion): TestNavItem["state"] => {
+    const filled = x.parts.filter((p) => (marking ? run.earned[ibPartKey(x, p)] !== undefined : !!run.answers[ibPartKey(x, p)])).length;
+    return filled === 0 ? "empty" : filled === x.parts.length ? "done" : "part";
+  };
 
   return (
-    <Shell
-      eyebrow={`${meta.label} · ${isMarking ? "Self-marking" : `Section ${q.section}`}`}
-      right={
-        !isMarking && run.workStart ? (
-          <TestTimer
-            startTime={run.workStart}
-            durationMs={meta.timeMinutes * 60 * 1000}
-            onExpiry={() => update({ phase: "mark", index: 0 })}
-          />
-        ) : null
+    <TestSitting
+      title={meta.label}
+      part={marking ? t("Marking", "Оноо өгөх") : undefined}
+      clock={!marking && run.workStart ? { startedAt: run.workStart, minutes: meta.timeMinutes } : undefined}
+      exitHref={HOME.href}
+      groups={sections.map((qs, i) => ({
+        title: `Section ${"AB"[i]}`,
+        items: qs.map((x) => ({ key: x.source, label: String(x.number), state: state(x), flagged: run.flagged.includes(x.source) })),
+      }))}
+      index={run.index}
+      onIndex={(index) => update({ index })}
+      note={`Section ${q.section} · ${t(`${q.maximumMark} marks`, `${q.maximumMark} оноо`)}`}
+      onFlag={() => update((prev) => ({ flagged: toggle(prev.flagged, q.source) }))}
+      finish={
+        marking
+          ? { title: t("Finish marking?", "Оноо өгч дууссан уу?"), body: t("Parts without marks count as 0.", "Оноо тавиагүй хэсэг 0 оноотой тооцогдоно.") }
+          : { title: t("Finish the paper?", "Тестээ дуусгах уу?"), body: t("Next you mark your work with the markscheme.", "Дараа нь оноо өгөх зааврын дагуу өөрөө шалгана.") }
       }
+      onFinish={() => (marking ? finishMarking() : update({ phase: "mark", index: 0, workStart: null, spentMs: elapsed(run.workStart, meta.timeMinutes) }))}
     >
-      {/* question navigator strip */}
-      <div className="flex flex-wrap gap-1.5 mt-2">
-        {questions.map((qq, i) => {
-          const isCurrent = i === run.index;
-          const touched = qq.parts.some((p) =>
-            isMarking
-              ? run.earned[ibPartKey(qq, p)] !== undefined
-              : (run.answers[ibPartKey(qq, p)] ?? "") !== "",
-          );
-          return (
-            <button
-              key={qq.source}
-              aria-label={`Go to question ${qq.number}`}
-              onClick={() => update({ index: i })}
-              className="h-7 w-7 rounded-md text-[11px] mono transition-colors"
-              style={{
-                border: "1px solid",
-                borderColor: isCurrent ? "var(--accent)" : touched ? "var(--accent-line)" : "var(--line)",
-                background: touched ? "var(--accent-wash)" : "transparent",
-                color: isCurrent ? "var(--accent)" : "var(--fg-2)",
-              }}
-            >
-              {qq.number}
-            </button>
-          );
-        })}
-      </div>
-
-      <div className="card-edit p-6 mt-4">
-        <div className="flex items-baseline justify-between">
-          <div className="eyebrow">
-            Question {q.number} · Section {q.section}
-          </div>
-          <div className="text-[11px] mono" style={{ color: "var(--fg-3)" }}>
-            [Maximum mark: {q.maximumMark}]
-          </div>
-        </div>
-        <QuestionBody q={q} />
-
-        {q.parts.map((p) => {
-          const key = ibPartKey(q, p);
-          return isMarking ? (
-            <PartMarking
-              key={p.label}
-              q={q}
-              p={p}
-              earned={run.earned[key] ?? undefined}
-              studentAnswer={run.answers[key]}
-              onAward={(m) => update({ earned: { ...run.earned, [key]: m } })}
-            />
-          ) : (
-            <div key={p.label} className="mt-5">
-              <div className="flex items-baseline gap-2">
-                <span className="mono text-[12px]" style={{ color: "var(--accent)" }}>
-                  ({p.label})
-                </span>
-                <div className="text-[15px] flex-1" style={{ color: "var(--fg)", lineHeight: 1.7 }}>
-                  <MathText text={p.body} />
-                </div>
-                <span className="mono text-[11px] shrink-0" style={{ color: "var(--fg-3)" }}>
-                  [{p.marks}]
-                </span>
-              </div>
-              <input
+      <Context q={q} />
+      {q.parts.map((p) => {
+        const key = ibPartKey(q, p);
+        return marking ? (
+          <MarkedPart key={p.label} p={p} earned={run.earned[key]} given={run.answers[key]} onAward={(m) => update((prev) => ({ earned: { ...prev.earned, [key]: m } }))} />
+        ) : (
+          <div key={p.label} className="mt-5">
+            <PartText label={p.label} body={p.body} marks={p.marks} />
+            <div className="pl-9 -mt-1">
+              <AnswerBox
+                label={`${t("Your answer", "Таны хариулт")} (${p.label})`}
                 value={run.answers[key] ?? ""}
-                onChange={(e) => update({ answers: { ...run.answers, [key]: e.target.value } })}
-                placeholder="Your final answer (work on paper)"
-                className="mono rounded-md px-3 py-2 text-[13px] w-full max-w-md mt-2"
-                style={{ border: "1px solid var(--line)", background: "var(--bg-2)", color: "var(--fg)" }}
+                onChange={(v) => update((prev) => ({ answers: { ...prev.answers, [key]: v } }))}
               />
             </div>
-          );
-        })}
-      </div>
-
-      <div className="flex items-center justify-between mt-4">
-        <button
-          className="btn inline-flex items-center gap-1.5"
-          style={{ border: "1px solid var(--line)", color: "var(--fg-1)", opacity: run.index === 0 ? 0.4 : 1 }}
-          disabled={run.index === 0}
-          onClick={() => update({ index: run.index - 1 })}
-        >
-          <ArrowLeft className="h-4 w-4" /> Back
-        </button>
-        {run.index < questions.length - 1 ? (
-          <button
-            className="btn btn-primary inline-flex items-center gap-1.5"
-            onClick={() => update({ index: run.index + 1 })}
-          >
-            Next <ArrowRight className="h-4 w-4" />
-          </button>
-        ) : isMarking ? (
-          <button className="btn btn-primary inline-flex items-center gap-1.5" onClick={finishMarking}>
-            <Check className="h-4 w-4" /> Finish marking
-          </button>
-        ) : (
-          <button
-            className="btn btn-primary"
-            onClick={() => update({ phase: "mark", index: 0 })}
-          >
-            Finish &amp; mark my work
-          </button>
-        )}
-      </div>
-    </Shell>
+          </div>
+        );
+      })}
+    </TestSitting>
   );
 }
 
-function QuestionBody({ q }: { q: IbQuestion }) {
+function Context({ q }: { q: IbQuestion }) {
   return (
     <>
-      {q.contextIntro && (
-        <div className="text-[15px] mt-3" style={{ color: "var(--fg)", lineHeight: 1.7 }}>
-          <MathText text={q.contextIntro} />
-        </div>
-      )}
+      {q.contextIntro && <QuestionText text={q.contextIntro} />}
       {q.figure && (
-        <div className="mt-4 max-w-md">
-          <EshFigure
-            src={q.figure.src}
-            alt_en={q.figure.alt_en}
-            alt_mn={q.figure.alt_en}
-            width={q.figure.width}
-            height={q.figure.height}
-          />
+        <div className="mt-4">
+          <EshFigure src={q.figure.src} alt_en={q.figure.alt_en} alt_mn={q.figure.alt_en} width={q.figure.width} height={q.figure.height} />
         </div>
       )}
     </>
   );
 }
 
-// One part in the marking/review phase: statement, the student's noted
-// answer, the official answer + markscheme table + solution, and (unless
-// readOnly) the 0..N mark picker.
-function PartMarking({
-  q,
-  p,
-  earned,
-  studentAnswer,
-  onAward,
-  readOnly,
-}: {
-  q: IbQuestion;
-  p: IbPart;
-  earned: number | undefined;
-  studentAnswer: string | undefined;
-  onAward?: (marks: number) => void;
-  readOnly?: boolean;
-}) {
+// One part with its markscheme. `onAward` while marking; without it, the
+// marked part as it appears in the results.
+function MarkedPart({ p, earned, given, onAward }: { p: IbPart; earned: number | undefined; given: string | undefined; onAward?: (marks: number) => void }) {
+  const { t } = useT();
   return (
-    <div className="mt-5 pt-4 border-t" style={{ borderColor: "var(--line)" }}>
-      <div className="flex items-baseline gap-2">
-        <span className="mono text-[12px]" style={{ color: "var(--accent)" }}>
-          ({p.label})
-        </span>
-        <div className="text-[14px] flex-1" style={{ color: "var(--fg-1)", lineHeight: 1.7 }}>
-          <MathText text={p.body} />
-        </div>
-        <span className="mono text-[11px] shrink-0" style={{ color: "var(--fg-3)" }}>
-          [{p.marks}]
-        </span>
-      </div>
-
-      {studentAnswer ? (
-        <p className="text-[13px] mt-2" style={{ color: "var(--fg-2)" }}>
-          Your noted answer: <span className="mono">{studentAnswer}</span>
+    <div className="mt-6">
+      <PartText label={p.label} body={p.body} marks={p.marks} />
+      <div className="pl-9">
+        <p className="text-[14.5px] mt-3" style={{ color: "var(--fg-2)" }}>
+          {t("Your answer", "Таны хариулт")}: <b style={{ color: "var(--fg)", fontWeight: 600 }}>{given || t("none", "байхгүй")}</b>
         </p>
-      ) : null}
-
-      <div className="rounded-md px-3 py-2 mt-2 text-[14px]" style={{ background: "var(--accent-wash)", border: "1px solid var(--accent-line)", color: "var(--fg)" }}>
-        <MathText text={p.answer} />
-      </div>
-
-      <div className="mt-3 space-y-1">
-        {p.markscheme.map((m, i) => (
-          <div key={i} className="flex items-start gap-2 text-[13px]">
-            <span
-              className="mono shrink-0 rounded px-1.5 py-0.5 text-[11px] mt-0.5"
-              style={{ border: "1px solid var(--line)", color: "var(--accent)" }}
-            >
-              {m.mark}
-            </span>
-            <span style={{ color: "var(--fg-1)" }}>
-              <MathText text={m.note} />
-            </span>
+        <div className="mt-2 rounded-lg px-4 py-3 overflow-x-auto" style={{ background: "var(--accent-wash)", border: "1px solid var(--accent-line)" }}>
+          <QuestionText text={p.answer} />
+          <div className="mt-2 space-y-1.5">
+            {p.markscheme.map((m, i) => (
+              <div key={i} className="flex items-baseline gap-2.5">
+                <span className="tabular shrink-0 text-[13px] min-w-[34px]" style={{ color: "var(--accent)", fontWeight: 650 }}>
+                  {m.mark}
+                </span>
+                <span className="book" style={{ fontSize: 16, color: "var(--fg-1)" }}>
+                  <MathText text={m.note} />
+                </span>
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
-
-      <details className="mt-2">
-        <summary className="text-[12px] cursor-pointer" style={{ color: "var(--fg-3)" }}>
-          Full worked solution
-        </summary>
-        <div className="text-[14px] mt-2" style={{ color: "var(--fg-1)", lineHeight: 1.7 }}>
-          <MathText text={p.solution} />
         </div>
-      </details>
-
-      <div className="flex items-center gap-1.5 mt-3">
-        <span className="text-[12px] mr-1" style={{ color: "var(--fg-3)" }}>
-          {readOnly ? "Awarded:" : "Marks earned:"}
-        </span>
-        {Array.from({ length: p.marks + 1 }, (_, m) => {
-          const selected = earned === m;
-          return readOnly ? (
-            selected ? (
-              <span
-                key={m}
-                className="mono h-7 w-7 rounded-md text-[12px] inline-flex items-center justify-center"
-                style={{ border: "1px solid var(--accent)", color: "var(--accent)", background: "var(--accent-wash)" }}
-              >
-                {m}
-              </span>
-            ) : null
-          ) : (
-            <button
-              key={m}
-              className="mono h-7 w-7 rounded-md text-[12px] transition-colors"
-              style={{
-                border: "1px solid",
-                borderColor: selected ? "var(--accent)" : "var(--line)",
-                background: selected ? "var(--accent-wash)" : "transparent",
-                color: selected ? "var(--accent)" : "var(--fg-2)",
-              }}
-              onClick={() => onAward?.(m)}
-            >
-              {m}
-            </button>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
-
-function Shell({
-  children,
-  eyebrow,
-  backHref,
-  right,
-}: {
-  children: React.ReactNode;
-  eyebrow?: string;
-  backHref?: string;
-  right?: React.ReactNode;
-}) {
-  return (
-    <div className="min-h-screen pt-20" style={{ background: "var(--bg)" }}>
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16">
-        {(eyebrow || backHref || right) && (
-          <div className="flex items-center gap-3">
-            {backHref && (
-              <Link
-                href={backHref}
-                className="p-2 rounded-md transition-colors"
-                style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg-2)" }}
-              >
-                <ArrowLeft className="w-4 h-4" />
-              </Link>
-            )}
-            {eyebrow && <div className="eyebrow flex-1">{eyebrow}</div>}
-            {right}
-          </div>
-        )}
-        {children}
+        <SelfMark max={p.marks} value={earned} onAward={onAward} label={`${t("Your mark", "Таны оноо")} (${p.label})`} />
+        <Solution text={p.solution} />
       </div>
     </div>
   );

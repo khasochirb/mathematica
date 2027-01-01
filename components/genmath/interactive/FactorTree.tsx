@@ -81,12 +81,12 @@ export default function FactorTree({ config }: { config: FactorTreeConfig }) {
     nd.prime ? (
       <g>
         <circle cx={nd.x} cy={nd.y} r={r} fill={color} />
-        <text x={nd.x} y={nd.y} textAnchor="middle" dominantBaseline="central" fontSize="15" fontFamily="serif" fill="#fff">{nd.v}</text>
+        <text x={nd.x} y={nd.y} textAnchor="middle" dominantBaseline="central" fontSize="15" fontFamily="var(--font-book), serif" fill="#fff">{nd.v}</text>
       </g>
     ) : (
       <g>
         <rect x={nd.x - r - 3} y={nd.y - r} width={2 * r + 6} height={2 * r} rx={7} fill="var(--bg-2)" stroke="var(--line)" strokeWidth={1.4} />
-        <text x={nd.x} y={nd.y} textAnchor="middle" dominantBaseline="central" fontSize="15" fontFamily="serif" fill="var(--fg)">{nd.v}</text>
+        <text x={nd.x} y={nd.y} textAnchor="middle" dominantBaseline="central" fontSize="15" fontFamily="var(--font-book), serif" fill="var(--fg)">{nd.v}</text>
       </g>
     );
 
@@ -137,12 +137,12 @@ export default function FactorTree({ config }: { config: FactorTreeConfig }) {
       {/* Final answer */}
       {(done || isPrime(n)) && (
         <div className="mt-4 rounded-xl p-3 text-center text-[15px]" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg-1)" }}>
-          <span className="serif tabular">{n}</span> ={" "}
-          <span className="serif tabular" style={{ color: "var(--accent)" }}>{primes.join(" × ")}</span>
+          <span className="title tabular">{n}</span> ={" "}
+          <span className="title tabular" style={{ color: "var(--accent)" }}>{primes.join(" × ")}</span>
           {primes.length !== new Set(primes).size && (
             <>
               {" "}={" "}
-              <span className="serif tabular" style={{ color: "var(--accent)" }}>
+              <span className="title tabular" style={{ color: "var(--accent)" }}>
                 {asPowers(primes).map((t, idx) => (
                   <span key={t.base}>
                     {idx > 0 && " × "}

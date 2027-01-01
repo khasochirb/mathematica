@@ -123,10 +123,10 @@ export default function BankRunner({ topic: topicEn, topicMn, unit: unitEn, chro
         {phase === "quiz" && session && item && form && variantData && (
           <div>
             <div className="flex items-center justify-between mb-2 text-[12px]" style={{ color: "var(--fg-3)" }}>
-              <span className="mono">
+              <span className="meta">
                 {mn ? "Бодлого" : "Problem"} {session.pos + 1} / {session.queue.length}
               </span>
-              <span className="mono">{levelLabel(form.level, LEVEL_LABELS, mn)}</span>
+              <span className="meta">{levelLabel(form.level, LEVEL_LABELS, mn)}</span>
             </div>
             <div className="h-1.5 w-full overflow-hidden rounded-full mb-6" style={{ background: "var(--bg-2)" }}>
               <div className="h-full rounded-full" style={{ width: `${(session.pos / session.queue.length) * 100}%`, background: "var(--accent)", transition: "width 0.4s cubic-bezier(0.22,1,0.36,1)" }} />
@@ -356,7 +356,7 @@ function Setup({ unit, forms, onStart, onStartParts, mn }: { unit: BankUnit; for
   const tutored = forms.some((f) => f.variants.some((v) => v.steps && v.steps.length > 0));
   return (
     <div>
-      <h1 className="serif" style={{ fontWeight: 400, fontSize: "clamp(30px, 5vw, 48px)", letterSpacing: "-0.04em", lineHeight: 1.02, color: "var(--fg)" }}>
+      <h1 className="title" style={{ fontSize: "clamp(25px, 4.2vw, 37px)", letterSpacing: "-0.04em", lineHeight: 1.02, color: "var(--fg)" }}>
         {unit.title}
       </h1>
       {unit.blurb && (
@@ -412,7 +412,7 @@ function Setup({ unit, forms, onStart, onStartParts, mn }: { unit: BankUnit; for
       <div className="eyebrow mt-8 mb-3">{mn ? "Түвшнээ сонго" : "Choose your level"}</div>
       <div className="grid gap-2.5 sm:grid-cols-2">
         <button type="button" onClick={() => onStart(0)} className="card-edit gm-press p-4 text-left">
-          <div className="serif" style={{ fontSize: 17, color: "var(--fg)" }}>{mn ? "Бүх түвшин" : "All levels"}</div>
+          <div className="title" style={{ fontSize: 16.5, color: "var(--fg)" }}>{mn ? "Бүх түвшин" : "All levels"}</div>
           <div className="mt-1 text-[13px]" style={{ color: "var(--fg-2)" }}>
             {mn ? `Бүтэн давталт — ${total} хэлбэр, хялбараас нь эхэлнэ.` : `The full sweep — ${total} forms, easiest first.`}
           </div>
@@ -421,7 +421,7 @@ function Setup({ unit, forms, onStart, onStartParts, mn }: { unit: BankUnit; for
           .filter((lv) => counts[lv - 1] > 0)
           .map((lv) => (
             <button key={lv} type="button" onClick={() => onStart(lv as BankLevel)} className="card-edit gm-press p-4 text-left">
-              <div className="serif" style={{ fontSize: 17, color: "var(--fg)" }}>{levelLabel(lv, LEVEL_LABELS, mn)}</div>
+              <div className="title" style={{ fontSize: 16.5, color: "var(--fg)" }}>{levelLabel(lv, LEVEL_LABELS, mn)}</div>
               <div className="mt-1 text-[13px]" style={{ color: "var(--fg-2)" }}>
                 {mn ? `Энэ түвшинд ${counts[lv - 1]} хэлбэр.` : `${counts[lv - 1]} form${counts[lv - 1] === 1 ? "" : "s"} at this level.`}
               </div>
@@ -442,7 +442,7 @@ function Summary({
   const clean = summary.forms.filter((f) => f.firstTryCorrect);
   return (
     <div>
-      <h1 className="serif" style={{ fontWeight: 400, fontSize: "clamp(28px, 5vw, 44px)", letterSpacing: "-0.04em", lineHeight: 1.05, color: "var(--fg)" }}>
+      <h1 className="title" style={{ fontSize: "clamp(24px, 4.2vw, 34px)", letterSpacing: "-0.04em", lineHeight: 1.05, color: "var(--fg)" }}>
         {mn ? (
           <>{summary.total} бодлогоос <span style={{ color: "var(--accent)" }}>{pct}%</span></>
         ) : (
@@ -469,8 +469,8 @@ function Summary({
         <div className="mt-6 grid gap-2.5 sm:grid-cols-3">
           {summary.perLevel.map((l) => (
             <div key={l.level} className="rounded-xl p-3" style={{ background: "var(--bg-1)", border: "1px solid var(--line)" }}>
-              <div className="text-[12px] mono" style={{ color: "var(--fg-3)" }}>{levelLabel(l.level, LEVEL_LABELS, mn)}</div>
-              <div className="serif tabular mt-1" style={{ fontSize: 20, color: "var(--fg)" }}>
+              <div className="text-[12px] meta" style={{ color: "var(--fg-3)" }}>{levelLabel(l.level, LEVEL_LABELS, mn)}</div>
+              <div className="title tabular mt-1" style={{ fontSize: 17, color: "var(--fg)" }}>
                 {l.correct}/{l.total}
               </div>
             </div>
@@ -485,8 +485,8 @@ function Summary({
             {summary.needsWork.map((f) => (
               <div key={f.formId} className="card-edit p-4">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <p className="serif" style={{ fontSize: 16, color: "var(--fg)" }}>{f.title}</p>
-                  <span className="mono text-[10px] uppercase rounded-full px-2 py-0.5" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg-3)" }}>
+                  <p className="title" style={{ fontSize: 16, color: "var(--fg)" }}>{f.title}</p>
+                  <span className="meta text-[12px] rounded-full px-2 py-0.5" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg-3)" }}>
                     {levelLabel(f.level, LEVEL_LABELS, mn)}
                   </span>
                 </div>
@@ -545,7 +545,7 @@ function PartSetup({ unit, parts, onStartParts, mn }: { unit: BankUnit; parts: B
   const total = parts.reduce((n, f) => n + f.variants.length, 0);
   return (
     <div>
-      <h1 className="serif" style={{ fontWeight: 400, fontSize: "clamp(30px, 5vw, 48px)", letterSpacing: "-0.04em", lineHeight: 1.02, color: "var(--fg)" }}>
+      <h1 className="title" style={{ fontSize: "clamp(25px, 4.2vw, 37px)", letterSpacing: "-0.04em", lineHeight: 1.02, color: "var(--fg)" }}>
         {unit.title}
       </h1>
       <MasteryHeader mastery={unit.mastery} calculator={unit.calculator} mn={mn} />
@@ -559,13 +559,13 @@ function PartSetup({ unit, parts, onStartParts, mn }: { unit: BankUnit; parts: B
         {parts.map((f) => (
           <button key={f.id} type="button" onClick={() => onStartParts([f.id])} className="card-edit gm-press w-full p-4 text-left">
             <div className="flex items-baseline justify-between gap-3">
-              <span className="serif" style={{ fontSize: 17, color: "var(--fg)" }}>
-                <span className="mono text-[12px] mr-2" style={{ color: f.part === "Challenge" ? "var(--warn, #d89620)" : "var(--accent)" }}>
+              <span className="title" style={{ fontSize: 16.5, color: "var(--fg)" }}>
+                <span className="meta text-[12px] mr-2" style={{ color: f.part === "Challenge" ? "var(--warn, #d89620)" : "var(--accent)" }}>
                   {partLabel(f.part!, mn)}
                 </span>
                 {f.title}
               </span>
-              <span className="mono text-[12px] flex-shrink-0" style={{ color: "var(--fg-3)" }}>
+              <span className="meta text-[12px] flex-shrink-0" style={{ color: "var(--fg-3)" }}>
                 {f.variants.length}
               </span>
             </div>
@@ -604,7 +604,7 @@ function PartRun({ topic, formIds, mn, onExit }: { topic: BankTopic; formIds: st
     });
     return (
       <div>
-        <h1 className="serif" style={{ fontWeight: 400, fontSize: "clamp(28px, 5vw, 44px)", letterSpacing: "-0.04em", color: "var(--fg)" }}>
+        <h1 className="title" style={{ fontSize: "clamp(24px, 4.2vw, 34px)", letterSpacing: "-0.04em", color: "var(--fg)" }}>
           {mn ? (
             <>{items.length} бодлогоос <span style={{ color: "var(--accent)" }}>{right}</span> нь эхний оролдлогоор зөв</>
           ) : (
@@ -615,10 +615,10 @@ function PartRun({ topic, formIds, mn, onExit }: { topic: BankTopic; formIds: st
           {byPart.map((b) => (
             <div key={b.form.id} className="card-edit p-3.5 flex items-center justify-between gap-3">
               <span style={{ color: "var(--fg)" }}>
-                <span className="mono text-[12px] mr-2" style={{ color: "var(--accent)" }}>{partLabel(b.form.part ?? "", mn)}</span>
+                <span className="meta text-[12px] mr-2" style={{ color: "var(--accent)" }}>{partLabel(b.form.part ?? "", mn)}</span>
                 {b.form.title}
               </span>
-              <span className="mono tabular text-[13px]" style={{ color: b.right / b.total < 0.7 ? "#c05a49" : "var(--fg-2)" }}>
+              <span className="meta tabular text-[13px]" style={{ color: b.right / b.total < 0.7 ? "#c05a49" : "var(--fg-2)" }}>
                 {b.right}/{b.total}
               </span>
             </div>
@@ -634,10 +634,10 @@ function PartRun({ topic, formIds, mn, onExit }: { topic: BankTopic; formIds: st
   return (
     <div>
       <div className="flex items-center justify-between mb-2 text-[12px]" style={{ color: "var(--fg-3)" }}>
-        <span className="mono">
+        <span className="meta">
           {partLabel(cur.form.part ?? "", mn)} · {pos + 1} / {items.length}
         </span>
-        <button type="button" onClick={onExit} className="mono" style={{ color: "var(--fg-3)", textDecoration: "underline", textUnderlineOffset: 3 }}>
+        <button type="button" onClick={onExit} className="meta" style={{ color: "var(--fg-3)", textDecoration: "underline", textUnderlineOffset: 3 }}>
           {mn ? "Хэсгүүд" : "Parts"}
         </button>
       </div>

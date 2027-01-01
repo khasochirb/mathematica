@@ -69,7 +69,7 @@ function CourseProgress({ lessonTotals }: { lessonTotals: Record<string, number>
     return (
       <Frame back="/math">
         <section className="card-edit p-8 mt-8 text-center">
-          <p className="serif" style={{ fontSize: 22, color: "var(--fg)" }}>
+          <p className="title" style={{ fontSize: 19, color: "var(--fg)" }}>
             {t("not_found_h")}
           </p>
           <p className="text-[13px] mt-2" style={{ color: "var(--fg-2)" }}>
@@ -101,8 +101,8 @@ function CourseProgress({ lessonTotals }: { lessonTotals: Record<string, number>
   return (
     <Frame back={courseHome} eyebrow={`${contextLabel(context)} · ${t("eyebrow")}`}>
       <h1
-        className="serif"
-        style={{ fontWeight: 400, fontSize: "clamp(36px, 6vw, 56px)", letterSpacing: "-0.04em", lineHeight: 1.0, color: "var(--fg)" }}
+        className="title"
+        style={{ fontSize: "clamp(30px, 5vw, 44px)", letterSpacing: "-0.04em", lineHeight: 1.0, color: "var(--fg)" }}
       >
         {contextLabel(context)}
       </h1>
@@ -110,7 +110,7 @@ function CourseProgress({ lessonTotals }: { lessonTotals: Record<string, number>
       {!hasData ? (
         <section className="card-edit p-8 mt-8 text-center">
           <BarChart3 className="mx-auto h-8 w-8" style={{ color: "var(--fg-3)" }} />
-          <p className="serif mt-4" style={{ fontSize: 20, color: "var(--fg)" }}>
+          <p className="title mt-4" style={{ fontSize: 17, color: "var(--fg)" }}>
             {t("empty_h")}
           </p>
           <p className="text-[13px] mt-2 mx-auto" style={{ color: "var(--fg-2)", maxWidth: "44ch" }}>
@@ -131,16 +131,16 @@ function CourseProgress({ lessonTotals }: { lessonTotals: Record<string, number>
               <div key={tile.lbl} className="card-edit p-5">
                 <div className="eyebrow">{tile.lbl}</div>
                 <div
-                  className="serif tabular mt-2"
+                  className="title tabular mt-2"
                   style={{
-                    fontSize: 36,
+                    fontSize: 31,
                     letterSpacing: "-0.03em",
                     color: tile.accent ? "var(--accent)" : "var(--fg)",
                   }}
                 >
                   {tile.val}
                   {tile.suffix && (
-                    <span className="mono ml-1" style={{ fontSize: 15, color: "var(--fg-3)" }}>
+                    <span className="meta ml-1" style={{ fontSize: 15, color: "var(--fg-3)" }}>
                       {tile.suffix}
                     </span>
                   )}
@@ -166,7 +166,7 @@ function CourseProgress({ lessonTotals }: { lessonTotals: Record<string, number>
                       >
                         {humanizeSlug(u.topic)}
                       </Link>
-                      <span className="mono tabular" style={{ color: "var(--fg-3)", fontSize: 12 }}>
+                      <span className="meta tabular" style={{ color: "var(--fg-3)", fontSize: 12 }}>
                         {(() => {
                           const r = unitRating(u.topic);
                           if (!r || !r.touched) return null;

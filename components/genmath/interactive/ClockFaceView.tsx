@@ -50,7 +50,7 @@ function Face({ hour, minute, label, mn }: { hour: number; minute: number; label
         <line x1={CX} y1={CY} x2={mh.x} y2={mh.y} stroke="#3b82f6" strokeWidth={2.5} strokeLinecap="round" />
         <circle cx={CX} cy={CY} r={3} fill="var(--fg)" />
       </svg>
-      <span className="mono text-[11px]" style={{ color: "var(--fg-2)" }}>
+      <span className="meta text-[11px]" style={{ color: "var(--fg-2)" }}>
         {label ?? stamp}
       </span>
     </div>
@@ -65,7 +65,7 @@ export default function ClockFaceView({ spec }: { spec: NonNullable<FigureSpec["
       <Face hour={spec.hour} minute={spec.minute} label={spec.label} mn={mn} />
       {spec.until && (
         <>
-          <span aria-hidden className="serif" style={{ fontSize: 22, color: "var(--fg-3)" }}>
+          <span aria-hidden className="title" style={{ fontSize: 22, color: "var(--fg-3)" }}>
             →
           </span>
           <Face hour={spec.until.hour} minute={spec.until.minute} label={spec.untilLabel} mn={mn} />

@@ -94,7 +94,7 @@ export default function TriangleInequality({ config }: { config: TriangleInequal
           {forms ? <Check className="h-4 w-4" style={{ color: "rgb(70,150,80)" }} /> : <X className="h-4 w-4" style={{ color: "rgb(200,60,60)" }} />}
           <b>{forms ? (mn ? "Гурвалжин болж хаагдана" : "These close into a triangle") : mn ? "Хаагдахгүй" : "These can't close"}</b>
         </span>
-        <div className="mt-0.5 serif tabular text-[13px]" style={{ color: "var(--fg-1)" }}>
+        <div className="mt-0.5 title tabular text-[13px]" style={{ color: "var(--fg-1)" }}>
           {mn ? "богино хоёр талын нийлбэр" : "two shorter sides"}: {otherTwo} {otherTwo > longest ? ">" : otherTwo === longest ? "=" : "<"} {longest} {mn ? "(хамгийн урт тал)" : "(longest side)"}
         </div>
       </div>

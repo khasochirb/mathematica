@@ -150,7 +150,7 @@ export default function DownloadPdfButton({
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between">
-              <h2 className="serif" style={{ fontSize: 22, fontWeight: 400, margin: 0 }}>{t.title}</h2>
+              <h2 className="title" style={{ fontSize: 20, margin: 0 }}>{t.title}</h2>
               <button type="button" onClick={() => setOpen(false)} aria-label="Close" style={{ color: "var(--fg-2)" }}>
                 <X className="h-5 w-5" />
               </button>

@@ -137,7 +137,7 @@ function StepHeader({ eyebrow, title }: { eyebrow?: string; title: string }) {
         </div>
       )}
       <h2
-        className="serif"
+        className="title"
         style={{ fontWeight: 400, fontSize: "clamp(24px, 5vw, 34px)", lineHeight: 1.08, letterSpacing: "-0.03em", color: "var(--fg)" }}
       >
         {title}
@@ -177,7 +177,7 @@ function WorkedItemCard({ item, index }: { item: WorkedItem; index: number }) {
       <ol className="mt-2 space-y-1.5">
         {item.steps.map((s, i) => (
           <li key={i} className="flex gap-2.5">
-            <span className="mono mt-0.5 text-[11px]" style={{ color: "var(--fg-3)" }}>{i + 1}</span>
+            <span className="meta mt-0.5 text-[11px]" style={{ color: "var(--fg-3)" }}>{i + 1}</span>
             <span className="q-math text-[14px]" style={{ color: "var(--fg-1)" }}>
               <MathText text={s} />
             </span>
@@ -1372,7 +1372,7 @@ function StepBody({
             </span>
             <div className="eyebrow" style={{ color: "#b97316" }}>{step.eyebrow ?? chrome("Fun fact", lang)}</div>
           </div>
-          <h2 className="serif" style={{ fontWeight: 400, fontSize: "clamp(20px, 4vw, 28px)", lineHeight: 1.12, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+          <h2 className="title" style={{ fontWeight: 400, fontSize: "clamp(20px, 4vw, 28px)", lineHeight: 1.12, letterSpacing: "-0.02em", color: "var(--fg)" }}>
             {step.title}
           </h2>
           <p className="font-sans mt-2" style={{ fontSize: 16, lineHeight: 1.6, color: "var(--fg-1)" }}>
@@ -1389,7 +1389,7 @@ function StepBody({
             </span>
             <div className="eyebrow" style={{ color: "var(--accent)" }}>{step.eyebrow ?? (lang === "mn" ? "Зөвлөгөө" : "Tip")}</div>
           </div>
-          <h2 className="serif" style={{ fontWeight: 400, fontSize: "clamp(20px, 4vw, 28px)", lineHeight: 1.12, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+          <h2 className="title" style={{ fontWeight: 400, fontSize: "clamp(20px, 4vw, 28px)", lineHeight: 1.12, letterSpacing: "-0.02em", color: "var(--fg)" }}>
             {step.title}
           </h2>
           <p className="font-sans mt-2" style={{ fontSize: 16, lineHeight: 1.6, color: "var(--fg-1)" }}>
@@ -1506,11 +1506,11 @@ export default function LessonPlayer({
             </Link>
             <div className="min-w-0">
               <div className="eyebrow truncate">{crumb ?? (lang === "mn" ? `Хичээлүүд · 6-р анги · ${topicTitle}` : `Courses · Grade 6 · ${topicTitle}`)}</div>
-              <div className="serif truncate" style={{ fontSize: 15, color: "var(--fg)" }}>
+              <div className="title truncate" style={{ fontSize: 15, color: "var(--fg)" }}>
                 {lesson.title}
               </div>
             </div>
-            <span className="mono ml-auto text-[11px]" style={{ color: "var(--fg-3)" }}>
+            <span className="meta ml-auto text-[11px]" style={{ color: "var(--fg-3)" }}>
               {i + 1}/{total}
             </span>
           </div>

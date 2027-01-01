@@ -57,7 +57,7 @@ export default function IntegerLineView({
           <g key={t}>
             <line x1={x(t)} y1={y - (zero ? 9 : 5)} x2={x(t)} y2={y + (zero ? 9 : 5)} stroke={zero ? "var(--fg-1)" : "var(--fg-3)"} strokeWidth={zero ? 1.8 : 1} />
             {showLabel && (
-              <text x={x(t)} y={y + 22} textAnchor="middle" fontSize="10.5" fill={zero ? "var(--fg-1)" : "var(--fg-3)"} fontFamily="ui-monospace, monospace">
+              <text x={x(t)} y={y + 22} textAnchor="middle" fontSize="10.5" fill={zero ? "var(--fg-1)" : "var(--fg-3)"} fontFamily="var(--font-book), serif">
                 {t}
               </text>
             )}
@@ -71,7 +71,7 @@ export default function IntegerLineView({
           <g key={`p${i}`}>
             <line x1={x(p.value)} y1={y - 15} x2={x(p.value)} y2={y} stroke={c} strokeWidth="2" />
             <circle cx={x(p.value)} cy={y} r="4.5" fill={c} stroke="var(--bg)" strokeWidth="1.5" />
-            <text x={x(p.value)} y={y - 20} textAnchor="middle" fontSize="12" fill={c} fontFamily="Georgia, serif">
+            <text x={x(p.value)} y={y - 20} textAnchor="middle" fontSize="12" fill={c} fontFamily="var(--font-book), serif">
               {p.label ?? p.value}
             </text>
           </g>

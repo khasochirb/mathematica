@@ -65,13 +65,13 @@ export default function CompositeArea({ config }: { config: CompositeAreaConfig 
               <span style={{ color: p.op === "subtract" ? GEO_BLUE : "var(--fg-1)" }}>
                 {p.op === "subtract" ? "− " : "+ "}{p.label ?? (mn ? KIND_MN[p.kind] ?? p.kind : p.kind)}
               </span>
-              <span className="serif tabular">{p.area}</span>
+              <span className="title tabular">{p.area}</span>
             </div>
           ))}
           {total && (
             <div className="mt-1 flex items-center justify-between border-t pt-1" style={{ borderColor: "var(--line)" }}>
               <b>{mn ? "Нийт талбай" : "Total area"}</b>
-              <b className="serif tabular" style={{ color: GEO_ACCENT }}>{total}</b>
+              <b className="title tabular" style={{ color: GEO_ACCENT }}>{total}</b>
             </div>
           )}
         </div>

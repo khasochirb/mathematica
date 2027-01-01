@@ -28,7 +28,7 @@ export default function PercentBarView({
       {/* percent chip floating above the marker */}
       <div className="relative" style={{ height: 22 }}>
         <span
-          className="absolute -translate-x-1/2 serif tabular rounded px-1.5 text-[12px]"
+          className="absolute -translate-x-1/2 title tabular rounded px-1.5 text-[12px]"
           style={{ left, top: 0, background: "var(--accent-wash)", color: "var(--accent)", whiteSpace: "nowrap" }}
         >
           {p}%
@@ -53,7 +53,7 @@ export default function PercentBarView({
       {/* value chip below the marker */}
       <div className="relative" style={{ height: 22 }}>
         <span
-          className="absolute -translate-x-1/2 serif tabular rounded px-1.5 text-[13px]"
+          className="absolute -translate-x-1/2 title tabular rounded px-1.5 text-[13px]"
           style={{ left, top: 2, background: "var(--bg-2)", color: "var(--fg)", border: "1px solid var(--line)", whiteSpace: "nowrap" }}
         >
           {fmt(value)}

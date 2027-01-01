@@ -27,7 +27,7 @@ export default function Grade2TopicsPage() {
           <div className="eyebrow">{mn ? "Хичээлүүд · 2-р анги" : "Courses · Grade 2"}</div>
         </div>
 
-        <h1 className="serif" style={{ fontWeight: 400, fontSize: "clamp(32px, 5vw, 56px)", letterSpacing: "-0.04em", lineHeight: 1, color: "var(--fg)" }}>
+        <h1 className="title" style={{ fontSize: "clamp(27px, 4.2vw, 44px)", letterSpacing: "-0.04em", lineHeight: 1, color: "var(--fg)" }}>
           {mn ? "2-р ангийн сэдвүүд" : "Grade 2 Topics"}
         </h1>
         <p className="mt-3 mb-8" style={{ color: "var(--fg-1)", fontSize: 16 }}>
@@ -45,10 +45,10 @@ export default function Grade2TopicsPage() {
             if (!entry.live) {
               return (
                 <div key={entry.slug} className="card-edit p-5 flex flex-col gap-1.5" style={{ opacity: 0.5, cursor: "default" }}>
-                  <span className="mono text-[10px] uppercase" style={{ color: "var(--fg-3)", letterSpacing: "0.08em" }}>
+                  <span className="meta text-[12px]" style={{ color: "var(--fg-3)" }}>
                     {mn ? "Тун удахгүй" : "Coming soon"}
                   </span>
-                  <span className="serif" style={{ fontSize: 22, fontWeight: 400, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+                  <span className="title" style={{ fontSize: 19, letterSpacing: "-0.02em", color: "var(--fg)" }}>
                     {entry.title}
                   </span>
                   <span className="text-[13px]" style={{ color: "var(--fg-2)" }}>{entry.blurb}</span>
@@ -59,14 +59,14 @@ export default function Grade2TopicsPage() {
             const lessonCount = topic?.lessons.length ?? 0;
             return (
               <TopicLink courseKey="3" topicSlug={entry.slug} key={entry.slug} href={`/math/2/${entry.slug}`} className="card-edit p-5 flex flex-col gap-1.5 transition-colors group" style={{ textDecoration: "none" }}>
-                <span className="mono text-[10px] uppercase" style={{ color: "var(--accent)", letterSpacing: "0.08em" }}>
+                <span className="meta text-[12px]" style={{ color: "var(--accent)" }}>
                   {mn ? `${lessonCount} хичээл` : `${lessonCount} lessons`}
                 </span>
-                <span className="serif" style={{ fontSize: 22, fontWeight: 400, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+                <span className="title" style={{ fontSize: 19, letterSpacing: "-0.02em", color: "var(--fg)" }}>
                   {topic?.title ?? entry.title}
                 </span>
                 <span className="text-[13px]" style={{ color: "var(--fg-2)" }}>{topic?.blurb ?? entry.blurb}</span>
-                <span className="mono text-[11px] uppercase inline-flex items-center gap-1 mt-1" style={{ color: "var(--accent)", letterSpacing: "0.06em" }}>
+                <span className="meta text-[12px] inline-flex items-center gap-1 mt-1" style={{ color: "var(--accent)" }}>
                   {mn ? "Эхлэх" : "Start"}
                   <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                 </span>

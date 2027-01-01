@@ -101,8 +101,8 @@ export default function ComingSoonHub({ slug }: { slug: HubKey }) {
             {hub.name} · {L(T.comingSoon)}
           </span>
           <h1
-            className="serif mt-6"
-            style={{ fontSize: "clamp(40px, 6vw, 80px)", fontWeight: 400, letterSpacing: "-0.04em", lineHeight: 1.02, margin: 0 }}
+            className="title mt-6"
+            style={{ fontSize: "clamp(34px, 5vw, 62px)", letterSpacing: "-0.04em", lineHeight: 1.02, margin: 0 }}
           >
             {/* Colour only, matching the home page: the accent already
                 marks the word, and setting it in italic on top marked it
@@ -150,8 +150,8 @@ export default function ComingSoonHub({ slug }: { slug: HubKey }) {
       >
         <div className="max-w-xl mx-auto">
           <h2
-            className="serif"
-            style={{ fontSize: "clamp(26px, 3.5vw, 36px)", fontWeight: 400, letterSpacing: "-0.02em", margin: 0 }}
+            className="title"
+            style={{ fontSize: "clamp(22px, 2.9vw, 28px)", letterSpacing: "-0.02em", margin: 0 }}
           >
             {L(T.notifyH)}
           </h2>

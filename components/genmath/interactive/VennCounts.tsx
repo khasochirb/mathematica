@@ -76,7 +76,7 @@ export default function VennCounts({ config }: { config: VennCountsConfig }) {
       )}
     </>,
     <>
-      <span className="serif tabular text-[15px]" style={{ color: "var(--fg)" }}>
+      <span className="title tabular text-[15px]" style={{ color: "var(--fg)" }}>
         |{labelA} ∪ {labelB}| = {sizeA} + {sizeB} − {both} = <b style={{ color: "var(--accent)" }}>{union}</b>
       </span>
     </>,
@@ -157,7 +157,7 @@ export default function VennCounts({ config }: { config: VennCountsConfig }) {
         <>
           <div className="mt-2 rounded-xl p-3 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
             {region ? (
-              <div className="serif tabular text-[15px]" style={{ color: "var(--fg)" }}>
+              <div className="title tabular text-[15px]" style={{ color: "var(--fg)" }}>
                 {regionChips.find((c) => c.key === region)?.label}:{" "}
                 <b style={{ color: "var(--accent)" }}>{regionChips.find((c) => c.key === region)?.value}</b>{" "}
                 <span className="text-[12px]" style={{ color: "var(--fg-2)" }}>

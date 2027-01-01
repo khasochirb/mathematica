@@ -58,7 +58,7 @@ export default function FactorFinder({ config }: { config: FactorFinderConfig })
         {factors.map((f, i) => (
           <g key={f}>
             <circle cx={xs[i]} cy={baseY} r={13} fill={`${color}22`} stroke={color} strokeWidth={1.6} />
-            <text x={xs[i]} y={baseY} textAnchor="middle" dominantBaseline="central" fontSize="13" fontFamily="serif" fill="var(--fg)">{f}</text>
+            <text x={xs[i]} y={baseY} textAnchor="middle" dominantBaseline="central" fontSize="13" fontFamily="var(--font-book), serif" fill="var(--fg)">{f}</text>
           </g>
         ))}
       </svg>
@@ -68,7 +68,7 @@ export default function FactorFinder({ config }: { config: FactorFinderConfig })
   return (
     <div className="rounded-2xl p-4 sm:p-5" style={{ background: "var(--bg-1)", border: "1px solid var(--line)" }}>
       {/* Test track: candidate divisors 1..M */}
-      <div className="text-center text-[13px]" style={{ color: "var(--fg-2)" }}>{mn ? <>Тоо бүрийг шалга: <b className="serif tabular" style={{ color: "var(--fg-1)" }}>{n}</b> тоог үлдэгдэлгүй хуваах уу?</> : <>Test each number: does it divide <b className="serif tabular" style={{ color: "var(--fg-1)" }}>{n}</b> evenly?</>}</div>
+      <div className="text-center text-[13px]" style={{ color: "var(--fg-2)" }}>{mn ? <>Тоо бүрийг шалга: <b className="title tabular" style={{ color: "var(--fg-1)" }}>{n}</b> тоог үлдэгдэлгүй хуваах уу?</> : <>Test each number: does it divide <b className="title tabular" style={{ color: "var(--fg-1)" }}>{n}</b> evenly?</>}</div>
       <div className="mt-3 flex flex-wrap justify-center gap-2">
         {Array.from({ length: M }).map((_, idx) => {
           const d = idx + 1;
@@ -77,7 +77,7 @@ export default function FactorFinder({ config }: { config: FactorFinderConfig })
           const bd = state === "yes" ? color : "var(--line)";
           const col = state === "yes" ? "#fff" : state === "no" ? "var(--fg-3)" : "var(--fg-3)";
           return (
-            <span key={d} className="serif tabular grid place-items-center relative" style={{ width: 34, height: 34, borderRadius: 8, background: bg, border: `1.5px solid ${bd}`, color: col, opacity: state === "todo" ? 0.5 : 1, textDecoration: state === "no" ? "line-through" : "none" }}>
+            <span key={d} className="title tabular grid place-items-center relative" style={{ width: 34, height: 34, borderRadius: 8, background: bg, border: `1.5px solid ${bd}`, color: col, opacity: state === "todo" ? 0.5 : 1, textDecoration: state === "no" ? "line-through" : "none" }}>
               {d}
             </span>
           );
@@ -90,7 +90,7 @@ export default function FactorFinder({ config }: { config: FactorFinderConfig })
           {pairs.map((p) => (
             <div key={p.d} className="flex items-center justify-center gap-1.5 text-[14px]" style={{ color: "var(--fg-1)" }}>
               <Check className="h-4 w-4" style={{ color }} />
-              <b className="serif tabular">{p.d} × {p.partner} = {n}</b>
+              <b className="title tabular">{p.d} × {p.partner} = {n}</b>
               <span style={{ color: "var(--fg-3)" }}>{mn ? <>→ хуваагчид: {p.d} ба {p.partner}</> : <>→ factors {p.d} and {p.partner}</>}</span>
             </div>
           ))}
@@ -100,7 +100,7 @@ export default function FactorFinder({ config }: { config: FactorFinderConfig })
       {/* Ordered factor list building up */}
       {factors.length > 0 && (
         <div className="mt-3 rounded-xl p-3 text-center text-[14px]" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg-1)" }}>
-          {mn ? "Хуваагчид дарааллаар:" : "Factors in order:"} <b className="serif tabular" style={{ color }}>{factors.join(", ")}</b>
+          {mn ? "Хуваагчид дарааллаар:" : "Factors in order:"} <b className="title tabular" style={{ color }}>{factors.join(", ")}</b>
           {done && <span style={{ color: "var(--fg-3)" }}> &nbsp;{mn ? <>(нийт {factors.length})</> : <>({factors.length} in all)</>}</span>}
         </div>
       )}
@@ -133,9 +133,9 @@ export default function FactorFinder({ config }: { config: FactorFinderConfig })
           <div className="flex justify-center">{rainbow()}</div>
           <div className="mt-2 text-center text-[13px]" style={{ color: "var(--fg-2)" }}>
             {mn ? (
-              <>Нум бүр үржвэр нь {n} болох <b style={{ color: "var(--fg-1)" }}>хуваагчийн хосыг</b> холбоно. Шалгаж буй тоо <b className="serif tabular" style={{ color: "var(--fg-1)" }}>√{n} ≈ {Math.sqrt(n).toFixed(1)}</b> гэсэн хязгаарыг давмагц шинэ хуваагч бүр нь аль хэдийн олсон хуваагчийн хос л байна — тиймээс зогсож болно.</>
+              <>Нум бүр үржвэр нь {n} болох <b style={{ color: "var(--fg-1)" }}>хуваагчийн хосыг</b> холбоно. Шалгаж буй тоо <b className="title tabular" style={{ color: "var(--fg-1)" }}>√{n} ≈ {Math.sqrt(n).toFixed(1)}</b> гэсэн хязгаарыг давмагц шинэ хуваагч бүр нь аль хэдийн олсон хуваагчийн хос л байна — тиймээс зогсож болно.</>
             ) : (
-              <>Each arc joins a <b style={{ color: "var(--fg-1)" }}>factor pair</b> that multiplies to {n}. Once the tested number passes <b className="serif tabular" style={{ color: "var(--fg-1)" }}>√{n} ≈ {Math.sqrt(n).toFixed(1)}</b>, every new factor is just the partner of one you already have — so you can stop.</>
+              <>Each arc joins a <b style={{ color: "var(--fg-1)" }}>factor pair</b> that multiplies to {n}. Once the tested number passes <b className="title tabular" style={{ color: "var(--fg-1)" }}>√{n} ≈ {Math.sqrt(n).toFixed(1)}</b>, every new factor is just the partner of one you already have — so you can stop.</>
             )}
           </div>
         </div>

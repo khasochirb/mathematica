@@ -93,7 +93,7 @@ function SessionContent() {
             className="w-8 h-8 border-2 rounded-full animate-spin mx-auto mb-3"
             style={{ borderColor: "var(--accent)", borderTopColor: "transparent" }}
           />
-          <p className="mono text-[12px]" style={{ color: "var(--fg-3)", letterSpacing: "0.06em" }}>
+          <p className="meta text-[12px]" style={{ color: "var(--fg-3)" }}>
             LOADING PROBLEM...
           </p>
         </div>
@@ -113,21 +113,21 @@ function SessionContent() {
         <div className="flex items-center justify-between mb-5">
           <div>
             <div className="eyebrow mb-1">Problem · {String(questionCount + 1).padStart(2, "0")}</div>
-            <p className="mono text-[11px]" style={{ color: "var(--fg-2)", letterSpacing: "0.04em" }}>
+            <p className="meta text-[12px]" style={{ color: "var(--fg-2)" }}>
               DIFFICULTY {problem.difficulty}/5 · {problem.answerType === "MCQ" ? "MCQ" : "FREE RESPONSE"}
             </p>
           </div>
           <div className="flex items-center gap-4">
             <div className="flex items-baseline gap-1">
-              <span className="serif tabular" style={{ fontSize: 22, color: "var(--accent)", letterSpacing: "-0.02em" }}>
+              <span className="title tabular" style={{ fontSize: 19, color: "var(--accent)", letterSpacing: "-0.02em" }}>
                 +{totalXp}
               </span>
-              <span className="mono text-[10px]" style={{ color: "var(--fg-3)", letterSpacing: "0.06em" }}>XP</span>
+              <span className="meta text-[12px]" style={{ color: "var(--fg-3)" }}>XP</span>
             </div>
             <button
               onClick={finishSession}
-              className="mono text-[11px] uppercase transition-colors"
-              style={{ color: "var(--fg-3)", letterSpacing: "0.06em" }}
+              className="meta text-[12px] transition-colors"
+              style={{ color: "var(--fg-3)" }}
             >
               End session
             </button>
@@ -144,7 +144,7 @@ function SessionContent() {
 
         {/* Problem card */}
         <div className="card-edit p-6 mb-4">
-          <p className="serif" style={{ fontWeight: 400, fontSize: 19, lineHeight: 1.5, color: "var(--fg)" }}>
+          <p className="" style={{ fontSize: 19, lineHeight: 1.5, color: "var(--fg)" }}>
             {problem.question}
           </p>
 
@@ -179,11 +179,10 @@ function SessionContent() {
                     style={{ background: bg, border: `1px solid ${border}`, color }}
                   >
                     <span
-                      className="mono w-6 h-6 rounded flex items-center justify-center text-[11px] flex-shrink-0"
+                      className="meta w-6 h-6 rounded flex items-center justify-center text-[12px] flex-shrink-0"
                       style={{
                         background: result && isCorrect ? "var(--bg-1)" : "var(--bg-2)",
                         border: `1px solid ${border}`,
-                        letterSpacing: "0.04em",
                       }}
                     >
                       {letter}
@@ -225,7 +224,7 @@ function SessionContent() {
               color: "var(--warn)",
             }}
           >
-            <p className="mono text-[10px] uppercase mb-1" style={{ letterSpacing: "0.08em", opacity: 0.8 }}>
+            <p className="meta text-[12px] mb-1" style={{ opacity: 0.8 }}>
               Hint {hintIndex + 1}
             </p>
             <p>{problem.hints[hintIndex]}</p>
@@ -245,13 +244,13 @@ function SessionContent() {
           >
             <div className="flex items-center gap-2 mb-1">
               {result.isCorrect ? <CheckCircle className="h-4 w-4" /> : <XCircle className="h-4 w-4" />}
-              <span className="mono text-[11px] uppercase" style={{ letterSpacing: "0.06em" }}>
+              <span className="meta text-[12px]">
                 {result.isCorrect ? `CORRECT · +${result.xpDelta} XP` : "INCORRECT"}
               </span>
             </div>
             {!result.isCorrect && (
               <p className="text-[13px]">
-                The answer was <strong className="mono">{result.correctAnswer}</strong>
+                The answer was <strong className="meta">{result.correctAnswer}</strong>
               </p>
             )}
             {result.explanation && (
@@ -266,8 +265,8 @@ function SessionContent() {
               <button
                 onClick={() => setHintIndex((i) => Math.min(i + 1, problem.hints.length - 1))}
                 disabled={hintIndex >= problem.hints.length - 1}
-                className="flex items-center gap-1.5 px-3 py-2 mono text-[11px] uppercase rounded-md transition-colors disabled:opacity-40"
-                style={{ color: "var(--warn)", letterSpacing: "0.06em" }}
+                className="flex items-center gap-1.5 px-3 py-2 meta text-[12px] rounded-md transition-colors disabled:opacity-40"
+                style={{ color: "var(--warn)" }}
               >
                 <Lightbulb className="h-3.5 w-3.5" />
                 {hintIndex === -1 ? "Get a hint" : "Next hint"}

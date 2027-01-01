@@ -48,8 +48,8 @@ export default function RecommendedNextCard({ rec }: { rec: CourseRecommendation
               {i18n.eyebrow[L]}
             </div>
             <p
-              className="serif mt-1"
-              style={{ fontWeight: 400, fontSize: 20, letterSpacing: "-0.01em", color: "var(--fg)" }}
+              className="title mt-1"
+              style={{ fontSize: 17, letterSpacing: "-0.01em", color: "var(--fg)" }}
             >
               {L === "mn" ? rec.courseTitleMn : rec.courseTitleEn}
             </p>
@@ -66,7 +66,7 @@ export default function RecommendedNextCard({ rec }: { rec: CourseRecommendation
 
       {gainSteps.length > 0 && (
         <div className="mt-4 pt-3" style={{ borderTop: "1px solid var(--accent-line)" }}>
-          <div className="mono text-[10px] uppercase mb-2" style={{ color: "var(--accent)", letterSpacing: "0.08em" }}>
+          <div className="meta text-[12px] mb-2" style={{ color: "var(--accent)" }}>
             {i18n.toRaise[L]}
           </div>
           <ul className="space-y-1.5">
@@ -79,7 +79,7 @@ export default function RecommendedNextCard({ rec }: { rec: CourseRecommendation
                 >
                   <Target className="h-3.5 w-3.5 flex-shrink-0" style={{ color: "var(--accent)" }} />
                   <span className="flex-1 min-w-0">{stepLabel(s, L)}</span>
-                  <span className="mono tabular text-[12px] flex-shrink-0" style={{ color: "var(--accent)" }}>
+                  <span className="meta tabular text-[12px] flex-shrink-0" style={{ color: "var(--accent)" }}>
                     +{s.delta} {i18n.pts[L]}
                   </span>
                 </Link>

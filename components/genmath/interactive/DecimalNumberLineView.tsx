@@ -49,7 +49,7 @@ export default function DecimalNumberLineView({
       {ticks.map((t, i) => (
         <g key={i}>
           <line x1={x(t)} y1={y - 5} x2={x(t)} y2={y + 5} stroke="var(--fg-3)" strokeWidth="1" />
-          <text x={x(t)} y={y + 20} textAnchor="middle" fontSize="10" fill="var(--fg-3)" fontFamily="ui-monospace, monospace">
+          <text x={x(t)} y={y + 20} textAnchor="middle" fontSize="10" fill="var(--fg-3)" fontFamily="var(--font-book), serif">
             {t % 1 === 0 ? t.toFixed(0) : t.toFixed(1)}
           </text>
         </g>
@@ -75,7 +75,7 @@ export default function DecimalNumberLineView({
             <g key={`p${i}`}>
               <line x1={x(p.value)} y1={y - 14 - lift} x2={x(p.value)} y2={y} stroke={c} strokeWidth="2" />
               <circle cx={x(p.value)} cy={y} r="4.5" fill={c} stroke="var(--bg)" strokeWidth="1.5" />
-              <text x={x(p.value)} y={y - 19 - lift} textAnchor="middle" fontSize="11.5" fill={c} fontFamily="Georgia, serif">
+              <text x={x(p.value)} y={y - 19 - lift} textAnchor="middle" fontSize="11.5" fill={c} fontFamily="var(--font-book), serif">
                 {p.label ?? p.value}
               </text>
             </g>

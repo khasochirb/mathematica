@@ -20,7 +20,7 @@ export default function Alg1UnitPage() {
     return (
       <div className="min-h-screen pt-20 flex items-center justify-center" style={{ background: "var(--bg)" }}>
         <div className="text-center">
-          <p className="serif" style={{ fontWeight: 400, fontSize: 22, color: "var(--fg)" }}>
+          <p className="title" style={{ fontSize: 19, color: "var(--fg)" }}>
             {chrome("Unit not found", lang)}
           </p>
           <Link href="/math/algebra-1" className="btn btn-line mt-5 inline-flex items-center gap-1.5">
@@ -50,10 +50,9 @@ export default function Alg1UnitPage() {
 
         {/* Unit heading */}
         <h1
-          className="serif"
+          className="title"
           style={{
-            fontWeight: 400,
-            fontSize: "clamp(30px, 5vw, 52px)",
+            fontSize: "clamp(25px, 4.2vw, 41px)",
             letterSpacing: "-0.04em",
             lineHeight: 1.02,
             color: "var(--fg)",
@@ -99,14 +98,14 @@ export default function Alg1UnitPage() {
                 }}
               >
                 <span
-                  className="mono text-[11px] flex-shrink-0 tabular"
-                  style={{ color: "var(--fg-3)", letterSpacing: "0.04em", minWidth: 24 }}
+                  className="meta text-[12px] flex-shrink-0 tabular"
+                  style={{ color: "var(--fg-3)", minWidth: 24 }}
                 >
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span
-                  className="serif flex-1"
-                  style={{ fontWeight: 400, fontSize: 17, letterSpacing: "-0.01em", color: "var(--fg)" }}
+                  className="title flex-1"
+                  style={{ fontSize: 16.5, letterSpacing: "-0.01em", color: "var(--fg)" }}
                 >
                   {lesson.title}
                 </span>

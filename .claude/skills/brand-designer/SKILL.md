@@ -33,8 +33,16 @@ never "babyish".
   (`primary`, `accent`, `surface`, `navy`, `gray` scales). The accent is
   hue-parameterized (`--accent-h`) — the brand can retune its hue in ONE
   place.
-- Typography: Inter (`--font-inter`) via next/font, system-ui fallback.
-  Math is KaTeX and exempt from brand typography.
+- Typography: **two fonts, no more** (owner, 1 Jan 2027). Inter
+  (`--font-inter`) for the whole interface: titles, text, numbers,
+  buttons. The book face (`lib/book-font.ts`, class `.book` / `.q-math`)
+  for problem statements, options, solutions and figure labels. KaTeX sets
+  the formulas. `scripts/verify-two-fonts.test.ts` fails on a third font.
+  The printed booklets keep their own exam typography.
+- Test pages: every test is built from `components/test/TestKit.tsx` and
+  every test list from `components/test/TestList.tsx`. A page supplies data,
+  never its own buttons, clock or frame
+  (`scripts/verify-test-structure.test.ts`).
 - Mascot: **does not exist yet, but its direction is DECIDED** — the
   owner's hand sketch (2026-08-03): a "radiant figure" — a circle head
   haloed by rays, floating above a rounded body, no face. This

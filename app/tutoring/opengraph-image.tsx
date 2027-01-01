@@ -4,12 +4,11 @@ import { ImageResponse } from "next/og";
 
 // Social link-preview card for /tutoring — this is what unfurls when the page
 // link is shared on Facebook / Messenger / iMessage. Prerendered to a 1200x630
-// PNG at build time. Brand-matched: dark surface, indigo accent, serif headline.
+// PNG at build time. Brand-matched: dark surface, indigo accent.
 //
 // Fonts are bundled in-repo (assets/fonts) and read from disk so OG generation
 // never depends on build-time network access — @vercel/og has no default font
-// and requires at least one. Instrument Serif = brand serif (headline + quote);
-// Inter = labels / url.
+// and requires at least one.
 
 export const runtime = "nodejs";
 export const alt = "Online Math Tutoring for Students Abroad — Mongol Potential";
@@ -19,7 +18,6 @@ export const contentType = "image/png";
 const HEADLINE = "The best math support your child will have.";
 const QUOTE = "A 100-point jump on her state test.";
 
-const serifFont = readFileSync(join(process.cwd(), "assets/fonts/InstrumentSerif-Regular.ttf"));
 const sansFont = readFileSync(join(process.cwd(), "assets/fonts/Inter-Regular.ttf"));
 
 export default function OpengraphImage() {
@@ -72,9 +70,9 @@ export default function OpengraphImage() {
           <div
             style={{
               display: "flex",
-              fontFamily: "Instrument Serif",
-              fontSize: 76,
-              lineHeight: 1.04,
+              fontSize: 68,
+              lineHeight: 1.1,
+              letterSpacing: -2,
               color: "#f5f6f8",
               maxWidth: 980,
             }}
@@ -85,7 +83,7 @@ export default function OpengraphImage() {
             <div style={{ display: "flex", width: 4, height: 78, background: "#6366f1", borderRadius: 2 }} />
             <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
               <div
-                style={{ display: "flex", fontFamily: "Instrument Serif", fontSize: 34, color: "#d7dae2" }}
+                style={{ display: "flex", fontSize: 30, color: "#d7dae2" }}
               >
                 {`“${QUOTE}”`}
               </div>
@@ -110,7 +108,6 @@ export default function OpengraphImage() {
     {
       ...size,
       fonts: [
-        { name: "Instrument Serif", data: serifFont, style: "normal", weight: 400 },
         { name: "Inter", data: sansFont, style: "normal", weight: 400 },
       ],
     },

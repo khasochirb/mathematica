@@ -21,7 +21,7 @@ export default function DecimalShiftDivide({ config }: { config: DecimalDivideCo
   const divisorWhole = step >= shifts;
 
   const Pair = ({ a, b, accent }: { a: number; b: number; accent?: boolean }) => (
-    <span className="serif tabular" style={{ fontSize: 26, color: accent ? color : "var(--fg)" }}>
+    <span className="title tabular" style={{ fontSize: 26, color: accent ? color : "var(--fg)" }}>
       {fmt(a)} <span style={{ color: "var(--fg-3)" }}>÷</span> {fmt(b)}
     </span>
   );
@@ -33,7 +33,7 @@ export default function DecimalShiftDivide({ config }: { config: DecimalDivideCo
         {revealed && (
           <span className="gm-fade flex items-center gap-2">
             <span style={{ color: "var(--fg-3)" }}>=</span>
-            <span className="serif tabular rounded-lg px-3 py-1" style={{ fontSize: 26, background: "var(--accent-wash)", color: "var(--accent)", border: "1px solid var(--accent-line)" }}>
+            <span className="title tabular rounded-lg px-3 py-1" style={{ fontSize: 26, background: "var(--accent-wash)", color: "var(--accent)", border: "1px solid var(--accent-line)" }}>
               {fmt(quotient)}
             </span>
           </span>
@@ -88,7 +88,7 @@ export default function DecimalShiftDivide({ config }: { config: DecimalDivideCo
       {revealed && (
         <div className="gm-fade mt-3 text-center text-[13px]" style={{ color: "var(--fg-2)" }}>
           {mn ? "Хоёуланг нь ижил тоогоор үржүүлэхэд хариу өөрчлөгдөхгүй:" : "Scaling both by the same amount keeps the answer the same:"}{" "}
-          <b className="serif tabular" style={{ color: "var(--fg-1)" }}>
+          <b className="title tabular" style={{ color: "var(--fg-1)" }}>
             {fmt(dividend)} ÷ {fmt(divisor)} = {fmt(scaledDividend)} ÷ {fmt(scaledDivisor)} = {fmt(quotient)}
           </b>
         </div>

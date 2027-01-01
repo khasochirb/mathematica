@@ -40,8 +40,8 @@ export default function TopicLearnPage() {
     return (
       <div className="min-h-screen pt-20 flex items-center justify-center" style={{ background: "var(--bg)" }}>
         <div className="text-center">
-          <p className="serif" style={{ fontWeight: 400, fontSize: 22, color: "var(--fg)" }}>
-            Сэдэв <em className="serif-italic" style={{ color: "var(--accent)" }}>олдсонгүй</em>.
+          <p className="title" style={{ fontSize: 19, color: "var(--fg)" }}>
+            Сэдэв <em className="title-em" style={{ color: "var(--accent)" }}>олдсонгүй</em>.
           </p>
           <Link href="/practice/esh/learn" className="btn btn-line mt-5 inline-flex">
             <ArrowLeft className="mr-1 h-3.5 w-3.5" /> Буцах
@@ -75,10 +75,9 @@ export default function TopicLearnPage() {
         </div>
 
         <h1
-          className="serif"
+          className="title"
           style={{
-            fontWeight: 400,
-            fontSize: "clamp(36px, 5vw, 56px)",
+            fontSize: "clamp(30px, 4.2vw, 44px)",
             letterSpacing: "-0.04em",
             lineHeight: 1,
             color: "var(--fg)",
@@ -87,7 +86,7 @@ export default function TopicLearnPage() {
           {title}
         </h1>
         {course && (
-          <p className="mt-2 serif" style={{ color: "var(--fg-2)", fontSize: 20 }}>
+          <p className="mt-2 title" style={{ color: "var(--fg-2)", fontSize: 17 }}>
             {course.titleMn}
           </p>
         )}
@@ -102,7 +101,7 @@ export default function TopicLearnPage() {
             keeps the claim honest by failing if a section listed here has
             no unit behind it. */}
         {course && course.moeSections.length > 0 && (
-          <p className="mt-3 mono" style={{ color: "var(--fg-3)", fontSize: 12 }}>
+          <p className="mt-3 meta" style={{ color: "var(--fg-3)", fontSize: 12 }}>
             Сургалтын хөтөлбөр (БСШУСЯ, А/492): {course.moeSections.join(", ")}
           </p>
         )}
@@ -129,10 +128,10 @@ export default function TopicLearnPage() {
             style={{ background: "var(--accent-wash)", borderColor: "var(--accent-line)" }}
           >
             <div className="flex-1">
-              <p className="serif" style={{ fontWeight: 400, fontSize: 18, color: "var(--fg)" }}>
-                Энэ сэдвээр <em className="serif-italic" style={{ color: "var(--accent)" }}>дадлага</em> хийх
+              <p className="title" style={{ fontSize: 17, color: "var(--fg)" }}>
+                Энэ сэдвээр <em className="title-em" style={{ color: "var(--accent)" }}>дадлага</em> хийх
               </p>
-              <p className="mono text-[11px] mt-1" style={{ color: "var(--fg-2)", letterSpacing: "0.04em" }}>
+              <p className="meta text-[12px] mt-1" style={{ color: "var(--fg-2)" }}>
                 {questionCount} БОДЛОГО БЭЛЭН
               </p>
             </div>

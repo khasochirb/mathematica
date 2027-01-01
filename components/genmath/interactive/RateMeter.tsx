@@ -52,7 +52,7 @@ function Stepper({ label, unit, value, min, max, onDec, onInc, accentPlus }: Ste
 
         <div className="flex min-w-0 flex-1 flex-col items-center text-center">
           <span
-            className="serif tabular"
+            className="title tabular"
             style={{ fontSize: 30, lineHeight: 1, color: "var(--fg)" }}
           >
             {value}
@@ -142,7 +142,7 @@ export default function RateMeter({ config }: { config: RateMeterConfig }) {
       >
         {/* Equation line */}
         <div className="flex flex-wrap items-baseline justify-center gap-x-1.5 gap-y-0.5">
-          <span className="serif tabular" style={{ fontSize: 18, color: "var(--fg-2)" }}>
+          <span className="title tabular" style={{ fontSize: 18, color: "var(--fg-2)" }}>
             {top}
           </span>
           <span className="text-[13px]" style={{ color: "var(--fg-3)" }}>
@@ -151,7 +151,7 @@ export default function RateMeter({ config }: { config: RateMeterConfig }) {
           <span className="text-[13px]" style={{ color: "var(--fg-3)" }}>
             ÷
           </span>
-          <span className="serif tabular" style={{ fontSize: 18, color: "var(--fg-2)" }}>
+          <span className="title tabular" style={{ fontSize: 18, color: "var(--fg-2)" }}>
             {bottom}
           </span>
           <span className="text-[13px]" style={{ color: "var(--fg-3)" }}>
@@ -165,7 +165,7 @@ export default function RateMeter({ config }: { config: RateMeterConfig }) {
         {/* Big rate number */}
         <div
           key={rateDisplay}
-          className="gm-fade mt-1.5 serif tabular"
+          className="gm-fade mt-1.5 title tabular"
           style={{ fontSize: 48, lineHeight: 1, color: "var(--accent)" }}
         >
           {rateDisplay}

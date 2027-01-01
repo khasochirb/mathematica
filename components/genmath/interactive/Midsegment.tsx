@@ -144,7 +144,7 @@ export default function Midsegment({ config }: { config: MidsegmentConfig }) {
           return (
             <g key={n}>
               <circle cx={sx(p.x)} cy={sy(p.y)} r={3.2} fill="var(--fg)" />
-              <text x={sx(p.x) + (p.x < gx ? -14 : 8)} y={sy(p.y) + (p.y < gy ? 16 : -6)} fontSize="13" fontStyle="italic" fontFamily="serif" fill="var(--fg)">{n}</text>
+              <text x={sx(p.x) + (p.x < gx ? -14 : 8)} y={sy(p.y) + (p.y < gy ? 16 : -6)} fontSize="13" fontStyle="italic" fontFamily="var(--font-book), serif" fill="var(--fg)">{n}</text>
             </g>
           );
         })}
@@ -162,9 +162,9 @@ export default function Midsegment({ config }: { config: MidsegmentConfig }) {
       {shown && show === "one" && (
         <div className="mt-3 rounded-xl p-3 text-center text-[14px]" style={{ background: "var(--bg-2)", border: "1px solid var(--line)", color: "var(--fg-1)" }}>
           {mn ? (
-            <>Дундаж шугам <span className="serif tabular" style={{ color }}>{fmt(msegLen)}</span> нь {one.baseName} суурийн (<span className="serif tabular">{fmt(baseLen)}</span>) яг хагас бөгөөд хоёулаа <b>параллель</b>.</>
+            <>Дундаж шугам <span className="title tabular" style={{ color }}>{fmt(msegLen)}</span> нь {one.baseName} суурийн (<span className="title tabular">{fmt(baseLen)}</span>) яг хагас бөгөөд хоёулаа <b>параллель</b>.</>
           ) : (
-            <>Midsegment <span className="serif tabular" style={{ color }}>{fmt(msegLen)}</span> is half of base {one.baseName} <span className="serif tabular">{fmt(baseLen)}</span> — and the two are <b>parallel</b>.</>
+            <>Midsegment <span className="title tabular" style={{ color }}>{fmt(msegLen)}</span> is half of base {one.baseName} <span className="title tabular">{fmt(baseLen)}</span> — and the two are <b>parallel</b>.</>
           )}
         </div>
       )}

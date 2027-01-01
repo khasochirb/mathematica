@@ -48,7 +48,7 @@ export default function FractionSimplify({ config }: { config: FractionSimplifyC
 
       {/* readout */}
       <div className="mt-3 flex items-center justify-center gap-2">
-        <span className="serif tabular" style={{ fontSize: 24, color: simplest ? "var(--accent)" : "var(--fg)" }}>
+        <span className="title tabular" style={{ fontSize: 24, color: simplest ? "var(--accent)" : "var(--fg)" }}>
           {num}/{den}
         </span>
         {simplest && changed && (

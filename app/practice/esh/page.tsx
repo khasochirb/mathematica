@@ -95,7 +95,7 @@ export default function ESHHubPage() {
         const letter = t.key.slice(-1);
         const score = best[t.key];
         return {
-          href: `/practice/esh/test?type=${type}&test=${t.key}`,
+          href: `/practice/esh/test/${t.key.toLowerCase()}`,
           label: { en: letter, mn: VARIANT_MN[letter] ?? letter },
           aria: t.label,
           done: score !== undefined,

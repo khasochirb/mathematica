@@ -92,7 +92,7 @@ export default function HistogramBins({ config }: { config: HistogramBinsConfig 
 
       {/* readout */}
       <div className="mt-2 rounded-xl p-3 text-center" style={{ background: "var(--bg-2)", border: "1px solid var(--line)" }}>
-        <div className="serif tabular text-[15px]" style={{ color: "var(--fg)" }}>
+        <div className="title tabular text-[15px]" style={{ color: "var(--fg)" }}>
           {mn ? (
             <>
               {data.length} утга → <b style={{ color: "var(--accent)" }}>{counts.length}</b> интервал, өргөн{" "}
