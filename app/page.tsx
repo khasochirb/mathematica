@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useLang } from "@/lib/lang-context";
 import MathText from "@/components/esh/MathText";
+import { TAKE_ANY_TEST, TestLinks } from "@/components/hub/TakeAnyTest";
 import { HeroStage, ResultsStage } from "@/components/landing/ProductStage";
 
 type Bi = { en: string; mn: string };
@@ -61,14 +62,6 @@ const i18n = {
     en: "SAT Math, AP Calculus AB/BC, IB Math HL/SL prep — with instruction in Mongolian or English.",
     mn: "SAT Math, AP Calculus AB/BC, IB Math HL/SL-ийн бэлтгэл — заавар нь Монгол эсвэл Англи хэл дээр.",
   },
-  cta_t: {
-    en: "Ready to start your journey?",
-    mn: "Аяллаа эхлүүлэхэд бэлэн үү?",
-  },
-  cta_s: {
-    en: "Free diagnostic. No card required.",
-    mn: "Үнэгүй шалгалт. Карт шаардахгүй.",
-  },
   ways_eye: { en: "Two ways to learn", mn: "Суралцах хоёр арга" },
   ways_h: { en: "Master math your way.", mn: "Математикийг өөрийнхөөрөө эзэмш." },
   way1_eye: { en: "Self-study platform", mn: "Бие даан суралцах" },
@@ -104,14 +97,14 @@ export default function HomePage() {
   const heroHeadline =
     lang === "mn" ? (
       <>
-        Сул талаа нөхөж, <br className="hidden sm:block" />
-        математикаа{" "}
-        <span style={{ color: "var(--accent)" }}>бүрэн эзэмш</span>.
+        <span style={{ color: "var(--accent)" }}>Түвшин бүрд</span> тохирсон{" "}
+        <br className="hidden sm:block" />
+        бие даан сурч, дадлага хийх платформ
       </>
     ) : (
       <>
-        Close the gaps, <br className="hidden sm:block" />
-        <span style={{ color: "var(--accent)" }}>master</span> the math.
+        A self-learning and practice <br className="hidden sm:block" />
+        platform for <span style={{ color: "var(--accent)" }}>every level</span>
       </>
     );
 
@@ -126,9 +119,9 @@ export default function HomePage() {
         <h1
           className="title mx-auto"
           style={{
-            fontSize: "clamp(38px, 5vw, 68px)",
+            fontSize: "clamp(32px, 4.1vw, 58px)",
             letterSpacing: "-0.01em",
-            lineHeight: 1.06,
+            lineHeight: 1.12,
             margin: 0,
             textWrap: "balance",
           }}
@@ -541,26 +534,20 @@ export default function HomePage() {
         <h2
           className="title"
           style={{
-            fontSize: "clamp(40px, 4.2vw, 69px)",
+            fontSize: "clamp(30px, 3.6vw, 52px)",
             letterSpacing: "-0.01em",
-            lineHeight: 0.98,
+            lineHeight: 1.12,
             margin: "0 auto",
-            maxWidth: "16ch",
+            maxWidth: "24ch",
+            textWrap: "balance",
           }}
         >
-          {t("cta_t")}
+          {L(TAKE_ANY_TEST.title)}
         </h2>
         <p style={{ color: "var(--fg-2)", margin: "24px 0 36px", fontSize: 16 }}>
-          {t("cta_s")}
+          {L(TAKE_ANY_TEST.body)}
         </p>
-        <div className="flex gap-3 justify-center">
-          <Link href="/math/placement/high" className="btn btn-primary">
-            {t("hero_cta")}
-          </Link>
-          <Link href="/analytics" className="btn btn-line">
-            {t("hero_cta2")}
-          </Link>
-        </div>
+        <TestLinks className="justify-center" />
       </section>
     </div>
   );

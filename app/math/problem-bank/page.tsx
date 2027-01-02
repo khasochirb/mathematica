@@ -1,4 +1,5 @@
 import BankTiles from "@/components/bank/BankTiles";
+import TakeAnyTest from "@/components/hub/TakeAnyTest";
 import WorksheetBuilder from "@/components/pdf/WorksheetBuilder";
 import { HubShell, HubHeader, HubSection, Ht } from "@/components/hub/HubKit";
 import { getBankTopics, getBankTopicMn } from "@/lib/bank-data";
@@ -32,6 +33,7 @@ export default function ProblemBankPage() {
           />
         }
       />
+      <TakeAnyTest />
       <div className="-mt-3">
         {BANK_GROUPS.map((g) => (
           <HubSection key={g.id} id={g.id} title={g.title} note={g.note}>
