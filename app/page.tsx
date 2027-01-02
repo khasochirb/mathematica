@@ -1,22 +1,11 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useLang } from "@/lib/lang-context";
 import MathText from "@/components/esh/MathText";
-import {
-  PROJECTION,
-  PROJECTION_ERR,
-  PROJECTION_TARGET,
-  areaPath,
-  bandPath,
-  pointsFor,
-  smoothPath,
-  xFor,
-  yFor,
-  type Scale,
-} from "@/lib/score-projection";
+import { HeroStage, ResultsStage } from "@/components/landing/ProductStage";
 
 type Bi = { en: string; mn: string };
 
@@ -34,52 +23,6 @@ const CURRICULA: { label: Bi; href: string; live: boolean }[] = [
   { label: { en: "IB Math", mn: "IB Math" }, href: "/practice/ib", live: true },
 ];
 
-// The two projection charts' scales. Both are module constants so the
-// paths are computed once at import, not on every render, and so the
-// gate test can assert the axis labels against the same numbers the
-// curve is drawn from (scripts/verify-score-projection.test.ts).
-//
-// SPARK: the report card's inline trend. sBot 580 puts 800 at y=8.7,
-// exactly where the dashed target rule sits.
-const SPARK: Scale = { x0: 6, x1: 150, yTop: 4, yBot: 56, sTop: 800, sBot: 580 };
-const SPARK_FLOOR = 62;
-
-// PROJ: the feature-section chart. sBot is derived rather than typed so
-// an 80-point step is exactly 60px — the spacing of the gridlines drawn
-// beside it. Pick sBot by hand and the curve drifts off its own axis,
-// which is the bug this replaces.
-const PROJ: Scale = {
-  x0: 60, x1: 528, yTop: 40, yBot: 236, sTop: 800, sBot: 800 - 196 / 0.75,
-};
-const PROJ_WEEK_LABELS = ["W1", "W2", "W3", "W4", "W5", "W6", "W7", "NOW"];
-
-const SPARK_PTS = pointsFor(PROJECTION, SPARK);
-const PROJ_PTS = pointsFor(PROJECTION, PROJ);
-
-// The sample report's skill rows. Lifted out of the JSX because the
-// "Next up" card below now reads whichever row the visitor picked.
-const SKILLS: { name: Bi; pct: number; weak: boolean }[] = [
-  { name: { en: "Functions & Graphs", mn: "Функц ба график" }, pct: 92, weak: false },
-  { name: { en: "Trigonometry", mn: "Тригонометр" }, pct: 84, weak: false },
-  { name: { en: "Integration · definite", mn: "Тодорхой интеграл" }, pct: 41, weak: true },
-  { name: { en: "Sequences · limits", mn: "Дараалал · хязгаар" }, pct: 38, weak: true },
-  { name: { en: "Probability", mn: "Магадлал" }, pct: 72, weak: false },
-];
-
-// Row 2 (definite integration, 41%) is the default because the card's
-// original "Next up" line named it — the interaction starts where the
-// static card left off rather than resetting it.
-const DEFAULT_SKILL = 2;
-
-// How many problems the queue would hold for a given accuracy. Weaker
-// skill, more problems. Illustrative — this is a sample report, and the
-// real queue comes from the engine — but it must at least be monotone,
-// or clicking down the list would show a student MORE work for a skill
-// they are better at.
-function queueSize(pct: number): number {
-  return Math.min(8, Math.max(3, Math.round((100 - pct) / 12)));
-}
-
 const i18n = {
   hero_eyebrow: { en: "Personalized math mastery", mn: "Ганцаарчилсан математикийн дэмжлэг" },
   hero_sub: {
@@ -91,14 +34,14 @@ const i18n = {
   learners: { en: "test problems in our library", mn: "2000+ бодлоготой бодлогын сан" },
   mistakes: { en: "real exam questions", mn: "Жинхэнэ шалгалтын бодлогууд" },
   avg_lift: { en: "AI-generated practice problems", mn: "AI-аар үүсгэсэн дадлага бодлого" },
-  feat_2_eye: { en: "Score prediction", mn: "Оноо таамаглал" },
+  feat_2_eye: { en: "Test results", mn: "Тестийн үр дүн" },
   feat_2_t: {
-    en: "Predict your exam score in advance.",
-    mn: "Шалгалтын оноогоо урьдчилж таамаглаарай.",
+    en: "See your weak topics after every test.",
+    mn: "Сул сэдвээ тест бүрийн дараа хараарай.",
   },
   feat_2_s: {
-    en: "Our model produces a precise score estimate based on your test and practice results. As you prepare for the exam, you can watch yourself improve.",
-    mn: "Бидний гаргасан модель, таны шалгалт болон дадлагын үр дүн дээр тулгуурлан нарийвчилсан таамаг дүнг гаргаж өгнө. Шалгалтдаа бэлдэхийн хажуугаар хэрхэн сайжирч буйгаа харах боломжтой.",
+    en: "As soon as you finish, you see your score, your right and wrong answers, and how you did in each topic. Open the solution to any problem you missed.",
+    mn: "Тестээ дуусмагц таны оноо, зөв буруу хариулт, сэдэв бүрийн үр дүн гарна. Алдсан бодлогынхоо бодолтыг тэр дор нь нээж үзээрэй.",
   },
   feat_3_eye: { en: "AI problem generator", mn: "AI бодлого үүсгэгч" },
   feat_3_t: {
@@ -151,45 +94,8 @@ export default function HomePage() {
   const t = (key: keyof typeof i18n) => i18n[key][lang === "mn" ? "mn" : "en"];
   const L = (b: Bi) => (lang === "mn" ? b.mn : b.en);
 
-  // ── Panel state ──────────────────────────────────────────────────
-  // Which skill row drives the "Next up" card, which week the chart is
-  // reading out, and how much of the worked solution is uncovered.
-  const [skill, setSkill] = useState(DEFAULT_SKILL);
-  const [week, setWeek] = useState<number | null>(null);
+  // How much of the worked solution is uncovered.
   const [steps, setSteps] = useState(1);
-
-  // The chart responds to a mouse as it moves, but on touch only to a
-  // deliberate tap. Scrubbing on touch would mean swallowing the scroll
-  // gesture (touch-action: none) over a full-width element — on a phone
-  // that traps the page, which is a far worse bug than a chart that
-  // needs a tap.
-  const readWeekFrom = useCallback((clientX: number, el: SVGSVGElement) => {
-    const r = el.getBoundingClientRect();
-    if (!r.width) return;
-    const vx = ((clientX - r.left) * 560) / r.width;
-    let best = 0;
-    let bestD = Infinity;
-    for (let i = 0; i < PROJECTION.length; i++) {
-      const d = Math.abs(xFor(i, PROJ) - vx);
-      if (d < bestD) {
-        bestD = d;
-        best = i;
-      }
-    }
-    setWeek(best);
-  }, []);
-
-  const onChartKey = useCallback((e: React.KeyboardEvent<SVGSVGElement>) => {
-    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-      e.preventDefault();
-      setWeek((w) => {
-        const next = (w === null ? PROJECTION.length - 1 : w) + (e.key === "ArrowRight" ? 1 : -1);
-        return Math.min(PROJECTION.length - 1, Math.max(0, next));
-      });
-    } else if (e.key === "Escape") {
-      setWeek(null);
-    }
-  }, []);
 
   // Colour alone marks the emphasised word. It used to also be set in
   // serif ITALIC, which highlighted the same word twice — the accent had
@@ -198,12 +104,13 @@ export default function HomePage() {
   const heroHeadline =
     lang === "mn" ? (
       <>
-        Сул талаа нөхөж, математикаа{" "}
+        Сул талаа нөхөж, <br className="hidden sm:block" />
+        математикаа{" "}
         <span style={{ color: "var(--accent)" }}>бүрэн эзэмш</span>.
       </>
     ) : (
       <>
-        Close the gaps,{" "}
+        Close the gaps, <br className="hidden sm:block" />
         <span style={{ color: "var(--accent)" }}>master</span> the math.
       </>
     );
@@ -212,279 +119,39 @@ export default function HomePage() {
     <div style={{ background: "var(--bg)", color: "var(--fg)" }}>
       {/* HERO */}
       <section
-        className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-10 lg:gap-[60px] items-end pt-24 pb-20 px-6 sm:px-10 lg:min-h-[78vh]"
-        style={{
-          borderBottom: "1px solid var(--line)",
-          background:
-            "radial-gradient(ellipse 900px 400px at 15% 90%, var(--accent-wash), transparent 70%), var(--bg)",
-        }}
+        className="pt-24 sm:pt-28 px-4 sm:px-10 text-center"
+        style={{ borderBottom: "1px solid var(--line)" }}
       >
-        <div>
-          <div className="eyebrow mb-6">{t("hero_eyebrow")}</div>
-          <h1
-            className="title"
-            style={{
-              fontSize: "clamp(47px, 5vw, 81px)",
-              letterSpacing: "-0.01em",
-              lineHeight: 0.96,
-              margin: 0,
-            }}
-          >
-            {heroHeadline}
-          </h1>
-          <p
-            className="mt-7 mb-7"
-            style={{ color: "var(--fg-1)", fontSize: 17, maxWidth: "50ch" }}
-          >
-            {t("hero_sub")}
-          </p>
-          <div className="flex gap-3">
-            <Link href="/math/placement/high" className="btn btn-primary">
-              {t("hero_cta")}
-            </Link>
-            <Link href="/analytics" className="btn btn-line">
-              {t("hero_cta2")}
-            </Link>
-          </div>
-          <div
-            className="meta mt-5"
-            style={{ fontSize: 12, color: "var(--fg-3)", maxWidth: "40ch" }}
-          >
-            {lang === "mn"
-              ? "Аль ч хөтөлбөр · SAT · AP Calculus · IB · ЭШ"
-              : "Any curriculum · SAT · AP Calculus · IB · ЭШ"}
-          </div>
+        <div className="eyebrow mb-4">{t("hero_eyebrow")}</div>
+        <h1
+          className="title mx-auto"
+          style={{
+            fontSize: "clamp(38px, 5vw, 68px)",
+            letterSpacing: "-0.01em",
+            lineHeight: 1.06,
+            margin: 0,
+            textWrap: "balance",
+          }}
+        >
+          {heroHeadline}
+        </h1>
+        <p
+          className="mt-5 mx-auto text-[16px] sm:text-[18px]"
+          style={{ color: "var(--fg-1)", maxWidth: "62ch", textWrap: "balance" }}
+        >
+          {t("hero_sub")}
+        </p>
+        <div className="mt-7 flex flex-wrap justify-center gap-3">
+          <Link href="/math/placement/high" className="btn btn-primary">
+            {t("hero_cta")}
+          </Link>
+          <Link href="/analytics" className="btn btn-line">
+            {t("hero_cta2")}
+          </Link>
         </div>
-
-        <aside className="flex flex-col justify-end gap-3.5 self-stretch">
-          {/* Sample report card */}
-          <div
-            className="meta"
-            style={{
-              background: "var(--bg-1)",
-              border: "1px solid var(--line)",
-              borderRadius: 14,
-              padding: 20,
-              fontSize: 12,
-            }}
-          >
-            <div
-              className="flex items-center justify-between mb-4"
-              style={{ color: "var(--fg-2)", fontSize: 12 }}
-            >
-              <span>{lang === "mn" ? "Жишээ тайлан · Б. Эрдэнэ" : "Sample report · Erdene B."}</span>
-              <span>{lang === "mn" ? "· Математик" : "· Math"}</span>
-            </div>
-            <div className="flex items-end justify-between gap-5">
-              <div>
-                <p
-                  className="title"
-                  style={{
-                    fontSize: 62,
-                    letterSpacing: "-0.01em",
-                    lineHeight: 1,
-                    color: "var(--fg)",
-                    margin: 0,
-                  }}
-                >
-                  742
-                  <sup
-                    className="meta"
-                    style={{ fontSize: 20, color: "var(--fg-3)", marginLeft: 4, verticalAlign: "top", top: 6, lineHeight: 1 }}
-                  >
-                    /800
-                  </sup>
-                </p>
-                <div
-                  className="mt-1.5"
-                  style={{ color: "var(--fg-2)", fontSize: 12 }}
-                >
-                  {lang === "mn" ? "Таамагласан оноо · ±18" : "Projected score · ±18"}
-                </div>
-              </div>
-              {/* Plotted from PROJECTION, on SPARK's scale: the dashed
-                  rule is the 780 target, and the ringed point is where
-                  the student is now. preserveAspectRatio is deliberately
-                  left at its default — the old chart stretched its
-                  geometry with "none". */}
-              <svg
-                viewBox="0 0 160 64"
-                width="160"
-                height="64"
-                role="img"
-                aria-label={
-                  lang === "mn"
-                    ? `Оноо ${PROJECTION[0]}-аас ${PROJECTION[PROJECTION.length - 1]} хүртэл өссөн, зорилт ${PROJECTION_TARGET}`
-                    : `Score trend rising from ${PROJECTION[0]} to ${PROJECTION[PROJECTION.length - 1]}, target ${PROJECTION_TARGET}`
-                }
-              >
-                <line
-                  x1="0"
-                  y1={yFor(PROJECTION_TARGET, SPARK)}
-                  x2="160"
-                  y2={yFor(PROJECTION_TARGET, SPARK)}
-                  stroke="var(--accent)"
-                  strokeDasharray="2 4"
-                  strokeWidth="1"
-                  opacity="0.6"
-                />
-                <text
-                  x="158"
-                  y={yFor(PROJECTION_TARGET, SPARK) - 1.7}
-                  className="meta"
-                  fontSize="7.5"
-                  fill="var(--accent)"
-                  textAnchor="end"
-                  opacity="0.9"
-                >
-                  {PROJECTION_TARGET}
-                </text>
-                <path d={areaPath(SPARK_PTS, SPARK_FLOOR)} fill="var(--accent)" opacity="0.12" />
-                <path
-                  d={smoothPath(SPARK_PTS)}
-                  fill="none"
-                  stroke="var(--accent)"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <circle
-                  cx={SPARK_PTS[SPARK_PTS.length - 1][0]}
-                  cy={SPARK_PTS[SPARK_PTS.length - 1][1]}
-                  r="8"
-                  fill="none"
-                  stroke="var(--accent)"
-                  strokeOpacity="0.35"
-                  strokeWidth="2"
-                />
-                <circle
-                  cx={SPARK_PTS[SPARK_PTS.length - 1][0]}
-                  cy={SPARK_PTS[SPARK_PTS.length - 1][1]}
-                  r="4"
-                  fill="var(--accent)"
-                />
-              </svg>
-            </div>
-            {/* Each row is a real button: picking one drives the "Next
-                up" card below it. Buttons rather than click handlers on
-                a div so the rows are reachable by keyboard and announced
-                as pressable, and so a tap works without any touch code
-                of our own. */}
-            <div className="mt-5 pt-3.5" style={{ borderTop: "1px solid var(--line)" }}>
-              {SKILLS.map((r, i) => {
-                const on = skill === i;
-                return (
-                  <button
-                    key={r.name.en}
-                    type="button"
-                    onClick={() => setSkill(i)}
-                    aria-pressed={on}
-                    className="grid items-center gap-3 py-2.5 w-full text-left meta transition-colors"
-                    style={{
-                      gridTemplateColumns: "1fr 80px 40px",
-                      fontSize: 12,
-                      borderTop: i === 0 ? "none" : "1px solid var(--line)",
-                      background: "transparent",
-                      cursor: "pointer",
-                      // The selected row is marked by a rule in the
-                      // accent, drawn in the padding so nothing shifts
-                      // when the selection moves.
-                      boxShadow: on ? "inset 2px 0 0 var(--accent)" : "none",
-                      paddingLeft: 8,
-                      marginLeft: -8,
-                      paddingRight: 4,
-                      marginRight: -4,
-                    }}
-                  >
-                    <span
-                      style={{
-                        color: on ? "var(--fg)" : "var(--fg-1)",
-                        minWidth: 0,
-                        overflow: "hidden",
-                        textOverflow: "ellipsis",
-                        whiteSpace: "nowrap",
-                      }}
-                    >
-                      {L(r.name)}
-                    </span>
-                    <span
-                      style={{
-                        height: 5,
-                        background: "var(--bg-3)",
-                        borderRadius: 99,
-                        overflow: "hidden",
-                        position: "relative",
-                      }}
-                    >
-                      <span
-                        style={{
-                          display: "block",
-                          height: "100%",
-                          width: `${r.pct}%`,
-                          background: r.weak ? "var(--warn)" : "var(--accent)",
-                          borderRadius: 99,
-                        }}
-                      />
-                    </span>
-                    {/* The weak rows carry the warn colour on the NUMBER
-                        as well as the bar. With it only on the bar, the
-                        two rows that actually cost marks read the same
-                        as the three that don't at a glance. */}
-                    <span
-                      className="tabular text-right"
-                      style={{ color: r.weak ? "var(--warn)" : "var(--fg-2)" }}
-                    >
-                      {r.pct}%
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div
-            className="flex items-center justify-between meta"
-            style={{
-              background: "var(--bg-1)",
-              border: "1px solid var(--line)",
-              borderRadius: 14,
-              padding: 20,
-              fontSize: 12,
-            }}
-          >
-            {/* Follows the selected skill row above.
-                MONGOLIAN NOTE: the line was "Тодорхой интегралын 5 бодлого",
-                which puts the topic in the genitive. Composing that for an
-                arbitrary topic is real grammar — the case ending depends on
-                the word, and I got exactly this wrong once already (ЭШ-ийн
-                vs ЭШ-ын). So the count moves to its own line as a bare
-                "5 бодлого", which needs no ending, and the topic name is
-                printed verbatim as it appears in the row above. Flagged for
-                the human teacher's pass if a nicer phrasing is wanted. */}
-            <div style={{ minWidth: 0 }}>
-              <div
-                className=""
-                style={{ color: "var(--fg-2)", fontSize: 12 }}
-              >
-                {lang === "mn" ? "Дараагийнх" : "Next up"}
-              </div>
-              <div aria-live="polite">
-                <div
-                  className="title mt-1"
-                  style={{ fontSize: 19, color: "var(--fg)", letterSpacing: "-0.01em" }}
-                >
-                  {L(SKILLS[skill].name)}
-                </div>
-                <div className="tabular mt-0.5" style={{ color: "var(--fg-2)", fontSize: 12 }}>
-                  {queueSize(SKILLS[skill].pct)} {lang === "mn" ? "бодлого" : "problems"}
-                </div>
-              </div>
-            </div>
-            <span className="badge-edit badge-accent live-dot">
-              {lang === "mn" ? "AI · бэлэн" : "AI · ready"}
-            </span>
-          </div>
-        </aside>
+        <div className="mt-10 sm:mt-12">
+          <HeroStage lang={lang === "mn" ? "mn" : "en"} />
+        </div>
       </section>
 
       {/* EXAM STRIP */}
@@ -533,7 +200,7 @@ export default function HomePage() {
             <div
               className="title tabular"
               style={{
-                fontSize: 76,
+                fontSize: "clamp(52px, 5.6vw, 76px)",
                 letterSpacing: "-0.01em",
                 lineHeight: 0.95,
                 color: "var(--fg)",
@@ -606,209 +273,19 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* FEAT 2: SCORE PREDICTION */}
+      {/* FEAT 2: TEST RESULTS */}
       <FeatSection
         reverse
         eyebrow={t("feat_2_eye")}
         title={t("feat_2_t")}
         body={t("feat_2_s")}
         bullets={[
-          lang === "mn"
-            ? "өмнөх жилүүдийн жинхэнэ шалгалтын оноонууд дээр тулгуурласан"
-            : "Calibrated on years of real exam scores",
-          lang === "mn"
-            ? "дадлага хийх бүрд таны оноо шинэчлэгдэнэ"
-            : "Your score updates with every practice session",
+          lang === "mn" ? "Сэдэв бүрийн үр дүн тусдаа гарна" : "A separate result for every topic",
+          lang === "mn" ? "Бодлого бүр бодолттой" : "A worked solution for every problem",
         ]}
-        viz={
-          <>
-            <div className="flex justify-between items-baseline">
-              <div className="title" style={{ fontSize: 21, letterSpacing: "-0.01em" }}>
-                {lang === "mn" ? "Таамагласан оноо · 8 долоо хоног" : "Projected score · 8 weeks"}
-              </div>
-              <span className="badge-edit badge-accent live-dot">
-                {lang === "mn" ? "хянагдаж байна" : "tracking"}
-              </span>
-            </div>
-            {/* Every mark below is computed from PROJECTION on PROJ's
-                scale. The version this replaces drew its curve, its band
-                and its five dots as three unrelated hand-typed paths —
-                the dots did not sit on the line, and neither matched the
-                axis labels printed beside them. */}
-            <svg
-              viewBox="0 0 560 280"
-              width="100%"
-              height="280"
-              style={{ marginTop: 8, cursor: "crosshair", outlineOffset: 4 }}
-              tabIndex={0}
-              onKeyDown={onChartKey}
-              onPointerDown={(e) => readWeekFrom(e.clientX, e.currentTarget)}
-              onPointerMove={(e) => {
-                if (e.pointerType === "mouse") readWeekFrom(e.clientX, e.currentTarget);
-              }}
-              onPointerLeave={(e) => {
-                if (e.pointerType === "mouse") setWeek(null);
-              }}
-              onBlur={() => setWeek(null)}
-              role="img"
-              aria-label={
-                lang === "mn"
-                  ? `Таамагласан оноо 8 долоо хоногт ${PROJECTION[0]}-аас ${PROJECTION[PROJECTION.length - 1]} болж өссөн, зорилт ${PROJECTION_TARGET}, ±${PROJECTION_ERR} итгэлийн зурвастай`
-                  : `Projected score rising from ${PROJECTION[0]} to ${PROJECTION[PROJECTION.length - 1]} over eight weeks against a target of ${PROJECTION_TARGET}, with a ±${PROJECTION_ERR} confidence band`
-              }
-            >
-              <g stroke="var(--line)" strokeWidth="1">
-                {[800, 720, 640, 560].map((s) => (
-                  <line key={s} x1={PROJ.x0 - 16} y1={yFor(s, PROJ)} x2="544" y2={yFor(s, PROJ)} />
-                ))}
-              </g>
-              <g fontSize="10" fill="var(--fg-3)" textAnchor="end">
-                {[800, 720, 640, 560].map((s) => (
-                  <text key={s} x={PROJ.x0 - 24} y={yFor(s, PROJ) + 3}>
-                    {s}
-                  </text>
-                ))}
-              </g>
-              <line
-                x1={PROJ.x0 - 16}
-                y1={yFor(PROJECTION_TARGET, PROJ)}
-                x2="544"
-                y2={yFor(PROJECTION_TARGET, PROJ)}
-                stroke="var(--accent)"
-                strokeDasharray="3 5"
-                strokeWidth="1"
-                opacity="0.75"
-              />
-              <text
-                x="542"
-                y={yFor(PROJECTION_TARGET, PROJ) - 5}
-               
-                fontSize="10"
-                fill="var(--accent)"
-                textAnchor="end"
-              >
-                {lang === "mn" ? `ЗОРИЛТ ${PROJECTION_TARGET}` : `TARGET ${PROJECTION_TARGET}`}
-              </text>
-              <path d={bandPath(PROJECTION, PROJ, PROJECTION_ERR)} fill="var(--accent)" opacity="0.08" />
-              <path d={areaPath(PROJ_PTS, PROJ.yBot)} fill="var(--accent)" opacity="0.1" />
-              <path
-                d={smoothPath(PROJ_PTS)}
-                fill="none"
-                stroke="var(--accent)"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              {PROJ_PTS.slice(0, -1).map((p, i) => (
-                <circle
-                  key={i}
-                  cx={p[0]}
-                  cy={p[1]}
-                  r="2.6"
-                  fill="var(--bg-1)"
-                  stroke="var(--accent)"
-                  strokeWidth="1.6"
-                />
-              ))}
-              <circle
-                cx={PROJ_PTS[PROJ_PTS.length - 1][0]}
-                cy={PROJ_PTS[PROJ_PTS.length - 1][1]}
-                r="8"
-                fill="none"
-                stroke="var(--accent)"
-                strokeOpacity="0.35"
-                strokeWidth="2"
-              />
-              <circle
-                cx={PROJ_PTS[PROJ_PTS.length - 1][0]}
-                cy={PROJ_PTS[PROJ_PTS.length - 1][1]}
-                r="4"
-                fill="var(--accent)"
-              />
-              <g fontSize="10" textAnchor="middle">
-                {PROJ_WEEK_LABELS.map((w, i) => (
-                  <text
-                    key={w}
-                    x={xFor(i, PROJ)}
-                    y="266"
-                    fill={week === i ? "var(--accent)" : "var(--fg-3)"}
-                  >
-                    {w}
-                  </text>
-                ))}
-              </g>
-              {/* Readout. Drawn in SVG rather than as an HTML overlay so
-                  it scales with the viewBox and needs no pixel maths to
-                  place — the chart is fluid-width. */}
-              {week !== null && (
-                <g pointerEvents="none">
-                  <line
-                    x1={PROJ_PTS[week][0]}
-                    y1={PROJ.yTop}
-                    x2={PROJ_PTS[week][0]}
-                    y2={PROJ.yBot + 12}
-                    stroke="var(--fg-3)"
-                    strokeWidth="1"
-                    strokeDasharray="2 3"
-                  />
-                  <circle
-                    cx={PROJ_PTS[week][0]}
-                    cy={PROJ_PTS[week][1]}
-                    r="5.5"
-                    fill="var(--bg-1)"
-                    stroke="var(--accent)"
-                    strokeWidth="2.5"
-                  />
-                  {(() => {
-                    // Keep the label inside the frame at both ends.
-                    const cx = PROJ_PTS[week][0];
-                    const w = 92;
-                    const x = Math.min(544 - w, Math.max(PROJ.x0 - 16, cx - w / 2));
-                    const y = Math.max(PROJ.yTop, PROJ_PTS[week][1] - 44);
-                    return (
-                      <>
-                        <rect
-                          x={x}
-                          y={y}
-                          width={w}
-                          height="30"
-                          rx="7"
-                          fill="var(--bg-2)"
-                          stroke="var(--line-strong)"
-                        />
-                        <text
-                          x={x + w / 2}
-                          y={y + 19}
-                         
-                          fontSize="12"
-                          textAnchor="middle"
-                          fill="var(--fg)"
-                        >
-                          {PROJ_WEEK_LABELS[week]} · {PROJECTION[week]}
-                        </text>
-                      </>
-                    );
-                  })()}
-                </g>
-              )}
-            </svg>
-            <div
-              className="meta"
-              aria-live="polite"
-              style={{ fontSize: 12, color: "var(--fg-3)", marginTop: 2 }}
-            >
-              {/* No instruction line here on purpose: writing one means
-                  writing a Mongolian sentence, and translation is the
-                  human teacher's job, not mine. The readout instead
-                  rests on the newest week, so the row always carries a
-                  real value and the crosshair cursor plus the plotted
-                  points do the discovery. */}
-              {`${PROJ_WEEK_LABELS[week ?? PROJECTION.length - 1]} · ${
-                PROJECTION[week ?? PROJECTION.length - 1]
-              } / 800`}
-            </div>
-          </>
-        }
+        vizPadding={false}
+        vizMinHeight={0}
+        viz={<ResultsStage lang={lang === "mn" ? "mn" : "en"} />}
       />
 
       {/* FEAT 3: AI GENERATOR */}
@@ -1097,6 +574,7 @@ function FeatSection({
   bullets,
   viz,
   vizPadding = true,
+  vizMinHeight = 480,
 }: {
   reverse?: boolean;
   eyebrow: string;
@@ -1105,6 +583,7 @@ function FeatSection({
   bullets: string[];
   viz: React.ReactNode;
   vizPadding?: boolean;
+  vizMinHeight?: number;
 }) {
   return (
     <section
@@ -1116,8 +595,10 @@ function FeatSection({
         <h3
           className="title"
           style={{
-            fontSize: 38,
+            fontSize: "clamp(30px, 3vw, 38px)",
             letterSpacing: "-0.01em",
+            lineHeight: 1.2,
+            textWrap: "balance",
             margin: "14px 0 18px",
             }}
         >
@@ -1168,7 +649,7 @@ function FeatSection({
           background: "var(--bg-1)",
           border: "1px solid var(--line)",
           borderRadius: 18,
-          minHeight: 480,
+          minHeight: vizMinHeight,
           overflow: vizPadding ? "visible" : "hidden",
         }}
       >

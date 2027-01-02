@@ -1,4 +1,4 @@
-// The home page's three panels are operable by touch and keyboard, not
+// The home page's panels are operable by touch and keyboard, not
 // just by a mouse.
 //
 // Most of this audience is on a phone in a classroom or on the bus. An
@@ -17,85 +17,25 @@ import path from "node:path";
 
 const SRC = fs.readFileSync(path.join(process.cwd(), "app", "page.tsx"), "utf-8");
 
-describe("the projection chart is operable without a mouse", () => {
-  it("uses pointer events, which cover touch and pen as well as mouse", () => {
-    expect(SRC).toContain("onPointerDown");
-    expect(SRC).toContain("onPointerMove");
+describe("the pictures are real screens, one set per language", () => {
+  const STAGE = fs.readFileSync(path.join(process.cwd(), "components", "landing", "ProductStage.tsx"), "utf-8");
+
+  it("every file the stage names exists in Mongolian and English", () => {
+    const names = Array.from(STAGE.matchAll(/<Shot\s+name="([a-z-]+)"/g)).map((m) => m[1]);
+    expect(new Set(names).size).toBe(5);
+    for (const n of names)
+      for (const l of ["mn", "en"])
+        expect(fs.existsSync(path.join(process.cwd(), "public", "landing", `${n}-${l}.webp`)), `${n}-${l}`).toBe(true);
   });
 
-  it("has no mouse-only handler that would leave touch users out", () => {
-    // onMouseMove/onMouseEnter/onMouseLeave never fire for a real tap.
-    // (The curriculum links' hover recolouring is a separate, purely
-    // decorative use and is allowed — it changes a colour, not state.)
-    const chart = SRC.slice(SRC.indexOf('viewBox="0 0 560 280"'), SRC.indexOf("</svg>", SRC.indexOf('viewBox="0 0 560 280"')));
-    expect(chart).not.toContain("onMouseMove");
-    expect(chart).not.toContain("onMouseEnter");
-    expect(chart).not.toContain("onMouseLeave");
+  it("no score chart or invented student is back on the page", () => {
+    expect(SRC).not.toMatch(/PROJECTION|742|Б\. Эрдэнэ/);
   });
 
-  it("only scrubs on an actual mouse, so a touch drag still scrolls the page", () => {
-    // touch-action:none over a full-width element traps the page on a
-    // phone. Guarding the move handler on pointerType keeps scrolling.
-    expect(SRC).toContain('e.pointerType === "mouse"');
-    expect(SRC, "must not disable touch scrolling over the chart").not.toContain("touchAction");
-  });
-
-  it("is focusable and driven by the arrow keys", () => {
-    expect(SRC).toContain("tabIndex={0}");
-    expect(SRC).toContain("onKeyDown={onChartKey}");
-    expect(SRC).toContain("ArrowRight");
-    expect(SRC).toContain("ArrowLeft");
-  });
-
-  it("always shows a real reading, so the panel is never blank or instructional", () => {
-    // The fallback is the newest week rather than a "tap here" line —
-    // that line would be Mongolian copy, which is not mine to write.
-    expect(SRC).toContain("week ?? PROJECTION.length - 1");
-  });
-});
-
-describe("the report card's skill rows are real controls", () => {
-  it("rows are buttons, not click handlers bolted to a div", () => {
-    // Bound the slice from the map onwards — "Next up" also appears in a
-    // comment above it, which would make this an empty string and the
-    // assertion vacuous in the wrong direction.
-    const start = SRC.indexOf("{SKILLS.map(");
-    expect(start, "SKILLS.map not found").toBeGreaterThan(-1);
-    const rows = SRC.slice(start, SRC.indexOf("Дараагийнх", start));
-    expect(rows.length).toBeGreaterThan(200);
-    expect(rows).toContain("<button");
-    expect(rows).toContain("type=\"button\"");
-    expect(rows).toContain("onClick={() => setSkill(i)}");
-    expect(rows).toContain("aria-pressed={on}");
-  });
-
-  it("the Next-up card follows the selection and announces the change", () => {
-    expect(SRC).toContain("L(SKILLS[skill].name)");
-    expect(SRC).toContain('aria-live="polite"');
-  });
-
-  it("the queue size is monotone in accuracy", () => {
-    // Clicking down the list must never offer a student MORE work for a
-    // skill they are better at.
-    const m = SRC.match(/function queueSize\(pct: number\): number \{\s*return ([^;]+);/);
-    expect(m, "queueSize not found").not.toBeNull();
-    const queueSize = new Function("pct", `return ${m![1]};`) as (p: number) => number;
-    let prev = Infinity;
-    for (let pct = 0; pct <= 100; pct++) {
-      const q = queueSize(pct);
-      expect(q).toBeGreaterThanOrEqual(3);
-      expect(q).toBeLessThanOrEqual(8);
-      expect(Number.isInteger(q)).toBe(true);
-      expect(q, `queue grew as accuracy rose, at ${pct}%`).toBeLessThanOrEqual(prev);
-      prev = q;
-    }
-  });
-
-  it("the default selection is the skill the static card used to name", () => {
-    expect(SRC).toContain("const DEFAULT_SKILL = 2");
-    const skills = SRC.slice(SRC.indexOf("const SKILLS"), SRC.indexOf("const DEFAULT_SKILL"));
-    // Index 2 is definite integration, which the old "Next up" line named.
-    expect(skills.split("\n")[3]).toContain("Тодорхой интеграл");
+  it("the hero headline highlights with colour only, not colour plus italic", () => {
+    const hero = SRC.slice(SRC.indexOf("const heroHeadline"), SRC.indexOf("return ("));
+    expect(hero).not.toContain("title-em");
+    expect(hero).toContain("var(--accent)");
   });
 });
 
@@ -130,9 +70,5 @@ describe("no Mongolian was authored here beyond the one flagged string", () => {
   it("its two words each already appear elsewhere on the page", () => {
     expect(SRC).toContain("Дараагийн бодлого");
     expect(SRC).toContain("Алхам алхмаар");
-  });
-
-  it("no instruction sentence was invented for the chart", () => {
-    expect(SRC).not.toContain("график дээр дар");
   });
 });
