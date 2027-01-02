@@ -28,7 +28,7 @@ export default function ExtraHelp({ className = "" }: { className?: string }) {
     >
       <h2 className="title text-[22px]" style={{ color: "var(--fg)" }}>{TEXT.title[l]}</h2>
       <p className="mt-1.5 text-[15px]" style={{ color: "var(--fg-1)" }}>{TEXT.body[l]}</p>
-      <div className="mt-6 grid gap-6 md:grid-cols-[1.5fr_1fr_1.1fr]">
+      <div className="mt-6 grid gap-6 md:grid-cols-[1.5fr_1fr_auto]">
         <div>
           <div className="eyebrow mb-2">{TEXT.visit[l]}</div>
           <a href={MAP_URL} target="_blank" rel="noopener noreferrer" className="flex gap-2 text-[14px] leading-relaxed" style={link}>
@@ -48,7 +48,7 @@ export default function ExtraHelp({ className = "" }: { className?: string }) {
         </div>
         <div>
           <div className="eyebrow mb-2">{TEXT.write[l]}</div>
-          <a href={FACEBOOK_MESSAGE_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary text-[13px]">
+          <a href={FACEBOOK_MESSAGE_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary whitespace-nowrap text-[13px]">
             <Facebook className="h-4 w-4" /> {TEXT.facebook[l]}
           </a>
         </div>

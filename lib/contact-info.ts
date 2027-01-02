@@ -2,6 +2,8 @@
 // Provided by Khas, 23 Nov 2026 and 2 Jan 2027, for public use.
 
 export const PHONES = ["9595 9848", "9191 1307", "8862 7927"];
+/** The number the main call buttons use. */
+export const MAIN_PHONE = "8862 7927";
 export const tel = (p: string) => `tel:+976${p.replace(/\s/g, "")}`;
 
 export const ADDRESS = {

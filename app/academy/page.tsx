@@ -12,7 +12,7 @@
 import Link from "next/link";
 import { MapPin, Phone, Mail, Facebook, Instagram, Users, User, ArrowRight } from "lucide-react";
 import { useLang } from "@/lib/lang-context";
-import { ADDRESS, MAP_URL, PHONES, tel } from "@/lib/contact-info";
+import { ADDRESS, MAIN_PHONE, MAP_URL, PHONES, tel } from "@/lib/contact-info";
 
 type Bi = { en: string; mn: string };
 
@@ -123,7 +123,7 @@ export default function AcademyPage() {
             {L(i18n.heroSub)}
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center mt-8">
-            <a href={tel(PHONES[0])} className="btn btn-primary w-full sm:w-auto" style={{ padding: "12px 22px", fontSize: 14 }}>
+            <a href={tel(MAIN_PHONE)} className="btn btn-primary w-full sm:w-auto" style={{ padding: "12px 22px", fontSize: 14 }}>
               <Phone className="h-4 w-4" /> {L(i18n.ctaPrice)}
             </a>
             <button
