@@ -16,9 +16,9 @@ touching any of those; it is not summarised here.
 
 ## 2027-01-01 12:00 UTC — mode: ship
 **Did:** Design update asked for by Khas. (1) Two fonts on the site: Inter for the interface, the book face for problems. (2) Every test (ЭШ, SAT, IB, course exams, unit tests, placement) is built from `components/test/TestKit.tsx`, and every test list from `TestList.tsx`: same start page, bar, buttons, results. (3) `/math`: grades in one row, subjects in three ordered columns, year-end exams beside their courses.
-**Landed where:** branch `claude/grade-6-math-verify-xe1tak` (e68104b). NOT deployed, no migration.
+**Landed where:** branch `claude/grade-6-math-verify-xe1tak` (e68104b); merged to main and DEPLOYED 2 Jan 2027 on Khas's word (c1f466e, dpl_7KxFrwnUSagMpEzSSaQTqDgZ73Ax READY). No migration.
 **Checked:** vitest 1181 + 759, tsc 0, build 0, mn-terms clean; all six tests walked start to results in Mongolian at 1280 and 390, and in English dark at 1280; 64 PDF pages pixel-identical to main.
-**Blocked on:** Khas to say deploy.
+**Blocked on:** nothing. /math, the SAT list and the ЭШ 2025A page checked on the live site; no runtime errors.
 **Others should know:** New test pages supply data to the kit and never draw their own buttons, clock or frame (`scripts/verify-test-structure.test.ts`, `scripts/verify-two-fonts.test.ts`). An ЭШ test other than the first past paper now always asks for sign-in at Start; before, the unfiltered list let some through. Placement has no Previous, Flag or question list because it picks each question from the last answer.
 
 ## 2026-12-28 00:30 UTC — mode: content
