@@ -14,6 +14,13 @@ touching any of those; it is not summarised here.
 
 ---
 
+## 2027-01-02 07:30 UTC — mode: ship
+**Did:** Khas: every visible text outside the maths content in one font, the menu too. Menu now has the size, weight and spacing of the other text; title spacing evened out; arrows, signs and ₮ come from Inter (`lib/ui-font.ts`); the traditional-script footer line is a drawn SVG.
+**Landed where:** branch `claude/grade-6-math-verify-xe1tak`. NOT deployed, no migration.
+**Checked:** font actually drawn measured on 32 pages: only Inter outside maths content, except one emoji in a testimonial. vitest 1181 + 759, tsc 0, build 0, 64 PDF pages identical to before the redesign.
+**Blocked on:** Khas to say deploy.
+**Others should know:** nothing that changes their work.
+
 ## 2027-01-01 12:00 UTC — mode: ship
 **Did:** Design update asked for by Khas. (1) Two fonts on the site: Inter for the interface, the book face for problems. (2) Every test (ЭШ, SAT, IB, course exams, unit tests, placement) is built from `components/test/TestKit.tsx`, and every test list from `TestList.tsx`: same start page, bar, buttons, results. (3) `/math`: grades in one row, subjects in three ordered columns, year-end exams beside their courses.
 **Landed where:** branch `claude/grade-6-math-verify-xe1tak` (e68104b); merged to main and DEPLOYED 2 Jan 2027 on Khas's word (c1f466e, dpl_7KxFrwnUSagMpEzSSaQTqDgZ73Ax READY). No migration.
