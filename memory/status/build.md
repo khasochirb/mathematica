@@ -14,6 +14,13 @@ touching any of those; it is not summarised here.
 
 ---
 
+## 2027-01-02 landing page — mode: ship
+**Did:** Khas: the landing page graphs looked ugly; after eight graph ideas they asked for the real product and picked layout 1. Hero is now centred over a blue stage with real screens (`components/landing/ProductStage.tsx`, captures in `public/landing`, one set per language). The lower score graph is a real results screen with new text. `lib/score-projection.ts` and its test removed with the graphs.
+**Landed where:** branch `claude/grade-6-math-verify-xe1tak`, together with the one-font change. NOT deployed, no migration.
+**Checked:** build, tsc, all vitest, mn-terms; looked at 1440, 768, 390 and 360, both languages, dark at 1440.
+**Blocked on:** Khas to approve the new Mongolian text and say deploy.
+**Others should know:** the captures are pictures: re-capture them when the test, problem bank or results screens change.
+
 ## 2027-01-02 07:30 UTC — mode: ship
 **Did:** Khas: every visible text outside the maths content in one font, the menu too. Menu now has the size, weight and spacing of the other text; title spacing evened out; arrows, signs and ₮ come from Inter (`lib/ui-font.ts`); the traditional-script footer line is a drawn SVG.
 **Landed where:** branch `claude/grade-6-math-verify-xe1tak`. NOT deployed, no migration.
