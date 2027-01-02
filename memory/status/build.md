@@ -16,6 +16,7 @@ touching any of those; it is not summarised here.
 
 ## 2027-01-02 landing page — mode: ship
 **Did:** Khas: the landing page graphs looked ugly; after eight graph ideas they asked for the real product and picked layout 1. Hero is now centred over a blue stage with real screens (`components/landing/ProductStage.tsx`, captures in `public/landing`, one set per language). The lower score graph is a real results screen with new text. `lib/score-projection.ts` and its test removed with the graphs.
+Then, as asked: new headline (self-learning and practice platform for every level) and a "don't know where to start? take any test" prompt (`components/hub/TakeAnyTest.tsx`) at the end of the landing page and the top of the problem bank.
 **Landed where:** branch `claude/grade-6-math-verify-xe1tak`, together with the one-font change. NOT deployed, no migration.
 **Checked:** build, tsc, all vitest, mn-terms; looked at 1440, 768, 390 and 360, both languages, dark at 1440.
 **Blocked on:** Khas to approve the new Mongolian text and say deploy.
