@@ -1,4 +1,5 @@
 import BankTiles from "@/components/bank/BankTiles";
+import ExtraHelp from "@/components/hub/ExtraHelp";
 import TakeAnyTest from "@/components/hub/TakeAnyTest";
 import WorksheetBuilder from "@/components/pdf/WorksheetBuilder";
 import { HubShell, HubHeader, HubSection, Ht } from "@/components/hub/HubKit";
@@ -41,6 +42,7 @@ export default function ProblemBankPage() {
           </HubSection>
         ))}
       </div>
+      <ExtraHelp className="mt-12" />
     </HubShell>
   );
 }

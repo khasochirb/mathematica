@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useLang } from "@/lib/lang-context";
 import MathText from "@/components/esh/MathText";
+import ExtraHelp from "@/components/hub/ExtraHelp";
 import { TAKE_ANY_TEST, TestLinks } from "@/components/hub/TakeAnyTest";
 import { HeroStage, ResultsStage } from "@/components/landing/ProductStage";
 
@@ -548,6 +549,7 @@ export default function HomePage() {
           {L(TAKE_ANY_TEST.body)}
         </p>
         <TestLinks className="justify-center" />
+        <ExtraHelp className="mt-16 lg:mt-24 mx-auto max-w-[1040px]" />
       </section>
     </div>
   );

@@ -12,18 +12,13 @@
 import Link from "next/link";
 import { MapPin, Phone, Mail, Facebook, Instagram, Users, User, ArrowRight } from "lucide-react";
 import { useLang } from "@/lib/lang-context";
+import { ADDRESS, MAP_URL, PHONES, tel } from "@/lib/contact-info";
 
 type Bi = { en: string; mn: string };
 
-// Provided by Khas, 23 Nov 2026, for public use.
-const PHONES = ["8862 7927", "9595 9848", "9191 1307"];
-const MAP_URL =
-  "https://www.google.com/maps/place/Mandala+Garden/@47.8642155,106.8332419,17z/data=!3m1!4b1!4m6!3m5!1s0x5d96950de257ba89:0x7cfc8230226ae004!8m2!3d47.8642119!4d106.8358168!16s%2Fg%2F11hz0gczq0";
 const FACEBOOK_URL = "https://www.facebook.com/mongolpotential";
 const INSTAGRAM_URL = "https://www.instagram.com/mongolpotential";
 const EMAIL = "hello@mongolpotential.com";
-
-const tel = (p: string) => `tel:+976${p.replace(/\s/g, "")}`;
 
 const i18n = {
   eyebrow: { en: "In-person classes · Ulaanbaatar", mn: "Танхимын хичээл · Улаанбаатар" },
@@ -38,10 +33,6 @@ const i18n = {
   formatsH: { en: "Two ways to study", mn: "Хоёр хэлбэрээр хичээллэнэ" },
   visitH: { en: "Visit us", mn: "Манайд ирээрэй" },
   addressLabel: { en: "Address", mn: "Хаяг" },
-  address: {
-    en: "Mandala Garden, building 1477, 2nd floor, room 22, Artsat St, 23rd khoroo, Khan-Uul District, Ulaanbaatar 17100",
-    mn: "Улаанбаатар, Хан-Уул дүүрэг, 23-р хороо, Мандала Гарден хотхон, 1477-р байр, 2 давхар, 22 тоот",
-  },
   map: { en: "Open in Google Maps", mn: "Google Maps дээр харах" },
   phonesLabel: { en: "Phone", mn: "Утас" },
   priceNote: {
@@ -203,7 +194,7 @@ export default function AcademyPage() {
           <div className="grid gap-6 grid-cols-1 md:grid-cols-2 mt-10">
             <div className="rounded-2xl p-6" style={{ background: "var(--bg)", border: "1px solid var(--line)" }}>
               <div className="eyebrow mb-2">{L(i18n.addressLabel)}</div>
-              <p style={{ color: "var(--fg)", fontSize: 15, lineHeight: 1.6 }}>{L(i18n.address)}</p>
+              <p style={{ color: "var(--fg)", fontSize: 15, lineHeight: 1.6 }}>{L(ADDRESS)}</p>
               <a
                 href={MAP_URL}
                 target="_blank"
