@@ -214,7 +214,7 @@ function ProblemView({
       <div className="flex items-center gap-2 flex-wrap mb-2">
         <span className="eyebrow">{form.title}</span>
         {isRetry && (
-          <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-medium" style={{ background: "rgba(216,150,32,0.12)", border: "1px solid rgba(216,150,32,0.4)", color: "var(--warn, #d89620)" }}>
+          <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[12px] font-medium" style={{ background: "rgba(216,150,32,0.12)", border: "1px solid rgba(216,150,32,0.4)", color: "var(--warn, #d89620)" }}>
             <Repeat2 className="h-3 w-3" /> {mn ? "Ижил төстэй бодлого. Дахин оролдоорой" : "Similar problem — try again"}
           </span>
         )}
@@ -356,7 +356,7 @@ function Setup({ unit, forms, onStart, onStartParts, mn }: { unit: BankUnit; for
   const tutored = forms.some((f) => f.variants.some((v) => v.steps && v.steps.length > 0));
   return (
     <div>
-      <h1 className="title" style={{ fontSize: "clamp(25px, 4.2vw, 37px)", letterSpacing: "-0.04em", lineHeight: 1.02, color: "var(--fg)" }}>
+      <h1 className="title" style={{ fontSize: "clamp(25px, 4.2vw, 37px)", letterSpacing: "-0.01em", lineHeight: 1.02, color: "var(--fg)" }}>
         {unit.title}
       </h1>
       {unit.blurb && (
@@ -442,7 +442,7 @@ function Summary({
   const clean = summary.forms.filter((f) => f.firstTryCorrect);
   return (
     <div>
-      <h1 className="title" style={{ fontSize: "clamp(24px, 4.2vw, 34px)", letterSpacing: "-0.04em", lineHeight: 1.05, color: "var(--fg)" }}>
+      <h1 className="title" style={{ fontSize: "clamp(24px, 4.2vw, 34px)", letterSpacing: "-0.01em", lineHeight: 1.05, color: "var(--fg)" }}>
         {mn ? (
           <>{summary.total} бодлогоос <span style={{ color: "var(--accent)" }}>{pct}%</span></>
         ) : (
@@ -545,7 +545,7 @@ function PartSetup({ unit, parts, onStartParts, mn }: { unit: BankUnit; parts: B
   const total = parts.reduce((n, f) => n + f.variants.length, 0);
   return (
     <div>
-      <h1 className="title" style={{ fontSize: "clamp(25px, 4.2vw, 37px)", letterSpacing: "-0.04em", lineHeight: 1.02, color: "var(--fg)" }}>
+      <h1 className="title" style={{ fontSize: "clamp(25px, 4.2vw, 37px)", letterSpacing: "-0.01em", lineHeight: 1.02, color: "var(--fg)" }}>
         {unit.title}
       </h1>
       <MasteryHeader mastery={unit.mastery} calculator={unit.calculator} mn={mn} />
@@ -604,7 +604,7 @@ function PartRun({ topic, formIds, mn, onExit }: { topic: BankTopic; formIds: st
     });
     return (
       <div>
-        <h1 className="title" style={{ fontSize: "clamp(24px, 4.2vw, 34px)", letterSpacing: "-0.04em", color: "var(--fg)" }}>
+        <h1 className="title" style={{ fontSize: "clamp(24px, 4.2vw, 34px)", letterSpacing: "-0.01em", color: "var(--fg)" }}>
           {mn ? (
             <>{items.length} бодлогоос <span style={{ color: "var(--accent)" }}>{right}</span> нь эхний оролдлогоор зөв</>
           ) : (

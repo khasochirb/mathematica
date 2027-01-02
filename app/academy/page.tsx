@@ -124,7 +124,7 @@ export default function AcademyPage() {
           <div className="eyebrow mb-6">{L(i18n.eyebrow)}</div>
           <h1
             className="title"
-            style={{ fontSize: "clamp(32px, 5vw, 59px)", letterSpacing: "-0.04em", lineHeight: 1.04, margin: 0 }}
+            style={{ fontSize: "clamp(32px, 5vw, 59px)", letterSpacing: "-0.01em", lineHeight: 1.04, margin: 0 }}
           >
             {L(i18n.heroH)}
           </h1>
@@ -154,7 +154,7 @@ export default function AcademyPage() {
           <div className="grid gap-6 grid-cols-1 md:grid-cols-3">
             {PROGRAMS.map((p) => (
               <div key={p.title.en} className="rounded-2xl p-6" style={{ background: "var(--bg-1)", border: "1px solid var(--line)" }}>
-                <h3 className="title" style={{ fontSize: 21, letterSpacing: "-0.02em", margin: 0 }}>
+                <h3 className="title" style={{ fontSize: 21, letterSpacing: "-0.01em", margin: 0 }}>
                   {L(p.title)}
                 </h3>
                 <p className="mt-3" style={{ color: "var(--fg-1)", fontSize: 15, lineHeight: 1.6 }}>
@@ -195,7 +195,7 @@ export default function AcademyPage() {
         style={{ borderBottom: "1px solid var(--line)", background: "radial-gradient(ellipse 900px 400px at 50% 100%, var(--accent-wash), transparent 70%), var(--bg)" }}
       >
         <div className="max-w-4xl mx-auto">
-          <h2 className="title text-center" style={{ fontSize: "clamp(25px, 3.8vw, 41px)", letterSpacing: "-0.03em", margin: 0 }}>
+          <h2 className="title text-center" style={{ fontSize: "clamp(25px, 3.8vw, 41px)", letterSpacing: "-0.01em", margin: 0 }}>
             {L(i18n.visitH)}
           </h2>
           <p className="mt-3 text-center" style={{ color: "var(--fg-2)", fontSize: 16 }}>{L(i18n.priceNote)}</p>

@@ -76,7 +76,7 @@ export default function ContactPage() {
           className="title"
           style={{
             fontSize: "clamp(34px, 5vw, 56px)",
-            letterSpacing: "-0.04em",
+            letterSpacing: "-0.01em",
             lineHeight: 0.98,
             color: "var(--fg)",
           }}
@@ -189,7 +189,7 @@ export default function ContactPage() {
                   <CheckCircle className="h-6 w-6" />
                 </div>
                 <div className="eyebrow mb-2">{t("Status", "Төлөв")}</div>
-                <h3 className="title" style={{ fontSize: 28, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+                <h3 className="title" style={{ fontSize: 28, letterSpacing: "-0.01em", color: "var(--fg)" }}>
                   {t("Message sent.", "Мессеж илгээгдлээ.")}
                 </h3>
                 <p className="text-[14px] mt-3" style={{ color: "var(--fg-2)" }}>

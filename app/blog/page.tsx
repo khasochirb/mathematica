@@ -16,7 +16,7 @@ export default function BlogPage() {
           className="title"
           style={{
             fontSize: "clamp(34px, 5vw, 50px)",
-            letterSpacing: "-0.04em",
+            letterSpacing: "-0.01em",
             lineHeight: 0.98,
             color: "var(--fg)",
           }}
@@ -44,7 +44,7 @@ export default function BlogPage() {
           <div className="eyebrow mb-2">Status</div>
           <h2
             className="title"
-            style={{ fontSize: 28, letterSpacing: "-0.02em", color: "var(--fg)" }}
+            style={{ fontSize: 28, letterSpacing: "-0.01em", color: "var(--fg)" }}
           >
             Coming soon.
           </h2>

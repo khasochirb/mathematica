@@ -89,7 +89,7 @@ export default function AboutPage() {
           className="title"
           style={{
             fontSize: "clamp(40px, 5.9vw, 69px)",
-            letterSpacing: "-0.04em",
+            letterSpacing: "-0.01em",
             lineHeight: 0.96,
             color: "var(--fg)",
           }}
@@ -120,7 +120,7 @@ export default function AboutPage() {
         <div className="eyebrow mb-3">{t("Mission", "Эрхэм зорилго")}</div>
         <h2
           className="title"
-          style={{ fontSize: "clamp(24px, 3.4vw, 31px)", letterSpacing: "-0.03em", color: "var(--fg)" }}
+          style={{ fontSize: "clamp(24px, 3.4vw, 31px)", letterSpacing: "-0.01em", color: "var(--fg)" }}
         >
           {t("We help Mongolian children unlock their potential.", "Монгол хүүхдүүдийг өөрийн потенциалаа нээхэд бид тусална.")}
         </h2>
@@ -139,7 +139,7 @@ export default function AboutPage() {
         <div className="eyebrow mb-3">{t("01 · Values", "01 · Үнэт зүйлс")}</div>
         <h2
           className="title mb-10"
-          style={{ fontSize: "clamp(24px, 3.4vw, 31px)", letterSpacing: "-0.03em", color: "var(--fg)" }}
+          style={{ fontSize: "clamp(24px, 3.4vw, 31px)", letterSpacing: "-0.01em", color: "var(--fg)" }}
         >
           {t("What we hold to.", "Бид юуг эрхэмлэдэг вэ.")}
         </h2>
@@ -162,7 +162,7 @@ export default function AboutPage() {
                 </div>
                 <h3
                   className="title"
-                  style={{ fontSize: 19, letterSpacing: "-0.02em", color: "var(--fg)" }}
+                  style={{ fontSize: 19, letterSpacing: "-0.01em", color: "var(--fg)" }}
                 >
                   {content.title}
                 </h3>
@@ -202,7 +202,7 @@ export default function AboutPage() {
           <div className="eyebrow mb-3">{t("02 · Careers", "02 · Ажлын байр")}</div>
           <h2
             className="title"
-            style={{ fontSize: "clamp(24px, 3.4vw, 31px)", letterSpacing: "-0.03em", color: "var(--fg)" }}
+            style={{ fontSize: "clamp(24px, 3.4vw, 31px)", letterSpacing: "-0.01em", color: "var(--fg)" }}
           >
             {t("Want to work ", "Бидэнтэй хамт ")}
             <em className="title-em" style={{ color: "var(--accent)" }}>

@@ -415,7 +415,7 @@ export function CourseHubPage({ course }: { course: CourseDef }) {
         className="title"
         style={{
           fontSize: "clamp(27px, 4.2vw, 42px)",
-          letterSpacing: "-0.04em",
+          letterSpacing: "-0.01em",
           lineHeight: 1.05,
           color: "var(--fg)",
         }}
@@ -470,7 +470,7 @@ export function CourseUnitPage({ course }: { course: CourseDef }) {
         className="title"
         style={{
           fontSize: "clamp(25px, 4.2vw, 41px)",
-          letterSpacing: "-0.04em",
+          letterSpacing: "-0.01em",
           lineHeight: 1.02,
           color: "var(--fg)",
         }}
@@ -616,7 +616,7 @@ function PracticeInner({ course }: { course: CourseDef }) {
         className="title"
         style={{
           fontSize: "clamp(24px, 3.4vw, 37px)",
-          letterSpacing: "-0.04em",
+          letterSpacing: "-0.01em",
           lineHeight: 1,
           color: "var(--fg)",
         }}

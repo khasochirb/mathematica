@@ -41,7 +41,7 @@ export default function BankWorkCard({ work }: { work: BankWork }) {
           <div className="flex items-baseline gap-2">
             <span
               className="title tabular"
-              style={{ fontSize: 29, lineHeight: 1, letterSpacing: "-0.03em", color: "var(--fg)" }}
+              style={{ fontSize: 29, lineHeight: 1, letterSpacing: "-0.01em", color: "var(--fg)" }}
             >
               {work.solvedProblems}
             </span>

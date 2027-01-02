@@ -27,7 +27,7 @@ export default function Alg2CoursePage() {
           <div className="eyebrow">{mn ? "Курсууд" : "Courses"}</div>
         </div>
 
-        <h1 className="title" style={{ fontSize: "clamp(27px, 4.2vw, 42px)", letterSpacing: "-0.04em", lineHeight: 1.05, color: "var(--fg)" }}>
+        <h1 className="title" style={{ fontSize: "clamp(27px, 4.2vw, 42px)", letterSpacing: "-0.01em", lineHeight: 1.05, color: "var(--fg)" }}>
           {mn ? "Алгебр 2" : "Algebra 2"}
         </h1>
         <p className="mt-4 mb-8" style={{ color: "var(--fg-1)", fontSize: 17, maxWidth: "56ch" }}>

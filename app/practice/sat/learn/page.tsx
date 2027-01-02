@@ -24,7 +24,7 @@ export default function SatLearnPage() {
 
         <h1
           className="title"
-          style={{ fontSize: "clamp(30px, 5vw, 44px)", letterSpacing: "-0.04em", lineHeight: 1.0, color: "var(--fg)" }}
+          style={{ fontSize: "clamp(30px, 5vw, 44px)", letterSpacing: "-0.01em", lineHeight: 1.0, color: "var(--fg)" }}
         >
           The SAT Math <em className="title-em" style={{ color: "var(--accent)" }}>course</em>.
         </h1>
@@ -46,7 +46,7 @@ export default function SatLearnPage() {
               <BookOpen className="h-4 w-4 mt-1.5 flex-shrink-0" style={{ color: "var(--accent)" }} />
               <span className="flex-1 min-w-0">
                 <span className="flex items-center gap-2 flex-wrap">
-                  <span className="title" style={{ fontSize: 19, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+                  <span className="title" style={{ fontSize: 19, letterSpacing: "-0.01em", color: "var(--fg)" }}>
                     {c.title}
                   </span>
                   <span

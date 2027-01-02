@@ -123,7 +123,7 @@ function GateCard({
           className="title mt-4"
           style={{
             fontSize: 22,
-            letterSpacing: "-0.02em",
+            letterSpacing: "-0.01em",
             color: "var(--fg)",
           }}
         >

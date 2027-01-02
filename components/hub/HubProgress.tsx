@@ -239,7 +239,7 @@ export default function HubProgress({
               className="title"
               style={{
                 fontSize: "clamp(34px, 4.2vw, 44px)",
-                letterSpacing: "-0.03em",
+                letterSpacing: "-0.01em",
                 margin: "8px 0 0",
                 lineHeight: 1,
                 color: "var(--fg)",
@@ -294,19 +294,19 @@ export default function HubProgress({
             <div className="grid gap-4 mt-7" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))" }}>
               <div className="card-edit p-5">
                 <div className="eyebrow">Questions</div>
-                <div className="title tabular mt-2" style={{ fontSize: 31, letterSpacing: "-0.03em", color: "var(--fg)" }}>
+                <div className="title tabular mt-2" style={{ fontSize: 31, letterSpacing: "-0.01em", color: "var(--fg)" }}>
                   {overall.total}
                 </div>
               </div>
               <div className="card-edit p-5">
                 <div className="eyebrow">Accuracy</div>
-                <div className="title tabular mt-2" style={{ fontSize: 31, letterSpacing: "-0.03em", color: "var(--accent)" }}>
+                <div className="title tabular mt-2" style={{ fontSize: 31, letterSpacing: "-0.01em", color: "var(--accent)" }}>
                   {overall.accuracy}%
                 </div>
               </div>
               <div className="card-edit p-5">
                 <div className="eyebrow">Mock sittings</div>
-                <div className="title tabular mt-2" style={{ fontSize: 31, letterSpacing: "-0.03em", color: "var(--fg)" }}>
+                <div className="title tabular mt-2" style={{ fontSize: 31, letterSpacing: "-0.01em", color: "var(--fg)" }}>
                   {runs.length}
                 </div>
               </div>
@@ -314,7 +314,7 @@ export default function HubProgress({
                 <div className="eyebrow">Mistakes to review</div>
                 <div
                   className="title tabular mt-2"
-                  style={{ fontSize: 31, letterSpacing: "-0.03em", color: mistakes.length ? "var(--warn)" : "var(--fg)" }}
+                  style={{ fontSize: 31, letterSpacing: "-0.01em", color: mistakes.length ? "var(--warn)" : "var(--fg)" }}
                 >
                   {mistakes.length}
                 </div>
@@ -324,7 +324,7 @@ export default function HubProgress({
             {/* Trajectory — the tendency graph, drawn from real sittings. */}
             <div id="test-history" className="card-edit overflow-hidden mt-5" style={{ scrollMarginTop: 80 }}>
               <div className="px-5 py-4 flex items-center justify-between" style={{ borderBottom: "1px solid var(--line)" }}>
-                <h3 className="title" style={{ fontSize: 19, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+                <h3 className="title" style={{ fontSize: 19, letterSpacing: "-0.01em", color: "var(--fg)" }}>
                   Score trajectory · {trajectory.length} test{trajectory.length === 1 ? "" : "s"}
                 </h3>
                 {trend && (
@@ -484,7 +484,7 @@ export default function HubProgress({
             {recentAttempts.length > 0 && (
               <div id="recent-attempts" className="card-edit overflow-hidden mt-6" style={{ scrollMarginTop: 80 }}>
                 <div className="px-5 py-4" style={{ borderBottom: "1px solid var(--line)" }}>
-                  <h3 className="title" style={{ fontSize: 19, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+                  <h3 className="title" style={{ fontSize: 19, letterSpacing: "-0.01em", color: "var(--fg)" }}>
                     Recent attempts
                   </h3>
                 </div>
@@ -520,7 +520,7 @@ export default function HubProgress({
             {mistakes.length > 0 && (
               <div id="mistakes" className="card-edit overflow-hidden mt-6" style={{ scrollMarginTop: 80 }}>
                 <div className="px-5 py-4 flex items-baseline justify-between" style={{ borderBottom: "1px solid var(--line)" }}>
-                  <h3 className="title" style={{ fontSize: 19, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+                  <h3 className="title" style={{ fontSize: 19, letterSpacing: "-0.01em", color: "var(--fg)" }}>
                     Mistake bank · {mistakes.length}
                   </h3>
                   <span className="text-[12px]" style={{ color: "var(--fg-3)" }}>

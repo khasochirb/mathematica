@@ -11,7 +11,7 @@ export default function TermsPage() {
           className="title"
           style={{
             fontSize: "clamp(30px, 4.2vw, 44px)",
-            letterSpacing: "-0.03em",
+            letterSpacing: "-0.01em",
             lineHeight: 1,
             color: "var(--fg)",
           }}
@@ -31,7 +31,7 @@ export default function TermsPage() {
             Please read them carefully.
           </p>
 
-          <h2 className="title mt-8" style={{ fontSize: 21, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+          <h2 className="title mt-8" style={{ fontSize: 21, letterSpacing: "-0.01em", color: "var(--fg)" }}>
             Use of Services
           </h2>
           <p>
@@ -40,7 +40,7 @@ export default function TermsPage() {
             your account.
           </p>
 
-          <h2 className="title mt-8" style={{ fontSize: 21, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+          <h2 className="title mt-8" style={{ fontSize: 21, letterSpacing: "-0.01em", color: "var(--fg)" }}>
             Intellectual Property
           </h2>
           <p>
@@ -48,7 +48,7 @@ export default function TermsPage() {
             Mongol Potential and is protected by applicable intellectual property laws.
           </p>
 
-          <h2 className="title mt-8" style={{ fontSize: 21, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+          <h2 className="title mt-8" style={{ fontSize: 21, letterSpacing: "-0.01em", color: "var(--fg)" }}>
             Contact
           </h2>
           <p>

@@ -225,7 +225,7 @@ export default function HomePage() {
             className="title"
             style={{
               fontSize: "clamp(47px, 5vw, 81px)",
-              letterSpacing: "-0.04em",
+              letterSpacing: "-0.01em",
               lineHeight: 0.96,
               margin: 0,
             }}
@@ -281,7 +281,7 @@ export default function HomePage() {
                   className="title"
                   style={{
                     fontSize: 62,
-                    letterSpacing: "-0.03em",
+                    letterSpacing: "-0.01em",
                     lineHeight: 1,
                     color: "var(--fg)",
                     margin: 0,
@@ -534,7 +534,7 @@ export default function HomePage() {
               className="title tabular"
               style={{
                 fontSize: 76,
-                letterSpacing: "-0.04em",
+                letterSpacing: "-0.01em",
                 lineHeight: 0.95,
                 color: "var(--fg)",
               }}
@@ -565,7 +565,7 @@ export default function HomePage() {
             className="title text-center mt-3"
             style={{
               fontSize: "clamp(27px, 3.4vw, 37px)",
-              letterSpacing: "-0.03em",
+              letterSpacing: "-0.01em",
               margin: "0 auto",
               maxWidth: "18ch",
             }}
@@ -579,7 +579,7 @@ export default function HomePage() {
                 <div className="eyebrow">{t("way1_eye")}</div>
                 <span className="badge-edit badge-accent">{t("free_badge")}</span>
               </div>
-              <h4 className="title mt-3" style={{ fontSize: 24, letterSpacing: "-0.02em" }}>
+              <h4 className="title mt-3" style={{ fontSize: 24, letterSpacing: "-0.01em" }}>
                 {t("way1_t")}
               </h4>
               <p className="mt-3" style={{ color: "var(--fg-1)", fontSize: 15, lineHeight: 1.6, flex: 1 }}>
@@ -592,7 +592,7 @@ export default function HomePage() {
             {/* 1-on-1 tutoring */}
             <div className="card-edit p-8 flex flex-col">
               <div className="eyebrow">{t("way2_eye")}</div>
-              <h4 className="title mt-3" style={{ fontSize: 24, letterSpacing: "-0.02em" }}>
+              <h4 className="title mt-3" style={{ fontSize: 24, letterSpacing: "-0.01em" }}>
                 {t("way2_t")}
               </h4>
               <p className="mt-3" style={{ color: "var(--fg-1)", fontSize: 15, lineHeight: 1.6, flex: 1 }}>
@@ -623,7 +623,7 @@ export default function HomePage() {
         viz={
           <>
             <div className="flex justify-between items-baseline">
-              <div className="title" style={{ fontSize: 21, letterSpacing: "-0.02em" }}>
+              <div className="title" style={{ fontSize: 21, letterSpacing: "-0.01em" }}>
                 {lang === "mn" ? "Таамагласан оноо · 8 долоо хоног" : "Projected score · 8 weeks"}
               </div>
               <span className="badge-edit badge-accent live-dot">
@@ -831,7 +831,7 @@ export default function HomePage() {
               className="flex justify-between items-center"
               style={{ padding: "24px 28px", borderBottom: "1px solid var(--line)" }}
             >
-              <div className="title" style={{ fontSize: 19, letterSpacing: "-0.02em" }}>
+              <div className="title" style={{ fontSize: 19, letterSpacing: "-0.01em" }}>
                 {lang === "mn" ? "Квадрат тэгшитгэл" : "Quadratic equations"}
               </div>
               <span className="badge-edit badge-accent live-dot">LIVE</span>
@@ -1009,7 +1009,7 @@ export default function HomePage() {
           className="title mt-3"
           style={{
             fontSize: "clamp(34px, 4.2vw, 44px)",
-            letterSpacing: "-0.03em",
+            letterSpacing: "-0.01em",
             margin: "12px auto 0",
             maxWidth: "20ch",
           }}
@@ -1065,7 +1065,7 @@ export default function HomePage() {
           className="title"
           style={{
             fontSize: "clamp(40px, 4.2vw, 69px)",
-            letterSpacing: "-0.04em",
+            letterSpacing: "-0.01em",
             lineHeight: 0.98,
             margin: "0 auto",
             maxWidth: "16ch",
@@ -1117,7 +1117,7 @@ function FeatSection({
           className="title"
           style={{
             fontSize: 38,
-            letterSpacing: "-0.03em",
+            letterSpacing: "-0.01em",
             margin: "14px 0 18px",
             }}
         >

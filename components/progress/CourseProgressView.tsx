@@ -102,7 +102,7 @@ function CourseProgress({ lessonTotals }: { lessonTotals: Record<string, number>
     <Frame back={courseHome} eyebrow={`${contextLabel(context)} · ${t("eyebrow")}`}>
       <h1
         className="title"
-        style={{ fontSize: "clamp(30px, 5vw, 44px)", letterSpacing: "-0.04em", lineHeight: 1.0, color: "var(--fg)" }}
+        style={{ fontSize: "clamp(30px, 5vw, 44px)", letterSpacing: "-0.01em", lineHeight: 1.0, color: "var(--fg)" }}
       >
         {contextLabel(context)}
       </h1>
@@ -134,7 +134,7 @@ function CourseProgress({ lessonTotals }: { lessonTotals: Record<string, number>
                   className="title tabular mt-2"
                   style={{
                     fontSize: 31,
-                    letterSpacing: "-0.03em",
+                    letterSpacing: "-0.01em",
                     color: tile.accent ? "var(--accent)" : "var(--fg)",
                   }}
                 >

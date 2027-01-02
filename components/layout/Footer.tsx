@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import MongolScript from "@/components/layout/MongolScript";
 import LogoLockup from "@/components/layout/LogoLockup";
 import { useLang } from "@/lib/lang-context";
 import { chrome } from "@/lib/i18n/chrome";
@@ -158,9 +159,9 @@ export default function Footer() {
           <p className="meta text-xs" style={{ color: "var(--fg-3)" }}>
             &copy; {new Date().getFullYear()} Mongol Potential. All rights reserved.
           </p>
-          <p className="title text-xs" style={{ color: "var(--fg-3)" }}>
-            ᠮᠣᠩᠭᠣᠯ ᠫᠣᠲ᠋ᠧᠨᠼᠢᠶᠠᠯ
-          </p>
+          <span style={{ color: "var(--fg-3)" }}>
+            <MongolScript className="h-3.5 w-auto" />
+          </span>
         </div>
       </div>
     </footer>

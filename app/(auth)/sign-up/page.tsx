@@ -88,7 +88,7 @@ function SignUpInner() {
             <span className="badge-edit badge-accent mb-3 inline-flex">Free to join</span>
             <h1
               className="title mt-3"
-              style={{ fontSize: 28, letterSpacing: "-0.02em", color: "var(--fg)" }}
+              style={{ fontSize: 28, letterSpacing: "-0.01em", color: "var(--fg)" }}
             >
               Create your <em className="title-em" style={{ color: "var(--accent)" }}>account</em>.
             </h1>

@@ -27,7 +27,7 @@ export default function Grade2TopicsPage() {
           <div className="eyebrow">{mn ? "Хичээлүүд · 2-р анги" : "Courses · Grade 2"}</div>
         </div>
 
-        <h1 className="title" style={{ fontSize: "clamp(27px, 4.2vw, 44px)", letterSpacing: "-0.04em", lineHeight: 1, color: "var(--fg)" }}>
+        <h1 className="title" style={{ fontSize: "clamp(27px, 4.2vw, 44px)", letterSpacing: "-0.01em", lineHeight: 1, color: "var(--fg)" }}>
           {mn ? "2-р ангийн сэдвүүд" : "Grade 2 Topics"}
         </h1>
         <p className="mt-3 mb-8" style={{ color: "var(--fg-1)", fontSize: 16 }}>
@@ -48,7 +48,7 @@ export default function Grade2TopicsPage() {
                   <span className="meta text-[12px]" style={{ color: "var(--fg-3)" }}>
                     {mn ? "Тун удахгүй" : "Coming soon"}
                   </span>
-                  <span className="title" style={{ fontSize: 19, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+                  <span className="title" style={{ fontSize: 19, letterSpacing: "-0.01em", color: "var(--fg)" }}>
                     {entry.title}
                   </span>
                   <span className="text-[13px]" style={{ color: "var(--fg-2)" }}>{entry.blurb}</span>
@@ -62,7 +62,7 @@ export default function Grade2TopicsPage() {
                 <span className="meta text-[12px]" style={{ color: "var(--accent)" }}>
                   {mn ? `${lessonCount} хичээл` : `${lessonCount} lessons`}
                 </span>
-                <span className="title" style={{ fontSize: 19, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+                <span className="title" style={{ fontSize: 19, letterSpacing: "-0.01em", color: "var(--fg)" }}>
                   {topic?.title ?? entry.title}
                 </span>
                 <span className="text-[13px]" style={{ color: "var(--fg-2)" }}>{topic?.blurb ?? entry.blurb}</span>

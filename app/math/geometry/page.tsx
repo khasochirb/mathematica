@@ -40,7 +40,7 @@ export default function GeometryCoursePage() {
           <div className="eyebrow">{mn ? "Курсууд" : "Courses"}</div>
         </div>
 
-        <h1 className="title" style={{ fontSize: "clamp(30px, 4.2vw, 47px)", letterSpacing: "-0.04em", lineHeight: 1, color: "var(--fg)" }}>
+        <h1 className="title" style={{ fontSize: "clamp(30px, 4.2vw, 47px)", letterSpacing: "-0.01em", lineHeight: 1, color: "var(--fg)" }}>
           {mn ? "Геометр" : "Geometry"}
         </h1>
         <p className="mt-4 mb-8" style={{ color: "var(--fg-1)", fontSize: 17, maxWidth: "56ch" }}>
@@ -115,7 +115,7 @@ export default function GeometryCoursePage() {
                         {cardTitle}
                       </span>
                       {important && (
-                        <span className="rounded-full px-2 py-0.5 text-[10px] font-medium" style={{ background: "var(--accent-wash)", border: "1px solid var(--accent-line)", color: "var(--accent)" }}>
+                        <span className="rounded-full px-2 py-0.5 text-[12px] font-medium" style={{ background: "var(--accent-wash)", border: "1px solid var(--accent-line)", color: "var(--accent)" }}>
                           {mn ? "Танд чухал зүйл" : "Important for you"}
                         </span>
                       )}

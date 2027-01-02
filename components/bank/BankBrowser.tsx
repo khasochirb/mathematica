@@ -62,7 +62,7 @@ export default function BankBrowser({ topic: topicEn, topicMn, unit: unitEn, cat
         </div>
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-          <h1 className="title" style={{ fontSize: "clamp(22px, 2.9vw, 28px)", letterSpacing: "-0.03em", lineHeight: 1.1, color: "var(--fg)" }}>
+          <h1 className="title" style={{ fontSize: "clamp(22px, 2.9vw, 28px)", letterSpacing: "-0.01em", lineHeight: 1.1, color: "var(--fg)" }}>
             {unit.title}
           </h1>
           <WorksheetBuilder subjects={[catalog]} unitId={unit.id} />

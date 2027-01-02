@@ -96,7 +96,7 @@ export default function BadgeShelf({ badges }: { badges: Badge[] }) {
                 >
                   {L === "mn" ? b.mn : b.en}
                 </span>
-                <span className="block text-[11px] mt-0.5 leading-snug" style={{ color: "var(--fg-3)" }}>
+                <span className="block text-[12px] mt-0.5 leading-snug" style={{ color: "var(--fg-3)" }}>
                   {L === "mn" ? b.descMn : b.descEn}
                 </span>
                 {!b.earned && (

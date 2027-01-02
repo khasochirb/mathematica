@@ -78,7 +78,7 @@ export default function TopicLearnPage() {
           className="title"
           style={{
             fontSize: "clamp(30px, 4.2vw, 44px)",
-            letterSpacing: "-0.04em",
+            letterSpacing: "-0.01em",
             lineHeight: 1,
             color: "var(--fg)",
           }}

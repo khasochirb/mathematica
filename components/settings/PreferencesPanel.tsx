@@ -52,7 +52,7 @@ export default function PreferencesPanel() {
       <div className="eyebrow">{mn ? "Тохиргоо" : "Preferences"}</div>
       <h2
         className="title mt-1"
-        style={{ fontSize: 19, letterSpacing: "-0.02em", lineHeight: 1.1 }}
+        style={{ fontSize: 19, letterSpacing: "-0.01em", lineHeight: 1.1 }}
       >
         {mn ? "Харагдах байдал" : "Appearance"}
       </h2>

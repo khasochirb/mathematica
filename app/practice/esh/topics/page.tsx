@@ -64,7 +64,7 @@ export default function TopicsPage() {
           className="title"
           style={{
             fontSize: "clamp(40px, 5.9vw, 69px)",
-            letterSpacing: "-0.04em",
+            letterSpacing: "-0.01em",
             lineHeight: 0.96,
             color: "var(--fg)",
           }}
@@ -103,7 +103,7 @@ export default function TopicsPage() {
                     </div>
                     <h2
                       className="title"
-                      style={{ fontSize: "clamp(24px, 3.4vw, 31px)", letterSpacing: "-0.02em", color: "var(--fg)", lineHeight: 1.05 }}
+                      style={{ fontSize: "clamp(24px, 3.4vw, 31px)", letterSpacing: "-0.01em", color: "var(--fg)", lineHeight: 1.05 }}
                     >
                       {t(domain.title, domain.titleMn)}
                     </h2>
@@ -113,7 +113,7 @@ export default function TopicsPage() {
                   </div>
                   {w && (
                     <div className="title tabular flex items-baseline gap-1 shrink-0" style={{ color: "var(--fg-3)" }}>
-                      <span style={{ fontSize: 40, color: "var(--accent)", letterSpacing: "-0.03em" }}>
+                      <span style={{ fontSize: 40, color: "var(--accent)", letterSpacing: "-0.01em" }}>
                         {Math.round(w.sharePct)}
                       </span>
                       <span className="meta text-[12px]">
@@ -147,7 +147,7 @@ export default function TopicsPage() {
                           </div>
                           <ArrowRight className="w-4 h-4" style={{ color: "var(--fg-3)" }} />
                         </div>
-                        <h3 className="title" style={{ fontSize: 18, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+                        <h3 className="title" style={{ fontSize: 18, letterSpacing: "-0.01em", color: "var(--fg)" }}>
                           {course.title}
                         </h3>
                         <p className="meta text-[12px] mt-1" style={{ color: "var(--fg-3)" }}>
@@ -160,7 +160,7 @@ export default function TopicsPage() {
                           <div className="flex items-baseline gap-1">
                             <span
                               className="title tabular"
-                              style={{ fontSize: 16.5, color: live > 0 ? "var(--accent)" : "var(--fg-3)", letterSpacing: "-0.02em" }}
+                              style={{ fontSize: 16.5, color: live > 0 ? "var(--accent)" : "var(--fg-3)", letterSpacing: "-0.01em" }}
                             >
                               {live}/{total}
                             </span>
@@ -170,7 +170,7 @@ export default function TopicsPage() {
                           </div>
                           {pct !== undefined && pct > 0 && (
                             <div className="flex items-baseline gap-1">
-                              <span className="title tabular" style={{ fontSize: 16.5, color: "var(--fg-1)", letterSpacing: "-0.02em" }}>
+                              <span className="title tabular" style={{ fontSize: 16.5, color: "var(--fg-1)", letterSpacing: "-0.01em" }}>
                                 {pct}%
                               </span>
                               <span className="meta text-[12px]" style={{ color: "var(--fg-3)" }}>
@@ -193,7 +193,7 @@ export default function TopicsPage() {
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
         <div className="card-edit p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
-            <h3 className="title" style={{ fontSize: 19, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+            <h3 className="title" style={{ fontSize: 19, letterSpacing: "-0.01em", color: "var(--fg)" }}>
               {t("Not sure where to start?", "Хаанаас эхлэхээ мэдэхгүй байна уу?")}
             </h3>
             <p className="text-[13px] mt-1" style={{ color: "var(--fg-2)" }}>

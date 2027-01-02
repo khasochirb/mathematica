@@ -24,7 +24,8 @@ describe("two fonts", () => {
       const local = /from\s*"next\/font\/local"/.test(s) ? [`local:${f}`] : [];
       return [...google, ...local];
     });
-    expect(loads.sort()).toEqual(["Inter", "local:lib/book-font.ts"]);
+    // lib/ui-font.ts is Inter as well: the signs Google leaves out of it.
+    expect(loads.sort()).toEqual(["Inter", "local:lib/book-font.ts", "local:lib/ui-font.ts"]);
     expect(files.filter((f) => /fonts\.googleapis|@font-face/.test(strip(read(f))))).toEqual([]);
   });
 

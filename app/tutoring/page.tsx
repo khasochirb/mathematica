@@ -203,7 +203,7 @@ export default function TutoringPage() {
           <div className="eyebrow mb-6">{L(i18n.eyebrow)}</div>
           <h1
             className="title"
-            style={{ fontSize: "clamp(34px, 5vw, 66px)", letterSpacing: "-0.04em", lineHeight: 1.02, margin: 0 }}
+            style={{ fontSize: "clamp(34px, 5vw, 66px)", letterSpacing: "-0.01em", lineHeight: 1.02, margin: 0 }}
           >
             {L(i18n.heroH)}
           </h1>
@@ -245,7 +245,7 @@ export default function TutoringPage() {
             key={v.title.en}
             className="px-8 py-12 sm:px-10 sm:py-14 border-[color:var(--line)] border-b last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0"
           >
-            <h3 className="title" style={{ fontSize: 22, letterSpacing: "-0.02em", margin: 0 }}>
+            <h3 className="title" style={{ fontSize: 22, letterSpacing: "-0.01em", margin: 0 }}>
               {L(v.title)}
             </h3>
             <p className="mt-3" style={{ color: "var(--fg-1)", fontSize: 15, lineHeight: 1.6 }}>
@@ -299,7 +299,7 @@ export default function TutoringPage() {
 
       {/* TRUST LINE */}
       <section className="px-6 sm:px-10 py-16 text-center" style={{ borderBottom: "1px solid var(--line)" }}>
-        <p className="title mx-auto" style={{ fontSize: "clamp(18px, 2.5vw, 23px)", letterSpacing: "-0.02em", maxWidth: "34ch", lineHeight: 1.3 }}>
+        <p className="title mx-auto" style={{ fontSize: "clamp(18px, 2.5vw, 23px)", letterSpacing: "-0.01em", maxWidth: "34ch", lineHeight: 1.3 }}>
           {L(i18n.trustLine)}
         </p>
         <ul className="flex gap-6 justify-center flex-wrap mt-7 list-none p-0" style={{ color: "var(--fg-1)", fontSize: 14 }}>
@@ -317,7 +317,7 @@ export default function TutoringPage() {
         className="px-6 sm:px-10 py-24 text-center"
         style={{ background: "radial-gradient(ellipse 900px 400px at 50% 100%, var(--accent-wash), transparent 70%), var(--bg)" }}
       >
-        <h2 className="title" style={{ fontSize: "clamp(27px, 4.2vw, 47px)", letterSpacing: "-0.03em", margin: 0 }}>
+        <h2 className="title" style={{ fontSize: "clamp(27px, 4.2vw, 47px)", letterSpacing: "-0.01em", margin: 0 }}>
           {L(i18n.contactH)}
         </h2>
         <p className="mt-4" style={{ color: "var(--fg-2)", fontSize: 16 }}>{L(i18n.contactSub)}</p>

@@ -367,7 +367,7 @@ export default function AnalyticsPage() {
         <div id="overview" className="flex items-end justify-between flex-wrap gap-6 pb-7" style={{ borderBottom: "1px solid var(--line)", scrollMarginTop: 80 }}>
           <div>
             <div className="eyebrow">{t("head_eyebrow")}</div>
-            <h1 className="title" style={{ fontSize: "clamp(34px, 4.2vw, 44px)", letterSpacing: "-0.03em", margin: "8px 0 0", lineHeight: 1, color: "var(--fg)" }}>
+            <h1 className="title" style={{ fontSize: "clamp(34px, 4.2vw, 44px)", letterSpacing: "-0.01em", margin: "8px 0 0", lineHeight: 1, color: "var(--fg)" }}>
               {projected !== null ? (
                 <>
                   {t("head_projected")} {projected}
@@ -393,7 +393,7 @@ export default function AnalyticsPage() {
             style={{ borderStyle: "dashed" }}
           >
             <div className="eyebrow" style={{ color: "var(--accent)" }}>{t("empty_eye")}</div>
-            <h2 className="title mt-2" style={{ fontSize: 24, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+            <h2 className="title mt-2" style={{ fontSize: 24, letterSpacing: "-0.01em", color: "var(--fg)" }}>
               {t("empty_t")}
             </h2>
             <p className="mt-2 mb-5 text-[14px]" style={{ color: "var(--fg-2)" }}>
@@ -418,7 +418,7 @@ export default function AnalyticsPage() {
                 style={{ borderColor: "var(--line)" }}
               >
                 <div className="eyebrow mb-2.5" style={{ wordBreak: "break-word" }}>{t("kpi_projected")}</div>
-                <div className="title tabular" style={{ fontSize: 62, letterSpacing: "-0.04em", lineHeight: 0.95, color: "var(--fg)" }}>
+                <div className="title tabular" style={{ fontSize: 62, letterSpacing: "-0.01em", lineHeight: 0.95, color: "var(--fg)" }}>
                   {projected ?? "—"}
                   {projected !== null && (
                     <sup className="meta ml-1" style={{ fontSize: 20, color: "var(--fg-3)", verticalAlign: "top" }}>/800</sup>
@@ -481,7 +481,7 @@ export default function AnalyticsPage() {
                 return (
                   <div key={s.key} className={cls} style={{ borderColor: "var(--line)" }}>
                     <div className="eyebrow mb-2.5" style={{ wordBreak: "break-word" }}>{s.lbl}</div>
-                    <div className="title tabular" style={{ fontSize: 38, lineHeight: 1, letterSpacing: "-0.03em", color: "var(--fg)" }}>
+                    <div className="title tabular" style={{ fontSize: 38, lineHeight: 1, letterSpacing: "-0.01em", color: "var(--fg)" }}>
                       {s.val}
                       {s.suffix && <span className="meta ml-1" style={{ fontSize: 20, color: "var(--fg-3)" }}>{s.suffix}</span>}
                     </div>
@@ -508,7 +508,7 @@ export default function AnalyticsPage() {
             <div className="grid gap-5 mt-5 grid-cols-1 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
               <div id="test-history" className="card-edit overflow-hidden" style={{ scrollMarginTop: 80 }}>
                 <div className="px-5 py-4 flex items-center justify-between" style={{ borderBottom: "1px solid var(--line)" }}>
-                  <h3 className="title" style={{ fontSize: 19, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+                  <h3 className="title" style={{ fontSize: 19, letterSpacing: "-0.01em", color: "var(--fg)" }}>
                     {t("traj_h")} · {trajectory.length} {langKey === "mn" ? "тест" : (trajectory.length === 1 ? "test" : "tests")}
                   </h3>
                   <div className="meta flex gap-3" style={{ fontSize: 12, color: "var(--fg-2)" }}>
@@ -588,7 +588,7 @@ export default function AnalyticsPage() {
                   style={{ background: "var(--accent-wash)", borderColor: "var(--accent-line)" }}
                 >
                   <div className="eyebrow" style={{ color: "var(--accent)" }}>{t("rec_eye")}</div>
-                  <h4 className="title mt-1.5" style={{ fontSize: 19, letterSpacing: "-0.02em", color: "var(--accent)" }}>
+                  <h4 className="title mt-1.5" style={{ fontSize: 19, letterSpacing: "-0.01em", color: "var(--accent)" }}>
                     {weakTopics.length > 0
                       ? `${t("rec_focus")} ${TOPIC_LABELS[weakTopics[0].topic] || weakTopics[0].topic}.`
                       : !hasQualifyingTests
@@ -661,7 +661,7 @@ export default function AnalyticsPage() {
             {/* Row 2: Topic mastery */}
             <div id="topic-mastery" className="card-edit overflow-hidden mt-5" style={{ scrollMarginTop: 80 }}>
               <div className="px-5 py-4 flex items-center justify-between" style={{ borderBottom: "1px solid var(--line)" }}>
-                <h3 className="title" style={{ fontSize: 19, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+                <h3 className="title" style={{ fontSize: 19, letterSpacing: "-0.01em", color: "var(--fg)" }}>
                   {t("tm_h")} · {displayTopics.length} {t("tm_tracked")}
                 </h3>
                 <span className="meta" style={{ fontSize: 12, color: "var(--fg-3)" }}>
@@ -731,7 +731,7 @@ export default function AnalyticsPage() {
             {/* Row 3: Recent test history */}
             <div id="recent-attempts" className="card-edit overflow-hidden mt-5" style={{ scrollMarginTop: 80 }}>
               <div className="px-5 py-4 flex items-center justify-between" style={{ borderBottom: "1px solid var(--line)" }}>
-                <h3 className="title" style={{ fontSize: 19, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+                <h3 className="title" style={{ fontSize: 19, letterSpacing: "-0.01em", color: "var(--fg)" }}>
                   {t("recent_h")}
                 </h3>
                 <Link href="/practice/esh" className="meta" style={{ fontSize: 12, color: "var(--accent)" }}>{t("recent_take")}</Link>
@@ -800,7 +800,7 @@ export default function AnalyticsPage() {
             {/* Mistake library */}
             <div id="mistakes" className="card-edit overflow-hidden mt-5" style={{ scrollMarginTop: 80 }}>
               <div className="px-5 py-4 flex items-center justify-between" style={{ borderBottom: "1px solid var(--line)" }}>
-                <h3 className="title" style={{ fontSize: 19, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+                <h3 className="title" style={{ fontSize: 19, letterSpacing: "-0.01em", color: "var(--fg)" }}>
                   {t("mist_h")} · {incorrectAttempts.length}
                 </h3>
                 <span className="meta" style={{ fontSize: 12, color: "var(--fg-3)" }}>

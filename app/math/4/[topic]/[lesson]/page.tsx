@@ -74,7 +74,7 @@ function GenMathLessonPageInner() {
           className="title"
           style={{
             fontSize: "clamp(27px, 4.2vw, 44px)",
-            letterSpacing: "-0.04em",
+            letterSpacing: "-0.01em",
             lineHeight: 1,
             color: "var(--fg)",
           }}

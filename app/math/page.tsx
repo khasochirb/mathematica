@@ -300,7 +300,7 @@ export default function MathLandingPage() {
     const chip = courseChip(c.href);
     return (
       <Link key={c.href} href={c.href} className="card-edit flex flex-col gap-1.5 px-5 py-4">
-        <span className="title" style={{ fontSize: 18, letterSpacing: "-0.02em", color: "var(--fg)", lineHeight: 1.15 }}>
+        <span className="title" style={{ fontSize: 18, letterSpacing: "-0.01em", color: "var(--fg)", lineHeight: 1.15 }}>
           {mn ? c.titleMn : c.title}
         </span>
         <span className="text-[13px]" style={{ color: "var(--fg-2)" }}>

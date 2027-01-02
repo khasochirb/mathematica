@@ -49,7 +49,7 @@ export default function BankUnitList({ topic, catalog, chrome }: { topic: BankOu
           <div className="eyebrow">{mn && c.eyebrowMn ? c.eyebrowMn : c.eyebrow} · {title}</div>
         </div>
 
-        <h1 className="title" style={{ fontSize: "clamp(25px, 4.2vw, 37px)", letterSpacing: "-0.04em", lineHeight: 1.02, color: "var(--fg)" }}>
+        <h1 className="title" style={{ fontSize: "clamp(25px, 4.2vw, 37px)", letterSpacing: "-0.01em", lineHeight: 1.02, color: "var(--fg)" }}>
           {title}
         </h1>
         <p className="mt-3 mb-5" style={{ color: "var(--fg-1)", fontSize: 16, maxWidth: "58ch" }}>

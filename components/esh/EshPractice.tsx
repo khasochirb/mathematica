@@ -243,7 +243,7 @@ export default function EshPractice({ sizes, catalog }: { sizes: Record<string, 
             <div className="eyebrow mb-3">Дадлага · Үр дүн</div>
             <div
               className="title tabular"
-              style={{ fontSize: "clamp(54px, 8.4vw, 86px)", color: pctColor, letterSpacing: "-0.04em", lineHeight: 1 }}
+              style={{ fontSize: "clamp(54px, 8.4vw, 86px)", color: pctColor, letterSpacing: "-0.01em", lineHeight: 1 }}
             >
               {correctCount}<span style={{ color: "var(--fg-3)" }}>/{practiceQuestions.length}</span>
             </div>
@@ -406,7 +406,7 @@ export default function EshPractice({ sizes, catalog }: { sizes: Record<string, 
                 className="title"
                 style={{
                   fontSize: 21,
-                  letterSpacing: "-0.02em",
+                  letterSpacing: "-0.01em",
                   color: "var(--fg)",
                   lineHeight: 1.15,
                 }}

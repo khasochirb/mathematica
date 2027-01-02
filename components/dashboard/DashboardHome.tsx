@@ -235,7 +235,7 @@ export default function DashboardHome({ lessonTotals }: { lessonTotals: Record<s
             className="title"
             style={{
               fontSize: "clamp(34px, 4.6vw, 50px)",
-              letterSpacing: "-0.04em",
+              letterSpacing: "-0.01em",
               lineHeight: 0.98,
               margin: "8px 0 0",
               color: "var(--fg)",
@@ -341,7 +341,7 @@ export default function DashboardHome({ lessonTotals }: { lessonTotals: Record<s
               className="title"
               style={{
                 fontSize: 24,
-                letterSpacing: "-0.02em",
+                letterSpacing: "-0.01em",
                 color: "var(--fg)",
               }}
             >
@@ -373,7 +373,7 @@ export default function DashboardHome({ lessonTotals }: { lessonTotals: Record<s
                   </div>
                   <p
                     className="title mt-1"
-                    style={{ fontSize: 21, letterSpacing: "-0.02em", color: "var(--fg)" }}
+                    style={{ fontSize: 21, letterSpacing: "-0.01em", color: "var(--fg)" }}
                   >
                     {contextLabel(contextSummaries[0].context)}
                   </p>
@@ -428,7 +428,7 @@ export default function DashboardHome({ lessonTotals }: { lessonTotals: Record<s
                       <div className="eyebrow">{isCourse ? t("tag_course") : t("tag_exam")}</div>
                       <h3
                         className="title"
-                        style={{ fontSize: 17, letterSpacing: "-0.02em", color: "var(--fg)" }}
+                        style={{ fontSize: 17, letterSpacing: "-0.01em", color: "var(--fg)" }}
                       >
                         {contextLabel(s.context)}
                       </h3>
@@ -552,7 +552,7 @@ export default function DashboardHome({ lessonTotals }: { lessonTotals: Record<s
             >
               {placements.map((p) => (
                 <div key={p.namespace} className="card-edit p-5 flex flex-col gap-1.5">
-                  <h3 className="title" style={{ fontSize: 17, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+                  <h3 className="title" style={{ fontSize: 17, letterSpacing: "-0.01em", color: "var(--fg)" }}>
                     {lang === "mn" ? p.mn : p.en}
                   </h3>
                   <p className="text-[13px]" style={{ color: "var(--fg-1)" }}>

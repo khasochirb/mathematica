@@ -174,7 +174,7 @@ function NumericPrompt({
       </div>
 
       {unreadable && !answered && (
-        <p className="mt-1.5 text-[11.5px]" style={{ color: "#c05a49" }}>
+        <p className="mt-1.5 text-[12px]" style={{ color: "#c05a49" }}>
           {mn ? (
             <>
               Энэ тоо шиг уншигдахгүй байна — 12, -2.5 эсвэл 3/4 гэх мэтээр бич.
@@ -425,7 +425,7 @@ function GiveUpButton({ onGiveUp, mn }: { onGiveUp: () => void; mn: boolean }) {
     <button
       type="button"
       onClick={onGiveUp}
-      className="ml-auto text-[11.5px]"
+      className="ml-auto text-[12px]"
       style={{ color: "var(--fg-3)", textDecoration: "underline", textUnderlineOffset: 3 }}
     >
       {mn ? "Гацсан уу? Харуул — алдаанд тооцогдоно" : "Stuck? Show me — counts as a miss"}

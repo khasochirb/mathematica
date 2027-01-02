@@ -109,7 +109,7 @@ export function HubHeader({
           className="title"
           style={{
             fontSize: "clamp(27px, 3.4vw, 34px)",
-            letterSpacing: "-0.03em",
+            letterSpacing: "-0.01em",
             lineHeight: 1,
             color: "var(--fg)",
           }}
@@ -174,7 +174,7 @@ export function HubProgressBanner({
           </div>
           <h2
             className="title mt-1"
-            style={{ fontSize: 19, letterSpacing: "-0.02em", color: "var(--fg)", lineHeight: 1.1 }}
+            style={{ fontSize: 19, letterSpacing: "-0.01em", color: "var(--fg)", lineHeight: 1.1 }}
           >
             <Ht text={title} />
           </h2>
@@ -230,7 +230,7 @@ export function HubActionGrid({ cards }: { cards: HubActionCardDef[] }) {
               <div className="flex items-center gap-2 mb-1.5 flex-wrap">
                 <h2
                   className="title"
-                  style={{ fontSize: 19, letterSpacing: "-0.02em", color: "var(--fg)", lineHeight: 1.1 }}
+                  style={{ fontSize: 19, letterSpacing: "-0.01em", color: "var(--fg)", lineHeight: 1.1 }}
                 >
                   <Ht text={c.title} />
                 </h2>
@@ -310,7 +310,7 @@ export function HubSection({
   return (
     <section id={id} className="mt-12" style={{ scrollMarginTop: 120 }}>
       <div className="flex items-baseline justify-between gap-4 mb-1">
-        <h2 className="title" style={{ fontSize: 22, letterSpacing: "-0.02em", color: "var(--fg)", lineHeight: 1.15 }}>
+        <h2 className="title" style={{ fontSize: 22, letterSpacing: "-0.01em", color: "var(--fg)", lineHeight: 1.15 }}>
           <Ht text={title} />
         </h2>
         {link && (

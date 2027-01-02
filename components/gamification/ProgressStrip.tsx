@@ -206,7 +206,7 @@ export default function ProgressStrip({ summary }: { summary: GamificationSummar
       )}
 
       {summary.attemptsAreCapped && (
-        <p className="mt-3 text-[11px]" style={{ color: "var(--fg-3)" }}>
+        <p className="mt-3 text-[12px]" style={{ color: "var(--fg-3)" }}>
           {i18n.capped[L]}
         </p>
       )}

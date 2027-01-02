@@ -68,8 +68,8 @@ const config: Config = {
       fontFamily: {
         // Two fonts (app/globals.css). The built-in stacks point at them too,
         // so a stray font-mono or font-serif cannot bring in a third.
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
-        mono: ["var(--font-inter)", "system-ui", "sans-serif"],
+        sans: ["var(--font-inter-symbols)", "var(--font-inter)", "system-ui", "sans-serif"],
+        mono: ["var(--font-inter-symbols)", "var(--font-inter)", "system-ui", "sans-serif"],
         serif: ["var(--font-book)", "Times New Roman", "serif"],
       },
       animation: {

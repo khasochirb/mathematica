@@ -28,7 +28,7 @@ export default function IbAiSlCoursePage() {
           <div className="eyebrow">IB Mathematics · Applications &amp; Interpretation</div>
         </div>
 
-        <h1 className="title" style={{ fontSize: "clamp(27px, 4.2vw, 42px)", letterSpacing: "-0.04em", lineHeight: 1.05, color: "var(--fg)" }}>
+        <h1 className="title" style={{ fontSize: "clamp(27px, 4.2vw, 42px)", letterSpacing: "-0.01em", lineHeight: 1.05, color: "var(--fg)" }}>
           IB Math AI SL
         </h1>
         <p className="mt-4 mb-4" style={{ color: "var(--fg-1)", fontSize: 17, maxWidth: "56ch" }}>

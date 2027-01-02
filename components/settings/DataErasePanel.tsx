@@ -103,7 +103,7 @@ export default function DataErasePanel({
   return (
     <div className="card-edit p-6 mt-8" style={{ scrollMarginTop: 80 }} id="data">
       <div className="eyebrow mb-2">{i18n.eyebrow[lang]}</div>
-      <h3 className="title" style={{ fontSize: 19, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+      <h3 className="title" style={{ fontSize: 19, letterSpacing: "-0.01em", color: "var(--fg)" }}>
         {i18n.title[lang]}
       </h3>
       <p className="text-[13px] mt-2 mb-5" style={{ color: "var(--fg-2)" }}>
@@ -149,7 +149,7 @@ export default function DataErasePanel({
             <div className="eyebrow mb-2" style={{ color: "var(--danger)" }}>
               {i18n.confirmTitle[lang]}
             </div>
-            <h3 className="title" style={{ fontSize: 18, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+            <h3 className="title" style={{ fontSize: 18, letterSpacing: "-0.01em", color: "var(--fg)" }}>
               {SCOPE_LABEL[pending][lang]}
             </h3>
             <p className="text-[13px] mt-3" style={{ color: "var(--fg-2)" }}>
@@ -200,7 +200,7 @@ export default function DataErasePanel({
             >
               {result.ok ? <Check className="w-5 h-5" /> : <AlertTriangle className="w-5 h-5" />}
             </div>
-            <h3 className="title" style={{ fontSize: 17, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+            <h3 className="title" style={{ fontSize: 17, letterSpacing: "-0.01em", color: "var(--fg)" }}>
               {result.ok ? i18n.doneTitle[lang] : i18n.failTitle[lang]}
             </h3>
             <p className="text-[13px] mt-3 mb-6" style={{ color: "var(--fg-2)" }}>

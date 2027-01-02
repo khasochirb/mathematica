@@ -154,7 +154,7 @@ function SignInInner() {
             <div className="eyebrow mb-2">Account · Sign In</div>
             <h1
               className="title"
-              style={{ fontSize: 28, letterSpacing: "-0.02em", color: "var(--fg)" }}
+              style={{ fontSize: 28, letterSpacing: "-0.01em", color: "var(--fg)" }}
             >
               Welcome <em className="title-em" style={{ color: "var(--accent)" }}>back</em>.
             </h1>

@@ -22,7 +22,7 @@ export default function ComingSoonBadge({
       ? "text-[9px] px-1.5 py-[2px]"
       : variant === "corner"
         ? "text-[9px] px-1.5 py-[3px]"
-        : "text-[10px] px-2 py-[3px]";
+        : "text-[12px] px-2 py-[3px]";
 
   return (
     <span

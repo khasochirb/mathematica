@@ -118,7 +118,7 @@ export default function DeleteAccountPanel() {
       </div>
       <h3
         className="title"
-        style={{ fontSize: 19, letterSpacing: "-0.02em", color: "var(--fg)" }}
+        style={{ fontSize: 19, letterSpacing: "-0.01em", color: "var(--fg)" }}
       >
         {i18n.title[lang]}
       </h3>

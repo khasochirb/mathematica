@@ -873,7 +873,7 @@ export function TestResults({
 
       <section className="card-edit p-5 sm:p-6 mt-6" style={{ borderColor: "var(--accent-line)", background: "var(--accent-wash)" }}>
         <div className="flex items-baseline gap-x-4 gap-y-1 flex-wrap">
-          <span className="title tabular" style={{ fontSize: 44, lineHeight: 1.1, letterSpacing: "-0.03em" }}>
+          <span className="title tabular" style={{ fontSize: 44, lineHeight: 1.1, letterSpacing: "-0.01em" }}>
             {score.got}
             <span style={{ fontSize: 20, color: "var(--fg-2)", fontWeight: 500, letterSpacing: 0 }}> / {score.of}</span>
           </span>

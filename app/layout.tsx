@@ -1,6 +1,7 @@
 import ActivityTracker from "@/components/ActivityTracker";
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
+import { interSymbols } from "@/lib/ui-font";
 import { bookFont } from "@/lib/book-font";
 import "./globals.css";
 import Header from "@/components/layout/Header";
@@ -74,7 +75,7 @@ export default function RootLayout({
       lang="en"
       data-theme="light"
       suppressHydrationWarning
-      className={`${inter.variable} ${bookFont.variable}`}
+      className={`${interSymbols.variable} ${inter.variable} ${bookFont.variable}`}
     >
       <head>
         <script

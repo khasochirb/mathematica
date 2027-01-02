@@ -11,7 +11,7 @@ export default function PrivacyPage() {
           className="title"
           style={{
             fontSize: "clamp(30px, 4.2vw, 44px)",
-            letterSpacing: "-0.03em",
+            letterSpacing: "-0.01em",
             lineHeight: 1,
             color: "var(--fg)",
           }}
@@ -32,7 +32,7 @@ export default function PrivacyPage() {
             our website and services.
           </p>
 
-          <h2 className="title mt-8" style={{ fontSize: 21, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+          <h2 className="title mt-8" style={{ fontSize: 21, letterSpacing: "-0.01em", color: "var(--fg)" }}>
             Information We Collect
           </h2>
           <p>
@@ -41,7 +41,7 @@ export default function PrivacyPage() {
             collect your username and encrypted password.
           </p>
 
-          <h2 className="title mt-8" style={{ fontSize: 21, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+          <h2 className="title mt-8" style={{ fontSize: 21, letterSpacing: "-0.01em", color: "var(--fg)" }}>
             How We Use Information
           </h2>
           <p>
@@ -50,7 +50,7 @@ export default function PrivacyPage() {
             to third parties.
           </p>
 
-          <h2 className="title mt-8" style={{ fontSize: 21, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+          <h2 className="title mt-8" style={{ fontSize: 21, letterSpacing: "-0.01em", color: "var(--fg)" }}>
             Contact
           </h2>
           <p>

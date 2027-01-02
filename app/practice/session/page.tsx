@@ -119,7 +119,7 @@ function SessionContent() {
           </div>
           <div className="flex items-center gap-4">
             <div className="flex items-baseline gap-1">
-              <span className="title tabular" style={{ fontSize: 19, color: "var(--accent)", letterSpacing: "-0.02em" }}>
+              <span className="title tabular" style={{ fontSize: 19, color: "var(--accent)", letterSpacing: "-0.01em" }}>
                 +{totalXp}
               </span>
               <span className="meta text-[12px]" style={{ color: "var(--fg-3)" }}>XP</span>

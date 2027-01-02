@@ -86,7 +86,7 @@ function CheckEmailInner() {
             <div className="eyebrow mb-2">Account · Confirm Email</div>
             <h1
               className="title"
-              style={{ fontSize: 28, letterSpacing: "-0.02em", color: "var(--fg)" }}
+              style={{ fontSize: 28, letterSpacing: "-0.01em", color: "var(--fg)" }}
             >
               Almost <em className="title-em" style={{ color: "var(--accent)" }}>there</em>.
             </h1>

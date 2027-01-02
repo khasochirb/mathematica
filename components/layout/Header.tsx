@@ -77,10 +77,10 @@ function ResourcesDropdown({ label, active }: ResourcesDropdownProps) {
     <li ref={ref} className="relative" data-navactive={active || undefined} onMouseEnter={onEnter} onMouseLeave={onLeave}>
       <button
         type="button"
-        className="flex items-center gap-1 text-[13px] tracking-[0.01em] whitespace-nowrap transition-colors py-2 px-3 rounded-full"
+        className="flex items-center gap-1 text-[13px] xl:text-[14px] whitespace-nowrap transition-colors py-2 px-2 xl:px-3 rounded-full"
         style={{
           color: active ? "var(--accent)" : "var(--fg-1)",
-          fontWeight: active ? 600 : 500,
+          fontWeight: 500,
         }}
         onClick={() => setOpen((v) => !v)}
         onMouseEnter={(e) => { if (!active) e.currentTarget.style.color = "var(--fg)"; }}
@@ -193,10 +193,10 @@ function AboutDropdown({ label, active }: AboutDropdownProps) {
     <li ref={ref} className="relative" data-navactive={active || undefined} onMouseEnter={onEnter} onMouseLeave={onLeave}>
       <Link
         href="/about"
-        className="flex items-center gap-1 text-[13px] tracking-[0.01em] whitespace-nowrap transition-colors py-2 px-3 rounded-full"
+        className="flex items-center gap-1 text-[13px] xl:text-[14px] whitespace-nowrap transition-colors py-2 px-2 xl:px-3 rounded-full"
         style={{
           color: active ? "var(--accent)" : "var(--fg-1)",
-          fontWeight: active ? 600 : 500,
+          fontWeight: 500,
         }}
         onClick={() => setOpen(false)}
         onMouseEnter={(e) => { if (!active) e.currentTarget.style.color = "var(--fg)"; }}
@@ -251,10 +251,10 @@ function NavLink({
     <li data-navactive={active || undefined}>
       <Link
         href={href}
-        className="block text-[13px] tracking-[0.01em] whitespace-nowrap px-3 py-2 rounded-full transition-colors"
+        className="block text-[13px] xl:text-[14px] whitespace-nowrap px-2 xl:px-3 py-2 rounded-full transition-colors"
         style={{
           color: active ? "var(--accent)" : "var(--fg-1)",
-          fontWeight: active ? 600 : 500,
+          fontWeight: 500,
         }}
         onMouseEnter={(e) => {
           if (!active) e.currentTarget.style.color = "var(--fg)";
@@ -484,7 +484,7 @@ export default function Header() {
                       <p className="text-[13px] font-medium truncate" style={{ color: "var(--fg)" }}>
                         {user.displayName || user.username || user.email.split("@")[0]}
                       </p>
-                      <p className="text-[11px] mt-0.5 truncate" style={{ color: "var(--fg-3)" }}>
+                      <p className="text-[12px] mt-0.5 truncate" style={{ color: "var(--fg-3)" }}>
                         {user.email}
                       </p>
                     </div>
@@ -583,7 +583,7 @@ export default function Header() {
                   style={{
                     color: active ? "var(--accent)" : "var(--fg-1)",
                     background: active ? "var(--accent-wash)" : "transparent",
-                    fontWeight: active ? 600 : 500,
+                    fontWeight: 500,
                   }}
                   onClick={() => setMobileOpen(false)}
                 >
@@ -635,7 +635,7 @@ export default function Header() {
                   style={{
                     color: active ? "var(--accent)" : "var(--fg-1)",
                     background: active ? "var(--accent-wash)" : "transparent",
-                    fontWeight: active ? 600 : undefined,
+                    fontWeight: 500,
                   }}
                   onClick={() => setMobileOpen(false)}
                 >

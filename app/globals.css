@@ -255,20 +255,6 @@
   filter: invert(1) hue-rotate(180deg);
 }
 
-/* Mongolian vertical script */
-.mongolian-vertical {
-  writing-mode: vertical-lr;
-  text-orientation: upright;
-  font-size: 1.1rem;
-  letter-spacing: 0.1em;
-  color: rgba(99, 102, 241, 0.08);
-  user-select: none;
-  pointer-events: none;
-  position: absolute;
-  right: 2rem;
-  top: 50%;
-  transform: translateY(-50%);
-}
 
 /* Grid background pattern */
 .bg-grid {
@@ -358,7 +344,7 @@
    scripts/verify-two-fonts.test.ts fails on any other. */
 .title {
   font-weight: 650;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
 }
 .title-em {
   font-style: normal;
@@ -497,7 +483,7 @@
   height: 26px;
   border: 1.5px solid var(--line-strong);
   border-radius: 4px;
-  font-family: var(--font-inter), system-ui, sans-serif;
+  font-family: var(--font-inter-symbols), var(--font-inter), system-ui, sans-serif;
   font-size: 13px;
   font-weight: 600;
   line-height: 1;

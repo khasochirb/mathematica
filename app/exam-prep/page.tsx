@@ -32,7 +32,7 @@ export default function ExamPrepPage() {
           className="title"
           style={{
             fontSize: "clamp(34px, 5vw, 56px)",
-            letterSpacing: "-0.04em",
+            letterSpacing: "-0.01em",
             lineHeight: 1.02,
             color: "var(--fg)",
             maxWidth: "20ch",
@@ -99,7 +99,7 @@ export default function ExamPrepPage() {
             className="title"
             style={{
               fontSize: "clamp(27px, 3.8vw, 41px)",
-              letterSpacing: "-0.03em",
+              letterSpacing: "-0.01em",
               color: "var(--fg)",
             }}
           >

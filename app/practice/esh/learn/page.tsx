@@ -53,7 +53,7 @@ export default function LearnPage() {
               className="title"
               style={{
                 fontSize: 24,
-                letterSpacing: "-0.02em",
+                letterSpacing: "-0.01em",
                 color: "var(--fg)",
                 lineHeight: 1.1,
               }}
@@ -106,7 +106,7 @@ export default function LearnPage() {
           className="title"
           style={{
             fontSize: "clamp(34px, 5vw, 50px)",
-            letterSpacing: "-0.04em",
+            letterSpacing: "-0.01em",
             lineHeight: 0.98,
             color: "var(--fg)",
           }}
@@ -183,7 +183,7 @@ export default function LearnPage() {
                   <div className="meta text-[12px]" style={{ color: "var(--fg-3)" }}>
                     {String(di + 1).padStart(2, "0")} · ҮНДСЭН СЭДЭВ
                   </div>
-                  <h2 className="title mt-1" style={{ fontSize: 24, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+                  <h2 className="title mt-1" style={{ fontSize: 24, letterSpacing: "-0.01em", color: "var(--fg)" }}>
                     {domain.titleMn}
                   </h2>
                 </div>
@@ -213,7 +213,7 @@ export default function LearnPage() {
                         </div>
                         <ArrowRight className="w-4 h-4" style={{ color: "var(--fg-3)" }} />
                       </div>
-                <h3 className="title" style={{ fontSize: 19, letterSpacing: "-0.02em", color: "var(--fg)" }}>
+                <h3 className="title" style={{ fontSize: 19, letterSpacing: "-0.01em", color: "var(--fg)" }}>
                   {title}
                 </h3>
                 <p className="meta text-[12px] mt-1" style={{ color: "var(--fg-3)" }}>
@@ -230,7 +230,7 @@ export default function LearnPage() {
                         style={{
                           fontSize: 17,
                           color: live > 0 ? "var(--accent)" : "var(--fg-3)",
-                          letterSpacing: "-0.02em",
+                          letterSpacing: "-0.01em",
                         }}
                       >
                         {live}/{total}
@@ -242,7 +242,7 @@ export default function LearnPage() {
                   )}
                         {data && (
                           <div className="flex items-baseline gap-1">
-                            <span className="title tabular" style={{ fontSize: 17, color: "var(--accent)", letterSpacing: "-0.02em" }}>
+                            <span className="title tabular" style={{ fontSize: 17, color: "var(--accent)", letterSpacing: "-0.01em" }}>
                               {data.formulas.length}
                             </span>
                             <span className="meta text-[12px]" style={{ color: "var(--fg-3)" }}>

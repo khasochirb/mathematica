@@ -37,7 +37,7 @@ function ResultContent() {
         </div>
 
         <div className="eyebrow mb-2">Session · Complete</div>
-        <h1 className="title" style={{ fontSize: 34, letterSpacing: "-0.03em", color: "var(--fg)" }}>
+        <h1 className="title" style={{ fontSize: 34, letterSpacing: "-0.01em", color: "var(--fg)" }}>
           Nicely <em className="title-em" style={{ color: "var(--accent)" }}>done</em>.
         </h1>
         <p className="text-[14px] mt-3 mb-8" style={{ color: "var(--fg-2)" }}>
@@ -51,7 +51,7 @@ function ResultContent() {
             { value: `+${xp}`, label: "XP earned" },
           ].map((s) => (
             <div key={s.label} className="card-edit p-4">
-              <p className="title tabular" style={{ fontSize: 22, letterSpacing: "-0.02em", color: "var(--accent)" }}>
+              <p className="title tabular" style={{ fontSize: 22, letterSpacing: "-0.01em", color: "var(--accent)" }}>
                 {s.value}
               </p>
               <p className="meta text-[12px] mt-1" style={{ color: "var(--fg-3)" }}>

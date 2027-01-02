@@ -333,7 +333,7 @@ function ResultShell({ score, total, title, children }: { score: number; total: 
   return (
     <Shell title={title}>
       <div className="text-center py-6">
-        <div className="title" style={{ fontSize: 55, letterSpacing: "-0.03em", lineHeight: 1 }}>
+        <div className="title" style={{ fontSize: 55, letterSpacing: "-0.01em", lineHeight: 1 }}>
           {score}
           <span className="meta" style={{ fontSize: 22, color: "var(--fg-3)" }}>/{total}</span>
         </div>

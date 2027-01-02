@@ -41,7 +41,7 @@ export default function Grade10TopicsPage() {
           <div className="eyebrow">{mn ? "Хичээлүүд · 10-р анги" : "Courses · Grade 10"}</div>
         </div>
 
-        <h1 className="title" style={{ fontSize: "clamp(27px, 4.2vw, 44px)", letterSpacing: "-0.04em", lineHeight: 1, color: "var(--fg)" }}>
+        <h1 className="title" style={{ fontSize: "clamp(27px, 4.2vw, 44px)", letterSpacing: "-0.01em", lineHeight: 1, color: "var(--fg)" }}>
           {mn ? "10-р ангийн сэдвүүд" : "Grade 10 Topics"}
         </h1>
         <p className="mt-3 mb-8" style={{ color: "var(--fg-1)", fontSize: 16, maxWidth: "56ch" }}>
@@ -115,7 +115,7 @@ export default function Grade10TopicsPage() {
                         {cardTitle}
                       </span>
                       {important && (
-                        <span className="rounded-full px-2 py-0.5 text-[10px] font-medium" style={{ background: "var(--accent-wash)", border: "1px solid var(--accent-line)", color: "var(--accent)" }}>
+                        <span className="rounded-full px-2 py-0.5 text-[12px] font-medium" style={{ background: "var(--accent-wash)", border: "1px solid var(--accent-line)", color: "var(--accent)" }}>
                           {mn ? "Танд чухал зүйл" : "Important for you"}
                         </span>
                       )}

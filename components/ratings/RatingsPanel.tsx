@@ -134,7 +134,7 @@ export default function RatingsPanel({ profile }: { profile: RatingsProfile }) {
                   <span className="meta tabular text-[13px]" style={{ color }}>
                     {a.rated ? a.score : "—"}
                     {a.rated && a.provisional && (
-                      <span className="ml-1 text-[10px]" style={{ color: "var(--fg-3)" }}>
+                      <span className="ml-1 text-[12px]" style={{ color: "var(--fg-3)" }}>
                         ({t("provisional")})
                       </span>
                     )}
@@ -221,24 +221,24 @@ function AttributeExplainer({ a, L }: { a: AttributeRating; L: "en" | "mn" }) {
       {(satHeavy || hasPlacement || ev.capNoExam) && (
         <ul className="mt-2 space-y-1">
           {satHeavy && (
-            <li className="text-[11px]" style={{ color: "var(--fg-2)" }}>
+            <li className="text-[12px]" style={{ color: "var(--fg-2)" }}>
               {t("satCeiling")}
             </li>
           )}
           {hasPlacement && (
-            <li className="text-[11px]" style={{ color: "var(--fg-2)" }}>
+            <li className="text-[12px]" style={{ color: "var(--fg-2)" }}>
               {t("placementCeiling")}
             </li>
           )}
           {ev.capNoExam && (
-            <li className="text-[11px]" style={{ color: "var(--fg-2)" }}>
+            <li className="text-[12px]" style={{ color: "var(--fg-2)" }}>
               {t("courseCap")}
             </li>
           )}
         </ul>
       )}
       {confPct < 100 && (
-        <p className="text-[11px] mt-2" style={{ color: "var(--fg-3)" }}>
+        <p className="text-[12px] mt-2" style={{ color: "var(--fg-3)" }}>
           {i18n.confidence[L](confPct, argued)}
         </p>
       )}

@@ -61,7 +61,7 @@ export default function SettingsPage() {
             className="title"
             style={{
               fontSize: "clamp(27px, 3.4vw, 34px)",
-              letterSpacing: "-0.03em",
+              letterSpacing: "-0.01em",
               lineHeight: 1,
               color: "var(--fg)",
             }}
@@ -83,7 +83,7 @@ export default function SettingsPage() {
           <div className="eyebrow">{mn ? "Таны бүртгэл" : "Your account"}</div>
           <h2
             className="title mt-1"
-            style={{ fontSize: 19, letterSpacing: "-0.02em", lineHeight: 1.1 }}
+            style={{ fontSize: 19, letterSpacing: "-0.01em", lineHeight: 1.1 }}
           >
             {user.displayName || user.username}
           </h2>

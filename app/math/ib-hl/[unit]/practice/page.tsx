@@ -56,7 +56,7 @@ function IbHlPracticePageInner() {
           className="title"
           style={{
             fontSize: "clamp(24px, 3.4vw, 37px)",
-            letterSpacing: "-0.04em",
+            letterSpacing: "-0.01em",
             lineHeight: 1,
             color: "var(--fg)",
           }}
